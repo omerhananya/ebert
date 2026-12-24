@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { load, save } from './db.ts';
-import type { Feed } from './feed.ts';
+import { fetchFeed, type FeedEntry } from './feed.ts';
 import { emptyLibrary, mergeFeed, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
 import { BadKey, fetchMeta, type Meta } from './tmdb.ts';
@@ -15,6 +15,9 @@ export const state = {
   meta: {} as Record<string, Meta>,
   /** Kept on this phone only, and never part of a backup. */
   tmdbKey: '',
+  /** Whose public Letterboxd diary this phone follows. */
+  member: '',
+  /** When the diary last brought something new. */
   feedChangedAt: null as string | null,
   problem: null as string | null,
 };
@@ -67,10 +70,11 @@ export function setKey(key: string): Promise<boolean> {
 }
 
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'feedChangedAt']);
+  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'member', 'feedChangedAt']);
   state.packFiles = saved.packFiles ?? [];
   state.meta = saved.meta ?? {};
   state.tmdbKey = saved.tmdbKey ?? '';
+  state.member = saved.member ?? '';
   state.feedChangedAt = saved.feedChangedAt ?? null;
   const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
@@ -86,13 +90,37 @@ const site = async (path: string) => {
 };
 
 async function refreshFeed() {
-  const feed: Feed = await site('data/feed.json');
-  if (feed.changedAt === state.feedChangedAt) return;
-  if (await setLibrary(mergeFeed(state.library, feed.entries))) {
-    state.feedChangedAt = feed.changedAt;
-    await keep({ feedChangedAt: feed.changedAt });
+  const { member } = state;
+  if (!member) return;
+  const { entries } = await fetchFeed(member);
+  if (state.member === member) await takeFeed(entries);
+}
+
+async function takeFeed(entries: FeedEntry[]) {
+  const merged = mergeFeed(state.library, entries);
+  if (JSON.stringify(merged) === JSON.stringify(state.library)) return;
+  if (await setLibrary(merged)) {
+    state.feedChangedAt = new Date().toISOString();
+    await keep({ feedChangedAt: state.feedChangedAt });
     changed();
   }
+}
+
+/** Reads the diary before saving the name, so a wrong name is never kept. */
+export async function follow(member: string): Promise<boolean> {
+  const { entries } = await fetchFeed(member);
+  state.member = member;
+  if (!(await keep({ member }))) return false;
+  changed();
+  await takeFeed(entries);
+  return true;
+}
+
+/** What the diary already brought stays. */
+export function unfollow(): Promise<boolean> {
+  Object.assign(state, { member: '', feedChangedAt: null });
+  changed();
+  return keep({ member: '', feedChangedAt: null });
 }
 
 async function refreshPacks() {

@@ -16,9 +16,11 @@ Needs Node 22.18 or later.
 
 Every push to `main` tests, builds and deploys to <https://omerhananya.github.io/ebert/>.
 
-## Sync from Letterboxd
+## Letterboxd diary
 
-Open the **Sync from Letterboxd** workflow under Actions and press **Run workflow**. It runs at most once an hour; an earlier press ends without contacting Letterboxd. It commits and redeploys only when the feed changed.
+Each person enters their own Letterboxd username in Settings. The app then asks a small Cloudflare Worker, in `worker/`, for that member's public diary feed, because Letterboxd does not let web pages read it. The Worker stores nothing and reuses an answer for ten minutes.
+
+Deploy it with `npx wrangler deploy --config worker/wrangler.toml`.
 
 ## Packs
 

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { parseFeed, reviewText } from '../scripts/parse-feed.ts';
-import { filmLink } from '../src/feed.ts';
+import { parseFeed, reviewText } from '../worker/parse-feed.ts';
+import { filmLink, memberName } from '../src/feed.ts';
 
 // A copy of the live public feed, taken on 24 December 2026.
 const entries = parseFeed(readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8'));
@@ -46,4 +46,9 @@ test('skips items that are not films, and keeps missing ratings empty', () => {
 
 test('refuses a page that is not a feed', () => {
   assert.throws(() => parseFeed('<html><body>Just a moment</body></html>'), /not a Letterboxd feed/);
+});
+
+test('member name: takes a name or a profile link', () => {
+  for (const text of ['oh16', ' OH16 ', '@oh16', 'https://letterboxd.com/oh16/', 'letterboxd.com/oh16']) assert.equal(memberName(text), 'oh16');
+  for (const text of ['', 'a', 'two words', 'https://letterboxd.com/film/heat-1995/', 'a/b']) assert.equal(memberName(text), null);
 });
