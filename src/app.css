@@ -6,7 +6,9 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: pan-x pan-y; overscroll-behavior-x: none; background: var(--ground); }
 a, button { -webkit-tap-highlight-color: transparent; }
 a:active, button:active { opacity: .7; }
-a[href^="#"], button, canvas, img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* A long press does nothing, as in an app: no selected words, no link preview, no menu. Only a text field keeps them. */
+* { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+input, textarea { -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; }
 button, input, textarea, select { margin: 0; -webkit-appearance: none; appearance: none; }
 button:disabled { opacity: .5; cursor: default; }
 blockquote { margin: 0; }
@@ -122,7 +124,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .band .by { color: inherit; }
 
 /* Stories */
-.stack-of { position: relative; display: grid; margin: 8px 14px 14px; touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.stack-of { position: relative; display: grid; margin: 8px 14px 14px; touch-action: pan-y; cursor: pointer; }
 .stack-of::before, .stack-of::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-poster); }
 .stack-of::before { background: color-mix(in srgb, var(--dim) 60%, var(--ground)); transform: rotate(3.5deg); }
 .stack-of::after { background: color-mix(in srgb, var(--second) 45%, var(--ground)); transform: rotate(-2.5deg); }
