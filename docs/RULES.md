@@ -15,11 +15,12 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 ## Tonight and Films
 
 - **Tonight:** the pinned film, otherwise the unwatched film with a pack that was opened most recently, otherwise an invitation to pick one.
-- **Watchlist order:** films with packs come first, then the rest, each newest added first.
+- **Watchlist order:** unless another order is chosen, films with packs come first, then the rest, each newest added first.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
+- **Other watchlist orders:** newest or oldest added, release year under decades with the newest first, or title.
 - **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
 - **Next on your watchlist:** the first three films on the watchlist, without tonight's.
-- **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month.
+- **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month. It can also be sorted oldest first, or by rating with unrated films last.
 - **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
 - **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a TMDB key and a connection.
 - **Opening one of them:** adds the film to the phone, but not to the watchlist.
