@@ -42,7 +42,7 @@ Shown when no film is chosen for tonight. Up to three films from the watchlist, 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
 - **Order:** the five pillars, every theme, where they split, stories from the set, reading, then notes. Before the film, where they split and the stories are left out.
 - **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
-- **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first; the production designer; the cinematographer; the composer. A missing one is left out.
+- **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer; the cinematographer; the composer. A missing one is left out.
 - **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
 - **Name at the top:** it appears once the large title has scrolled away. Touching it goes back to the top.
 - **Going back:** from a pillar or theme, the film's page is where it was left.
