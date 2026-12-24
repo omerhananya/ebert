@@ -26,7 +26,7 @@ Posters and film details come from TMDB through the same Worker, so nobody needs
 
 It can also read a member's public Letterboxd diary feed. The app does not use that at the moment.
 
-To deploy it, run `npm install` once in `worker/`, sign in with `npx cf auth login`, then run `npm run deploy` there.
+A merge to `main` that touches it deploys it, through `.github/workflows/worker.yml`. That needs one secret, `CLOUDFLARE_API_TOKEN`, in the `cloudflare` environment, which only `main` can use.
 
 ## Packs
 
