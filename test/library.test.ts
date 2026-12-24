@@ -207,10 +207,10 @@ test('what is next: a reason each, never a watched film, and no film twice', () 
   add('Long', 1990, '2026-01-01'); add('Same hand', 1997, '2026-02-01'); add('Short', 2001, '2026-03-01'); add('Newest', 2002, '2026-04-01');
   library.viewings.push({ filmId: seen.id, date: '2026-12-01', rating: null, rewatch: false, review: null, source: 'here' } as never);
   const facts: Record<string, { director?: string; runtime?: number }> = { Seen: { director: 'A' }, 'Same hand': { director: 'A', runtime: 150 }, Short: { runtime: 80 }, Long: { runtime: 200 } };
-  const pick = () => lib.picks(library, none, (f) => facts[f.title] ?? {}).map((p) => [p.film.title, p.why]);
-  assert.deepEqual(pick(), [['Same hand', 'Same director as Seen'], ['Short', 'Shortest'], ['Long', 'Waiting longest']]);
+  const pick = () => lib.picks(library, lib.watchlist(library, none), (f) => facts[f.title] ?? {}).map((f) => f.title);
+  assert.deepEqual(pick(), ['Same hand', 'Short', 'Long']);
   library.watchlist = library.watchlist.slice(0, 1);
-  assert.deepEqual(pick(), [['Long', 'On your watchlist']]);
+  assert.deepEqual(pick(), ['Long']);
   library.watchlist = [];
   assert.deepEqual(pick(), []);
 });
@@ -219,4 +219,28 @@ test('a note jotted during the film survives a backup', () => {
   const library = imported();
   library.notes.push({ id: 'n', filmId: library.films[0].id, text: 'Silence', createdAt: '2026-12-24T20:00:00.000Z', updatedAt: '2026-12-24T20:00:00.000Z', moment: 'during' });
   assert.equal(lib.readBackup(JSON.stringify(lib.makeBackup(library, '2026-12-24'))).library.notes[0].moment, 'during');
+});
+
+test('the evening: his film first, then the suggestions, then the watchlist', () => {
+  const library = lib.emptyLibrary();
+  for (let i = 0; i < 9; i++) {
+    const added = lib.addFilm(library.films, { title: `Film ${i}`, year: 1990 + i });
+    library.watchlist.push({ filmId: added.id, added: `2026-01-0${9 - i}` });
+  }
+  const facts: Record<string, { runtime: number }> = { 'Film 4': { runtime: 80 }, 'Film 5': { runtime: 100 } };
+  const titles = (passed?: Set<string>) => lib.evening(library, none, (f) => facts[f.title] ?? {}, passed).map((f) => f.title.slice(5)).join('');
+  assert.equal(titles(), '4801235'); // the shortest, the one waiting longest, then the top of the list
+  library.pinned = film(library, 'Film 7').id;
+  assert.equal(titles(), '7480123');
+  assert.equal(titles(new Set([film(library, 'Film 4').id])).includes('4'), false);
+  library.watchlist = library.watchlist.slice(4, 6);
+  assert.equal(titles(new Set([film(library, 'Film 4').id])), '754'); // just taken off, so last
+  assert.equal(new Set(titles()).size, titles().length);
+});
+
+test('the shelf: two films change places and nothing else moves', () => {
+  const films = ['a', 'b', 'c', 'd'];
+  assert.deepEqual(lib.swap(films, 2), ['c', 'b', 'a', 'd']);
+  assert.deepEqual(lib.swap(lib.swap(films, 2), 2), films);
+  assert.deepEqual(films, ['a', 'b', 'c', 'd']);
 });

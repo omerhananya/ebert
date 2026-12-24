@@ -1,6 +1,6 @@
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { PLAIN, sceneOf, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { GROUND, PLAIN, sceneOf, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import type { Film } from './library.ts';
 import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
 import { state, useStore, wantLook, wantMeta } from './store.ts';
@@ -39,6 +39,11 @@ export function tint(look: Look): CSSProperties {
   const { dim, rest } = split(look.colours);
   return { '--accent': look.colours[0], '--second': dim === look.colours[0] ? rest[0] : look.colours[1], '--dim': dim } as CSSProperties;
 }
+/** Colours the strip behind the phone's clock, so that it runs on from the top of the page. See #edge in app.css. */
+export const setEdge = (colour: string) => document.documentElement.style.setProperty('--edge', colour);
+export function useEdge(colour = GROUND) {
+  useLayoutEffect(() => { setEdge(colour); return () => setEdge(GROUND); }, [colour]);
+}
 /** One ribbon for each theme, with a bead where someone ties it to a pillar. */
 export function ribbonsOf(pack: Pack, scene: Scene): Ribbon[] {
   const colours = [scene.dim, ...scene.rest];
@@ -73,6 +78,8 @@ export function Poster({ film, size = 342 }: { film: Film; size?: 342 | 780 }) {
 
   return (
     <div class="poster" ref={box}>
+      {/* The small copy is often there already, and stands in until the large one is. */}
+      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" />}
       {path && use
         ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setFailed(use)} />
         : <span class="voice" aria-hidden="true">{film.title}</span>}
@@ -139,18 +146,18 @@ export function Switch({ label, on, onFlip }: { label: string; on: boolean; onFl
 
 /**
  * The way back, at the top of every page under a tab. A ribbon runs in from the edge to an arrow, and to the film's poster once `film` is given
- * and shows. It goes up one level, never merely to the last page seen.
+ * and shows, with `name` beside it. It goes up one level, never merely to the last page seen.
  */
-export function Top({ back, film, here, bar }: { back: string; film?: Film; here?: string; bar?: Ref<HTMLDivElement> }) {
+export function Top({ back, film, name, bar }: { back: string; film?: Film; name?: string; bar?: Ref<HTMLDivElement> }) {
   const { meta } = useStore();
   const poster = film && meta[film.id]?.poster;
   return (
-    <div class={`top${film ? ' on' : ''}${here ? ' over' : ''}`} ref={bar}>
+    <div class={`top${film ? ' on' : ''}`} ref={bar}>
       <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${back}`}>
         <svg viewBox="0 0 11 18" width="11" height="18" aria-hidden="true"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         {poster && <span class="tile"><img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" /></span>}
       </a>
-      {here && <span class="here" data-here>{here}</span>}
+      {name && <span class={name.length > 20 ? 'called long' : 'called'} aria-hidden="true"><span>{name}</span></span>}
     </div>
   );
 }

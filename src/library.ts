@@ -223,27 +223,45 @@ export function watchlist(library: Library, packs: Packs): Film[] {
   return [...listed.filter((f) => packs.has(f.id)), ...unlisted, ...listed.filter((f) => !packs.has(f.id))];
 }
 
-export interface Pick { film: Film; why: string }
+type Details = (film: Film) => { director?: string; runtime?: number | null };
 
-/** Up to three films for a night with nothing chosen, each for one plain reason. A film just turned down waits, unless it is all there is. */
-export function picks(library: Library, packs: Packs, details: (film: Film) => { director?: string; runtime?: number | null }, passed: ReadonlySet<string> = new Set()): Pick[] {
-  const all = watchlist(library, packs), others = all.filter((f) => !passed.has(f.id)), left = others.length ? others : all, chosen: Pick[] = [];
-  const take = (film: Film | undefined, why: string) => {
+/** Up to three films to suggest from `left`, each for one plain reason. */
+export function picks(library: Library, left: Film[], details: Details): Film[] {
+  left = [...left];
+  const chosen: Film[] = [];
+  const take = (film: Film | undefined) => {
     if (!film || chosen.length === 3) return;
-    chosen.push({ film, why });
+    chosen.push(film);
     left.splice(left.indexOf(film), 1);
   };
   const last = watchedLatest(library).find((w) => w.date)?.film;
   const director = last && details(last).director;
   const same = director && left.find((f) => details(f).director === director);
-  if (same) take(same, `Same director as ${last!.title}`);
-  else if (last?.year) take(left.find((f) => f.year === last.year), `Same year as ${last.title}`);
+  if (same) take(same);
+  else if (last?.year) take(left.find((f) => f.year === last.year));
   const short = left.filter((f) => details(f).runtime).sort((a, b) => details(a).runtime! - details(b).runtime!);
-  if (short.length > 1) take(short[0], 'Shortest');
+  if (short.length > 1) take(short[0]);
   const oldest = [...library.watchlist].sort((a, b) => a.added.localeCompare(b.added)).map((w) => left.find((f) => f.id === w.filmId)).filter((f) => !!f);
-  if (oldest.length > 1) take(oldest[0], 'Waiting longest');
-  while (left.length && chosen.length < 3) take(left[0], packs.has(left[0].id) ? 'Pack ready' : 'On your watchlist');
+  if (oldest.length > 1) take(oldest[0]);
+  while (left.length && chosen.length < 3) take(left[0]);
   return chosen;
+}
+
+/** How many films Tonight holds: one large, the others on the shelf. */
+export const TONIGHT = 7;
+
+/** The films on Tonight, the large one first: the film he chose, the suggestions, then the watchlist. A film just taken off tonight goes last. */
+export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set()): Film[] {
+  const chosen = tonight(library), all = watchlist(library, packs).filter((f) => f !== chosen);
+  const left = all.filter((f) => !passed.has(f.id));
+  return [...new Set([...(chosen ? [chosen] : []), ...picks(library, left, details), ...left, ...all])].slice(0, TONIGHT);
+}
+
+/** The large film and the one at `place` on the shelf change places. Nothing else moves. */
+export function swap<T>(films: T[], place: number): T[] {
+  const next = [...films];
+  [next[0], next[place]] = [next[place], next[0]];
+  return next;
 }
 
 export interface Shelf { name: string; films: Film[] }

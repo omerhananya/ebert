@@ -7,7 +7,7 @@ import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, setEdge, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -124,20 +124,22 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
 
 /** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
 function Leave({ film }: { film: Film }) {
-  const bar = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null), { top } = useLook(film);
   useLayoutEffect(() => {
     const follow = () => {
       const large = document.querySelector('.opening h1'), here = bar.current;
       if (!large || !here) return; // on the way to another page
       here.classList.toggle('still', !moving());
-      here.classList.toggle('on', large.getBoundingClientRect().top < here.offsetHeight);
+      const on = large.getBoundingClientRect().top < here.offsetHeight;
+      here.classList.toggle('on', on);
+      setEdge(on || !top ? GROUND : top);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
     addEventListener('resize', follow);
-    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
-  }, [film.id]);
-  return <Top back={wayUp() ? 'Films' : 'Tonight'} film={film} bar={bar} />;
+    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); setEdge(GROUND); };
+  }, [film.id, top]);
+  return <Top back={wayUp() ? 'Films' : 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {

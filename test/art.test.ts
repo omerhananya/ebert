@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { isPale, contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { topOf, isPale, contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -96,4 +96,10 @@ test('a poster is pale by its lower part, not by a white title at the top or the
   const poster = (light: (row: number) => boolean) => Array.from({ length: 20 }, (_, y) => Array.from({ length: 4 }, () => (light(y) ? [240, 240, 240] : [20, 20, 20])));
   assert.equal(isPale(poster((y) => y >= 8 && y < 17)), true);
   assert.equal(isPale(poster((y) => y < 8 || y >= 17)), false);
+});
+
+test('top edge: the middle colour of the first rows, whatever a few bright letters do', () => {
+  const row = (c: number[]) => Array.from({ length: 10 }, () => c);
+  const mixed = [...Array.from({ length: 7 }, () => [200, 30, 30]), [255, 255, 255], [255, 255, 255], [255, 255, 255]];
+  assert.equal(topOf([row([200, 30, 30]), mixed, row([200, 30, 30]), row([0, 0, 0])]), '#c81e1e');
 });

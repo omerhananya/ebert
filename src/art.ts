@@ -35,6 +35,8 @@ export interface Look {
   hills: number[][];
   /** Whether the lower part, which sinks into the page, is light. Missing on looks saved before this was read. */
   pale?: boolean;
+  /** The colour along its top edge, which the strip behind the clock takes. Missing on looks saved before this was read. */
+  top?: string;
 }
 
 /** Whether the lower part of a poster is light: its rows from two fifths down to just above the foot, on average. */
@@ -43,6 +45,9 @@ export function isPale(rows: number[][][]): boolean {
   return part.reduce((sum, [r, g, b]) => sum + 0.2126 * r + 0.7152 * g + 0.0722 * b, 0) / part.length > PALE;
 }
 const PALE = 128; // of 255
+
+/** The middle one of the colours along a poster's top edge, from dark to light. */
+export const topOf = (rows: number[][][]): string => hex([...rows.slice(0, 3).flat()].sort((a, b) => light(a) - light(b))[Math.floor(rows[0].length * 1.5)]);
 
 /** The three strongest colours in a list of pixels, far enough apart to tell from each other. */
 export function palette(pixels: RGB[]): string[] {
@@ -203,8 +208,8 @@ function shot(g: Pen, s: Scene, n: number, x: number, y: number, w: number, h: n
 /** Every pillar's picture is drawn on a sheet of this size and then scaled. */
 export const SHEET = { width: 240, height: 380 };
 
-const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number) => void> = {
-  story(g, s, t) {
+const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => void> = {
+  story(g, s, t, near) {
     const [sharp, flow, bounce] = s.line, folds = s.runtime / 20, last = 420, points: number[][] = [];
     for (let i = 0; i <= last; i++) {
       const u = i / last, a = u * folds * Math.PI + 0.4, reach = 62 + 30 * sin(u * 5 + s.runtime);
@@ -215,13 +220,14 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number) => void> = {
       for (let i = from; i <= to; i++) g.lineTo(points[i][0], points[i][1]);
       g.strokeStyle = colour; g.lineWidth = 9; g.stroke();
     };
-    g.globalAlpha = 0.45; line(0, last, s.dim); g.globalAlpha = 1;
+    if (!near) { g.globalAlpha = 0.45; line(0, last, s.dim); g.globalAlpha = 1; }
     const k = floor((t * 26) % (last + 90));
     line(max(0, min(last, k - 90)), min(last, k), s.colours[0]);
   },
-  acting(g, s, t) {
+  acting(g, s, t, near) {
     const [sharp, flow, bounce] = s.line;
     for (let k = 0; k < 13; k++) {
+      if (near && k % 4) continue;
       const r = (9 + k * 7.6) * (1 + 0.05 * sin(t * 0.9 - k * 0.32));
       g.beginPath();
       for (let i = 0; i <= 240; i++) {
@@ -233,7 +239,8 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number) => void> = {
       g.strokeStyle = s.colours[k % 4 ? 1 : 0]; g.lineWidth = k % 4 ? 1.4 : 3; g.stroke();
     }
   },
-  staging(g, s, t) {
+  staging(g, s, t, near) {
+    if (near) return; // its hills are solid, and would hide the name
     const path = (t * 0.018 + 0.3) % 1;
     g.fillStyle = s.colours[0]; g.beginPath(); g.arc(20 + path * 200, 210 - sin(path * Math.PI) * 24, 21, 0, TAU); g.fill();
     s.hills.forEach((row, k) => {
@@ -246,7 +253,8 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number) => void> = {
     });
     g.globalAlpha = 1;
   },
-  camera(g, s, t) {
+  camera(g, s, t, near) {
+    if (near) return;
     const { width: W, height: H } = SHEET, w = W * 0.94, h = w / s.frame, step = h + 12;
     const every = s.shot ?? 16, at = t / every, n = floor(at), f = at - n;
     // A cut is a two-second slide at the end of each shot. With no published count, the strip glides instead.
@@ -260,10 +268,11 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number) => void> = {
       g.fillRect((W - w) / 2 - 1, y - 1, w + 2, h + 2); g.globalAlpha = 1;
     }
   },
-  sound(g, s, t) {
+  sound(g, s, t, near) {
     const [sharp, flow, bounce] = s.line, count = 30, told = s.sound.size > 0;
     const level = s.sound.has('build') ? 0.45 + 0.55 * (0.5 - 0.5 * cos((t * TAU) / 16)) : 0.85 + 0.15 * sin(t * 0.5);
     for (let i = 0; i < count; i++) {
+      if (near && i % 6) continue;
       const on = s.music === null || (i * 7) % count < count * s.music, a = i * 0.45 + t * 0.9;
       g.beginPath();
       for (let x = 0; x <= 240; x += 2) {
@@ -282,11 +291,12 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number) => void> = {
   },
 };
 
-export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number) {
+/** `near` draws only the lines that pass in front of the pillar's name. */
+export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number, near = false) {
   g.lineJoin = s.line[0] > 0.5 ? 'miter' : 'round';
   g.lineCap = s.line[0] > 0.5 ? 'butt' : 'round';
-  DRAWINGS[pillar](g, s, t);
-  grain(g, SHEET.width, SHEET.height, t);
+  DRAWINGS[pillar](g, s, t, near);
+  if (!near) grain(g, SHEET.width, SHEET.height, t);
 }
 
 export type Bead = 'none' | 'open' | 'waiting';

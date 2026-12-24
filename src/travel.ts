@@ -20,8 +20,13 @@ function pair(showing: string, other: string): HTMLElement[] {
 let swiped = false;
 addEventListener('popstate', (e) => { swiped = (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition ?? false; });
 
+let gliding = false;
+/** Moves without a journey between the two pages, for a finger that is still sliding. The new page only comes up softly. */
+export function glide(move: () => void) { gliding = true; move(); gliding = false; }
+
 /** Runs `change`, which draws the new page. Without motion, or after a swipe the phone already animated, it just happens. */
 export function travel(from: string, to: string, change: () => void) {
+  if (gliding) { change(); if (moving()) document.querySelector('main')?.animate({ opacity: [0.15, 1] }, { duration: 260, easing: 'ease-out' }); return; }
   if (!document.startViewTransition || !moving() || swiped || document.hidden) { swiped = false; change(); return; }
   let named = pair(from, to);
   const clear = () => { for (const el of named) el.style.viewTransitionName = ''; };
