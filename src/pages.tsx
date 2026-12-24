@@ -2,24 +2,25 @@
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, type Scene } from './art.ts';
-import type { Film } from './library.ts';
+import { hasNotes, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
+import { useStore } from './store.ts';
 
 /** Every page after the weave, in reading order. */
-export function trail(pack: Pack, watched: boolean): { name: string; page: string }[] {
+export function trail(pack: Pack, watched: boolean, notes: boolean): { name: string; page: string }[] {
   return [
     ...PILLARS.map((p) => ({ name: pillarName(p), page: p as string })),
     ...pack.themes.map((t, i) => ({ name: t.name, page: `theme-${i + 1}` })),
-    ...(watched ? [{ name: 'Where they split', page: 'split' }, { name: 'Stories', page: 'stories' }] : []),
+    ...(watched ? [{ name: 'Where they split', page: 'split' }, { name: 'Anecdotes', page: 'stories' }] : []),
     { name: 'Reading', page: 'reading' },
-    { name: 'Your notes', page: 'notes' },
+    ...(notes ? [{ name: 'Your notes', page: 'notes' }] : []),
   ];
 }
 
 export function Steps({ film, pack, watched, page }: { film: Film; pack: Pack; watched: boolean; page: string }) {
-  const pages = trail(pack, watched), at = pages.findIndex((p) => p.page === page);
+  const pages = trail(pack, watched, hasNotes(useStore().library, film)), at = pages.findIndex((p) => p.page === page);
   const before = pages[at - 1], after = pages[at + 1];
   return (
     <nav class="steps label" aria-label="Pages">
@@ -195,7 +196,7 @@ export function Split({ film, pack, scene, watched }: PageProps) {
 const TURN = 460; // ms
 
 const Arrow = ({ back }: { back?: boolean }) => (
-  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={back ? 'M14.5 5l-7 7 7 7' : 'M9.5 5l7 7-7 7'} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d={back ? 'M45 12H4M13 3l-9 9 9 9' : 'M3 12h41M35 3l9 9-9 9'} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
 );
 
 /** Stories on cards. A card turns over under the finger, and the next story is on its back. */
@@ -258,10 +259,10 @@ export function Stories({ film, pack, watched }: PageProps) {
     onClick: (e: MouseEvent) => { if (many && !turn.current.moved && !turn.current.now && !(e.target as HTMLElement).closest('a')) settle(1); },
   };
   return (
-    <Plain title="Stories from the set" page="stories" {...{ film, pack, watched }}>
+    <Plain title="Anecdotes" page="stories" {...{ film, pack, watched }}>
       <div class="stack-of" {...drag}>
         {stories.map((story, i) => (
-          <article key={i} ref={(el) => { cards.current[i] = el; }} aria-hidden={i !== at} class={i % 2 ? 'warm' : undefined}>
+          <article key={i} ref={(el) => { cards.current[i] = el; }} aria-hidden={i !== at}>
             <p class={story.text.length > 110 ? 'story long' : 'story'}>{story.text}</p><By pack={pack} item={story} />
           </article>
         ))}

@@ -91,17 +91,11 @@ test('watched and rating', () => {
   assert.equal(lib.isWatched(library, film(library, 'Good Time')), true);
 });
 
-test('tonight: the pin, then the last opened unwatched film with a pack, then nothing', () => {
-  const { library, packs } = lib.mergePacks(imported(), [pack]);
-  const fixture = film(library, 'Fixture Film');
-  assert.equal(lib.tonight(library, packs), undefined);
-  library.opened = { [film(library, 'Eraserhead').id]: '2026-12-25', [fixture.id]: '2026-12-24' };
-  assert.equal(lib.tonight(library, packs), fixture);
+test('tonight: only the film he chose', () => {
+  const library = imported();
+  assert.equal(lib.tonight(library), undefined);
   library.pinned = film(library, 'Good Time').id;
-  assert.equal(lib.tonight(library, packs)?.title, 'Good Time');
-  library.pinned = null;
-  fixture.markedWatched = '2026-12-24';
-  assert.equal(lib.tonight(library, packs), undefined);
+  assert.equal(lib.tonight(library)?.title, 'Good Time');
 });
 
 test('watchlist: packs first, then newest added, dropping films watched since', () => {

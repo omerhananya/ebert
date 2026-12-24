@@ -25,6 +25,7 @@ export const state = {
   /** When the diary last brought something new. */
   /** Whether the pictures move. Null leaves it to the phone's own setting. */
   motion: null as boolean | null,
+  passed: new Set<string>(),
   looks: {} as Record<string, Look>,
   problem: null as string | null,
 };
@@ -145,6 +146,12 @@ const tried = new Set<string>();
 const queue: Film[] = [];
 let working = 0;
 
+/** Takes a film off tonight. It is not offered again until the app is reopened. */
+export function passOver(film: Film) {
+  state.passed.add(film.id);
+  return edit((l) => { l.pinned = null; });
+}
+
 export function wantMeta(film: Film) {
   if ((state.meta[film.id] && !isStale(state.meta[film.id])) || tried.has(film.id) || !navigator.onLine) return;
   tried.add(film.id);
@@ -156,13 +163,13 @@ async function work() {
   working++;
   for (let film = queue.shift(); film; film = queue.shift()) {
     try {
-      const meta = await fetchMeta(film);
+      const meta = await fetchMeta(film, state.packs.has(film.id));
       if (!meta) continue;
       state.meta = { ...state.meta, [film.id]: { ...meta, at: new Date().toISOString() } };
       changed();
       await keep({ meta: state.meta });
       const { id } = film;
-      if (state.library.films.some((f) => f.id === id && !f.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
+      if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
         await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
     } catch { tried.delete(film.id); }
   }

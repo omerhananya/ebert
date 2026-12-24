@@ -8,11 +8,13 @@ export interface Meta {
   runtime: number | null;
   genres: string[];
   crew: { name: string; job: string }[];
-  /** The three billed first. Missing on details saved before Ebert asked for it. */
+  /** The three billed first. */
   cast?: string[];
-  /** The film's page on each site, or null when none is known. Missing on older details too. */
+  /** The film's page on each site, or null when none is known. */
   imdb?: string | null;
   tomatoes?: string | null;
+  /** Which version of these details this is. */
+  shape?: number;
   /** The day it was asked for. */
   at?: string;
 }
@@ -30,15 +32,24 @@ async function get(query: Record<string, string>): Promise<any> {
 
 export const searchFilms = async (text: string): Promise<Found[]> => (await get({ search: text })).films;
 
-export const fetchMeta = async (film: FilmRef): Promise<Meta | null> =>
-  (await get(film.tmdbId ? { id: String(film.tmdbId) } : { title: film.title, ...(film.year && { year: String(film.year) }) })).film;
+/** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
+const SHAPE = 1;
+
+/** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
+export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
+  const byTitle = { title: film.title, ...(film.year && { year: String(film.year) }) };
+  const guessed = !sure && !!(film.filmLink ?? film.shortLink) && film.year !== null;
+  let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
+  if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
+  return found && { ...found, shape: SHAPE };
+}
 
 export const posterUrl = (path: string, width: 154 | 342 | 780) => `${API}/posters/w${width}${path}`;
 
 const MONTHS_KEPT = 5;
-/** TMDB asks that nothing be kept longer than six months, and older versions of the app saved no genres. */
+/** TMDB asks that nothing be kept longer than six months. */
 export function isStale(meta: Meta, now = new Date()): boolean {
   const oldest = new Date(now);
   oldest.setMonth(oldest.getMonth() - MONTHS_KEPT);
-  return !meta.at || !meta.genres || !meta.cast || meta.tomatoes === undefined || new Date(meta.at) < oldest;
+  return !meta.at || meta.shape !== SHAPE || new Date(meta.at) < oldest;
 }

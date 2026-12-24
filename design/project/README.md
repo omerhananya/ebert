@@ -41,7 +41,8 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 ## Space and shape
 
 - Use `space-4` for the screen gutter.
-- Buttons are pills, fields use `radius-card`, and posters use `radius-poster`.
+- A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
 - Every target is at least 44px. The two tabs stay in place.
-- Use words instead of icons. Settings is the one exception, beside the title on Tonight.
+- Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, and the tab that is not open.
+- The bar at the bottom takes the colour of the film on screen.
 - Nothing covers a poster. Tonight and every film's page show it across the top, with the text below.

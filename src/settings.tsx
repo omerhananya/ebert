@@ -40,7 +40,7 @@ export function Settings() {
   const film = usePictured();
   return (
     <div class="plain" style={tint(useLook(film))}>
-      <Top back="Tonight" to="#/" />
+      <Top back="Films" to="#/films" />
       <h1 class="display">Settings</h1>
       <div class="settings">
         <section>
@@ -60,7 +60,7 @@ export function Settings() {
 /** The film the explanations are drawn from: tonight's if it has a pack, otherwise the first that does. */
 function usePictured(): Film | undefined {
   const { library, packs } = useStore();
-  const film = tonight(library, packs);
+  const film = tonight(library);
   return film && packs.has(film.id) ? film : library.films.find((f) => packs.has(f.id));
 }
 
@@ -156,13 +156,10 @@ function Details() {
 }
 
 function Keep() {
-  const { library } = useStore();
-  return <Item title="Back up and restore"><BackUp last={library.lastBackup} /><Restore /></Item>;
-}
-
-function BackUp({ last }: { last: string | null }) {
+  const { library: { lastBackup: last } } = useStore();
+  const [backup, setBackup] = useState<Backup | null>(null);
   const [said, setSaid] = useState('');
-  const run = async () => {
+  const save = async () => {
     const now = new Date().toISOString();
     const text = JSON.stringify(makeBackup({ ...state.library, lastBackup: now }, now));
     const file = new File([text], `ebert-backup-${today()}.json`, { type: 'application/json' });
@@ -181,36 +178,29 @@ function BackUp({ last }: { last: string | null }) {
       setSaid((error as Error).name === 'AbortError' ? '' : 'The backup could not be shared. Nothing was changed.');
     }
   };
-  return (
-    <div class="stack">
-      <p class="body soft">Saves your notes, history and watchlist as one file.{last && ` Last done ${day(last)}.`}</p>
-      <div class="row"><button class="btn label" onClick={run}>Back up</button></div>
-      <Said text={said} />
-    </div>
-  );
-}
-
-function Restore() {
-  const [backup, setBackup] = useState<Backup | null>(null);
-  const [said, setSaid] = useState('');
   const choose = async (file: File) => {
     setBackup(null);
     try { setBackup(readBackup(await file.text())); setSaid(''); } catch (error) { setSaid(words(error)); }
   };
-  const run = async () => {
+  const restore = async () => {
     const done = await setLibrary(backup!.library);
     setBackup(null);
     setSaid(done ? 'Restored.' : '');
   };
   return (
-    <div class="stack">
+    <Item title="Back up and restore">
       {backup ? (
         <>
           <p class="body">This replaces the notes, history and watchlist on this phone with the backup from {day(backup.savedAt)}.</p>
-          <div class="row"><button class="btn label" onClick={run}>Replace with backup</button><button class="btn quiet label" onClick={() => setBackup(null)}>Cancel</button></div>
+          <div class="row"><button class="btn label" onClick={restore}>Replace</button><button class="btn quiet label" onClick={() => setBackup(null)}>Cancel</button></div>
         </>
-      ) : <div class="row"><FilePick label="Choose backup" accept=".json,application/json" onFile={choose} /></div>}
+      ) : (
+        <>
+          <p class="body soft">Saves your notes, history and watchlist as one file.{last && ` Last done ${day(last)}.`}</p>
+          <div class="row"><button class="btn label" onClick={save}>Back up</button><FilePick label="Restore" accept=".json,application/json" onFile={choose} /></div>
+        </>
+      )}
       <Said text={said} />
-    </div>
+    </Item>
   );
 }

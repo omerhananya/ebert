@@ -15,9 +15,10 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Tonight and Films
 
-- **Tonight:** the pinned film, otherwise the unwatched film with a pack that was opened most recently, otherwise What's next.
+- **Tonight:** the film he chose, otherwise What's next. A film taken off tonight is not offered there again until the app is reopened, unless it is the only one.
 - **Watchlist order:** unless another order is chosen, films with packs come first, then the rest, each newest added first.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
+- **Choosing an order:** a finger can slide over the choices, or straight from the button into them, and lifting it chooses.
 - **Other watchlist orders:** newest or oldest added, release year under decades with the newest first, or title.
 - **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
 - **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month. It can also be sorted oldest first, or by rating with unrated films last.
@@ -40,13 +41,14 @@ Shown when no film is chosen for tonight. Up to three films from the watchlist, 
 ## Film page
 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
-- **Order:** the five pillars, every theme, where they split, stories from the set, reading, then notes. Before the film, where they split and the stories are left out.
+- **Order:** the five pillars, every theme, where they split, anecdotes, reading, then notes. Before the film, where they split and the anecdotes are left out, and so are notes unless he has written one.
 - **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
-- **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer; the cinematographer; the composer. A missing one is left out.
+- **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer, or else the art director or set decorator; the cinematographer; the composer, or else the sound designer, sound editor or sound mixer. A missing one is left out.
 - **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
-- **Name at the top:** it appears once the large title has scrolled away. Touching it goes back to the top.
-- **Stories:** cards. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes.
+- **Name at the top:** it slides down once the large title has scrolled away. Touching it goes back to the top.
+- **Anecdotes:** cards, always black on paper white. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
+- **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
 - **Going back:** from a pillar or theme, the film's page is where it was left.
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
 - **Notes:** each says whether it was jotted during the film.
@@ -65,13 +67,13 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
 - **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
-- **Zoom:** the page only scrolls. Pinch, double tap and sideways stretch are off, and touching a text box does not zoom in.
+- **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.
 - **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
 ## Contacting others
 
-- **Packs:** checked when the app opens, comes back to the front or is pulled down.
+- **Packs:** checked when the app opens or comes back to the front.
 - **Rotten Tomatoes and IMDb:** never contacted. TMDB gives the IMDb page, and Wikidata gives the Rotten Tomatoes page. The Worker asks both and sends Wikidata only the film's number there.
 - **Letterboxd:** the app does not contact it. Films come in only from an export the person chooses.
 - **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode, on the two questions after it, or while typing.
