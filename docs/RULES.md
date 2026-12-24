@@ -20,6 +20,8 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
 - **Recently watched:** the ten latest viewings by date watched.
 - **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
+- **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a TMDB key and a connection.
+- **Opening one of them:** adds the film to the phone, but not to the watchlist, which always comes from Letterboxd.
 
 ## Film page
 

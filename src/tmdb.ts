@@ -33,6 +33,18 @@ export function pickResult(results: { id: number; title: string; original_title?
     (film.year === null || r.release_date?.slice(0, 4) === String(film.year)))?.id ?? null;
 }
 
+export interface Found extends FilmRef {
+  tmdbId: number;
+  poster: string | null;
+}
+
+/** TMDB's search results as films, in TMDB's order. */
+export const toFound = (results: { id: number; title: string; release_date?: string; poster_path?: string | null }[]): Found[] =>
+  results.map((r) => ({ title: r.title, year: Number(r.release_date?.slice(0, 4)) || null, tmdbId: r.id, poster: r.poster_path ?? null }));
+
+export const searchFilms = async (text: string, key: string): Promise<Found[]> =>
+  toFound((await get('search/movie', key, { query: text })).results ?? []);
+
 export async function fetchMeta(film: FilmRef, key: string): Promise<Meta | null> {
   let id = film.tmdbId ?? null;
   if (!id) {
