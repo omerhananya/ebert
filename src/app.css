@@ -35,7 +35,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* The way back stays at the top. Its own shade keeps it readable over whatever moves behind it. */
 .top { position: fixed; z-index: 2; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; justify-content: space-between; gap: var(--space-4); height: calc(var(--top) + 92px); padding: calc(var(--top) + 12px) var(--space-4) 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--ground) 85%, transparent), color-mix(in srgb, var(--ground) 72%, transparent) 50%, transparent); pointer-events: none; }
-.plain .top { height: calc(var(--top) + 66px); }
+.plain .top { height: calc(var(--top) + 66px); background: linear-gradient(to bottom, var(--ground) calc(100% - 14px), transparent); }
 .top > * { display: flex; align-items: center; height: 48px; pointer-events: auto; }
 .top a { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .top .hot { color: var(--ink); }
