@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { load, save } from './db.ts';
-import { fetchFeed, type FeedEntry } from './feed.ts';
+import { API, fetchFeed, type FeedEntry } from './feed.ts';
 import { emptyLibrary, mergeFeed, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
 import { BadKey, fetchMeta, type Meta } from './tmdb.ts';
@@ -17,6 +17,8 @@ export const state = {
   tmdbKey: '',
   /** Whose public Letterboxd diary this phone follows. */
   member: '',
+  /** Films asked for from this phone, and where the request is. */
+  requested: {} as Record<string, string>,
   /** When the diary last brought something new. */
   feedChangedAt: null as string | null,
   problem: null as string | null,
@@ -70,11 +72,12 @@ export function setKey(key: string): Promise<boolean> {
 }
 
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'member', 'feedChangedAt']);
+  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'member', 'requested', 'feedChangedAt']);
   state.packFiles = saved.packFiles ?? [];
   state.meta = saved.meta ?? {};
   state.tmdbKey = saved.tmdbKey ?? '';
   state.member = saved.member ?? '';
+  state.requested = saved.requested ?? {};
   state.feedChangedAt = saved.feedChangedAt ?? null;
   const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
@@ -121,6 +124,18 @@ export function unfollow(): Promise<boolean> {
   Object.assign(state, { member: '', feedChangedAt: null });
   changed();
   return keep({ member: '', feedChangedAt: null });
+}
+
+export async function requestPack(film: Film, link: string, member: string | null): Promise<void> {
+  const response = await fetch(`${API}/requests`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ title: film.title, year: film.year, link, tmdbId: film.tmdbId, member }),
+  });
+  const answer = await response.json().catch(() => null);
+  if (!response.ok || !answer?.url) throw new Error(answer?.error ?? 'The request could not be sent. Try again later.');
+  state.requested = { ...state.requested, [film.id]: answer.url };
+  changed();
+  await keep({ requested: state.requested });
 }
 
 async function refreshPacks() {
