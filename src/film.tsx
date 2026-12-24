@@ -9,6 +9,7 @@ import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, openTop, Outside, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
+import { PosterPage } from './poster.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
 import { wayUp } from './way.ts';
@@ -23,6 +24,10 @@ const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letter
 export const markWatched = (film: Film, date: string | null) => edit((l) => { l.films.find((f) => f.id === film.id)!.markedWatched = date; });
 
 export function FilmPage({ film, page }: { film: Film; page: string }) {
+  return page === 'poster' ? <PosterPage film={film} /> : <Pages film={film} page={page} />;
+}
+
+function Pages({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
   const pack = packs.get(film.id);
   const look = useLook(film);
@@ -170,6 +175,7 @@ function Actions({ film }: { film: Film }) {
       )}
       <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, watched ? null : today())}
         detail={[lastSeen && day(lastSeen), rating !== null && `${rating}/5`].filter(Boolean).join(', ')}>Watched</Toggle>
+      {meta[film.id]?.poster && <a class="own-bead" href={filmPath(film, 'poster')}><span class="big">Another poster</span><span class="frame" /></a>}
       <nav class="sites" aria-label="This film elsewhere">
         {sites(film, meta[film.id]).map(([name, href, mark]) => (
           <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open in ${name}`} dangerouslySetInnerHTML={{ __html: mark }} />

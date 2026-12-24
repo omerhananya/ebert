@@ -25,9 +25,20 @@ canvas { display: block; width: 100%; height: 100%; }
 #edge { position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 12px; background-color: var(--ground); -webkit-background-clip: text; background-clip: text; }
 .to-the-top #edge { display: none; }
 
+:root {
+  --bar: 52px;
+  /* The names stand a little into the strip the phone keeps for its own line at the foot, well clear of the line itself. */
+  --base: max(0px, env(safe-area-inset-bottom) - 12px);
+}
+/* An iPhone opens an app from the Home Screen as if the screen ended a clock's height too early, and leaves that much empty under the bar.
+   It takes the whole screen once the page asks for all of it. In a browser tab this height would reach under the toolbar. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html, body { height: 100vh; }
+}
+
 .screen {
   --top: env(safe-area-inset-top);
-  --foot: calc(env(safe-area-inset-bottom) + 64px);
+  --foot: calc(var(--base) + var(--bar));
   position: relative;
   max-width: 560px;
   min-height: 100dvh;
@@ -36,12 +47,13 @@ canvas { display: block; width: 100%; height: 100%; }
   outline: none;
   overflow-wrap: break-word;
 }
-.tabs { --accent: var(--accent-soft); z-index: 5; padding-bottom: env(safe-area-inset-bottom); }
+.tabs { --accent: var(--accent-soft); z-index: 5; padding-bottom: var(--base); }
+.tabs a { min-height: var(--bar); }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
 .rail { position: relative; display: flex; justify-content: center; width: 100%; max-width: 560px; }
-.rail::before { content: ""; position: absolute; left: 0; right: 0; top: 29px; height: 6px; background: var(--accent); }
+.rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar) / 2 - 3px); height: 6px; background: var(--accent); }
 .rail { touch-action: none; }
-.tabs .rail a { position: relative; flex: 0 1 auto; min-width: 48px; height: 64px; color: var(--ink); }
+.tabs .rail a { position: relative; flex: 0 1 auto; min-width: 48px; height: var(--bar); color: var(--ink); }
 .stop { flex: none; box-sizing: border-box; width: 20px; height: 20px; border: 3px solid var(--accent); border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); transition: opacity .2s; }
 .rail .name { max-width: 0; overflow: hidden; background: var(--ground); font: 400 1.5rem/1.3 var(--font-voice); white-space: nowrap; text-overflow: ellipsis; opacity: 0; transition: max-width .42s cubic-bezier(.22, .8, .25, 1), padding .42s, opacity .3s; }
 .rail [aria-current] .name { max-width: 230px; padding: 0 12px; opacity: 1; }
@@ -116,6 +128,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .own-bead > span:first-child > span { display: block; }
 .big { font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
 .own-bead::before { content: ""; position: absolute; top: 0; bottom: 0; right: 8px; width: 7px; background: var(--accent); }
+.own-bead .frame { position: relative; width: 24px; height: 34px; box-sizing: border-box; border: 3px solid var(--accent); border-radius: 4px; background: var(--ground); }
+a.own-bead { text-decoration: none; }
 .own-bead:first-child::before { background: linear-gradient(transparent, var(--accent) 60%); }
 .own-bead:nth-last-child(2)::before { background: linear-gradient(var(--accent) 40%, transparent); }
 .bead { position: relative; flex: none; width: 22px; height: 22px; border: 3px solid var(--accent); border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }

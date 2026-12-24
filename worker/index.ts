@@ -3,7 +3,7 @@
 import type { Feed } from '../src/feed.ts';
 import { BadRequest, requestPack } from './github.ts';
 import { parseFeed } from './parse-feed.ts';
-import { details, search } from './tmdb.ts';
+import { details, search, unlettered } from './tmdb.ts';
 
 interface Limit { limit(options: { key: string }): Promise<{ success: boolean }> }
 export interface Env { LIMIT: Limit; REQUESTS: Limit; FILMS: Limit; GITHUB_APP_KEY: string; TMDB_KEY: string }
@@ -49,9 +49,9 @@ async function films(request: Request, env: Env, context: Context, cache: Pick<C
   if (request.method !== 'GET') return refuse(405, 'Only GET works here.');
   const url = new URL(request.url);
   const poster = /^\/posters\/(w154|w342|w780)\/(\w{10,60}\.(?:jpg|png))$/.exec(url.pathname);
-  const [text, title, id, year] = ['search', 'title', 'id', 'year'].map((name) => url.searchParams.get(name)?.trim() ?? '');
-  const asked: Record<string, string> = poster ? {} : text ? { search: text.toLowerCase() } : id ? { id } : { title, year };
-  if (!poster && (url.pathname !== '/films' || (text || title || id).length > 200 || !(text || title || /^[1-9]\d{0,8}$/.test(id)) || !/^(\d{4})?$/.test(year))) return refuse(404, 'Nothing here.');
+  const [text, title, id, year, posters] = ['search', 'title', 'id', 'year', 'posters'].map((name) => url.searchParams.get(name)?.trim() ?? '');
+  const asked: Record<string, string> = poster ? {} : text ? { search: text.toLowerCase() } : id ? { id } : posters ? { posters } : { title, year };
+  if (!poster && (url.pathname !== '/films' || (text || title || id).length > 200 || !(text || title || /^[1-9]\d{0,8}$/.test(id || posters)) || !/^(\d{4})?$/.test(year))) return refuse(404, 'Nothing here.');
 
   // Only what was understood goes into the key, so extra words in a link cannot get past the saved copy.
   const key = new URL(poster ? url.pathname : `/films?${new URLSearchParams({ ...asked, shape: SHAPE })}`, request.url).href;
@@ -69,7 +69,7 @@ async function films(request: Request, env: Env, context: Context, cache: Pick<C
       // The phone reads the date to know when its own copy is too old.
       response = new Response(image.body, { headers: { ...headers, 'content-type': image.headers.get('content-type')!, 'cache-control': `public, max-age=${POSTER_KEPT}`, date: new Date().toUTCString(), 'access-control-expose-headers': 'date' } });
     } else {
-      const answer = text ? { films: await search(text, env.TMDB_KEY, get) } : { film: await details({ title, year: Number(year) || null, tmdbId: Number(id) || null }, env.TMDB_KEY, get) };
+      const answer = asked.search ? { films: await search(text, env.TMDB_KEY, get) } : asked.posters ? { posters: await unlettered(Number(posters), env.TMDB_KEY, get) } : { film: await details({ title, year: Number(year) || null, tmdbId: Number(id) || null }, env.TMDB_KEY, get) };
       response = Response.json(answer, { headers: { ...headers, 'cache-control': `public, max-age=${24 * HOUR}` } });
     }
   } catch (error) {

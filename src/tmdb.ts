@@ -32,6 +32,9 @@ async function get(query: Record<string, string>): Promise<any> {
 
 export const searchFilms = async (text: string): Promise<Found[]> => (await get({ search: text })).films;
 
+/** A film's other posters: those TMDB marks as having no lettering, since the page already writes the name. */
+export const otherPosters = async (id: number): Promise<string[]> => (await get({ posters: String(id) })).posters;
+
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
 const SHAPE = 1;
 

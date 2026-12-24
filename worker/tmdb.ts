@@ -1,5 +1,5 @@
 // Asks TMDB with the owner's key, which never leaves the Worker.
-import { plain, type FilmRef } from '../src/library.ts';
+import { plain, POSTER, type FilmRef } from '../src/library.ts';
 import type { Found, Meta } from '../src/tmdb.ts';
 
 const JOBS = [
@@ -42,6 +42,14 @@ async function ask(path: string, key: string, get: typeof fetch, query: Record<s
 
 export const search = async (text: string, key: string, get: typeof fetch): Promise<Found[]> =>
   toFound((await ask('search/movie', key, get, { query: text }))?.results ?? []);
+
+/** Posters TMDB marks as having no language, which are those without lettering. Its own order, upright and sharp enough only. */
+export async function unlettered(id: number, key: string, get: typeof fetch): Promise<string[]> {
+  const { posters = [] } = (await ask(`movie/${id}/images`, key, get, { include_image_language: 'null' })) ?? {};
+  return posters
+    .filter((p: any) => p.iso_639_1 === null && p.width >= 780 && Math.abs(p.width / p.height - 2 / 3) < 0.03 && POSTER.test(p.file_path))
+    .slice(0, 8).map((p: any) => p.file_path);
+}
 
 /** The film's own page on Rotten Tomatoes, from Wikidata, since TMDB does not know it. Without an answer the app opens a search. */
 async function tomatoes(id: unknown, get: typeof fetch): Promise<string | null> {

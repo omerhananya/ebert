@@ -50,13 +50,15 @@ export interface Library {
   notes: Note[];
   /** Unsaved text, by film. */
   unsaved: Record<string, string>;
+  /** The poster chosen for a film, where it is not the one TMDB shows first. */
+  posters: Record<string, string>;
   pinned: string | null;
   lastImport: string | null;
   lastBackup: string | null;
 }
 
 export const emptyLibrary = (): Library => ({
-  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, pinned: null, lastImport: null, lastBackup: null,
+  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, posters: {}, pinned: null, lastImport: null, lastBackup: null,
 });
 
 export interface FilmRef {
@@ -333,6 +335,9 @@ export function mergePacks(before: Library, packs: Pack[]): { library: Library; 
   return { library, packs: byFilm };
 }
 
+/** How TMDB names a poster. */
+export const POSTER = /^\/\w{10,60}\.(jpg|png)$/;
+
 export interface Backup {
   app: 'ebert';
   version: 1;
@@ -357,5 +362,6 @@ export function readBackup(text: string): Backup {
   const ids = new Set(data.library.films.map((f: Film) => f?.id));
   const owned = [...data.library.viewings, ...data.library.watchlist, ...data.library.notes];
   if (owned.some((item) => !ids.has(item?.filmId))) throw new Error('This backup is damaged, so nothing was restored.');
-  return { ...data, library: { ...empty, ...data.library } };
+  const posters = Object.fromEntries(Object.entries(data.library.posters ?? {}).filter(([id, path]) => ids.has(id) && POSTER.test(path as string)));
+  return { ...data, library: { ...empty, ...data.library, posters } };
 }

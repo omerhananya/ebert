@@ -155,3 +155,12 @@ test('worker: a failure at TMDB is not kept, and the key stays out of the log', 
   assert.equal((await setup(() => new Response('<html>', { headers: { 'content-type': 'text/html' } })).call('/posters/w342/abcdefghij12.jpg')).status, 502);
   assert.equal((await setup(tmdb, false).call('/films?id=949')).status, 429);
 });
+
+test('worker: brings only upright posters without lettering, and nothing for an odd number', async () => {
+  const poster = (file_path: string, more = {}) => ({ file_path, iso_639_1: null, width: 2000, height: 3000, ...more });
+  const { call, asked } = setup(() => Response.json({ posters: [poster('/abcdefghij12.jpg'), poster('/lettered12345.jpg', { iso_639_1: 'en' }), poster('/sideways12345.jpg', { width: 3000, height: 2000 }), poster('/small12345678.jpg', { width: 500, height: 750 }), poster('//elsewhere.example/a.jpg')] }));
+  assert.deepEqual(await (await call('/films?posters=949')).json(), { posters: ['/abcdefghij12.jpg'] });
+  await call('/films?posters=949');
+  assert.equal(asked.length, 1);
+  assert.equal((await call('/films?posters=heat')).status, 404);
+});
