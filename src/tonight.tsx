@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { evening, swap, type Film } from './library.ts';
-import { directorOf, filmPath, Poster, runtimeOf, time, tint, useLook } from './parts.tsx';
+import { directorOf, filmPath, Poster, runtimeOf, time, tint, useEdge, useLook } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
 import { go } from './way.ts';
@@ -16,6 +16,7 @@ function useStart(): Date {
 }
 
 const RISE = 620; // how long a film takes to fill the screen, in ms
+const PACE = 300; // and how long before the next may start
 const ease = (x: number) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
 
 /** What was shown stays under what is shown now, until that has arrived. */
@@ -44,7 +45,7 @@ function Sheet({ film, from }: { film: Film; from: [left: number, right: number]
     });
     box.current!.animate(steps, { duration: RISE });
   }, []);
-  return <div class={look.pale ? 'sheet pale' : 'sheet'} ref={box} style={tint(look)}><Poster film={film} size={780} /></div>;
+  return <div class={look.pale ? 'cover pale' : 'cover'} ref={box} style={tint(look)}><Poster film={film} size={780} /></div>;
 }
 
 /** One place on the shelf. The film taken from it leaves upwards, and the one put back follows. */
@@ -96,11 +97,22 @@ function Evening({ films, show }: { films: Film[]; show: (films: Film[]) => void
   const { library, packs } = useStore();
   const film = films[0], shelf = films.slice(1), many = shelf.length;
   const look = useLook(film), start = useStart(), minutes = runtimeOf(film), stack = useStack(film);
+  useEdge(look.top);
   const row = useRef<HTMLDivElement>(null), from = useRef<[number, number] | null>(null);
   const turned = useRef(0); // the place last picked, from which a swipe goes on
   const touch = useRef<{ films: Film[]; place: number } | null>(null), began = useRef<{ x: number; y: number } | null>(null);
 
-  const pick = (place: number, among = films) => {
+  // The first touch is answered at once. Until that film is well on its way, the same place again does nothing, and of any others the last one waits.
+  const latest = useRef(films), last = useRef({ at: 0, place: 0, wait: 0 });
+  latest.current = films;
+  useEffect(() => () => clearTimeout(last.current.wait), []);
+  const pick = (place: number, among?: Film[]) => {
+    const now = last.current, early = moving() ? now.at + PACE - performance.now() : 0;
+    clearTimeout(now.wait);
+    if (early <= 0) { last.current = { at: performance.now(), place, wait: 0 }; rise(place, among ?? latest.current); }
+    else if (among || place !== now.place) now.wait = window.setTimeout(() => pick(place, among), early);
+  };
+  const rise = (place: number, among: Film[]) => {
     const all = row.current!.getBoundingClientRect(), one = row.current!.children[place - 1].getBoundingClientRect();
     from.current = [one.left - all.left, all.right - one.right];
     turned.current = place;
@@ -121,10 +133,11 @@ function Evening({ films, show }: { films: Film[]; show: (films: Film[]) => void
     const x = e.clientX - at.x, y = e.clientY - at.y;
     if (Math.hypot(x, y) < 10) return go(filmPath(film));
     if (!many || Math.abs(x) < 30 || Math.abs(x) < Math.abs(y)) return;
-    const last = turned.current;
-    if (x < 0) return pick((last % many) + 1);
-    pick(last || many); // puts back what the last swipe took
-    turned.current = last ? last - 1 : many - 1;
+    const before = turned.current;
+    if (performance.now() - last.current.at < PACE) return;
+    if (x < 0) return pick((before % many) + 1);
+    pick(before || many); // puts back what the last swipe took
+    turned.current = before ? before - 1 : many - 1;
   };
 
   const chosen = library.pinned === film.id, ready = packs.has(film.id);

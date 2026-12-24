@@ -4,7 +4,7 @@ import './tokens.css';
 import '../design/project/components/bundle.css';
 import './app.css';
 import { FilmPage } from './film.tsx';
-import { Library } from './home.tsx';
+import { AGAIN, Library } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
 import { Rail } from './pages.tsx';
 import { refresh, start, useStore } from './store.ts';
@@ -63,7 +63,7 @@ function App() {
     <nav class="tabs" aria-label="Main">
       {film && pack && mode && <Rail film={film} pack={pack} page={mode} />}
       {!(film && pack && mode) && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
-        onClick={() => { if (to === path) scrollTo({ top: 0 }); }}>{to === tab ? name : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>}</a>)}
+        onClick={() => { if (to === path) { dispatchEvent(new Event(AGAIN)); scrollTo({ top: 0 }); } }}>{to === tab ? name : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>}</a>)}
     </nav>
     </>
   );

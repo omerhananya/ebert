@@ -180,7 +180,7 @@ async function work() {
 const reading = new Set<string>();
 export async function wantLook(film: Film): Promise<void> {
   const poster = state.meta[film.id]?.poster;
-  if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].pale !== undefined) || reading.has(poster)) return;
+  if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].top !== undefined) || reading.has(poster)) return;
   reading.add(poster);
   try {
     const look = await readLook(poster); // several are read at once, so the others are gathered only after it

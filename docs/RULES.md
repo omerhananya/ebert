@@ -17,6 +17,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 - **Tonight:** seven films at most: the film he chose, then the suggestions below, then the top of the watchlist. The first is large and the others stand on the shelf. A film taken off tonight goes last until the app is reopened.
 - **The shelf:** a film picked from it changes places with the large one, and nothing else moves. A finger can slide along it. A swipe on the large poster takes the next place on the shelf, or puts the last one back, and a tap opens the film's page.
+- **Quick touches on the shelf:** the first is answered at once. For the next 0.3 seconds the same place does nothing, and of any others only the last one counts.
 - **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the large one, unless another was chosen for tonight since.
 - **Watchlist order:** unless another order is chosen, films with packs come first, then the rest, each newest added first.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
@@ -24,6 +25,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Other watchlist orders:** newest or oldest added, release year under decades with the newest first, or title.
 - **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
 - **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month. It can also be sorted oldest first, or by rating with unrated films last.
+- **Leaving a search:** the cross in the box, or touching Films in the bar again.
 - **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
 - **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a connection.
 - **Opening one of them:** adds the film to the phone, but not to the watchlist.
@@ -47,7 +49,9 @@ Up to three films from the watchlist, picked in this order:
 - **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
 - **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer, or else the art director or set decorator; the cinematographer; the composer, or else the sound designer, sound editor or sound mixer. A missing one is left out.
 - **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
-- **Name at the top:** it slides down once the large title has scrolled away. Touching it goes back to the top.
+- **Name at the top:** it comes in beside the poster once the large title has scrolled away.
+- **Along the ribbon:** a finger can slide across the beads at the bottom, and each page opens as the finger reaches it.
+- **Pillars and themes:** both open with their picture and their name as wide as the screen. The name keeps its size while the page is read, and slides into the picture.
 - **Anecdotes:** cards, always black on paper white. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
@@ -71,6 +75,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.
 - **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
+- **Behind the clock:** on an iPhone the strip behind the clock takes the colour of the top of the page: the poster's top edge, the theme's ground, or the app's own.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
 ## Contacting others

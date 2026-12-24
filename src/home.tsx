@@ -7,6 +7,9 @@ import { edit, setSort, useStore } from './store.ts';
 import { go } from './way.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
 
+/** Sent when the tab he is on is touched again. */
+export const AGAIN = 'again';
+
 // Kept while the app is open, so coming back from a film finds the same list.
 let kept = { query: '', list: 'Watchlist' };
 
@@ -74,6 +77,8 @@ export function Library() {
   const { library, packs, sorted } = useStore();
   const [{ query, list }, setView] = useState(kept);
   const view = (next: Partial<typeof kept>) => { kept = { ...kept, ...next }; setView(kept); };
+  // Touching Films in the bar while already here leaves the search.
+  useEffect(() => { const leave = () => view({ query: '' }); addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
   const found = search(library, query);
   const watched = list === 'Watched';
   const sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS;
@@ -85,8 +90,11 @@ export function Library() {
     <div class="plain films">
       <div class="head"><h1 class="display">Films</h1><SettingsLink /></div>
       <section class="stack">
-        <input class="field body" type="search" placeholder="Search films" aria-label="Search films" autocomplete="off"
-          value={query} onInput={(e) => view({ query: e.currentTarget.value })} />
+        <div class="search">
+          <input class="field body" type="search" placeholder="Search films" aria-label="Search films" autocomplete="off"
+            value={query} onInput={(e) => view({ query: e.currentTarget.value })} />
+          {query && <button aria-label="Clear the search" onClick={() => view({ query: '' })}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>}
+        </div>
         {query.trim() ? (
           <>
             {found.length > 0 && <Films films={found} />}
