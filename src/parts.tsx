@@ -88,3 +88,22 @@ export function Confirm({ ask, sure, onYes }: { ask: string; sure: string; onYes
     </>
   );
 }
+
+/** Shows one part of a screen at a time. It stays at the top while that part scrolls, and a new part starts at its beginning. */
+export function Parts({ names, open, onOpen }: { names: string[]; open: string; onOpen: (name: string) => void }) {
+  const top = useRef<HTMLDivElement>(null);
+  const change = (name: string) => {
+    onOpen(name);
+    if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView();
+  };
+  return (
+    <>
+      <div ref={top} />
+      <div class="pinned">
+        <div class="parts" role="group">
+          {names.map((name) => <button key={name} class="label" aria-pressed={name === open} onClick={() => change(name)}>{name}</button>)}
+        </div>
+      </div>
+    </>
+  );
+}

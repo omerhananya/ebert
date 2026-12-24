@@ -5,7 +5,7 @@ export interface PackRequest { title: string; year: number; /** Null until Lette
 
 /** The same shape GitHub gives an answered issue form. */
 export const writeRequest = (film: string, link: string, tmdbId: number | null, member: string | null) =>
-  [['Film', film], ['Letterboxd link', link], ['TMDB id', tmdbId], ['Requested by', member && `${member} on Letterboxd`]]
+  [['Film', film], ['Letterboxd link', link], ['TMDB id', tmdbId], ['Requested by', member && `[${member}](https://letterboxd.com/${member}/) on Letterboxd, as entered in Ebert`]]
     .map(([label, answer]) => `### ${label}\n\n${answer || '_No response_'}`).join('\n\n');
 
 /** Its text comes from strangers, so only values of the expected shape get through. */

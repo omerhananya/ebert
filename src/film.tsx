@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
 import { sourcesFor } from './pack.ts';
-import { Confirm, day, filmPath, Outside, Poster, SourcedNote, today } from './parts.tsx';
+import { Confirm, day, filmPath, Outside, Parts, Poster, SourcedNote, today } from './parts.tsx';
 import { edit, requestPack, useStore } from './store.ts';
 
 const letterboxd = (film: Film) =>
@@ -17,23 +17,25 @@ function NoPack({ film }: { film: Film }) {
   const link = filmPage(film);
   if (requested[film.id]) return <p class="body soft" role="status">Pack requested. <Outside href={requested[film.id]}>See the request</Outside></p>;
   if (!link || !film.year) return <p class="body soft">No pack yet.</p>;
-  const send = async (name: string | null) => {
+  const send = async () => {
     setSaid('Sending');
-    try { await requestPack(film, link, name); } catch (error) {
+    try { await requestPack(film, link, member || null); } catch (error) {
       setSaid(error instanceof TypeError ? 'The request could not be sent. Try again when you are online.' : (error as Error).message);
     }
   };
   return (
     <div class="stack">
-      <p class="body soft">No pack yet. Requests are public{member && ', with your Letterboxd name only if you add it'}.</p>
+      <p class="body soft">No pack yet. Requests are public{member && `, and yours will show your Letterboxd name, ${member}`}.</p>
       <div class="row">
-        <button class="btn label" disabled={said === 'Sending'} onClick={() => send(null)}>Request a pack</button>
-        {member && <button class="btn quiet label" disabled={said === 'Sending'} onClick={() => send(member)}>Request as {member}</button>}
+        <button class="btn label" disabled={said === 'Sending'} onClick={send}>Request a pack</button>
       </div>
       <p class="body soft" role="status">{said}</p>
     </div>
   );
 }
+
+// The part last open on each film, kept while the app is open.
+const parts = new Map<string, string>();
 
 export function FilmPage({ film }: { film: Film }) {
   const { library, packs, meta } = useStore();
@@ -44,6 +46,9 @@ export function FilmPage({ film }: { film: Film }) {
   const lastSeen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
   const director = pack?.film.director ?? details?.crew.filter((c) => c.job === 'Director').map((c) => c.name).join(', ');
   const runtime = pack?.film.runtime ?? details?.runtime;
+  const [chosen, choose] = useState(parts.get(film.id));
+  const part = chosen ?? (watched ? 'After' : 'Before');
+  const show = (name: string) => { parts.set(film.id, name); choose(name); };
   const pinned = library.pinned === film.id;
   const listed = listedAs(library, film);
   const status = [
@@ -90,55 +95,61 @@ export function FilmPage({ film }: { film: Film }) {
         {!pack && <NoPack film={film} />}
       </section>
 
-      {pack && (
-        <>
-          <section class="stack">
-            <h2 class="heading">Before</h2>
-            {pack.before.map((n, i) => <SourcedNote key={i} pack={pack} note={n} />)}
-          </section>
+      <section class="stack loose">
+        {pack && <Parts names={['Before', 'After', 'Reading', 'Notes']} open={part} onOpen={show} />}
 
-          <a class="btn primary label wide" href={`${filmPath(film)}/watch`}>Start watching</a>
+        {pack && part === 'Before' && (
+          <>
+            <div class="swipe" tabIndex={0} role="group" aria-label="Notes to read before the film">
+              {pack.before.map((n, i) => <SourcedNote key={i} pack={pack} note={n} />)}
+            </div>
+            <a class="btn primary label wide" href={`${filmPath(film)}/watch`}>Start watching</a>
+          </>
+        )}
 
-          <section class="stack">
-            <h2 class="heading">After</h2>
-            {!watched && <p class="body soft">This opens once you have watched the film.</p>}
-            {watched && pack.after.map((group, i) => (
-              <div class="stack" key={i}>
-                <h3 class="label">{group.question}</h3>
+        {pack && part === 'After' && (watched ? (
+          <div>
+            {pack.after.map((group, i) => (
+              <details class="fold" name="after" key={i} open={i === 0}>
+                <summary class="body">{group.question}</summary>
                 <div class="card pair">{group.notes.map((n, j) => <SourcedNote key={j} pack={pack} note={n} card={false} />)}</div>
-              </div>
+              </details>
             ))}
-          </section>
+          </div>
+        ) : <p class="body soft">This opens once you have watched the film.</p>)}
 
-          <section>
-            <h2 class="heading">Reading</h2>
+        {pack && part === 'Reading' && (
+          <div>
             {pack.reading.filter((r) => sourcesFor(pack, r).length).map((r, i) => (
-              <div class="read" key={i}>
-                <Outside class="voice" href={r.url}>{r.title}</Outside>
+              <details class="fold" name="reading" key={i}>
+                <summary class="voice">{r.title}<span class="caption soft">{r.minutes} min</span></summary>
+                <div class="stack">
                 <span class="caption soft">{r.author}, {r.outlet}, {r.year}</span>
                 <span class="caption soft">
-                  {[r.kind[0].toUpperCase() + r.kind.slice(1), `${r.minutes} min`, r.spoiler === 'none' ? 'no spoilers' : `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}
+                  {[r.kind[0].toUpperCase() + r.kind.slice(1), r.spoiler === 'none' ? 'no spoilers' : `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}
                 </span>
                 <p class="body">{r.covers}</p>
-              </div>
+                <div class="row"><Outside class="btn label" href={r.url}>Read it</Outside></div>
+                </div>
+              </details>
             ))}
-          </section>
-        </>
-      )}
+          </div>
+        )}
 
-      <Notes film={film} />
+        {(!pack || part === 'Notes') && <Notes film={film} heading={!pack} />}
+      </section>
     </>
   );
 }
 
-function Notes({ film }: { film: Film }) {
+function Notes({ film, heading }: { film: Film; heading: boolean }) {
   const { library } = useStore();
   const text = library.unsaved[film.id] ?? '';
   const notes = library.notes.filter((n) => n.filmId === film.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const add = () => edit((l) => { addNote(l.notes, film.id, text); delete l.unsaved[film.id]; });
   return (
     <section class="stack">
-      <h2 class="heading">Notes</h2>
+      {heading && <h2 class="heading">Notes</h2>}
       <textarea class="field voice" rows={4} aria-label={`New note on ${film.title}`} placeholder="Your thoughts" value={text}
         onInput={(e) => { const value = e.currentTarget.value; void edit((l) => { if (value) l.unsaved[film.id] = value; else delete l.unsaved[film.id]; }); }} />
       <div class="row"><button class="btn label" disabled={!text.trim()} onClick={add}>Save note</button></div>

@@ -81,7 +81,7 @@ test('requests: opens an issue the workflow can read', async () => {
   assert.equal(opened[0].title, 'Pack request: Heat (1995)');
   assert.deepEqual(opened[0].labels, ['pack-request']);
   assert.equal(readRequest(opened[0].body).tmdbId, 949);
-  assert.match(opened[0].body, /oh16 on Letterboxd/);
+  assert.match(opened[0].body, /letterboxd\.com\/oh16\//);
 });
 
 test('requests: a film already asked for is not asked for twice', async () => {

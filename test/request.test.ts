@@ -16,7 +16,7 @@ test('pack request: reads the form', () => {
 
 test('pack request: what the Worker writes, the workflow reads', () => {
   const text = writeRequest('Face/Off (1997)', 'https://letterboxd.com/tmdb/754/', 754, 'oh16');
-  assert.match(text, /### Requested by\n\noh16 on Letterboxd$/);
+  assert.match(text, /### Requested by\n\n\[oh16\]\(https:\/\/letterboxd\.com\/oh16\/\) on Letterboxd, as entered in Ebert$/);
   const request = readRequest(text);
   assert.deepEqual(request, { title: 'Face/Off', year: 1997, slug: null, tmdbId: 754 });
   assert.ok(sameFilm(request, { ...request, slug: 'face-off' }));
