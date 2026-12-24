@@ -1,8 +1,8 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { PLAIN, sceneOf, split, type Look, type Scene } from './art.ts';
+import { PLAIN, sceneOf, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import type { Film } from './library.ts';
-import { sourcesFor, type Pack } from './pack.ts';
+import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
 import { state, useStore, wantLook, wantMeta } from './store.ts';
 import { isStale, posterUrl } from './tmdb.ts';
 
@@ -38,6 +38,14 @@ export function tint(look: Look): CSSProperties {
   const { dim, rest } = split(look.colours);
   return { '--accent': look.colours[0], '--second': dim === look.colours[0] ? rest[0] : look.colours[1], '--dim': dim } as CSSProperties;
 }
+/** One ribbon for each theme, with a bead where someone ties it to a pillar. */
+export function ribbonsOf(pack: Pack, scene: Scene): Ribbon[] {
+  const colours = [scene.dim, ...scene.rest];
+  return pack.themes.map((theme, k) => ({
+    colour: colours[k], people: voices(pack, theme.links.flatMap((l) => l.sources)),
+    beads: PILLARS.map((p): Bead => { const link = theme.links.find((l) => l.pillar === p); return !link ? 'none' : link.spoiler === 'full' ? 'waiting' : 'open'; }),
+  }));
+}
 export function useScene(film: Film, pack: Pack): Scene {
   const look = useLook(film);
   const { meta } = useStore();
@@ -47,9 +55,11 @@ export function useScene(film: Film, pack: Pack): Scene {
 export function Poster({ film, size = 342 }: { film: Film; size?: 342 | 780 }) {
   const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
-  const [broken, setBroken] = useState(false);
+  const [failed, setFailed] = useState(0); // the last size that would not load
   const known = meta[film.id];
   const path = known?.poster;
+  // Offline, the small poster from the lists is often there when the large one is not.
+  const use = failed ? (failed > 342 ? 342 : null) : size;
   const enough = !!known && !isStale(known);
 
   // Ask only about films he has actually scrolled to.
@@ -62,10 +72,27 @@ export function Poster({ film, size = 342 }: { film: Film; size?: 342 | 780 }) {
 
   return (
     <div class="poster" ref={box}>
-      {path && !broken
-        ? <img src={posterUrl(path, size)} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setBroken(true)} />
+      {path && use
+        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setFailed(use)} />
         : <span class="voice" aria-hidden="true">{film.title}</span>}
     </div>
+  );
+}
+
+/** The poster across the top of a film's page, fading into it. */
+export function Backdrop({ film }: { film: Film }) {
+  const { meta } = useStore();
+  return meta[film.id]?.poster ? <div class="over"><Poster film={film} size={780} /></div> : <div class="no-poster" />;
+}
+
+export function SettingsLink() {
+  return (
+    <a class="gear" href="#/settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2.4" />
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path key={a} d="M12 5.2V2.6" transform={`rotate(${a} 12 12)`} stroke-width="3" />)}
+      </svg>
+    </a>
   );
 }
 

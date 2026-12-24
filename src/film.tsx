@@ -1,9 +1,10 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { drawWeave, WEAVE_ROWS, type Bead, type Ribbon } from './art.ts';
+import { drawPillar, drawWeave, sceneOf, SHEET, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
-import { PILLARS, pillarName, voices, type Pack } from './pack.ts';
+import { PILLARS, pillarName, type Pack } from './pack.ts';
 import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Confirm, day, directorOf, filmPath, Outside, Poster, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, tint, today, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, requestPack, useStore } from './store.ts';
 
@@ -44,28 +45,26 @@ function Weave({ film, pack, scene, watched }: PageProps) {
   const started = useRef<number | null>(null);
   const [fresh] = useState(() => watched && moving() && !opened.has(film.id));
   useEffect(() => { if (watched) opened.add(film.id); }, [watched]);
-  const colours = [scene.dim, ...scene.rest];
-  const ribbons: Ribbon[] = pack.themes.map((theme, k) => ({
-    colour: colours[k], people: voices(pack, theme.links.flatMap((l) => l.sources)),
-    beads: PILLARS.map((p): Bead => { const link = theme.links.find((l) => l.pillar === p); return !link ? 'none' : link.spoiler === 'full' ? 'waiting' : 'open'; }),
-  }));
+  const ribbons = ribbonsOf(pack, scene);
   const pinned = library.pinned === film.id;
   return (
-    <div class="weave">
-      <Picture class="threads" draw={(g, w, h, t) => {
-        started.current ??= t;
-        drawWeave(g, w, h, t, ribbons, !watched ? 0 : !fresh || !moving() ? 1 : Math.min(1, Math.max(0, (t - started.current - 0.8) / 2.4)));
-      }} />
-      <header><h1 class="heading">{film.title}</h1><span class="caption">{watched ? 'After the film' : 'Before the film'}</span></header>
-      {PILLARS.map((p, i) => <a class="word" key={p} style={{ top: `calc(env(safe-area-inset-top) + ${WEAVE_ROWS[i] - 32}px)` }} href={filmPath(film, p)}>{pillarName(p)}</a>)}
-      <nav class="themes" aria-label="Themes">{pack.themes.map((t, i) => <a key={t.name} class="heading" style={{ color: colours[i] }} href={filmPath(film, `theme-${i + 1}`)}>{t.name}</a>)}</nav>
+    <>
+      <Backdrop film={film} />
+      <div class="weave">
+        <Picture class="threads" draw={(g, w, h, t) => {
+          // The waiting beads fill once the first pillar has been scrolled into view.
+          if (started.current === null && g.canvas.getBoundingClientRect().bottom - WEAVE_END + WEAVE_ROWS[0] < innerHeight * 0.75) started.current = t;
+          const since = started.current === null ? 0 : t - started.current;
+          drawWeave(g, w, h, t, ribbons, !watched ? 0 : !fresh || !moving() ? 1 : Math.min(1, Math.max(0, (since - 0.4) / 2.4)));
+        }} />
+        <Head film={film}>
+          {!watched && <a class="btn primary label" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
+        </Head>
+        {PILLARS.map((p, i) => <a class="word" key={p} style={{ bottom: `${WEAVE_END - WEAVE_ROWS[i] - 32}px` }} href={filmPath(film, p)}>{pillarName(p)}</a>)}
+      </div>
+      <nav class="themes" aria-label="Themes">{pack.themes.map((t, i) => <a key={t.name} class="heading" style={{ color: ribbons[i].colour }} href={filmPath(film, `theme-${i + 1}`)}>{t.name}</a>)}</nav>
       <div class="under">
-        {!watched && (
-          <>
-            <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>
-            <p class="body soft">Filled beads are open now. The rest wait for the film.</p>
-          </>
-        )}
+        {!watched && <p class="body soft">Filled beads are open now. The rest wait for the film.</p>}
         <nav class="cells" aria-label="More on this film">
           {watched && <><a class="heading" href={filmPath(film, 'split')}>Where they split</a><a class="heading" href={filmPath(film, 'stories')}>From the set</a></>}
           <a class="heading" href={filmPath(film, 'reading')}>Reading</a>
@@ -73,53 +72,67 @@ function Weave({ film, pack, scene, watched }: PageProps) {
         </nav>
         <Actions film={film} />
       </div>
-    </div>
+    </>
   );
 }
 
-/** A film with no pack yet. */
-function Bare({ film }: { film: Film }) {
+function Head({ film, children }: { film: Film; children?: ComponentChildren }) {
   const runtime = runtimeOf(film);
   return (
-    <div class="plain">
-      <Top back="Films" to="#/films" />
-      <div class="hd">
-        <Poster film={film} />
-        <div class="stack">
-          <h1 class="title">{film.title}</h1>
-          <p class="body soft">{[directorOf(film), film.year, runtime && `${runtime} minutes`].filter(Boolean).join(', ')}</p>
-        </div>
+    <header>
+      <h1>{film.title}</h1>
+      <p class="body soft">{[directorOf(film), film.year, runtime && `${runtime} minutes`].filter(Boolean).join(', ')}</p>
+      {children}
+    </header>
+  );
+}
+
+/** A film with no pack yet: the same page, with a picture traced from its poster where the weave would be. */
+function Bare({ film }: { film: Film }) {
+  const { looks } = useStore();
+  const look = useLook(film);
+  const whole = sceneOf(null, look, []), scene = { ...whole, hills: whole.hills.map((row) => row.map((v) => v * 0.42)) }; // low enough for a wide band
+  return (
+    <>
+      <Backdrop film={film} />
+      <div class="bare">
+        <Head film={film}><NoPack film={film} /></Head>
+        {looks[film.id] && <Picture class="traced" draw={(g, w, h, t) => { const scale = w / SHEET.width; g.scale(scale, scale); g.translate(0, h / scale - SHEET.height); drawPillar('staging', g, scene, t); }} />}
+        <Actions film={film} />
+        <section class="stack"><h2 class="heading">Your notes</h2><Notes film={film} /></section>
       </div>
-      <NoPack film={film} />
-      <Actions film={film} />
-      <section class="stack"><h2 class="heading">Your notes</h2><Notes film={film} /></section>
-    </div>
+    </>
   );
 }
 
 function Actions({ film }: { film: Film }) {
   const { library, packs } = useStore();
   const watched = isWatched(library, film), rating = ratingOf(library, film), listed = listedAs(library, film);
-  const lastSeen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
+  const seen = viewingsOf(library, film.id), lastSeen = seen[0]?.date ?? film.markedWatched;
   const pinned = library.pinned === film.id;
-  const status = [
-    watched && [lastSeen ? `Watched ${day(lastSeen)}` : 'Watched', rating !== null && `rated ${rating}/5`].filter(Boolean).join(', '),
-    listed && 'On your watchlist',
-  ].filter(Boolean).join('. ');
-  const unlist = () => edit((l) => { l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); });
+  // Watched here can be undone here. A viewing from Letterboxd cannot.
+  const fixed = watched && (!film.markedWatched || seen.length > 0);
   return (
-    <section class="stack">
-      {status && <p class="body soft">{status}</p>}
-      <div class="row">
-        {(pinned || !packs.has(film.id) || watched) && <button class="btn label" aria-pressed={pinned} onClick={() => edit((l) => { l.pinned = pinned ? null : film.id; })}>{pinned ? 'Not tonight' : 'Pin for tonight'}</button>}
-        {/* A film watched today would leave the list at once. */}
-        {!listed && (lastSeen ?? '') < today() && <button class="btn label" onClick={() => edit((l) => addToWatchlist(l, film.id, today()))}>Add to watchlist</button>}
-        {!watched && <button class="btn label" onClick={() => markWatched(film, today())}>I have seen it</button>}
-        {film.markedWatched && <button class="btn label" onClick={() => markWatched(film, null)}>Undo watched</button>}
-        {listed && <button class="btn label" onClick={unlist}>Remove from watchlist</button>}
-        <Outside class="btn label" href={letterboxd(film)}>Open in Letterboxd</Outside>
-      </div>
+    <section class="own-beads">
+      <Toggle on={pinned} onFlip={() => edit((l) => { l.pinned = pinned ? null : film.id; })}>Tonight</Toggle>
+      {/* A film watched today would leave the list at once. */}
+      {(listed || (lastSeen ?? '') < today()) && (
+        <Toggle on={!!listed} onFlip={() => edit((l) => { if (listed) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>
+      )}
+      <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, watched ? null : today())}
+        detail={[lastSeen && day(lastSeen), rating !== null && `${rating}/5`].filter(Boolean).join(', ')}>Watched</Toggle>
+      <Outside class="label hot" href={letterboxd(film)}>Open in Letterboxd</Outside>
     </section>
+  );
+}
+
+/** A word and a bead on a ribbon, filled when it is true of the film. */
+function Toggle({ on, fixed, detail, onFlip, children }: { on: boolean; fixed?: boolean; detail?: string; onFlip: () => void; children: string }) {
+  return (
+    <button class="own-bead" aria-pressed={on} disabled={fixed} onClick={onFlip}>
+      <span><span class="big">{children}</span>{detail && <span class="caption soft">{detail}</span>}</span>
+      <span class="bead" />
+    </button>
   );
 }
 

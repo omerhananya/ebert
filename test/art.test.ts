@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { contrast, drawPillar, GROUND, hills, lineOf, palette, PLAIN, sceneOf, split } from '../src/art.ts';
+import { contrast, drawPillar, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, split, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -61,5 +61,15 @@ test('every picture draws with and without facts, at any moment, using real numb
   Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => new Proxy(pen, { get: (own, name: string) => (name === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : own[name]) }) }) } });
   for (const facts of [pack.facts, {}]) for (const pillar of PILLARS) for (const t of [0, 0.5, 13, 4000]) {
     drawPillar(pillar, pen as never, sceneOf({ ...pack, facts }, PLAIN, ['Drama']), t);
+  }
+});
+
+test('ribbons never bend sharply where they pass a pillar', () => {
+  const lines: number[][][] = [];
+  const pen = new Proxy({} as Record<string, unknown>, { get: (own, name: string) => own[name] ?? ((...a: number[]) => { if (name === 'beginPath') lines.push([]); if (name === 'lineTo') lines.at(-1)!.push(a); }) });
+  for (let t = 0; t < 8; t++) drawWeave(pen as never, 390, WEAVE_END, t, [0, 1, 2].map(() => ({ colour: '#fff', people: 3, beads: [] })), 0);
+  for (const line of lines) for (let i = 1; i < line.length; i++) {
+    const [x, y] = line[i], [px, py] = line[i - 1];
+    if (y > py && WEAVE_ROWS.slice(0, 4).some((row) => Math.abs((y + py) / 2 - row) < 3)) assert.ok(Math.abs((x - px) / (y - py)) < 0.15, `bends at ${y}`);
   }
 });

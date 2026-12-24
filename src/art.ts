@@ -121,12 +121,12 @@ export interface Scene {
   sound: Set<string>;
 }
 
-export function sceneOf(pack: Pack, look: Look, genres: string[]): Scene {
-  const { facts, film } = pack;
+export function sceneOf(pack: Pack | null, look: Look, genres: string[]): Scene {
+  const facts = pack?.facts ?? {}, runtime = pack?.film.runtime ?? 120;
   return {
-    colours: look.colours, ...split(look.colours), hills: look.hills, line: lineOf(genres), runtime: film.runtime,
+    colours: look.colours, ...split(look.colours), hills: look.hills, line: lineOf(genres), runtime,
     frame: facts.frame?.ratio ?? 1.85, shot: facts.shotSeconds?.value ?? null,
-    music: facts.musicMinutes ? Math.min(1, facts.musicMinutes.value / film.runtime) : null,
+    music: facts.musicMinutes ? Math.min(1, facts.musicMinutes.value / runtime) : null,
     sound: new Set(facts.sound?.map((s) => s.word)),
   };
 }
@@ -291,13 +291,14 @@ const LANES: Record<number, number[][]> = {
   3: [[94, 94, 30, 62, 94, 30], [62, 62, 94, 30, 62, 94], [30, 30, 62, 94, 30, 62]],
 };
 
-/** `filled` runs from 0 to 1 as the beads that waited for the film open. Anything above `WEAVE_END` in height is the phone's own top edge. */
+/** `filled` runs from 0 to 1 as the beads that waited for the film open. Height beyond `WEAVE_END` is added above the first pillar, beside the title. */
 export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number) {
   const inset = H - WEAVE_END, ys = [-14, ...WEAVE_ROWS.map((y) => y + inset), H];
   const lanes = ribbons.map((_, k) => [...LANES[ribbons.length][k].map((right) => W - right), (W * (k + 0.5)) / ribbons.length]);
+  // Both the lane and the sway are level where two stretches meet, so a ribbon never bends sharply there.
   const at = (k: number, i: number, y: number) => {
     const u = (y - ys[i]) / (ys[i + 1] - ys[i]);
-    return lanes[k][i] + (lanes[k][i + 1] - lanes[k][i]) * u * u * (3 - 2 * u) + sin(Math.PI * u) * sin(t * 0.8 + i * 1.3 + k * 2.1) * 6;
+    return lanes[k][i] + (lanes[k][i + 1] - lanes[k][i]) * u * u * (3 - 2 * u) + sin(Math.PI * u) ** 2 * sin(t * 0.8 + i * 1.3 + k * 2.1) * 6;
   };
   const strand = (k: number, i: number, from: number, to: number, width: number, colour: string) => {
     g.beginPath();

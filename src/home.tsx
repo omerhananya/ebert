@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { addFilm, findFilm, picks, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
 import { split } from './art.ts';
-import { day, directorOf, FilmCard, filmPath, Poster, runtimeOf, time, tint, useLook } from './parts.tsx';
+import { day, directorOf, FilmCard, filmPath, Poster, runtimeOf, SettingsLink, time, tint, useLook } from './parts.tsx';
 import { edit, setSort, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
 
@@ -29,8 +29,8 @@ function Chosen({ film }: { film: Film }) {
   return (
     <div class="tonight" style={tint(look)}>
       {meta[film.id]?.poster && <div class="backdrop"><Poster film={film} size={780} /></div>}
-      <a class="btn label gear" href="#/settings">Settings</a>
       <section>
+        <SettingsLink />
         <h1><a href={filmPath(film)}>{film.title}</a></h1>
         {minutes && (
           <div class="times">
@@ -53,9 +53,8 @@ function Next() {
   const start = useStart();
   const next = picks(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }));
   return (
-    <div class="plain">
-      <div class="top label"><span /><a href="#/settings">Settings</a></div>
-      <h1 class="display">What’s next?</h1>
+    <div class="plain films next">
+      <div class="next-head"><h1 class="display">What’s next?</h1><SettingsLink /></div>
       {next.map(({ film, why }) => {
         const minutes = runtimeOf(film);
         return (

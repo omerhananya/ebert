@@ -1,11 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { drawPillar, GROUND, SHEET } from './art.ts';
+import { drawPillar, drawWeave, SHEET, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
 import { makeBackup, mergeExport, readBackup, tonight, type Backup, type Film } from './library.ts';
-import { pillarName, type Pack, type Pillar } from './pack.ts';
-import { Confirm, day, Outside, Switch, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
+import { Confirm, day, Outside, ribbonsOf, Switch, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
 
@@ -83,17 +83,20 @@ export function Pictures() {
 }
 
 function Guide({ film, pack }: { film: Film; pack: Pack }) {
-  const scene = useScene(film, pack);
+  const scene = useScene(film, pack), ribbons = ribbonsOf(pack, scene);
+  // Two pillars of the film's own weave, with an open bead among them if it has one.
+  const from = Math.min(3, Math.max(0, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
   return (
     <div class="plain guide" style={tint(useLook(film))}>
       <Top back="Settings" to="#/settings" />
       <h1 class="display">How to read the pictures</h1>
       <p class="body soft">They are drawn from facts about each film, never from our opinion of it. They all move gently, within the same limits, and you can turn that off in Settings. These are for {film.title}.</p>
       <section>
-        <svg viewBox="0 0 104 120" aria-hidden="true" fill="none">
-          <path d="M26 0 C26 40 78 50 78 84 V120" stroke={scene.dim} stroke-width="9" /><path d="M78 0 C78 40 26 50 26 84 V120" stroke={GROUND} stroke-width="13" /><path d="M78 0 C78 40 26 50 26 84 V120" stroke={scene.rest[1]} stroke-width="7" />
-          <circle cx="78" cy="90" r="11" fill={scene.dim} stroke={GROUND} stroke-width="3" /><circle cx="26" cy="90" r="10" fill={GROUND} stroke={scene.rest[1]} stroke-width="3" />
-        </svg>
+        <Picture class="small ends" draw={(g, w, h, t) => {
+          const scale = 0.8, wide = w / scale;
+          g.scale(scale, scale); g.translate(0, h / scale / 2 - (WEAVE_ROWS[from] + WEAVE_ROWS[from + 1]) / 2);
+          drawWeave(g, wide / 2 + 62, WEAVE_END, t, ribbons, 0);
+        }} />
         <div><h2 class="title">The weave</h2><p class="body">Each ribbon is a theme. A bead means someone ties that theme to that part of the film. An open bead waits until you have seen it. A wider ribbon means more people raise it.</p><p class="caption hot">The people quoted in the pack</p></div>
       </section>
       {MEANING.map(({ pillar, says, from }) => (
