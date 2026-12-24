@@ -1,6 +1,6 @@
 # Rules
 
-Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/feed.test.ts` and `test/tmdb.test.ts`.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/art.test.ts`, `test/feed.test.ts` and `test/tmdb.test.ts`.
 
 ## Films
 
@@ -15,28 +15,50 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Tonight and Films
 
-- **Tonight:** the pinned film, otherwise the unwatched film with a pack that was opened most recently, otherwise an invitation to pick one.
+- **Tonight:** the pinned film, otherwise the unwatched film with a pack that was opened most recently, otherwise What's next.
 - **Watchlist order:** unless another order is chosen, films with packs come first, then the rest, each newest added first.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
 - **Other watchlist orders:** newest or oldest added, release year under decades with the newest first, or title.
 - **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
-- **Next on your watchlist:** the first three films on the watchlist, without tonight's.
 - **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month. It can also be sorted oldest first, or by rating with unrated films last.
 - **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
 - **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a connection.
 - **Opening one of them:** adds the film to the phone, but not to the watchlist.
-- **Added here:** a film put on the watchlist in Ebert is marked as not on Letterboxd yet until he says he added it there or an import finds it there.
-- **Importing the watchlist:** the export's watchlist replaces the one on the phone, except for films still marked as not on Letterboxd yet, which stay.
+- **Added here:** a film put on the watchlist in Ebert is marked as added here until an import finds it on Letterboxd.
+- **Importing the watchlist:** the export's watchlist replaces the one on the phone, except for films still marked as added here, which stay.
 - **Letterboxd link:** the film's own link, otherwise the export's short link, otherwise Letterboxd's page for its TMDB id, otherwise a Letterboxd search.
+
+## What's next
+
+Shown when no film is chosen for tonight. Up to three films from the watchlist, each with its reason, picked in this order:
+
+- **Same director:** the first film on the watchlist by the director of the film watched last. If there is none, the first from the same year.
+- **Shortest:** the shortest film left, if at least two running times are known.
+- **Waiting longest:** the film added longest ago, if at least two are left.
+- **The rest:** filled from the top of the watchlist.
 
 ## Film page
 
-- **Part shown first:** After if the film is watched, otherwise Before, until another part is opened.
-- **After:** the section opens when the film is watched.
-- **Notes from a pack:** a note, cue or reading with no named source and link is not shown.
+- **Before and after:** what a pack keeps for after the film opens once the film is watched.
+- **Order:** the five pillars, every theme, where they split, stories from the set, reading, then notes. Before the film, where they split and the stories are left out.
+- **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
+- **Notes:** each says whether it was jotted during the film.
 
-## Syncing
+## Pictures
 
-- **Diary:** the diary of the username in Settings is read when the app opens, comes back to the front or is pulled down; the same answer is reused for ten minutes.
-- **Changing username:** films and viewings already brought in stay.
-- **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode or while typing.
+Tested in `test/art.test.ts`. The same rules are explained in the app under How to read the pictures.
+
+- **Colours:** the three strongest colours in the poster, lightened until they can be read on the background. A poster with fewer is filled up with its palest tone. No poster means the app's own colours.
+- **Weave:** one ribbon for each theme, wider when more people raise it. A bead means someone ties the theme to that pillar, and an open bead waits for the film.
+- **Story:** one fold for every 20 minutes.
+- **Acting:** the film's genres shape the line, averaged when there are several. With none known, it flows.
+- **Staging:** five layers traced from the light and dark parts of the poster.
+- **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides.
+- **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
+- **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
+
+## Contacting others
+
+- **Packs:** checked when the app opens, comes back to the front or is pulled down.
+- **Letterboxd:** the app does not contact it. Films come in only from an export the person chooses.
+- **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode, on the two questions after it, or while typing.

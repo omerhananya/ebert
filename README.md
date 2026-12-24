@@ -16,13 +16,15 @@ Needs Node 22.18 or later.
 
 Every push to `main` tests, builds and deploys to <https://omerhananya.github.io/ebert/>.
 
-## Letterboxd diary
+## The Worker
 
-Each person enters their own Letterboxd username in Settings. The app then asks a small Cloudflare Worker, in `worker/`, for that member's public diary feed, because Letterboxd does not let web pages read it. The Worker stores nothing and reuses an answer for ten minutes.
+A small Cloudflare Worker, in `worker/`, does what a web page cannot do alone.
 
-It also opens pack requests on GitHub, as a GitHub App. The app's private key is stored in Cloudflare as the secret `GITHUB_APP_KEY`.
+It opens pack requests on GitHub, as a GitHub App. The app's private key is stored in Cloudflare as the secret `GITHUB_APP_KEY`.
 
 Posters and film details come from TMDB through the same Worker, so nobody needs a key of their own. The owner's TMDB key is the secret `TMDB_KEY`. Cloudflare keeps details for a day and posters for up to 90 days.
+
+It can also read a member's public Letterboxd diary feed. The app does not use that at the moment.
 
 To deploy it, run `npm install` once in `worker/`, sign in with `npx cf auth login`, then run `npm run deploy` there.
 
@@ -32,7 +34,7 @@ A film's pack is one file in `packs/`. See `docs/PACKS.md`. Merging a pack redep
 
 ## Back up and restore
 
-In the app, open Settings and press **Back up** to save one file through the share sheet, or **Choose backup** to restore from one. Restoring replaces what is on the phone. Personal data stays on the phone and never belongs in this repository.
+In the app, open Settings, then **Back up and restore**. Press **Back up** to save one file through the share sheet, or **Choose backup** to restore from one. Restoring replaces what is on the phone. Personal data stays on the phone and never belongs in this repository.
 
 ## Design
 

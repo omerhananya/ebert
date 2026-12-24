@@ -37,6 +37,8 @@ export interface Note {
   text: string;
   createdAt: string;
   updatedAt: string;
+  /** When it was written, if that was during the film or right after it. */
+  moment?: 'during' | 'after';
 }
 
 /** Everything personal, and all of it goes in the backup. */
@@ -223,6 +225,29 @@ export function watchlist(library: Library, packs: Packs): Film[] {
   });
   const unlisted = library.films.filter((f) => packs.has(f.id) && !isWatched(library, f) && !listed.includes(f));
   return [...listed.filter((f) => packs.has(f.id)), ...unlisted, ...listed.filter((f) => !packs.has(f.id))];
+}
+
+export interface Pick { film: Film; why: string }
+
+/** Up to three films for a night with nothing chosen, each for one plain reason. */
+export function picks(library: Library, packs: Packs, details: (film: Film) => { director?: string; runtime?: number | null }): Pick[] {
+  const left = watchlist(library, packs), chosen: Pick[] = [];
+  const take = (film: Film | undefined, why: string) => {
+    if (!film || chosen.length === 3) return;
+    chosen.push({ film, why });
+    left.splice(left.indexOf(film), 1);
+  };
+  const last = watchedLatest(library).find((w) => w.date)?.film;
+  const director = last && details(last).director;
+  const same = director && left.find((f) => details(f).director === director);
+  if (same) take(same, `Same director as ${last!.title}`);
+  else if (last?.year) take(left.find((f) => f.year === last.year), `Same year as ${last.title}`);
+  const short = left.filter((f) => details(f).runtime).sort((a, b) => details(a).runtime! - details(b).runtime!);
+  if (short.length > 1) take(short[0], 'Shortest');
+  const oldest = [...library.watchlist].sort((a, b) => a.added.localeCompare(b.added)).map((w) => left.find((f) => f.id === w.filmId)).filter((f) => !!f);
+  if (oldest.length > 1) take(oldest[0], 'Waiting longest');
+  while (left.length && chosen.length < 3) take(left[0], packs.has(left[0].id) ? 'Pack ready' : 'On your watchlist');
+  return chosen;
 }
 
 export interface Shelf { name: string; films: Film[] }

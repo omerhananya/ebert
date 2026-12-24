@@ -201,3 +201,28 @@ test('adding a film again after watching it puts it back on the list once', () =
   assert.equal(library.watchlist.filter((w) => w.filmId === id).length, 1);
   assert.equal(lib.listedAs(library, film(library, 'Eraserhead')), 'here');
 });
+
+test('what is next: a reason each, never a watched film, and no film twice', () => {
+  const library = lib.emptyLibrary();
+  const add = (title: string, year: number, added?: string) => {
+    const f = lib.addFilm(library.films, { title, year, filmLink: null, tmdbId: null });
+    if (added) library.watchlist.push({ filmId: f.id, added });
+    return f;
+  };
+  const seen = add('Seen', 2007);
+  add('Long', 1990, '2026-01-01'); add('Same hand', 1997, '2026-02-01'); add('Short', 2001, '2026-03-01'); add('Newest', 2002, '2026-04-01');
+  library.viewings.push({ filmId: seen.id, date: '2026-12-01', rating: null, rewatch: false, review: null, source: 'here' } as never);
+  const facts: Record<string, { director?: string; runtime?: number }> = { Seen: { director: 'A' }, 'Same hand': { director: 'A', runtime: 150 }, Short: { runtime: 80 }, Long: { runtime: 200 } };
+  const pick = () => lib.picks(library, none, (f) => facts[f.title] ?? {}).map((p) => [p.film.title, p.why]);
+  assert.deepEqual(pick(), [['Same hand', 'Same director as Seen'], ['Short', 'Shortest'], ['Long', 'Waiting longest']]);
+  library.watchlist = library.watchlist.slice(0, 1);
+  assert.deepEqual(pick(), [['Long', 'On your watchlist']]);
+  library.watchlist = [];
+  assert.deepEqual(pick(), []);
+});
+
+test('a note jotted during the film survives a backup', () => {
+  const library = imported();
+  library.notes.push({ id: 'n', filmId: library.films[0].id, text: 'Silence', createdAt: '2026-12-24T20:00:00.000Z', updatedAt: '2026-12-24T20:00:00.000Z', moment: 'during' });
+  assert.equal(lib.readBackup(JSON.stringify(lib.makeBackup(library, '2026-12-24'))).library.notes[0].moment, 'during');
+});

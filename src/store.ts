@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { load, remove, save } from './db.ts';
-import { API, fetchFeed, type FeedEntry } from './feed.ts';
-import { emptyLibrary, mergeFeed, mergePacks, type Film, type Library, type Packs } from './library.ts';
+import { API } from './feed.ts';
+import { emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
+import type { Look } from './art.ts';
+import { readLook } from './look.ts';
 import { fetchMeta, isStale, type Meta } from './tmdb.ts';
 
 interface PackFile { slug: string; hash: string; pack: Pack }
@@ -21,7 +23,9 @@ export const state = {
   /** The chosen order of each list. */
   sorted: {} as Record<string, string>,
   /** When the diary last brought something new. */
-  feedChangedAt: null as string | null,
+  /** Whether the pictures move. Null leaves it to the phone's own setting. */
+  motion: null as boolean | null,
+  looks: {} as Record<string, Look>,
   problem: null as string | null,
 };
 
@@ -66,19 +70,21 @@ export function edit(change: (library: Library) => void): Promise<boolean> {
 }
 
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'feedChangedAt']);
+  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
   state.meta = saved.meta ?? {};
   state.member = saved.member ?? '';
   state.requested = saved.requested ?? {};
   state.sorted = saved.sorted ?? {};
-  state.feedChangedAt = saved.feedChangedAt ?? null;
+  state.motion = saved.motion ?? null;
+  state.looks = saved.looks ?? {};
   const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
   state.packs = merged.packs;
   state.ready = true;
   changed();
+  void remove('feedChangedAt');
   void remove('tmdbKey'); // Older versions asked each person for a key of their own.
 }
 
@@ -88,38 +94,17 @@ const site = async (path: string) => {
   return response.json();
 };
 
-async function refreshFeed() {
-  const { member } = state;
-  if (!member) return;
-  const { entries } = await fetchFeed(member);
-  if (state.member === member) await takeFeed(entries);
-}
-
-async function takeFeed(entries: FeedEntry[]) {
-  const merged = mergeFeed(state.library, entries);
-  if (JSON.stringify(merged) === JSON.stringify(state.library)) return;
-  if (await setLibrary(merged)) {
-    state.feedChangedAt = new Date().toISOString();
-    await keep({ feedChangedAt: state.feedChangedAt });
-    changed();
-  }
-}
-
-/** Reads the diary before saving the name, so a wrong name is never kept. */
-export async function follow(member: string): Promise<boolean> {
-  const { entries } = await fetchFeed(member);
-  state.member = member;
-  if (!(await keep({ member }))) return false;
+export async function setMotion(motion: boolean): Promise<void> {
+  state.motion = motion;
   changed();
-  await takeFeed(entries);
-  return true;
+  await keep({ motion });
 }
 
-/** What the diary already brought stays. */
-export function unfollow(): Promise<boolean> {
-  Object.assign(state, { member: '', feedChangedAt: null });
+/** The Letterboxd name shown on pack requests. */
+export function forgetMember(): Promise<boolean> {
+  state.member = '';
   changed();
-  return keep({ member: '', feedChangedAt: null });
+  return keep({ member: '' });
 }
 
 export async function setSort(list: string, sort: string): Promise<void> {
@@ -150,9 +135,9 @@ async function refreshPacks() {
 }
 
 let refreshing: Promise<unknown> | undefined;
-/** Offline, both simply fail and what is saved stays. */
+/** Looks for new packs. Offline it simply fails, and what is saved stays. */
 export function refresh(): Promise<unknown> {
-  return (refreshing ??= Promise.allSettled([refreshFeed(), refreshPacks()]).finally(() => { refreshing = undefined; }));
+  return (refreshing ??= refreshPacks().catch(() => {}).finally(() => { refreshing = undefined; }));
 }
 
 // Film details from TMDB: asked for once per film per session, three at a time, then kept for a few months.
@@ -182,4 +167,18 @@ async function work() {
     } catch { tried.delete(film.id); }
   }
   working--;
+}
+
+/** Reads a film's poster once for its colours and shapes, and again only if the poster changes. */
+const reading = new Set<string>();
+export async function wantLook(film: Film): Promise<void> {
+  const poster = state.meta[film.id]?.poster;
+  if (!poster || state.looks[film.id]?.poster === poster || reading.has(poster)) return;
+  reading.add(poster);
+  try {
+    state.looks = { ...state.looks, [film.id]: await readLook(poster) };
+    changed();
+    await keep({ looks: state.looks });
+  } catch { /* the plain colours stay until the poster can be read */ }
+  reading.delete(poster);
 }

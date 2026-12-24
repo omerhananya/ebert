@@ -1,43 +1,72 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { addFilm, findFilm, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
-import { day, filmPath, FilmRow, Parts, Poster } from './parts.tsx';
+import { addFilm, findFilm, picks, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
+import { split } from './art.ts';
+import { day, directorOf, FilmCard, filmPath, Poster, runtimeOf, time, tint, useLook } from './parts.tsx';
 import { edit, setSort, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
 
+const START_STEP = 5 * 60 * 1000;
+/** The next five-minute mark, kept current while the screen is open. */
+function useStart(): Date {
+  const next = () => Math.ceil(Date.now() / START_STEP) * START_STEP;
+  const [at, set] = useState(next);
+  useEffect(() => { const timer = setInterval(() => set(next()), 20_000); return () => clearInterval(timer); }, []);
+  return new Date(at);
+}
+const ends = (start: Date, minutes: number) => time(new Date(start.getTime() + minutes * 60_000));
+
 export function Tonight() {
-  const { library, packs, meta } = useStore();
+  const { library, packs } = useStore();
   const film = tonight(library, packs);
-  const next = watchlist(library, packs).filter((f) => f !== film).slice(0, 3);
-  const director = film && (packs.get(film.id)?.film.director ?? meta[film.id]?.crew.filter((c) => c.job === 'Director').map((c) => c.name).join(', '));
+  return film ? <Chosen key={film.id} film={film} /> : <Next />;
+}
+
+function Chosen({ film }: { film: Film }) {
+  const { packs, meta } = useStore();
+  const look = useLook(film), start = useStart(), minutes = runtimeOf(film);
+  const { dim, rest } = split(look.colours);
   return (
-    <>
-      {film ? (
-        <section class="card tonight">
-          <div class="hd">
-            <Poster film={film} big />
-            <div class="stack">
-              <p class="caption soft">Tonight</p>
-              <h1 class="title">{film.title}</h1>
-              <p class="caption soft">{[director, film.year].filter(Boolean).join(', ')}</p>
-            </div>
+    <div class="tonight" style={tint(look)}>
+      {meta[film.id]?.poster && <div class="backdrop"><Poster film={film} size={780} /></div>}
+      <a class="btn label gear" href="#/settings">Settings</a>
+      <section>
+        <h1><a href={filmPath(film)}>{film.title}</a></h1>
+        {minutes && (
+          <div class="times">
+            <p class="caption soft">Start<span class="clock">{time(start)}</span></p>
+            <svg viewBox="0 0 150 30" preserveAspectRatio="none" aria-hidden="true" fill="none">
+              <path d="M0 8 C50 8 60 24 150 20" stroke={dim} stroke-width="4" /><path d="M0 16 C60 14 80 4 150 10" stroke={rest[0]} stroke-width="6" /><path d="M0 24 C50 26 90 14 150 16" stroke={rest[1]} stroke-width="5" />
+            </svg>
+            <p class="caption soft">End<span class="clock">{ends(start, minutes)}</span></p>
           </div>
-          <a class="btn primary label wide" href={filmPath(film)}>Open film</a>
-        </section>
-      ) : (
-        <section class="stack">
-          <h1 class="title">Tonight</h1>
-          <p class="body soft">Pick a film and pin it.</p>
-          <div class="row"><a class="btn label" href="#/films">Find a film</a></div>
-        </section>
-      )}
-      {next.length > 0 && (
-        <section class="stack">
-          <h2 class="heading">Next on your watchlist</h2>
-          <Films films={next} />
-        </section>
-      )}
-    </>
+        )}
+        <a class="btn primary label wide" href={filmPath(film, packs.has(film.id) ? 'watch' : '')}>{packs.has(film.id) ? 'Start watching' : 'Open film'}</a>
+      </section>
+    </div>
+  );
+}
+
+/** Nothing is chosen yet: up to three films, each with the reason it is here. */
+function Next() {
+  const { library, packs } = useStore();
+  const start = useStart();
+  const next = picks(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }));
+  return (
+    <div class="plain">
+      <div class="top label"><span /><a href="#/settings">Settings</a></div>
+      <h1 class="display">What’s next?</h1>
+      {next.map(({ film, why }) => {
+        const minutes = runtimeOf(film);
+        return (
+          <a class="pick-film" key={film.id} href={filmPath(film)}>
+            <Poster film={film} />
+            <span><span class="caption hot">{why}</span><span class="title">{film.title}</span>{minutes && <span class="body soft">Ends at {ends(start, minutes)}</span>}</span>
+          </a>
+        );
+      })}
+      <a class="btn label wide" href="#/films">Find another film</a>
+    </div>
   );
 }
 
@@ -62,8 +91,8 @@ export function Library() {
   const seen = new Map(watched ? watchedLatest(library).map((s) => [s.film.id, s]) : []);
 
   return (
-    <>
-      <h1 class="title">Films</h1>
+    <div class="plain films">
+      <h1 class="display">Films</h1>
       <section class="stack">
         <input class="field body" type="search" placeholder="Search films" aria-label="Search films" autocomplete="off"
           value={query} onInput={(e) => view({ query: e.currentTarget.value })} />
@@ -74,32 +103,27 @@ export function Library() {
           </>
         ) : (
           <>
-            <Parts names={['Watchlist', 'Watched']} open={list} onOpen={(name) => view({ list: name })} />
-            {shelves.length > 0 && (
-              <label class="sort label">
-                Sort by
-                <select class="label" value={sort} onChange={(e) => setSort(list, e.currentTarget.value)}>
+            <div class="lists label">
+              {['Watchlist', 'Watched'].map((name) => <button key={name} class="label" aria-pressed={name === list} onClick={() => view({ list: name })}>{name}</button>)}
+              {shelves.length > 0 && <select class="label" aria-label="Sort by" value={sort} onChange={(e) => setSort(list, e.currentTarget.value)}>
                   {sorts.map((name) => <option key={name}>{name}</option>)}
-                </select>
-              </label>
-            )}
+                </select>}
+            </div>
             {shelves.map(({ name, films }) => (
               <Group key={name} name={name}>
-                {watched ? (
-                  <div>{films.map((film) => {
-                    const { date, rating } = seen.get(film.id)!;
-                    return <FilmRow key={film.id} film={film} detail={date ? `watched ${day(date)}` : ''} end={rating === null ? '' : `${rating}/5`} />;
-                  })}</div>
-                ) : <Films films={films} />}
+                <div class="grid">{films.map((film) => {
+                  const last = seen.get(film.id);
+                  return <FilmCard key={film.id} film={film} detail={last && [last.date && day(last.date), last.rating !== null && `${last.rating}/5`].filter(Boolean).join(', ')} />;
+                })}</div>
               </Group>
             ))}
             {!shelves.length && (watched
-              ? <p class="body soft">Films you log on Letterboxd appear here. <a href="#/settings">Follow your diary</a></p>
-              : <p class="body soft">Your watchlist comes from your Letterboxd export. <a href="#/settings">Import it</a></p>)}
+              ? <p class="body soft">Films you finish appear here.</p>
+              : <p class="body soft">Search for a film to start your watchlist, or <a href="#/settings">bring yours from Letterboxd</a>.</p>)}
           </>
         )}
       </section>
-    </>
+    </div>
   );
 }
 
@@ -141,15 +165,13 @@ function Elsewhere({ query, here }: { query: string; here: Film[] }) {
   };
   return (
     <>
-      <h3 class="label">More films</h3>
-      <div>
-        {rows.map(({ found, known }) => known ? <FilmRow key={found.tmdbId} film={known} /> : (
+      <h2 class="heading">More films</h2>
+      <div class="grid">
+        {rows.map(({ found, known }) => known ? <FilmCard key={found.tmdbId} film={known} /> : (
           <button class="film found" key={found.tmdbId} onClick={() => open(found)}>
-            <div class="poster">{found.poster && <img src={posterUrl(found.poster, 154)} alt="" crossOrigin="anonymous" loading="lazy" />}</div>
-            <div>
-              <span class="body">{found.title}</span>
-              {found.year && <span class="caption soft">{found.year}</span>}
-            </div>
+            <div class="poster">{found.poster ? <img src={posterUrl(found.poster, 342)} alt="" crossOrigin="anonymous" loading="lazy" /> : <span class="voice" aria-hidden="true">{found.title}</span>}</div>
+            <span class="voice">{found.title}</span>
+            {found.year && <span class="caption soft">{found.year}</span>}
           </button>
         ))}
       </div>
@@ -158,5 +180,5 @@ function Elsewhere({ query, here }: { query: string; here: Film[] }) {
 }
 
 function Films({ films }: { films: Film[] }) {
-  return <div>{films.map((f) => <FilmRow key={f.id} film={f} />)}</div>;
+  return <div class="grid">{films.map((f) => <FilmCard key={f.id} film={f} />)}</div>;
 }
