@@ -71,3 +71,10 @@ test('question bank: empty passes, a question needs a page or link', () => {
   assert.match(checkQuestions([q, q])[0], /used twice/);
   assert.ok(checkQuestions([{ ...q, source: { author: 'A', title: 'B', year: 2000 } } as any]).length);
 });
+
+broken('a critic named in the text', (p) => { p.pillars.story.notes[0].sources = ['admirer']; p.pillars.story.notes[0].text = `${p.sources.find((s: any) => s.id === 'admirer').person} finds it moving.`; }, /story, note 1: names .+ in the text; credit critics/);
+test('a maker of the film may be named in the text', () => {
+  const pack = fixture(), maker = pack.sources.find((s: any) => s.role === 'filmmaker');
+  Object.assign(pack.pillars.story.notes[1], { text: `${maker.person} wanted it dark.`, sources: [maker.id, 'admirer'] });
+  assert.ok(!checkPack(pack, 'fixture-film').some((p) => p.includes('names')));
+});

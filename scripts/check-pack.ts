@@ -53,6 +53,20 @@ export function checkPack(pack: Pack, slug: string): string[] {
     if (/["“”]/.test(item.text)) problems.push(`${where}: quoted words belong in a note's "quote"`);
   for (const id of repeated(notes.flatMap(([, n]) => (n.quote ? [n.quote.source] : [])))) problems.push(`sources: "${id}" is quoted more than once`);
 
+  // The film's makers are named in the text. Critics and scholars are credited underneath it.
+  const said: [string, string, string[]][] = [
+    ...notes.map(([where, n]): [string, string, string[]] => [where, n.text, n.sources]), ...links.map(([where, l]): [string, string, string[]] => [where, l.text, l.sources]),
+    ...pack.during.map((c, i): [string, string, string[]] => [`during ${i + 1}`, `${c.trigger} ${c.notice}`, c.sources]),
+  ];
+  const names = (text: string, name: string) => new RegExp(`(?<!\\p{L})${name.replace(/[^\p{L}\s-]/gu, '.')}(?!\\p{L})`, 'u').test(text);
+  const makers = pack.sources.filter((s) => s.role === 'filmmaker').map((s) => s.person).join(' ');
+  for (const s of pack.sources) if (s.role !== 'filmmaker') for (const person of s.person.split(/, | and /)) {
+    const last = person.split(' ').at(-1)!;
+    // A surname used where this critic is not cited belongs to someone in the film.
+    const shared = names(makers, last) || said.some(([, text, ids]) => !ids.includes(s.id) && names(text, last));
+    for (const [where, text, ids] of said) if (names(text, person) || (!shared && ids.includes(s.id) && names(text, last))) problems.push(`${where}: names ${person} in the text; credit critics and scholars only in "sources"`);
+  }
+
   const tooLong = (where: string, text: string, most: number) => { if (words(text) > most) problems.push(`${where}: ${words(text)} words, and ${most} is the most`); };
   for (const [where, n] of pillarNotes) tooLong(where, n.text, 50);
   for (const [where, n] of views) tooLong(where, n.text, 32);

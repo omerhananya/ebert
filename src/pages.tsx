@@ -1,9 +1,9 @@
 // The pages of a pack, in the order they are read.
-import type { ComponentChildren, CSSProperties } from 'preact';
+import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawPillar, GROUND, mix, SHEET, split, type Scene } from './art.ts';
+import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, type Scene } from './art.ts';
 import type { Film } from './library.ts';
-import { PILLARS, pillarName, sourcesFor, type Pack, type PackNote, type Pillar } from './pack.ts';
+import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top } from './parts.tsx';
 import { Picture } from './picture.tsx';
 
@@ -50,8 +50,8 @@ const PLACE: Record<Pillar, [width: number, full: number, small: number]> = {
 };
 const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet' };
 
-export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & { pillar: Pillar }) {
-  const { title, notes, after } = pack.pillars[pillar];
+/** A picture and its title that shrink into a banner as the page is read, and grow back at the top. */
+function Unfolding({ title, place: [wide, full, tucked], draw, children }: { title: string; place: [number, number, number]; draw: Parameters<typeof Picture>[0]['draw']; children: (big: Ref<HTMLHeadingElement>) => ComponentChildren }) {
   const banner = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDivElement>(null), fade = useRef<HTMLDivElement>(null), small = useRef<HTMLDivElement>(null), soft = useRef<HTMLDivElement>(null), big = useRef<HTMLHeadingElement>(null);
   const [place, setPlace] = useState<CSSProperties>({});
 
@@ -60,7 +60,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
     let next = 0, fit = () => {};
     const measure = () => {
       const width = box.clientWidth, inset = box.offsetHeight - FULL - STRIP;
-      const scale = Math.max(width / 390, (FULL + inset) / FULL), [wide, full, tucked] = PLACE[pillar];
+      const scale = Math.max(width / 390, (FULL + inset) / FULL);
       const sheetWidth = wide * scale;
       setPlace({ width: `${sheetWidth}px`, height: `${(sheetWidth * SHEET.height) / SHEET.width}px`, left: `${(width - sheetWidth) / 2}px` });
       // Once small, the part that shows is centred under the bar.
@@ -84,19 +84,29 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
     sized.observe(box); sized.observe(big.current!);
     addEventListener('scroll', scroll, { passive: true });
     return () => { sized.disconnect(); removeEventListener('scroll', scroll); cancelAnimationFrame(next); };
-  }, [pillar]);
+  }, [title]);
 
-  const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
   return (
     <>
       <div class="banner" ref={banner}>
         <div class="sheet" ref={sheet} style={place}>
-          <Picture draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawPillar(pillar, g, scene, t); }} />
+          <Picture draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); draw(g, w, h, t); }} />
         </div>
         <div class="fade" ref={fade} />
         <div class="strip" ref={small} aria-hidden="true"><span>{title}</span></div>
       </div>
       <div class="under-banner" ref={soft} />
+      {children(big)}
+    </>
+  );
+}
+
+export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & { pillar: Pillar }) {
+  const { title, notes, after } = pack.pillars[pillar];
+  const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
+  return (
+    <Unfolding title={title} place={PLACE[pillar]} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)}>{(big) => (
+      <>
       <Top back={film.title} to={filmPath(film)} here={pillarName(pillar)} />
       <article class="pillar">
         <h1 class="idea" ref={big}>{title}</h1>
@@ -107,39 +117,43 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
         <Steps film={film} pack={pack} watched={watched} page={pillar} />
       </article>
-    </>
+      </>
+    )}</Unfolding>
   );
 }
 
 export function ThemePage({ film, pack, scene, watched, index }: PageProps & { index: number }) {
   const theme = pack.themes[index];
-  const colour = [scene.dim, ...scene.rest][index];
+  const colour = [scene.dim, ...scene.rest][index], ground = mix(colour, GROUND, 0.27);
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
-  const open = links.filter((l) => watched || l.spoiler !== 'full'), later = links.filter((l) => !open.includes(l)).map((l) => pillarName(l.pillar));
-  const name = useRef<HTMLHeadingElement>(null);
-  // As large as fits, leaving the right edge to the ribbon.
+  const people = voices(pack, theme.links.flatMap((l) => l.sources));
+  const name = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const fit = () => {
       const h = name.current;
       if (!h) return;
       h.style.fontSize = '100px';
-      const words = document.createRange();
-      words.selectNodeContents(h);
-      h.style.fontSize = `${Math.min(112, (100 * h.clientWidth * 0.77) / words.getBoundingClientRect().width)}px`;
+      h.style.fontSize = `${Math.min(150, (100 * h.parentElement!.clientWidth) / h.offsetWidth)}px`;
     };
     fit();
     void document.fonts.ready.then(fit);
   }, [theme.name]);
   return (
-    <div class="theme" style={{ '--strand': colour, background: mix(colour, GROUND, 0.27) } as CSSProperties}>
-      <svg viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true"><path d="M356 -1 C356 66 34 30 34 97" fill="none" stroke={colour} stroke-width="12" vector-effect="non-scaling-stroke" /></svg>
-      <Top back={film.title} to={filmPath(film)} />
-      <h1 ref={name}>{theme.name}</h1>
-      <div class="links">
-        {open.map((l) => <div class="said" key={l.pillar}><h2 class="label hot">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>)}
-        {later.length > 0 && <p class="body">{new Intl.ListFormat('en-GB').format(later)} {later.length > 1 ? 'open' : 'opens'} after the film.</p>}
-        <Steps film={film} pack={pack} watched={watched} page={`theme-${index + 1}`} />
-      </div>
+    <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
+      <Unfolding title={theme.name} place={[390, -104, -190]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, t)}>{(big) => (
+        <>
+          <Top back={film.title} to={filmPath(film)} />
+          <article class="pillar">
+            <h1 ref={big}><span ref={name} data-here>{theme.name}</span></h1>
+            <div class="links">
+              {links.map((l) => watched || l.spoiler !== 'full'
+                ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>
+                : <div class="said waiting" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="body">Opens after the film.</p></div>)}
+            </div>
+            <Steps film={film} pack={pack} watched={watched} page={`theme-${index + 1}`} />
+          </article>
+        </>
+      )}</Unfolding>
     </div>
   );
 }

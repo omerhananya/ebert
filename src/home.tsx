@@ -58,7 +58,7 @@ function Next() {
       {next.map(({ film, why }) => {
         const minutes = runtimeOf(film);
         return (
-          <a class="pick-film" key={film.id} href={filmPath(film)}>
+          <a class="pick-film" data-film={film.id} key={film.id} href={filmPath(film)}>
             <Poster film={film} />
             <span><span class="caption hot">{why}</span><span class="title">{film.title}</span>{minutes && <span class="body soft">Ends at {ends(start, minutes)}</span>}</span>
           </a>

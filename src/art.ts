@@ -283,22 +283,36 @@ export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number) {
 export type Bead = 'none' | 'open' | 'waiting';
 export interface Ribbon { colour: string; people: number; beads: Bead[] }
 /** Where the five pillars sit, from the top of the weave, and where it ends. */
-export const WEAVE_ROWS = [142, 230, 318, 406, 494];
-export const WEAVE_END = 574;
+export const WEAVE_ROWS = [150, 264, 378, 492, 606];
+export const WEAVE_END = 706;
 // Places from the right edge at the top and at each pillar.
 const LANES: Record<number, number[][]> = {
   2: [[82, 82, 34, 82, 34, 82], [34, 34, 82, 34, 82, 34]],
   3: [[94, 94, 30, 62, 94, 30], [62, 62, 94, 30, 62, 94], [30, 30, 62, 94, 30, 62]],
 };
 
-/** `filled` runs from 0 to 1 as the beads that waited for the film open. Height beyond `WEAVE_END` is added above the first pillar, beside the title. */
+/** The height of a theme's band under the weave. */
+export const BAND = 132;
+/** The places the ribbons leave the weave by, from the right edge. */
+const EXITS = [94, 62, 30];
+/** `filled` runs from 0 to 1 as the beads that waited for the film open. Ribbons without beads hang loose, side by side. */
 export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number) {
-  const inset = H - WEAVE_END, ys = [-14, ...WEAVE_ROWS.map((y) => y + inset), H];
-  const lanes = ribbons.map((_, k) => [...LANES[ribbons.length][k].map((right) => W - right), (W * (k + 0.5)) / ribbons.length]);
+  const ys = [0, ...WEAVE_ROWS, WEAVE_END], loose = ribbons.every((r) => !r.beads.length), exits = EXITS.slice(-ribbons.length);
+  const lanes = ribbons.map((_, k) => [...(loose ? Array(6).fill(exits[k]) : LANES[ribbons.length][k]), exits[k]].map((right) => W - right));
   // Both the lane and the sway are level where two stretches meet, so a ribbon never bends sharply there.
   const at = (k: number, i: number, y: number) => {
     const u = (y - ys[i]) / (ys[i + 1] - ys[i]);
     return lanes[k][i] + (lanes[k][i + 1] - lanes[k][i]) * u * u * (3 - 2 * u) + sin(Math.PI * u) ** 2 * sin(t * 0.8 + i * 1.3 + k * 2.1) * 6;
+  };
+  // They come in from the left, under the title, and turn down into the first pillar.
+  const enter = (k: number, width: number, colour: string) => {
+    const x = lanes[k][1], right = W - x, y0 = 12 + (right - 30) * 0.42;
+    g.beginPath();
+    for (let n = 0; n <= 60; n++) {
+      const u = n / 60, v = 1 - u, bend = 3 * v * v * u + 3 * v * u * u, sway = sin(Math.PI * u) ** 2 * 6;
+      g.lineTo(-20 * v ** 3 + x * (bend + u ** 3) + sin(t * 0.7 + k) * sway * u, y0 * (v ** 3 + bend) + ys[1] * u ** 3 + sin(t * 0.8 + u * 7 + k * 2.1) * sway * v);
+    }
+    g.strokeStyle = colour; g.lineWidth = width; g.stroke();
   };
   const strand = (k: number, i: number, from: number, to: number, width: number, colour: string) => {
     g.beginPath();
@@ -308,9 +322,19 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
   g.lineCap = 'butt'; g.lineJoin = 'round';
   for (let i = 0; i < ys.length - 1; i++) for (let q = 0; q < ribbons.length; q++) {
     const k = (q + i) % ribbons.length, { colour, people } = ribbons[k], width = 2.2 * max(2, min(5, people));
+    if (!i) { enter(k, width + 6, GROUND); enter(k, width, colour); continue; }
     strand(k, i, ys[i], ys[i + 1], width + 6, GROUND);
     strand(k, i, max(ys[0], ys[i] - 1), min(H, ys[i + 1] + 1), width, colour);
   }
+  // Below the weave each ribbon runs on through the bands, and ends at its own theme.
+  if (H > WEAVE_END) ribbons.forEach(({ colour, people }, k) => {
+    const end = WEAVE_END + BAND * (k + 0.5), x = lanes[k][6];
+    g.beginPath();
+    for (let y = WEAVE_END - 1; y <= end; y += 3) { const u = max(0, (y - WEAVE_END) / (end - WEAVE_END)); g.lineTo(x + sin(Math.PI * u) ** 2 * sin(t * 0.8 + y * 0.012 + k * 2.1) * 5, y); }
+    g.lineTo(x, end);
+    g.strokeStyle = colour; g.lineWidth = 2.2 * max(2, min(5, people)); g.stroke();
+    g.beginPath(); g.arc(x, end, 13 + sin(t * 1.2 + k) * 1.2, 0, TAU); g.fillStyle = colour; g.fill();
+  });
   ribbons.forEach(({ colour, beads }, k) => beads.forEach((bead, i) => {
     if (bead === 'none') return;
     const x = lanes[k][i + 1], y = ys[i + 1], dot = (r: number, c: string) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); };
@@ -320,4 +344,23 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
     if (part) dot(11 * part, colour);
     g.beginPath(); g.arc(x, y, 10, 0, TAU); g.strokeStyle = colour; g.lineWidth = 3; g.stroke();
   }));
+}
+
+/** One thread for each person who raises the theme, twisting together into one. The film's genres shape the turn, as in the story. */
+export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, people: number, t: number) {
+  const { width: W, height: H } = SHEET, count = max(3, min(9, people)), steps = 64;
+  const [sharp, flow, bounce] = s.line, parts: { depth: number; line: number[]; thick: number }[] = [];
+  const point = (n: number, u: number) => {
+    const reach = 14 + 96 * (1 - u * u * (3 - 2 * u)), a = (n / count) * TAU + u * 7.5 + t * 0.22;
+    return [W / 2 + reach * ((flow + bounce) * sin(a) + sharp * zig(a)) + sin(t * 0.4 + u * 4) * 5, u * H, cos(a)];
+  };
+  for (let n = 0; n < count; n++) for (let i = 0; i < steps; i++) {
+    const [x, y, depth] = point(n, i / steps), [x2, y2] = point(n, (i + 1) / steps);
+    parts.push({ depth, line: [x, y, x2, y2], thick: 6 + depth * 2.4 });
+  }
+  g.lineCap = 'round';
+  for (const { depth, line: [x, y, x2, y2], thick } of parts.sort((a, b) => a.depth - b.depth)) {
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2);
+    g.strokeStyle = mix(colour, ground, 0.42 + 0.29 * (depth + 1)); g.lineWidth = thick; g.stroke();
+  }
 }

@@ -41,7 +41,11 @@ Shown when no film is chosen for tonight. Up to three films from the watchlist, 
 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
 - **Order:** the five pillars, every theme, where they split, stories from the set, reading, then notes. Before the film, where they split and the stories are left out.
-- **Without a pack:** the same page with its poster, colours and notes, and hills traced from the poster in place of the weave.
+- **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
+- **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer; the cinematographer; the composer. A missing one is left out.
+- **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
+- **Name at the top:** it appears once the large title has scrolled away. Touching it goes back to the top.
+- **Going back:** from a pillar or theme, the film's page is where it was left.
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
 - **Notes:** each says whether it was jotted during the film.
 
@@ -51,11 +55,13 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 
 - **Colours:** the three strongest colours in the poster, lightened until they can be read on the background. A poster with fewer is filled up with its palest tone. No poster means the app's own colours.
 - **Weave:** one ribbon for each theme, wider when more people raise it. A bead means someone ties the theme to that pillar, and an open bead waits for the film.
+- **Theme:** one thread for each person who raises it, from 3 to 9, twisting into one. Genres shape the turn, as in Story.
 - **Story:** one fold for every 20 minutes.
 - **Acting:** the film's genres shape the line, averaged when there are several. With none known, it flows.
 - **Staging:** five layers traced from the light and dark parts of the poster.
 - **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides.
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
+- **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
 ## Contacting others

@@ -7,6 +7,9 @@ button, input, textarea, select { margin: 0; -webkit-appearance: none; appearanc
 button:disabled { opacity: .5; cursor: default; }
 blockquote { margin: 0; }
 input[type=search]::-webkit-search-cancel-button { display: none; }
+/* No scroll bar anywhere. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 canvas { display: block; width: 100%; height: 100%; }
 [role=status]:empty { display: none; }
 
@@ -39,26 +42,32 @@ canvas { display: block; width: 100%; height: 100%; }
 .by a { padding: 4px 0; }
 .display { margin-bottom: 4px; }
 
-/* A film's page: its poster, then the weave running out of it */
-.over { position: relative; }
+/* A film's page. It opens like a title card, the same for every film, and the ribbons come in under it. */
+.opening { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
+.over { position: absolute; inset: 0 0 auto; }
 .over .poster { border-radius: 0; }
-.over::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(to top, var(--ground), transparent); }
-.no-poster { height: calc(var(--top) + 20px); }
-.weave { position: relative; padding-bottom: 464px; }
-.threads { position: absolute; inset: 0; }
-.weave header, .bare header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 8px var(--space-4) 26px; }
-.weave header { padding-right: 116px; }
-.weave h1, .bare h1 { font: 400 clamp(2.2rem, 11vw, 4rem)/.98 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
-.weave header .btn { margin-top: 4px; }
-.bare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
-.bare header .stack { width: 100%; margin-top: 4px; }
-.bare > section { padding: 0 var(--space-4); }
-.traced { height: 250px; -webkit-mask-image: linear-gradient(to top, transparent, #000 40px); mask-image: linear-gradient(to top, transparent, #000 40px); }
-.bare header { padding-bottom: 0; }
-.word { position: absolute; left: var(--space-4); right: 108px; height: 64px; font: 400 60px/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
-.themes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.themes a { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; font-size: min(1.4375rem, 6vw); }
-.under { display: grid; gap: var(--space-4); padding: var(--space-3) var(--space-4) 0; }
+.opening header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 4px var(--space-4) 14px; background: var(--ground); }
+.opening header::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
+.opening h1 { font: 400 clamp(2.6rem, 17vw, 6rem)/.9 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
+.opening .stack { width: 100%; }
+.opening .btn { margin-top: 6px; }
+.stayed { font: 400 1.6875rem/1.2 var(--font-voice); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.weave { position: relative; height: 706px; }
+.weave.loose { -webkit-mask-image: linear-gradient(to top, transparent, #000 40px); mask-image: linear-gradient(to top, transparent, #000 40px); }
+.threads { position: absolute; top: 0; left: 0; }
+.part .caption { font-size: min(.8125rem, 17px); line-height: 1.35; }
+.part { position: absolute; left: var(--space-4); right: 112px; display: grid; gap: 2px; }
+.word { font: 400 60px/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
+/* The themes. The ribbons run on over them, and each ends at its own name. */
+.bands-of { display: grid; }
+.bands-of a { display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+.weave .threads { z-index: 1; pointer-events: none; }
+/* The film's name, once the large one has scrolled away. */
+.pinned { position: fixed; z-index: 2; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 84px); padding: calc(var(--top) + 14px) var(--space-4) 0; border: 0; background: linear-gradient(to bottom, var(--ground) 45%, color-mix(in srgb, var(--ground) 80%, transparent) 70%, transparent); color: var(--ink); text-align: left; opacity: 0; visibility: hidden; cursor: pointer; }
+.pinned span { display: block; height: 100%; overflow: hidden; font: 400 1.5rem/1.2 var(--font-voice); letter-spacing: -.015em; white-space: nowrap; text-overflow: ellipsis; }
+.under { display: grid; gap: 30px; padding: 26px var(--space-4) 0; }
+.lines { display: grid; }
+.lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
 /* What is true of this film for him: beads on a ribbon of its own */
 .own-beads { position: relative; display: grid; justify-items: start; }
 .own-bead { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 72px; padding: 0 1px 0 0; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
@@ -88,16 +97,15 @@ canvas { display: block; width: 100%; height: 100%; }
 .late { display: grid; gap: 10px; padding-top: 16px; border-top: 2px solid var(--accent); }
 .later { padding-top: 16px; border-top: 1px solid var(--line); }
 
-/* A theme. Its ribbon runs down beside the name and crosses under it, never behind the letters. */
-.theme { position: relative; min-height: 100dvh; margin-bottom: calc(-1 * (var(--foot) + var(--space-4))); padding: calc(var(--top) + 62px) 0 calc(var(--foot) + var(--space-4)); }
-.theme .top { background: none; position: absolute; left: 0; right: 0; padding-right: 64px; }
-.theme > svg { position: absolute; top: calc(var(--top) + 176px); left: 0; width: 100%; height: 96px; overflow: visible; }
-.theme::before, .theme::after { content: ""; position: absolute; width: 12px; background: var(--strand); }
-.theme::before { top: 0; height: calc(var(--top) + 176px); left: calc(100% * 356 / 390 - 6px); }
-.theme::after { top: calc(var(--top) + 271px); bottom: 0; left: calc(100% * 34 / 390 - 6px); }
-.theme h1 { display: flex; align-items: center; height: 118px; padding-left: 16px; font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
-.links { display: grid; gap: 24px; padding: 88px var(--space-4) 0 max(66px, 17vw); }
-.theme .by { color: var(--ink); }
+/* A theme unfolds like a pillar, on its own colour. A bead marks each part of the film it runs through. */
+.theme { min-height: 100dvh; margin-bottom: calc(-1 * (var(--foot) + var(--space-4))); padding-bottom: calc(var(--foot) + var(--space-4)); }
+.theme .pillar > h1 { font: 400 100px/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; }
+.links { position: relative; display: grid; gap: 34px; padding: 6px 0 10px 46px; }
+.links::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 10px; background: linear-gradient(transparent, var(--strand) 26px calc(100% - 60px), transparent); }
+.links .said { position: relative; }
+.links .said::before { content: ""; box-sizing: border-box; position: absolute; left: -44px; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--strand); box-shadow: 0 0 0 4px var(--ground); }
+.links .waiting::before { background: var(--ground); border: 3px solid var(--strand); }
+.theme .by, .theme .caption { color: var(--ink); }
 .theme .hot { color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
 
 /* Where they split */
@@ -183,3 +191,14 @@ html:has(.tonight, .next) { overscroll-behavior: none; }
 .dark-step h1:not(.display) { font: 400 4rem/.95 var(--font-voice); letter-spacing: -.035em; }
 .write { justify-content: flex-start; gap: 22px; padding-top: calc(env(safe-area-inset-top) + 60px); }
 .write .field { height: 300px; border: 0; padding: var(--space-4); }
+
+/* Going from page to page, what both pages share moves from its old place to its new one. */
+.tabs { view-transition-name: tabs; }
+.over .poster, .backdrop .poster { view-transition-name: poster; }
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-old(tabs) { display: none; }
+::view-transition-new(tabs) { animation: none; }
+::view-transition-group(poster) { overflow: hidden; }
+::view-transition-old(poster), ::view-transition-new(poster) { height: 100%; object-fit: cover; }
+::view-transition-old(name), ::view-transition-new(name) { height: 100%; width: auto; }
