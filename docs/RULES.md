@@ -49,7 +49,6 @@ Up to three films from the watchlist, picked in this order:
 - **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
 - **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer, or else the art director or set decorator; the cinematographer; the composer, or else the sound designer, sound editor or sound mixer. A missing one is left out.
 - **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
-- **Another poster:** the film's own first, then up to six that TMDB marks as having no lettering, in TMDB's order. Nothing is chosen for you, and nothing changes until you press the button. The chosen poster is used everywhere, colours the film, and goes in the backup.
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom, and each page opens as the finger reaches it.
 - **Pillars and themes:** both open with their picture and their name as wide as the screen. The name keeps its size while the page is read, and slides into the picture.
