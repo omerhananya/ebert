@@ -43,8 +43,8 @@ export interface Note {
 export interface Library {
   films: Film[];
   viewings: Viewing[];
-  /** In Letterboxd's order, newest first. */
-  watchlist: { filmId: string; added: string }[];
+  /** Newest first. `here` marks a film added in Ebert that is not known to be on Letterboxd yet. */
+  watchlist: { filmId: string; added: string; here?: boolean }[];
   notes: Note[];
   /** Unsaved text, by film. */
   unsaved: Record<string, string>;
@@ -149,8 +149,10 @@ export function mergeExport(before: Library, data: LetterboxdExport, today: stri
   };
 
   library.watchlist = data.watchlist
-    .map((row) => ({ filmId: film(row).id, added: row.added }))
-    .reverse()
+    .map((row): Library['watchlist'][number] => ({ filmId: film(row).id, added: row.added }))
+    .reverse();
+  const listed = new Set(library.watchlist.map((w) => w.filmId));
+  library.watchlist = [...before.watchlist.filter((w) => w.here && !listed.has(w.filmId)), ...library.watchlist]
     .sort((a, b) => b.added.localeCompare(a.added));
   for (const row of data.watched) film(row).seen = true;
   for (const row of data.ratings) film(row).rating = row.rating;
@@ -199,12 +201,25 @@ export function tonight(library: Library, packs: Packs): Film | undefined {
     .sort((a, b) => library.opened[b.id].localeCompare(library.opened[a.id]))[0];
 }
 
+const watchedSince = (library: Library, film: Film, added: string) =>
+  (film.markedWatched ?? '') >= added || library.viewings.some((v) => v.filmId === film.id && (v.date ?? '') >= added);
+
+/** Where a film stands: from Letterboxd, added here and still to be sent, or not on the list. */
+export function listedAs(library: Library, film: Film): 'letterboxd' | 'here' | null {
+  const entry = library.watchlist.find((w) => w.filmId === film.id);
+  if (!entry || watchedSince(library, film, entry.added)) return null;
+  return entry.here ? 'here' : 'letterboxd';
+}
+
+/** Changes `library`. */
+export function addToWatchlist(library: Library, filmId: string, today: string) {
+  library.watchlist = [{ filmId, added: today, here: true }, ...library.watchlist.filter((w) => w.filmId !== filmId)];
+}
+
 export function watchlist(library: Library, packs: Packs): Film[] {
-  const since = (film: Film, added: string) =>
-    (film.markedWatched ?? '') >= added || library.viewings.some((v) => v.filmId === film.id && (v.date ?? '') >= added);
   const listed = library.watchlist.flatMap(({ filmId, added }) => {
     const film = library.films.find((f) => f.id === filmId);
-    return film && !since(film, added) ? [film] : [];
+    return film && !watchedSince(library, film, added) ? [film] : [];
   });
   const unlisted = library.films.filter((f) => packs.has(f.id) && !isWatched(library, f) && !listed.includes(f));
   return [...listed.filter((f) => packs.has(f.id)), ...unlisted, ...listed.filter((f) => !packs.has(f.id))];
