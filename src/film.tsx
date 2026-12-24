@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'preact/hooks';
-import { isWatched, ratingOf, viewingsOf, watchlist, type Film, type Note } from './library.ts';
+import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
 import { sourcesFor } from './pack.ts';
 import { Confirm, day, filmPath, Outside, Poster, SourcedNote, today } from './parts.tsx';
 import { edit, useStore } from './store.ts';
 
 const letterboxd = (film: Film) =>
-  film.filmLink ?? film.shortLink ?? `https://letterboxd.com/search/${encodeURIComponent([film.title, film.year].filter(Boolean).join(' '))}/`;
+  film.filmLink ?? film.shortLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null) ??
+  `https://letterboxd.com/search/${encodeURIComponent([film.title, film.year].filter(Boolean).join(' '))}/`;
 
 const packRequest = (film: Film) =>
   `https://github.com/omerhananya/ebert/issues/new?title=${encodeURIComponent(`Pack request: ${film.title}${film.year ? ` (${film.year})` : ''}`)}`;
@@ -20,13 +21,16 @@ export function FilmPage({ film }: { film: Film }) {
   const director = pack?.film.director ?? details?.crew.filter((c) => c.job === 'Director').map((c) => c.name).join(', ');
   const runtime = pack?.film.runtime ?? details?.runtime;
   const pinned = library.pinned === film.id;
+  const listed = listedAs(library, film);
   const status = [
     watched && [lastSeen ? `Watched ${day(lastSeen)}` : 'Watched', rating !== null && `rated ${rating}/5`].filter(Boolean).join(', '),
-    watchlist(library, new Map()).includes(film) && 'On your watchlist',
+    listed && (listed === 'here' ? 'On your watchlist, not on Letterboxd yet' : 'On your watchlist'),
   ].filter(Boolean);
 
   useEffect(() => { void edit((l) => { l.opened[film.id] = new Date().toISOString(); }); }, [film.id]);
 
+  const unlist = () => edit((l) => { l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); });
+  const sent = () => edit((l) => { delete l.watchlist.find((w) => w.filmId === film.id)!.here; });
   const mark = (date: string | null) => edit((l) => { l.films.find((f) => f.id === film.id)!.markedWatched = date; });
 
   return (
@@ -43,10 +47,22 @@ export function FilmPage({ film }: { film: Film }) {
         <div class="row">
           <button class={pinned ? 'btn chosen label' : 'btn label'} aria-pressed={pinned}
             onClick={() => edit((l) => { l.pinned = pinned ? null : film.id; })}>{pinned ? 'Pinned for tonight' : 'Pin for tonight'}</button>
+          {/* A film watched today would leave the list at once. */}
+          {!listed && (lastSeen ?? '') < today() && <button class="btn label" onClick={() => edit((l) => addToWatchlist(l, film.id, today()))}>Add to watchlist</button>}
           {!watched && <button class="btn label" onClick={() => mark(today())}>Mark as watched</button>}
           {film.markedWatched && <button class="btn quiet label" onClick={() => mark(null)}>Undo watched</button>}
-          <Outside class="btn quiet label" href={letterboxd(film)}>Open in Letterboxd</Outside>
+          {listed !== 'here' && <Outside class="btn quiet label" href={letterboxd(film)}>Open in Letterboxd</Outside>}
         </div>
+        {listed === 'here' && (
+          <div class="card stack">
+            <p class="body">To send this to Letterboxd, open its page there and add it to your watchlist.</p>
+            <div class="row">
+              <Outside class="btn label" href={letterboxd(film)}>Open in Letterboxd</Outside>
+              <button class="btn label" onClick={sent}>I added it there</button>
+              <button class="btn quiet label" onClick={unlist}>Remove from watchlist</button>
+            </div>
+          </div>
+        )}
         {!pack && <p class="body soft">No pack yet. <Outside href={packRequest(film)}>Request one</Outside></p>}
       </section>
 

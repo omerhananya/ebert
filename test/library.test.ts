@@ -144,3 +144,33 @@ test('backup restores exactly, and refuses other files', () => {
   const orphan = lib.makeBackup({ ...library, films: [] }, 'x');
   assert.throws(() => lib.readBackup(JSON.stringify(orphan)), /damaged/);
 });
+
+test('a film added here stays through imports until Letterboxd has it', () => {
+  const library = imported();
+  const { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995, tmdbId: 949 });
+  lib.addToWatchlist(library, id, '2026-12-24');
+  assert.equal(lib.listedAs(library, film(library, 'Heat')), 'here');
+  assert.equal(lib.watchlist(library, none)[0].title, 'Heat');
+
+  const again = imported(library);
+  assert.equal(lib.listedAs(again, film(again, 'Heat')), 'here');
+  assert.equal(again.watchlist.length, 4);
+
+  const sent = readExport(zip(files({ 'watchlist.csv': 'Date,Name,Year,Letterboxd URI\n2026-12-25,Heat,1995,https://boxd.it/h\n' })));
+  const after = lib.mergeExport(again, sent, '2026-12-25');
+  assert.equal(lib.listedAs(after, film(after, 'Heat')), 'letterboxd');
+  assert.equal(after.watchlist.length, 1);
+
+  film(library, 'Heat').markedWatched = '2026-12-24';
+  assert.equal(lib.listedAs(library, film(library, 'Heat')), null);
+});
+
+test('adding a film again after watching it puts it back on the list once', () => {
+  const library = imported();
+  const { id } = film(library, 'Eraserhead');
+  film(library, 'Eraserhead').markedWatched = '2026-12-01';
+  assert.equal(lib.listedAs(library, film(library, 'Eraserhead')), null);
+  lib.addToWatchlist(library, id, '2026-12-24');
+  assert.equal(library.watchlist.filter((w) => w.filmId === id).length, 1);
+  assert.equal(lib.listedAs(library, film(library, 'Eraserhead')), 'here');
+});

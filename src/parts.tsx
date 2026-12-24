@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { isWatched, ratingOf, type Film } from './library.ts';
+import { isWatched, listedAs, ratingOf, type Film } from './library.ts';
 import { sourcesFor, type Pack, type PackNote } from './pack.ts';
 import { useStore, wantMeta } from './store.ts';
 
@@ -42,13 +42,14 @@ export function Poster({ film, big }: { film: Film; big?: boolean }) {
 export function FilmRow({ film, detail, end }: { film: Film; detail?: string; end?: string }) {
   const { library, packs } = useStore();
   const rating = isWatched(library, film) ? ratingOf(library, film) : null;
+  const more = detail ?? (listedAs(library, film) === 'here' ? 'not on Letterboxd yet' : null);
   const last = end ?? (packs.has(film.id) ? 'Pack' : rating !== null ? `${rating}/5` : null);
   return (
     <a class="film" href={filmPath(film)}>
       <Poster film={film} />
       <div>
         <span class="body">{film.title}</span>
-        {(film.year || detail) && <span class="caption soft">{[film.year, detail].filter(Boolean).join(', ')}</span>}
+        {(film.year || more) && <span class="caption soft">{[film.year, more].filter(Boolean).join(', ')}</span>}
       </div>
       {last && <span class="caption soft">{last}</span>}
     </a>
