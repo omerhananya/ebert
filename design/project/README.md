@@ -2,34 +2,38 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 
 ## Voice
 
-- The app says little, in sentence case and plain words: "No pack yet", "Copy and open Letterboxd".
+- The app says little, in sentence case and plain words: "No pack yet", "Watch it tonight".
 - People do the talking. Every note shows who said it and where.
 - Never praise, nudge or count. No streaks, totals, exclamation marks or emoji.
 
 ## Colour
 
-- Put screens on `ground` and grouped content on `surface`. Depth comes from these soft steps. Do not add shadows, gradients or glows.
+- Every screen sits on `ground`, the same for every film. Lines and space separate things, not boxes.
 - Write in `ink`, with `ink-soft` for sources and dates.
-- `velvet` is the only accent. Fill one element per screen with it at most, always with `on-velvet` text. Links and the focus ring use it as a line or text colour.
+- `accent` is for the main action, the chosen tab and the way onward. Text on it is always `on-accent`.
+- Inside a film, `accent`, `second` and `dim` take the three strongest colours of its poster. `src/art.ts` lightens them until they can be read on `ground`.
 - `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme.
 
 ## Type
 
-- Newsreader is for films and people: titles, section names, quotations, paraphrase and Omer's own notes.
-- Figtree is for the app: buttons, film names in lists, dates and source details.
-- Nothing is smaller than `caption`. Sizes are in rem so that text follows the iPhone's text size setting. Let text wrap; never cut it off.
+- Newsreader is for films and people: titles, pillars, paragraphs and the reader's own notes. Let it be large.
+- Figtree is for the app: buttons, labels, dates and source details.
+- Nothing is smaller than `caption`. Text styles are in rem so that they follow the iPhone's text size setting.
 
-## Space and shape
+## Pictures
 
-- Use `space-4` for the screen gutter and `space-6` between film page sections. Leave empty space empty.
-- Buttons are pills, cards and fields use `radius-card`, and posters use `radius-poster`.
-- Keep main actions in the lower half of the screen where the layout allows, and every target at least 44px.
+- Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
+- A picture runs behind the top bar, with a shade that keeps the text readable, and fades out at its lower edge. It should never look cut.
+- On a pillar page the picture shrinks to a banner as you read and grows back at the top. The title joins it once the large one has gone.
 
 ## Motion
 
-- Use the movement iOS already has: swipes and scrolling. A pressed button dims. Nothing else moves by itself, with or without Reduce Motion.
+- Slow, smooth and within the same limits for every film. Never harsh, never a flash.
+- The Animations switch stops everything. Pictures stay, and ease to a stop. Watch mode never moves.
 
-## Icons and images
+## Space and shape
 
-- Use words instead of icons. There is no logo; the name is set in Newsreader.
-- Film posters are the only pictures. With none available, show a plain `surface-raised` tile.
+- Use `space-4` for the screen gutter.
+- Buttons are pills, fields use `radius-card`, and posters use `radius-poster`.
+- Every target is at least 44px. The two tabs stay in place.
+- Use words instead of icons.

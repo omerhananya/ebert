@@ -1,11 +1,13 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
+import { drawPillar, GROUND, SHEET } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
-import { memberName } from './feed.ts';
-import { makeBackup, mergeExport, readBackup, type Backup } from './library.ts';
-import { Confirm, day, Outside, today } from './parts.tsx';
-import { edit, follow, setLibrary, state, unfollow, useStore } from './store.ts';
+import { makeBackup, mergeExport, readBackup, tonight, type Backup, type Film } from './library.ts';
+import { pillarName, type Pack, type Pillar } from './pack.ts';
+import { Confirm, day, Outside, Switch, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { moving, Picture } from './picture.tsx';
+import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
@@ -22,65 +24,98 @@ function FilePick({ label, accept, onFile }: { label: string; accept: string; on
   );
 }
 
-/** One setting, with where it stands. Opening one closes the others. */
-function Item({ title, now, children }: { title: string; now?: string; children: ComponentChildren }) {
+/** One setting. Opening one closes the others. */
+function Item({ title, children }: { title: string; children: ComponentChildren }) {
   return (
     <details class="fold" name="settings">
-      <summary class="body">{title}{now && <span class="caption soft">{now}</span>}</summary>
-      <div class="stack">{children}</div>
+      <summary class="heading">{title}</summary>
+      <div class="stack loose">{children}</div>
     </details>
   );
 }
 const Said = ({ text }: { text: string }) => <p class="body soft" role="status">{text}</p>;
 
 export function Settings() {
-  const { library } = useStore();
+  const { motion } = useStore();
+  const film = usePictured();
   return (
-    <>
-      <h1 class="title">Settings</h1>
-      <div>
-        <Diary />
-        <Import last={library.lastImport} />
+    <div class="plain" style={tint(useLook(film))}>
+      <Top back="Tonight" to="#/" />
+      <h1 class="display">Settings</h1>
+      <div class="settings">
+        <section>
+          <Switch label="Animations" on={motion ?? moving()} onFlip={() => setMotion(!moving())} />
+          {film && <Sample film={film} />}
+          <p class="caption soft">Off keeps every picture, holding still. It starts off if your phone is set to reduce motion.</p>
+        </section>
+        <a class="line heading" href="#/pictures">How to read the pictures</a>
+        <Letterboxd />
         <Details />
-        <BackUp last={library.lastBackup} />
-        <Restore />
+        <Keep />
       </div>
-    </>
+    </div>
   );
 }
 
-function Diary() {
-  const { member, feedChangedAt } = useStore();
-  const [text, setText] = useState('');
-  const [said, setSaid] = useState('');
-  const submit = async (e: Event) => {
-    e.preventDefault();
-    const name = memberName(text);
-    if (!name) return setSaid('Letterboxd usernames have 2 to 15 letters, numbers or underscores.');
-    setSaid('Reading your diary');
-    try {
-      const saved = await follow(name);
-      if (saved) setText('');
-      setSaid('');
-    } catch (error) { setSaid(error instanceof TypeError ? 'Your diary could not be reached. Try again when you are online.' : words(error)); }
-  };
+/** The film the explanations are drawn from: tonight's if it has a pack, otherwise the first that does. */
+function usePictured(): Film | undefined {
+  const { library, packs } = useStore();
+  const film = tonight(library, packs);
+  return film && packs.has(film.id) ? film : library.films.find((f) => packs.has(f.id));
+}
+
+function Sample({ film }: { film: Film }) {
+  const scene = useScene(film, state.packs.get(film.id)!);
+  return <Picture class="sample" draw={(g, w, _, t) => { g.scale(w / SHEET.width, w / SHEET.width); g.translate(0, -165); drawPillar('sound', g, scene, t); }} />;
+}
+
+const MEANING: { pillar: Pillar; says: string; from: string }[] = [
+  { pillar: 'story', says: 'One fold for every 20 minutes of film.', from: 'Running time, from the pack' },
+  { pillar: 'acting', says: 'The genre shapes the line. Drama flows, crime and thrillers turn sharp, comedy bounces.', from: 'Genres, from TMDB' },
+  { pillar: 'staging', says: 'The hills are traced from the light and dark parts of the poster.', from: 'The poster, from TMDB' },
+  { pillar: 'camera', says: 'Each frame has the film’s real shape. The strip slides on as often as the film cuts, on average. With no published count, it glides.', from: 'Published frame shapes and shot counts' },
+  { pillar: 'sound', says: 'The words people use for the music choose the movement. Buzzing trembles, clashing drifts out of step, building swells, quiet barely stirs. At least two people must agree, or the genre decides. If we know how much music there is, only that share moves.', from: 'The people quoted in the pack, or genres from TMDB' },
+];
+
+export function Pictures() {
+  const film = usePictured();
+  return film ? <Guide film={film} pack={state.packs.get(film.id)!} /> : <p class="body soft">This page needs a pack. Open Ebert once while you are online.</p>;
+}
+
+function Guide({ film, pack }: { film: Film; pack: Pack }) {
+  const scene = useScene(film, pack);
   return (
-    <Item title="Letterboxd diary" now={member || 'Not set'}>
-      {member ? (
-        <>
-          <p class="body soft">New entries from {member} appear when you open Ebert.</p>
-          <div class="row"><Confirm ask="Stop following" sure="Stop following this diary" onYes={() => { setSaid(''); void unfollow(); }} /></div>
-          {feedChangedAt && <p class="caption soft">Last new activity {day(feedChangedAt)}</p>}
-        </>
-      ) : (
-        <form class="stack" onSubmit={submit}>
-          <p class="body soft">Enter your Letterboxd username to bring in films as you log them. Ebert reads only your public diary and never needs your password.</p>
-          <input class="field body" aria-label="Letterboxd username" placeholder="Username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck={false}
-            value={text} onInput={(e) => setText(e.currentTarget.value)} />
-          <div class="row"><button class="btn label" disabled={!text.trim()}>Follow my diary</button></div>
-        </form>
-      )}
-      <Said text={said} />
+    <div class="plain guide" style={tint(useLook(film))}>
+      <Top back="Settings" to="#/settings" />
+      <h1 class="display">How to read the pictures</h1>
+      <p class="body soft">They are drawn from facts about each film, never from our opinion of it. They all move gently, within the same limits, and you can turn that off in Settings. These are for {film.title}.</p>
+      <section>
+        <svg viewBox="0 0 104 120" aria-hidden="true" fill="none">
+          <path d="M26 0 C26 40 78 50 78 84 V120" stroke={scene.dim} stroke-width="9" /><path d="M78 0 C78 40 26 50 26 84 V120" stroke={GROUND} stroke-width="13" /><path d="M78 0 C78 40 26 50 26 84 V120" stroke={scene.rest[1]} stroke-width="7" />
+          <circle cx="78" cy="90" r="11" fill={scene.dim} stroke={GROUND} stroke-width="3" /><circle cx="26" cy="90" r="10" fill={GROUND} stroke={scene.rest[1]} stroke-width="3" />
+        </svg>
+        <div><h2 class="title">The weave</h2><p class="body">Each ribbon is a theme. A bead means someone ties that theme to that part of the film. An open bead waits until you have seen it. A wider ribbon means more people raise it.</p><p class="caption hot">The people quoted in the pack</p></div>
+      </section>
+      {MEANING.map(({ pillar, says, from }) => (
+        <section key={pillar}>
+          <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawPillar(pillar, g, scene, t); }} />
+          <div><h2 class="title">{pillarName(pillar)}</h2><p class="body">{says}</p><p class="caption hot">{from}</p></div>
+        </section>
+      ))}
+      <section>
+        <div class="swatches" aria-hidden="true">{scene.colours.map((c) => <span key={c} style={{ background: c }} />)}</div>
+        <div><h2 class="title">Colours</h2><p class="body">The strongest colours in the poster.</p><p class="caption hot">The poster, from TMDB</p></div>
+      </section>
+    </div>
+  );
+}
+
+function Letterboxd() {
+  const { library, member } = useStore();
+  return (
+    <Item title="Letterboxd">
+      <Import last={library.lastImport} />
+      {member && <div class="stack"><p class="body soft">Your pack requests show your Letterboxd name, {member}.</p><div class="row"><Confirm ask="Stop showing it" sure="Remove my name" onYes={() => forgetMember()} /></div></div>}
     </Item>
   );
 }
@@ -95,11 +130,11 @@ function Import({ last }: { last: string | null }) {
     } catch (error) { setSaid(words(error)); }
   };
   return (
-    <Item title="Letterboxd export" now={last ? day(last) : 'Not imported'}>
-      <p class="body soft">Brings in your watchlist and full history. Download the zip from <Outside href="https://letterboxd.com/settings/data/">Letterboxd</Outside>, then choose it here.</p>
+    <div class="stack">
+      <p class="body soft">Brings in your watchlist and what you have watched.{last && ` Last done ${day(last)}.`} Download the zip from <Outside href="https://letterboxd.com/settings/data/">Letterboxd</Outside>, then choose it here.</p>
       <div class="row"><FilePick label="Choose export" accept=".zip,application/zip" onFile={run} /></div>
       <Said text={said} />
-    </Item>
+    </div>
   );
 }
 
@@ -111,6 +146,11 @@ function Details() {
       <p class="caption soft">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     </Item>
   );
+}
+
+function Keep() {
+  const { library } = useStore();
+  return <Item title="Back up and restore"><BackUp last={library.lastBackup} /><Restore /></Item>;
 }
 
 function BackUp({ last }: { last: string | null }) {
@@ -135,11 +175,11 @@ function BackUp({ last }: { last: string | null }) {
     }
   };
   return (
-    <Item title="Back up" now={last ? day(last) : 'Never'}>
-      <p class="body soft">Saves your notes, history and watchlist as one file.</p>
+    <div class="stack">
+      <p class="body soft">Saves your notes, history and watchlist as one file.{last && ` Last done ${day(last)}.`}</p>
       <div class="row"><button class="btn label" onClick={run}>Back up</button></div>
       <Said text={said} />
-    </Item>
+    </div>
   );
 }
 
@@ -156,7 +196,7 @@ function Restore() {
     setSaid(done ? 'Restored.' : '');
   };
   return (
-    <Item title="Restore">
+    <div class="stack">
       {backup ? (
         <>
           <p class="body">This replaces the notes, history and watchlist on this phone with the backup from {day(backup.savedAt)}.</p>
@@ -164,6 +204,6 @@ function Restore() {
         </>
       ) : <div class="row"><FilePick label="Choose backup" accept=".json,application/json" onFile={choose} /></div>}
       <Said text={said} />
-    </Item>
+    </div>
   );
 }

@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { contrast, drawPillar, GROUND, hills, lineOf, palette, PLAIN, sceneOf, split } from '../src/art.ts';
+import { PILLARS } from '../src/pack.ts';
+
+const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
+const fill = (colour: number[], count: number) => Array.from({ length: count }, () => colour);
+
+test('colours: always three, always readable on the background', () => {
+  const posters = [
+    [...fill([200, 30, 30], 400), ...fill([20, 40, 160], 300), ...fill([230, 200, 40], 200)], // three strong colours
+    [...fill([90, 10, 10], 500), ...fill([5, 5, 5], 500)], // one dark colour
+    fill([0, 0, 0], 900), fill([255, 255, 255], 900), fill([120, 120, 120], 900), // none
+  ];
+  for (const poster of posters) {
+    const colours = palette(poster as [number, number, number][]);
+    assert.equal(colours.length, 3);
+    for (const c of colours) assert.ok(contrast(c, GROUND) >= 4.5, `${c} is too dark`);
+  }
+});
+
+test('hills: follow the light parts of the poster', () => {
+  const rows = Array.from({ length: 20 }, () => Array.from({ length: 40 }, (_, x) => (x < 20 ? [240, 240, 240] : [10, 10, 10]) as [number, number, number]));
+  const layers = hills(rows);
+  assert.equal(layers.length, 5);
+  assert.ok(layers[0][0] > layers[0][19]);
+  assert.ok(layers.flat().every((v) => v >= 0 && v <= 1));
+});
+
+test('genres: averaged in any order, and unknown ones change nothing', () => {
+  assert.deepEqual(lineOf(['Drama', 'Comedy']), lineOf(['Comedy', 'Drama']));
+  assert.notDeepEqual(lineOf(['Comedy']), lineOf(['Crime']));
+  assert.deepEqual(lineOf(['No such genre', 'Crime']), lineOf(['Crime']));
+  assert.deepEqual(lineOf([]), lineOf(['No such genre']));
+});
+
+test('a film with no published facts makes no claim about cuts or music', () => {
+  const scene = sceneOf({ ...pack, facts: {} }, PLAIN, []);
+  assert.equal(scene.shot, null);
+  assert.equal(scene.music, null);
+  assert.equal(scene.sound.size, 0);
+});
+
+test('music never fills more than the whole film', () => {
+  const scene = sceneOf({ ...pack, facts: { musicMinutes: { value: 9999 } } }, PLAIN, []);
+  assert.equal(scene.music, 1);
+});
+
+test('the darkest colour is set apart and the others keep their order', () => {
+  assert.deepEqual(split(['#ffffff', '#222222', '#aaaaaa']), { dim: '#222222', rest: ['#ffffff', '#aaaaaa'] });
+});
+
+test('every picture draws with and without facts, at any moment, using real numbers only', () => {
+  const pen = new Proxy({} as Record<string, unknown>, {
+    get: (own, name: string) => own[name] ?? ((...args: unknown[]) => {
+      for (const a of args) if (typeof a === 'number') assert.ok(Number.isFinite(a), `${name} got ${a}`);
+      return { addColorStop() {} };
+    }),
+  });
+  Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => new Proxy(pen, { get: (own, name: string) => (name === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : own[name]) }) }) } });
+  for (const facts of [pack.facts, {}]) for (const pillar of PILLARS) for (const t of [0, 0.5, 13, 4000]) {
+    drawPillar(pillar, pen as never, sceneOf({ ...pack, facts }, PLAIN, ['Drama']), t);
+  }
+});
