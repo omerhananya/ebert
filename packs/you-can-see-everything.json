@@ -1,0 +1,681 @@
+{
+  "film": {
+    "title": "You Can See Everything",
+    "year": 2026,
+    "director": "Nathan Fielder and Lance Oppenheim",
+    "runtime": 174,
+    "letterboxd": "https://letterboxd.com/film/you-can-see-everything/",
+    "tmdbId": 1765072
+  },
+  "sources": [
+    {
+      "id": "directors-variety",
+      "person": "Nathan Fielder and Lance Oppenheim",
+      "role": "filmmaker",
+      "job": "Directors",
+      "outlet": "New York Film Festival talk, reported in Variety",
+      "year": 2026,
+      "url": "https://variety.com/2026/film/features/elizabeth-holmes-you-can-see-everything-secret-filming-1236894969/",
+      "access": "second-hand",
+      "quotedBy": "Jordan Moreau, Variety"
+    },
+    {
+      "id": "directors-thr",
+      "person": "Nathan Fielder and Lance Oppenheim",
+      "role": "filmmaker",
+      "job": "Directors",
+      "outlet": "The Hollywood Reporter, reprinted by Yahoo",
+      "year": 2026,
+      "url": "https://www.yahoo.com/entertainment/movies/articles/nathan-fielder-lance-oppenheim-deep-194445993.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "oppenheim-indiewire",
+      "person": "Lance Oppenheim",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "IndieWire",
+      "year": 2026,
+      "url": "https://www.indiewire.com/features/interviews/nathan-fielder-not-in-you-can-see-everything-1235223128/",
+      "access": "first-hand"
+    },
+    {
+      "id": "seyfried-rollingstone",
+      "person": "Nathan Fielder, Lance Oppenheim and Amanda Seyfried",
+      "role": "filmmaker",
+      "job": "Directors and actor",
+      "outlet": "Rolling Stone",
+      "year": 2026,
+      "url": "https://www.rollingstone.com/tv-movies/tv-movie-features/amanda-seyfried-nathan-fielder-you-can-see-everything-1235653104/",
+      "access": "first-hand"
+    },
+    {
+      "id": "bolen-variety",
+      "person": "David Bolen",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Variety",
+      "year": 2026,
+      "url": "https://variety.com/2026/artisans/news/you-can-see-everything-dinner-elizabeth-holmes-1236969371/",
+      "access": "first-hand"
+    },
+    {
+      "id": "bolen-indiewire",
+      "person": "David Bolen",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "IndieWire, reprinted by Yahoo",
+      "year": 2026,
+      "url": "https://www.yahoo.com/entertainment/movies/articles/why-cinematography-see-everything-looks-150000579.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "balouzian-billboard",
+      "person": "Ari Balouzian and Lance Oppenheim",
+      "role": "filmmaker",
+      "job": "Composer and director",
+      "outlet": "Billboard, reprinted by Yahoo",
+      "year": 2026,
+      "url": "https://www.yahoo.com/entertainment/music/articles/emotional-musical-detective-composer-ari-193220549.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "balouzian-variety",
+      "person": "Ari Balouzian",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Variety",
+      "year": 2026,
+      "url": "https://variety.com/2026/artisans/features/you-can-see-everything-composer-elizabeth-holmes-score-1236963177/",
+      "access": "first-hand"
+    },
+    {
+      "id": "snow",
+      "person": "Philippa Snow",
+      "role": "critic",
+      "outlet": "ArtReview",
+      "year": 2026,
+      "url": "https://artreview.com/you-can-see-everything-nathan-fielder-elizabeth-holmes-review-philippa-snow/",
+      "access": "first-hand"
+    },
+    {
+      "id": "harris",
+      "person": "Malcolm Harris",
+      "role": "critic",
+      "outlet": "The Nation",
+      "year": 2026,
+      "url": "https://www.thenation.com/article/culture/nathan-fielder-lance-oppenheim-you-can-see-everything-theranos/",
+      "access": "first-hand"
+    },
+    {
+      "id": "linda-holmes",
+      "person": "Linda Holmes",
+      "role": "critic",
+      "outlet": "NPR",
+      "year": 2026,
+      "url": "https://www.npr.org/2026/10/16/nx-s1-6001834/elizabeth-holmes-nathan-fielder-you-can-see-everything",
+      "access": "first-hand"
+    },
+    {
+      "id": "koresky",
+      "person": "Michael Koresky",
+      "role": "critic",
+      "outlet": "Reverse Shot",
+      "year": 2026,
+      "url": "https://reverseshot.org/reviews/entry/3523/everything",
+      "access": "first-hand"
+    },
+    {
+      "id": "notebook",
+      "person": "Eric Hynes, Katie Kadue, Blair McClendon, Adam Nayman, Sophy Romvari, Abby Sun and Imran Zaidi",
+      "role": "critic",
+      "job": "Roundtable of critics, programmers and filmmakers",
+      "outlet": "MUBI Notebook",
+      "year": 2026,
+      "url": "https://mubi.com/en/notebook/posts/persona-non-grata-a-roundtable-on-you-can-see-everything",
+      "access": "first-hand"
+    },
+    {
+      "id": "morshed",
+      "person": "Shahran Morshed",
+      "role": "critic",
+      "outlet": "ICS Film",
+      "year": 2026,
+      "url": "https://icsfilm.org/reviews/review-you-can-see-everything-nathan-fielder-lance-oppenheim/",
+      "access": "first-hand"
+    },
+    {
+      "id": "clemmensen",
+      "person": "Christian Clemmensen",
+      "role": "critic",
+      "job": "Film music critic",
+      "outlet": "Filmtracks",
+      "year": 2026,
+      "url": "https://www.filmtracks.com/titles/you_see_everything.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "schultz",
+      "person": "Katie Schultz",
+      "role": "critic",
+      "job": "Journalist",
+      "outlet": "Architectural Digest, reprinted by Yahoo",
+      "year": 2026,
+      "url": "https://www.yahoo.com/lifestyle/articles/em-see-everything-em-leaves-180342591.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "mitchell",
+      "person": "Audrey Mitchell",
+      "role": "scholar",
+      "job": "Film studies lecturer",
+      "outlet": "The Conversation",
+      "year": 2026,
+      "url": "https://theconversation.com/can-you-see-everything-nathan-fielder-and-elizabeth-holmes-face-off-in-you-can-see-everything-295458",
+      "access": "first-hand"
+    },
+    {
+      "id": "hacker-wright",
+      "person": "John Robert Hacker-Wright",
+      "role": "scholar",
+      "job": "Philosopher",
+      "outlet": "The Conversation",
+      "year": 2026,
+      "url": "https://theconversation.com/how-aristotle-helps-us-unpack-the-art-of-deception-in-nathan-fielders-you-can-see-everything-295602",
+      "access": "first-hand"
+    },
+    {
+      "id": "well",
+      "person": "Tara Well",
+      "role": "scholar",
+      "job": "Psychologist",
+      "outlet": "Psychology Today",
+      "year": 2026,
+      "url": "https://www.psychologytoday.com/us/blog/the-clarity/202610/an-analysis-of-the-film-you-can-see-everything",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell and Kristin Thompson",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 7th ed., glossary",
+      "year": 2004,
+      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf",
+      "access": "first-hand"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "Is she telling the truth?",
+      "notes": [
+        {
+          "text": "Elizabeth Holmes founded the blood-testing company Theranos and was convicted of fraud. In the 34 days before her prison sentence began, she let Nathan Fielder, Lance Oppenheim and a small crew film her at home with her partner, Billy Evans, and their children.",
+          "spoiler": "none",
+          "sources": ["mitchell", "directors-variety", "linda-holmes"]
+        },
+        {
+          "text": "Oppenheim says the things that confused Fielder in the house were also confusing to the others. Bolen, the cinematographer, could hear Holmes without seeing her and think she sounded truthful, while the two colleagues watching her face told him she was not.",
+          "spoiler": "none",
+          "sources": ["oppenheim-indiewire", "bolen-indiewire"]
+        },
+        {
+          "text": "Koresky says Fielder is interested in Holmes’s credibility as human expression, not as a legal matter. For Kadue the film’s question is whether she is lying, and that is “a question that isn’t even an interesting question”.",
+          "quote": {
+            "text": "a question that isn’t even an interesting question",
+            "source": "notebook"
+          },
+          "spoiler": "none",
+          "sources": ["koresky", "notebook"]
+        }
+      ],
+      "after": {
+        "text": "Once Holmes is in prison, the film picks up two years later. Fielder says the first half felt complete but the picture did not. Harris says the directors keep going without a good story in their footage. Linda Holmes treats it as two movies stitched together.",
+        "spoiler": "full",
+        "sources": ["directors-thr", "harris", "linda-holmes"]
+      }
+    },
+    "acting": {
+      "title": "An unblinking gaze",
+      "notes": [
+        {
+          "text": "Mitchell describes Holmes’s unblinking, blue-eyed gaze and quiet confidence. Well, a psychologist, first saw an unnatural expression, with wide eyes and a fixed smile. She says it began to look like an attempt to appease the man questioning her.",
+          "spoiler": "none",
+          "sources": ["mitchell", "well"]
+        },
+        {
+          "text": "Fielder was not expected to be on camera. Oppenheim says the couple kept asking him questions, as if they wanted him to come out from behind it. Linda Holmes says it is impossible to know how far the Fielder on screen is from the filmmaker.",
+          "spoiler": "none",
+          "sources": ["directors-thr", "linda-holmes"]
+        },
+        {
+          "text": "Hacker-Wright asks whether Holmes could have begun by playing a brilliant chief executive and then become lost in the role. Harris finds her performance as a victimised mother unbelievable, and not in an interesting way.",
+          "spoiler": "light",
+          "sources": ["hacker-wright", "harris"]
+        }
+      ],
+      "after": {
+        "text": "Seyfried credits muscle memory, and the ten hours of deposition tapes behind her Holmes in The Dropout. When something differed from what Fielder had witnessed, they adjusted it. Snow says “we barely see Amanda Seyfried at all”. To Harris it feels like one more gimmick.",
+        "quote": {
+          "text": "we barely see Amanda Seyfried at all",
+          "source": "snow"
+        },
+        "spoiler": "full",
+        "sources": ["seyfried-rollingstone", "snow", "harris"]
+      }
+    },
+    "staging": {
+      "title": "Confined to a beach house",
+      "notes": [
+        {
+          "text": "Oppenheim says the couple’s life was extremely confined to the house, because they feared paparazzi. Nayman finds it sort of spacious and cramped at the same time. Koresky calls it gloomy.",
+          "spoiler": "none",
+          "sources": ["oppenheim-indiewire", "notebook", "koresky"]
+        },
+        {
+          "text": "Fielder says that as long as there was a light, they could make it work. Bolen says the light grew warmer as the sun went down, and that he often found things became more intense and more emotional as the day went on.",
+          "spoiler": "none",
+          "sources": ["directors-variety", "bolen-indiewire"]
+        },
+        {
+          "text": "Schultz and Harris both note that Holmes’s black turtleneck is gone. Schultz describes casual clothes in a modestly furnished house, and raises the possibility that renting it was a calculated choice. Harris says Fielder does not press her on the change.",
+          "spoiler": "light",
+          "sources": ["schultz", "harris"]
+        }
+      ],
+      "after": {
+        "text": "Seyfried says that walking onto the re-creation sets felt like travelling two years into the past. Sun says the prison re-enactment is staged to look like a confessional, with Fielder and Seyfried in front of a fireplace as if telling ghost stories.",
+        "spoiler": "full",
+        "sources": ["seyfried-rollingstone", "notebook"]
+      }
+    },
+    "camera": {
+      "title": "Close enough to study a face",
+      "notes": [
+        {
+          "text": "They began with one camera, and Bolen says he was missing everything. After about a day they changed to three, two of them with long zoom lenses. Fielder says you want to see a face the moment it hears something, when you are trying to judge honesty.",
+          "spoiler": "none",
+          "sources": ["bolen-variety", "directors-variety"]
+        },
+        {
+          "text": "The picture is a boxy 4:3. Oppenheim says a wider one showed details that distracted from the face. Bolen says they wanted confined frames that make you feel trapped. Morshed says the shape gives the rooms an enclosed, almost theatrical quality.",
+          "spoiler": "none",
+          "sources": ["directors-variety", "bolen-indiewire", "morshed"]
+        },
+        {
+          "text": "McClendon says extreme close-ups let a documentary editor do exactly what they want. Sun points to scenes that end in a wide shot, showing there are two cameras and implying real time. Mitchell says Holmes’s face stays inscrutable, however close we get.",
+          "spoiler": "none",
+          "sources": ["notebook", "mitchell"]
+        }
+      ],
+      "after": {
+        "text": "Nobody expected Holmes to call from prison while Seyfried was at the house. Bolen zoomed in on Seyfried’s face, thinking of it as “the reaction shot of the movie” and hoping to keep focus. Seyfried says you can see everything she is feeling.",
+        "quote": {
+          "text": "the reaction shot of the movie",
+          "source": "bolen-variety"
+        },
+        "spoiler": "full",
+        "sources": ["bolen-variety", "seyfried-rollingstone"]
+      }
+    },
+    "sound": {
+      "title": "Music that won’t tell you what to feel",
+      "notes": [
+        {
+          "text": "Balouzian says his music “did not want to tell you what to feel”, and Oppenheim did not want it to push a story. Clemmensen hears a score that is intentionally ambiguous, and says it lacks a convincing sense of urgency.",
+          "quote": {
+            "text": "did not want to tell you what to feel",
+            "source": "balouzian-billboard"
+          },
+          "spoiler": "none",
+          "sources": ["balouzian-billboard", "clemmensen"]
+        },
+        {
+          "text": "Oppenheim says the score captured how tense it was to be in the house. Morshed hears it move between unease, dark comedy and unexpected melancholy, and says it occasionally makes us suspicious of our own emotional responses.",
+          "spoiler": "none",
+          "sources": ["balouzian-billboard", "morshed"]
+        },
+        {
+          "text": "Balouzian played every instrument himself: synthesizers, piano, violin, viola and cello. He says he had to be very sparse at the beginning.",
+          "spoiler": "none",
+          "sources": ["balouzian-billboard", "balouzian-variety"]
+        }
+      ],
+      "after": {
+        "text": "Balouzian says the first strings come on the drive to Texas. Billboard reports that the re-enactments repeat earlier themes on synthesizers instead of strings. In Variety, Balouzian says the re-enactments are where more classic instruments came in.",
+        "spoiler": "full",
+        "sources": ["balouzian-variety", "balouzian-billboard"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Truth",
+      "words": ["truth", "honest", "sincer", "actually happened"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Linda Holmes says the film sets aside evidence that would shed some light on whether Holmes lied. Koresky says it is content with the unknowable.",
+          "spoiler": "light",
+          "sources": ["linda-holmes", "koresky"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Mitchell asks if Holmes is sincere or merely performing sincerity. Hacker-Wright raises the possibility that she believes herself.",
+          "spoiler": "light",
+          "sources": ["mitchell", "hacker-wright"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Fielder looked for honesty in a face before it answered. Harris says the closer he looks into Holmes’s eyes, the less the movie can conclude.",
+          "spoiler": "light",
+          "sources": ["directors-thr", "harris"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Balouzian says it mattered that everything on screen was what actually happened, and that nothing was editorialized.",
+          "spoiler": "none",
+          "sources": ["balouzian-billboard"]
+        }
+      ]
+    },
+    {
+      "name": "Performance",
+      "words": ["perform", "playing a", "her character"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Mitchell says the layers of performance in the second part dissolve any clear boundaries between actuality and fiction.",
+          "spoiler": "full",
+          "sources": ["mitchell"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Hacker-Wright asks if Holmes became lost in a role. Romvari asks if she is performing herself, and says people ask the same about Fielder.",
+          "spoiler": "light",
+          "sources": ["hacker-wright", "notebook"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Schultz says Holmes may have rewritten her character partly by carefully constructing the setting.",
+          "spoiler": "light",
+          "sources": ["schultz"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Koresky says the camera can expose or conceal people’s instincts. Morshed says Holmes may be performing for it.",
+          "spoiler": "light",
+          "sources": ["koresky", "morshed"]
+        }
+      ]
+    },
+    {
+      "name": "Control",
+      "words": ["control"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Mitchell calls Evans controlling and domineering in the second half. Koresky says someone very close to Holmes maintains control over her image.",
+          "spoiler": "full",
+          "sources": ["mitchell", "koresky"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Well says Holmes’s smiling agreeableness raises the possibility that appeasing a domineering person is familiar to her.",
+          "spoiler": "light",
+          "sources": ["well"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Well says Fielder controls the questions, the closeness and what audiences see. Bolen says Fielder kept his frames from feeling perfectly composed.",
+          "spoiler": "none",
+          "sources": ["well", "bolen-indiewire"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "A close-up of someone who has just been asked a question",
+      "notice": "The face before the answer. Fielder says that first response is so important in trying to gauge honesty.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["directors-thr"]
+    },
+    {
+      "trigger": "Whenever the picture goes wide",
+      "notice": "Whether a camera is in view. Sun says these shots show there are two, implying real time.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["notebook"]
+    },
+    {
+      "trigger": "Whenever Holmes is being questioned",
+      "notice": "Her wide, unblinking eyes and her fixed smile.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["mitchell", "well"]
+    },
+    {
+      "trigger": "When the sun gets low at the beach house",
+      "notice": "The light turning warmer. Bolen felt the energy in the house change with the sun.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["bolen-indiewire"]
+    },
+    {
+      "trigger": "Whenever the music comes in",
+      "notice": "What it makes you feel. Balouzian did not mean it to tell you, and Morshed says it can make us suspicious.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["balouzian-billboard", "morshed"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does it work?",
+      "views": [
+        {
+          "text": "Snow calls it a genius film, marred by one brief moment when Fielder is not curious enough.",
+          "spoiler": "full",
+          "sources": ["snow"]
+        },
+        {
+          "text": "Linda Holmes says it makes a much better impression as a blend of reality and invention than as a true documentary.",
+          "quote": {
+            "text": "the best way to enjoy the film is not to look too closely",
+            "source": "linda-holmes"
+          },
+          "spoiler": "full",
+          "sources": ["linda-holmes"]
+        },
+        {
+          "text": "Kadue was very disappointed. She finds Holmes a generic Silicon Valley fraudster, and says everything seemed really contrived.",
+          "spoiler": "full",
+          "sources": ["notebook"]
+        },
+        {
+          "text": "Harris says Holmes is not a very good magician, and that the directors’ lack of planning shows.",
+          "quote": {
+            "text": "a mushy, drawn-out collision",
+            "source": "harris"
+          },
+          "spoiler": "full",
+          "sources": ["harris"]
+        }
+      ]
+    },
+    {
+      "question": "Should Fielder have pressed harder?",
+      "views": [
+        {
+          "text": "Linda Holmes says he never asks about the whistleblowers or, at least in the final cut, about other, more concrete untruths.",
+          "spoiler": "full",
+          "sources": ["linda-holmes"]
+        },
+        {
+          "text": "Kadue wanted more direct questions about how the device worked, and thinks he avoids them to keep an air of ambiguity.",
+          "spoiler": "full",
+          "sources": ["notebook"]
+        },
+        {
+          "text": "Well finds his questioning increasingly intrusive, and left feeling far more empathy for Holmes than she expected.",
+          "quote": {
+            "text": "often at the same invasive distance",
+            "source": "well"
+          },
+          "spoiler": "full",
+          "sources": ["well"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Before filming started, Evans showed the directors a phone video of Holmes crying on a couch. He said they had just watched Pride and Prejudice.",
+      "spoiler": "none",
+      "sources": ["directors-thr"]
+    },
+    {
+      "text": "The couple did not lock their door, so the crew started coming in before they woke up and set the cameras wide to cover the whole house.",
+      "spoiler": "none",
+      "sources": ["directors-thr"]
+    },
+    {
+      "text": "Seyfried did not go through any agent. She just told Fielder to come over. She had not expected so many people in her apartment, and thought she should probably put on some mascara.",
+      "spoiler": "full",
+      "sources": ["seyfried-rollingstone"]
+    },
+    {
+      "text": "When Fielder and Seyfried visited Evans, Bolen did not expect them to go straight to the couch. He turned on some lamps and the lizard tank to light them.",
+      "spoiler": "full",
+      "sources": ["bolen-variety"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.33,
+      "url": "https://variety.com/2026/film/features/elizabeth-holmes-you-can-see-everything-secret-filming-1236894969/"
+    },
+    "sound": [
+      {
+        "word": "quiet",
+        "sources": ["balouzian-variety", "clemmensen"]
+      }
+    ]
+  },
+  "reading": [
+    {
+      "title": "Why the Cinematography of ‘You Can See Everything’ Looks Like ‘A Strange, Surrealist Dream’",
+      "author": "Sarah Shachat",
+      "outlet": "IndieWire, reprinted by Yahoo",
+      "year": 2026,
+      "kind": "interview",
+      "minutes": 5,
+      "spoiler": "light",
+      "url": "https://www.yahoo.com/entertainment/movies/articles/why-cinematography-see-everything-looks-150000579.html",
+      "covers": "The cinematographer on eyelines, the boxy frame and natural light.",
+      "sources": ["bolen-indiewire"]
+    },
+    {
+      "title": "The new Elizabeth Holmes film blends fact, fiction and fraud",
+      "author": "Linda Holmes",
+      "outlet": "NPR",
+      "year": 2026,
+      "kind": "review",
+      "minutes": 6,
+      "spoiler": "light",
+      "url": "https://www.npr.org/2026/10/16/nx-s1-6001834/elizabeth-holmes-nathan-fielder-you-can-see-everything",
+      "covers": "A review that sets the film beside the reporting on Theranos.",
+      "sources": ["linda-holmes"]
+    },
+    {
+      "title": "The ‘You Can See Everything’ Interview You’ve Been Waiting For",
+      "author": "David Fear",
+      "outlet": "Rolling Stone",
+      "year": 2026,
+      "kind": "interview",
+      "minutes": 20,
+      "spoiler": "full",
+      "url": "https://www.rollingstone.com/tv-movies/tv-movie-features/amanda-seyfried-nathan-fielder-you-can-see-everything-1235653104/",
+      "covers": "Fielder, Oppenheim and Seyfried on how the second half was made.",
+      "sources": ["seyfried-rollingstone"]
+    },
+    {
+      "title": "Persona Non Grata: A Roundtable on “You Can See Everything”",
+      "author": "Adam Nayman",
+      "outlet": "MUBI Notebook",
+      "year": 2026,
+      "kind": "talk",
+      "minutes": 32,
+      "spoiler": "full",
+      "url": "https://mubi.com/en/notebook/posts/persona-non-grata-a-roundtable-on-you-can-see-everything",
+      "covers": "Seven critics, programmers and filmmakers discuss the film, not all of them admirers.",
+      "sources": ["notebook"]
+    },
+    {
+      "title": "The Magicians",
+      "author": "Malcolm Harris",
+      "outlet": "The Nation",
+      "year": 2026,
+      "kind": "review",
+      "minutes": 10,
+      "spoiler": "full",
+      "url": "https://www.thenation.com/article/culture/nathan-fielder-lance-oppenheim-you-can-see-everything-theranos/",
+      "covers": "A dissenting review that compares Holmes and Fielder to magicians.",
+      "sources": ["harris"]
+    }
+  ],
+  "drewOn": [
+    {
+      "title": "The Terminator",
+      "year": 1984,
+      "sources": ["balouzian-billboard"]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Close-up",
+      "definition": "A framing that shows something large on screen, most commonly a person’s head from the neck up.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Zoom lens",
+      "definition": "A lens that can be changed during a shot to enlarge the image, or to do the opposite.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "The Playlist, RogerEbert.com, Screen Daily, National Review, Los Angeles Review of Books, and the Substack essays by William Davies and Simon Sweetman",
+      "why": "Their sites refused automated requests. Worth reading by hand, above all Armond White in National Review, reported to be one of the few detractors."
+    },
+    {
+      "what": "Stephanie Zacharek’s negative review in Time",
+      "why": "No link to it turned up in the searches, so it was not read. Its phrases were seen only on Wikipedia and in a Forbes report."
+    },
+    {
+      "what": "Total Recall, which Balouzian names beside The Terminator as something he was watching",
+      "why": "He does not say which of the two films with that title he means."
+    },
+    {
+      "what": "The Thin Blue Line, Frederick Wiseman and Stalker, mentioned by the directors in CineD’s report of the New York talk",
+      "why": "They place their film beside these, and do not say they worked from them."
+    },
+    {
+      "what": "Camera and lens models",
+      "why": "Variety’s wording conflicts with the directors, who say the first lenses were dropped after about a day."
+    },
+    {
+      "what": "Minutes of music and average shot length",
+      "why": "Only the length of the album is published, and nobody gives a shot count."
+    },
+    {
+      "what": "Clemmensen hearing Vertigo in the score",
+      "why": "A critic’s comparison that the makers did not make in anything read."
+    },
+    {
+      "what": "Variety, The A.V. Club, TheWrap, In Review Online, Next Best Picture, Deep Focus Review, Outlook India, Common Reader, CineD and MusicRadar, read in full",
+      "why": "Their points are covered by the sources cited, or are about other work."
+    }
+  ]
+}
