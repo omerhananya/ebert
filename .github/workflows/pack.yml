@@ -20,7 +20,7 @@ jobs:
       id-token: write # proves to Claude which workflow this is, in place of an API key
     outputs:
       problem: ${{ steps.request.outputs.problem }}
-      reason: ${{ steps.reason.outputs.reason }}
+      reason: ${{ steps.research.outputs.reason }}
       slug: ${{ steps.request.outputs.slug }}
       title: ${{ steps.request.outputs.title }}
       year: ${{ steps.request.outputs.year }}
@@ -41,37 +41,22 @@ jobs:
       - if: ${{ !steps.request.outputs.problem }}
         run: sudo apt-get install -y -qq poppler-utils
       - if: ${{ !steps.request.outputs.problem }}
-        uses: anthropics/claude-code-action@v1
-        with:
+        run: npm ci --prefix research
+      - id: research
+        if: ${{ !steps.request.outputs.problem }}
+        name: Research the film
+        env:
           # Identifiers, not secrets. Set as repository variables.
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          anthropic_workspace_id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          github_token: ${{ github.token }}
-          prompt: |
-            Follow docs/PACK_AUTHOR.md exactly.
-            Film: ${{ steps.request.outputs.title }}
-            Year: ${{ steps.request.outputs.year }}
-            Letterboxd link: https://letterboxd.com/film/${{ steps.request.outputs.slug }}/
-            TMDB id: ${{ steps.request.outputs.tmdbId }}
-            Write packs/${{ steps.request.outputs.slug }}.json and .pack/pr.md, or only .pack/stopped.md.
-            Do not use git or open a pull request. A later job does that.
-          claude_args: >-
-            --model claude-opus-5-6
-            --max-budget-usd ${{ vars.PACK_BUDGET_USD || '10' }}
-            --allowedTools "WebSearch,Read,Glob,Grep,Edit(packs/**),Edit(.pack/**),Bash(node scripts/read-source.ts *),Bash(node scripts/check-sources.ts *),Bash(npm run validate)"
-            --disallowedTools "WebFetch,Edit(.pack/sources/**)"
-      # The action keeps Claude's own error out of its log.
-      - id: reason
-        if: ${{ failure() }}
-        name: Say why it failed
-        run: |
-          file="$RUNNER_TEMP/claude-execution-output.json"
-          [ -f "$file" ] || exit 0
-          reason=$(jq -r '[.. | objects | select(.type? == "result" and .is_error == true)] | last // {} | .result // .subtype // empty' "$file" | tr -s '\n\r' '  ' | cut -c1-300)
-          echo "$reason"
-          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          PACK_BUDGET_USD: ${{ vars.PACK_BUDGET_USD }}
+          SLUG: ${{ steps.request.outputs.slug }}
+          TITLE: ${{ steps.request.outputs.title }}
+          YEAR: ${{ steps.request.outputs.year }}
+          TMDB_ID: ${{ steps.request.outputs.tmdbId }}
+        run: node research/run.ts
       - if: ${{ !steps.request.outputs.problem }}
         name: Check the pack against its sources
         env:
@@ -156,5 +141,5 @@ jobs:
       RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - run: |
-          gh issue comment "$ISSUE" --body "${PROBLEM:-The research run did not finish.${REASON:+ Claude said: $REASON}} No pull request was opened. To try again, add the approved label again. Run: $RUN"
+          gh issue comment "$ISSUE" --body "${PROBLEM:-The research run did not finish.${REASON:+ Reason: $REASON}} No pull request was opened. To try again, add the approved label again. Run: $RUN"
           gh issue edit "$ISSUE" --remove-label approved
