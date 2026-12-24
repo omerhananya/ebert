@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { addNote, useDraft } from './film.tsx';
 import type { Film } from './library.ts';
 import { pillarName, sourcesFor, type Pack } from './pack.ts';
-import { By, filmPath, today } from './parts.tsx';
+import { By, filmPath, today, tint, useLook } from './parts.tsx';
 import { edit } from './store.ts';
 
 /** Keeps the screen on, and asks again when he returns to the app. */
@@ -56,7 +56,7 @@ export function Finished({ film }: { film: Film }) {
     if (saved) location.replace(filmPath(film, 'stayed'));
   };
   return (
-    <main class="dark-step">
+    <main class="dark-step" style={tint(useLook(film))}>
       <h1>Did you finish it?</h1>
       <div class="stack">
         <button class="btn primary label wide" onClick={yes}>Yes, I watched it</button>
@@ -70,7 +70,7 @@ export function Stayed({ film }: { film: Film }) {
   const { text, write, save } = useDraft(film);
   const done = async () => { if (await save('after')) location.replace(filmPath(film)); };
   return (
-    <main class="dark-step write">
+    <main class="dark-step write" style={tint(useLook(film))}>
       <h1 class="display">What stayed with you?</h1>
       <label class="body soft" for="stayed">Before you read what anyone else thought.</label>
       <textarea id="stayed" class="field words" value={text} onInput={(e) => write(e.currentTarget.value)} />

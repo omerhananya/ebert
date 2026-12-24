@@ -50,15 +50,13 @@ export interface Library {
   notes: Note[];
   /** Unsaved text, by film. */
   unsaved: Record<string, string>;
-  /** When each film's page was last opened. */
-  opened: Record<string, string>;
   pinned: string | null;
   lastImport: string | null;
   lastBackup: string | null;
 }
 
 export const emptyLibrary = (): Library => ({
-  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, opened: {}, pinned: null, lastImport: null, lastBackup: null,
+  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, pinned: null, lastImport: null, lastBackup: null,
 });
 
 export interface FilmRef {
@@ -195,13 +193,11 @@ export function ratingOf(library: Library, film: Film): number | null {
 
 export type Packs = Map<string, Pack>;
 
-export function tonight(library: Library, packs: Packs): Film | undefined {
-  const pinned = library.films.find((f) => f.id === library.pinned);
-  if (pinned) return pinned;
-  return library.films
-    .filter((f) => packs.has(f.id) && library.opened[f.id] && !isWatched(library, f))
-    .sort((a, b) => library.opened[b.id].localeCompare(library.opened[a.id]))[0];
-}
+export const tonight = (library: Library): Film | undefined => library.films.find((f) => f.id === library.pinned);
+
+/** His notes have a place once the film is watched, or once he has written any. */
+export const hasNotes = (library: Library, film: Film) =>
+  isWatched(library, film) || library.notes.some((n) => n.filmId === film.id) || !!library.unsaved[film.id];
 
 const watchedSince = (library: Library, film: Film, added: string) =>
   (film.markedWatched ?? '') >= added || library.viewings.some((v) => v.filmId === film.id && (v.date ?? '') >= added);
@@ -229,9 +225,9 @@ export function watchlist(library: Library, packs: Packs): Film[] {
 
 export interface Pick { film: Film; why: string }
 
-/** Up to three films for a night with nothing chosen, each for one plain reason. */
-export function picks(library: Library, packs: Packs, details: (film: Film) => { director?: string; runtime?: number | null }): Pick[] {
-  const left = watchlist(library, packs), chosen: Pick[] = [];
+/** Up to three films for a night with nothing chosen, each for one plain reason. A film just turned down waits, unless it is all there is. */
+export function picks(library: Library, packs: Packs, details: (film: Film) => { director?: string; runtime?: number | null }, passed: ReadonlySet<string> = new Set()): Pick[] {
+  const all = watchlist(library, packs), others = all.filter((f) => !passed.has(f.id)), left = others.length ? others : all, chosen: Pick[] = [];
   const take = (film: Film | undefined, why: string) => {
     if (!film || chosen.length === 3) return;
     chosen.push({ film, why });

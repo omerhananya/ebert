@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { contrast, drawPillar, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, split, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -71,5 +71,23 @@ test('ribbons never bend sharply where they pass a pillar', () => {
   for (const line of lines) for (let i = 1; i < line.length; i++) {
     const [x, y] = line[i], [px, py] = line[i - 1];
     if (y > py && WEAVE_ROWS.slice(0, 4).some((row) => Math.abs((y + py) / 2 - row) < 3)) assert.ok(Math.abs((x - px) / (y - py)) < 0.15, `bends at ${y}`);
+  }
+});
+
+test('themes: the same weave every time, and another for the next theme', () => {
+  assert.deepEqual(twistOf('Heat', 'Work', 0), twistOf('Heat', 'Work', 0));
+  assert.notDeepEqual(twistOf('Heat', 'Work', 0), { ...twistOf('Alien', 'Work', 0), kind: twistOf('Heat', 'Work', 0).kind });
+  for (const film of ['Heat', 'Alien', 'No Country for Old Men', '七人の侍'])
+    assert.equal(new Set([0, 1, 2].map((i) => twistOf(film, 'Work', i).kind)).size, 3, film);
+});
+test('themes: every weave stays on its sheet and moves gently', () => {
+  let ends: number[] = [];
+  const pen = new Proxy({} as Record<string, unknown>, { get: (own, name: string) => own[name] ?? ((...a: number[]) => { if (name === 'lineTo') ends.push(a[0]); }) });
+  const scene = sceneOf(pack, PLAIN, ['Comedy', 'Crime']);
+  for (let i = 0; i < 40; i++) for (const people of [2, 5, 12]) for (const t of [0, 7]) {
+    const twist = twistOf('Heat', `Theme ${i}`, i), at = (time: number) => { ends = []; drawTheme(pen as never, scene, '#ff8040', '#201008', people, twist, time); return [...ends].sort((a, b) => a - b); };
+    const now = at(t), soon = at(t + 1 / 30);
+    assert.ok(now[0] > -8 && now.at(-1)! < SHEET.width + 8, `kind ${twist.kind} leaves the sheet: ${now[0]} to ${now.at(-1)}`);
+    assert.ok(now.every((x, k) => Math.abs(x - soon[k]) < 3), `kind ${twist.kind} jumps`);
   }
 });

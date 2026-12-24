@@ -4,7 +4,7 @@ import { moving } from './picture.tsx';
 import { addFilm, findFilm, picks, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
 import { split } from './art.ts';
 import { day, directorOf, FilmCard, filmPath, Poster, runtimeOf, SettingsLink, time, tint, useLook } from './parts.tsx';
-import { edit, setSort, useStore } from './store.ts';
+import { edit, passOver, setSort, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
 
 const START_STEP = 5 * 60 * 1000;
@@ -18,8 +18,8 @@ function useStart(): Date {
 const ends = (start: Date, minutes: number) => time(new Date(start.getTime() + minutes * 60_000));
 
 export function Tonight() {
-  const { library, packs } = useStore();
-  const film = tonight(library, packs);
+  const { library } = useStore();
+  const film = tonight(library);
   return film ? <Chosen key={film.id} film={film} /> : <Next />;
 }
 
@@ -31,7 +31,6 @@ function Chosen({ film }: { film: Film }) {
     <div class="tonight" style={tint(look)}>
       {meta[film.id]?.poster && <div class="backdrop"><Poster film={film} size={780} /></div>}
       <section>
-        <SettingsLink />
         <h1><a href={filmPath(film)}>{film.title}</a></h1>
         {minutes && (
           <div class="times">
@@ -43,6 +42,7 @@ function Chosen({ film }: { film: Film }) {
           </div>
         )}
         <a class="btn primary label wide" href={filmPath(film, packs.has(film.id) ? 'watch' : '')}>{packs.has(film.id) ? 'Start watching' : 'Open film'}</a>
+        <button class="btn wide" onClick={() => passOver(film)}>Something else</button>
       </section>
     </div>
   );
@@ -50,12 +50,12 @@ function Chosen({ film }: { film: Film }) {
 
 /** Nothing is chosen yet: up to three films, each with the reason it is here. */
 function Next() {
-  const { library, packs } = useStore();
+  const { library, packs, passed } = useStore();
   const start = useStart();
-  const next = picks(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }));
+  const next = picks(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed);
   return (
     <div class="plain films next">
-      <div class="next-head"><h1 class="display">What’s next?</h1><SettingsLink /></div>
+      <h1 class="display">What’s next?</h1>
       {next.map(({ film, why }) => {
         const minutes = runtimeOf(film);
         return (
@@ -89,6 +89,7 @@ function Sort({ sorts, sort, choose }: { sorts: string[]; sort: string; choose: 
     const outside = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setOpen(false); button.current?.focus(); }
+      if (e.key === 'Tab') setOpen(false);
       const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
       if (!step) return;
       e.preventDefault();
@@ -99,14 +100,33 @@ function Sort({ sorts, sort, choose }: { sorts: string[]; sort: string; choose: 
     addEventListener('keydown', key);
     return () => { removeEventListener('pointerdown', outside); removeEventListener('keydown', key); };
   }, [open]);
+  // A finger can slide over the choices, or from the button straight into them. Lifting it chooses.
+  const glide = useRef<HTMLSpanElement>(null), under = useRef<HTMLElement | null>(null);
+  const over = (e: PointerEvent) => {
+    const choice = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[role=menuitemradio]') ?? null, mark = glide.current;
+    if (choice === under.current || !mark) return;
+    if (choice) {
+      mark.style.transitionProperty = under.current && moving() ? '' : 'opacity'; // it appears in place, then glides
+      mark.style.height = `${choice.offsetHeight}px`;
+      mark.style.transform = `translateY(${choice.offsetTop}px)`;
+    }
+    mark.style.opacity = choice ? '1' : '0';
+    under.current = choice;
+  };
+  const pick = (name: string) => { choose(name); setOpen(false); button.current?.focus({ preventScroll: true }); };
+  const byKey = (e: MouseEvent) => e.detail === 0; // a touch has already been handled when its click arrives
   return (
-    <div class="sort" ref={box} onFocusOut={(e) => { if (e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
-      <button class="label" ref={button} aria-haspopup="menu" aria-expanded={open} aria-label={`Sort by: ${sort}`} onClick={() => setOpen(!open)}>
+    <div class="sort" ref={box} onPointerDown={(e) => { under.current = null; if (button.current!.contains(e.target as Node)) setOpen(!open); else over(e); }}
+      onPointerMove={(e) => { if (open) over(e); }}
+      onPointerUp={() => { const name = under.current?.dataset.name; if (open && name) pick(name); }}
+      onPointerCancel={() => { under.current = null; if (glide.current) glide.current.style.opacity = '0'; }}>
+      <button class="label" ref={button} aria-haspopup="menu" aria-expanded={open} aria-label={`Sort by: ${sort}`} onClick={(e) => { if (byKey(e)) setOpen(!open); }}>
         {sort}<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
       {open && (
         <div class={moving() ? 'choices unfolds' : 'choices'} role="menu" aria-label="Sort by">
-          {sorts.map((name) => <button key={name} class="heading" role="menuitemradio" aria-checked={name === sort} onClick={() => { choose(name); setOpen(false); button.current?.focus({ preventScroll: true }); }}>{name}</button>)}
+          <span class="glide" ref={glide} />
+          {sorts.map((name) => <button key={name} data-name={name} class="heading" role="menuitemradio" aria-checked={name === sort} onClick={(e) => { if (byKey(e)) pick(name); }}>{name}</button>)}
         </div>
       )}
     </div>
@@ -126,7 +146,7 @@ export function Library() {
 
   return (
     <div class="plain films">
-      <h1 class="display">Films</h1>
+      <div class="head"><h1 class="display">Films</h1><SettingsLink /></div>
       <section class="stack">
         <input class="field body" type="search" placeholder="Search films" aria-label="Search films" autocomplete="off"
           value={query} onInput={(e) => view({ query: e.currentTarget.value })} />

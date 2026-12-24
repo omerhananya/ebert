@@ -346,13 +346,43 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
   }));
 }
 
-/** One thread for each person who raises the theme, twisting together into one. The film's genres shape the turn, as in the story. */
-export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, people: number, t: number) {
-  const { width: W, height: H } = SHEET, count = max(3, min(9, people)), steps = 64;
+/** How one theme's threads run. */
+export interface Twist { kind: 0 | 1 | 2 | 3; turns: number; hand: 1 | -1; waist: number; lean: number; phase: number }
+
+/** The same film and theme always give the same weave, and themes next to each other in a film never share a kind. */
+export function twistOf(film: string, theme: string, index: number): Twist {
+  const seed = (text: string) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.codePointAt(0)!, 16777619) >>> 0; return h; };
+  let state = seed(`${film}/${theme}`);
+  const next = () => { state = (state + 0x6d2b79f5) >>> 0; let x = state; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 2 ** 32; };
+  return {
+    kind: ((seed(film) + index) % 4) as Twist['kind'],
+    turns: 0.8 + next() * 0.45, hand: next() < 0.5 ? 1 : -1, waist: 0.3 + next() * 0.45, lean: (next() - 0.5) * 44, phase: next() * TAU,
+  };
+}
+
+/** One thread for each person who raises the theme. The film's genres shape the turn, as in the story. `near` draws only the side facing us, to pass in front of the name. */
+export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, people: number, twist: Twist, t: number, near = false) {
+  const { width: W, height: H } = SHEET, count = max(3, min(9, people)), steps = 72;
   const [sharp, flow, bounce] = s.line, parts: { depth: number; line: number[]; thick: number }[] = [];
+  const { kind, turns, hand, waist, lean, phase } = twist;
+  const wave = (a: number) => (flow + bounce) * sin(a) + sharp * zig(a);
   const point = (n: number, u: number) => {
-    const reach = 14 + 96 * (1 - u * u * (3 - 2 * u)), a = (n / count) * TAU + u * 7.5 + t * 0.22;
-    return [W / 2 + reach * ((flow + bounce) * sin(a) + sharp * zig(a)) + sin(t * 0.4 + u * 4) * 5, u * H, cos(a)];
+    const own = (n / count) * TAU, away = min(1, Math.abs(u - waist) / 0.45), open = away * away * (3 - 2 * away);
+    let x, depth;
+    if (kind === 0) { // a rope that twists together towards its foot
+      const a = own + phase + hand * (u * 7.5 * turns + t * 0.22);
+      x = (14 + 96 * (1 - u * u * (3 - 2 * u))) * wave(a); depth = cos(a);
+    } else if (kind === 1) { // a plait, each thread crossing over and then under
+      const a = own + phase + hand * (u * 8.5 * turns + t * 0.18);
+      x = (62 + 38 * open) * wave(a); depth = sin(2 * a);
+    } else if (kind === 2) { // warp threads side by side, swaying through each other
+      const a = (n % 2) * Math.PI + phase + hand * (u * 9 * turns + t * 0.2) + n * 0.35;
+      x = ((n + 0.5) / count - 0.5) * 130 + 34 * wave(a); depth = cos(a);
+    } else { // two sheaves that part and close around a waist
+      const a = own + phase + hand * (u * 6 * turns + t * 0.2);
+      x = (22 + 88 * open) * wave(a); depth = cos(a);
+    }
+    return [W / 2 + x + lean * (u - 0.5) + sin(t * 0.4 + u * 4) * 5, u * H, depth];
   };
   for (let n = 0; n < count; n++) for (let i = 0; i < steps; i++) {
     const [x, y, depth] = point(n, i / steps), [x2, y2] = point(n, (i + 1) / steps);
@@ -360,6 +390,7 @@ export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, peop
   }
   g.lineCap = 'round';
   for (const { depth, line: [x, y, x2, y2], thick } of parts.sort((a, b) => a.depth - b.depth)) {
+    if (near && depth < 0.45) continue; // only the nearest, so the name can still be read
     g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2);
     g.strokeStyle = mix(colour, ground, 0.42 + 0.29 * (depth + 1)); g.lineWidth = thick; g.stroke();
   }

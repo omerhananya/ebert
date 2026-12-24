@@ -7,12 +7,17 @@ import { FilmPage } from './film.tsx';
 import { Library, Tonight } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
 import { guardForward } from './onward.ts';
+import { tonight } from './library.ts';
+import { tint, useLook } from './parts.tsx';
 import { refresh, start, useStore } from './store.ts';
 import { travel } from './travel.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
-const TABS = [['', 'Tonight'], ['films', 'Films']];
+const TABS: [to: string, name: string, icon: string][] = [
+  ['', 'Tonight', 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'],
+  ['films', 'Films', 'M4 3.5h16v17H4zM8 3.5v17M16 3.5v17M4 9.2h4M4 14.8h4M16 9.2h4M16 14.8h4M8 12h8'],
+];
 const scrolls: Record<string, number> = {}; // where each tab was left
 let moved = false; // whether he has gone anywhere yet
 
@@ -35,6 +40,8 @@ function App() {
   const [page, id, mode] = path.split('/').map(decodeURIComponent);
   const film = page === 'film' ? library.films.find((f) => f.id === id) : undefined;
   const pack = film && packs.get(film.id);
+  // The bar takes the colour of the film on screen.
+  const shown = film ?? (page ? undefined : tonight(library)), look = useLook(shown);
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
@@ -49,16 +56,16 @@ function App() {
   if (film && pack && mode === 'watch') return <Watch film={film} pack={pack} />;
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
-  const tab = page === 'films' || page === 'film' ? 'films' : '';
+  const tab = page ? 'films' : '';
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>
       {problem && <p class="card body" role="alert">{problem}</p>}
       {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
-    <nav class="tabs" aria-label="Main">
-      {TABS.map(([to, name]) => <a key={to} class="label" href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
-        onClick={() => { if (to === path) scrollTo({ top: 0 }); }}>{name}</a>)}
+    <nav class="tabs" aria-label="Main" style={shown && tint(look)}>
+      {TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
+        onClick={() => { if (to === path) scrollTo({ top: 0 }); }}>{to === tab ? name : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>}</a>)}
     </nav>
     </>
   );
@@ -77,11 +84,6 @@ start().then(() => {
   void navigator.storage?.persist?.();
   void refresh();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void refresh(); });
-  // Pull to refresh: iOS lets the page stretch past its top, so a long pull reads as a negative scroll.
-  let pull = 0;
-  addEventListener('touchstart', () => { pull = 0; }, { passive: true });
-  addEventListener('scroll', () => { pull = Math.min(pull, scrollY); }, { passive: true });
-  addEventListener('touchend', () => { if (pull < -70) void refresh(); }, { passive: true });
 }, () => {
   document.getElementById('app')!.textContent = 'Ebert could not open its storage on this phone. Close it and open it again.';
 });

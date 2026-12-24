@@ -2,15 +2,26 @@
 import { plain, type FilmRef } from '../src/library.ts';
 import type { Found, Meta } from '../src/tmdb.ts';
 
-const JOBS = ['Director', 'Director of Photography', 'Original Music Composer', 'Editor', 'Production Design', 'Screenplay', 'Writer'];
-type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null };
+const JOBS = [
+  'Director', 'Screenplay', 'Writer', 'Editor', 'Director of Photography',
+  'Production Design', 'Production Designer', 'Art Direction', 'Set Decoration',
+  'Original Music Composer', 'Sound Designer', 'Supervising Sound Editor', 'Sound Re-Recording Mixer', 'Production Sound Mixer',
+];
+type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null; vote_count?: number };
 
-/** The first result with the same title and year, or nothing. */
+/**
+ * The result with the same title and year. Letterboxd dates a film by its premiere and TMDB often by its release, so a year
+ * either side also counts, but only when ten times as many people have rated that film.
+ */
 export function pickResult(results: Result[], film: FilmRef): number | null {
-  const wanted = plain(film.title);
-  return results.find((r) =>
-    (plain(r.title) === wanted || plain(r.original_title ?? '') === wanted) &&
-    (film.year === null || r.release_date?.slice(0, 4) === String(film.year)))?.id ?? null;
+  const wanted = plain(film.title), named = results.filter((r) => plain(r.title) === wanted || plain(r.original_title ?? '') === wanted);
+  if (film.year === null) return named[0]?.id ?? null;
+  const known = (r: Result) => {
+    const apart = Math.abs(Number(r.release_date?.slice(0, 4) || 0) - film.year!);
+    return apart > 1 ? 0 : ((r.vote_count ?? 0) + 1) * (apart ? 1 : 10);
+  };
+  const best = named.filter(known).sort((a, b) => known(b) - known(a))[0];
+  return best?.id ?? null;
 }
 
 /** TMDB's search results as films, in TMDB's order. */

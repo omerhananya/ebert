@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, type Ribbon } from './art.ts';
-import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
+import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note, hasNotes } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
@@ -8,7 +8,7 @@ import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, tint, today, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
-import { edit, requestPack, useStore } from './store.ts';
+import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
 
 const letterboxd = (film: Film) =>
@@ -24,7 +24,6 @@ export function FilmPage({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
   const pack = packs.get(film.id);
   const look = useLook(film);
-  useEffect(() => { void edit((l) => { l.opened[film.id] = new Date().toISOString(); }); }, [film.id]);
   return <div class="tinted" style={tint(look)}>{pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
 }
 
@@ -53,9 +52,9 @@ function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar, string> {
   return {
     story: line('Written by', by('Screenplay', 'Writer')) || line('Directed by', directorOf(film) ?? ''),
     acting: meta?.cast?.length ? list(meta.cast, 3) : '',
-    staging: line('Designed by', by('Production Design')),
+    staging: line('Designed by', by('Production Design', 'Production Designer')) || line('Art direction by', by('Art Direction')) || line('Sets by', by('Set Decoration')),
     camera: line('Shot by', by('Director of Photography')),
-    sound: line('Music by', by('Original Music Composer')),
+    sound: line('Music by', by('Original Music Composer')) || line('Sound design by', by('Sound Designer')) || line('Sound edited by', by('Supervising Sound Editor')) || line('Sound mixed by', by('Sound Re-Recording Mixer', 'Production Sound Mixer')),
   };
 }
 
@@ -108,28 +107,27 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       <div class="under">
         {pack && (
           <nav class="lines" aria-label="More on this film">
-            {watched && <><a href={filmPath(film, 'split')}>Where they split</a><a href={filmPath(film, 'stories')}>Stories from the set</a></>}
+            {watched && <><a href={filmPath(film, 'split')}>Where they split</a><a href={filmPath(film, 'stories')}>Anecdotes</a></>}
             <a href={filmPath(film, 'reading')}>Reading</a>
-            <a href={filmPath(film, 'notes')}>Your notes</a>
+            {hasNotes(library, film) && <a href={filmPath(film, 'notes')}>Your notes</a>}
           </nav>
         )}
         <Actions film={film} />
-        {!pack && <section class="stack"><h2 class="big">Your notes</h2><Notes film={film} /></section>}
+        {!pack && hasNotes(library, film) && <section class="stack"><h2 class="big">Your notes</h2><Notes film={film} /></section>}
       </div>
     </>
   );
 }
 
-/** The film's name, kept at the top once the large one has gone by. It fades in as that one leaves. */
+/** The film's name, kept at the top once the large one has gone by. It slides down as that one leaves. */
 function Pinned({ title }: { title: string }) {
   const bar = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const follow = () => {
       const large = document.querySelector('.opening h1'), here = bar.current;
       if (!large || !here) return; // on the way to another page
-      const inset = here.offsetHeight - 84, part = Math.max(0, Math.min(1, (inset + 26 - large.getBoundingClientRect().bottom) / 24));
-      here.style.opacity = String(part);
-      here.style.visibility = part ? 'visible' : 'hidden';
+      here.classList.toggle('still', !moving());
+      here.classList.toggle('in', large.getBoundingClientRect().bottom < here.offsetHeight - 50);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
@@ -163,7 +161,7 @@ function Actions({ film }: { film: Film }) {
   const fixed = watched && (!film.markedWatched || seen.length > 0);
   return (
     <section class="own-beads">
-      <Toggle on={pinned} onFlip={() => edit((l) => { l.pinned = pinned ? null : film.id; })}>Tonight</Toggle>
+      <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => { l.pinned = film.id; }))}>Tonight</Toggle>
       {/* A film watched today would leave the list at once. */}
       {(listed || (lastSeen ?? '') < today()) && (
         <Toggle on={!!listed} onFlip={() => edit((l) => { if (listed) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>
@@ -255,7 +253,7 @@ function OwnNote({ note }: { note: Note }) {
         <>
           <p class="caption hot">{[note.moment && MOMENTS[note.moment], day(note.createdAt)].filter(Boolean).join(', ')}</p>
           <p class="words">{note.text}</p>
-          <div class="row nudge">
+          <div class="row">
             <button class="btn quiet label" onClick={() => setDraft(note.text)}>Edit</button>
             <Confirm ask="Delete" sure="Delete this note" onYes={() => edit((l) => { l.notes = l.notes.filter((n) => n.id !== note.id); })} />
           </div>
