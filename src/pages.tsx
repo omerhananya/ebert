@@ -1,7 +1,7 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, type Scene } from './art.ts';
+import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, twistOf, type Scene } from './art.ts';
 import { hasNotes, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top } from './parts.tsx';
@@ -45,15 +45,21 @@ function Said({ pack, note }: { pack: Pack; note: PackNote }) {
 
 // The picture at its full height, how much of it stays once it has shrunk, and the line its title becomes. The bar is the row of names over it.
 const FULL = 382, BAR = 62, SMALL = 150, STRIP = 40;
+const PINNED = 54; // where a woven name comes to rest, just under the row of names
 // Per pillar: how wide the picture is on a 390-pixel screen, how far it is pulled up at first, and once it is small.
 const PLACE: Record<Pillar, [width: number, full: number, small: number]> = {
   story: [241, 0, -125], acting: [360, -88, -206], staging: [436, -268, -318], camera: [416, -138, -245], sound: [390, -118, -234],
 };
+type Draw = Parameters<typeof Picture>[0]['draw'];
 const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet' };
 
-/** A picture and its title that shrink into a banner as the page is read, and grow back at the top. */
-function Unfolding({ title, place: [wide, full, tucked], draw, children }: { title: string; place: [number, number, number]; draw: Parameters<typeof Picture>[0]['draw']; children: (big: Ref<HTMLHeadingElement>) => ComponentChildren }) {
+/**
+ * A picture and its title that shrink into a banner as the page is read, and grow back at the top. The title becomes a small line,
+ * or with `woven` keeps its size and slides into the picture, whose near side is drawn again in front of it.
+ */
+function Unfolding({ title, place: [wide, full, tucked], draw, woven, children }: { title: string; place: [number, number, number]; draw: Draw; woven?: { name: ComponentChildren; near: Draw }; children: (big: Ref<HTMLHeadingElement>) => ComponentChildren }) {
   const banner = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDivElement>(null), fade = useRef<HTMLDivElement>(null), small = useRef<HTMLDivElement>(null), soft = useRef<HTMLDivElement>(null), big = useRef<HTMLHeadingElement>(null);
+  const name = useRef<HTMLHeadingElement>(null), front = useRef<HTMLDivElement>(null), frontSheet = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<CSSProperties>({});
 
   useLayoutEffect(() => {
@@ -65,14 +71,22 @@ function Unfolding({ title, place: [wide, full, tucked], draw, children }: { tit
       const sheetWidth = wide * scale;
       setPlace({ width: `${sheetWidth}px`, height: `${(sheetWidth * SHEET.height) / SHEET.width}px`, left: `${(width - sheetWidth) / 2}px` });
       // Once small, the part that shows is centred under the bar.
-      const middle = (SMALL + BAR) / 2, end = inset + middle - (middle - tucked) * scale;
+      const letters = name.current?.offsetHeight ?? 0, least = woven ? PINNED + letters + 6 : SMALL;
+      if (woven) big.current!.style.height = `${letters}px`;
+      const middle = (least + BAR) / 2, end = inset + middle - (middle - tucked) * scale;
       fit = () => {
         next = 0;
-        const gone = Math.max(0, scrollY), left = Math.max(SMALL, FULL - gone), part = (FULL - left) / (FULL - SMALL);
-        const heading = big.current!, from = heading.offsetTop - SMALL - inset;
-        const joined = Math.max(0, Math.min(1, (gone - from) / heading.offsetHeight)), strip = STRIP * Math.min(1, joined * 1.6);
+        const gone = Math.max(0, scrollY), left = Math.max(least, FULL - gone), part = (FULL - left) / (FULL - least);
+        const heading = big.current!, from = heading.offsetTop - least - inset;
+        const joined = Math.max(0, Math.min(1, (gone - from) / heading.offsetHeight)), strip = woven ? 0 : STRIP * Math.min(1, joined * 1.6);
         box.style.clipPath = `inset(0 0 ${FULL + STRIP - left - strip}px 0)`;
-        sheet.current!.style.transform = `translate3d(0, ${full * scale + (end - full * scale) * part}px, 0)`;
+        const slide = `translate3d(0, ${full * scale + (end - full * scale) * part}px, 0)`;
+        sheet.current!.style.transform = slide;
+        if (woven) {
+          name.current!.style.transform = `translate3d(0, ${Math.max(inset + PINNED, heading.offsetTop - gone)}px, 0)`;
+          frontSheet.current!.style.transform = slide;
+          front.current!.style.setProperty('--end', `${inset + left}px`);
+        }
         fade.current!.style.transform = `translate3d(0, ${left - FULL}px, 0)`;
         small.current!.style.transform = `translate3d(0, ${left - FULL}px, 0)`;
         soft.current!.style.transform = `translate3d(0, ${left + strip - FULL - STRIP}px, 0)`;
@@ -82,7 +96,7 @@ function Unfolding({ title, place: [wide, full, tucked], draw, children }: { tit
     };
     const scroll = () => { next ||= requestAnimationFrame(() => fit()); };
     const sized = new ResizeObserver(measure);
-    sized.observe(box); sized.observe(big.current!);
+    sized.observe(box); sized.observe(name.current ?? big.current!);
     addEventListener('scroll', scroll, { passive: true });
     return () => { sized.disconnect(); removeEventListener('scroll', scroll); cancelAnimationFrame(next); };
   }, [title]);
@@ -94,9 +108,17 @@ function Unfolding({ title, place: [wide, full, tucked], draw, children }: { tit
           <Picture draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); draw(g, w, h, t); }} />
         </div>
         <div class="fade" ref={fade} />
-        <div class="strip" ref={small} aria-hidden="true"><span>{title}</span></div>
+        <div class="strip" ref={small} aria-hidden="true"><span>{!woven && title}</span></div>
       </div>
       <div class="under-banner" ref={soft} />
+      {woven && (
+        <>
+          <h1 class="woven" ref={name}>{woven.name}</h1>
+          <div class="front" ref={front}><div class="sheet" ref={frontSheet} style={place}>
+            <Picture draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); woven.near(g, w, h, t); }} />
+          </div></div>
+        </>
+      )}
       {children(big)}
     </>
   );
@@ -128,24 +150,26 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
   const colour = [scene.dim, ...scene.rest][index], ground = mix(colour, GROUND, 0.27);
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
   const people = voices(pack, theme.links.flatMap((l) => l.sources));
+  const twist = twistOf(film.title, theme.name, index);
   const name = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const fit = () => {
       const h = name.current;
       if (!h) return;
       h.style.fontSize = '100px';
-      h.style.fontSize = `${Math.min(150, (100 * h.parentElement!.clientWidth) / h.offsetWidth)}px`;
+      h.style.fontSize = `${Math.min(150, (100 * (h.parentElement!.clientWidth - 40)) / h.offsetWidth)}px`;
     };
     fit();
     void document.fonts.ready.then(fit);
   }, [theme.name]);
   return (
     <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
-      <Unfolding title={theme.name} place={[390, -104, -190]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, t)}>{(big) => (
+      <Unfolding title={theme.name} place={[390, -104, -120]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)}
+        woven={{ name: <span ref={name} data-here>{theme.name}</span>, near: (g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true) }}>{(big) => (
         <>
           <Top back={film.title} to={filmPath(film)} />
           <article class="pillar">
-            <h1 ref={big}><span ref={name} data-here>{theme.name}</span></h1>
+            <div ref={big} />
             <div class="links">
               {links.map((l) => watched || l.spoiler !== 'full'
                 ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>

@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { drawPillar, drawTheme, drawWeave, GROUND, SHEET, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { drawPillar, drawTheme, drawWeave, GROUND, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
 import { makeBackup, mergeExport, readBackup, tonight, type Backup, type Film } from './library.ts';
@@ -100,8 +100,8 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
         <div><h2 class="title">The weave</h2><p class="body">Each ribbon is a theme. A bead means someone ties that theme to that part of the film. An open bead waits until you have seen it. A wider ribbon means more people raise it.</p><p class="caption hot">The people quoted in the pack</p></div>
       </section>
       <section>
-        <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawTheme(g, scene, scene.colours[0], GROUND, 4, t); }} />
-        <div><h2 class="title">A theme</h2><p class="body">One thread for each person who raises it, from three to nine, all twisting into one.</p><p class="caption hot">The people quoted in the pack</p></div>
+        <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawTheme(g, scene, scene.colours[0], GROUND, 4, twistOf(film.title, pack.themes[0].name, 0), t); }} />
+        <div><h2 class="title">A theme</h2><p class="body">One thread for each person who raises it, from three to nine. The theme’s own name sets how they weave, so each one runs differently and is always the same.</p><p class="caption hot">The people quoted in the pack</p></div>
       </section>
       {MEANING.map(({ pillar, says, from }) => (
         <section key={pillar}>
