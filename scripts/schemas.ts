@@ -14,7 +14,8 @@ const object = (required: Record<string, unknown>, optional: Record<string, unkn
   type: 'object', additionalProperties: false, required: Object.keys(required), properties: { ...required, ...optional },
 });
 const list = (items: unknown, minItems = 0, maxItems?: number) => ({ type: 'array', items, minItems, ...(maxItems && { maxItems }) });
-const note = (spoiler: unknown) => object({ text, spoiler, sources: cited }, { quote: object({ text, source: id }) });
+const theme = text;
+const note = (spoiler: unknown) => object({ text, theme, spoiler, sources: cited }, { quote: object({ text, source: id }) });
 
 const pack = {
   $schema: 'http://json-schema.org/draft-07/schema#',
@@ -29,13 +30,15 @@ const pack = {
       if: { properties: { access: { const: 'second-hand' } } },
       then: { required: ['quotedBy'] },
     }, 1),
-    before: list(note(mild), 5, 8),
-    during: list(object({ trigger: text, notice: text, lens, spoiler: mild, sources: cited }, { timestamp: object({ at: { type: 'string', pattern: '^\\d{1,2}:\\d{2}(:\\d{2})?$' }, source: id }) }), 6, 10),
-    after: list(object({ question: text, notes: list(note(anySpoiler), 1) }), 1),
+    // Words are what a source has to contain to count as talking about the theme.
+    themes: list(object({ name: { type: 'string', pattern: '^\\S.{0,22}\\S$' }, words: { ...list(text, 1, 8), uniqueItems: true } }), 4, 8),
+    before: list(note(mild), 3, 4),
+    during: list(object({ trigger: text, notice: text, theme, lens, spoiler: mild, sources: cited }, { timestamp: object({ at: { type: 'string', pattern: '^\\d{1,2}:\\d{2}(:\\d{2})?$' }, source: id }) }), 4, 6),
+    after: list(object({ question: text, notes: list(note(anySpoiler), 1, 3) }), 2, 4),
     reading: list(object(
       { title: text, author: text, outlet: text, year, kind: { enum: ['interview', 'review', 'essay', 'book chapter', 'talk'] }, minutes: { type: 'integer', minimum: 1 }, spoiler: anySpoiler, url: https, covers: text, sources: cited },
       { paywalled: { type: 'boolean' } },
-    ), 6, 12),
+    ), 3, 5),
     drewOn: list(object({ title: text, year, sources: cited }, { letterboxd, tmdbId: { type: 'integer', minimum: 1 } })),
     terms: list(object({ term: text, definition: text, sources: cited })),
     leftOut: list(object({ what: text, why: text })),

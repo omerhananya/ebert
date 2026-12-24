@@ -13,6 +13,7 @@ export interface Source {
 }
 export interface PackNote {
   text: string;
+  theme: string;
   quote?: { text: string; source: string };
   spoiler: Spoiler;
   sources: string[];
@@ -20,6 +21,7 @@ export interface PackNote {
 export interface Cue {
   trigger: string;
   notice: string;
+  theme: string;
   lens: string;
   spoiler: Spoiler;
   sources: string[];
@@ -41,6 +43,7 @@ export interface Reading {
 export interface Pack {
   film: { title: string; year: number; director: string; runtime: number; letterboxd: string; tmdbId: number };
   sources: Source[];
+  themes: { name: string; words: string[] }[];
   before: PackNote[];
   during: Cue[];
   after: { question: string; notes: PackNote[] }[];
@@ -53,3 +56,19 @@ export interface Pack {
 export function sourcesFor(pack: Pack, item: { sources: string[] }): Source[] {
   return item.sources.flatMap((id) => pack.sources.find((s) => s.id === id && s.person && s.url) ?? []);
 }
+
+/** How many different people stand behind something. The same person in two places counts once, and people interviewed together count as one voice. */
+export function voices(pack: Pack, ids: string[]): number {
+  const heard: string[] = [];
+  let count = 0;
+  for (const id of new Set(ids)) {
+    const names = pack.sources.find((s) => s.id === id)?.person.split(/, | and /) ?? [];
+    if (names.length && !names.some((n) => heard.includes(n))) count += 1;
+    heard.push(...names);
+  }
+  return count;
+}
+
+/** Every source that speaks to a theme, across the whole pack. */
+export const themeSources = (pack: Pack, theme: string): string[] =>
+  [...new Set([...pack.before, ...pack.during, ...pack.after.flatMap((group) => group.notes)].filter((item) => item.theme === theme).flatMap((item) => item.sources))];

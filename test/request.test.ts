@@ -43,6 +43,8 @@ test('sources: every source must have been opened and every quote must match', (
   assert.ok(quotes.length);
   const text = `${'word '.repeat(100)} ${quotes.join(' ').toUpperCase()}`;
   assert.deepEqual(checkSources(pack, () => text), []);
-  assert.equal(checkSources(pack, () => 'word '.repeat(100)).length, quotes.length);
-  assert.equal(checkSources(pack, () => null).length, pack.sources.length + quotes.length);
+  const silent = checkSources(pack, () => 'word '.repeat(100));
+  assert.equal(silent.filter((p) => p.includes('is not in the text')).length, quotes.length);
+  assert.ok(silent.some((p) => p.includes('none of its words')));
+  assert.equal(checkSources(pack, () => null).filter((p) => p.startsWith('sources:')).length, pack.sources.length);
 });

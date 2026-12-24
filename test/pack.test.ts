@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkPack, checkQuestions } from '../scripts/check-pack.ts';
-import { sourcesFor } from '../src/pack.ts';
+import { sourcesFor, voices } from '../src/pack.ts';
 
 const fixture = () => JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 const broken = (name: string, change: (pack: any) => void, expected: RegExp) =>
@@ -35,7 +35,21 @@ broken('a timestamp from an uncited source', (p) => { p.during[0].timestamp = { 
 broken('second-hand with no outlet named', (p) => { delete p.sources[2].quotedBy; }, /quotedBy/); // rule 7
 broken('text from the app', (p) => { p.before[0].text = 'The app suggests watching the light.'; }, /speak for the guide/); // rule 8
 broken('an anonymous source', (p) => { p.sources[0].person = 'Anonymous'; }, /named person/);
-broken('too few cues', (p) => { p.during.length = 5; }, /during/);
+broken('too few cues', (p) => { p.during.length = 3; }, /during/);
+
+broken('a note with no theme on the list', (p) => { p.before[0].theme = 'Else'; }, /before 1: no theme called "Else"/);
+broken('a theme only one person raises', (p) => { p.themes.push({ name: 'Lonely', words: ['x'] }); p.during[4].theme = 'Lonely'; }, /only one person speaks to "Lonely"/);
+broken('a question only one person answers', (p) => { p.after[1].notes[0].sources = ['admirer']; }, /after 2: only one person/);
+broken('a long note', (p) => { p.before[0].text = Array(33).fill('word').join(' '); }, /33 words/);
+broken('a pack of single voices', (p) => { for (const n of [...p.before, ...p.after[1].notes]) n.sources = ['camera']; }, /at least half should/);
+broken('too many notes', (p) => { p.before.push(p.before[0]); }, /before/);
+broken('an unused source', (p) => { p.sources.push({ ...p.sources[0], id: 'spare' }); }, /"spare" is not used/);
+
+test('voices: one person twice, or people interviewed together, count once', () => {
+  const pack = { sources: [{ id: 'a', person: 'Ann Lee and Bo Ray' }, { id: 'b', person: 'Bo Ray' }, { id: 'c', person: 'Cy Fox' }] } as any;
+  assert.equal(voices(pack, ['a', 'b']), 1);
+  assert.equal(voices(pack, ['a', 'b', 'c']), 2);
+});
 
 test('a note whose source is missing has nothing to be shown with', () => {
   const pack = fixture();

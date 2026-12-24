@@ -6,6 +6,7 @@
   "required": [
     "film",
     "sources",
+    "themes",
     "before",
     "during",
     "after",
@@ -127,6 +128,35 @@
       },
       "minItems": 1
     },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "words"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^\\S.{0,22}\\S$"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 4,
+      "maxItems": 8
+    },
     "before": {
       "type": "array",
       "items": {
@@ -134,11 +164,16 @@
         "additionalProperties": false,
         "required": [
           "text",
+          "theme",
           "spoiler",
           "sources"
         ],
         "properties": {
           "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "theme": {
             "type": "string",
             "pattern": "\\S"
           },
@@ -177,8 +212,8 @@
           }
         }
       },
-      "minItems": 5,
-      "maxItems": 8
+      "minItems": 3,
+      "maxItems": 4
     },
     "during": {
       "type": "array",
@@ -188,6 +223,7 @@
         "required": [
           "trigger",
           "notice",
+          "theme",
           "lens",
           "spoiler",
           "sources"
@@ -198,6 +234,10 @@
             "pattern": "\\S"
           },
           "notice": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "theme": {
             "type": "string",
             "pattern": "\\S"
           },
@@ -248,8 +288,8 @@
           }
         }
       },
-      "minItems": 6,
-      "maxItems": 10
+      "minItems": 4,
+      "maxItems": 6
     },
     "after": {
       "type": "array",
@@ -272,11 +312,16 @@
               "additionalProperties": false,
               "required": [
                 "text",
+                "theme",
                 "spoiler",
                 "sources"
               ],
               "properties": {
                 "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "theme": {
                   "type": "string",
                   "pattern": "\\S"
                 },
@@ -316,11 +361,13 @@
                 }
               }
             },
-            "minItems": 1
+            "minItems": 1,
+            "maxItems": 3
           }
         }
       },
-      "minItems": 1
+      "minItems": 2,
+      "maxItems": 4
     },
     "reading": {
       "type": "array",
@@ -399,8 +446,8 @@
           }
         }
       },
-      "minItems": 6,
-      "maxItems": 12
+      "minItems": 3,
+      "maxItems": 5
     },
     "drewOn": {
       "type": "array",

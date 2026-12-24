@@ -29,17 +29,6 @@
       "access": "first-hand"
     },
     {
-      "id": "anderson-92y",
-      "person": "Paul Thomas Anderson",
-      "role": "filmmaker",
-      "job": "Director",
-      "outlet": "92nd Street Y talk",
-      "year": 2007,
-      "url": "https://www.indiewire.com/features/general/from-the-iw-vaults-paul-thomas-anderson-on-there-will-be-blood-53355/",
-      "access": "second-hand",
-      "quotedBy": "IndieWire"
-    },
-    {
       "id": "elswit-moviemaker",
       "person": "Robert Elswit",
       "role": "filmmaker",
@@ -47,26 +36,6 @@
       "outlet": "MovieMaker",
       "year": 2008,
       "url": "https://www.moviemaker.com/robert-elswit-talks-there-will-be-blood-20080206/",
-      "access": "first-hand"
-    },
-    {
-      "id": "fisk-nyt",
-      "person": "Jack Fisk",
-      "role": "filmmaker",
-      "job": "Production designer",
-      "outlet": "The New York Times, reprinted in Taipei Times",
-      "year": 2008,
-      "url": "https://www.taipeitimes.com/News/feat/archives/2008/01/06/2003396004",
-      "access": "first-hand"
-    },
-    {
-      "id": "greenwood-ct",
-      "person": "Jonny Greenwood",
-      "role": "filmmaker",
-      "job": "Composer",
-      "outlet": "Creative Tourist",
-      "year": 2026,
-      "url": "https://www.creativetourist.com/event/jonny-greenwood-interview/",
       "access": "first-hand"
     },
     {
@@ -167,84 +136,93 @@
       "access": "first-hand"
     }
   ],
+  "themes": [
+    {
+      "name": "The ending",
+      "words": [
+        "ending",
+        "at the end",
+        "bowling",
+        "final act",
+        "end of the film",
+        "the seeds"
+      ]
+    },
+    {
+      "name": "The performance",
+      "words": [
+        "voice",
+        "body language",
+        "day-lewis"
+      ]
+    },
+    {
+      "name": "Capitalism",
+      "words": [
+        "capitalism",
+        "money",
+        "oilman"
+      ]
+    },
+    {
+      "name": "The score",
+      "words": [
+        "score"
+      ]
+    },
+    {
+      "name": "No words",
+      "words": [
+        "no dialogue",
+        "dialogue-free"
+      ]
+    },
+    {
+      "name": "Father and son",
+      "words": [
+        "h.w."
+      ]
+    },
+    {
+      "name": "Horror",
+      "words": [
+        "horror"
+      ]
+    },
+    {
+      "name": "Where you look",
+      "words": [
+        "faces",
+        "hands"
+      ]
+    }
+  ],
   "before": [
     {
-      "text": "Anderson says he described the film to his collaborators as a boxing match between two men, to be handled as horror. He calls such descriptions marching orders that help everyone understand the approach.",
-      "quote": {
-        "text": "attack it like a horror story",
-        "source": "anderson-avclub"
-      },
+      "text": "Anderson says they approached it as a horror film and a boxing match first. Tichenor, his editor, describes gothic framing and tension built without a lot of cuts.",
+      "theme": "Horror",
       "spoiler": "none",
       "sources": [
-        "anderson-avclub"
+        "anderson-avclub",
+        "tichenor-panel"
       ]
     },
     {
-      "text": "Anderson wanted completely straightforward, old-fashioned storytelling. While getting ready to make the film he put on John Huston’s The Treasure of the Sierra Madre before sleep every night for a week, hoping it would soak in.",
-      "quote": {
-        "text": "It's harder than anything else to be completely straightforward.",
-        "source": "anderson-dga"
-      },
+      "text": "Orr hears a plague of locusts in the score, and Zacharek a field of anxious cicadas. Stevens hears an orchestra tuning up in hell.",
+      "theme": "The score",
       "spoiler": "none",
       "sources": [
-        "anderson-dga"
-      ]
-    },
-    {
-      "text": "Elswit says they did not try to imitate the pictures of the period. For seven or eight transitional shots, though, they used an uncoated lens from a 1910 Pathé camera, for a vintage look with lower contrast.",
-      "spoiler": "none",
-      "sources": [
-        "elswit-moviemaker"
-      ]
-    },
-    {
-      "text": "Fisk built the wooden derrick from a 1916 blueprint, with minor changes. For the ranch house he gave about five carpenters no plans and told them not to bring levels, figuring that is how it would have been done then.",
-      "quote": {
-        "text": "the rig that we built was strong enough, we could have actually drilled",
-        "source": "fisk-nyt"
-      },
-      "spoiler": "none",
-      "sources": [
-        "fisk-nyt"
-      ]
-    },
-    {
-      "text": "Greenwood explains why the score uses the ondes Martenot, an early electronic instrument: the story runs to 1927, close to when the instrument was invented.",
-      "quote": {
-        "text": "a hint of modernity in the score",
-        "source": "greenwood-ct"
-      },
-      "spoiler": "light",
-      "sources": [
-        "greenwood-ct"
-      ]
-    },
-    {
-      "text": "Day-Lewis says he based the voice on no one in particular. He listened to dust bowl recordings, and to some of John Huston, whose delivery had come into his mind. No recordings survive from the period itself, he says, which left him a great deal of freedom.",
-      "spoiler": "none",
-      "sources": [
-        "daylewis-london"
-      ]
-    },
-    {
-      "text": "Stevens, an admirer, calls it a saga of frontier capitalism and says it demands patience, close attention and a tolerance for ambiguity.",
-      "quote": {
-        "text": "looks and, especially, sounds like no movie you’ve seen before",
-        "source": "stevens"
-      },
-      "spoiler": "none",
-      "sources": [
+        "orr",
+        "zacharek",
         "stevens"
       ]
     },
     {
-      "text": "Zacharek, a dissenter who had admired Anderson’s earlier films, calls it an austere folly whose scale almost hides its blankness.",
-      "quote": {
-        "text": "strives for boldness, instead of just being bold",
-        "source": "zacharek"
-      },
+      "text": "Day-Lewis says he based the voice on no one, though John Huston’s delivery came into his mind. Zacharek hears him channelling Huston, in tortured line readings.",
+      "theme": "The performance",
       "spoiler": "none",
       "sources": [
+        "daylewis-london",
         "zacharek"
       ]
     }
@@ -252,16 +230,19 @@
   "during": [
     {
       "trigger": "The opening stretch, before anyone speaks",
-      "notice": "What you learn about this man from what he does, without a word said.",
-      "lens": "performance",
+      "notice": "How much the pictures tell you with no dialogue, and the score as almost the only sound.",
+      "theme": "No words",
+      "lens": "sound",
       "spoiler": "none",
       "sources": [
-        "daylewis-london"
+        "elswit-moviemaker",
+        "stevens"
       ]
     },
     {
       "trigger": "Whenever the score comes in",
-      "notice": "How close the score comes to the line between music and noise.",
+      "notice": "How close it comes to the line between music and noise.",
+      "theme": "The score",
       "lens": "sound",
       "spoiler": "none",
       "sources": [
@@ -271,51 +252,18 @@
     {
       "trigger": "Any conversation played out in one long take",
       "notice": "Faces and hands, and who turns toward the camera or away from it.",
+      "theme": "Where you look",
       "lens": "staging",
       "spoiler": "none",
       "sources": [
-        "bordwell"
-      ]
-    },
-    {
-      "trigger": "Any room at night",
-      "notice": "The warmth of the light, made to look as if it comes from oil lanterns and candles.",
-      "lens": "light",
-      "spoiler": "none",
-      "sources": [
-        "elswit-moviemaker"
-      ]
-    },
-    {
-      "trigger": "Whenever the camera holds still for a long time",
-      "notice": "Where your eyes go. You may feel free to look anywhere, while the director and actors quietly steer you.",
-      "lens": "camera",
-      "spoiler": "none",
-      "sources": [
+        "bordwell",
         "smith"
-      ]
-    },
-    {
-      "trigger": "A cut in a slow, quiet scene",
-      "notice": "What the cut now shows you, or whose view you have moved to.",
-      "lens": "editing",
-      "spoiler": "none",
-      "sources": [
-        "tichenor-panel"
-      ]
-    },
-    {
-      "trigger": "Any view of the town’s main street",
-      "notice": "The row of storefronts. Edward Hopper’s painting Early Sunday Morning was an inspiration, and Fisk admires how Hopper simplifies an image.",
-      "lens": "design",
-      "spoiler": "none",
-      "sources": [
-        "fisk-nyt"
       ]
     },
     {
       "trigger": "Whenever the boy is in the scene",
       "notice": "How the same events look from his point of view.",
+      "theme": "Father and son",
       "lens": "editing",
       "spoiler": "none",
       "sources": [
@@ -325,6 +273,7 @@
     {
       "trigger": "Whenever Day-Lewis walks or stands",
       "notice": "His locked elbows and stiff walk, and what they say about the man’s past.",
+      "theme": "The performance",
       "lens": "performance",
       "spoiler": "none",
       "sources": [
@@ -337,41 +286,21 @@
       "question": "Does the ending work?",
       "notes": [
         {
-          "text": "Stevens calls the bowling alley scene the director’s one misstep, so broad and over the top that it changes the kind of drama she had been watching. It still bothered her on a second viewing, though a friend made a passionate case for it.",
+          "text": "Stevens calls the bowling alley the director’s one misstep. Orr sees a masterful performance turn into caricature, and Zacharek finds the ending overplayed and close to screwball.",
+          "theme": "The ending",
           "spoiler": "full",
           "sources": [
-            "stevens"
-          ]
-        },
-        {
-          "text": "Orr thinks the film is extraordinary until its last act, where the story rushes, skips crucial developments and lets a masterful performance turn into caricature.",
-          "quote": {
-            "text": "he hasn’t figured out how to end a film",
-            "source": "orr"
-          },
-          "spoiler": "full",
-          "sources": [
-            "orr"
-          ]
-        },
-        {
-          "text": "Zacharek finds the ending overplayed and close to screwball, and says it is dwarfed by a quiet earlier exchange between Plainview and H.W. about Mary.",
-          "spoiler": "full",
-          "sources": [
+            "stevens",
+            "orr",
             "zacharek"
           ]
         },
         {
-          "text": "Day-Lewis believes the seeds of the man at the end can be seen in the man at the beginning.",
+          "text": "Day-Lewis believes the seeds of the man at the end can be seen at the beginning. Anderson was hoping for the laughs, and found it nerve-wracking.",
+          "theme": "The ending",
           "spoiler": "full",
           "sources": [
-            "daylewis-newyork"
-          ]
-        },
-        {
-          "text": "Asked about the laughs Day-Lewis gets, especially at the end, Anderson says he was not expecting them but was hoping for them, and that he found it nerve-wracking.",
-          "spoiler": "full",
-          "sources": [
+            "daylewis-newyork",
             "anderson-avclub"
           ]
         }
@@ -381,31 +310,21 @@
       "question": "Is it about America, or about one man?",
       "notes": [
         {
-          "text": "Noah found the first half thrilling, and most admires how carefully the film lays out the oil business. When Plainview confesses that he hates most people, Noah says, the subject stops being money and power in America and becomes one man’s madness and cruelty.",
+          "text": "Orr reads the opening as a stark parable of American capitalism. Noah says the subject later stops being money and power, and becomes one man’s madness and cruelty.",
+          "theme": "Capitalism",
           "spoiler": "full",
           "sources": [
+            "orr",
             "noah"
           ]
         },
         {
-          "text": "Orr reads the opening scenes, where one man lives and another dies, as a stark parable of American capitalism.",
+          "text": "Anderson says they were careful about parallels with the present. Stevens finds the rivalry too funny, and too rooted in character, to be only allegory.",
+          "theme": "Capitalism",
           "spoiler": "full",
           "sources": [
-            "orr"
-          ]
-        },
-        {
-          "text": "Stevens says the rivalry could be read as capital against spirit, except that Eli and Plainview are not so different. She finds their one-upmanship too funny, and too rooted in character, to be only allegory.",
-          "spoiler": "full",
-          "sources": [
+            "anderson-avclub",
             "stevens"
-          ]
-        },
-        {
-          "text": "Anderson says they were careful about drawing parallels with the present, and treated it as a horror film and a boxing match first. Once you get under the skin of these men, he says, that stuff ideally falls away.",
-          "spoiler": "full",
-          "sources": [
-            "anderson-avclub"
           ]
         }
       ]
@@ -414,25 +333,17 @@
       "question": "What is H.W. to Plainview?",
       "notes": [
         {
-          "text": "Day-Lewis sees a real connection between them, not pure exploitation. Plainview treats the boy responsibly as a business partner, he says, but has no understanding of what a parent’s responsibilities are.",
-          "quote": {
-            "text": "He doesn’t know how to be a father to him.",
-            "source": "daylewis-newyork"
-          },
+          "text": "Day-Lewis sees a real connection, not pure exploitation. Orr calls the adoption equal parts compassion and calculation.",
+          "theme": "Father and son",
           "spoiler": "full",
           "sources": [
-            "daylewis-newyork"
-          ]
-        },
-        {
-          "text": "Orr calls the adoption equal parts compassion and calculation.",
-          "spoiler": "full",
-          "sources": [
+            "daylewis-newyork",
             "orr"
           ]
         },
         {
-          "text": "Tichenor found Plainview so off-putting that drawing empathy from the story was a challenge, so he kept asking Anderson for more shots of H.W. Dropping the sound after the explosion makes the boy’s deafness clear and returns us to his point of view.",
+          "text": "Tichenor found Plainview so off-putting that he kept asking for more shots of H.W. Dropping the sound after the explosion returns us to the boy’s point of view.",
+          "theme": "Father and son",
           "spoiler": "full",
           "sources": [
             "tichenor-panel"
@@ -441,93 +352,21 @@
       ]
     },
     {
-      "question": "Is Day-Lewis’s performance too much?",
-      "notes": [
-        {
-          "text": "Zacharek says his greatness gets in the way here. She hears him channelling John Huston in tortured, oddball line readings, and finds that his body tells more about the character than his lines do.",
-          "spoiler": "full",
-          "sources": [
-            "zacharek"
-          ]
-        },
-        {
-          "text": "Stevens calls Day-Lewis beyond praise, and says he inhabits the part with as much authority as if he had written the script.",
-          "spoiler": "full",
-          "sources": [
-            "stevens"
-          ]
-        },
-        {
-          "text": "Orr calls the figure he builds both iconic and entirely original, with the voice of a brute who has cultivated himself.",
-          "spoiler": "full",
-          "sources": [
-            "orr"
-          ]
-        }
-      ]
-    },
-    {
       "question": "How does the map scene hold us without a cut?",
       "notes": [
         {
-          "text": "Bordwell shows how the actors’ positions, turns and glances steer attention around the table in a single shot, up to the moment Daniel raises his hand in the centre of the frame.",
-          "quote": {
-            "text": "It takes confidence to make a raised hand the climax of a scene",
-            "source": "bordwell"
-          },
+          "text": "Bordwell shows how positions, turns and glances steer us toward Daniel’s raised hand. Smith tracked the eyes of 11 viewers, and that hand drew every gaze.",
+          "theme": "Where you look",
           "spoiler": "full",
           "sources": [
-            "bordwell"
-          ]
-        },
-        {
-          "text": "Smith tracked the eyes of 11 viewers during the scene. They mostly watched faces, and the raised hand drew every gaze, as Bordwell had predicted. Most viewers missed Fletcher’s small glance at Daniel.",
-          "quote": {
-            "text": "the illusion of volition",
-            "source": "smith"
-          },
-          "spoiler": "full",
-          "sources": [
+            "bordwell",
             "smith"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "How was the derrick fire filmed?",
-      "notes": [
-        {
-          "text": "The plan was to shoot the fire in stages, turning off the gas in between. Fisk says that once the derrick was lit it kept burning, so they had to shoot in real time until it collapsed.",
-          "spoiler": "full",
-          "sources": [
-            "fisk-nyt"
-          ]
-        },
-        {
-          "text": "Day-Lewis says there was only one derrick and no second chance, so the burning kept being put off. They also did not want to lose it.",
-          "spoiler": "full",
-          "sources": [
-            "daylewis-london"
           ]
         }
       ]
     }
   ],
   "reading": [
-    {
-      "title": "Rediscovering Treasure",
-      "author": "Rob Feld",
-      "outlet": "DGA Quarterly",
-      "year": 2007,
-      "kind": "interview",
-      "minutes": 11,
-      "spoiler": "light",
-      "url": "https://www.dga.org/craft/dgaq/issues/0703-fall-2007/screening-room-pt-anderson",
-      "covers": "Anderson watches The Treasure of the Sierra Madre and talks through it. Gives away that film’s ending.",
-      "sources": [
-        "anderson-dga"
-      ]
-    },
     {
       "title": "Robert Elswit: Blood, Sweat and Oscar",
       "author": "Bob Fisher",
@@ -540,48 +379,6 @@
       "covers": "The cinematographer on locations, lenses and lighting.",
       "sources": [
         "elswit-moviemaker"
-      ]
-    },
-    {
-      "title": "If you need a past, he’s the guy to ask",
-      "author": "Dennis Lim",
-      "outlet": "The New York Times, reprinted in Taipei Times",
-      "year": 2008,
-      "kind": "interview",
-      "minutes": 7,
-      "spoiler": "full",
-      "url": "https://www.taipeitimes.com/News/feat/archives/2008/01/06/2003396004",
-      "covers": "A profile of production designer Jack Fisk, and how the town and derrick were built.",
-      "sources": [
-        "fisk-nyt"
-      ]
-    },
-    {
-      "title": "Daniel Day-Lewis interview",
-      "author": "Rob Carnevale",
-      "outlet": "Rob Carnevale",
-      "year": 2008,
-      "kind": "interview",
-      "minutes": 11,
-      "spoiler": "full",
-      "url": "https://sites.google.com/view/robcarnevale/there-will-be-blood-daniel-day-lewis-interview",
-      "covers": "Day-Lewis on the script, the voice, the derrick and his co-stars.",
-      "sources": [
-        "daylewis-london"
-      ]
-    },
-    {
-      "title": "Daniel Day-Lewis on There Will Be Blood",
-      "author": "Cole Smithey",
-      "outlet": "Cole Smithey",
-      "year": 2007,
-      "kind": "interview",
-      "minutes": 7,
-      "spoiler": "full",
-      "url": "https://www.colesmithey.com/daniel-day-lewis-on-there-will-be-blood/",
-      "covers": "Day-Lewis on Plainview’s character, the boy who plays H.W., and shooting the hardest scenes.",
-      "sources": [
-        "daylewis-newyork"
       ]
     },
     {
@@ -613,34 +410,6 @@
       ]
     },
     {
-      "title": "Watching you watch There Will Be Blood",
-      "author": "Tim Smith",
-      "outlet": "Observations on Film Art",
-      "year": 2011,
-      "kind": "essay",
-      "minutes": 19,
-      "spoiler": "light",
-      "url": "https://www.davidbordwell.net/blog/2011/02/14/watching-you-watch-there-will-be-blood/",
-      "covers": "An eye-tracking study that tests Bordwell’s reading of the map scene.",
-      "sources": [
-        "smith"
-      ]
-    },
-    {
-      "title": "Wes Anderson and Paul Thomas Anderson’s Editor Reveals Secrets from the Cutting Room",
-      "author": "Justin Morrow",
-      "outlet": "No Film School",
-      "year": 2017,
-      "kind": "talk",
-      "minutes": 7,
-      "spoiler": "full",
-      "url": "https://nofilmschool.com/2017/06/dylan-tichenor-editor-there-will-be-blood-magnolia",
-      "covers": "A report of a talk by editor Dylan Tichenor, covering several films.",
-      "sources": [
-        "tichenor-panel"
-      ]
-    },
-    {
       "title": "There Will Be Blood is a masterpiece",
       "author": "Dana Stevens",
       "outlet": "Slate",
@@ -667,20 +436,6 @@
       "sources": [
         "zacharek"
       ]
-    },
-    {
-      "title": "What’s Wrong With There Will Be Blood",
-      "author": "Timothy Noah",
-      "outlet": "Slate",
-      "year": 2008,
-      "kind": "essay",
-      "minutes": 5,
-      "spoiler": "full",
-      "url": "https://www.slate.com/articles/news_and_politics/chatterbox/2008/01/whats_wrong_with_there_will_be_blood.html",
-      "covers": "A political columnist on what was left out of Sinclair’s novel.",
-      "sources": [
-        "noah"
-      ]
     }
   ],
   "drewOn": [
@@ -690,26 +445,12 @@
       "sources": [
         "anderson-dga"
       ]
-    },
-    {
-      "title": "Giant",
-      "year": 1956,
-      "sources": [
-        "anderson-92y"
-      ]
     }
   ],
   "terms": [
     {
       "term": "Long take",
       "definition": "A shot that continues for an unusually long time before the next one.",
-      "sources": [
-        "film-art"
-      ]
-    },
-    {
-      "term": "Point-of-view shot",
-      "definition": "A shot taken from about where a character’s eyes would be, showing what that character would see.",
       "sources": [
         "film-art"
       ]

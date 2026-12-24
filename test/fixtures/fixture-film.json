@@ -43,36 +43,36 @@
       "text": "FIXTURE. Before note 1, in one or two plain sentences.",
       "spoiler": "none",
       "sources": [
-        "camera"
-      ]
+        "camera",
+        "admirer"
+      ],
+      "theme": "Fixture theme 1"
     },
     {
       "text": "FIXTURE. Before note 2, in one or two plain sentences.",
       "spoiler": "none",
       "sources": [
+        "camera",
         "admirer"
-      ]
+      ],
+      "theme": "Fixture theme 2"
     },
     {
       "text": "FIXTURE. Before note 3, in one or two plain sentences.",
       "spoiler": "none",
       "sources": [
-        "camera"
-      ]
+        "camera",
+        "admirer"
+      ],
+      "theme": "Fixture theme 3"
     },
     {
       "text": "FIXTURE. Before note 4, in one or two plain sentences.",
       "spoiler": "none",
       "sources": [
         "admirer"
-      ]
-    },
-    {
-      "text": "FIXTURE. Before note 5, in one or two plain sentences.",
-      "spoiler": "none",
-      "sources": [
-        "camera"
-      ]
+      ],
+      "theme": "Fixture theme 4"
     }
   ],
   "during": [
@@ -83,7 +83,8 @@
       "spoiler": "none",
       "sources": [
         "camera"
-      ]
+      ],
+      "theme": "Fixture theme 1"
     },
     {
       "trigger": "Fixture trigger 2",
@@ -92,7 +93,8 @@
       "spoiler": "none",
       "sources": [
         "camera"
-      ]
+      ],
+      "theme": "Fixture theme 2"
     },
     {
       "trigger": "Fixture trigger 3",
@@ -101,7 +103,8 @@
       "spoiler": "none",
       "sources": [
         "camera"
-      ]
+      ],
+      "theme": "Fixture theme 3"
     },
     {
       "trigger": "Fixture trigger 4",
@@ -109,8 +112,10 @@
       "lens": "staging",
       "spoiler": "none",
       "sources": [
-        "camera"
-      ]
+        "camera",
+        "dissenter"
+      ],
+      "theme": "Fixture theme 4"
     },
     {
       "trigger": "Fixture trigger 5",
@@ -119,16 +124,8 @@
       "spoiler": "none",
       "sources": [
         "camera"
-      ]
-    },
-    {
-      "trigger": "Fixture trigger 6",
-      "notice": "One thing to notice, number 6.",
-      "lens": "design",
-      "spoiler": "none",
-      "sources": [
-        "camera"
-      ]
+      ],
+      "theme": "Fixture theme 1"
     }
   ],
   "after": [
@@ -144,12 +141,28 @@
           "spoiler": "full",
           "sources": [
             "admirer"
-          ]
+          ],
+          "theme": "Fixture theme 1"
         },
         {
           "text": "FIXTURE. What another said, disagreeing.",
           "spoiler": "full",
           "sources": [
+            "dissenter"
+          ],
+          "theme": "Fixture theme 1"
+        }
+      ]
+    },
+    {
+      "question": "Another fixture question",
+      "notes": [
+        {
+          "text": "FIXTURE. Two people on the same thing.",
+          "theme": "Fixture theme 2",
+          "spoiler": "full",
+          "sources": [
+            "admirer",
             "dissenter"
           ]
         }
@@ -216,36 +229,6 @@
       "sources": [
         "camera"
       ]
-    },
-    {
-      "title": "Fixture reading 5",
-      "author": "Fixture Speaker One",
-      "outlet": "Fixture Outlet",
-      "year": 2001,
-      "kind": "interview",
-      "minutes": 25,
-      "spoiler": "light",
-      "url": "https://example.com/r5",
-      "covers": "FIXTURE. One line on what it covers.",
-      "paywalled": false,
-      "sources": [
-        "camera"
-      ]
-    },
-    {
-      "title": "Fixture reading 6",
-      "author": "Fixture Speaker One",
-      "outlet": "Fixture Outlet",
-      "year": 2001,
-      "kind": "essay",
-      "minutes": 30,
-      "spoiler": "full",
-      "url": "https://example.com/r6",
-      "covers": "FIXTURE. One line on what it covers.",
-      "paywalled": false,
-      "sources": [
-        "camera"
-      ]
     }
   ],
   "drewOn": [
@@ -270,6 +253,32 @@
     {
       "what": "Fixture item",
       "why": "Fixture reason"
+    }
+  ],
+  "themes": [
+    {
+      "name": "Fixture theme 1",
+      "words": [
+        "fixture"
+      ]
+    },
+    {
+      "name": "Fixture theme 2",
+      "words": [
+        "fixture"
+      ]
+    },
+    {
+      "name": "Fixture theme 3",
+      "words": [
+        "fixture"
+      ]
+    },
+    {
+      "name": "Fixture theme 4",
+      "words": [
+        "fixture"
+      ]
     }
   ]
 }

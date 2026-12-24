@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { Ajv } from 'ajv';
-import type { Pack, PackNote } from '../src/pack.ts';
+import { themeSources, voices, type Pack, type PackNote } from '../src/pack.ts';
 
 const ajv = new Ajv({ allErrors: true });
 const load = (name: string) => ajv.compile(JSON.parse(readFileSync(new URL(`../schemas/${name}.schema.json`, import.meta.url), 'utf8')));
@@ -40,6 +40,19 @@ export function checkPack(pack: Pack, slug: string): string[] {
     if (/["“][^"”]*["”]/.test(n.text)) problems.push(`${where}: quoted words belong in "quote", not in the text`);
   }
   for (const id of repeated(notes.flatMap(([, n]) => (n.quote ? [n.quote.source] : [])))) problems.push(`sources: "${id}" is quoted more than once`);
+
+  const names = pack.themes.map((t) => t.name);
+  for (const name of repeated(names)) problems.push(`themes: "${name}" is listed twice`);
+  for (const [where, item] of [...notes, ...pack.during.map((c, i) => [`during ${i + 1}`, c] as const)])
+    if (!names.includes(item.theme)) problems.push(`${where}: no theme called "${item.theme}"`);
+  for (const name of names) if (voices(pack, themeSources(pack, name)) < 2) problems.push(`themes: only one person speaks to "${name}", so drop it and its notes`);
+  for (const [where, n] of notes) if (words(n.text) > 32) problems.push(`${where}: ${words(n.text)} words, and 32 is the most`);
+  pack.during.forEach((c, i) => { if (words(c.notice) > 22) problems.push(`during ${i + 1}: ${words(c.notice)} words to notice, and 22 is the most`); });
+  pack.after.forEach((group, g) => { if (voices(pack, group.notes.flatMap((n) => n.sources)) < 2) problems.push(`after ${g + 1}: only one person speaks to this question, so drop it`); });
+  const shared = notes.filter(([, n]) => voices(pack, n.sources) > 1).length;
+  if (shared * 2 < notes.length) problems.push(`notes: ${shared} of ${notes.length} bring two or more people together, and at least half should`);
+  const used = new Set(cited.flatMap(([, ids]) => ids));
+  for (const id of known) if (!used.has(id)) problems.push(`sources: "${id}" is not used, so remove it`);
 
   pack.during.forEach((cue, i) => {
     if (cue.timestamp && !cue.sources.includes(cue.timestamp.source)) problems.push(`during ${i + 1}: the timestamp's source is not one of the cue's sources`);
