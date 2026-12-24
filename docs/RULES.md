@@ -11,6 +11,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Watched:** a film is watched if it has a viewing, is in the export's watched file, or was marked watched here.
 - **Rating:** the rating shown is from the latest rated viewing, otherwise from the export's ratings file.
 - **TMDB:** a film with no TMDB id takes the first search result with the same title and year, or none.
+- **Film details and posters:** they come from TMDB through the Worker, and the phone asks for them again after five months.
 
 ## Tonight and Films
 
@@ -22,7 +23,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Next on your watchlist:** the first three films on the watchlist, without tonight's.
 - **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month. It can also be sorted oldest first, or by rating with unrated films last.
 - **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
-- **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a TMDB key and a connection.
+- **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a connection.
 - **Opening one of them:** adds the film to the phone, but not to the watchlist.
 - **Added here:** a film put on the watchlist in Ebert is marked as not on Letterboxd yet until he says he added it there or an import finds it there.
 - **Importing the watchlist:** the export's watchlist replaces the one on the phone, except for films still marked as not on Letterboxd yet, which stay.

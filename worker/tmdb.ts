@@ -1,0 +1,46 @@
+// Asks TMDB with the owner's key, which never leaves the Worker.
+import { plain, type FilmRef } from '../src/library.ts';
+import type { Found, Meta } from '../src/tmdb.ts';
+
+const JOBS = ['Director', 'Director of Photography', 'Original Music Composer', 'Editor', 'Production Design'];
+type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null };
+
+/** The first result with the same title and year, or nothing. */
+export function pickResult(results: Result[], film: FilmRef): number | null {
+  const wanted = plain(film.title);
+  return results.find((r) =>
+    (plain(r.title) === wanted || plain(r.original_title ?? '') === wanted) &&
+    (film.year === null || r.release_date?.slice(0, 4) === String(film.year)))?.id ?? null;
+}
+
+/** TMDB's search results as films, in TMDB's order. */
+export const toFound = (results: Result[]): Found[] =>
+  results.map((r) => ({ title: r.title, year: Number(r.release_date?.slice(0, 4)) || null, tmdbId: r.id, poster: r.poster_path ?? null }));
+
+/** Takes either kind of key TMDB gives: the short API key or the long read access token. Null when TMDB has no such film. */
+async function ask(path: string, key: string, get: typeof fetch, query: Record<string, string> = {}): Promise<any> {
+  const url = new URL(`https://api.themoviedb.org/3/${path}`);
+  for (const [name, value] of Object.entries(query)) url.searchParams.set(name, value);
+  const short = /^[0-9a-f]{32}$/i.test(key);
+  if (short) url.searchParams.set('api_key', key);
+  const response = await get(url, short ? {} : { headers: { authorization: `Bearer ${key}` } });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`TMDB answered ${response.status}`);
+  return response.json();
+}
+
+export const search = async (text: string, key: string, get: typeof fetch): Promise<Found[]> =>
+  toFound((await ask('search/movie', key, get, { query: text }))?.results ?? []);
+
+export async function details(film: FilmRef, key: string, get: typeof fetch): Promise<Meta | null> {
+  const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
+  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits' });
+  if (!movie) return null;
+  return {
+    tmdbId: id,
+    poster: movie.poster_path ?? null,
+    runtime: movie.runtime || null,
+    genres: (movie.genres ?? []).map((g: any) => g.name),
+    crew: (movie.credits?.crew ?? []).filter((c: any) => JOBS.includes(c.job)).map((c: any) => ({ name: c.name, job: c.job })),
+  };
+}

@@ -2,6 +2,7 @@
 // The feed and packs are not cached here, because the app keeps them in its own storage.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { API } from '../src/feed.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const files = (readdirSync(dist, { recursive: true }) as string[])
@@ -11,6 +12,8 @@ const hash = createHash('sha256');
 for (const file of files) hash.update(file).update(readFileSync(new URL(file, dist)));
 
 writeFileSync(new URL('sw.js', dist), `const SHELL = 'shell-${hash.digest('hex').slice(0, 12)}';
+const POSTERS = 'posters-2';
+const KEPT = 150 * 24 * 3600 * 1000; // TMDB asks that nothing be kept longer than six months
 const FILES = ${JSON.stringify(['./', ...files])};
 
 self.addEventListener('install', (event) => {
@@ -21,7 +24,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((key) => key !== SHELL && key !== 'posters').map((key) => caches.delete(key))))
+    .then((keys) => Promise.all(keys.filter((key) => key !== SHELL && key !== POSTERS).map((key) => caches.delete(key))))
     .then(() => self.clients.claim()));
 });
 
@@ -32,18 +35,18 @@ async function savedFirst(request) {
 }
 
 async function poster(request) {
-  const cache = await caches.open('posters');
+  const cache = await caches.open(POSTERS);
   const saved = await cache.match(request, { ignoreVary: true });
-  if (saved) return saved;
-  const response = await fetch(request);
-  if (response.ok) await cache.put(request, response.clone()).catch(() => {});
+  if (saved && Date.now() - Date.parse(saved.headers.get('date')) < KEPT) return saved;
+  const response = await fetch(request).catch((error) => { if (saved) return saved; throw error; });
+  if (response.ok && response !== saved) await cache.put(request, response.clone()).catch(() => {});
   return response;
 }
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-  if (new URL(request.url).hostname === 'image.tmdb.org') return event.respondWith(poster(request));
+  if (request.url.startsWith('${API}/posters/')) return event.respondWith(poster(request));
   const { scope } = self.registration;
   if (!request.url.startsWith(scope) || /^(data|packs)\\//.test(request.url.slice(scope.length))) return;
   event.respondWith(savedFirst(request));

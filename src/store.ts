@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
-import { load, save } from './db.ts';
+import { load, remove, save } from './db.ts';
 import { API, fetchFeed, type FeedEntry } from './feed.ts';
 import { emptyLibrary, mergeFeed, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
-import { BadKey, fetchMeta, type Meta } from './tmdb.ts';
+import { fetchMeta, isStale, type Meta } from './tmdb.ts';
 
 interface PackFile { slug: string; hash: string; pack: Pack }
 
@@ -14,7 +14,6 @@ export const state = {
   packFiles: [] as PackFile[],
   meta: {} as Record<string, Meta>,
   /** Kept on this phone only, and never part of a backup. */
-  tmdbKey: '',
   /** Whose public Letterboxd diary this phone follows. */
   member: '',
   /** Films asked for from this phone, and where the request is. */
@@ -66,19 +65,11 @@ export function edit(change: (library: Library) => void): Promise<boolean> {
   return setLibrary(library);
 }
 
-export function setKey(key: string): Promise<boolean> {
-  state.tmdbKey = key;
-  tried.clear();
-  changed();
-  return keep({ tmdbKey: key });
-}
-
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'member', 'requested', 'sorted', 'feedChangedAt']);
+  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'feedChangedAt']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
   state.meta = saved.meta ?? {};
-  state.tmdbKey = saved.tmdbKey ?? '';
   state.member = saved.member ?? '';
   state.requested = saved.requested ?? {};
   state.sorted = saved.sorted ?? {};
@@ -88,6 +79,7 @@ export async function start() {
   state.packs = merged.packs;
   state.ready = true;
   changed();
+  void remove('tmdbKey'); // Older versions asked each person for a key of their own.
 }
 
 const site = async (path: string) => {
@@ -163,13 +155,13 @@ export function refresh(): Promise<unknown> {
   return (refreshing ??= Promise.allSettled([refreshFeed(), refreshPacks()]).finally(() => { refreshing = undefined; }));
 }
 
-// Film details from TMDB: asked for once per film per session, three at a time, then kept.
+// Film details from TMDB: asked for once per film per session, three at a time, then kept for a few months.
 const tried = new Set<string>();
 const queue: Film[] = [];
 let working = 0;
 
 export function wantMeta(film: Film) {
-  if (!state.tmdbKey || state.meta[film.id] || tried.has(film.id) || !navigator.onLine) return;
+  if ((state.meta[film.id] && !isStale(state.meta[film.id])) || tried.has(film.id) || !navigator.onLine) return;
   tried.add(film.id);
   queue.push(film);
   if (working < 3) void work();
@@ -179,18 +171,15 @@ async function work() {
   working++;
   for (let film = queue.shift(); film; film = queue.shift()) {
     try {
-      const meta = await fetchMeta(film, state.tmdbKey);
+      const meta = await fetchMeta(film);
       if (!meta) continue;
-      state.meta = { ...state.meta, [film.id]: meta };
+      state.meta = { ...state.meta, [film.id]: { ...meta, at: new Date().toISOString() } };
       changed();
       await keep({ meta: state.meta });
       const { id } = film;
       if (state.library.films.some((f) => f.id === id && !f.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
         await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
-    } catch (error) {
-      if (error instanceof BadKey) queue.length = 0;
-      else tried.delete(film.id);
-    }
+    } catch { tried.delete(film.id); }
   }
   working--;
 }

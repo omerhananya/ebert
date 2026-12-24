@@ -7,15 +7,16 @@ import { answer } from '../worker/index.ts';
 
 const xml = readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8');
 
+const KEY = '0123456789abcdef0123456789abcdef';
 const limit = (success: boolean) => ({ limit: async () => ({ success }) });
 
-function setup(reply: () => Response, allowed = true) {
+function setup(reply: (url: string) => Response, allowed = true) {
   const kept = new Map<string, Response>();
   const asked: string[] = [];
   const cache = { match: async (key: any) => kept.get(key)?.clone(), put: async (key: any, value: Response) => { kept.set(key, value); } };
-  const get = async (url: any) => { asked.push(String(url)); return reply(); };
+  const get = async (url: any) => { asked.push(String(url)); return reply(String(url)); };
   const call = (path: string, method = 'GET') =>
-    answer(new Request(`https://api.test${path}`, { method }), { LIMIT: limit(allowed), REQUESTS: limit(allowed), GITHUB_APP_KEY: '' }, { waitUntil() {} }, cache, get as typeof fetch);
+    answer(new Request(`https://api.test${path}`, { method }), { LIMIT: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY: '', TMDB_KEY: KEY }, { waitUntil() {} }, cache, get as typeof fetch);
   return { call, asked };
 }
 
@@ -71,7 +72,7 @@ function github(waiting: { html_url: string; body: string }[]) {
   };
   const send = (body: unknown, { origin = 'https://omerhananya.github.io', method = 'POST', allowed = true } = {}) =>
     answer(new Request('https://api.test/requests', { method, headers: { origin }, ...(method === 'POST' && { body: JSON.stringify(body) }) }),
-      { LIMIT: limit(true), REQUESTS: limit(allowed), GITHUB_APP_KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
+      { LIMIT: limit(true), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY, TMDB_KEY: KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
   return { send, opened };
 }
 
@@ -103,4 +104,44 @@ test('requests: refuses other sites, floods, bad text and a full queue', async (
   const full = github(Array.from({ length: 50 }, () => ({ html_url: '', body: '' })));
   assert.equal((await full.send(heat)).status, 400);
   assert.equal(full.opened.length, 0);
+});
+
+const movie = { poster_path: '/abcdefghij12.jpg', runtime: 170, genres: [{ id: 80, name: 'Crime' }], credits: { crew: [{ name: 'Michael Mann', job: 'Director' }, { name: 'Someone', job: 'Driver' }] } };
+const tmdb = (url: string) => Response.json(url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
+
+test('worker: finds a film and its details, asks TMDB once, and never shows the key', async () => {
+  const { call, asked } = setup(tmdb);
+  const response = await call('/films?title=Heat&year=1995');
+  const text = await response.text();
+  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', runtime: 170, genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }] });
+  assert.ok(!text.includes(KEY) && ![...response.headers.values()].some((v) => v.includes(KEY)));
+  await call('/films?title=Heat&year=1995&again=1');
+  assert.equal(asked.length, 2);
+  assert.equal((await (await call('/films?search=heat')).json()).films[0].tmdbId, 949);
+  assert.equal((await (await call('/films?title=Nothing&year=1995')).json()).film, null);
+});
+
+test('worker: brings posters, only from TMDB, and keeps them', async () => {
+  const { call, asked } = setup(() => new Response('picture', { headers: { 'content-type': 'image/jpeg', 'set-cookie': 'a=b' } }));
+  const response = await call('/posters/w342/abcdefghij12.jpg');
+  assert.equal(await response.text(), 'picture');
+  assert.equal(response.headers.get('set-cookie'), null);
+  assert.ok(Date.parse(response.headers.get('date')!));
+  await call('/posters/w342/abcdefghij12.jpg');
+  assert.deepEqual(asked, ['https://image.tmdb.org/t/p/w342/abcdefghij12.jpg']);
+  for (const path of ['/posters/w9999/abcdefghij12.jpg', '/posters/w342/../../x.jpg', '/posters/w342/abcdefghij12.svg', '/posters/w342/a%2Fb.jpg', '/films', '/films?id=1/../2', '/films?id=0', '/films?title=Heat&year=95', `/films?search=${'a'.repeat(201)}`])
+    assert.equal((await call(path)).status, 404, path);
+  assert.equal((await call('/films?id=949', 'POST')).status, 405);
+  assert.equal(asked.length, 1);
+});
+
+test('worker: a failure at TMDB is not kept, and the key stays out of the log', async (t) => {
+  const log = t.mock.method(console, 'error', () => {});
+  const { call, asked } = setup((url) => { throw new Error(`could not reach ${url}`); });
+  assert.equal((await call('/films?id=949')).status, 502);
+  assert.ok(!String(log.mock.calls[0].arguments[0]).includes(KEY));
+  assert.equal((await call('/films?id=949')).status, 502);
+  assert.equal(asked.length, 2);
+  assert.equal((await setup(() => new Response('<html>', { headers: { 'content-type': 'text/html' } })).call('/posters/w342/abcdefghij12.jpg')).status, 502);
+  assert.equal((await setup(tmdb, false).call('/films?id=949')).status, 429);
 });

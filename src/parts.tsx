@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { isWatched, listedAs, ratingOf, type Film } from './library.ts';
 import { sourcesFor, type Pack, type PackNote } from './pack.ts';
 import { useStore, wantMeta } from './store.ts';
+import { isStale, posterUrl } from './tmdb.ts';
 
 export const day = (date: string) =>
   new Date(date.length === 10 ? `${date}T12:00` : date).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -19,22 +20,24 @@ export function Outside({ href, class: name, children }: { href: string; class?:
 }
 
 export function Poster({ film, big }: { film: Film; big?: boolean }) {
-  const { meta, tmdbKey } = useStore();
+  const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
   const [broken, setBroken] = useState(false);
-  const path = meta[film.id]?.poster;
+  const known = meta[film.id];
+  const path = known?.poster;
+  const enough = !!known && !isStale(known);
 
   // Ask TMDB only about films he has actually scrolled to.
   useEffect(() => {
-    if (meta[film.id] || !tmdbKey) return;
+    if (enough) return;
     const watcher = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { wantMeta(film); watcher.disconnect(); } });
     watcher.observe(box.current!);
     return () => watcher.disconnect();
-  }, [film.id, tmdbKey, !!meta[film.id]]);
+  }, [film.id, enough]);
 
   return (
     <div class={big ? 'poster big' : 'poster'} ref={box}>
-      {path && !broken && <img src={`https://image.tmdb.org/t/p/w342${path}`} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setBroken(true)} />}
+      {path && !broken && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setBroken(true)} />}
     </div>
   );
 }
