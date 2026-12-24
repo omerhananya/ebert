@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { PLAIN, sceneOf, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import type { Film } from './library.ts';
 import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
-import { posterOf, state, useStore, wantLook, wantMeta } from './store.ts';
+import { state, useStore, wantLook, wantMeta } from './store.ts';
 import { isStale, posterUrl } from './tmdb.ts';
 import { wayUp } from './way.ts';
 
@@ -28,11 +28,11 @@ export const runtimeOf = (film: Film): number | null =>
   state.packs.get(film.id)?.film.runtime ?? state.meta[film.id]?.runtime ?? null;
 
 /** A film's colours and shapes, read from its poster once the poster is known. */
-export function useLook(film: Film | undefined, tried?: string): Look {
-  const { looks, tries } = useStore();
-  const own = film && posterOf(film), poster = tried ?? own;
-  useEffect(() => { if (film) { wantMeta(film); void wantLook(film, tried); } }, [film?.id, poster, own]);
-  return (tried && tried !== own && tries[tried]) || (film && looks[film.id]) || PLAIN;
+export function useLook(film: Film | undefined): Look {
+  const { meta, looks } = useStore();
+  const poster = film && meta[film.id]?.poster;
+  useEffect(() => { if (film) { wantMeta(film); void wantLook(film); } }, [film?.id, poster]);
+  return (film && looks[film.id]) || PLAIN;
 }
 /** The film's own colours, for everything inside the element that gets this style. */
 export function tint(look: Look): CSSProperties {
@@ -58,12 +58,12 @@ export function useScene(film: Film, pack: Pack): Scene {
   return sceneOf(pack, look, meta[film.id]?.genres ?? []);
 }
 
-/** `path` shows one certain poster of the film. */
-export function Poster({ film, path = posterOf(film) ?? undefined, size = 342 }: { film: Film; path?: string; size?: 342 | 780 }) {
+export function Poster({ film, size = 342 }: { film: Film; size?: 342 | 780 }) {
   const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(0); // the last size that would not load
   const known = meta[film.id];
+  const path = known?.poster;
   // Offline, the small poster from the lists is often there when the large one is not.
   const use = failed ? (failed > 342 ? 342 : null) : size;
   const enough = !!known && !isStale(known);
@@ -89,8 +89,8 @@ export function Poster({ film, path = posterOf(film) ?? undefined, size = 342 }:
 
 /** The poster across the top of a film's page, fading into it. */
 export function Backdrop({ film }: { film: Film }) {
-  useStore();
-  return posterOf(film) ? <div class="over"><Poster film={film} size={780} /></div> : <div class="no-poster" />;
+  const { meta } = useStore();
+  return meta[film.id]?.poster ? <div class="over"><Poster film={film} size={780} /></div> : <div class="no-poster" />;
 }
 
 export function SettingsLink() {
@@ -149,8 +149,8 @@ export function Switch({ label, on, onFlip }: { label: string; on: boolean; onFl
  * and shows, with `name` beside it. It goes up one level, never merely to the last page seen.
  */
 export function Top({ back, film, name, bar }: { back: string; film?: Film; name?: string; bar?: Ref<HTMLDivElement> }) {
-  useStore();
-  const poster = film && posterOf(film);
+  const { meta } = useStore();
+  const poster = film && meta[film.id]?.poster;
   return (
     <div class={`top${film ? ' on' : ''}`} ref={bar}>
       <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${back}`}>

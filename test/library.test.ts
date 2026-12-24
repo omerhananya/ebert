@@ -244,14 +244,3 @@ test('the shelf: two films change places and nothing else moves', () => {
   assert.deepEqual(lib.swap(lib.swap(films, 2), 2), films);
   assert.deepEqual(films, ['a', 'b', 'c', 'd']);
 });
-
-test('backup: keeps chosen posters, and drops any that are not one', () => {
-  const library = lib.emptyLibrary();
-  const { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995, tmdbId: 949 });
-  library.posters = { [id]: '/abcdefghij12.jpg', gone: '/abcdefghij12.jpg' };
-  assert.deepEqual(lib.readBackup(JSON.stringify(lib.makeBackup(library, '2026-12-25'))).library.posters, { [id]: '/abcdefghij12.jpg' });
-  library.posters[id] = 'https://elsewhere.example/a.jpg';
-  assert.deepEqual(lib.readBackup(JSON.stringify(lib.makeBackup(library, '2026-12-25'))).library.posters, {});
-  const { posters: _, ...older } = library;
-  assert.deepEqual(lib.readBackup(JSON.stringify({ app: 'ebert', version: 1, savedAt: '', library: older })).library.posters, {});
-});

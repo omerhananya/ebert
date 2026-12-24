@@ -27,8 +27,6 @@ export const state = {
   motion: null as boolean | null,
   passed: new Set<string>(),
   looks: {} as Record<string, Look>,
-  /** The same for posters that are only being tried, by poster, until the app closes. */
-  tries: {} as Record<string, Look>,
   problem: null as string | null,
 };
 
@@ -178,30 +176,20 @@ async function work() {
   working--;
 }
 
-/** The poster a film is shown with: the chosen one, or the one TMDB shows first. */
-export const posterOf = (film: Film): string | null => state.library.posters[film.id] ?? state.meta[film.id]?.poster ?? null;
-
-/** Shows a film with another of its posters from now on, and in that poster's colours. */
-export function choosePoster(film: Film, poster: string): Promise<boolean> {
-  if (state.tries[poster]) { state.looks = { ...state.looks, [film.id]: state.tries[poster] }; void keep({ looks: state.looks }); }
-  return edit((l) => { if (poster === state.meta[film.id]?.poster) delete l.posters[film.id]; else l.posters[film.id] = poster; });
-}
-
 /** Reads a film's poster once for its colours and shapes, and again only if the poster changes. */
 const reading = new Set<string>();
-export async function wantLook(film: Film, tried?: string): Promise<void> {
-  const own = posterOf(film), poster = tried ?? own, only = poster !== own;
-  if (!poster || (only ? state.tries[poster] : state.looks[film.id]?.poster === poster && state.looks[film.id].read === READ) || reading.has(poster)) return;
+export async function wantLook(film: Film): Promise<void> {
+  const poster = state.meta[film.id]?.poster;
+  if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].read === READ) || reading.has(poster)) return;
   reading.add(poster);
   try {
     const look = await readLook(poster); // several are read at once, so the others are gathered only after it
-    if (only) state.tries = { ...state.tries, [poster]: look };
-    if (posterOf(film) === poster) state.looks = { ...state.looks, [film.id]: look };
+    state.looks = { ...state.looks, [film.id]: look };
     changed();
-    if (posterOf(film) === poster) await keep({ looks: state.looks });
+    await keep({ looks: state.looks });
   } catch {
     // The app's own colours stand in until the poster can be read. What an older reading left may be wrong.
-    if (!only && state.looks[film.id] && state.looks[film.id].read !== READ) { const { [film.id]: _, ...looks } = state.looks; state.looks = looks; changed(); }
+    if (state.looks[film.id] && state.looks[film.id].read !== READ) { const { [film.id]: _, ...looks } = state.looks; state.looks = looks; changed(); }
   }
   reading.delete(poster);
 }

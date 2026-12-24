@@ -128,8 +128,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .own-bead > span:first-child > span { display: block; }
 .big { font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
 .own-bead::before { content: ""; position: absolute; top: 0; bottom: 0; right: 8px; width: 7px; background: var(--accent); }
-.own-bead .frame { position: relative; width: 24px; height: 34px; box-sizing: border-box; border: 3px solid var(--accent); border-radius: 4px; background: var(--ground); }
-a.own-bead { text-decoration: none; }
 .own-bead:first-child::before { background: linear-gradient(transparent, var(--accent) 60%); }
 .own-bead:nth-last-child(2)::before { background: linear-gradient(var(--accent) 40%, transparent); }
 .bead { position: relative; flex: none; width: 22px; height: 22px; border: 3px solid var(--accent); border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }

@@ -42,7 +42,7 @@ function App() {
 
   useLayoutEffect(() => {
     // A tab, or a film's page seen from one of its own pages, is found again where it was left.
-    const inside = !!film && !mode && last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed|poster)$/.test(last.current);
+    const inside = !!film && !mode && last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current);
     last.current = path;
     scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
@@ -53,7 +53,7 @@ function App() {
   if (film && pack && mode === 'watch') return <Watch film={film} pack={pack} />;
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
-  const tab = page ? 'films' : '', rail = film && pack && mode && mode !== 'poster';
+  const tab = page ? 'films' : '';
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>
@@ -61,8 +61,8 @@ function App() {
       {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
     <nav class="tabs" aria-label="Main">
-      {rail && <Rail film={film} pack={pack} page={mode} />}
-      {!rail && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
+      {film && pack && mode && <Rail film={film} pack={pack} page={mode} />}
+      {!(film && pack && mode) && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
         onClick={() => { if (to === path) { dispatchEvent(new Event(AGAIN)); scrollTo({ top: 0 }); } }}>{to === tab ? name : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>}</a>)}
     </nav>
     </>
