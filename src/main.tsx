@@ -4,14 +4,16 @@ import './tokens.css';
 import '../design/project/components/bundle.css';
 import './app.css';
 import { FilmPage } from './film.tsx';
-import { Home } from './home.tsx';
+import { Library, Tonight } from './home.tsx';
 import { filmPath } from './parts.tsx';
 import { Settings } from './settings.tsx';
 import { refresh, start, useStore } from './store.ts';
 import { Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
-let homeScroll = 0;
+const TABS = [['', 'Tonight'], ['films', 'Films'], ['settings', 'Settings']];
+const scrolls: Record<string, number> = {}; // where each tab was left
+let lastTab = '';
 let moved = false; // whether there is a page of ours to go back to
 
 const route = () => location.hash.replace(/^#\/?/, '');
@@ -23,7 +25,7 @@ function App() {
 
   useEffect(() => {
     const go = () => { moved = true; setPath(route()); };
-    const scroll = () => { if (!route()) homeScroll = scrollY; };
+    const scroll = () => { scrolls[route()] = scrollY; };
     addEventListener('hashchange', go);
     addEventListener('scroll', scroll, { passive: true });
     return () => { removeEventListener('hashchange', go); removeEventListener('scroll', scroll); };
@@ -32,9 +34,11 @@ function App() {
   const [page, id, mode] = path.split('/').map(decodeURIComponent);
   const film = page === 'film' ? library.films.find((f) => f.id === id) : undefined;
   const pack = film && packs.get(film.id);
+  const isTab = TABS.some(([to]) => to === path);
+  if (isTab) lastTab = path;
 
   useLayoutEffect(() => {
-    scrollTo(0, path ? 0 : homeScroll);
+    scrollTo(0, isTab ? scrolls[path] ?? 0 : 0);
     if (moved) main.current?.focus({ preventScroll: true });
   }, [path, ready]);
 
@@ -43,11 +47,17 @@ function App() {
     return <Watch film={film} pack={pack} onClose={() => { if (moved) history.back(); else location.replace(filmPath(film)); }} />;
   }
   return (
+    <>
     <main class="screen" ref={main} tabIndex={-1}>
       {problem && <p class="card body" role="alert">{problem}</p>}
-      {path && <nav><a class="btn quiet label" href="#/">Home</a></nav>}
-      {film ? <FilmPage key={film.id} film={film} /> : page === 'settings' ? <Settings /> : page ? <p class="body soft">This film is not on your phone.</p> : <Home />}
+      {!isTab && <div class="back"><a class="btn quiet label" href={`#/${lastTab}`}>Back to {TABS.find(([to]) => to === lastTab)![1]}</a></div>}
+      {film ? <FilmPage key={film.id} film={film} /> : page === 'settings' ? <Settings /> : page === 'films' ? <Library /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
+    <nav class="tabs" aria-label="Main">
+      {TABS.map(([to, name]) => <a key={to} class="label" href={`#/${to}`} aria-current={to === path ? 'page' : undefined}
+        onClick={() => { if (to === path) scrollTo({ top: 0 }); }}>{name}</a>)}
+    </nav>
+    </>
   );
 }
 

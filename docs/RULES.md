@@ -12,13 +12,14 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Rating:** the rating shown is from the latest rated viewing, otherwise from the export's ratings file.
 - **TMDB:** a film with no TMDB id takes the first search result with the same title and year, or none.
 
-## Home
+## Tonight and Films
 
 - **Tonight:** the pinned film, otherwise the unwatched film with a pack that was opened most recently, otherwise an invitation to pick one.
 - **Watchlist order:** films with packs come first, then the rest, each newest added first.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
 - **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
-- **Recently watched:** the ten latest viewings by date watched.
+- **Next on your watchlist:** the first three films on the watchlist, without tonight's.
+- **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month.
 - **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
 - **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a TMDB key and a connection.
 - **Opening one of them:** adds the film to the phone, but not to the watchlist.
@@ -28,6 +29,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Film page
 
+- **Part shown first:** After if the film is watched, otherwise Before, until another part is opened.
 - **After:** the section opens when the film is watched.
 - **Notes from a pack:** a note, cue or reading with no named source and link is not shown.
 

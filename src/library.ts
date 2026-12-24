@@ -225,8 +225,13 @@ export function watchlist(library: Library, packs: Packs): Film[] {
   return [...listed.filter((f) => packs.has(f.id)), ...unlisted, ...listed.filter((f) => !packs.has(f.id))];
 }
 
-export function recent(library: Library): Viewing[] {
-  return library.viewings.filter((v) => v.date).sort((a, b) => b.date!.localeCompare(a.date!)).slice(0, 10);
+/** Each watched film once, by its latest viewing, with undated films last. */
+export function watchedLatest(library: Library): { film: Film; date: string | null; rating: number | null }[] {
+  const latest = new Map<string, string>();
+  for (const { filmId, date } of library.viewings) if (date && date > (latest.get(filmId) ?? '')) latest.set(filmId, date);
+  return library.films.filter((f) => isWatched(library, f))
+    .map((film) => ({ film, date: [latest.get(film.id), film.markedWatched].filter(Boolean).sort().at(-1) ?? null, rating: ratingOf(library, film) }))
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.film.title.localeCompare(b.film.title, 'en'));
 }
 
 export function search(library: Library, text: string): Film[] {

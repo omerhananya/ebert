@@ -118,10 +118,17 @@ test('watchlist: packs first, then newest added, dropping films watched since', 
   assert.equal(titles(merged.library, merged.packs)[0], 'Fixture Film');
 });
 
-test('recently watched is by viewing date, ten at most', () => {
-  const dates = lib.recent(lib.mergeFeed(imported(), feed)).map((v) => v.date!);
-  assert.equal(dates.length, 10);
+test('watched: each film once, latest viewing first, undated last', () => {
+  const library = lib.mergeFeed(imported(), feed);
+  const seen = lib.watchedLatest(library);
+  assert.equal(new Set(seen.map((s) => s.film.id)).size, seen.length);
+  assert.equal(seen.length, library.films.filter((f) => lib.isWatched(library, f)).length);
+  const dates = seen.map((s) => s.date ?? '');
   assert.deepEqual(dates, [...dates].sort().reverse());
+  const first = seen[0].film;
+  library.viewings.push({ ...library.viewings.find((v) => v.filmId === first.id)!, date: '2030-01-01' });
+  assert.equal(lib.watchedLatest(library)[0].date, '2030-01-01');
+  assert.equal(lib.watchedLatest(library).length, seen.length);
 });
 
 test('search ignores case, accents and punctuation', () => {

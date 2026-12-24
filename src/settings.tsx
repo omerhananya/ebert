@@ -23,8 +23,14 @@ function FilePick({ label, accept, onFile }: { label: string; accept: string; on
   );
 }
 
-function Item({ title, children }: { title: string; children: ComponentChildren }) {
-  return <section class="stack"><h2 class="heading">{title}</h2>{children}</section>;
+/** One setting, with where it stands. Opening one closes the others. */
+function Item({ title, now, children }: { title: string; now?: string; children: ComponentChildren }) {
+  return (
+    <details class="fold" name="settings">
+      <summary class="body">{title}{now && <span class="caption soft">{now}</span>}</summary>
+      <div class="stack">{children}</div>
+    </details>
+  );
 }
 const Said = ({ text }: { text: string }) => <p class="body soft" role="status">{text}</p>;
 
@@ -33,11 +39,13 @@ export function Settings() {
   return (
     <>
       <h1 class="title">Settings</h1>
-      <Diary />
-      <Import last={library.lastImport} />
-      <Key />
-      <BackUp last={library.lastBackup} />
-      <Restore />
+      <div>
+        <Diary />
+        <Import last={library.lastImport} />
+        <Key />
+        <BackUp last={library.lastBackup} />
+        <Restore />
+      </div>
     </>
   );
 }
@@ -58,7 +66,7 @@ function Diary() {
     } catch (error) { setSaid(error instanceof TypeError ? 'Your diary could not be reached. Try again when you are online.' : words(error)); }
   };
   return (
-    <Item title="Letterboxd diary">
+    <Item title="Letterboxd diary" now={member || 'Not set'}>
       {member ? (
         <>
           <p class="body soft">New entries from {member} appear when you open Ebert.</p>
@@ -88,11 +96,10 @@ function Import({ last }: { last: string | null }) {
     } catch (error) { setSaid(words(error)); }
   };
   return (
-    <Item title="Letterboxd export">
+    <Item title="Letterboxd export" now={last ? day(last) : 'Not imported'}>
       <p class="body soft">Brings in your watchlist and full history. Download the zip from <Outside href="https://letterboxd.com/settings/data/">Letterboxd</Outside>, then choose it here.</p>
       <div class="row"><FilePick label="Choose export" accept=".zip,application/zip" onFile={run} /></div>
       <Said text={said} />
-      {last && <p class="caption soft">Last imported {day(last)}</p>}
     </Item>
   );
 }
@@ -112,7 +119,7 @@ function Key() {
     } catch (error) { setSaid(error instanceof TypeError ? 'TMDB could not be reached. Try again when you are online.' : words(error)); }
   };
   return (
-    <Item title="Posters and credits">
+    <Item title="Posters and credits" now={tmdbKey ? 'Key saved' : 'No key'}>
       {tmdbKey ? (
         <div class="row"><span class="body soft">Your TMDB key is saved on this phone.</span><Confirm ask="Remove key" sure="Remove the key" onYes={() => { setSaid(''); void setKey(''); }} /></div>
       ) : (
@@ -151,11 +158,10 @@ function BackUp({ last }: { last: string | null }) {
     }
   };
   return (
-    <Item title="Back up">
+    <Item title="Back up" now={last ? day(last) : 'Never'}>
       <p class="body soft">Saves your notes, history and watchlist as one file.</p>
       <div class="row"><button class="btn label" onClick={run}>Back up</button></div>
       <Said text={said} />
-      <p class="caption soft">{last ? `Last backup ${day(last)}` : 'Not backed up yet'}</p>
     </Item>
   );
 }
