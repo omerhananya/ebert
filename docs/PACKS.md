@@ -15,6 +15,8 @@ Check your work with `npm install`, then `npm run validate`. The same check runs
 
 "Request one" on a film's page opens a filled-in issue. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`, and a pull request opens if the pack passes every check. If there are too few sources, it says so on the issue instead. It never merges.
 
+The research runs on the Claude Agent SDK, from `research/`, with its version fixed in `research/package-lock.json`. Its use is billed to the Claude Console organization, where the monthly API credits of Max, Ultra and Team plans [cover the Agent SDK](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers).
+
 No API key is stored. The run signs in to Claude with [workload identity federation](https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions). The rule in the Claude Console should match only this workflow:
 
 - Subject: `repo:omerhananya@28364261/ebert@1510374967:ref:refs/heads/main`
