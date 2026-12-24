@@ -1,9 +1,16 @@
 Ebert is a quiet companion for watching films closely. It is read on an iPhone, often in a dark room, by one person. Every choice should make the film feel nearer and the app feel smaller.
 
+## Four words
+
+- **Alive:** pictures move like breath, and are drawn from the film itself, so no two films look the same.
+- **Continuous:** nothing is cut off or jumps. Ribbons run from one part of a page into the next, and what two pages share travels between them.
+- **Intuitive:** a control looks like what it does, and going back returns to the same place.
+- **Striking:** one large thing on each screen. Every film gets the full treatment, with or without a pack, before the film and after.
+
 ## Voice
 
 - The app says little, in sentence case and plain words: "No pack yet", "Watch it tonight".
-- People do the talking. Every note shows who said it and where.
+- People do the talking. The text names those who made the film. Critics and scholars are "one critic" or "a scholar" there, and are credited underneath.
 - Never praise, nudge or count. No streaks, totals, exclamation marks or emoji.
 
 ## Colour

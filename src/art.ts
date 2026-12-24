@@ -283,19 +283,21 @@ export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number) {
 export type Bead = 'none' | 'open' | 'waiting';
 export interface Ribbon { colour: string; people: number; beads: Bead[] }
 /** Where the five pillars sit, from the top of the weave, and where it ends. */
-export const WEAVE_ROWS = [150, 254, 358, 462, 566];
-export const WEAVE_END = 660;
+export const WEAVE_ROWS = [150, 264, 378, 492, 606];
+export const WEAVE_END = 706;
 // Places from the right edge at the top and at each pillar.
 const LANES: Record<number, number[][]> = {
   2: [[82, 82, 34, 82, 34, 82], [34, 34, 82, 34, 82, 34]],
   3: [[94, 94, 30, 62, 94, 30], [62, 62, 94, 30, 62, 94], [30, 30, 62, 94, 30, 62]],
 };
 
+/** The height of a theme's band under the weave. */
+export const BAND = 132;
 /** The places the ribbons leave the weave by, from the right edge. */
-export const EXITS = [94, 62, 30];
+const EXITS = [94, 62, 30];
 /** `filled` runs from 0 to 1 as the beads that waited for the film open. Ribbons without beads hang loose, side by side. */
 export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number) {
-  const ys = [0, ...WEAVE_ROWS, H], loose = ribbons.every((r) => !r.beads.length), exits = EXITS.slice(-ribbons.length);
+  const ys = [0, ...WEAVE_ROWS, WEAVE_END], loose = ribbons.every((r) => !r.beads.length), exits = EXITS.slice(-ribbons.length);
   const lanes = ribbons.map((_, k) => [...(loose ? Array(6).fill(exits[k]) : LANES[ribbons.length][k]), exits[k]].map((right) => W - right));
   // Both the lane and the sway are level where two stretches meet, so a ribbon never bends sharply there.
   const at = (k: number, i: number, y: number) => {
@@ -324,6 +326,15 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
     strand(k, i, ys[i], ys[i + 1], width + 6, GROUND);
     strand(k, i, max(ys[0], ys[i] - 1), min(H, ys[i + 1] + 1), width, colour);
   }
+  // Below the weave each ribbon runs on through the bands, and ends at its own theme.
+  if (H > WEAVE_END) ribbons.forEach(({ colour, people }, k) => {
+    const end = WEAVE_END + BAND * (k + 0.5), x = lanes[k][6];
+    g.beginPath();
+    for (let y = WEAVE_END - 1; y <= end; y += 3) { const u = max(0, (y - WEAVE_END) / (end - WEAVE_END)); g.lineTo(x + sin(Math.PI * u) ** 2 * sin(t * 0.8 + y * 0.012 + k * 2.1) * 5, y); }
+    g.lineTo(x, end);
+    g.strokeStyle = colour; g.lineWidth = 2.2 * max(2, min(5, people)); g.stroke();
+    g.beginPath(); g.arc(x, end, 13 + sin(t * 1.2 + k) * 1.2, 0, TAU); g.fillStyle = colour; g.fill();
+  });
   ribbons.forEach(({ colour, beads }, k) => beads.forEach((bead, i) => {
     if (bead === 'none') return;
     const x = lanes[k][i + 1], y = ys[i + 1], dot = (r: number, c: string) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); };

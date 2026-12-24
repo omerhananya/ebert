@@ -2,7 +2,7 @@
 import { plain, type FilmRef } from '../src/library.ts';
 import type { Found, Meta } from '../src/tmdb.ts';
 
-const JOBS = ['Director', 'Director of Photography', 'Original Music Composer', 'Editor', 'Production Design'];
+const JOBS = ['Director', 'Director of Photography', 'Original Music Composer', 'Editor', 'Production Design', 'Screenplay', 'Writer'];
 type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null };
 
 /** The first result with the same title and year, or nothing. */
@@ -42,5 +42,6 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
     runtime: movie.runtime || null,
     genres: (movie.genres ?? []).map((g: any) => g.name),
     crew: (movie.credits?.crew ?? []).filter((c: any) => JOBS.includes(c.job)).map((c: any) => ({ name: c.name, job: c.job })),
+    cast: (movie.credits?.cast ?? []).slice(0, 3).map((c: any) => c.name), // TMDB lists them in billing order
   };
 }

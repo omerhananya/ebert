@@ -7,6 +7,9 @@ button, input, textarea, select { margin: 0; -webkit-appearance: none; appearanc
 button:disabled { opacity: .5; cursor: default; }
 blockquote { margin: 0; }
 input[type=search]::-webkit-search-cancel-button { display: none; }
+/* No scroll bar anywhere. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 canvas { display: block; width: 100%; height: 100%; }
 [role=status]:empty { display: none; }
 
@@ -49,17 +52,19 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening .stack { width: 100%; }
 .opening .btn { margin-top: 6px; }
 .stayed { font: 400 1.6875rem/1.2 var(--font-voice); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.weave { position: relative; height: 660px; }
+.weave { position: relative; height: 706px; }
 .weave.loose { -webkit-mask-image: linear-gradient(to top, transparent, #000 40px); mask-image: linear-gradient(to top, transparent, #000 40px); }
-.threads { position: absolute; inset: 0; }
+.threads { position: absolute; top: 0; left: 0; }
+.part .caption { font-size: min(.8125rem, 17px); line-height: 1.35; }
 .part { position: absolute; left: var(--space-4); right: 112px; display: grid; gap: 2px; }
 .word { font: 400 60px/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
-/* The themes. Each ribbon runs on down the edge and ends at its own name. */
+/* The themes. The ribbons run on over them, and each ends at its own name. */
 .bands-of { display: grid; }
-.bands-of a { position: relative; display: flex; align-items: center; height: 124px; padding-left: var(--space-4); font: 400 min(13.4vw, 60px)/1 var(--font-voice); letter-spacing: -.035em; white-space: nowrap; }
-.run { position: absolute; top: 0; height: 100%; transform: translateX(50%); }
-.run.last { height: 50%; }
-.run.last::after { content: ""; position: absolute; left: 50%; top: 100%; width: 24px; height: 24px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px var(--band); transform: translate(-50%, -50%); }
+.bands-of a { display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+.weave .threads { z-index: 1; pointer-events: none; }
+/* The film's name, once the large one has scrolled away. */
+.pinned { position: fixed; z-index: 2; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 84px); padding: calc(var(--top) + 14px) var(--space-4) 0; border: 0; background: linear-gradient(to bottom, var(--ground) 45%, color-mix(in srgb, var(--ground) 80%, transparent) 70%, transparent); color: var(--ink); text-align: left; opacity: 0; visibility: hidden; cursor: pointer; }
+.pinned span { display: block; height: 100%; overflow: hidden; font: 400 1.5rem/1.2 var(--font-voice); letter-spacing: -.015em; white-space: nowrap; text-overflow: ellipsis; }
 .under { display: grid; gap: 30px; padding: 26px var(--space-4) 0; }
 .lines { display: grid; }
 .lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
@@ -186,3 +191,14 @@ html:has(.tonight, .next) { overscroll-behavior: none; }
 .dark-step h1:not(.display) { font: 400 4rem/.95 var(--font-voice); letter-spacing: -.035em; }
 .write { justify-content: flex-start; gap: 22px; padding-top: calc(env(safe-area-inset-top) + 60px); }
 .write .field { height: 300px; border: 0; padding: var(--space-4); }
+
+/* Going from page to page, what both pages share moves from its old place to its new one. */
+.tabs { view-transition-name: tabs; }
+.over .poster, .backdrop .poster { view-transition-name: poster; }
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-old(tabs) { display: none; }
+::view-transition-new(tabs) { animation: none; }
+::view-transition-group(poster) { overflow: hidden; }
+::view-transition-old(poster), ::view-transition-new(poster) { height: 100%; object-fit: cover; }
+::view-transition-old(name), ::view-transition-new(name) { height: 100%; width: auto; }

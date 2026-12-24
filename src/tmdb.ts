@@ -8,7 +8,7 @@ export interface Meta {
   runtime: number | null;
   genres: string[];
   crew: { name: string; job: string }[];
-  /** The first names in the cast. */
+  /** The three billed first. Missing on details saved before Ebert asked for it. */
   cast?: string[];
   /** The day it was asked for. */
   at?: string;
@@ -36,5 +36,5 @@ const MONTHS_KEPT = 5;
 export function isStale(meta: Meta, now = new Date()): boolean {
   const oldest = new Date(now);
   oldest.setMonth(oldest.getMonth() - MONTHS_KEPT);
-  return !meta.at || !meta.genres || new Date(meta.at) < oldest;
+  return !meta.at || !meta.genres || !meta.cast || new Date(meta.at) < oldest;
 }

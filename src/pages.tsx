@@ -126,8 +126,6 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
   const theme = pack.themes[index];
   const colour = [scene.dim, ...scene.rest][index], ground = mix(colour, GROUND, 0.27);
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
-  const ids = links.filter((l) => watched || l.spoiler !== 'full').flatMap((l) => l.sources);
-  const names = [...new Set(sourcesFor(pack, { sources: ids }).map((s) => s.person))];
   const people = voices(pack, theme.links.flatMap((l) => l.sources));
   const name = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -144,10 +142,9 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
     <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
       <Unfolding title={theme.name} place={[390, -104, -190]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, t)}>{(big) => (
         <>
-          <Top back={film.title} to={filmPath(film)} here="Theme" />
+          <Top back={film.title} to={filmPath(film)} />
           <article class="pillar">
-            <h1 ref={big}><span ref={name}>{theme.name}</span></h1>
-            {names.length > 0 && <p class="body">Raised by {new Intl.ListFormat('en-GB').format(names)}.</p>}
+            <h1 ref={big}><span ref={name} data-here>{theme.name}</span></h1>
             <div class="links">
               {links.map((l) => watched || l.spoiler !== 'full'
                 ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>

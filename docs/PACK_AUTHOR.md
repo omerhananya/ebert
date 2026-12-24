@@ -18,8 +18,9 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 
 - For each thing you write, save the exact passages it rests on in `.pack/evidence.json`, copied from the saved text, for every source it cites. Every part of the sentence needs a passage: a number, a name and a feeling are three parts. The checks refuse anything without one.
 - Do not go beyond the passage. No added reason, consequence, emphasis or summary of a mood. If someone says a scene is long, do not write that it is slow.
+- Name the people who made the film in the text. Never name a critic or a scholar there: write "one critic", "another" or "a scholar", and the credit underneath names them, in the same order. An opinion must still read as someone's opinion, never as a fact.
 - Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand".
-- Do not say that two people agree if they only touch the same subject. Say what each one said.
+- Do not say that two people agree if they only touch the same subject. Say what each one said, apart.
 - A statement about the film itself, such as a year or a place, also needs a source that says it.
 - If you cannot support a line exactly, delete it.
 
@@ -47,7 +48,7 @@ For each one write:
 - `notes`: 2 or 3 short paragraphs to read before the film, one to three sentences and 50 words at most. Give away nothing that happens. Explain any craft word, or add it to `terms`.
 - `after`: one more paragraph with full spoilers, only if people said something that could not be said before. Leave it out otherwise.
 
-At least half of all these paragraphs bring two or more people together, naming each. Where they disagree, put them side by side and stop.
+At least half of all these paragraphs bring two or more people together. Where they disagree, put them side by side and stop.
 
 A short quote may stand inside a paragraph, in curly quotation marks, if the same words are in `quote`. At most one quote per source in the whole pack, under 15 words, exactly as printed.
 
@@ -58,13 +59,13 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 - 2 or 3 themes. Each is raised by at least two people and appears in at least three pillars. People interviewed together count as one voice, and so does one person in two places.
 - If more than three qualify, keep those raised by the most people, then those in the most pillars.
 - `name`: one general word or two, such as Family or Faith. Never the plot or the setting, such as The oil business, and never a conclusion, such as The failure of the American dream.
-- `links`: one line per pillar where people raise it, 25 words at most, saying who said what. Leave out a pillar nobody connects to it.
+- `links`: one line per pillar where people raise it, 25 words at most. Leave out a pillar nobody connects to it.
 - `words`: words or short phrases that show a source is talking about the theme. Every source cited under it must contain at least one. Use specific words, never ones like film or scene.
 
 ## The other sections
 
 - **During:** 4 to 6 cues over at least three pillars. Each trigger can be seen or heard without knowing the story and is never a plot event. One thing to notice, in 22 words at most. Give a timestamp only if a source states it.
-- **Reactions:** 1 to 3 questions people really answer differently, each with 2 to 4 people. Give each person's position in 32 words at most, with their own short words in `quote` if you have not used that source's quote yet. Include someone the film did not work for.
+- **Reactions:** 1 to 3 questions people really answer differently, each with 2 to 4 people. Give each person's position in 32 words at most, without "one critic says", since their name stands under it, with their own short words in `quote` if you have not used that source's quote yet. Include someone the film did not work for.
 - **Anecdotes:** 2 to 4 stories from the making of the film, 40 words at most. This is the only place for trivia. Take the ones the makers tell themselves.
 - **Facts:** what the app draws its pictures from. `frame` is the frame shape with a link to where it is published. `shotSeconds` is the average shot length and `musicMinutes` the minutes of music, each only if a source states it. Never estimate; leave a fact out instead.
 - **Facts, sound:** words from the list in `src/pack.ts` (`buzz`, `clash`, `build`, `quiet`) that at least two people use about the music or its absence. Leave it empty if they do not.

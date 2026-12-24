@@ -7,6 +7,7 @@ import { FilmPage } from './film.tsx';
 import { Library, Tonight } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
 import { refresh, start, useStore } from './store.ts';
+import { travel } from './travel.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
@@ -19,11 +20,12 @@ const route = () => location.hash.replace(/^#\/?/, '');
 function App() {
   const { ready, library, packs, problem } = useStore();
   const [path, setPath] = useState(route);
-  const main = useRef<HTMLElement>(null);
+  const main = useRef<HTMLElement>(null), last = useRef('');
 
   useEffect(() => {
-    const go = () => { moved = true; setPath(route()); };
-    const scroll = () => { scrolls[route()] = scrollY; };
+    let at = route();
+    const go = () => { const from = at, to = route(); at = to; moved = true; travel(from, to, () => setPath(to)); };
+    const scroll = () => { if (route() === at) scrolls[at] = scrollY; };
     addEventListener('hashchange', go);
     addEventListener('scroll', scroll, { passive: true });
     return () => { removeEventListener('hashchange', go); removeEventListener('scroll', scroll); };
@@ -35,7 +37,10 @@ function App() {
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
-    scrollTo(0, isTab ? scrolls[path] ?? 0 : 0);
+    // A tab, or a film's page seen from one of its own pages, is found again where it was left.
+    const inside = !!film && !mode && last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current);
+    last.current = path;
+    scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
     if (moved) main.current?.focus({ preventScroll: true });
   }, [path, ready]);
 

@@ -101,7 +101,7 @@ export function FilmCard({ film, detail }: { film: Film; detail?: string }) {
   const ready = packs.has(film.id);
   const line = detail ?? (ready ? 'Pack ready' : film.year);
   return (
-    <a class="film" href={filmPath(film)}>
+    <a class="film" data-film={film.id} href={filmPath(film)}>
       <Poster film={film} />
       <span class="voice">{film.title}</span>
       {line && <span class={ready && !detail ? 'caption hot' : 'caption soft'}>{line}</span>}
@@ -138,5 +138,5 @@ export function Switch({ label, on, onFlip }: { label: string; on: boolean; onFl
 
 /** The way back, kept at the top. */
 export function Top({ back, to, here }: { back: string; to: string; here?: string }) {
-  return <div class="top label"><a href={to}>{back}</a>{here && <span class="hot">{here}</span>}</div>;
+  return <div class="top label"><a href={to}>{back}</a>{here && <span class="hot" data-here>{here}</span>}</div>;
 }

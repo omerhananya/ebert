@@ -1,6 +1,5 @@
-import type { CSSProperties } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { drawWeave, EXITS, GROUND, mix, sceneOf, WEAVE_ROWS, type Ribbon } from './art.ts';
+import { BAND, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, type Ribbon } from './art.ts';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
@@ -42,7 +41,7 @@ function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }
 const opened = new Set<string>();
 
 const LOOSE: Ribbon['beads'] = [];
-const list = (names: string[]) => new Intl.ListFormat('en-GB').format([...new Set(names)].slice(0, 2));
+const list = (names: string[], most = 2) => new Intl.ListFormat('en-GB').format([...new Set(names)].slice(0, most));
 
 /** Who made each part of the film, as far as TMDB says. */
 function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar, string> {
@@ -50,7 +49,7 @@ function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar, string> {
   const line = (words: string, names: string) => (names ? `${words} ${names}` : '');
   return {
     story: line('Written by', by('Screenplay', 'Writer')) || line('Directed by', directorOf(film) ?? ''),
-    acting: meta?.cast?.length ? list(meta.cast) : '',
+    acting: meta?.cast?.length ? list(meta.cast, 3) : '',
     staging: line('Designed by', by('Production Design')),
     camera: line('Shot by', by('Director of Photography')),
     sound: line('Music by', by('Original Music Composer')),
@@ -68,9 +67,9 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
   const notes = library.notes.filter((n) => n.filmId === film.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const words = watched && (notes.find((n) => n.moment === 'after') ?? notes[0]);
-  const width = (people: number) => `${2.2 * Math.max(2, Math.min(5, people))}px`;
   return (
     <>
+      <Pinned title={film.title} />
       <div class="opening">
         <Backdrop film={film} />
         <header>
@@ -83,23 +82,22 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         </header>
       </div>
       <div class={pack ? 'weave' : 'weave loose'}>
-        <Picture class="threads" draw={(g, w, h, t) => {
+        <Picture class="threads" style={{ height: `${WEAVE_END + (pack ? pack.themes.length * BAND : 0)}px` }} draw={(g, w, h, t) => {
           // The waiting beads fill once the first pillar has been scrolled into view.
           if (started.current === null && g.canvas.getBoundingClientRect().top + WEAVE_ROWS[0] < innerHeight * 0.75) started.current = t;
           const since = started.current === null ? 0 : t - started.current;
           drawWeave(g, w, h, t, ribbons, !watched ? 0 : !fresh || !moving() ? 1 : Math.min(1, Math.max(0, (since - 0.4) / 2.4)));
         }} />
         {PILLARS.map((p, i) => {
-          const inside = <><span class="word">{pillarName(p)}</span>{credits[p] && <span class="caption soft">{credits[p]}</span>}</>;
+          const inside = <><span class="word" data-part={p}>{pillarName(p)}</span>{credits[p] && <span class="caption soft">{credits[p]}</span>}</>;
           return pack ? <a class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }} href={filmPath(film, p)}>{inside}</a> : <div class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }}>{inside}</div>;
         })}
       </div>
       {pack && (
         <nav class="bands-of" aria-label="Themes">
           {pack.themes.map((theme, i) => (
-            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ background: mix(ribbons[i].colour, GROUND, 0.27), '--band': mix(ribbons[i].colour, GROUND, 0.27) } as CSSProperties}>
-              {theme.name}
-              {ribbons.map((r, k) => k >= i && <span key={k} class={k === i ? 'run last' : 'run'} style={{ right: `${EXITS[k]}px`, width: width(r.people), background: r.colour, color: r.colour }} />)}
+            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(60px, 13.4vw, ${116 / theme.name.length}vw)`, background: mix(ribbons[i].colour, GROUND, 0.27) }}>
+              <span data-part={`theme-${i + 1}`}>{theme.name}</span>
             </a>
           ))}
         </nav>
@@ -117,6 +115,25 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       </div>
     </>
   );
+}
+
+/** The film's name, kept at the top once the large one has gone by. It fades in as that one leaves. */
+function Pinned({ title }: { title: string }) {
+  const bar = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const follow = () => {
+      const large = document.querySelector('.opening h1'), here = bar.current;
+      if (!large || !here) return; // on the way to another page
+      const inset = here.offsetHeight - 84, part = Math.max(0, Math.min(1, (inset + 26 - large.getBoundingClientRect().bottom) / 24));
+      here.style.opacity = String(part);
+      here.style.visibility = part ? 'visible' : 'hidden';
+    };
+    follow();
+    addEventListener('scroll', follow, { passive: true });
+    addEventListener('resize', follow);
+    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
+  }, [title]);
+  return <button class="pinned" ref={bar} aria-label={`${title}, back to the top`} onClick={() => scrollTo({ top: 0, behavior: moving() ? 'smooth' : 'auto' })}><span>{title}</span></button>;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {
