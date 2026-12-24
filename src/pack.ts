@@ -1,3 +1,15 @@
+export const PILLARS = ['story', 'acting', 'staging', 'camera', 'sound'] as const;
+export type Pillar = (typeof PILLARS)[number];
+export const pillarName = (pillar: Pillar) => pillar[0].toUpperCase() + pillar.slice(1);
+
+/** How people describe a film's music, sorted by the movement each kind of word gives the Sound picture. */
+export const SOUND_WORDS = {
+  buzz: ['buzz', 'locust', 'cicada', 'swarm', 'insect', 'drone', 'droning', 'hum ', 'humming'],
+  clash: ['discordant', 'dissonant', 'dissonance', 'atonal', 'jarring'],
+  build: ['crescendo', 'swell', 'mounting', 'builds'],
+  quiet: ['silence', 'silent', 'near-silent', 'sparse', 'featureless'],
+};
+
 export type Spoiler = 'none' | 'light' | 'full';
 
 export interface Source {
@@ -13,7 +25,6 @@ export interface Source {
 }
 export interface PackNote {
   text: string;
-  theme: string;
   quote?: { text: string; source: string };
   spoiler: Spoiler;
   sources: string[];
@@ -21,8 +32,7 @@ export interface PackNote {
 export interface Cue {
   trigger: string;
   notice: string;
-  theme: string;
-  lens: string;
+  pillar: Pillar;
   spoiler: Spoiler;
   sources: string[];
   timestamp?: { at: string; source: string };
@@ -43,10 +53,17 @@ export interface Reading {
 export interface Pack {
   film: { title: string; year: number; director: string; runtime: number; letterboxd: string; tmdbId: number };
   sources: Source[];
-  themes: { name: string; words: string[] }[];
-  before: PackNote[];
+  pillars: Record<Pillar, { title: string; notes: PackNote[]; after?: PackNote }>;
+  themes: { name: string; words: string[]; links: { pillar: Pillar; text: string; spoiler: Spoiler; sources: string[] }[] }[];
   during: Cue[];
-  after: { question: string; notes: PackNote[] }[];
+  reactions: { question: string; views: PackNote[] }[];
+  anecdotes: PackNote[];
+  facts: {
+    frame?: { ratio: number; url: string };
+    shotSeconds?: { value: number; sources: string[] };
+    musicMinutes?: { value: number; sources: string[] };
+    sound?: { word: keyof typeof SOUND_WORDS; sources: string[] }[];
+  };
   reading: Reading[];
   drewOn: { title: string; year: number; letterboxd?: string; tmdbId?: number; sources: string[] }[];
   terms: { term: string; definition: string; sources: string[] }[];
@@ -68,7 +85,3 @@ export function voices(pack: Pack, ids: string[]): number {
   }
   return count;
 }
-
-/** Every source that speaks to a theme, across the whole pack. */
-export const themeSources = (pack: Pack, theme: string): string[] =>
-  [...new Set([...pack.before, ...pack.during, ...pack.after.flatMap((group) => group.notes)].filter((item) => item.theme === theme).flatMap((item) => item.sources))];

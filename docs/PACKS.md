@@ -3,13 +3,19 @@
 One film per file: `packs/<slug>.json`, where the slug is the last part of the film's Letterboxd link. `https://letterboxd.com/film/there-will-be-blood/` becomes `packs/there-will-be-blood.json`.
 
 - The shape is in `schemas/pack.schema.json`. `test/fixtures/fixture-film.json` is a complete example with placeholder text.
-- Give each source a short `id`, and cite sources by `id` in every note, cue, reading, influence and term.
+- Give each source a short `id`, and cite sources by `id` in everything the pack says.
+- `pillars` holds Story, Acting, Staging, Camera and Sound. `themes` run across them. `docs/PACK_AUTHOR.md` says what belongs in each part.
 - `job` is what a filmmaker did on the film, such as Cinematographer. It is shown in place of the role.
-- Put verbatim words in `quote`, never in `text`. Titles inside `text` go without quotation marks.
+- Put verbatim words in `quote`. They may also stand inside `text`, in quotation marks. Titles inside `text` go without quotation marks.
+- `facts` holds measured or published values the app draws its pictures from. Leave out what nobody has published.
 - `leftOut` is for the pull request and never reaches the app.
 - Questions go in `content/questions.json`, following `schemas/questions.schema.json`.
 
 Check your work with `npm install`, then `npm run validate`. The same check runs on every pull request.
+
+Whoever researches a pack also runs `node scripts/check-sources.ts packs/<slug>.json`. It needs the saved text of every source in `.pack/sources/` and the passage behind each claim in `.pack/evidence.json`. Neither enters the repository, because the texts belong to their publishers.
+
+When the format changes in a way older versions of the app cannot read, raise the number in `scripts/packs.ts` and `src/store.ts`.
 
 ## Requests
 

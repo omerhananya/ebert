@@ -75,7 +75,8 @@ export function setKey(key: string): Promise<boolean> {
 
 export async function start() {
   const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'member', 'requested', 'sorted', 'feedChangedAt']);
-  state.packFiles = saved.packFiles ?? [];
+  // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
+  state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
   state.meta = saved.meta ?? {};
   state.tmdbKey = saved.tmdbKey ?? '';
   state.member = saved.member ?? '';
@@ -148,9 +149,9 @@ export async function requestPack(film: Film, link: string, member: string | nul
 }
 
 async function refreshPacks() {
-  const index: { slug: string; hash: string }[] = await site('packs/index.json');
+  const index: { slug: string; hash: string }[] = await site('packs/2/index.json');
   const files = await Promise.all(index.map(async ({ slug, hash }) =>
-    state.packFiles.find((f) => f.slug === slug && f.hash === hash) ?? { slug, hash, pack: (await site(`packs/${slug}.json`)) as Pack }));
+    state.packFiles.find((f) => f.slug === slug && f.hash === hash) ?? { slug, hash, pack: (await site(`packs/2/${slug}.json`)) as Pack }));
   if (files.length === state.packFiles.length && files.every((f, i) => f === state.packFiles[i])) return;
   state.packFiles = files;
   if (await keep({ packFiles: files })) await setLibrary(state.library);

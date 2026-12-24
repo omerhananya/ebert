@@ -8,7 +8,7 @@
     "required": [
       "id",
       "text",
-      "lens",
+      "pillar",
       "phase",
       "source"
     ],
@@ -21,16 +21,13 @@
         "type": "string",
         "pattern": "\\S"
       },
-      "lens": {
+      "pillar": {
         "enum": [
+          "story",
+          "acting",
           "staging",
           "camera",
-          "light",
-          "sound",
-          "editing",
-          "performance",
-          "design",
-          "context"
+          "sound"
         ]
       },
       "phase": {

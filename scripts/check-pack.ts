@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { Ajv } from 'ajv';
-import { themeSources, voices, type Pack, type PackNote } from '../src/pack.ts';
+import { PILLARS, voices, type Pack, type PackNote } from '../src/pack.ts';
 
 const ajv = new Ajv({ allErrors: true });
 const load = (name: string) => ajv.compile(JSON.parse(readFileSync(new URL(`../schemas/${name}.schema.json`, import.meta.url), 'utf8')));
@@ -14,6 +14,22 @@ const repeated = (items: string[]) => [...new Set(items.filter((x, i) => items.i
 const NOBODY = /^(the )?(guide|app|staff|editors?|anonymous|anon|unknown|various|no ?one|n\/?a|none)\.?$/i;
 const VOICELESS = /\b(according to (the|this) (guide|app)|(the|this) (guide|app) (says|notes|suggests|argues|believes|thinks|recommends))\b/i;
 
+/** Everything a pack says, each under a label a person can find it by, and all it cites. */
+export function parts(pack: Pack) {
+  const pillarNotes: [string, PackNote][] = PILLARS.flatMap((p) => [
+    ...pack.pillars[p].notes.map((n, i): [string, PackNote] => [`${p}, note ${i + 1}`, n]),
+    ...(pack.pillars[p].after ? [[`${p}, after`, pack.pillars[p].after] as [string, PackNote]] : []),
+  ]);
+  const views = pack.reactions.flatMap((r, g) => r.views.map((n, i): [string, PackNote] => [`reaction ${g + 1}, view ${i + 1}`, n]));
+  const notes = [...pillarNotes, ...views, ...pack.anecdotes.map((n, i): [string, PackNote] => [`anecdote ${i + 1}`, n])];
+  const links = pack.themes.flatMap((t) => t.links.map((l) => [`theme ${t.name}, ${l.pillar}`, l] as const));
+  const cited: [string, string[]][] = [...notes, ...links].map(([where, n]) => [where, n.sources]);
+  for (const part of ['during', 'reading', 'drewOn', 'terms'] as const) pack[part].forEach((item, i) => cited.push([`${part} ${i + 1}`, item.sources]));
+  for (const key of ['shotSeconds', 'musicMinutes'] as const) if (pack.facts[key]) cited.push([`facts, ${key}`, pack.facts[key].sources]);
+  for (const s of pack.facts.sound ?? []) cited.push([`facts, ${s.word}`, s.sources]);
+  return { pillarNotes, views, notes, links, cited };
+}
+
 /** Every problem with a pack, in plain words. An empty list means it passes. */
 export function checkPack(pack: Pack, slug: string): string[] {
   if (!packSchema(pack)) return schemaErrors(packSchema);
@@ -25,32 +41,36 @@ export function checkPack(pack: Pack, slug: string): string[] {
   for (const s of pack.sources) if (NOBODY.test(s.person.trim())) problems.push(`sources: "${s.id}" needs a named person, not "${s.person}"`);
   for (const [i, r] of pack.reading.entries()) if (NOBODY.test(r.author.trim())) problems.push(`reading ${i + 1}: needs a named author, not "${r.author}"`);
 
-  const cited: [string, string[]][] = [];
-  for (const part of ['before', 'during', 'reading', 'drewOn', 'terms'] as const) pack[part].forEach((item, i) => cited.push([`${part} ${i + 1}`, item.sources]));
-  pack.after.forEach((group, g) => group.notes.forEach((n, i) => cited.push([`after ${g + 1}, note ${i + 1}`, n.sources])));
+  const { pillarNotes, views, notes, links, cited } = parts(pack);
   for (const [where, ids] of cited) for (const id of ids) if (!known.has(id)) problems.push(`${where}: no source called "${id}"`);
 
-  const notes: [string, PackNote][] = [
-    ...pack.before.map((n, i): [string, PackNote] => [`before ${i + 1}`, n]),
-    ...pack.after.flatMap((group, g) => group.notes.map((n, i): [string, PackNote] => [`after ${g + 1}, note ${i + 1}`, n])),
-  ];
   for (const [where, n] of notes) {
     if (n.quote && words(n.quote.text) >= 15) problems.push(`${where}: a quote must be under 15 words`);
     if (n.quote && !n.sources.includes(n.quote.source)) problems.push(`${where}: the quote's source is not one of the note's sources`);
-    if (/["“][^"”]*["”]/.test(n.text)) problems.push(`${where}: quoted words belong in "quote", not in the text`);
+    for (const [, said] of n.text.matchAll(/["“]([^"”]*)["”]/g)) if (said !== n.quote?.text) problems.push(`${where}: “${said}” is in the text but is not the note's "quote"`);
   }
+  for (const [where, item] of [...links, ...pack.during.map((c, i) => [`during ${i + 1}`, { text: `${c.trigger} ${c.notice}` }] as const)])
+    if (/["“”]/.test(item.text)) problems.push(`${where}: quoted words belong in a note's "quote"`);
   for (const id of repeated(notes.flatMap(([, n]) => (n.quote ? [n.quote.source] : [])))) problems.push(`sources: "${id}" is quoted more than once`);
 
-  const names = pack.themes.map((t) => t.name);
-  for (const name of repeated(names)) problems.push(`themes: "${name}" is listed twice`);
-  for (const [where, item] of [...notes, ...pack.during.map((c, i) => [`during ${i + 1}`, c] as const)])
-    if (!names.includes(item.theme)) problems.push(`${where}: no theme called "${item.theme}"`);
-  for (const name of names) if (voices(pack, themeSources(pack, name)) < 2) problems.push(`themes: only one person speaks to "${name}", so drop it and its notes`);
-  for (const [where, n] of notes) if (words(n.text) > 32) problems.push(`${where}: ${words(n.text)} words, and 32 is the most`);
-  pack.during.forEach((c, i) => { if (words(c.notice) > 22) problems.push(`during ${i + 1}: ${words(c.notice)} words to notice, and 22 is the most`); });
-  pack.after.forEach((group, g) => { if (voices(pack, group.notes.flatMap((n) => n.sources)) < 2) problems.push(`after ${g + 1}: only one person speaks to this question, so drop it`); });
-  const shared = notes.filter(([, n]) => voices(pack, n.sources) > 1).length;
-  if (shared * 2 < notes.length) problems.push(`notes: ${shared} of ${notes.length} bring two or more people together, and at least half should`);
+  const tooLong = (where: string, text: string, most: number) => { if (words(text) > most) problems.push(`${where}: ${words(text)} words, and ${most} is the most`); };
+  for (const [where, n] of pillarNotes) tooLong(where, n.text, 50);
+  for (const [where, n] of views) tooLong(where, n.text, 32);
+  pack.anecdotes.forEach((n, i) => tooLong(`anecdote ${i + 1}`, n.text, 40));
+  for (const [where, l] of links) tooLong(where, l.text, 25);
+  pack.during.forEach((c, i) => tooLong(`during ${i + 1}`, c.notice, 22));
+
+  for (const name of repeated(pack.themes.map((t) => t.name))) problems.push(`themes: "${name}" is listed twice`);
+  for (const t of pack.themes) {
+    for (const p of repeated(t.links.map((l) => l.pillar))) problems.push(`theme "${t.name}": ${p} is linked twice`);
+    if (voices(pack, t.links.flatMap((l) => l.sources)) < 2) problems.push(`theme "${t.name}": only one person raises it, so drop it`);
+  }
+  pack.reactions.forEach((r, i) => { if (voices(pack, r.views.flatMap((n) => n.sources)) < 2) problems.push(`reaction ${i + 1}: only one person answers it, so drop it`); });
+  for (const s of pack.facts.sound ?? []) if (voices(pack, s.sources) < 2) problems.push(`facts, sound "${s.word}": only one person says it, so drop it`);
+  for (const w of repeated((pack.facts.sound ?? []).map((s) => s.word))) problems.push(`facts, sound "${w}" is listed twice`);
+  const shared = pillarNotes.filter(([, n]) => voices(pack, n.sources) > 1).length;
+  if (shared * 2 < pillarNotes.length) problems.push(`pillars: ${shared} of ${pillarNotes.length} notes bring two or more people together, and at least half should`);
+  if (new Set(pack.during.map((c) => c.pillar)).size < 3) problems.push('during: the cues should cover at least three pillars');
   const used = new Set(cited.flatMap(([, ids]) => ids));
   for (const id of known) if (!used.has(id)) problems.push(`sources: "${id}" is not used, so remove it`);
 

@@ -38,137 +38,316 @@
       "quotedBy": "Fixture Magazine"
     }
   ],
-  "before": [
-    {
-      "text": "FIXTURE. Before note 1, in one or two plain sentences.",
-      "spoiler": "none",
-      "sources": [
-        "camera",
-        "admirer"
+  "pillars": {
+    "story": {
+      "title": "Fixture idea about story.",
+      "notes": [
+        {
+          "text": "FIXTURE. A note with “a short fixture quote” inside it.",
+          "spoiler": "none",
+          "sources": [
+            "camera",
+            "admirer"
+          ],
+          "quote": {
+            "text": "a short fixture quote",
+            "source": "admirer"
+          }
+        },
+        {
+          "text": "FIXTURE. Second story note.",
+          "spoiler": "none",
+          "sources": [
+            "admirer"
+          ]
+        }
       ],
-      "theme": "Fixture theme 1"
+      "after": {
+        "text": "FIXTURE. Last story note.",
+        "spoiler": "full",
+        "sources": [
+          "admirer",
+          "dissenter"
+        ]
+      }
+    },
+    "acting": {
+      "title": "Fixture idea about acting.",
+      "notes": [
+        {
+          "text": "FIXTURE. First acting note.",
+          "spoiler": "none",
+          "sources": [
+            "camera",
+            "admirer"
+          ]
+        },
+        {
+          "text": "FIXTURE. Second acting note.",
+          "spoiler": "none",
+          "sources": [
+            "admirer"
+          ]
+        }
+      ],
+      "after": {
+        "text": "FIXTURE. Last acting note.",
+        "spoiler": "full",
+        "sources": [
+          "admirer",
+          "dissenter"
+        ]
+      }
+    },
+    "staging": {
+      "title": "Fixture idea about staging.",
+      "notes": [
+        {
+          "text": "FIXTURE. First staging note.",
+          "spoiler": "none",
+          "sources": [
+            "camera",
+            "admirer"
+          ]
+        },
+        {
+          "text": "FIXTURE. Second staging note.",
+          "spoiler": "none",
+          "sources": [
+            "admirer"
+          ]
+        }
+      ],
+      "after": {
+        "text": "FIXTURE. Last staging note.",
+        "spoiler": "full",
+        "sources": [
+          "admirer",
+          "dissenter"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Fixture idea about camera.",
+      "notes": [
+        {
+          "text": "FIXTURE. First camera note.",
+          "spoiler": "none",
+          "sources": [
+            "camera",
+            "admirer"
+          ]
+        },
+        {
+          "text": "FIXTURE. Second camera note.",
+          "spoiler": "none",
+          "sources": [
+            "admirer"
+          ]
+        }
+      ]
+    },
+    "sound": {
+      "title": "Fixture idea about sound.",
+      "notes": [
+        {
+          "text": "FIXTURE. First sound note.",
+          "spoiler": "none",
+          "sources": [
+            "camera",
+            "admirer"
+          ]
+        },
+        {
+          "text": "FIXTURE. Second sound note.",
+          "spoiler": "none",
+          "sources": [
+            "admirer"
+          ]
+        }
+      ],
+      "after": {
+        "text": "FIXTURE. Last sound note.",
+        "spoiler": "full",
+        "sources": [
+          "admirer",
+          "dissenter"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Fixture theme 1",
+      "words": [
+        "fixture"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "A fixture link.",
+          "spoiler": "none",
+          "sources": [
+            "admirer"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "A fixture link.",
+          "spoiler": "none",
+          "sources": [
+            "camera"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "A fixture link.",
+          "spoiler": "none",
+          "sources": [
+            "camera"
+          ]
+        }
+      ]
     },
     {
-      "text": "FIXTURE. Before note 2, in one or two plain sentences.",
-      "spoiler": "none",
-      "sources": [
-        "camera",
-        "admirer"
+      "name": "Fixture theme 2",
+      "words": [
+        "fixture"
       ],
-      "theme": "Fixture theme 2"
-    },
-    {
-      "text": "FIXTURE. Before note 3, in one or two plain sentences.",
-      "spoiler": "none",
-      "sources": [
-        "camera",
-        "admirer"
-      ],
-      "theme": "Fixture theme 3"
-    },
-    {
-      "text": "FIXTURE. Before note 4, in one or two plain sentences.",
-      "spoiler": "none",
-      "sources": [
-        "admirer"
-      ],
-      "theme": "Fixture theme 4"
+      "links": [
+        {
+          "pillar": "story",
+          "text": "A fixture link.",
+          "spoiler": "none",
+          "sources": [
+            "admirer"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "A fixture link.",
+          "spoiler": "none",
+          "sources": [
+            "camera"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "A fixture link.",
+          "spoiler": "none",
+          "sources": [
+            "camera"
+          ]
+        }
+      ]
     }
   ],
   "during": [
     {
       "trigger": "Fixture trigger 1",
       "notice": "One thing to notice, number 1.",
-      "lens": "sound",
       "spoiler": "none",
       "sources": [
         "camera"
       ],
-      "theme": "Fixture theme 1"
+      "pillar": "sound"
     },
     {
       "trigger": "Fixture trigger 2",
       "notice": "One thing to notice, number 2.",
-      "lens": "camera",
       "spoiler": "none",
       "sources": [
         "camera"
       ],
-      "theme": "Fixture theme 2"
+      "pillar": "camera"
     },
     {
       "trigger": "Fixture trigger 3",
       "notice": "One thing to notice, number 3.",
-      "lens": "light",
       "spoiler": "none",
       "sources": [
         "camera"
       ],
-      "theme": "Fixture theme 3"
+      "pillar": "staging"
     },
     {
       "trigger": "Fixture trigger 4",
       "notice": "One thing to notice, number 4.",
-      "lens": "staging",
       "spoiler": "none",
       "sources": [
         "camera",
         "dissenter"
       ],
-      "theme": "Fixture theme 4"
+      "pillar": "acting"
     },
     {
       "trigger": "Fixture trigger 5",
       "notice": "One thing to notice, number 5.",
-      "lens": "editing",
       "spoiler": "none",
       "sources": [
         "camera"
       ],
-      "theme": "Fixture theme 1"
+      "pillar": "camera"
     }
   ],
-  "after": [
+  "reactions": [
     {
       "question": "Fixture question the sources argue about",
-      "notes": [
+      "views": [
         {
           "text": "FIXTURE. What one critic said.",
-          "quote": {
-            "text": "a short fixture quote",
-            "source": "admirer"
-          },
           "spoiler": "full",
           "sources": [
             "admirer"
-          ],
-          "theme": "Fixture theme 1"
+          ]
         },
         {
           "text": "FIXTURE. What another said, disagreeing.",
           "spoiler": "full",
           "sources": [
             "dissenter"
-          ],
-          "theme": "Fixture theme 1"
-        }
-      ]
-    },
-    {
-      "question": "Another fixture question",
-      "notes": [
-        {
-          "text": "FIXTURE. Two people on the same thing.",
-          "theme": "Fixture theme 2",
-          "spoiler": "full",
-          "sources": [
-            "admirer",
-            "dissenter"
           ]
         }
       ]
     }
   ],
+  "anecdotes": [
+    {
+      "text": "FIXTURE. A fixture story from the set.",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "text": "FIXTURE. Another one.",
+      "spoiler": "full",
+      "sources": [
+        "camera"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://example.com/f"
+    },
+    "shotSeconds": {
+      "value": 6.5,
+      "sources": [
+        "dissenter"
+      ]
+    },
+    "sound": [
+      {
+        "word": "quiet",
+        "sources": [
+          "admirer",
+          "dissenter"
+        ]
+      }
+    ]
+  },
   "reading": [
     {
       "title": "Fixture reading 1",
@@ -253,32 +432,6 @@
     {
       "what": "Fixture item",
       "why": "Fixture reason"
-    }
-  ],
-  "themes": [
-    {
-      "name": "Fixture theme 1",
-      "words": [
-        "fixture"
-      ]
-    },
-    {
-      "name": "Fixture theme 2",
-      "words": [
-        "fixture"
-      ]
-    },
-    {
-      "name": "Fixture theme 3",
-      "words": [
-        "fixture"
-      ]
-    },
-    {
-      "name": "Fixture theme 4",
-      "words": [
-        "fixture"
-      ]
     }
   ]
 }

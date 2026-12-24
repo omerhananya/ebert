@@ -63,7 +63,7 @@ export function SourcedNote({ pack, note, card = true }: { pack: Pack; note: Pac
   return (
     <article class={card ? 'card note' : 'note'}>
       <p class="voice">{note.text}</p>
-      {note.quote && <blockquote class="voice">“{note.quote.text}”</blockquote>}
+      {note.quote && !note.text.includes(note.quote.text) && <blockquote class="voice">“{note.quote.text}”</blockquote>}
       {sources.map((s) => (
         <div class="by" key={s.id}>
           <span class="label">{s.person}</span>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
-import { sourcesFor } from './pack.ts';
+import { PILLARS, pillarName, sourcesFor, type Pack, type PackNote } from './pack.ts';
 import { Confirm, day, filmPath, Outside, Parts, Poster, SourcedNote, today } from './parts.tsx';
 import { edit, requestPack, useStore } from './store.ts';
 
@@ -100,22 +100,17 @@ export function FilmPage({ film }: { film: Film }) {
 
         {pack && part === 'Before' && (
           <>
-            <div class="swipe" tabIndex={0} role="group" aria-label="Notes to read before the film">
-              {pack.before.map((n, i) => <SourcedNote key={i} pack={pack} note={n} />)}
-            </div>
+            <Folds name="before" pack={pack} groups={PILLARS.map((p) => ({ label: pillarName(p), title: pack.pillars[p].title, notes: pack.pillars[p].notes }))} />
             <a class="btn primary label wide" href={`${filmPath(film)}/watch`}>Start watching</a>
           </>
         )}
 
         {pack && part === 'After' && (watched ? (
-          <div>
-            {pack.after.map((group, i) => (
-              <details class="fold" name="after" key={i} open={i === 0}>
-                <summary class="body">{group.question}</summary>
-                <div class="card pair">{group.notes.map((n, j) => <SourcedNote key={j} pack={pack} note={n} card={false} />)}</div>
-              </details>
-            ))}
-          </div>
+          <Folds name="after" pack={pack} groups={[
+            ...PILLARS.flatMap((p) => pack.pillars[p].after ? [{ label: pillarName(p), title: pack.pillars[p].title, notes: [pack.pillars[p].after] }] : []),
+            ...pack.reactions.map((r) => ({ title: r.question, notes: r.views })),
+            { title: 'Stories from the set', notes: pack.anecdotes },
+          ]} />
         ) : <p class="body soft">This opens once you have watched the film.</p>)}
 
         {pack && part === 'Reading' && (
@@ -139,6 +134,19 @@ export function FilmPage({ film }: { film: Film }) {
         {(!pack || part === 'Notes') && <Notes film={film} heading={!pack} />}
       </section>
     </>
+  );
+}
+
+function Folds({ name, pack, groups }: { name: string; pack: Pack; groups: { label?: string; title: string; notes: PackNote[] }[] }) {
+  return (
+    <div>
+      {groups.map((group, i) => (
+        <details class="fold" name={name} key={i} open={i === 0}>
+          <summary class="body">{group.title}{group.label && <span class="caption soft">{group.label}</span>}</summary>
+          <div class="card pair">{group.notes.map((n, j) => <SourcedNote key={j} pack={pack} note={n} card={false} />)}</div>
+        </details>
+      ))}
+    </div>
   );
 }
 
