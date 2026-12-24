@@ -13,7 +13,7 @@ Check your work with `npm install`, then `npm run validate`. The same check runs
 
 ## Requests
 
-"Request one" on a film's page opens a filled-in issue. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`, and a pull request opens if the pack passes every check. If there are too few sources, it says so on the issue instead. It never merges.
+"Request a pack" on a film's page asks the Worker, which opens an issue as a GitHub App that can only touch this repository's issues. The issue form on GitHub works too. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`, and a pull request opens if the pack passes every check. If there are too few sources, it says so on the issue instead. It never merges.
 
 No API key is stored. The run signs in to Claude with [workload identity federation](https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions). The rule in the Claude Console should match only this workflow:
 

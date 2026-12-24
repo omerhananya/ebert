@@ -2,20 +2,38 @@ import { useEffect, useState } from 'preact/hooks';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
 import { sourcesFor } from './pack.ts';
 import { Confirm, day, filmPath, Outside, Poster, SourcedNote, today } from './parts.tsx';
-import { edit, useStore } from './store.ts';
+import { edit, requestPack, useStore } from './store.ts';
 
 const letterboxd = (film: Film) =>
   film.filmLink ?? film.shortLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null) ??
   `https://letterboxd.com/search/${encodeURIComponent([film.title, film.year].filter(Boolean).join(' '))}/`;
 
-/** Opens the request form filled in. */
-const packRequest = (film: Film) => {
-  const name = `${film.title}${film.year ? ` (${film.year})` : ''}`;
-  return `https://github.com/omerhananya/ebert/issues/new?${new URLSearchParams({
-    template: 'pack-request.yml', title: `Pack request: ${name}`, film: name, 
-    letterboxd: film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : ''), tmdb: String(film.tmdbId ?? ''),
-  })}`;
-};
+/** The film's own page, in one of the two forms the research workflow can read. */
+const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null);
+
+function NoPack({ film }: { film: Film }) {
+  const { member, requested } = useStore();
+  const [said, setSaid] = useState('');
+  const link = filmPage(film);
+  if (requested[film.id]) return <p class="body soft" role="status">Pack requested. <Outside href={requested[film.id]}>See the request</Outside></p>;
+  if (!link || !film.year) return <p class="body soft">No pack yet.</p>;
+  const send = async (name: string | null) => {
+    setSaid('Sending');
+    try { await requestPack(film, link, name); } catch (error) {
+      setSaid(error instanceof TypeError ? 'The request could not be sent. Try again when you are online.' : (error as Error).message);
+    }
+  };
+  return (
+    <div class="stack">
+      <p class="body soft">No pack yet. Requests are public{member && ', with your Letterboxd name only if you add it'}.</p>
+      <div class="row">
+        <button class="btn label" disabled={said === 'Sending'} onClick={() => send(null)}>Request a pack</button>
+        {member && <button class="btn quiet label" disabled={said === 'Sending'} onClick={() => send(member)}>Request as {member}</button>}
+      </div>
+      <p class="body soft" role="status">{said}</p>
+    </div>
+  );
+}
 
 export function FilmPage({ film }: { film: Film }) {
   const { library, packs, meta } = useStore();
@@ -69,7 +87,7 @@ export function FilmPage({ film }: { film: Film }) {
             </div>
           </div>
         )}
-        {!pack && <p class="body soft">No pack yet. <Outside href={packRequest(film)}>Request one</Outside></p>}
+        {!pack && <NoPack film={film} />}
       </section>
 
       {pack && (

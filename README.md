@@ -20,7 +20,9 @@ Every push to `main` tests, builds and deploys to <https://omerhananya.github.io
 
 Each person enters their own Letterboxd username in Settings. The app then asks a small Cloudflare Worker, in `worker/`, for that member's public diary feed, because Letterboxd does not let web pages read it. The Worker stores nothing and reuses an answer for ten minutes.
 
-Deploy it with `npx wrangler deploy --config worker/wrangler.toml`.
+It also opens pack requests on GitHub, as a GitHub App. The app's private key is stored in Cloudflare as the secret `GITHUB_APP_KEY`.
+
+To deploy it, run `npm install` once in `worker/`, sign in with `npx cf auth login`, then run `npm run deploy` there.
 
 ## Packs
 

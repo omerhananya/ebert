@@ -1,0 +1,27 @@
+import { bindings, defineConfig } from "cf/config";
+
+export default defineConfig({
+	worker: {
+		name: "api",
+		compatibilityDate: "2026-12-01",
+		entrypoint: "index.ts",
+		workersDev: true,
+		previewUrls: false,
+		env: {
+			LIMIT: bindings.rateLimit({
+				namespace: "1001",
+				simple: {
+					limit: 30,
+					period: 60,
+				},
+			}),
+			REQUESTS: bindings.rateLimit({
+				namespace: "1002",
+				simple: {
+					limit: 5,
+					period: 60,
+				},
+			}),
+		},
+	},
+});
