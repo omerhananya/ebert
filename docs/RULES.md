@@ -33,6 +33,6 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Syncing
 
-- **Sync:** a sync contacts Letterboxd only if no other sync succeeded in the runs started during the past hour.
-- **Publishing:** the feed is published again only when its entries differ from the published ones.
+- **Diary:** the diary of the username in Settings is read when the app opens, comes back to the front or is pulled down; the same answer is reused for ten minutes.
+- **Changing username:** films and viewings already brought in stay.
 - **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode or while typing.

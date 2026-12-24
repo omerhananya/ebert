@@ -11,7 +11,6 @@
     "build": "npm run tokens && node scripts/packs.ts && tsc && vite build && node scripts/service-worker.ts",
     "preview": "vite preview",
     "test": "node --test",
-    "sync": "node scripts/sync-feed.ts",
     "schemas": "node scripts/schemas.ts",
     "validate": "node scripts/packs.ts --check"
   },

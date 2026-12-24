@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { strToU8, zipSync } from 'fflate';
-import { parseFeed } from '../scripts/parse-feed.ts';
+import { parseFeed } from '../worker/parse-feed.ts';
 import { parseCsv, readExport } from '../src/export.ts';
 import * as lib from '../src/library.ts';
 

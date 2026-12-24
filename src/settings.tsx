@@ -2,12 +2,12 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
+import { memberName } from './feed.ts';
 import { makeBackup, mergeExport, readBackup, type Backup } from './library.ts';
 import { Confirm, day, Outside, today } from './parts.tsx';
-import { edit, setKey, setLibrary, state, useStore } from './store.ts';
+import { edit, follow, setKey, setLibrary, state, unfollow, useStore } from './store.ts';
 import { testKey } from './tmdb.ts';
 
-const SYNC_PAGE = 'https://github.com/omerhananya/ebert/actions/workflows/sync.yml';
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
 function FilePick({ label, accept, onFile }: { label: string; accept: string; onFile: (file: File) => void }) {
@@ -29,20 +29,52 @@ function Item({ title, children }: { title: string; children: ComponentChildren 
 const Said = ({ text }: { text: string }) => <p class="body soft" role="status">{text}</p>;
 
 export function Settings() {
-  const { library, feedChangedAt } = useStore();
+  const { library } = useStore();
   return (
     <>
       <h1 class="title">Settings</h1>
+      <Diary />
       <Import last={library.lastImport} />
-      <Item title="Sync recent activity">
-        <p class="body soft">On the GitHub page, press Run workflow. It works at most once an hour.</p>
-        <div class="row"><Outside class="btn label" href={SYNC_PAGE}>Open sync page</Outside></div>
-        {feedChangedAt && <p class="caption soft">Last new activity synced {day(feedChangedAt)}</p>}
-      </Item>
       <Key />
       <BackUp last={library.lastBackup} />
       <Restore />
     </>
+  );
+}
+
+function Diary() {
+  const { member, feedChangedAt } = useStore();
+  const [text, setText] = useState('');
+  const [said, setSaid] = useState('');
+  const submit = async (e: Event) => {
+    e.preventDefault();
+    const name = memberName(text);
+    if (!name) return setSaid('Letterboxd usernames have 2 to 15 letters, numbers or underscores.');
+    setSaid('Reading your diary');
+    try {
+      const saved = await follow(name);
+      if (saved) setText('');
+      setSaid('');
+    } catch (error) { setSaid(error instanceof TypeError ? 'Your diary could not be reached. Try again when you are online.' : words(error)); }
+  };
+  return (
+    <Item title="Letterboxd diary">
+      {member ? (
+        <>
+          <p class="body soft">New entries from {member} appear when you open Ebert.</p>
+          <div class="row"><Confirm ask="Stop following" sure="Stop following this diary" onYes={() => { setSaid(''); void unfollow(); }} /></div>
+          {feedChangedAt && <p class="caption soft">Last new activity {day(feedChangedAt)}</p>}
+        </>
+      ) : (
+        <form class="stack" onSubmit={submit}>
+          <p class="body soft">Enter your Letterboxd username to bring in films as you log them. Ebert reads only your public diary and never needs your password.</p>
+          <input class="field body" aria-label="Letterboxd username" placeholder="Username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck={false}
+            value={text} onInput={(e) => setText(e.currentTarget.value)} />
+          <div class="row"><button class="btn label" disabled={!text.trim()}>Follow my diary</button></div>
+        </form>
+      )}
+      <Said text={said} />
+    </Item>
   );
 }
 
