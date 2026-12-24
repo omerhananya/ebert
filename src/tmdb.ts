@@ -19,7 +19,8 @@ export interface Found extends FilmRef {
 }
 
 async function get(query: Record<string, string>): Promise<any> {
-  const response = await fetch(`${API}/films?${new URLSearchParams(query)}`);
+  // The app keeps the details itself, so the browser's own copy could only be an older one.
+  const response = await fetch(`${API}/films?${new URLSearchParams(query)}`, { cache: 'no-store' });
   if (!response.ok) throw new Error(`The film details could not be read: ${response.status}`);
   return response.json();
 }

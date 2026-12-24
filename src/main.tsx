@@ -63,6 +63,9 @@ function App() {
   );
 }
 
+// Safari on iPhone ignores the page's own request not to be zoomed, so the gesture is turned down here too.
+for (const pinch of ['gesturestart', 'gesturechange']) addEventListener(pinch, (e) => e.preventDefault(), { passive: false });
+
 render(<App />, document.getElementById('app')!);
 
 start().then(() => {

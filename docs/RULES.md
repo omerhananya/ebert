@@ -61,6 +61,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Staging:** five layers traced from the light and dark parts of the poster.
 - **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides.
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
+- **Zoom:** the page only scrolls. Pinch, double tap and sideways stretch are off, and touching a text box does not zoom in.
 - **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
