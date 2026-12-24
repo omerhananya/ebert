@@ -146,7 +146,7 @@ const tried = new Set<string>();
 const queue: Film[] = [];
 let working = 0;
 
-/** Takes a film off tonight. It is not offered again until the app is reopened. */
+/** Takes a film off tonight. It goes to the end of the shelf there until the app is reopened. */
 export function passOver(film: Film) {
   state.passed.add(film.id);
   return edit((l) => { l.pinned = null; });
@@ -183,7 +183,8 @@ export async function wantLook(film: Film): Promise<void> {
   if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].pale !== undefined) || reading.has(poster)) return;
   reading.add(poster);
   try {
-    state.looks = { ...state.looks, [film.id]: await readLook(poster) };
+    const look = await readLook(poster); // several are read at once, so the others are gathered only after it
+    state.looks = { ...state.looks, [film.id]: look };
     changed();
     await keep({ looks: state.looks });
   } catch { /* the plain colours stay until the poster can be read */ }

@@ -65,6 +65,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .by a { padding: 4px 0; }
 .display { margin-bottom: 4px; }
 
+/* The small copy of a large poster lies right under it. */
+.poster img { grid-area: 1 / 1; min-height: 0; }
+
 /* A film's page. It opens like a title card, the same for every film, and the ribbons come in under it. */
 .opening { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
 .over { position: absolute; inset: 0 0 auto; }
@@ -168,22 +171,27 @@ canvas { display: block; width: 100%; height: 100%; }
 .own:first-child { border-top: 0; padding-top: 0; }
 .words { white-space: pre-wrap; }
 
-/* Tonight */
+/* Tonight: one large poster, and the others standing on the line of the bar below. */
 /* It fills the screen exactly. It scrolls only if very large text leaves no other way to reach the button. */
-.tonight { position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
-.backdrop { position: absolute; top: 0; left: 0; right: 0; }
-.backdrop .poster { border-radius: 0; }
-.tonight section { position: relative; margin-top: auto; padding: 22px var(--space-4); background: var(--ground); }
-.tonight h1 { font: 400 clamp(2.4rem, 15vw, 5rem)/.92 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
+.tonight { --shelf: calc((min(100vw, 560px) - 15px) / 4); position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
+.large { position: absolute; inset: 0 0 calc(var(--shelf) + 9.2rem); touch-action: pan-y; }
+.tonight.alone { --shelf: 0px; }
+.sheet { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 150vw, 840px); overflow: hidden; background: var(--ground); isolation: isolate; pointer-events: none; }
+.sheet .poster { border-radius: 0; }
+.sheet .poster .voice { display: none; } /* its name is right below */
+.sheet::before, .sheet::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: min(260px, 60%); background: linear-gradient(to top, var(--ground) 23%, transparent); }
+.sheet::before { content: none; }
+.sheet.pale::before { content: ""; height: min(275px, 70%); background: linear-gradient(to top, var(--ground) 18%, color-mix(in srgb, var(--accent) 45%, var(--ground)) 40%, var(--accent) 62%, #fff); mix-blend-mode: multiply; }
+.sheet.pale::after { height: min(170px, 45%); background: linear-gradient(to top, var(--ground) 34%, transparent); }
+.tonight section { position: relative; display: grid; gap: 8px; margin-top: auto; padding: 0 var(--space-4) 12px; pointer-events: none; }
+.tonight section a, .tonight section button { pointer-events: auto; }
+.tonight h1 { font: 400 clamp(2.1rem, min(16vw, 300vw / var(--letters)), 5rem)/.94 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
+.shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 3px; height: var(--shelf); touch-action: none; }
+.shelf button { position: relative; flex: none; width: calc((100% - 15px) / 6); padding: 0; border: 0; background: none; overflow: hidden; cursor: pointer; }
+.shelf .poster { position: absolute; inset: 0; border-radius: 0; }
+.shelf .poster .voice { padding: 5px; overflow-wrap: anywhere; font-size: .6875rem; line-height: 1.1; }
 .gear { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 -11px 0 0; color: var(--ink-soft); }
 .head { display: flex; justify-content: space-between; align-items: center; }
-.times { display: flex; justify-content: space-between; align-items: end; gap: var(--space-4); margin-top: 18px; }
-.times + .btn, .tonight h1 + .btn { margin-top: 18px; }
-.times svg { flex: 1; max-width: 150px; height: 30px; }
-.times p:last-child { text-align: right; }
-.clock { display: block; font: 400 1.75rem/1.1 var(--font-voice); color: var(--ink); white-space: nowrap; }
-.pick-film { display: grid; grid-template-columns: min(104px, 11dvh) minmax(0, 1fr); gap: 18px; align-items: center; }
-.pick-film > span { display: grid; gap: 5px; }
 
 /* Films */
 .lists { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); }
@@ -239,7 +247,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* Going from page to page, what both pages share moves from its old place to its new one. */
 .tabs { view-transition-name: tabs; }
-.over .poster, .backdrop .poster, .top.on .tile { view-transition-name: poster; }
+.over .poster, .sheet:last-child .poster, .top.on .tile { view-transition-name: poster; }
 .tinted:has(.top.on) .over .poster { view-transition-name: none; } /* the small one stands for it */
 ::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }

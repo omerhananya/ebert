@@ -73,6 +73,8 @@ export function Poster({ film, size = 342 }: { film: Film; size?: 342 | 780 }) {
 
   return (
     <div class="poster" ref={box}>
+      {/* The small copy is often there already, and stands in until the large one is. */}
+      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" />}
       {path && use
         ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setFailed(use)} />
         : <span class="voice" aria-hidden="true">{film.title}</span>}

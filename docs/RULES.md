@@ -15,7 +15,9 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Tonight and Films
 
-- **Tonight:** the film he chose, otherwise What's next. A film taken off tonight is not offered there again until the app is reopened, unless it is the only one.
+- **Tonight:** seven films at most: the film he chose, then the suggestions below, then the top of the watchlist. The first is large and the others stand on the shelf. A film taken off tonight goes last until the app is reopened.
+- **The shelf:** a film picked from it changes places with the large one, and nothing else moves. A finger can slide along it. A swipe on the large poster takes the next place on the shelf, or puts the last one back, and a tap opens the film's page.
+- **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the large one, unless another was chosen for tonight since.
 - **Watchlist order:** unless another order is chosen, films with packs come first, then the rest, each newest added first.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
 - **Choosing an order:** a finger can slide over the choices, or straight from the button into them, and lifting it chooses.
@@ -29,9 +31,9 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Importing the watchlist:** the export's watchlist replaces the one on the phone, except for films still marked as added here, which stay.
 - **Letterboxd link:** the film's own link, otherwise the export's short link, otherwise Letterboxd's page for its TMDB id, otherwise a Letterboxd search.
 
-## What's next
+## Suggestions
 
-Shown when no film is chosen for tonight. Up to three films from the watchlist, each with its reason, picked in this order:
+Up to three films from the watchlist, picked in this order:
 
 - **Same director:** the first film on the watchlist by the director of the film watched last. If there is none, the first from the same year.
 - **Shortest:** the shortest film left, if at least two running times are known.

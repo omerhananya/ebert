@@ -1,75 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { moving } from './picture.tsx';
-import { addFilm, findFilm, picks, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
-import { split } from './art.ts';
-import { day, directorOf, FilmCard, filmPath, Poster, runtimeOf, SettingsLink, time, tint, useLook } from './parts.tsx';
-import { edit, passOver, setSort, useStore } from './store.ts';
+import { addFilm, findFilm, search, sortWatched, sortWatchlist, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
+import { day, FilmCard, filmPath, SettingsLink } from './parts.tsx';
+import { edit, setSort, useStore } from './store.ts';
 import { go } from './way.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
-
-const START_STEP = 5 * 60 * 1000;
-/** The next five-minute mark, kept current while the screen is open. */
-function useStart(): Date {
-  const next = () => Math.ceil(Date.now() / START_STEP) * START_STEP;
-  const [at, set] = useState(next);
-  useEffect(() => { const timer = setInterval(() => set(next()), 20_000); return () => clearInterval(timer); }, []);
-  return new Date(at);
-}
-const ends = (start: Date, minutes: number) => time(new Date(start.getTime() + minutes * 60_000));
-
-export function Tonight() {
-  const { library } = useStore();
-  const film = tonight(library);
-  return film ? <Chosen key={film.id} film={film} /> : <Next />;
-}
-
-function Chosen({ film }: { film: Film }) {
-  const { packs, meta } = useStore();
-  const look = useLook(film), start = useStart(), minutes = runtimeOf(film);
-  const { dim, rest } = split(look.colours);
-  return (
-    <div class="tonight" style={tint(look)}>
-      {meta[film.id]?.poster && <div class="backdrop"><Poster film={film} size={780} /></div>}
-      <section>
-        <h1><a href={filmPath(film)}>{film.title}</a></h1>
-        {minutes && (
-          <div class="times">
-            <p class="caption soft">Start<span class="clock">{time(start)}</span></p>
-            <svg viewBox="0 0 150 30" preserveAspectRatio="none" aria-hidden="true" fill="none">
-              <path d="M0 8 C50 8 60 24 150 20" stroke={dim} stroke-width="4" /><path d="M0 16 C60 14 80 4 150 10" stroke={rest[0]} stroke-width="6" /><path d="M0 24 C50 26 90 14 150 16" stroke={rest[1]} stroke-width="5" />
-            </svg>
-            <p class="caption soft">End<span class="clock">{ends(start, minutes)}</span></p>
-          </div>
-        )}
-        <a class="btn primary label wide" href={filmPath(film, packs.has(film.id) ? 'watch' : '')}>{packs.has(film.id) ? 'Start watching' : 'Open film'}</a>
-        <button class="btn wide" onClick={() => passOver(film)}>Something else</button>
-      </section>
-    </div>
-  );
-}
-
-/** Nothing is chosen yet: up to three films, each with the reason it is here. */
-function Next() {
-  const { library, packs, passed } = useStore();
-  const start = useStart();
-  const next = picks(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed);
-  return (
-    <div class="plain films next">
-      <h1 class="display">What’s next?</h1>
-      {next.map(({ film, why }) => {
-        const minutes = runtimeOf(film);
-        return (
-          <a class="pick-film" data-film={film.id} key={film.id} href={filmPath(film)}>
-            <Poster film={film} />
-            <span><span class="caption hot">{why}</span><span class="title">{film.title}</span>{minutes && <span class="body soft">Ends at {ends(start, minutes)}</span>}</span>
-          </a>
-        );
-      })}
-      <a class="btn label wide" href="#/films">Find another film</a>
-    </div>
-  );
-}
 
 // Kept while the app is open, so coming back from a film finds the same list.
 let kept = { query: '', list: 'Watchlist' };
