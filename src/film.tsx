@@ -108,26 +108,31 @@ function Bare({ film }: { film: Film }) {
 function Actions({ film }: { film: Film }) {
   const { library, packs } = useStore();
   const watched = isWatched(library, film), rating = ratingOf(library, film), listed = listedAs(library, film);
-  const lastSeen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
+  const seen = viewingsOf(library, film.id), lastSeen = seen[0]?.date ?? film.markedWatched;
   const pinned = library.pinned === film.id;
-  const status = [
-    watched && [lastSeen ? `Watched ${day(lastSeen)}` : 'Watched', rating !== null && `rated ${rating}/5`].filter(Boolean).join(', '),
-    listed && 'On your watchlist',
-  ].filter(Boolean).join('. ');
-  const unlist = () => edit((l) => { l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); });
+  // Watched here can be undone here. A viewing from Letterboxd cannot.
+  const fixed = watched && (!film.markedWatched || seen.length > 0);
   return (
-    <section class="stack">
-      {status && <p class="body soft">{status}</p>}
-      <div class="row">
-        {(pinned || !packs.has(film.id) || watched) && <button class="btn label" aria-pressed={pinned} onClick={() => edit((l) => { l.pinned = pinned ? null : film.id; })}>{pinned ? 'Not tonight' : 'Pin for tonight'}</button>}
-        {/* A film watched today would leave the list at once. */}
-        {!listed && (lastSeen ?? '') < today() && <button class="btn label" onClick={() => edit((l) => addToWatchlist(l, film.id, today()))}>Add to watchlist</button>}
-        {!watched && <button class="btn label" onClick={() => markWatched(film, today())}>I have seen it</button>}
-        {film.markedWatched && <button class="btn label" onClick={() => markWatched(film, null)}>Undo watched</button>}
-        {listed && <button class="btn label" onClick={unlist}>Remove from watchlist</button>}
-        <Outside class="btn label" href={letterboxd(film)}>Open in Letterboxd</Outside>
-      </div>
+    <section class="own-beads">
+      <Toggle on={pinned} onFlip={() => edit((l) => { l.pinned = pinned ? null : film.id; })}>Tonight</Toggle>
+      {/* A film watched today would leave the list at once. */}
+      {(listed || (lastSeen ?? '') < today()) && (
+        <Toggle on={!!listed} onFlip={() => edit((l) => { if (listed) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>
+      )}
+      <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, watched ? null : today())}
+        detail={[lastSeen && day(lastSeen), rating !== null && `${rating}/5`].filter(Boolean).join(', ')}>Watched</Toggle>
+      <Outside class="label hot" href={letterboxd(film)}>Open in Letterboxd</Outside>
     </section>
+  );
+}
+
+/** A word and a bead on a ribbon, filled when it is true of the film. */
+function Toggle({ on, fixed, detail, onFlip, children }: { on: boolean; fixed?: boolean; detail?: string; onFlip: () => void; children: string }) {
+  return (
+    <button class="own-bead" aria-pressed={on} disabled={fixed} onClick={onFlip}>
+      <span><span class="big">{children}</span>{detail && <span class="caption soft">{detail}</span>}</span>
+      <span class="bead" />
+    </button>
   );
 }
 

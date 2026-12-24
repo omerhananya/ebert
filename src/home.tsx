@@ -53,7 +53,7 @@ function Next() {
   const start = useStart();
   const next = picks(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }));
   return (
-    <div class="plain films">
+    <div class="plain films next">
       <div class="next-head"><h1 class="display">What’s next?</h1><SettingsLink /></div>
       {next.map(({ film, why }) => {
         const minutes = runtimeOf(film);

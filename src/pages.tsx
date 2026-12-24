@@ -116,12 +116,25 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
   const colour = [scene.dim, ...scene.rest][index];
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
   const open = links.filter((l) => watched || l.spoiler !== 'full'), later = links.filter((l) => !open.includes(l)).map((l) => pillarName(l.pillar));
-  const size = Math.min(124, 350 / (theme.name.length * 0.45));
+  const name = useRef<HTMLHeadingElement>(null);
+  // As large as fits, leaving the right edge to the ribbon.
+  useLayoutEffect(() => {
+    const fit = () => {
+      const h = name.current;
+      if (!h) return;
+      h.style.fontSize = '100px';
+      const words = document.createRange();
+      words.selectNodeContents(h);
+      h.style.fontSize = `${Math.min(112, (100 * h.clientWidth * 0.77) / words.getBoundingClientRect().width)}px`;
+    };
+    fit();
+    void document.fonts.ready.then(fit);
+  }, [theme.name]);
   return (
     <div class="theme" style={{ '--strand': colour, background: mix(colour, GROUND, 0.27) } as CSSProperties}>
-      <svg viewBox="0 0 390 270" preserveAspectRatio="none" aria-hidden="true"><path d="M340 0 C340 150 34 130 34 271" fill="none" stroke={colour} stroke-width="12" /></svg>
+      <svg viewBox="0 0 390 96" preserveAspectRatio="none" aria-hidden="true"><path d="M356 -1 C356 66 34 30 34 97" fill="none" stroke={colour} stroke-width="12" vector-effect="non-scaling-stroke" /></svg>
       <Top back={film.title} to={filmPath(film)} />
-      <h1 style={{ fontSize: `min(${size / 3.9}vw, ${size * 1.4}px)` }}>{theme.name}</h1>
+      <h1 ref={name}>{theme.name}</h1>
       <div class="links">
         {open.map((l) => <div class="said" key={l.pillar}><h2 class="label hot">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>)}
         {later.length > 0 && <p class="body">{new Intl.ListFormat('en-GB').format(later)} {later.length > 1 ? 'open' : 'opens'} after the film.</p>}
