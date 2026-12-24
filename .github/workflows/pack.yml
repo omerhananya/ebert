@@ -20,6 +20,7 @@ jobs:
       id-token: write # proves to Claude which workflow this is, in place of an API key
     outputs:
       problem: ${{ steps.request.outputs.problem }}
+      reason: ${{ steps.reason.outputs.reason }}
       slug: ${{ steps.request.outputs.slug }}
       title: ${{ steps.request.outputs.title }}
       year: ${{ steps.request.outputs.year }}
@@ -61,6 +62,16 @@ jobs:
             --max-budget-usd ${{ vars.PACK_BUDGET_USD || '10' }}
             --allowedTools "WebSearch,Read,Glob,Grep,Edit(packs/**),Edit(.pack/**),Bash(node scripts/read-source.ts *),Bash(node scripts/check-sources.ts *),Bash(npm run validate)"
             --disallowedTools "WebFetch,Edit(.pack/sources/**)"
+      # The action keeps Claude's own error out of its log.
+      - id: reason
+        if: ${{ failure() }}
+        name: Say why it failed
+        run: |
+          file="$RUNNER_TEMP/claude-execution-output.json"
+          [ -f "$file" ] || exit 0
+          reason=$(jq -r '[.. | objects | select(.type? == "result" and .is_error == true)] | last // {} | .result // .subtype // empty' "$file" | tr -s '\n\r' '  ' | cut -c1-300)
+          echo "$reason"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
       - if: ${{ !steps.request.outputs.problem }}
         name: Check the pack against its sources
         env:
@@ -141,8 +152,9 @@ jobs:
       GH_REPO: ${{ github.repository }}
       ISSUE: ${{ github.event.issue.number }}
       PROBLEM: ${{ needs.research.outputs.problem }}
+      REASON: ${{ needs.research.outputs.reason }}
       RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - run: |
-          gh issue comment "$ISSUE" --body "${PROBLEM:-The research run did not finish.} No pull request was opened. To try again, add the approved label again. Run: $RUN"
+          gh issue comment "$ISSUE" --body "${PROBLEM:-The research run did not finish.${REASON:+ Claude said: $REASON}} No pull request was opened. To try again, add the approved label again. Run: $RUN"
           gh issue edit "$ISSUE" --remove-label approved
