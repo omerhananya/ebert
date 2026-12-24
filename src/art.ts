@@ -26,14 +26,17 @@ function fromHsv(h: number, s: number, v: number): RGB {
   return [5, 3, 1].map((n) => { const k = (n + h * 6) % 6; return 255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))); });
 }
 
+export const READ = 2;
 /** What a poster gives the pictures. */
 export interface Look {
+  /** Raised when posters are read differently, and every one is read again. */
+  read?: number;
   poster: string | null;
   /** Its three strongest colours, strongest first, each readable on the ground. */
   colours: string[];
   /** Five layers of hills: how much of each column is brighter than five rising levels. */
   hills: number[][];
-  /** Whether the lower part, which sinks into the page, is light. Missing on looks saved before this was read. */
+  /** Whether the lower part, which sinks into the page, is light. */
   pale?: boolean;
 }
 
@@ -46,17 +49,22 @@ const PALE = 128; // of 255
 
 /** The three strongest colours in a list of pixels, far enough apart to tell from each other. */
 export function palette(pixels: RGB[]): string[] {
+  const strong = strongest(pixels, 0.4, 0.35);
+  // A dark or faded poster has no strong colour, but its faint ones still say more than greys.
+  return filled(pixels, strong.length ? strong : strongest(pixels, 0.25, 0.15));
+}
+const mean = (list: RGB[]) => [0, 1, 2].map((i) => list.reduce((sum, p) => sum + p[i], 0) / list.length);
+function strongest(pixels: RGB[], sat: number, val: number): string[] {
   const bins = new Map<number, { weight: number; pixels: [number, RGB][] }>();
   for (const p of pixels) {
     const [h, s, v] = toHsv(p);
-    if (s <= 0.4 || v <= 0.35) continue;
+    if (s <= sat || v <= val) continue;
     const bin = Math.floor(h * 18 + 0.5) % 18;
     const found = bins.get(bin) ?? { weight: 0, pixels: [] };
     found.weight += (s * v) ** 3;
     found.pixels.push([s * v, p]);
     bins.set(bin, found);
   }
-  const mean = (list: RGB[]) => [0, 1, 2].map((i) => list.reduce((sum, p) => sum + p[i], 0) / list.length);
   const kept: [number, string][] = [];
   for (const [bin, { pixels: near }] of [...bins].sort((a, b) => b[1].weight - a[1].weight)) {
     if (near.length < 25 || kept.some(([k]) => Math.min(Math.abs(bin - k), 18 - Math.abs(bin - k)) < 2)) continue;
@@ -67,7 +75,10 @@ export function palette(pixels: RGB[]): string[] {
     kept.push([bin, hex(fromHsv(h, s, v))]);
     if (kept.length === 3) break;
   }
-  const colours = kept.map(([, c]) => c);
+  return kept.map(([, c]) => c);
+}
+/** Fewer than three are filled up with the poster's palest tone. */
+function filled(pixels: RGB[], colours: string[]): string[] {
   if (colours.length < 3) {
     let pale = mean([...pixels].sort((a, b) => light(b) - light(a)).slice(0, Math.max(1, Math.floor(pixels.length / 10))));
     while (contrast(hex(pale), GROUND) < 7) pale = pale.map((v) => v + (255 - v) * 0.1);

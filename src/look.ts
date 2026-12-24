@@ -1,4 +1,4 @@
-import { isPale, hills, palette, type Look } from './art.ts';
+import { isPale, hills, palette, READ, type Look } from './art.ts';
 import { posterUrl } from './tmdb.ts';
 
 /** Reads a poster's colours and shapes from two small copies of it. */
@@ -18,9 +18,16 @@ export async function readLook(poster: string): Promise<Look> {
     canvas.width = width; canvas.height = height;
     pen.drawImage(small, 0, 0);
     const { data } = pen.getImageData(0, 0, width, height);
+    if (!data[3]) return null; // nothing was drawn, and black pixels would give greys
     const rows = Array.from({ length: height }, (_, y) => Array.from({ length: width }, (_, x) => [...data.slice((y * width + x) * 4, (y * width + x) * 4 + 3)]));
     return { small, rows };
   };
-  const { small, rows } = copy(image, 180, 270);
-  return { poster, pale: isPale(rows), colours: palette(rows.flat()), hills: hills(copy(small, 40, 60).rows) };
+  // A phone can say a picture is ready and still draw nothing, so it is given a moment and asked again.
+  for (let wait = 0; wait < 4; wait++) {
+    if (wait) await new Promise((done) => setTimeout(done, 250 * wait));
+    const large = copy(image, 180, 270), little = large && copy(large.small, 40, 60);
+    if (large && little) return look(poster, large.rows, little.rows);
+  }
+  throw new Error('The poster could not be drawn.');
 }
+const look = (poster: string, rows: number[][][], few: number[][][]): Look => ({ read: READ, poster, pale: isPale(rows), colours: palette(rows.flat()), hills: hills(few) });

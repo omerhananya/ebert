@@ -20,6 +20,11 @@ test('colours: always three, always readable on the background', () => {
   }
 });
 
+test('colours: a dark, faded poster keeps its hue instead of turning grey', () => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(palette([...fill([30, 40, 62], 900), ...fill([5, 5, 5], 500)] as [number, number, number][])[0].slice(i, i + 2), 16));
+  assert.ok(b > r * 1.3 && b > g, `${r}, ${g}, ${b}`);
+});
+
 test('hills: follow the light parts of the poster', () => {
   const rows = Array.from({ length: 20 }, () => Array.from({ length: 40 }, (_, x) => (x < 20 ? [240, 240, 240] : [10, 10, 10]) as [number, number, number]));
   const layers = hills(rows);
