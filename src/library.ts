@@ -225,6 +225,50 @@ export function watchlist(library: Library, packs: Packs): Film[] {
   return [...listed.filter((f) => packs.has(f.id)), ...unlisted, ...listed.filter((f) => !packs.has(f.id))];
 }
 
+export interface Shelf { name: string; films: Film[] }
+
+/** Splits a sorted list under headings, keeping its order. */
+function shelve(films: Film[], name: (film: Film) => string): Shelf[] {
+  const shelves: Shelf[] = [];
+  for (const film of films) {
+    const heading = name(film);
+    if (shelves.at(-1)?.name !== heading) shelves.push({ name: heading, films: [] });
+    shelves.at(-1)!.films.push(film);
+  }
+  return shelves;
+}
+
+const byTitle = (a: Film, b: Film) => a.title.localeCompare(b.title, 'en');
+export const WATCHLIST_SORTS = ['Packs first', 'Newest added', 'Oldest added', 'Release year', 'Title'];
+export const WATCHED_SORTS = ['Latest', 'Oldest', 'Highest rated', 'Lowest rated'];
+
+export function sortWatchlist(library: Library, packs: Packs, sort: string): Shelf[] {
+  const films = watchlist(library, packs);
+  if (sort === 'Title') return shelve([...films].sort(byTitle), () => 'By title');
+  if (sort === 'Release year') return shelve([...films].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || byTitle(a, b)), (f) => (f.year ? `${Math.floor(f.year / 10) * 10}s` : 'No year'));
+  if (sort === 'Newest added' || sort === 'Oldest added') {
+    const added = new Map(library.watchlist.map((w) => [w.filmId, w.added]));
+    const listed = films.filter((f) => added.has(f.id)).sort((a, b) => added.get(b.id)!.localeCompare(added.get(a.id)!));
+    if (sort === 'Oldest added') listed.reverse();
+    return [...shelve(listed, () => sort), ...shelve(films.filter((f) => !added.has(f.id)), () => 'With a pack, not on your list')];
+  }
+  return shelve(films, (f) => (packs.has(f.id) ? 'With a pack' : 'Everything else'));
+}
+
+export function sortWatched(library: Library, sort: string, month: (date: string) => string): Shelf[] {
+  const seen = watchedLatest(library);
+  const info = new Map(seen.map((s) => [s.film.id, s]));
+  const films = seen.map((s) => s.film);
+  if (sort.endsWith('rated')) {
+    const rating = (f: Film) => info.get(f.id)!.rating;
+    const rated = films.filter((f) => rating(f) !== null).sort((a, b) => (sort === 'Highest rated' ? 1 : -1) * (rating(b)! - rating(a)!));
+    return [...shelve(rated, (f) => `${rating(f)}/5`), ...shelve(films.filter((f) => rating(f) === null), () => 'Not rated')];
+  }
+  const dated = films.filter((f) => info.get(f.id)!.date);
+  if (sort === 'Oldest') dated.reverse();
+  return [...shelve(dated, (f) => month(info.get(f.id)!.date!)), ...shelve(films.filter((f) => !info.get(f.id)!.date), () => 'No date')];
+}
+
 /** Each watched film once, by its latest viewing, with undated films last. */
 export function watchedLatest(library: Library): { film: Film; date: string | null; rating: number | null }[] {
   const latest = new Map<string, string>();

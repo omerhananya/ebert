@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { addFilm, findFilm, search, tonight, watchedLatest, watchlist, type Film } from './library.ts';
+import { addFilm, findFilm, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
 import { day, filmPath, FilmRow, Parts, Poster } from './parts.tsx';
-import { edit, useStore } from './store.ts';
+import { edit, setSort, useStore } from './store.ts';
 import { BadKey, searchFilms, type Found } from './tmdb.ts';
 
 export function Tonight() {
@@ -44,22 +44,22 @@ export function Tonight() {
 // Kept while the app is open, so coming back from a film finds the same list.
 let kept = { query: '', list: 'Watchlist' };
 
-const month = (date: string | null) =>
-  date ? new Date(`${date.slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : 'No date';
+const month = (date: string) => new Date(`${date.slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
 
 function Group({ name, children }: { name: string; children: ComponentChildren }) {
   return <section class="group"><h2 class="heading">{name}</h2>{children}</section>;
 }
 
 export function Library() {
-  const { library, packs } = useStore();
+  const { library, packs, sorted } = useStore();
   const [{ query, list }, setView] = useState(kept);
   const view = (next: Partial<typeof kept>) => { kept = { ...kept, ...next }; setView(kept); };
   const found = search(library, query);
-  const queue = watchlist(library, packs);
-  const [ready, rest] = [queue.filter((f) => packs.has(f.id)), queue.filter((f) => !packs.has(f.id))];
-  const seen = watchedLatest(library);
-  const months = [...new Set(seen.map((s) => month(s.date)))];
+  const watched = list === 'Watched';
+  const sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS;
+  const sort = sorts.find((s) => s === sorted[list]) ?? sorts[0];
+  const shelves = watched ? sortWatched(library, sort, month) : sortWatchlist(library, packs, sort);
+  const seen = new Map(watched ? watchedLatest(library).map((s) => [s.film.id, s]) : []);
 
   return (
     <>
@@ -75,23 +75,27 @@ export function Library() {
         ) : (
           <>
             <Parts names={['Watchlist', 'Watched']} open={list} onOpen={(name) => view({ list: name })} />
-            {list === 'Watchlist' ? (
-              <>
-                {ready.length > 0 && <Group name="With a pack"><Films films={ready} /></Group>}
-                {rest.length > 0 && <Group name={ready.length ? 'Everything else' : 'Newest first'}><Films films={rest} /></Group>}
-                {!queue.length && <p class="body soft">Your watchlist comes from your Letterboxd export. <a href="#/settings">Import it</a></p>}
-              </>
-            ) : (
-              <>
-                {months.map((name) => (
-                  <Group key={name} name={name}>
-                    <div>{seen.filter((s) => month(s.date) === name).map(({ film, date, rating }) =>
-                      <FilmRow key={film.id} film={film} detail={date ? `watched ${day(date)}` : ''} end={rating === null ? '' : `${rating}/5`} />)}</div>
-                  </Group>
-                ))}
-                {!seen.length && <p class="body soft">Films you log on Letterboxd appear here. <a href="#/settings">Follow your diary</a></p>}
-              </>
+            {shelves.length > 0 && (
+              <label class="sort label">
+                Sort by
+                <select class="label" value={sort} onChange={(e) => setSort(list, e.currentTarget.value)}>
+                  {sorts.map((name) => <option key={name}>{name}</option>)}
+                </select>
+              </label>
             )}
+            {shelves.map(({ name, films }) => (
+              <Group key={name} name={name}>
+                {watched ? (
+                  <div>{films.map((film) => {
+                    const { date, rating } = seen.get(film.id)!;
+                    return <FilmRow key={film.id} film={film} detail={date ? `watched ${day(date)}` : ''} end={rating === null ? '' : `${rating}/5`} />;
+                  })}</div>
+                ) : <Films films={films} />}
+              </Group>
+            ))}
+            {!shelves.length && (watched
+              ? <p class="body soft">Films you log on Letterboxd appear here. <a href="#/settings">Follow your diary</a></p>
+              : <p class="body soft">Your watchlist comes from your Letterboxd export. <a href="#/settings">Import it</a></p>)}
           </>
         )}
       </section>
