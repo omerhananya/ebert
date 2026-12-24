@@ -120,12 +120,14 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c "pack/$SLUG"
+          # New for every attempt, so a branch left by an earlier pack cannot block this one.
+          branch="pack/$SLUG-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch -c "$branch"
           git add "packs/$SLUG.json"
           git commit -m "Add film pack: $TITLE ($YEAR)"
-          git push origin "pack/$SLUG"
+          git push origin "$branch"
           printf '\n\nCloses #%s\n\nResearched by Claude in GitHub Actions. The validator, tests and build passed in that run.\n' "$ISSUE" >> out/pr.md
-          gh pr create --base main --head "pack/$SLUG" --title "Film pack: $TITLE ($YEAR)" --body-file out/pr.md
+          gh pr create --base main --head "$branch" --title "Film pack: $TITLE ($YEAR)" --body-file out/pr.md
   failed:
     needs: [research, publish]
     if: ${{ always() && (needs.research.outputs.problem || needs.research.result == 'failure' || needs.publish.result == 'failure' || needs.research.result == 'cancelled') }}
