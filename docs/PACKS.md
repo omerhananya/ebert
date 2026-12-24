@@ -15,4 +15,10 @@ Check your work with `npm install`, then `npm run validate`. The same check runs
 
 "Request one" on a film's page opens a filled-in issue. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`, and a pull request opens if the pack passes every check. If there are too few sources, it says so on the issue instead. It never merges.
 
-It needs an `ANTHROPIC_API_KEY` secret, and the repository setting that lets Actions open pull requests. Each run may spend up to 10 US dollars. Set the variable `PACK_BUDGET_USD` to change that.
+No API key is stored. The run signs in to Claude with [workload identity federation](https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions). The rule in the Claude Console should match only this workflow:
+
+- Subject: `repo:omerhananya@28364261/ebert@1510374967:ref:refs/heads/main`
+- Audience: `https://api.anthropic.com`
+- Claim `workflow_ref`: `omerhananya/ebert/.github/workflows/pack.yml@refs/heads/main`
+
+It needs the repository variables `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_WORKSPACE_ID`, and the repository setting that lets Actions open pull requests. Each run may spend up to 10 US dollars. Set the variable `PACK_BUDGET_USD` to change that.

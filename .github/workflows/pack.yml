@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+      id-token: write # proves to Claude which workflow this is, in place of an API key
     outputs:
       problem: ${{ steps.request.outputs.problem }}
       slug: ${{ steps.request.outputs.slug }}
@@ -41,7 +42,11 @@ jobs:
       - if: ${{ !steps.request.outputs.problem }}
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Identifiers, not secrets. Set as repository variables.
+          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          anthropic_workspace_id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           github_token: ${{ github.token }}
           prompt: |
             Follow docs/PACK_AUTHOR.md exactly.
