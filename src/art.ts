@@ -33,7 +33,16 @@ export interface Look {
   colours: string[];
   /** Five layers of hills: how much of each column is brighter than five rising levels. */
   hills: number[][];
+  /** Whether the lower part, which sinks into the page, is light. Missing on looks saved before this was read. */
+  pale?: boolean;
 }
+
+/** Whether the lower part of a poster is light: its rows from two fifths down to just above the foot, on average. */
+export function isPale(rows: number[][][]): boolean {
+  const part = rows.slice(Math.round(rows.length * 0.4), Math.round(rows.length * 0.85)).flat();
+  return part.reduce((sum, [r, g, b]) => sum + 0.2126 * r + 0.7152 * g + 0.0722 * b, 0) / part.length > PALE;
+}
+const PALE = 128; // of 255
 
 /** The three strongest colours in a list of pixels, far enough apart to tell from each other. */
 export function palette(pixels: RGB[]): string[] {

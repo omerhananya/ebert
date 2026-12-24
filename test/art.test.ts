@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { isPale, contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -90,4 +90,10 @@ test('themes: every weave stays on its sheet and moves gently', () => {
     assert.ok(now[0] > -8 && now.at(-1)! < SHEET.width + 8, `kind ${twist.kind} leaves the sheet: ${now[0]} to ${now.at(-1)}`);
     assert.ok(now.every((x, k) => Math.abs(x - soon[k]) < 3), `kind ${twist.kind} jumps`);
   }
+});
+
+test('a poster is pale by its lower part, not by a white title at the top or the credits at the foot', () => {
+  const poster = (light: (row: number) => boolean) => Array.from({ length: 20 }, (_, y) => Array.from({ length: 4 }, () => (light(y) ? [240, 240, 240] : [20, 20, 20])));
+  assert.equal(isPale(poster((y) => y >= 8 && y < 17)), true);
+  assert.equal(isPale(poster((y) => y < 8 || y >= 17)), false);
 });

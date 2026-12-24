@@ -48,9 +48,11 @@ canvas { display: block; width: 100%; height: 100%; }
 .top.on::before, .plain .top::before { transform: none; }
 .top.over::before { height: 100%; background: linear-gradient(to bottom, color-mix(in srgb, var(--ground) 88%, transparent), color-mix(in srgb, var(--ground) 70%, transparent) 55%, transparent); }
 .theme .top::before { content: none; }
-.back { position: relative; display: flex; align-items: center; gap: 10px; min-width: 60px; height: 54px; padding-right: 4px; color: var(--ink); pointer-events: auto; }
+.back { position: relative; z-index: 0; display: flex; align-items: center; gap: 10px; min-width: 60px; height: 54px; padding-right: 4px; color: var(--ink); pointer-events: auto; }
 .back::before { content: ""; width: 18px; height: 6px; background: var(--accent); }
-.back svg { flex: none; }
+.back svg { position: relative; flex: none; }
+/* Over a poster, which may be white, the arrow brings its own dark ground. */
+.top:not(.on) .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
 .tile { width: 0; height: 54px; overflow: hidden; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); opacity: 0; transform: translateY(-34px); transition: width .42s cubic-bezier(.22, .8, .25, 1), transform .42s cubic-bezier(.22, .8, .25, 1), opacity .3s; }
 .tile img { display: block; width: 36px; height: 54px; object-fit: cover; }
 .top.on .tile { width: 36px; opacity: 1; transform: none; }
@@ -68,8 +70,14 @@ canvas { display: block; width: 100%; height: 100%; }
 .over { position: absolute; inset: 0 0 auto; }
 .over .poster { border-radius: 0; }
 .opening header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 4px var(--space-4) 14px; background: var(--ground); }
-.opening header::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
-.opening h1 { font: 400 clamp(2.6rem, 17vw, 6rem)/.9 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
+.opening { isolation: isolate; }
+.opening header::before, .opening header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
+.opening header::after { content: none; }
+/* A pale poster sinks into the page through the film's own colour. Straight to black, it would turn a dirty grey. */
+.opening.pale header::before { height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--accent) 45%, var(--ground)) 34%, var(--accent) 62%, #fff); mix-blend-mode: multiply; }
+.opening.pale header::after { content: ""; height: 70px; }
+/* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
+.opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
 .opening .stack { width: 100%; }
 .opening .btn { margin-top: 6px; }
 .stayed { font: 400 1.6875rem/1.2 var(--font-voice); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }

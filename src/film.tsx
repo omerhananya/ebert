@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, type Ribbon } from './art.ts';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note, hasNotes } from './library.ts';
@@ -66,6 +67,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const [fresh] = useState(() => watched && moving() && !opened.has(film.id));
   useEffect(() => { if (watched) opened.add(film.id); }, [watched]);
   const ribbons = pack ? ribbonsOf(pack, scene) : [scene.dim, ...scene.rest].map((colour) => ({ colour, people: 3, beads: LOOSE }));
+  const look = useLook(film);
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
   const notes = library.notes.filter((n) => n.filmId === film.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -73,10 +75,10 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   return (
     <>
       <Leave film={film} />
-      <div class="opening">
+      <div class={look.pale ? 'opening pale' : 'opening'}>
         <Backdrop film={film} />
         <header>
-          <h1>{film.title}</h1>
+          <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
           <p class="body soft">{[directorOf(film), film.year, runtime && `${runtime} minutes`].filter(Boolean).join(', ')}</p>
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
           {words && <a class="stayed" href={pack ? filmPath(film, 'notes') : undefined}>{words.text}</a>}
