@@ -52,7 +52,7 @@ Up to three films from the watchlist, picked in this order:
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom, and each page opens as the finger reaches it.
 - **Pillars and themes:** both open with their picture and their name as wide as the screen. The name keeps its size while the page is read, and slides into the picture.
-- **Anecdotes:** cards, always black on paper white. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes.
+- **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
 - **Going back:** from a pillar or theme, the film's page is where it was left.

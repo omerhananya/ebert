@@ -175,8 +175,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .stack-of { position: relative; display: grid; margin: 8px 14px 14px; touch-action: pan-y; cursor: pointer; }
 .stack-of::before, .stack-of::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-poster); }
 .stack-of { --paper: #f4f0e8; --print: #1f1c1a; }
-.stack-of::before { background: #a9a49b; transform: rotate(3.5deg); }
-.stack-of::after { background: #cfcac0; transform: rotate(-2.5deg); }
+.stack-of::before { background: var(--second); transform: rotate(3.5deg); }
+.stack-of::after { background: var(--accent); transform: rotate(-2.5deg); }
 /* Every card shares one place, so the tallest sets the height and turning never moves the page. */
 .stack-of article { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 430px; padding: 28px 26px; border-radius: var(--radius-poster); background: var(--paper); color: var(--print); box-shadow: inset 0 0 44px #8a7d641f; }
 .stack-of .by { color: inherit; }
