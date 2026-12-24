@@ -106,19 +106,29 @@ test('requests: refuses other sites, floods, bad text and a full queue', async (
   assert.equal(full.opened.length, 0);
 });
 
-const movie = { poster_path: '/abcdefghij12.jpg', runtime: 170, genres: [{ id: 80, name: 'Crime' }], credits: { cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer', 'Jon Voight'].map((name) => ({ name })), crew: [{ name: 'Michael Mann', job: 'Director' }, { name: 'Someone', job: 'Driver' }] } };
-const tmdb = (url: string) => Response.json(url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
+const movie = { poster_path: '/abcdefghij12.jpg', runtime: 170, genres: [{ id: 80, name: 'Crime' }], external_ids: { imdb_id: 'tt0113277', wikidata_id: 'Q42198' }, credits: { cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer', 'Jon Voight'].map((name) => ({ name })), crew: [{ name: 'Michael Mann', job: 'Director' }, { name: 'Someone', job: 'Driver' }] } };
+const tmdb = (url: string) => Response.json(url.includes('wikidata.org') ? { claims: { P1258: [{ mainsnak: { datavalue: { value: 'm/heat_1995' } } }] } } : url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
 
 test('worker: finds a film and its details, asks TMDB once, and never shows the key', async () => {
   const { call, asked } = setup(tmdb);
   const response = await call('/films?title=Heat&year=1995');
   const text = await response.text();
-  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', runtime: 170, genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'] });
+  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', runtime: 170, genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'], imdb: 'tt0113277', tomatoes: 'm/heat_1995' });
   assert.ok(!text.includes(KEY) && ![...response.headers.values()].some((v) => v.includes(KEY)));
   await call('/films?title=Heat&year=1995&again=1');
-  assert.equal(asked.length, 2);
+  assert.equal(asked.length, 3);
+  assert.ok(!asked[2].includes(KEY)); // Wikidata is never sent it
   assert.equal((await (await call('/films?search=heat')).json()).films[0].tmdbId, 949);
   assert.equal((await (await call('/films?title=Nothing&year=1995')).json()).film, null);
+});
+
+test('worker: a film still has its details when Wikidata fails or gives an odd answer', async () => {
+  for (const reply of [() => { throw new Error('down'); }, () => new Response('busy', { status: 429 }), () => Response.json({ claims: { P1258: [{ mainsnak: { datavalue: { value: '//elsewhere.example' } } }] } })]) {
+    const { call } = setup((url) => (url.includes('wikidata.org') ? reply() : tmdb(url)));
+    const { film } = await (await call('/films?id=949')).json();
+    assert.equal(film.tomatoes, null);
+    assert.equal(film.imdb, 'tt0113277');
+  }
 });
 
 test('worker: brings posters, only from TMDB, and keeps them', async () => {

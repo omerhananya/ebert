@@ -6,6 +6,7 @@ import './app.css';
 import { FilmPage } from './film.tsx';
 import { Library, Tonight } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
+import { guardForward } from './onward.ts';
 import { refresh, start, useStore } from './store.ts';
 import { travel } from './travel.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
@@ -63,6 +64,13 @@ function App() {
   );
 }
 
+// Safari on iPhone ignores the page's own request not to be zoomed, so the gesture is turned down here too.
+for (const pinch of ['gesturestart', 'gesturechange']) addEventListener(pinch, (e) => e.preventDefault(), { passive: false });
+
+// The same for the menu that Android opens on a long press.
+addEventListener('contextmenu', (e) => { if (!(e.target as Element).closest?.('input, textarea')) e.preventDefault(); });
+
+guardForward();
 render(<App />, document.getElementById('app')!);
 
 start().then(() => {

@@ -317,7 +317,7 @@
         }
       ],
       "after": {
-        "text": "One critic says the abrupt ending may be the film’s only false note. Ethan Coen says the feeling of not having a resolution is how the novel ends. A scholar says the lawman never confronts the outlaw, which she calls an unprecedented choice for a Western.",
+        "text": "The abrupt ending may be the film’s only false note, says one critic. Ethan Coen says the feeling of not having a resolution is how the novel ends. A scholar says the lawman never confronts the outlaw, which she calls an unprecedented choice for a Western.",
         "spoiler": "full",
         "sources": [
           "baumgarten",
@@ -346,7 +346,7 @@
           ]
         },
         {
-          "text": "One critic calls Tommy Lee Jones the still eye of the storm, and Bardem the whirlwind. Another says Jones has the gaze of a farmer who hasn’t seen rain in a decade. Jones says they looked for the humour, “but you can’t put on a clown nose”.",
+          "text": "Tommy Lee Jones has been called the still eye of the storm, and Bardem the whirlwind. Another critic says Jones has the gaze of a farmer who hasn’t seen rain in a decade. Jones says they looked for the humour, “but you can’t put on a clown nose”.",
           "quote": {
             "text": "but you can’t put on a clown nose",
             "source": "jones-wmag"
@@ -401,7 +401,7 @@
         }
       ],
       "after": {
-        "text": "One critic follows what happens to the clothes. Llewelyn’s end up torn, soaked and soiled with blood. Chigurh takes off his socks after killing three men in a motel room. She says his crimes sully neither his clothes nor his conscience.",
+        "text": "Llewelyn’s clothes end up torn, soaked and soiled with blood. Chigurh takes off his socks after killing three men in a motel room. His crimes, says one critic, sully neither his clothes nor his conscience.",
         "spoiler": "full",
         "sources": [
           "radcliffe"
@@ -521,7 +521,7 @@
         },
         {
           "pillar": "acting",
-          "text": "One critic calls Chigurh the embodiment of the randomness of violence. Another says he murders without so much as a twitch.",
+          "text": "Chigurh has been called the embodiment of the randomness of violence. He murders, says another critic, without so much as a twitch.",
           "spoiler": "light",
           "sources": [
             "johanson",
@@ -530,7 +530,7 @@
         },
         {
           "pillar": "staging",
-          "text": "One critic says Chigurh’s clothing never appears ruined by the violence that surrounds him.",
+          "text": "Violence surrounds Chigurh, yet his clothing never appears ruined by it.",
           "spoiler": "light",
           "sources": [
             "radcliffe"
@@ -547,7 +547,7 @@
         },
         {
           "pillar": "sound",
-          "text": "A scholar says loud, violent scenes shift to moments of utter silence, which builds suspense.",
+          "text": "Loud, violent scenes shift to moments of utter silence, which builds suspense.",
           "spoiler": "light",
           "sources": [
             "roman"
@@ -563,7 +563,7 @@
       "links": [
         {
           "pillar": "story",
-          "text": "One critic says Chigurh represents an evil like nothing Bell has seen before. Another says evil here is a theological construct, disconnected from human life.",
+          "text": "Chigurh may represent an evil like nothing Bell has seen before. For one critic, though, evil here is a theological construct, disconnected from human life.",
           "spoiler": "light",
           "sources": [
             "baumgarten",
@@ -572,7 +572,7 @@
         },
         {
           "pillar": "acting",
-          "text": "One critic names Bardem’s implacable evil among the captivating performances.",
+          "text": "Bardem’s implacable evil is named among the captivating performances.",
           "spoiler": "light",
           "sources": [
             "baumgarten"
@@ -580,7 +580,7 @@
         },
         {
           "pillar": "staging",
-          "text": "One critic says Bell feels ineffectual against the great evil Chigurh represents. His beige uniform, blending with the desert sands, hints at this.",
+          "text": "Bell feels ineffectual against the great evil Chigurh represents. His beige uniform, blending with the desert sands, may hint at this.",
           "spoiler": "light",
           "sources": [
             "radcliffe"
@@ -588,7 +588,7 @@
         },
         {
           "pillar": "sound",
-          "text": "A scholar says the sound of the wind is unchanging and unceasing, much as the film implies of human violence and evil.",
+          "text": "The sound of the wind is unchanging and unceasing, much as the film implies of human violence and evil.",
           "spoiler": "light",
           "sources": [
             "beadling"
@@ -617,7 +617,7 @@
         },
         {
           "pillar": "acting",
-          "text": "One critic calls Jones the calm axis around which the world changes.",
+          "text": "Jones has been called the calm axis around which the world changes.",
           "spoiler": "light",
           "sources": [
             "johanson"
@@ -625,7 +625,7 @@
         },
         {
           "pillar": "camera",
-          "text": "A scholar says the spinning windmill in the opening calls into question Bell’s claim that crime is radically different today.",
+          "text": "Bell claims that crime is radically different today. The spinning windmill in the opening calls that into question, says one scholar.",
           "spoiler": "light",
           "sources": [
             "beadling"
@@ -633,7 +633,7 @@
         },
         {
           "pillar": "sound",
-          "text": "A scholar calls Bell’s opening narration, on the days when some sheriffs never wore guns, a requiem for the old ways.",
+          "text": "Bell’s opening narration recalls the days when some sheriffs never wore guns. A scholar calls it a requiem for the old ways.",
           "spoiler": "light",
           "sources": [
             "roman"

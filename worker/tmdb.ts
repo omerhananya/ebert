@@ -32,9 +32,19 @@ async function ask(path: string, key: string, get: typeof fetch, query: Record<s
 export const search = async (text: string, key: string, get: typeof fetch): Promise<Found[]> =>
   toFound((await ask('search/movie', key, get, { query: text }))?.results ?? []);
 
+/** The film's own page on Rotten Tomatoes, from Wikidata, since TMDB does not know it. Without an answer the app opens a search. */
+async function tomatoes(id: unknown, get: typeof fetch): Promise<string | null> {
+  if (typeof id !== 'string' || !/^Q\d+$/.test(id)) return null;
+  try {
+    const response = await get(`https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${id}&property=P1258&format=json`, { headers: { 'user-agent': 'film-links/1.0' } });
+    const page = (await response.json() as any).claims?.P1258?.[0]?.mainsnak?.datavalue?.value;
+    return /^m\/[\w-]+$/.test(page) ? page : null;
+  } catch { return null; }
+}
+
 export async function details(film: FilmRef, key: string, get: typeof fetch): Promise<Meta | null> {
   const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
-  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits' });
+  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids' });
   if (!movie) return null;
   return {
     tmdbId: id,
@@ -43,5 +53,7 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
     genres: (movie.genres ?? []).map((g: any) => g.name),
     crew: (movie.credits?.crew ?? []).filter((c: any) => JOBS.includes(c.job)).map((c: any) => ({ name: c.name, job: c.job })),
     cast: (movie.credits?.cast ?? []).slice(0, 3).map((c: any) => c.name), // TMDB lists them in billing order
+    imdb: /^tt\d+$/.test(movie.external_ids?.imdb_id) ? movie.external_ids.imdb_id : null,
+    tomatoes: await tomatoes(movie.external_ids?.wikidata_id, get),
   };
 }

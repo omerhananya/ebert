@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, type Ribbon } from './art.ts';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
+import imdbMark from './assets/imdb.svg?raw';
+import letterboxdMark from './assets/letterboxd.svg?raw';
+import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, tint, today, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
@@ -141,8 +144,18 @@ function Bare({ film, watched }: { film: Film; watched: boolean }) {
   return <Whole film={film} watched={watched} scene={sceneOf(null, useLook(film), meta[film.id]?.genres ?? [])} />;
 }
 
+/** The film's own page on each site, or that site's search when its page is not known. */
+function sites(film: Film, meta: Meta | undefined): [name: string, href: string, mark: string][] {
+  const title = encodeURIComponent(film.title);
+  return [
+    ['Letterboxd', letterboxd(film), letterboxdMark],
+    ['Rotten Tomatoes', `https://www.rottentomatoes.com/${meta?.tomatoes ?? `search?search=${title}`}`, tomatoesMark],
+    ['IMDb', `https://www.imdb.com/${meta?.imdb ? `title/${meta.imdb}/` : `find/?s=tt&q=${title}`}`, imdbMark],
+  ];
+}
+
 function Actions({ film }: { film: Film }) {
-  const { library, packs } = useStore();
+  const { library, meta } = useStore();
   const watched = isWatched(library, film), rating = ratingOf(library, film), listed = listedAs(library, film);
   const seen = viewingsOf(library, film.id), lastSeen = seen[0]?.date ?? film.markedWatched;
   const pinned = library.pinned === film.id;
@@ -157,7 +170,11 @@ function Actions({ film }: { film: Film }) {
       )}
       <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, watched ? null : today())}
         detail={[lastSeen && day(lastSeen), rating !== null && `${rating}/5`].filter(Boolean).join(', ')}>Watched</Toggle>
-      <Outside class="label hot" href={letterboxd(film)}>Open in Letterboxd</Outside>
+      <nav class="sites" aria-label="This film elsewhere">
+        {sites(film, meta[film.id]).map(([name, href, mark]) => (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open in ${name}`} dangerouslySetInnerHTML={{ __html: mark }} />
+        ))}
+      </nav>
     </section>
   );
 }

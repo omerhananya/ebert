@@ -67,6 +67,10 @@ export function checkPack(pack: Pack, slug: string): string[] {
     for (const [where, text, ids] of said) if (names(text, person) || (!shared && ids.includes(s.id) && names(text, last))) problems.push(`${where}: names ${person} in the text; credit critics and scholars only in "sources"`);
   }
 
+  // A page where every line opens with "One critic" reads like a list of reviews.
+  for (const [where, { text }] of [...pillarNotes, ...links])
+    if (/^(One|Two|A|An|Another|Some)( film)? (critic|writer|reviewer|scholar|psychologist)s?\b/.test(text)) problems.push(`${where}: open with what was said, not with who said it`);
+
   const tooLong = (where: string, text: string, most: number) => { if (words(text) > most) problems.push(`${where}: ${words(text)} words, and ${most} is the most`); };
   for (const [where, n] of pillarNotes) tooLong(where, n.text, 50);
   for (const [where, n] of views) tooLong(where, n.text, 32);

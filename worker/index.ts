@@ -42,6 +42,9 @@ const HOUR = 3600;
 /** TMDB's terms allow keeping a copy for up to six months. */
 const POSTER_KEPT = 90 * 24 * HOUR;
 
+/** Raise this when an answer gains or loses a part, and every saved answer is asked for again. */
+const SHAPE = '3';
+
 async function films(request: Request, env: Env, context: Context, cache: Pick<Cache, 'match' | 'put'>, get: typeof fetch): Promise<Response> {
   if (request.method !== 'GET') return refuse(405, 'Only GET works here.');
   const url = new URL(request.url);
@@ -51,7 +54,7 @@ async function films(request: Request, env: Env, context: Context, cache: Pick<C
   if (!poster && (url.pathname !== '/films' || (text || title || id).length > 200 || !(text || title || /^[1-9]\d{0,8}$/.test(id)) || !/^(\d{4})?$/.test(year))) return refuse(404, 'Nothing here.');
 
   // Only what was understood goes into the key, so extra words in a link cannot get past the saved copy.
-  const key = new URL(poster ? url.pathname : `/films?${new URLSearchParams(asked)}`, request.url).href;
+  const key = new URL(poster ? url.pathname : `/films?${new URLSearchParams({ ...asked, shape: SHAPE })}`, request.url).href;
   const saved = await cache.match(key);
   if (saved) return saved;
   const { success } = await env.FILMS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });

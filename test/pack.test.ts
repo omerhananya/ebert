@@ -78,3 +78,4 @@ test('a maker of the film may be named in the text', () => {
   Object.assign(pack.pillars.story.notes[1], { text: `${maker.person} wanted it dark.`, sources: [maker.id, 'admirer'] });
   assert.ok(!checkPack(pack, 'fixture-film').some((p) => p.includes('names')));
 });
+broken('a note that opens with who said it', (p) => { p.pillars.story.notes[0].text = 'One critic finds it moving.'; }, /story, note 1: open with what was said/);

@@ -45,6 +45,8 @@ Shown when no film is chosen for tonight. Up to three films from the watchlist, 
 - **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer; the cinematographer; the composer. A missing one is left out.
 - **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
 - **Name at the top:** it appears once the large title has scrolled away. Touching it goes back to the top.
+- **Stories:** cards. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes.
+- **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Going back:** from a pillar or theme, the film's page is where it was left.
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
 - **Notes:** each says whether it was jotted during the film.
@@ -61,11 +63,15 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Staging:** five layers traced from the light and dark parts of the poster.
 - **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides.
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
+- **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
+- **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
+- **Zoom:** the page only scrolls. Pinch, double tap and sideways stretch are off, and touching a text box does not zoom in.
 - **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
 ## Contacting others
 
 - **Packs:** checked when the app opens, comes back to the front or is pulled down.
+- **Rotten Tomatoes and IMDb:** never contacted. TMDB gives the IMDb page, and Wikidata gives the Rotten Tomatoes page. The Worker asks both and sends Wikidata only the film's number there.
 - **Letterboxd:** the app does not contact it. Films come in only from an export the person chooses.
 - **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode, on the two questions after it, or while typing.

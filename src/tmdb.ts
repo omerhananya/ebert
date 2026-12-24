@@ -10,6 +10,9 @@ export interface Meta {
   crew: { name: string; job: string }[];
   /** The three billed first. Missing on details saved before Ebert asked for it. */
   cast?: string[];
+  /** The film's page on each site, or null when none is known. Missing on older details too. */
+  imdb?: string | null;
+  tomatoes?: string | null;
   /** The day it was asked for. */
   at?: string;
 }
@@ -19,7 +22,8 @@ export interface Found extends FilmRef {
 }
 
 async function get(query: Record<string, string>): Promise<any> {
-  const response = await fetch(`${API}/films?${new URLSearchParams(query)}`);
+  // The app keeps the details itself, so the browser's own copy could only be an older one.
+  const response = await fetch(`${API}/films?${new URLSearchParams(query)}`, { cache: 'no-store' });
   if (!response.ok) throw new Error(`The film details could not be read: ${response.status}`);
   return response.json();
 }
@@ -36,5 +40,5 @@ const MONTHS_KEPT = 5;
 export function isStale(meta: Meta, now = new Date()): boolean {
   const oldest = new Date(now);
   oldest.setMonth(oldest.getMonth() - MONTHS_KEPT);
-  return !meta.at || !meta.genres || !meta.cast || new Date(meta.at) < oldest;
+  return !meta.at || !meta.genres || !meta.cast || meta.tomatoes === undefined || new Date(meta.at) < oldest;
 }
