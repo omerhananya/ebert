@@ -1,4 +1,4 @@
-import { isPale, hills, palette, READ, type Look } from './art.ts';
+import { fadeOf, hills, palette, READ, type Look } from './art.ts';
 import { posterUrl } from './tmdb.ts';
 
 /** Reads a poster's colours and shapes from two small copies of it. */
@@ -30,4 +30,7 @@ export async function readLook(poster: string): Promise<Look> {
   }
   throw new Error('The poster could not be drawn.');
 }
-const look = (poster: string, rows: number[][][], few: number[][][]): Look => ({ read: READ, poster, pale: isPale(rows), colours: palette(rows.flat()), hills: hills(few) });
+function look(poster: string, rows: number[][][], few: number[][][]): Look {
+  const colours = palette(rows.flat());
+  return { read: READ, poster, fade: fadeOf(rows, colours), colours, hills: hills(few) };
+}

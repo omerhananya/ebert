@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { isPale, contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -101,4 +101,15 @@ test('a poster is pale by its lower part, not by a white title at the top or the
   const poster = (light: (row: number) => boolean) => Array.from({ length: 20 }, (_, y) => Array.from({ length: 4 }, () => (light(y) ? [240, 240, 240] : [20, 20, 20])));
   assert.equal(isPale(poster((y) => y >= 8 && y < 17)), true);
   assert.equal(isPale(poster((y) => y < 8 || y >= 17)), false);
+});
+
+test('fade: a pale poster only sinks through a colour it has there', () => {
+  const poster = (top: number[], low: number[]) => Array.from({ length: 30 }, (_, y) => Array.from({ length: 20 }, () => (y < 12 ? top : low)));
+  const hue = (h: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return { r, g, b }; };
+  const white = hue(fadeOf(poster([220, 30, 50], [250, 250, 250]), ['#ed2f4d'])!);
+  assert.ok(Math.max(white.r, white.g, white.b) - Math.min(white.r, white.g, white.b) < 8, 'white paper is dyed by a red title');
+  const sky = hue(fadeOf(poster([220, 30, 50], [170, 210, 235]), ['#ed2f4d'])!);
+  assert.ok(sky.b > sky.r * 1.3, 'a blue sky keeps its blue');
+  assert.equal(fadeOf(poster([20, 20, 20], [235, 205, 170]), ['#df793d']), '#df793d'); // warm paper, warm film
+  assert.equal(fadeOf(poster([250, 250, 250], [20, 20, 20]), ['#ed2f4d']), null);
 });

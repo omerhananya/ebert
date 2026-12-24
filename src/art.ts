@@ -36,16 +36,32 @@ export interface Look {
   colours: string[];
   /** Five layers of hills: how much of each column is brighter than five rising levels. */
   hills: number[][];
-  /** Whether the lower part, which sinks into the page, is light. */
-  pale?: boolean;
+  /** The colour its lower part sinks through, when that part is light. */
+  fade?: string | null;
 }
 
-/** Whether the lower part of a poster is light: its rows from two fifths down to just above the foot, on average. */
-export function isPale(rows: number[][][]): boolean {
-  const part = rows.slice(Math.round(rows.length * 0.4), Math.round(rows.length * 0.85)).flat();
-  return part.reduce((sum, [r, g, b]) => sum + 0.2126 * r + 0.7152 * g + 0.0722 * b, 0) / part.length > PALE;
+/** The part of a poster that sinks into the page: its rows from two fifths down to just above the foot. */
+const sinking = (rows: RGB[][]) => rows.slice(Math.round(rows.length * 0.4), Math.round(rows.length * 0.85)).flat();
+const bright = ([r, g, b]: RGB) => 0.2126 * r + 0.7152 * g + 0.0722 * b; // of 255
+/** Whether that part is light, on average. */
+export function isPale(rows: RGB[][]): boolean {
+  const part = sinking(rows);
+  return part.reduce((sum, p) => sum + bright(p), 0) / part.length > PALE;
 }
-const PALE = 128; // of 255
+const PALE = 128, DARK = 60;
+
+/** The colour a pale poster sinks through: always one that is already there. Straight to black, a light poster would turn grey.
+    It is the film's own colour when the paper has that hue, and otherwise a deeper shade of the paper. None for a poster that is dark there. */
+export function fadeOf(rows: RGB[][], colours: string[]): string | null {
+  if (!isPale(rows)) return null;
+  const bins = new Map<string, RGB[]>();
+  for (const p of sinking(rows)) { const key = p.map((v) => Math.floor(v / 24)).join(), bin = bins.get(key); if (bin) bin.push(p); else bins.set(key, [p]); }
+  const most = [...bins.values()].reduce((a, b) => (b.length > a.length ? b : a)), paper = [0, 1, 2].map((i) => most.reduce((sum, p) => sum + p[i], 0) / most.length);
+  if (bright(paper) < DARK) return null;
+  const [h, s] = toHsv(paper), own = toHsv(rgb(colours[0]))[0], apart = Math.min(Math.abs(h - own), 1 - Math.abs(h - own)) * 360;
+  if (s >= 0.12 && apart <= 30) return colours[0];
+  return hex(fromHsv(h, Math.min(0.6, s * 2.2), 0.74));
+}
 
 /** The three strongest colours in a list of pixels, far enough apart to tell from each other. */
 export function palette(pixels: RGB[]): string[] {

@@ -37,7 +37,7 @@ export function useLook(film: Film | undefined): Look {
 /** The film's own colours, for everything inside the element that gets this style. */
 export function tint(look: Look): CSSProperties {
   const { dim, rest } = split(look.colours);
-  return { '--accent': look.colours[0], '--second': dim === look.colours[0] ? rest[0] : look.colours[1], '--dim': dim } as CSSProperties;
+  return { '--accent': look.colours[0], '--second': dim === look.colours[0] ? rest[0] : look.colours[1], '--dim': dim, '--fade': look.fade ?? look.colours[0] } as CSSProperties;
 }
 /** Lets a poster or a picture run on up behind the phone's clock, or not. See #edge in app.css. */
 export const openTop = (open: boolean) => document.documentElement.classList.toggle('to-the-top', open);

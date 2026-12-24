@@ -74,7 +74,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   return (
     <>
       <Leave film={film} />
-      <div class={look.pale ? 'opening pale' : 'opening'}>
+      <div class={look.fade ? 'opening pale' : 'opening'}>
         <Backdrop film={film} />
         <header>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
