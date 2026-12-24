@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, type Ribbon } from './art.ts';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note, hasNotes } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -6,10 +6,11 @@ import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, tint, today, useLook, useScene } from './parts.tsx';
+import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
+import { wayUp } from './way.ts';
 
 const letterboxd = (film: Film) =>
   film.filmLink ?? film.shortLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null) ??
@@ -71,7 +72,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const words = watched && (notes.find((n) => n.moment === 'after') ?? notes[0]);
   return (
     <>
-      <Pinned title={film.title} />
+      <Leave film={film} />
       <div class="opening">
         <Backdrop film={film} />
         <header>
@@ -119,22 +120,22 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   );
 }
 
-/** The film's name, kept at the top once the large one has gone by. It slides down as that one leaves. */
-function Pinned({ title }: { title: string }) {
-  const bar = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
+/** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
+function Leave({ film }: { film: Film }) {
+  const bar = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
     const follow = () => {
       const large = document.querySelector('.opening h1'), here = bar.current;
       if (!large || !here) return; // on the way to another page
       here.classList.toggle('still', !moving());
-      here.classList.toggle('in', large.getBoundingClientRect().bottom < here.offsetHeight - 50);
+      here.classList.toggle('on', large.getBoundingClientRect().top < here.offsetHeight);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
-  }, [title]);
-  return <button class="pinned" ref={bar} aria-label={`${title}, back to the top`} onClick={() => scrollTo({ top: 0, behavior: moving() ? 'smooth' : 'auto' })}><span>{title}</span></button>;
+  }, [film.id]);
+  return <Top back={wayUp() ? 'Films' : 'Tonight'} film={film} bar={bar} />;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {

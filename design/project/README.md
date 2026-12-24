@@ -30,7 +30,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 ## Pictures
 
 - Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
-- A picture runs behind the top bar, with a shade that keeps the text readable, and fades out at its lower edge. It should never look cut.
+- A pillar's picture runs behind the top bar, with a shade that keeps the text readable, and fades out at its lower edge. It should never look cut.
 - On a pillar page the picture shrinks to a banner as you read and grows back at the top. The title joins it once the large one has gone.
 
 ## Motion
@@ -44,5 +44,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
 - Every target is at least 44px. The two tabs stay in place.
 - Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, and the tab that is not open.
-- The bar at the bottom takes the colour of the film on screen.
+- The bar at the bottom is always `accent-soft`, whatever film is on screen. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one.
+- Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
+- Words slide under the top bar at a clean edge. They are never faded or fogged.
 - Nothing covers a poster. Tonight and every film's page show it across the top, with the text below.

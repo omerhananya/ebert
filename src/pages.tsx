@@ -2,32 +2,48 @@
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, twistOf, type Scene } from './art.ts';
-import { hasNotes, type Film } from './library.ts';
+import { hasNotes, isWatched, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { useStore } from './store.ts';
 
-/** Every page after the weave, in reading order. */
-export function trail(pack: Pack, watched: boolean, notes: boolean): { name: string; page: string }[] {
+type Stop = { name: string; page: string };
+/** Every page of a film, in reading order: its pillars, its themes, then the rest. */
+export function trail(pack: Pack, watched: boolean, notes: boolean): Stop[][] {
   return [
-    ...PILLARS.map((p) => ({ name: pillarName(p), page: p as string })),
-    ...pack.themes.map((t, i) => ({ name: t.name, page: `theme-${i + 1}` })),
-    ...(watched ? [{ name: 'Where they split', page: 'split' }, { name: 'Anecdotes', page: 'stories' }] : []),
-    { name: 'Reading', page: 'reading' },
-    ...(notes ? [{ name: 'Your notes', page: 'notes' }] : []),
+    PILLARS.map((p) => ({ name: pillarName(p), page: p })),
+    pack.themes.map((t, i) => ({ name: t.name, page: `theme-${i + 1}` })),
+    [
+      ...(watched ? [{ name: 'Where they split', page: 'split' }, { name: 'Anecdotes', page: 'stories' }] : []),
+      { name: 'Reading', page: 'reading' },
+      ...(notes ? [{ name: 'Your notes', page: 'notes' }] : []),
+    ],
   ];
 }
+function useTrail(film: Film, pack: Pack, page: string) {
+  const { library } = useStore();
+  const parts = trail(pack, isWatched(library, film), hasNotes(library, film));
+  return { parts, at: Math.max(0, parts.findIndex((part) => part.some((p) => p.page === page))) };
+}
 
-export function Steps({ film, pack, watched, page }: { film: Film; pack: Pack; watched: boolean; page: string }) {
-  const pages = trail(pack, watched, hasNotes(useStore().library, film)), at = pages.findIndex((p) => p.page === page);
-  const before = pages[at - 1], after = pages[at + 1];
+/** The pages beside this one, as beads on a ribbon along the bottom. The one he is on is its name. */
+export function Rail({ film, pack, page }: { film: Film; pack: Pack; page: string }) {
+  const { parts, at } = useTrail(film, pack, page);
   return (
-    <nav class="steps label" aria-label="Pages">
-      {before ? <a href={filmPath(film, before.page)}>Previous: {before.name}</a> : <span />}
-      {after && <a class="hot" href={filmPath(film, after.page)}>Next: {after.name}</a>}
-    </nav>
+    <div class="rail" key={at}>
+      {parts[at].map((p) => (
+        <a key={p.page} href={filmPath(film, p.page)} aria-label={p.name} aria-current={p.page === page ? 'page' : undefined}><span class="stop" /><span class="name">{p.name}</span></a>
+      ))}
+    </div>
   );
+}
+
+/** At the end of a page that is last among those on the rail, the way on to the next part. */
+export function Onward({ film, pack, page }: { film: Film; pack: Pack; page: string }) {
+  const { parts, at } = useTrail(film, pack, page), next = parts[at + 1]?.[0];
+  if (!next || parts[at].at(-1)?.page !== page) return null;
+  return <a class="onward label hot" href={filmPath(film, next.page)}>Next: {next.name}</a>;
 }
 
 export interface PageProps { film: Film; pack: Pack; scene: Scene; watched: boolean }
@@ -43,9 +59,9 @@ function Said({ pack, note }: { pack: Pack; note: PackNote }) {
   );
 }
 
-// The picture at its full height, how much of it stays once it has shrunk, and the line its title becomes. The bar is the row of names over it.
+// The picture at its full height, how much of it stays once it has shrunk, and the line its title becomes. The bar is the way back, over it.
 const FULL = 382, BAR = 62, SMALL = 150, STRIP = 40;
-const PINNED = 54; // where a woven name comes to rest, just under the row of names
+const PINNED = 68; // where a woven name comes to rest, just under the way back
 // Per pillar: how wide the picture is on a 390-pixel screen, how far it is pulled up at first, and once it is small.
 const PLACE: Record<Pillar, [width: number, full: number, small: number]> = {
   story: [241, 0, -125], acting: [360, -88, -206], staging: [436, -268, -318], camera: [416, -138, -245], sound: [390, -118, -234],
@@ -130,7 +146,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
   return (
     <Unfolding title={title} place={PLACE[pillar]} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)}>{(big) => (
       <>
-      <Top back={film.title} to={filmPath(film)} here={pillarName(pillar)} />
+      <Top back={film.title} film={film} here={pillarName(pillar)} />
       <article class="pillar">
         <h1 class="idea" ref={big}>{title}</h1>
         {sound.length > 0 && <p class="caption hot">{new Intl.ListFormat('en-GB').format(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
@@ -138,7 +154,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
         {after && (watched
           ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} /></section>
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
-        <Steps film={film} pack={pack} watched={watched} page={pillar} />
+        <Onward film={film} pack={pack} page={pillar} />
       </article>
       </>
     )}</Unfolding>
@@ -167,7 +183,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
       <Unfolding title={theme.name} place={[390, -104, -120]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)}
         woven={{ name: <span ref={name} data-here>{theme.name}</span>, near: (g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true) }}>{(big) => (
         <>
-          <Top back={film.title} to={filmPath(film)} />
+          <Top back={film.title} film={film} />
           <article class="pillar">
             <div ref={big} />
             <div class="links">
@@ -175,7 +191,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
                 ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>
                 : <div class="said waiting" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="body">Opens after the film.</p></div>)}
             </div>
-            <Steps film={film} pack={pack} watched={watched} page={`theme-${index + 1}`} />
+            <Onward film={film} pack={pack} page={`theme-${index + 1}`} />
           </article>
         </>
       )}</Unfolding>
@@ -187,10 +203,10 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
 export function Plain({ title, film, pack, watched, page, children }: { title: string; film: Film; pack: Pack; watched: boolean; page: string; children: ComponentChildren }) {
   return (
     <div class="plain">
-      <Top back={film.title} to={filmPath(film)} />
+      <Top back={film.title} film={film} />
       <h1 class="display">{title}</h1>
       {children}
-      <Steps film={film} pack={pack} watched={watched} page={page} />
+      <Onward film={film} pack={pack} page={page} />
     </div>
   );
 }

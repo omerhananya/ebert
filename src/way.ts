@@ -1,0 +1,86 @@
+// The way back. It goes up one level, from a page to its film to the tab he came from, however he moved about in between.
+// The browser's own history is kept to those levels, so the phone's swipe back follows them too.
+
+const HOME = 'films';
+const FURTHEST = 'furthest';
+const EDGE = 24; // px
+
+/** The pages over this one, from the top. */
+export function above(to: string): string[] {
+  const [page, id, part] = to.split('/');
+  if (page === 'film') return part ? [HOME, `film/${id}`] : [HOME];
+  return page === 'settings' ? [HOME] : page === 'pictures' ? [HOME, 'settings'] : [];
+}
+const level = (to: string) => above(to).length;
+
+/** How to go somewhere: how many steps back first, and the path once there. Without a step back, `add` puts the page after this one. */
+export function plan(path: string[], to: string): { back: number; add: boolean; path: string[] } {
+  const at = path.findIndex((p) => level(p) >= level(to));
+  return at < 0 ? { back: 0, add: true, path: [...path, to] } : { back: path.length - 1 - at, add: false, path: [...path.slice(0, at), to] };
+}
+
+/** Where back leads from the page at the end of the path. */
+export function up(path: string[]): string {
+  const [last, before] = [path.at(-1)!, path.at(-2)], over = above(last).at(-1) ?? HOME;
+  return before !== undefined && level(before) === level(over) && level(over) === 0 ? before : over;
+}
+
+export const route = () => location.hash.replace(/^#\/?/, '');
+
+let path: string[] = [];
+let next: string[] | null = null; // set while the browser steps back to make room for it
+let tell = () => {};
+
+const put = (how: 'pushState' | 'replaceState', to: string[]) => {
+  path = to;
+  history[how]({ path }, '', `#/${to.at(-1)}`);
+  if (how === 'pushState') sessionStorage.setItem(FURTHEST, String(path.length));
+};
+
+/** Opened straight at a page: the pages over it go in behind it. */
+const settle = () => {
+  const all = [...above(route()), route()];
+  all.forEach((_, i) => put(i ? 'pushState' : 'replaceState', all.slice(0, i + 1)));
+  sessionStorage.setItem(FURTHEST, String(path.length));
+};
+
+export function go(href: string) {
+  const to = href.replace(/^#\/?/, '');
+  if (next || to === path.at(-1)) return;
+  const { back, add, path: then } = plan(path, to);
+  if (back) { next = then; history.go(-back); return; }
+  put(add ? 'pushState' : 'replaceState', then);
+  tell();
+}
+
+export const wayUp = () => up(path);
+
+/** Starts keeping the way. `changed` is called after every move. */
+export function keepWay(changed: () => void) {
+  tell = changed;
+  const kept = () => (history.state as { path?: string[] } | null)?.path;
+  path = kept() ?? [];
+  if (path.at(-1) !== route()) settle();
+  const pop = () => {
+    const then = next;
+    next = null;
+    path = kept() ?? [];
+    if (then) { if (then.at(-1) !== route() || !kept()) put('replaceState', then); } else if (path.at(-1) !== route()) settle();
+    tell();
+  };
+  const click = (e: MouseEvent) => {
+    const link = (e.target as Element).closest?.('a[href^="#/"]');
+    if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    go(link.getAttribute('href')!);
+  };
+  // The iPhone's swipe forward is turned down. The phone offers it only after going back, so the edge is guarded only then.
+  const edge = (e: TouchEvent) => {
+    const ahead = path.length < Number(sessionStorage.getItem(FURTHEST) ?? 0);
+    if (ahead && e.touches.length === 1 && e.touches[0].clientX > innerWidth - EDGE) e.preventDefault();
+  };
+  addEventListener('popstate', pop);
+  document.addEventListener('click', click);
+  if (CSS.supports('-webkit-touch-callout', 'none')) addEventListener('touchstart', edge, { passive: false }); // only iPhone and iPad swipe this way
+  return () => { removeEventListener('popstate', pop); document.removeEventListener('click', click); removeEventListener('touchstart', edge); };
+}
