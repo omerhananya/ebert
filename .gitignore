@@ -7,3 +7,4 @@ public/packs/
 # Personal data never belongs in this repository
 letterboxd-*/
 ebert-backup*.json
+.pack/

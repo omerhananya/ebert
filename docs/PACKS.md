@@ -10,3 +10,9 @@ One film per file: `packs/<slug>.json`, where the slug is the last part of the f
 - Questions go in `content/questions.json`, following `schemas/questions.schema.json`.
 
 Check your work with `npm install`, then `npm run validate`. The same check runs on every pull request.
+
+## Requests
+
+"Request one" on a film's page opens a filled-in issue. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`, and a pull request opens if the pack passes every check. If there are too few sources, it says so on the issue instead. It never merges.
+
+It needs an `ANTHROPIC_API_KEY` secret, and the repository setting that lets Actions open pull requests. Each run may spend up to 10 US dollars. Set the variable `PACK_BUDGET_USD` to change that.
