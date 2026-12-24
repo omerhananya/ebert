@@ -29,17 +29,6 @@
       "access": "first-hand"
     },
     {
-      "id": "anderson-92y",
-      "person": "Paul Thomas Anderson",
-      "role": "filmmaker",
-      "job": "Director",
-      "outlet": "92nd Street Y talk",
-      "year": 2007,
-      "url": "https://www.indiewire.com/features/general/from-the-iw-vaults-paul-thomas-anderson-on-there-will-be-blood-53355/",
-      "access": "second-hand",
-      "quotedBy": "IndieWire"
-    },
-    {
       "id": "elswit-moviemaker",
       "person": "Robert Elswit",
       "role": "filmmaker",
@@ -47,26 +36,6 @@
       "outlet": "MovieMaker",
       "year": 2008,
       "url": "https://www.moviemaker.com/robert-elswit-talks-there-will-be-blood-20080206/",
-      "access": "first-hand"
-    },
-    {
-      "id": "fisk-nyt",
-      "person": "Jack Fisk",
-      "role": "filmmaker",
-      "job": "Production designer",
-      "outlet": "The New York Times, reprinted in Taipei Times",
-      "year": 2008,
-      "url": "https://www.taipeitimes.com/News/feat/archives/2008/01/06/2003396004",
-      "access": "first-hand"
-    },
-    {
-      "id": "greenwood-ct",
-      "person": "Jonny Greenwood",
-      "role": "filmmaker",
-      "job": "Composer",
-      "outlet": "Creative Tourist",
-      "year": 2026,
-      "url": "https://www.creativetourist.com/event/jonny-greenwood-interview/",
       "access": "first-hand"
     },
     {
@@ -158,6 +127,45 @@
       "access": "first-hand"
     },
     {
+      "id": "charity",
+      "person": "Tom Charity",
+      "role": "critic",
+      "outlet": "Cinema Scope",
+      "year": 2008,
+      "url": "https://cinema-scope.com/currency/currency-there-will-be-blood/",
+      "access": "first-hand"
+    },
+    {
+      "id": "cheshire",
+      "person": "Godfrey Cheshire",
+      "role": "critic",
+      "outlet": "Indy Week",
+      "year": 2008,
+      "url": "https://indyweek.com/culture/screen/will-blood-d2/",
+      "access": "first-hand"
+    },
+    {
+      "id": "fisk-nyt",
+      "person": "Jack Fisk",
+      "role": "filmmaker",
+      "job": "Production designer",
+      "outlet": "The New York Times, reprinted in the Taipei Times",
+      "year": 2008,
+      "url": "https://www.taipeitimes.com/News/feat/archives/2008/01/06/2003396004",
+      "access": "second-hand",
+      "quotedBy": "Dennis Lim"
+    },
+    {
+      "id": "shot-count",
+      "person": "Zack Sharf",
+      "role": "critic",
+      "job": "Journalist",
+      "outlet": "IndieWire",
+      "year": 2017,
+      "url": "https://www.indiewire.com/news/general-news/there-will-be-blood-editing-678-shots-cuts-video-1201861014/",
+      "access": "first-hand"
+    },
+    {
       "id": "film-art",
       "person": "David Bordwell and Kristin Thompson",
       "role": "scholar",
@@ -167,272 +175,234 @@
       "access": "first-hand"
     }
   ],
-  "before": [
-    {
-      "text": "Anderson says he described the film to his collaborators as a boxing match between two men, to be handled as horror. He calls such descriptions marching orders that help everyone understand the approach.",
-      "quote": {
-        "text": "attack it like a horror story",
-        "source": "anderson-avclub"
-      },
-      "spoiler": "none",
-      "sources": [
-        "anderson-avclub"
-      ]
-    },
-    {
-      "text": "Anderson wanted completely straightforward, old-fashioned storytelling. While getting ready to make the film he put on John Huston’s The Treasure of the Sierra Madre before sleep every night for a week, hoping it would soak in.",
-      "quote": {
-        "text": "It's harder than anything else to be completely straightforward.",
-        "source": "anderson-dga"
-      },
-      "spoiler": "none",
-      "sources": [
-        "anderson-dga"
-      ]
-    },
-    {
-      "text": "Elswit says they did not try to imitate the pictures of the period. For seven or eight transitional shots, though, they used an uncoated lens from a 1910 Pathé camera, for a vintage look with lower contrast.",
-      "spoiler": "none",
-      "sources": [
-        "elswit-moviemaker"
-      ]
-    },
-    {
-      "text": "Fisk built the wooden derrick from a 1916 blueprint, with minor changes. For the ranch house he gave about five carpenters no plans and told them not to bring levels, figuring that is how it would have been done then.",
-      "quote": {
-        "text": "the rig that we built was strong enough, we could have actually drilled",
-        "source": "fisk-nyt"
-      },
-      "spoiler": "none",
-      "sources": [
-        "fisk-nyt"
-      ]
-    },
-    {
-      "text": "Greenwood explains why the score uses the ondes Martenot, an early electronic instrument: the story runs to 1927, close to when the instrument was invented.",
-      "quote": {
-        "text": "a hint of modernity in the score",
-        "source": "greenwood-ct"
-      },
-      "spoiler": "light",
-      "sources": [
-        "greenwood-ct"
-      ]
-    },
-    {
-      "text": "Day-Lewis says he based the voice on no one in particular. He listened to dust bowl recordings, and to some of John Huston, whose delivery had come into his mind. No recordings survive from the period itself, he says, which left him a great deal of freedom.",
-      "spoiler": "none",
-      "sources": [
-        "daylewis-london"
-      ]
-    },
-    {
-      "text": "Stevens, an admirer, calls it a saga of frontier capitalism and says it demands patience, close attention and a tolerance for ambiguity.",
-      "quote": {
-        "text": "looks and, especially, sounds like no movie you’ve seen before",
-        "source": "stevens"
-      },
-      "spoiler": "none",
-      "sources": [
-        "stevens"
-      ]
-    },
-    {
-      "text": "Zacharek, a dissenter who had admired Anderson’s earlier films, calls it an austere folly whose scale almost hides its blankness.",
-      "quote": {
-        "text": "strives for boldness, instead of just being bold",
-        "source": "zacharek"
-      },
-      "spoiler": "none",
-      "sources": [
-        "zacharek"
-      ]
-    }
-  ],
-  "during": [
-    {
-      "trigger": "The opening stretch, before anyone speaks",
-      "notice": "What you learn about this man from what he does, without a word said.",
-      "lens": "performance",
-      "spoiler": "none",
-      "sources": [
-        "daylewis-london"
-      ]
-    },
-    {
-      "trigger": "Whenever the score comes in",
-      "notice": "How close the score comes to the line between music and noise.",
-      "lens": "sound",
-      "spoiler": "none",
-      "sources": [
-        "orr"
-      ]
-    },
-    {
-      "trigger": "Any conversation played out in one long take",
-      "notice": "Faces and hands, and who turns toward the camera or away from it.",
-      "lens": "staging",
-      "spoiler": "none",
-      "sources": [
-        "bordwell"
-      ]
-    },
-    {
-      "trigger": "Any room at night",
-      "notice": "The warmth of the light, made to look as if it comes from oil lanterns and candles.",
-      "lens": "light",
-      "spoiler": "none",
-      "sources": [
-        "elswit-moviemaker"
-      ]
-    },
-    {
-      "trigger": "Whenever the camera holds still for a long time",
-      "notice": "Where your eyes go. You may feel free to look anywhere, while the director and actors quietly steer you.",
-      "lens": "camera",
-      "spoiler": "none",
-      "sources": [
-        "smith"
-      ]
-    },
-    {
-      "trigger": "A cut in a slow, quiet scene",
-      "notice": "What the cut now shows you, or whose view you have moved to.",
-      "lens": "editing",
-      "spoiler": "none",
-      "sources": [
-        "tichenor-panel"
-      ]
-    },
-    {
-      "trigger": "Any view of the town’s main street",
-      "notice": "The row of storefronts. Edward Hopper’s painting Early Sunday Morning was an inspiration, and Fisk admires how Hopper simplifies an image.",
-      "lens": "design",
-      "spoiler": "none",
-      "sources": [
-        "fisk-nyt"
-      ]
-    },
-    {
-      "trigger": "Whenever the boy is in the scene",
-      "notice": "How the same events look from his point of view.",
-      "lens": "editing",
-      "spoiler": "none",
-      "sources": [
-        "tichenor-panel"
-      ]
-    },
-    {
-      "trigger": "Whenever Day-Lewis walks or stands",
-      "notice": "His locked elbows and stiff walk, and what they say about the man’s past.",
-      "lens": "performance",
-      "spoiler": "none",
-      "sources": [
-        "zacharek"
-      ]
-    }
-  ],
-  "after": [
-    {
-      "question": "Does the ending work?",
+  "pillars": {
+    "story": {
+      "title": "A silver miner becomes an oilman.",
       "notes": [
         {
-          "text": "Stevens calls the bowling alley scene the director’s one misstep, so broad and over the top that it changes the kind of drama she had been watching. It still bothered her on a second viewing, though a friend made a passionate case for it.",
-          "spoiler": "full",
+          "text": "It begins in 1898, with Daniel Plainview mining for silver. By 1911 he is an oilman, going from town to town and buying up land.",
+          "spoiler": "light",
           "sources": [
-            "stevens"
-          ]
-        },
-        {
-          "text": "Orr thinks the film is extraordinary until its last act, where the story rushes, skips crucial developments and lets a masterful performance turn into caricature.",
-          "quote": {
-            "text": "he hasn’t figured out how to end a film",
-            "source": "orr"
-          },
-          "spoiler": "full",
-          "sources": [
+            "charity",
             "orr"
           ]
         },
         {
-          "text": "Zacharek finds the ending overplayed and close to screwball, and says it is dwarfed by a quiet earlier exchange between Plainview and H.W. about Mary.",
-          "spoiler": "full",
+          "text": "Anderson used only the first couple of hundred pages of Upton Sinclair’s novel Oil!, and says the film is really unfaithful to it. He also learned about the real oil barons behind the book, Edward Doheny and Harry Sinclair.",
+          "spoiler": "none",
           "sources": [
+            "anderson-avclub"
+          ]
+        },
+        {
+          "text": "In the small town of Little Boston, Plainview meets a young preacher, Eli Sunday. Orr calls Eli the God to his Mammon. Stevens thinks the two men are not all that different.",
+          "spoiler": "light",
+          "sources": [
+            "orr",
+            "stevens"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The ending divides people. Orr says the film runs aground in its final act, and Zacharek calls the ending overplayed. Day-Lewis believes you see the seeds of the man at the end in the man at the beginning.",
+        "spoiler": "full",
+        "sources": [
+          "orr",
+          "zacharek",
+          "daylewis-newyork"
+        ]
+      }
+    },
+    "acting": {
+      "title": "A voice that brings John Huston to mind.",
+      "notes": [
+        {
+          "text": "Day-Lewis sent Anderson the voice on little Dictaphone recordings. Anderson’s first impression was “This is insane!” Day-Lewis says he based it on no one in particular, though he did listen to recordings of Huston.",
+          "quote": {
+            "text": "This is insane!",
+            "source": "anderson-avclub"
+          },
+          "spoiler": "none",
+          "sources": [
+            "anderson-avclub",
+            "daylewis-london"
+          ]
+        },
+        {
+          "text": "Cheshire calls the voice a shameless impersonation of Huston, and Zacharek hears tortured line readings. Charity asks if it is meant to echo Huston, and finds it “deep, honeyed, and mellifluous”.",
+          "quote": {
+            "text": "deep, honeyed, and mellifluous",
+            "source": "charity"
+          },
+          "spoiler": "none",
+          "sources": [
+            "charity",
+            "cheshire",
             "zacharek"
           ]
         },
         {
-          "text": "Day-Lewis believes the seeds of the man at the end can be seen in the man at the beginning.",
-          "spoiler": "full",
+          "text": "Zacharek thinks his body language says more than his lines do: elbows locked at an awkward angle and a stiff walk, left by old mining injuries.",
+          "spoiler": "light",
           "sources": [
-            "daylewis-newyork"
-          ]
-        },
-        {
-          "text": "Asked about the laughs Day-Lewis gets, especially at the end, Anderson says he was not expecting them but was hoping for them, and that he found it nerve-wracking.",
-          "spoiler": "full",
-          "sources": [
-            "anderson-avclub"
+            "zacharek"
           ]
         }
-      ]
+      ],
+      "after": {
+        "text": "Paul Dano’s preacher splits them. Stevens follows him from piety to hypocrisy to menace, in little more than a whisper. Zacharek says he is allowed to overact, and that it drains power from the film.",
+        "spoiler": "full",
+        "sources": [
+          "stevens",
+          "zacharek"
+        ]
+      }
     },
-    {
-      "question": "Is it about America, or about one man?",
+    "staging": {
+      "title": "A whole town, built in an empty desert.",
       "notes": [
         {
-          "text": "Noah found the first half thrilling, and most admires how carefully the film lays out the oil business. When Plainview confesses that he hates most people, Noah says, the subject stops being money and power in America and becomes one man’s madness and cruelty.",
-          "spoiler": "full",
+          "text": "They filmed around Marfa, Texas, as a stand-in for California. From one hill you could look all the way round and not see a building, a road or a power line, so they could shoot in any direction.",
+          "spoiler": "none",
           "sources": [
-            "noah"
+            "elswit-moviemaker",
+            "zacharek"
           ]
         },
         {
-          "text": "Orr reads the opening scenes, where one man lives and another dies, as a stark parable of American capitalism.",
-          "spoiler": "full",
-          "sources": [
-            "orr"
-          ]
-        },
-        {
-          "text": "Stevens says the rivalry could be read as capital against spirit, except that Eli and Plainview are not so different. She finds their one-upmanship too funny, and too rooted in character, to be only allegory.",
-          "spoiler": "full",
-          "sources": [
-            "stevens"
-          ]
-        },
-        {
-          "text": "Anderson says they were careful about drawing parallels with the present, and treated it as a horror film and a boxing match first. Once you get under the skin of these men, he says, that stuff ideally falls away.",
-          "spoiler": "full",
-          "sources": [
-            "anderson-avclub"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "What is H.W. to Plainview?",
-      "notes": [
-        {
-          "text": "Day-Lewis sees a real connection between them, not pure exploitation. Plainview treats the boy responsibly as a business partner, he says, but has no understanding of what a parent’s responsibilities are.",
+          "text": "Fisk worked from a 1916 blueprint for the derrick, and says it was strong enough that “we could have actually drilled”. He had no plans for the ranch house, and told his carpenters not to bring levels.",
           "quote": {
-            "text": "He doesn’t know how to be a father to him.",
-            "source": "daylewis-newyork"
+            "text": "we could have actually drilled",
+            "source": "fisk-nyt"
           },
+          "spoiler": "none",
+          "sources": [
+            "fisk-nyt"
+          ]
+        },
+        {
+          "text": "Plainview’s office stands at one end of town and Eli’s church at the other. Charity sees them as the town’s twin pillars, business and religion.",
+          "spoiler": "light",
+          "sources": [
+            "charity"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Stevens says two mirrored scenes of humiliation anchor the story: Plainview’s in the church, and Eli’s in the bowling alley.",
+        "spoiler": "full",
+        "sources": [
+          "stevens"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Long scenes with few cuts.",
+      "notes": [
+        {
+          "text": "Tichenor, the editor, says he and Anderson approached it like a horror film, trying to build tension “without a lot of cuts”. Sharf counts 678 shots, which makes the average about 13 seconds long.",
+          "quote": {
+            "text": "without a lot of cuts",
+            "source": "tichenor-panel"
+          },
+          "spoiler": "none",
+          "sources": [
+            "tichenor-panel",
+            "shot-count"
+          ]
+        },
+        {
+          "text": "One conversation over a map is a single shot of four people at a table. Bordwell shows how a raised hand becomes its climax. Smith recorded where viewers looked, and at that moment every gaze was on Daniel.",
+          "spoiler": "light",
+          "sources": [
+            "bordwell",
+            "smith"
+          ]
+        },
+        {
+          "text": "Tichenor kept asking Anderson for more shots of the boy, H.W., so that we could watch the same events from his point of view.",
+          "spoiler": "none",
+          "sources": [
+            "tichenor-panel"
+          ]
+        }
+      ]
+    },
+    "sound": {
+      "title": "A score close to noise.",
+      "notes": [
+        {
+          "text": "The film opens with a long stretch without dialogue, under a rising score by Jonny Greenwood of Radiohead. Stevens hears an orchestra tuning up in hell, and Charity a string section under duress.",
+          "spoiler": "none",
+          "sources": [
+            "stevens",
+            "charity"
+          ]
+        },
+        {
+          "text": "Orr hears a plague of locusts in it, and Zacharek a field of anxious cicadas. Orr says the score often tiptoes up to the line between music and noise.",
+          "spoiler": "none",
+          "sources": [
+            "orr",
+            "zacharek"
+          ]
+        },
+        {
+          "text": "Anderson says Greenwood’s pieces puzzled him when they first came in, and that it takes a day or two to see what another person was thinking. Zacharek thinks he uses the score intelligently in some places and rashly in others.",
+          "spoiler": "none",
+          "sources": [
+            "anderson-avclub",
+            "zacharek"
+          ]
+        }
+      ],
+      "after": {
+        "text": "After the explosion the sound drops out. Tichenor says it brings us back to H.W.’s point of view. Charity says the wordless opening prefigures the boy’s deafness.",
+        "spoiler": "full",
+        "sources": [
+          "tichenor-panel",
+          "charity"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Family",
+      "words": [
+        "family man",
+        "h.w."
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Orr calls the adoption equal parts compassion and calculation. Day-Lewis sees a real connection, not pure exploitation.",
           "spoiler": "full",
           "sources": [
+            "orr",
             "daylewis-newyork"
           ]
         },
         {
-          "text": "Orr calls the adoption equal parts compassion and calculation.",
-          "spoiler": "full",
+          "pillar": "acting",
+          "text": "He sells himself to each town as a family man.",
+          "spoiler": "light",
           "sources": [
-            "orr"
+            "orr",
+            "charity"
           ]
         },
         {
-          "text": "Tichenor found Plainview so off-putting that drawing empathy from the story was a challenge, so he kept asking Anderson for more shots of H.W. Dropping the sound after the explosion makes the boy’s deafness clear and returns us to his point of view.",
+          "pillar": "camera",
+          "text": "The editor kept asking for more shots of H.W., to watch events from his point of view.",
+          "spoiler": "none",
+          "sources": [
+            "tichenor-panel"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "The sound drops out, and we are back with the boy.",
           "spoiler": "full",
           "sources": [
             "tichenor-panel"
@@ -441,25 +411,42 @@
       ]
     },
     {
-      "question": "Is Day-Lewis’s performance too much?",
-      "notes": [
+      "name": "Capitalism",
+      "words": [
+        "capital",
+        "money",
+        "industrial"
+      ],
+      "links": [
         {
-          "text": "Zacharek says his greatness gets in the way here. She hears him channelling John Huston in tortured, oddball line readings, and finds that his body tells more about the character than his lines do.",
+          "pillar": "story",
+          "text": "Orr calls it a pitiless parable of American capitalism. Noah says it stops being about money and power, and turns to Plainview’s madness and cruelty.",
           "spoiler": "full",
           "sources": [
-            "zacharek"
+            "orr",
+            "noah"
           ]
         },
         {
-          "text": "Stevens calls Day-Lewis beyond praise, and says he inhabits the part with as much authority as if he had written the script.",
-          "spoiler": "full",
+          "pillar": "acting",
+          "text": "He presents himself as upright and prosperous: well dressed, well spoken and polite.",
+          "spoiler": "light",
           "sources": [
-            "stevens"
+            "charity"
           ]
         },
         {
-          "text": "Orr calls the figure he builds both iconic and entirely original, with the voice of a brute who has cultivated himself.",
-          "spoiler": "full",
+          "pillar": "staging",
+          "text": "His office stands at one end of town, among the first permanent buildings there.",
+          "spoiler": "light",
+          "sources": [
+            "charity"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "With no dialogue and a score like locusts, the opening gives us one winner and one loser.",
+          "spoiler": "light",
           "sources": [
             "orr"
           ]
@@ -467,67 +454,234 @@
       ]
     },
     {
-      "question": "How does the map scene hold us without a cut?",
-      "notes": [
+      "name": "Faith",
+      "words": [
+        "faith",
+        "spirit",
+        "church"
+      ],
+      "links": [
         {
-          "text": "Bordwell shows how the actors’ positions, turns and glances steer attention around the table in a single shot, up to the moment Daniel raises his hand in the centre of the frame.",
-          "quote": {
-            "text": "It takes confidence to make a raised hand the climax of a scene",
-            "source": "bordwell"
-          },
-          "spoiler": "full",
+          "pillar": "story",
+          "text": "Stevens says the rivalry could be read as capital against spirit, but finds the men not all that different. Zacharek calls them equally megalomaniacal.",
+          "spoiler": "light",
           "sources": [
-            "bordwell"
+            "stevens",
+            "zacharek"
           ]
         },
         {
-          "text": "Smith tracked the eyes of 11 viewers during the scene. They mostly watched faces, and the raised hand drew every gaze, as Bordwell had predicted. Most viewers missed Fletcher’s small glance at Daniel.",
-          "quote": {
-            "text": "the illusion of volition",
-            "source": "smith"
-          },
+          "pillar": "acting",
+          "text": "Dano’s preacher moves from piety to hypocrisy to menace.",
           "spoiler": "full",
           "sources": [
-            "smith"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "How was the derrick fire filmed?",
-      "notes": [
-        {
-          "text": "The plan was to shoot the fire in stages, turning off the gas in between. Fisk says that once the derrick was lit it kept burning, so they had to shoot in real time until it collapsed.",
-          "spoiler": "full",
-          "sources": [
-            "fisk-nyt"
+            "stevens"
           ]
         },
         {
-          "text": "Day-Lewis says there was only one derrick and no second chance, so the burning kept being put off. They also did not want to lose it.",
-          "spoiler": "full",
+          "pillar": "staging",
+          "text": "Eli’s church stands at the other end of town from the office. Charity pairs the two as religion and business.",
+          "spoiler": "light",
           "sources": [
-            "daylewis-london"
+            "charity"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Eli’s preaching plays out in one bravura take.",
+          "spoiler": "light",
+          "sources": [
+            "charity"
           ]
         }
       ]
     }
   ],
-  "reading": [
+  "during": [
     {
-      "title": "Rediscovering Treasure",
-      "author": "Rob Feld",
-      "outlet": "DGA Quarterly",
-      "year": 2007,
-      "kind": "interview",
-      "minutes": 11,
-      "spoiler": "light",
-      "url": "https://www.dga.org/craft/dgaq/issues/0703-fall-2007/screening-room-pt-anderson",
-      "covers": "Anderson watches The Treasure of the Sierra Madre and talks through it. Gives away that film’s ending.",
+      "trigger": "The opening stretch, before anyone speaks",
+      "notice": "How much the pictures tell you with no dialogue, and the score as almost the only sound.",
+      "pillar": "sound",
+      "spoiler": "none",
       "sources": [
-        "anderson-dga"
+        "elswit-moviemaker",
+        "stevens"
       ]
     },
+    {
+      "trigger": "Whenever the score comes in",
+      "notice": "How close it comes to the line between music and noise.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "orr"
+      ]
+    },
+    {
+      "trigger": "Any conversation played out in one long take",
+      "notice": "Faces and hands, and who turns toward the camera or away from it.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "bordwell",
+        "smith"
+      ]
+    },
+    {
+      "trigger": "Whenever the boy is in the scene",
+      "notice": "How the same events look from his point of view.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "tichenor-panel"
+      ]
+    },
+    {
+      "trigger": "Whenever Day-Lewis walks or stands",
+      "notice": "His locked elbows and stiff walk, and what they say about the man’s past.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "zacharek"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is it a masterpiece?",
+      "views": [
+        {
+          "text": "Stevens thinks it by far a greater film than No Country for Old Men.",
+          "quote": {
+            "text": "struck black gold",
+            "source": "stevens"
+          },
+          "spoiler": "full",
+          "sources": [
+            "stevens"
+          ]
+        },
+        {
+          "text": "Orr calls it extraordinary, but says it runs aground in its final act.",
+          "quote": {
+            "text": "flawed",
+            "source": "orr"
+          },
+          "spoiler": "full",
+          "sources": [
+            "orr"
+          ]
+        },
+        {
+          "text": "Noah finds the first half thrilling, and says it then loses its clarity.",
+          "quote": {
+            "text": "halfterpiece",
+            "source": "noah"
+          },
+          "spoiler": "full",
+          "sources": [
+            "noah"
+          ]
+        },
+        {
+          "text": "Zacharek says its scale almost hides how blank it is.",
+          "quote": {
+            "text": "an austere folly",
+            "source": "zacharek"
+          },
+          "spoiler": "full",
+          "sources": [
+            "zacharek"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Is Day-Lewis great in it?",
+      "views": [
+        {
+          "text": "Stevens puts him beyond praise.",
+          "spoiler": "full",
+          "sources": [
+            "stevens"
+          ]
+        },
+        {
+          "text": "Orr calls him a marvel, but says the performance turns into caricature at the end.",
+          "spoiler": "full",
+          "sources": [
+            "orr"
+          ]
+        },
+        {
+          "text": "Zacharek calls him a great actor, and says his greatness is an impediment here.",
+          "spoiler": "full",
+          "sources": [
+            "zacharek"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "The oil was food colouring and a thickener. Fisk says the same thickener goes into a McFlurry.",
+      "spoiler": "none",
+      "sources": [
+        "fisk-nyt"
+      ]
+    },
+    {
+      "text": "The mother of the boy who plays H.W. wanted to check on the people who would be looking after him, so she got hold of Gangs of New York. She was appalled. Somebody sent her The Age of Innocence.",
+      "spoiler": "none",
+      "sources": [
+        "daylewis-newyork"
+      ]
+    },
+    {
+      "text": "Fisk rebuilt the bowling alley from a 1920s equipment catalogue. It is in the mansion built by Edward Doheny, the oil tycoon who partly inspired Plainview.",
+      "spoiler": "full",
+      "sources": [
+        "fisk-nyt"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.39,
+      "url": "https://www.wikidata.org/wiki/Q244315"
+    },
+    "shotSeconds": {
+      "value": 13.3,
+      "sources": [
+        "shot-count"
+      ]
+    },
+    "sound": [
+      {
+        "word": "buzz",
+        "sources": [
+          "orr",
+          "zacharek"
+        ]
+      },
+      {
+        "word": "clash",
+        "sources": [
+          "stevens",
+          "charity"
+        ]
+      },
+      {
+        "word": "build",
+        "sources": [
+          "stevens",
+          "charity"
+        ]
+      }
+    ]
+  },
+  "reading": [
     {
       "title": "Robert Elswit: Blood, Sweat and Oscar",
       "author": "Bob Fisher",
@@ -540,48 +694,6 @@
       "covers": "The cinematographer on locations, lenses and lighting.",
       "sources": [
         "elswit-moviemaker"
-      ]
-    },
-    {
-      "title": "If you need a past, he’s the guy to ask",
-      "author": "Dennis Lim",
-      "outlet": "The New York Times, reprinted in Taipei Times",
-      "year": 2008,
-      "kind": "interview",
-      "minutes": 7,
-      "spoiler": "full",
-      "url": "https://www.taipeitimes.com/News/feat/archives/2008/01/06/2003396004",
-      "covers": "A profile of production designer Jack Fisk, and how the town and derrick were built.",
-      "sources": [
-        "fisk-nyt"
-      ]
-    },
-    {
-      "title": "Daniel Day-Lewis interview",
-      "author": "Rob Carnevale",
-      "outlet": "Rob Carnevale",
-      "year": 2008,
-      "kind": "interview",
-      "minutes": 11,
-      "spoiler": "full",
-      "url": "https://sites.google.com/view/robcarnevale/there-will-be-blood-daniel-day-lewis-interview",
-      "covers": "Day-Lewis on the script, the voice, the derrick and his co-stars.",
-      "sources": [
-        "daylewis-london"
-      ]
-    },
-    {
-      "title": "Daniel Day-Lewis on There Will Be Blood",
-      "author": "Cole Smithey",
-      "outlet": "Cole Smithey",
-      "year": 2007,
-      "kind": "interview",
-      "minutes": 7,
-      "spoiler": "full",
-      "url": "https://www.colesmithey.com/daniel-day-lewis-on-there-will-be-blood/",
-      "covers": "Day-Lewis on Plainview’s character, the boy who plays H.W., and shooting the hardest scenes.",
-      "sources": [
-        "daylewis-newyork"
       ]
     },
     {
@@ -613,34 +725,6 @@
       ]
     },
     {
-      "title": "Watching you watch There Will Be Blood",
-      "author": "Tim Smith",
-      "outlet": "Observations on Film Art",
-      "year": 2011,
-      "kind": "essay",
-      "minutes": 19,
-      "spoiler": "light",
-      "url": "https://www.davidbordwell.net/blog/2011/02/14/watching-you-watch-there-will-be-blood/",
-      "covers": "An eye-tracking study that tests Bordwell’s reading of the map scene.",
-      "sources": [
-        "smith"
-      ]
-    },
-    {
-      "title": "Wes Anderson and Paul Thomas Anderson’s Editor Reveals Secrets from the Cutting Room",
-      "author": "Justin Morrow",
-      "outlet": "No Film School",
-      "year": 2017,
-      "kind": "talk",
-      "minutes": 7,
-      "spoiler": "full",
-      "url": "https://nofilmschool.com/2017/06/dylan-tichenor-editor-there-will-be-blood-magnolia",
-      "covers": "A report of a talk by editor Dylan Tichenor, covering several films.",
-      "sources": [
-        "tichenor-panel"
-      ]
-    },
-    {
       "title": "There Will Be Blood is a masterpiece",
       "author": "Dana Stevens",
       "outlet": "Slate",
@@ -667,20 +751,6 @@
       "sources": [
         "zacharek"
       ]
-    },
-    {
-      "title": "What’s Wrong With There Will Be Blood",
-      "author": "Timothy Noah",
-      "outlet": "Slate",
-      "year": 2008,
-      "kind": "essay",
-      "minutes": 5,
-      "spoiler": "full",
-      "url": "https://www.slate.com/articles/news_and_politics/chatterbox/2008/01/whats_wrong_with_there_will_be_blood.html",
-      "covers": "A political columnist on what was left out of Sinclair’s novel.",
-      "sources": [
-        "noah"
-      ]
     }
   ],
   "drewOn": [
@@ -690,26 +760,12 @@
       "sources": [
         "anderson-dga"
       ]
-    },
-    {
-      "title": "Giant",
-      "year": 1956,
-      "sources": [
-        "anderson-92y"
-      ]
     }
   ],
   "terms": [
     {
       "term": "Long take",
       "definition": "A shot that continues for an unusually long time before the next one.",
-      "sources": [
-        "film-art"
-      ]
-    },
-    {
-      "term": "Point-of-view shot",
-      "definition": "A shot taken from about where a character’s eyes would be, showing what that character would see.",
       "sources": [
         "film-art"
       ]
@@ -733,10 +789,6 @@
       "why": "Found only as Tom Charity’s passing paraphrase, with no original located, so Dracula is not listed as an influence."
     },
     {
-      "what": "Read in full but not used: Tom Charity (Cinema Scope), Godfrey Cheshire (Indy Week), Robert Elswit (Below the Line), Jonny Greenwood (Fresh Air)",
-      "why": "Cut to stay within 15 sources on the film. Cheshire is a second strong dissent."
-    },
-    {
       "what": "Greenwood’s ondes Martenot described by conductor Hugh Brunt",
       "why": "Useful, but he did not work on the film and is not a critic or scholar."
     },
@@ -747,6 +799,10 @@
     {
       "what": "Encyclopedia, trivia and aggregator pages",
       "why": "Not named, first-hand sources."
+    },
+    {
+      "what": "Robert Elswit (Below the Line) and Jonny Greenwood (Fresh Air), read in full",
+      "why": "What they say is already covered."
     }
   ]
 }

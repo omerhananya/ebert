@@ -25,8 +25,9 @@ if (failed) process.exit(1);
 
 if (!process.argv.includes('--check')) {
   if (process.argv.includes('--fixture')) packs.push({ slug: 'fixture-film', pack: read('test/fixtures/fixture-film.json') });
-  const out = new URL('public/packs/', root);
-  rmSync(out, { recursive: true, force: true });
+  // The number goes up when the format changes, so an app that has not updated yet never reads a pack it cannot show.
+  const out = new URL('public/packs/2/', root);
+  rmSync(new URL('public/packs/', root), { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   const index = packs.map(({ slug, pack }) => {
     const { leftOut, ...shown } = pack; // for the pull request, not the app

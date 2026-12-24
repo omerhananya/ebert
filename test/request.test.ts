@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { parts } from '../scripts/check-pack.ts';
 import { checkSources } from '../scripts/check-sources.ts';
 import { readRequest, sameFilm, writeRequest } from '../src/request.ts';
+import type { Pack } from '../src/pack.ts';
 import { toText } from '../scripts/read-source.ts';
 
 const body = (film: string, link: string, tmdb = '_No response_') => `### Film\r\n\r\n${film}\r\n\r\n### Letterboxd link\r\n\r\n${link}\r\n\r\n### TMDB id\r\n\r\n${tmdb}\r\n\r\n### Requested by\r\n\r\n_No response_`;
@@ -37,12 +39,17 @@ test('sources: page text keeps words and drops scripts', () => {
   assert.equal(toText('<title>A</title><script>x()</script><p>It&#8217;s  <em>one</em> line &amp; more</p>'), 'A\nIt’s one line & more');
 });
 
-test('sources: every source must have been opened and every quote must match', () => {
-  const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
-  const quotes = [...pack.before, ...pack.after.flatMap((g: any) => g.notes)].flatMap((n: any) => (n.quote ? [n.quote.text] : []));
-  assert.ok(quotes.length);
-  const text = `${'word '.repeat(100)} ${quotes.join(' ').toUpperCase()}`;
-  assert.deepEqual(checkSources(pack, () => text), []);
-  assert.equal(checkSources(pack, () => 'word '.repeat(100)).length, quotes.length);
-  assert.equal(checkSources(pack, () => null).length, pack.sources.length + quotes.length);
+test('sources: every claim must rest on a passage in the text it cites', () => {
+  const pack: Pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
+  const text = `${'word '.repeat(100)} FIXTURE a short fixture quote, near-silent`;
+  const evidence = Object.fromEntries(parts(pack).cited.map(([where, ids]) => [where, Object.fromEntries(ids.map((id) => [id, 'fixture  a short FIXTURE quote, near-silent']))]));
+  assert.deepEqual(checkSources(pack, evidence, () => text), []);
+  assert.ok(checkSources(pack, {}, () => text).some((p) => p.startsWith('story, note 1: no passage')));
+  const invented = { ...evidence, 'story, note 1': { ...evidence['story, note 1'], admirer: ['a short fixture quote', 'words nobody ever wrote'] } };
+  assert.deepEqual(checkSources(pack, invented, () => text), ['story, note 1: “words nobody ever wrote” is not in the text of "admirer"']);
+  const silent = checkSources(pack, evidence, () => 'word '.repeat(100));
+  for (const expected of [/"a short fixture quote" is not in the text/, /theme "Fixture theme 1": none of its words/]) assert.match(silent.join('\n'), expected);
+  const vague = { ...evidence, 'facts, quiet': { admirer: 'a short fixture quote', dissenter: 'fixture a short fixture quote, near-silent' } };
+  assert.deepEqual(checkSources(pack, vague, () => text), ['sound "quiet": none of its words are in the passage from "admirer"']);
+  assert.equal(checkSources(pack, evidence, () => null).filter((p) => p.startsWith('sources:')).length, pack.sources.length);
 });

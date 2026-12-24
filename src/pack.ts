@@ -1,3 +1,15 @@
+export const PILLARS = ['story', 'acting', 'staging', 'camera', 'sound'] as const;
+export type Pillar = (typeof PILLARS)[number];
+export const pillarName = (pillar: Pillar) => pillar[0].toUpperCase() + pillar.slice(1);
+
+/** How people describe a film's music, sorted by the movement each kind of word gives the Sound picture. */
+export const SOUND_WORDS = {
+  buzz: ['buzz', 'locust', 'cicada', 'swarm', 'insect', 'drone', 'droning', 'hum ', 'humming'],
+  clash: ['discordant', 'dissonant', 'dissonance', 'atonal', 'jarring'],
+  build: ['crescendo', 'swell', 'mounting', 'builds'],
+  quiet: ['silence', 'silent', 'near-silent', 'sparse', 'featureless'],
+};
+
 export type Spoiler = 'none' | 'light' | 'full';
 
 export interface Source {
@@ -20,7 +32,7 @@ export interface PackNote {
 export interface Cue {
   trigger: string;
   notice: string;
-  lens: string;
+  pillar: Pillar;
   spoiler: Spoiler;
   sources: string[];
   timestamp?: { at: string; source: string };
@@ -41,9 +53,17 @@ export interface Reading {
 export interface Pack {
   film: { title: string; year: number; director: string; runtime: number; letterboxd: string; tmdbId: number };
   sources: Source[];
-  before: PackNote[];
+  pillars: Record<Pillar, { title: string; notes: PackNote[]; after?: PackNote }>;
+  themes: { name: string; words: string[]; links: { pillar: Pillar; text: string; spoiler: Spoiler; sources: string[] }[] }[];
   during: Cue[];
-  after: { question: string; notes: PackNote[] }[];
+  reactions: { question: string; views: PackNote[] }[];
+  anecdotes: PackNote[];
+  facts: {
+    frame?: { ratio: number; url: string };
+    shotSeconds?: { value: number; sources: string[] };
+    musicMinutes?: { value: number; sources: string[] };
+    sound?: { word: keyof typeof SOUND_WORDS; sources: string[] }[];
+  };
   reading: Reading[];
   drewOn: { title: string; year: number; letterboxd?: string; tmdbId?: number; sources: string[] }[];
   terms: { term: string; definition: string; sources: string[] }[];
@@ -52,4 +72,16 @@ export interface Pack {
 /** The sources an item may be shown with. An item with none is not shown. */
 export function sourcesFor(pack: Pack, item: { sources: string[] }): Source[] {
   return item.sources.flatMap((id) => pack.sources.find((s) => s.id === id && s.person && s.url) ?? []);
+}
+
+/** How many different people stand behind something. The same person in two places counts once, and people interviewed together count as one voice. */
+export function voices(pack: Pack, ids: string[]): number {
+  const heard: string[] = [];
+  let count = 0;
+  for (const id of new Set(ids)) {
+    const names = pack.sources.find((s) => s.id === id)?.person.split(/, | and /) ?? [];
+    if (names.length && !names.some((n) => heard.includes(n))) count += 1;
+    heard.push(...names);
+  }
+  return count;
 }

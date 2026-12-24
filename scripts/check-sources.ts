@@ -1,22 +1,39 @@
 // Checks a new pack against the source texts saved by read-source.ts.
 import { existsSync, readFileSync } from 'node:fs';
-import type { Pack } from '../src/pack.ts';
+import { SOUND_WORDS, type Pack } from '../src/pack.ts';
+import { parts } from './check-pack.ts';
+
+/** For each thing the pack says, the exact passages it rests on in each source it cites. */
+export type Evidence = Record<string, Record<string, string | string[]>>;
 
 const flat = (text: string) => text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 
 /** `read` gives a source's saved text, or null if it was never opened. */
-export function checkSources(pack: Pack, read: (id: string) => string | null): string[] {
+export function checkSources(pack: Pack, evidence: Evidence, read: (id: string) => string | null): string[] {
   const texts = new Map(pack.sources.map((s) => [s.id, read(s.id)]));
   const problems = pack.sources.filter((s) => (texts.get(s.id) ?? '').split(/\s+/).length < 100)
     .map((s) => `sources: "${s.id}" has no saved text of any length, so it was not read`);
-  for (const { quote } of [...pack.before, ...pack.after.flatMap((group) => group.notes)])
+  const says = (id: string, words: string[]) => words.some((w) => flat(texts.get(id) ?? '').includes(w.toLowerCase()));
+  const { notes, cited } = parts(pack);
+  for (const [where, ids] of cited) if (!where.startsWith('reading')) for (const id of ids) {
+    const passages = [evidence[where]?.[id] ?? []].flat().map(flat);
+    if (!passages.length || passages.some((p) => p.split(' ').length < 4)) problems.push(`${where}: no passage of any length from "${id}" to show where this comes from`);
+    for (const p of passages) if (!flat(texts.get(id) ?? '').includes(p)) problems.push(`${where}: “${p}” is not in the text of "${id}"`);
+  }
+  for (const [, { quote }] of notes)
     if (quote && !flat(texts.get(quote.source) ?? '').includes(flat(quote.text))) problems.push(`"${quote.text}" is not in the text of "${quote.source}"`);
-  return problems;
+  for (const theme of pack.themes) for (const id of theme.links.flatMap((l) => l.sources))
+    if (!says(id, theme.words)) problems.push(`theme "${theme.name}": none of its words are in the text of "${id}"`);
+  for (const { word, sources } of pack.facts.sound ?? []) for (const id of sources)
+    if (!SOUND_WORDS[word].some((w) => flat([evidence[`facts, ${word}`]?.[id] ?? []].flat().join(' ')).includes(w))) problems.push(`sound "${word}": none of its words are in the passage from "${id}"`);
+  return [...new Set(problems)];
 }
 
 if (import.meta.main) {
   const pack = JSON.parse(readFileSync(process.argv[2], 'utf8')) as Pack;
-  const problems = checkSources(pack, (id) => { const file = `.pack/sources/${id}.txt`; return existsSync(file) ? readFileSync(file, 'utf8') : null; });
-  console.log(problems.join('\n') || 'Every source was opened and every quote matches.');
+  const saved = '.pack/evidence.json';
+  const evidence = existsSync(saved) ? JSON.parse(readFileSync(saved, 'utf8')) as Evidence : {};
+  const problems = checkSources(pack, evidence, (id) => { const file = `.pack/sources/${id}.txt`; return existsSync(file) ? readFileSync(file, 'utf8') : null; });
+  console.log(problems.join('\n') || 'Every source was opened, every claim has its passage, every quote matches, and every source speaks to its themes.');
   process.exitCode = problems.length ? 1 : 0;
 }

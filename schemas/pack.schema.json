@@ -6,9 +6,12 @@
   "required": [
     "film",
     "sources",
-    "before",
+    "pillars",
+    "themes",
     "during",
-    "after",
+    "reactions",
+    "anecdotes",
+    "facts",
     "reading",
     "drewOn",
     "terms",
@@ -127,58 +130,674 @@
       },
       "minItems": 1
     },
-    "before": {
+    "pillars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "story",
+        "acting",
+        "staging",
+        "camera",
+        "sound"
+      ],
+      "properties": {
+        "story": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "notes"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "^\\S.{0,38}\\S$"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "spoiler",
+                  "sources"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "spoiler": {
+                    "enum": [
+                      "none",
+                      "light"
+                    ]
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "quote": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "source"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]*$"
+                      }
+                    }
+                  }
+                }
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            "after": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "spoiler",
+                "sources"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "spoiler": {
+                  "enum": [
+                    "none",
+                    "light",
+                    "full"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "quote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "source"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "acting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "notes"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "^\\S.{0,38}\\S$"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "spoiler",
+                  "sources"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "spoiler": {
+                    "enum": [
+                      "none",
+                      "light"
+                    ]
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "quote": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "source"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]*$"
+                      }
+                    }
+                  }
+                }
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            "after": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "spoiler",
+                "sources"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "spoiler": {
+                  "enum": [
+                    "none",
+                    "light",
+                    "full"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "quote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "source"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "staging": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "notes"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "^\\S.{0,38}\\S$"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "spoiler",
+                  "sources"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "spoiler": {
+                    "enum": [
+                      "none",
+                      "light"
+                    ]
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "quote": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "source"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]*$"
+                      }
+                    }
+                  }
+                }
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            "after": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "spoiler",
+                "sources"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "spoiler": {
+                  "enum": [
+                    "none",
+                    "light",
+                    "full"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "quote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "source"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "notes"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "^\\S.{0,38}\\S$"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "spoiler",
+                  "sources"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "spoiler": {
+                    "enum": [
+                      "none",
+                      "light"
+                    ]
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "quote": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "source"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]*$"
+                      }
+                    }
+                  }
+                }
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            "after": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "spoiler",
+                "sources"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "spoiler": {
+                  "enum": [
+                    "none",
+                    "light",
+                    "full"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "quote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "source"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sound": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "notes"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "^\\S.{0,38}\\S$"
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "spoiler",
+                  "sources"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "spoiler": {
+                    "enum": [
+                      "none",
+                      "light"
+                    ]
+                  },
+                  "sources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "quote": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "source"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9-]*$"
+                      }
+                    }
+                  }
+                }
+              },
+              "minItems": 2,
+              "maxItems": 3
+            },
+            "after": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "spoiler",
+                "sources"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "spoiler": {
+                  "enum": [
+                    "none",
+                    "light",
+                    "full"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "quote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "source"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "themes": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "text",
-          "spoiler",
-          "sources"
+          "name",
+          "words",
+          "links"
         ],
         "properties": {
-          "text": {
+          "name": {
             "type": "string",
-            "pattern": "\\S"
+            "pattern": "^\\S.{0,18}\\S$"
           },
-          "spoiler": {
-            "enum": [
-              "none",
-              "light"
-            ]
-          },
-          "sources": {
+          "words": {
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^[a-z0-9][a-z0-9-]*$"
+              "pattern": "\\S"
             },
             "minItems": 1,
+            "maxItems": 8,
             "uniqueItems": true
           },
-          "quote": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "text",
-              "source"
-            ],
-            "properties": {
-              "text": {
-                "type": "string",
-                "pattern": "\\S"
-              },
-              "source": {
-                "type": "string",
-                "pattern": "^[a-z0-9][a-z0-9-]*$"
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pillar",
+                "text",
+                "spoiler",
+                "sources"
+              ],
+              "properties": {
+                "pillar": {
+                  "enum": [
+                    "story",
+                    "acting",
+                    "staging",
+                    "camera",
+                    "sound"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "spoiler": {
+                  "enum": [
+                    "none",
+                    "light",
+                    "full"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
               }
-            }
+            },
+            "minItems": 3,
+            "maxItems": 5
           }
         }
       },
-      "minItems": 5,
-      "maxItems": 8
+      "minItems": 2,
+      "maxItems": 3
     },
     "during": {
       "type": "array",
@@ -188,7 +807,7 @@
         "required": [
           "trigger",
           "notice",
-          "lens",
+          "pillar",
           "spoiler",
           "sources"
         ],
@@ -201,16 +820,13 @@
             "type": "string",
             "pattern": "\\S"
           },
-          "lens": {
+          "pillar": {
             "enum": [
+              "story",
+              "acting",
               "staging",
               "camera",
-              "light",
-              "sound",
-              "editing",
-              "performance",
-              "design",
-              "context"
+              "sound"
             ]
           },
           "spoiler": {
@@ -248,24 +864,24 @@
           }
         }
       },
-      "minItems": 6,
-      "maxItems": 10
+      "minItems": 4,
+      "maxItems": 6
     },
-    "after": {
+    "reactions": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
           "question",
-          "notes"
+          "views"
         ],
         "properties": {
           "question": {
             "type": "string",
             "pattern": "\\S"
           },
-          "notes": {
+          "views": {
             "type": "array",
             "items": {
               "type": "object",
@@ -316,11 +932,171 @@
                 }
               }
             },
-            "minItems": 1
+            "minItems": 2,
+            "maxItems": 4
           }
         }
       },
-      "minItems": 1
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "anecdotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "spoiler",
+          "sources"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "spoiler": {
+            "enum": [
+              "none",
+              "light",
+              "full"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "quote": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "source"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 4
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "frame": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ratio",
+            "url"
+          ],
+          "properties": {
+            "ratio": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            }
+          }
+        },
+        "shotSeconds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "musicMinutes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "sources"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "sound": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "word",
+              "sources"
+            ],
+            "properties": {
+              "word": {
+                "enum": [
+                  "buzz",
+                  "clash",
+                  "build",
+                  "quiet"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 4
+        }
+      }
     },
     "reading": {
       "type": "array",
@@ -399,8 +1175,8 @@
           }
         }
       },
-      "minItems": 6,
-      "maxItems": 12
+      "minItems": 3,
+      "maxItems": 5
     },
     "drewOn": {
       "type": "array",

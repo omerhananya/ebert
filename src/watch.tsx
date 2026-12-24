@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { addNote } from './film.tsx';
 import type { Film } from './library.ts';
-import { sourcesFor, type Pack } from './pack.ts';
+import { pillarName, sourcesFor, type Pack } from './pack.ts';
 import { Outside } from './parts.tsx';
 import { edit } from './store.ts';
 
@@ -35,7 +35,7 @@ export function Watch({ film, pack, onClose }: { film: Film; pack: Pack; onClose
             <h2 class="cue">{cue.trigger}</h2>
             <p class="voice">{cue.notice}</p>
             <p class="caption">
-              {cue.lens[0].toUpperCase() + cue.lens.slice(1)}
+              {pillarName(cue.pillar)}
               {cue.timestamp && `, around ${cue.timestamp.at}`}
               {sourcesFor(pack, cue).map((s) => <span key={s.id}><br /><Outside href={s.url}>{s.person}, {s.outlet}, {s.year}{s.quotedBy && `, quoted by ${s.quotedBy}`}</Outside></span>)}
             </p>
