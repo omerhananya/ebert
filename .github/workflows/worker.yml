@@ -1,0 +1,44 @@
+name: Deploy the Worker
+on:
+  push:
+    branches: [main]
+    paths:
+      - worker/**
+      - src/** # the Worker shares a few of these files
+      - package-lock.json
+      - .github/workflows/worker.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: worker
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloudflare # holds the token, and only main can use it
+    env:
+      CF_SEND_TELEMETRY: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            worker/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix worker
+      - run: npm test
+      - run: npm run build
+        working-directory: worker
+      - run: npx cf deploy --prebuilt
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Ask the live Worker for a film
+        run: curl --fail --silent --show-error --retry 3 --retry-all-errors --output /dev/null 'https://api.ebert-app.workers.dev/films?title=Goodfellas&year=1990'

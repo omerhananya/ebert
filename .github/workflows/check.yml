@@ -12,7 +12,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            worker/package-lock.json
       - run: npm ci
       - run: npm run validate
       - run: npm test
       - run: npm run build
+      - run: npm ci --prefix worker
+      - run: npm run build && npx cf deploy --prebuilt --dry-run
+        working-directory: worker
+        env:
+          CF_SEND_TELEMETRY: 'false'
