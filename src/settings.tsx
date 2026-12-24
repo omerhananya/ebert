@@ -85,7 +85,7 @@ export function Pictures() {
 function Guide({ film, pack }: { film: Film; pack: Pack }) {
   const scene = useScene(film, pack), ribbons = ribbonsOf(pack, scene);
   // Two pillars of the film's own weave, with an open bead among them if it has one.
-  const from = Math.min(3, Math.max(0, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
+  const from = Math.min(3, Math.max(1, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
   return (
     <div class="plain guide" style={tint(useLook(film))}>
       <Top back="Settings" to="#/settings" />
@@ -93,9 +93,9 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
       <p class="body soft">They are drawn from facts about each film, never from our opinion of it. They all move gently, within the same limits, and you can turn that off in Settings. These are for {film.title}.</p>
       <section>
         <Picture class="small ends" draw={(g, w, h, t) => {
-          const scale = 0.8, wide = w / scale;
+          const scale = 0.72;
           g.scale(scale, scale); g.translate(0, h / scale / 2 - (WEAVE_ROWS[from] + WEAVE_ROWS[from + 1]) / 2);
-          drawWeave(g, wide / 2 + 62, WEAVE_END, t, ribbons, 0);
+          drawWeave(g, w / scale / 2 + 62, WEAVE_END, t, ribbons, 0);
         }} />
         <div><h2 class="title">The weave</h2><p class="body">Each ribbon is a theme. A bead means someone ties that theme to that part of the film. An open bead waits until you have seen it. A wider ribbon means more people raise it.</p><p class="caption hot">The people quoted in the pack</p></div>
       </section>

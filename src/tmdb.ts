@@ -8,6 +8,8 @@ export interface Meta {
   runtime: number | null;
   genres: string[];
   crew: { name: string; job: string }[];
+  /** The first names in the cast. */
+  cast?: string[];
   /** The day it was asked for. */
   at?: string;
 }

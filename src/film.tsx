@@ -1,12 +1,13 @@
-import type { ComponentChildren } from 'preact';
+import type { CSSProperties } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { drawPillar, drawWeave, sceneOf, SHEET, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { drawWeave, EXITS, GROUND, mix, sceneOf, WEAVE_ROWS, type Ribbon } from './art.ts';
 import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
-import { PILLARS, pillarName, type Pack } from './pack.ts';
+import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, tint, today, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, requestPack, useStore } from './store.ts';
+import type { Meta } from './tmdb.ts';
 
 const letterboxd = (film: Film) =>
   film.filmLink ?? film.shortLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null) ??
@@ -22,7 +23,7 @@ export function FilmPage({ film, page }: { film: Film; page: string }) {
   const pack = packs.get(film.id);
   const look = useLook(film);
   useEffect(() => { void edit((l) => { l.opened[film.id] = new Date().toISOString(); }); }, [film.id]);
-  return <div class="tinted" style={tint(look)}>{pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} />}</div>;
+  return <div class="tinted" style={tint(look)}>{pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
 }
 
 function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }) {
@@ -34,75 +35,93 @@ function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }
   if (page === 'notes') return <Plain title="Your notes" page="notes" {...props}><Notes film={props.film} /></Plain>;
   if (props.watched && page === 'split') return <Split {...props} />;
   if (props.watched && page === 'stories') return <Stories {...props} />;
-  return <Weave {...props} />;
+  return <Whole {...props} />;
 }
 
 // Films whose waiting beads have already been seen filling up, until the app closes.
 const opened = new Set<string>();
 
-function Weave({ film, pack, scene, watched }: PageProps) {
-  const { library } = useStore();
+const LOOSE: Ribbon['beads'] = [];
+const list = (names: string[]) => new Intl.ListFormat('en-GB').format([...new Set(names)].slice(0, 2));
+
+/** Who made each part of the film, as far as TMDB says. */
+function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar, string> {
+  const by = (...jobs: string[]) => { const found = meta?.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name) ?? []; return found.length ? list(found) : ''; };
+  const line = (words: string, names: string) => (names ? `${words} ${names}` : '');
+  return {
+    story: line('Written by', by('Screenplay', 'Writer')) || line('Directed by', directorOf(film) ?? ''),
+    acting: meta?.cast?.length ? list(meta.cast) : '',
+    staging: line('Designed by', by('Production Design')),
+    camera: line('Shot by', by('Director of Photography')),
+    sound: line('Music by', by('Original Music Composer')),
+  };
+}
+
+/** Every film's page, the same whether it has a pack or not, before the film and after. */
+function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?: Pack }) {
+  const { library, meta } = useStore();
   const started = useRef<number | null>(null);
   const [fresh] = useState(() => watched && moving() && !opened.has(film.id));
   useEffect(() => { if (watched) opened.add(film.id); }, [watched]);
-  const ribbons = ribbonsOf(pack, scene);
-  const pinned = library.pinned === film.id;
+  const ribbons = pack ? ribbonsOf(pack, scene) : [scene.dim, ...scene.rest].map((colour) => ({ colour, people: 3, beads: LOOSE }));
+  const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
+  const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
+  const notes = library.notes.filter((n) => n.filmId === film.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const words = watched && (notes.find((n) => n.moment === 'after') ?? notes[0]);
+  const width = (people: number) => `${2.2 * Math.max(2, Math.min(5, people))}px`;
   return (
     <>
-      <Backdrop film={film} />
-      <div class="weave">
+      <div class="opening">
+        <Backdrop film={film} />
+        <header>
+          <h1>{film.title}</h1>
+          <p class="body soft">{[directorOf(film), film.year, runtime && `${runtime} minutes`].filter(Boolean).join(', ')}</p>
+          {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
+          {words && <a class="stayed" href={pack ? filmPath(film, 'notes') : undefined}>{words.text}</a>}
+          {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
+          {!pack && <NoPack film={film} />}
+        </header>
+      </div>
+      <div class={pack ? 'weave' : 'weave loose'}>
         <Picture class="threads" draw={(g, w, h, t) => {
           // The waiting beads fill once the first pillar has been scrolled into view.
-          if (started.current === null && g.canvas.getBoundingClientRect().bottom - WEAVE_END + WEAVE_ROWS[0] < innerHeight * 0.75) started.current = t;
+          if (started.current === null && g.canvas.getBoundingClientRect().top + WEAVE_ROWS[0] < innerHeight * 0.75) started.current = t;
           const since = started.current === null ? 0 : t - started.current;
           drawWeave(g, w, h, t, ribbons, !watched ? 0 : !fresh || !moving() ? 1 : Math.min(1, Math.max(0, (since - 0.4) / 2.4)));
         }} />
-        <Head film={film}>
-          {!watched && <a class="btn primary label" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
-        </Head>
-        {PILLARS.map((p, i) => <a class="word" key={p} style={{ bottom: `${WEAVE_END - WEAVE_ROWS[i] - 32}px` }} href={filmPath(film, p)}>{pillarName(p)}</a>)}
+        {PILLARS.map((p, i) => {
+          const inside = <><span class="word">{pillarName(p)}</span>{credits[p] && <span class="caption soft">{credits[p]}</span>}</>;
+          return pack ? <a class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }} href={filmPath(film, p)}>{inside}</a> : <div class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }}>{inside}</div>;
+        })}
       </div>
-      <nav class="themes" aria-label="Themes">{pack.themes.map((t, i) => <a key={t.name} class="heading" style={{ color: ribbons[i].colour }} href={filmPath(film, `theme-${i + 1}`)}>{t.name}</a>)}</nav>
-      <div class="under">
-        {!watched && <p class="body soft">Filled beads are open now. The rest wait for the film.</p>}
-        <nav class="cells" aria-label="More on this film">
-          {watched && <><a class="heading" href={filmPath(film, 'split')}>Where they split</a><a class="heading" href={filmPath(film, 'stories')}>From the set</a></>}
-          <a class="heading" href={filmPath(film, 'reading')}>Reading</a>
-          <a class="heading" href={filmPath(film, 'notes')}>Your notes</a>
+      {pack && (
+        <nav class="bands-of" aria-label="Themes">
+          {pack.themes.map((theme, i) => (
+            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ background: mix(ribbons[i].colour, GROUND, 0.27), '--band': mix(ribbons[i].colour, GROUND, 0.27) } as CSSProperties}>
+              {theme.name}
+              {ribbons.map((r, k) => k >= i && <span key={k} class={k === i ? 'run last' : 'run'} style={{ right: `${EXITS[k]}px`, width: width(r.people), background: r.colour, color: r.colour }} />)}
+            </a>
+          ))}
         </nav>
+      )}
+      <div class="under">
+        {pack && (
+          <nav class="lines" aria-label="More on this film">
+            {watched && <><a href={filmPath(film, 'split')}>Where they split</a><a href={filmPath(film, 'stories')}>Stories from the set</a></>}
+            <a href={filmPath(film, 'reading')}>Reading</a>
+            <a href={filmPath(film, 'notes')}>Your notes</a>
+          </nav>
+        )}
         <Actions film={film} />
+        {!pack && <section class="stack"><h2 class="big">Your notes</h2><Notes film={film} /></section>}
       </div>
     </>
   );
 }
 
-function Head({ film, children }: { film: Film; children?: ComponentChildren }) {
-  const runtime = runtimeOf(film);
-  return (
-    <header>
-      <h1>{film.title}</h1>
-      <p class="body soft">{[directorOf(film), film.year, runtime && `${runtime} minutes`].filter(Boolean).join(', ')}</p>
-      {children}
-    </header>
-  );
-}
-
-/** A film with no pack yet: the same page, with a picture traced from its poster where the weave would be. */
-function Bare({ film }: { film: Film }) {
-  const { looks } = useStore();
-  const look = useLook(film);
-  const whole = sceneOf(null, look, []), scene = { ...whole, hills: whole.hills.map((row) => row.map((v) => v * 0.42)) }; // low enough for a wide band
-  return (
-    <>
-      <Backdrop film={film} />
-      <div class="bare">
-        <Head film={film}><NoPack film={film} /></Head>
-        {looks[film.id] && <Picture class="traced" draw={(g, w, h, t) => { const scale = w / SHEET.width; g.scale(scale, scale); g.translate(0, h / scale - SHEET.height); drawPillar('staging', g, scene, t); }} />}
-        <Actions film={film} />
-        <section class="stack"><h2 class="heading">Your notes</h2><Notes film={film} /></section>
-      </div>
-    </>
-  );
+function Bare({ film, watched }: { film: Film; watched: boolean }) {
+  const { meta } = useStore();
+  return <Whole film={film} watched={watched} scene={sceneOf(null, useLook(film), meta[film.id]?.genres ?? [])} />;
 }
 
 function Actions({ film }: { film: Film }) {
