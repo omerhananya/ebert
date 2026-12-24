@@ -35,8 +35,6 @@ export interface Look {
   hills: number[][];
   /** Whether the lower part, which sinks into the page, is light. Missing on looks saved before this was read. */
   pale?: boolean;
-  /** The colour along its top edge, which the strip behind the clock takes. Missing on looks saved before this was read. */
-  top?: string;
 }
 
 /** Whether the lower part of a poster is light: its rows from two fifths down to just above the foot, on average. */
@@ -45,9 +43,6 @@ export function isPale(rows: number[][][]): boolean {
   return part.reduce((sum, [r, g, b]) => sum + 0.2126 * r + 0.7152 * g + 0.0722 * b, 0) / part.length > PALE;
 }
 const PALE = 128; // of 255
-
-/** The middle one of the colours along a poster's top edge, from dark to light. */
-export const topOf = (rows: number[][][]): string => hex([...rows.slice(0, 3).flat()].sort((a, b) => light(a) - light(b))[Math.floor(rows[0].length * 1.5)]);
 
 /** The three strongest colours in a list of pixels, far enough apart to tell from each other. */
 export function palette(pixels: RGB[]): string[] {

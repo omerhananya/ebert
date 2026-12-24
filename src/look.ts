@@ -1,4 +1,4 @@
-import { isPale, hills, palette, topOf, type Look } from './art.ts';
+import { isPale, hills, palette, type Look } from './art.ts';
 import { posterUrl } from './tmdb.ts';
 
 /** Reads a poster's colours and shapes from two small copies of it. */
@@ -22,5 +22,5 @@ export async function readLook(poster: string): Promise<Look> {
     return { small, rows };
   };
   const { small, rows } = copy(image, 180, 270);
-  return { poster, pale: isPale(rows), top: topOf(rows), colours: palette(rows.flat()), hills: hills(copy(small, 40, 60).rows) };
+  return { poster, pale: isPale(rows), colours: palette(rows.flat()), hills: hills(copy(small, 40, 60).rows) };
 }

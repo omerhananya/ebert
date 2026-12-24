@@ -75,7 +75,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.
 - **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
-- **Behind the clock:** on an iPhone the strip behind the clock takes the colour of the top of the page: the poster's top edge, the theme's ground, or the app's own.
+- **Behind the clock:** posters and pictures run up to the top of the screen, where an iPhone adds a blur of its own. Pages with words at the top keep that strip plain.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
 ## Contacting others

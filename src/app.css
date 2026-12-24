@@ -19,10 +19,11 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
 canvas { display: block; width: 100%; height: 100%; }
 [role=status]:empty { display: none; }
 
-/* From iOS 26, an iPhone blurs whatever is at the top of the screen, up to 40 pixels under the clock. It leaves that out, and paints the strip
-   behind the clock one colour, only for a fixed box across the very top, over 10 pixels tall, with a solid background colour. This is that
-   box. Its colour is declared but clipped to letters it does not have, so nothing of it is seen on the page itself. */
-#edge { position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 12px; background-color: var(--edge, var(--ground)); -webkit-background-clip: text; background-clip: text; }
+/* From iOS 26, an iPhone blurs the top of a web page itself. It paints one plain colour there instead when a solid box lies across the very top,
+   more than 10 pixels tall. This is that box, for pages with words at the top. It is clipped to letters it does not have, so nothing of it is
+   seen. A poster or a picture runs on up behind the clock, and there the box is taken away. */
+#edge { position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 12px; background-color: var(--ground); -webkit-background-clip: text; background-clip: text; }
+.to-the-top #edge { display: none; }
 
 .screen {
   --top: env(safe-area-inset-top);

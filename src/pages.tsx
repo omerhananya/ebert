@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, twistOf, type Scene } from './art.ts';
 import { hasNotes, isWatched, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
-import { By, filmPath, Outside, Top, useEdge } from './parts.tsx';
+import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { useStore } from './store.ts';
 import { glide } from './travel.ts';
@@ -96,6 +96,7 @@ function Unfolding({ name, place: [wide, full, tucked], draw, near, shade = 0, c
   const banner = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDivElement>(null), fade = useRef<HTMLDivElement>(null), soft = useRef<HTMLDivElement>(null), room = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null), front = useRef<HTMLDivElement>(null), frontSheet = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<CSSProperties>({});
+  useOpenTop();
 
   useLayoutEffect(() => {
     const fit = () => {
@@ -180,7 +181,6 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
   const people = voices(pack, theme.links.flatMap((l) => l.sources));
   const twist = twistOf(film.title, theme.name, index);
-  useEdge(ground);
   return (
     <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
       <Unfolding name={theme.name} place={[390, -104, -120]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
