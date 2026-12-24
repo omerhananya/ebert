@@ -1,0 +1,974 @@
+{
+  "film": {
+    "title": "No Country for Old Men",
+    "year": 2007,
+    "director": "Joel Coen and Ethan Coen",
+    "runtime": 122,
+    "letterboxd": "https://letterboxd.com/film/no-country-for-old-men/",
+    "tmdbId": 6977
+  },
+  "sources": [
+    {
+      "id": "coens-skinny",
+      "person": "Joel Coen and Ethan Coen",
+      "role": "filmmaker",
+      "job": "Directors",
+      "outlet": "The Skinny",
+      "year": 2008,
+      "url": "https://www.theskinny.co.uk/film/interviews/no-country-for-old-men-feature",
+      "access": "first-hand"
+    },
+    {
+      "id": "coens-collider",
+      "person": "Joel Coen and Ethan Coen",
+      "role": "filmmaker",
+      "job": "Directors",
+      "outlet": "Collider",
+      "year": 2007,
+      "url": "https://collider.com/joel-and-ethan-coen-interview-no-country-for-old-men/",
+      "access": "first-hand"
+    },
+    {
+      "id": "coens-time",
+      "person": "Joel Coen and Ethan Coen",
+      "role": "filmmaker",
+      "job": "Directors",
+      "outlet": "Time, in conversation with Cormac McCarthy",
+      "year": 2007,
+      "url": "https://content.time.com/time/subscriber/article/0,33009,1673269,00.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "coen-wmag",
+      "person": "Joel Coen",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "W Magazine",
+      "year": 2007,
+      "url": "https://www.wmagazine.com/story/no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-rt",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Rotten Tomatoes",
+      "year": 2015,
+      "url": "https://editorial.rottentomatoes.com/article/rt-interview-roger-deakins-on-no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-slashfilm",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "/Film",
+      "year": 2011,
+      "url": "https://www.slashfilm.com/513802/roger-deakins-interview",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-variety",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Variety",
+      "year": 2008,
+      "url": "https://variety.com/2008/film/awards/roger-deakins-3-1117978333",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-wmag",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "W Magazine",
+      "year": 2007,
+      "url": "https://www.wmagazine.com/story/no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "zophres",
+      "person": "Mary Zophres",
+      "role": "filmmaker",
+      "job": "Costume designer",
+      "outlet": "Awards Daily",
+      "year": 2019,
+      "url": "https://awardsdaily.com/?p=134697",
+      "access": "first-hand"
+    },
+    {
+      "id": "burwell-indiewire",
+      "person": "Carter Burwell",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "IndieWire, reprinted on Yahoo",
+      "year": 2020,
+      "url": "https://www.yahoo.com/entertainment/carter-burwell-remembers-no-country-173254081.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "burwell-disquiet",
+      "person": "Carter Burwell",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "A message to Marc Weidenbaum",
+      "year": 2007,
+      "url": "https://disquiet.com/2007/12/03/mp3s-of-13rd-of-carter-burwells-no-country-score/",
+      "access": "second-hand",
+      "quotedBy": "Marc Weidenbaum, Disquiet"
+    },
+    {
+      "id": "berkey",
+      "person": "Craig Berkey",
+      "role": "filmmaker",
+      "job": "Sound designer",
+      "outlet": "Designing Sound",
+      "year": 2007,
+      "url": "https://designingsound.org/2007/11/no-country-for-old-men-exclusive-interview-with-sound-designerre-r",
+      "access": "first-hand"
+    },
+    {
+      "id": "lievsay",
+      "person": "Skip Lievsay",
+      "role": "filmmaker",
+      "job": "Sound editor",
+      "outlet": "Dennis Lim’s article on the film’s sound",
+      "year": 2008,
+      "url": "https://daringfireball.net/linked/2008/01/20/no-country",
+      "access": "second-hand",
+      "quotedBy": "John Gruber, Daring Fireball"
+    },
+    {
+      "id": "brolin-independent",
+      "person": "Josh Brolin",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Santa Barbara Independent",
+      "year": 2007,
+      "url": "https://www.independent.com/2007/11/29/chat-josh-brolin-star-no-country-old-men/",
+      "access": "first-hand"
+    },
+    {
+      "id": "brolin-wmag",
+      "person": "Josh Brolin",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "W Magazine",
+      "year": 2007,
+      "url": "https://www.wmagazine.com/story/no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "jones-wmag",
+      "person": "Tommy Lee Jones",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "W Magazine",
+      "year": 2007,
+      "url": "https://www.wmagazine.com/story/no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "bardem-irish",
+      "person": "Javier Bardem",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "The Irish Times",
+      "year": 2008,
+      "url": "https://www.irishtimes.com/culture/good-guy-gone-bad-1.927769",
+      "access": "first-hand"
+    },
+    {
+      "id": "bardem-macdonald",
+      "person": "Javier Bardem and Kelly Macdonald",
+      "role": "filmmaker",
+      "job": "Actors",
+      "outlet": "WhatCulture",
+      "year": 2011,
+      "url": "https://whatculture.com/film/exclusive-interview-bardem-mcdonald-on-no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "baumgarten",
+      "person": "Marjorie Baumgarten",
+      "role": "critic",
+      "outlet": "The Austin Chronicle",
+      "year": 2007,
+      "url": "https://www.austinchronicle.com/screens/no-country-for-old-men-11920363/",
+      "access": "first-hand"
+    },
+    {
+      "id": "johanson",
+      "person": "MaryAnn Johanson",
+      "role": "critic",
+      "outlet": "FlickFilosopher",
+      "year": 2007,
+      "url": "https://www.flickfilosopher.com/?p=3476",
+      "access": "first-hand"
+    },
+    {
+      "id": "overstreet",
+      "person": "Jeffrey Overstreet",
+      "role": "critic",
+      "outlet": "Christianity Today",
+      "year": 2007,
+      "url": "https://www.christianitytoday.com/2007/11/nocountryforoldmen",
+      "access": "first-hand"
+    },
+    {
+      "id": "rosenbaum",
+      "person": "Jonathan Rosenbaum",
+      "role": "critic",
+      "outlet": "Chicago Reader",
+      "year": 2007,
+      "url": "https://chicagoreader.com/film/all-the-pretty-carnage/",
+      "access": "first-hand"
+    },
+    {
+      "id": "saccarelli",
+      "person": "Emanuele Saccarelli",
+      "role": "critic",
+      "outlet": "World Socialist Web Site",
+      "year": 2007,
+      "url": "https://www.wsws.org/en/articles/2007/11/noco-n24.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "radcliffe",
+      "person": "Bonnie Radcliffe",
+      "role": "critic",
+      "job": "Costume writer",
+      "outlet": "Clothes on Film",
+      "year": 2020,
+      "url": "https://clothesonfilm.net/?p=4714",
+      "access": "first-hand"
+    },
+    {
+      "id": "brophy",
+      "person": "Philip Brophy",
+      "role": "scholar",
+      "outlet": "Film Comment",
+      "year": 2008,
+      "url": "https://www.philipbrophy.com/projects/sound/09.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "beadling",
+      "person": "Laura L. Beadling",
+      "role": "scholar",
+      "outlet": "The Cine-Files",
+      "year": 2015,
+      "url": "https://www.thecine-files.com/girls-and-old-men-talking/",
+      "access": "first-hand"
+    },
+    {
+      "id": "roman",
+      "person": "Gianina Roman",
+      "role": "scholar",
+      "outlet": "Linguaculture",
+      "year": 2011,
+      "url": "https://journal.linguaculture.ro/index.php/home/article/download/265/228/346",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell and Kristin Thompson",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 7th ed., glossary",
+      "year": 2004,
+      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf",
+      "access": "first-hand"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "A film that stays close to the book.",
+      "notes": [
+        {
+          "text": "West Texas, 1980. Llewelyn Moss is out hunting when he finds $2 million. A killer, Anton Chigurh, is soon on his trail, and Sheriff Bell sets out to find Moss too.",
+          "spoiler": "light",
+          "sources": [
+            "baumgarten",
+            "radcliffe"
+          ]
+        },
+        {
+          "text": "The novel is by Cormac McCarthy. Ethan Coen says he and Joel did not want to be slavish to it, but to be faithful to its spirit. Marjorie Baumgarten calls the film a “marvelous meld of narrative faithfulness and pre-established sensibilities”.",
+          "quote": {
+            "text": "marvelous meld of narrative faithfulness and pre-established sensibilities",
+            "source": "baumgarten"
+          },
+          "spoiler": "none",
+          "sources": [
+            "coens-skinny",
+            "baumgarten"
+          ]
+        },
+        {
+          "text": "Joel Coen says it is closer to a crime story than a western. Roger Deakins, who shot it, puts it in the vein of Sam Peckinpah’s Westerns, about change and people being left behind. Laura Beadling calls it a neo-Western.",
+          "spoiler": "none",
+          "sources": [
+            "coens-skinny",
+            "deakins-slashfilm",
+            "beadling"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Baumgarten says the abrupt ending may be the film’s only false note. Ethan Coen says the feeling of not having a resolution is how the novel ends. Beadling says the lawman never confronts the outlaw, which she calls an unprecedented choice for a Western.",
+        "spoiler": "full",
+        "sources": [
+          "baumgarten",
+          "coens-skinny",
+          "beadling"
+        ]
+      }
+    },
+    "acting": {
+      "title": "A killer with no explanation.",
+      "notes": [
+        {
+          "text": "Joel Coen says the novel withholds the killer’s nature, and that the part needed someone who would command attention. Javier Bardem says it made no sense to ask when Chigurh was born, so he decided just to show what he represents.",
+          "spoiler": "light",
+          "sources": [
+            "coen-wmag",
+            "bardem-macdonald"
+          ]
+        },
+        {
+          "text": "Josh Brolin wanted Llewelyn and his wife to tease each other without looking at each other. He took the idea from a ranch hand he knows and the man’s wife. Jonathan Rosenbaum finds Llewelyn lovable only in his affectionate banter with her.",
+          "spoiler": "light",
+          "sources": [
+            "brolin-independent",
+            "rosenbaum"
+          ]
+        },
+        {
+          "text": "MaryAnn Johanson calls Tommy Lee Jones the still eye of the storm, and Bardem the whirlwind. Jeffrey Overstreet says Jones has the gaze of a farmer who hasn’t seen rain in a decade. Jones says they looked for the humour, “but you can’t put on a clown nose”.",
+          "quote": {
+            "text": "but you can’t put on a clown nose",
+            "source": "jones-wmag"
+          },
+          "spoiler": "none",
+          "sources": [
+            "johanson",
+            "overstreet",
+            "jones-wmag"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Jones says his closing speech, about a dream of his father, took one take. Beadling notes that in the novel this is an inner monologue. It was the Coens’ choice to have him tell it to his wife.",
+        "spoiler": "full",
+        "sources": [
+          "jones-wmag",
+          "beadling"
+        ]
+      }
+    },
+    "staging": {
+      "title": "The desert sets the colours.",
+      "notes": [
+        {
+          "text": "Deakins says most of the film was shot in New Mexico, which has better tax breaks. Ethan Coen says they went to Marfa, in West Texas, for the parts where you really see the landscape.",
+          "spoiler": "none",
+          "sources": [
+            "deakins-rt",
+            "coens-collider"
+          ]
+        },
+        {
+          "text": "Mary Zophres, the costume designer, says the landscape defined the film’s palette, its range of colours, with Chigurh at the darkest end. Bonnie Radcliffe says Llewelyn, the sheriff and most others wear beige, brown, cream, blue and denim. They fit in, and Chigurh does not.",
+          "spoiler": "light",
+          "sources": [
+            "zophres",
+            "radcliffe"
+          ]
+        },
+        {
+          "text": "Zophres saw Chigurh as someone trying to fit in, who would have bought his clothes in a store nearby. She made his boots pointy enough that “he could probably kill someone with them”. Radcliffe calls his clothes alien, in the same way that his behaviour is alien.",
+          "quote": {
+            "text": "he could probably kill someone with them",
+            "source": "zophres"
+          },
+          "spoiler": "light",
+          "sources": [
+            "zophres",
+            "radcliffe"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Radcliffe follows what happens to the clothes. Llewelyn’s end up torn, soaked and soiled with blood. Chigurh takes off his socks after killing three men in a motel room. She says his crimes sully neither his clothes nor his conscience.",
+        "spoiler": "full",
+        "sources": [
+          "radcliffe"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Matter of fact, even about violence.",
+      "notes": [
+        {
+          "text": "Deakins says the Coens wanted the lighting and filming to be “very matter of fact”, without sensationalising the violence or playing it down. Emanuele Saccarelli finds some of the violence trite, and says one extreme close-up suggests a futile effort to shock.",
+          "quote": {
+            "text": "very matter of fact",
+            "source": "deakins-rt"
+          },
+          "spoiler": "light",
+          "sources": [
+            "deakins-rt",
+            "saccarelli"
+          ]
+        },
+        {
+          "text": "Ethan Coen says he and Joel draft storyboards, drawings of the shots to come, then redraft them with Deakins. Once they are shooting, he says, they forget what they decided. Deakins says they walked through the locations and worked out the angles well in advance.",
+          "spoiler": "none",
+          "sources": [
+            "coens-collider",
+            "deakins-rt"
+          ]
+        },
+        {
+          "text": "Deakins went to West Texas with his assistant for the still landscapes of the opening. Beadling counts eleven shots under the sheriff’s first speech. Gianina Roman says this space, broken into pieces, evokes some of the chaos that dominates society.",
+          "spoiler": "none",
+          "sources": [
+            "deakins-rt",
+            "beadling",
+            "roman"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Chigurh leaves a house and checks the soles of his boots. Brolin says a lesser director would have shown the foot in close-up, and the Coens keep it wide. Deakins says they wanted an observational feeling. Rosenbaum says leaving out some of the murders flatters the audience.",
+        "spoiler": "full",
+        "sources": [
+          "brolin-wmag",
+          "deakins-wmag",
+          "rosenbaum"
+        ]
+      }
+    },
+    "sound": {
+      "title": "Almost no music at all.",
+      "notes": [
+        {
+          "text": "Carter Burwell, the composer, counts 16 minutes of music, almost six of them under the end titles. He says the music in the film is always snuck in behind wind or car sounds. Philip Brophy calls the score featureless, and says it focuses us on the silence.",
+          "spoiler": "none",
+          "sources": [
+            "burwell-disquiet",
+            "burwell-indiewire",
+            "brophy"
+          ]
+        },
+        {
+          "text": "Burwell says Ethan Coen felt the silence was an important part of the tension, while Joel felt some parts needed the oomph of music. Skip Lievsay, the sound editor, says the idea was to “remove the safety net” that lets an audience feel it knows what is coming.",
+          "quote": {
+            "text": "remove the safety net",
+            "source": "lievsay"
+          },
+          "spoiler": "none",
+          "sources": [
+            "burwell-indiewire",
+            "lievsay"
+          ]
+        },
+        {
+          "text": "Craig Berkey, the sound designer, says that in one early part of the film “the winds were the score”. He was trying to make each area sound different but also realistic. Overstreet finds footsteps on a hotel’s wooden floor as ominous as the drums of war.",
+          "quote": {
+            "text": "the winds were the score",
+            "source": "berkey"
+          },
+          "spoiler": "light",
+          "sources": [
+            "berkey",
+            "overstreet"
+          ]
+        }
+      ],
+      "after": {
+        "text": "At the Eagle hotel, Berkey says, the smallest sounds lead up to Chigurh: a chair scrape, an unanswered phone, footsteps, floor creaks, the beeping receiver. Brophy calls his air gun “a sublimely modern instrument of musical death”.",
+        "quote": {
+          "text": "a sublimely modern instrument of musical death",
+          "source": "brophy"
+        },
+        "spoiler": "full",
+        "sources": [
+          "berkey",
+          "brophy"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Violence",
+      "words": [
+        "violence",
+        "violent"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Bardem says you can’t fix any situation through violence. Rosenbaum says religious despair is nothing more than an alibi for violence here.",
+          "spoiler": "light",
+          "sources": [
+            "bardem-irish",
+            "rosenbaum"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "Johanson calls Chigurh the embodiment of the randomness of violence. Rosenbaum says he murders without so much as a twitch.",
+          "spoiler": "light",
+          "sources": [
+            "johanson",
+            "rosenbaum"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Radcliffe says Chigurh’s clothing never appears ruined by the violence that surrounds him.",
+          "spoiler": "light",
+          "sources": [
+            "radcliffe"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Deakins wanted neither to sensationalise the violence nor to play it down. Macdonald loves that one character is killed and you don’t even see it.",
+          "spoiler": "full",
+          "sources": [
+            "deakins-rt",
+            "bardem-macdonald"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "Roman says loud, violent scenes shift to moments of utter silence, which builds suspense.",
+          "spoiler": "light",
+          "sources": [
+            "roman"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Evil",
+      "words": [
+        "evil"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Baumgarten says Chigurh represents an evil like nothing Bell has seen before. Saccarelli says evil here is a theological construct, disconnected from human life.",
+          "spoiler": "light",
+          "sources": [
+            "baumgarten",
+            "saccarelli"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "Baumgarten names Bardem’s implacable evil among the captivating performances.",
+          "spoiler": "light",
+          "sources": [
+            "baumgarten"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Radcliffe says Bell feels ineffectual against the great evil Chigurh represents. His beige uniform, blending with the desert sands, hints at this.",
+          "spoiler": "light",
+          "sources": [
+            "radcliffe"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "Beadling says the sound of the wind is unchanging and unceasing, much as the film implies of human violence and evil.",
+          "spoiler": "light",
+          "sources": [
+            "beadling"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Change",
+      "words": [
+        "changing",
+        "left behind",
+        "old-timer",
+        "old timer",
+        "obsolete"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Deakins places it with Westerns about change and people being left behind. Johanson says Bell is already as obsolete as the old-time sheriffs he describes.",
+          "spoiler": "light",
+          "sources": [
+            "deakins-slashfilm",
+            "johanson"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "Johanson calls Jones the calm axis around which the world changes.",
+          "spoiler": "light",
+          "sources": [
+            "johanson"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Beadling says the spinning windmill in the opening calls into question Bell’s claim that crime is radically different today.",
+          "spoiler": "light",
+          "sources": [
+            "beadling"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "Roman calls Bell’s opening narration, on the days when some sheriffs never wore guns, a requiem for the old ways.",
+          "spoiler": "light",
+          "sources": [
+            "roman"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The opening landscapes",
+      "notice": "The wind. It starts before the sheriff’s voice, and it is the only other sound while he speaks.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "beadling"
+      ]
+    },
+    {
+      "trigger": "Whenever a car or truck engine is running",
+      "notice": "Whether there is music hidden underneath it.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "burwell-indiewire",
+        "beadling"
+      ]
+    },
+    {
+      "trigger": "Whenever two characters stand side by side",
+      "notice": "Who wears the beige, brown and blue of the desert, and who does not.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "radcliffe",
+        "zophres"
+      ]
+    },
+    {
+      "trigger": "When Llewelyn and his wife talk",
+      "notice": "How they tease each other, and how little they look at each other.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "brolin-independent"
+      ]
+    },
+    {
+      "trigger": "Whenever a windmill is in view",
+      "notice": "Its endless spinning, which Beadling says calls into question what the sheriff says about crime today.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "beadling"
+      ]
+    },
+    {
+      "trigger": "Whenever a hotel goes quiet",
+      "notice": "The smallest sounds: footsteps, creaks, a telephone, a beep.",
+      "pillar": "sound",
+      "spoiler": "light",
+      "sources": [
+        "berkey",
+        "overstreet"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is it more than a well-made thriller?",
+      "views": [
+        {
+          "text": "Johanson says that in the Coens’ hands it is a literary masterpiece.",
+          "quote": {
+            "text": "a simple story simply told",
+            "source": "johanson"
+          },
+          "spoiler": "full",
+          "sources": [
+            "johanson"
+          ]
+        },
+        {
+          "text": "Baumgarten calls the chase a sheer delight to watch, and says the film holds up against the Coens’ earlier genre masterpieces.",
+          "spoiler": "full",
+          "sources": [
+            "baumgarten"
+          ]
+        },
+        {
+          "text": "Rosenbaum admires the Coens’ craft, but can’t understand why the film has been given so much importance.",
+          "quote": {
+            "text": "a very well-made genre exercise",
+            "source": "rosenbaum"
+          },
+          "spoiler": "full",
+          "sources": [
+            "rosenbaum"
+          ]
+        },
+        {
+          "text": "Saccarelli says evil is very much its subject, but remains a banal construct.",
+          "quote": {
+            "text": "a vacuous and disappointing film",
+            "source": "saccarelli"
+          },
+          "spoiler": "full",
+          "sources": [
+            "saccarelli"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Does the violence serve a purpose?",
+      "views": [
+        {
+          "text": "Bardem doesn’t like violence in movies unless there is a reason for it. He was dubious until he read the book.",
+          "quote": {
+            "text": "There is a difference between a violent movie and a movie about violence.",
+            "source": "bardem-macdonald"
+          },
+          "spoiler": "full",
+          "sources": [
+            "bardem-macdonald"
+          ]
+        },
+        {
+          "text": "Deakins says that without the violence, the latter part of the film wouldn’t have its strength.",
+          "spoiler": "full",
+          "sources": [
+            "deakins-rt"
+          ]
+        },
+        {
+          "text": "Rosenbaum suspects the Coens are really offering a convenient cop-out. Knowing their audience, he says, doesn’t mean they have anything to say we don’t already know.",
+          "spoiler": "full",
+          "sources": [
+            "rosenbaum"
+          ]
+        },
+        {
+          "text": "Saccarelli says the brutality of actual life is stylized here, and drained of its human qualities.",
+          "spoiler": "full",
+          "sources": [
+            "saccarelli"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Zophres found the haircut in a picture of a convict. Ethan Coen remembers a picture of a guy at a bar in West Texas in 1979. Bardem says it was his real hair, with no way to fix it.",
+      "spoiler": "none",
+      "sources": [
+        "zophres",
+        "coens-collider",
+        "bardem-irish"
+      ]
+    },
+    {
+      "text": "Brolin snapped his collarbone right before shooting, and told the Coens it was only a hairline fracture. In too much pain to hold up the gun for the antelope scene, he asked a Vietnam vet what a sniper would do.",
+      "spoiler": "light",
+      "sources": [
+        "brolin-independent"
+      ]
+    },
+    {
+      "text": "The dog in the river would do anything for its orange toy. Ethan Coen says that before each take Brolin showed the dog the toy, put it in his pants and jumped in.",
+      "spoiler": "light",
+      "sources": [
+        "coens-time"
+      ]
+    },
+    {
+      "text": "Brolin was making Grindhouse with Robert Rodriguez, who offered to film his audition on a million-dollar camera. Brolin says the Coens turned him down, but wanted to know who shot the tape.",
+      "spoiler": "none",
+      "sources": [
+        "brolin-independent"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.35,
+      "url": "https://www.jbhifi.com.au/products/no-country-for-old-men-2007-4k-ultra-hd-blu-ray"
+    },
+    "musicMinutes": {
+      "value": 16,
+      "sources": [
+        "burwell-disquiet",
+        "beadling"
+      ]
+    },
+    "sound": [
+      {
+        "word": "quiet",
+        "sources": [
+          "brophy",
+          "burwell-indiewire"
+        ]
+      }
+    ]
+  },
+  "reading": [
+    {
+      "title": "The Coen Brothers on No Country For Old Men",
+      "author": "Paul Greenwood",
+      "outlet": "The Skinny",
+      "year": 2008,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "light",
+      "url": "https://www.theskinny.co.uk/film/interviews/no-country-for-old-men-feature",
+      "covers": "The Coens on adapting the novel, with Brolin, Bardem and Macdonald on being cast.",
+      "sources": [
+        "coens-skinny"
+      ]
+    },
+    {
+      "title": "Exclusive Interview with Sound Designer/Re-recording Mixer Craig Berkey",
+      "author": "Jake Riehle",
+      "outlet": "Designing Sound",
+      "year": 2007,
+      "kind": "interview",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://designingsound.org/2007/11/no-country-for-old-men-exclusive-interview-with-sound-designerre-r",
+      "covers": "The sound designer on the wind, the silenced gun and the hotel sequence.",
+      "sources": [
+        "berkey"
+      ]
+    },
+    {
+      "title": "Reading Costume Design in No Country for Old Men",
+      "author": "Bonnie Radcliffe",
+      "outlet": "Clothes on Film",
+      "year": 2020,
+      "kind": "essay",
+      "minutes": 7,
+      "spoiler": "full",
+      "url": "https://clothesonfilm.net/?p=4714",
+      "covers": "What each character wears, and what happens to the clothes.",
+      "sources": [
+        "radcliffe"
+      ]
+    },
+    {
+      "title": "All the Pretty Carnage",
+      "author": "Jonathan Rosenbaum",
+      "outlet": "Chicago Reader",
+      "year": 2007,
+      "kind": "review",
+      "minutes": 7,
+      "spoiler": "full",
+      "url": "https://chicagoreader.com/film/all-the-pretty-carnage/",
+      "covers": "A dissenting review, on why audiences are drawn to films about killers.",
+      "sources": [
+        "rosenbaum"
+      ]
+    },
+    {
+      "title": "Girls and old men talking: gender, power, and sound in the Coen brothers’ No Country for Old Men and True Grit",
+      "author": "Laura L. Beadling",
+      "outlet": "The Cine-Files",
+      "year": 2015,
+      "kind": "essay",
+      "minutes": 27,
+      "spoiler": "full",
+      "url": "https://www.thecine-files.com/girls-and-old-men-talking/",
+      "covers": "A study of voice, wind and music in two Coen films. It also gives away True Grit.",
+      "sources": [
+        "beadling"
+      ]
+    }
+  ],
+  "drewOn": [
+    {
+      "title": "The Ballad of Cable Hogue",
+      "year": 1970,
+      "sources": [
+        "deakins-variety"
+      ]
+    },
+    {
+      "title": "Bring Me the Head of Alfredo Garcia",
+      "year": 1974,
+      "sources": [
+        "deakins-variety",
+        "deakins-slashfilm"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Close-up",
+      "definition": "A framing that shows something relatively large, most often a person’s head from the neck up.",
+      "sources": [
+        "film-art"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Roger Ebert’s review and Jim Emerson’s essays at RogerEbert.com; Dennis Lim’s sound article in The New York Times; Peter Bradshaw in The Guardian; Rahul Hamid in Senses of Cinema; Filmmaker; Chronicles; The New York Sun; the Cannes press conference; Miguel Mera’s video essay statement at Southampton",
+      "why": "Their sites refused automated requests, so they could not be read. Worth reading by hand."
+    },
+    {
+      "what": "Ryan Parker’s review in the Journal of Religion & Film",
+      "why": "Only the abstract page could be opened; the full text was refused."
+    },
+    {
+      "what": "Carter Burwell’s own notes on the score, at carterburwell.com",
+      "why": "The page was not found at the addresses tried, so his words are taken from an interview and from Disquiet."
+    },
+    {
+      "what": "The Below the Line interviews with the Coens and Jess Gonchor",
+      "why": "The links now lead to an unrelated home page. No interview with the production designer about this film could be read."
+    },
+    {
+      "what": "Average shot length",
+      "why": "No published figure was found."
+    },
+    {
+      "what": "Jim Emerson and Glenn Kenny on the opening and the ending, quoted by Christopher Orr in The New Republic",
+      "why": "Available only as extracts; the same scenes are covered first-hand elsewhere."
+    },
+    {
+      "what": "Deakins’s lens notes on his own forum",
+      "why": "Read, but too technical for the notes, and nobody else speaks about it."
+    },
+    {
+      "what": "Encyclopedia, trivia, fan and student pages",
+      "why": "Not named professional or scholarly sources."
+    }
+  ]
+}
