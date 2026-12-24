@@ -1,0 +1,739 @@
+{
+  "film": {
+    "title": "No Country for Old Men",
+    "year": 2007,
+    "director": "Joel Coen and Ethan Coen",
+    "runtime": 122,
+    "letterboxd": "https://letterboxd.com/film/no-country-for-old-men/",
+    "tmdbId": 6977
+  },
+  "sources": [
+    {
+      "id": "coens-filmink",
+      "person": "Joel Coen and Ethan Coen",
+      "role": "filmmaker",
+      "job": "Directors",
+      "outlet": "FilmInk",
+      "year": 2016,
+      "url": "https://www.filmink.com.au/rewind-the-making-of-no-country-for-old-men/",
+      "access": "first-hand"
+    },
+    {
+      "id": "coens-irish",
+      "person": "Joel Coen and Ethan Coen",
+      "role": "filmmaker",
+      "job": "Directors",
+      "outlet": "The Irish Times",
+      "year": 2008,
+      "url": "https://www.irishtimes.com/news/macho-men-in-coen-country-1.930288",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-rt",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Rotten Tomatoes interview",
+      "year": 2008,
+      "url": "https://editorial.rottentomatoes.com/article/rt-interview-roger-deakins-on-no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-npr",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "NPR, All Things Considered",
+      "year": 2009,
+      "url": "https://www.npr.org/transcripts/114249616",
+      "access": "first-hand"
+    },
+    {
+      "id": "burwell-indiewire",
+      "person": "Carter Burwell",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "IndieWire, carried by Yahoo",
+      "year": 2020,
+      "url": "https://www.yahoo.com/entertainment/carter-burwell-remembers-no-country-173254081.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "burwell-notes",
+      "person": "Carter Burwell",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "carterburwell.com",
+      "year": 2007,
+      "url": "https://disquiet.com/2007/12/03/mp3s-of-13rd-of-carter-burwells-no-country-score/",
+      "access": "second-hand",
+      "quotedBy": "Disquiet"
+    },
+    {
+      "id": "lievsay",
+      "person": "Skip Lievsay",
+      "role": "filmmaker",
+      "job": "Supervising sound editor",
+      "outlet": "Focus Features",
+      "year": 2009,
+      "url": "https://www.focusfeatures.com/article/serious_sounds__skip_lievsay_on_sound_design",
+      "access": "first-hand"
+    },
+    {
+      "id": "zophres",
+      "person": "Mary Zophres",
+      "role": "filmmaker",
+      "job": "Costume designer",
+      "outlet": "Awards Daily",
+      "year": 2019,
+      "url": "https://awardsdaily.com/?p=134697",
+      "access": "first-hand"
+    },
+    {
+      "id": "cast-w",
+      "person": "Javier Bardem, Josh Brolin and Tommy Lee Jones",
+      "role": "filmmaker",
+      "job": "Lead actors",
+      "outlet": "W",
+      "year": 2007,
+      "url": "https://www.wmagazine.com/story/no-country-for-old-men",
+      "access": "first-hand"
+    },
+    {
+      "id": "jones-uncut",
+      "person": "Tommy Lee Jones",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Uncut",
+      "year": 2008,
+      "url": "https://www.slashfilm.com/553922/the-no-country-for-old-men-ending-10-years-later/",
+      "access": "second-hand",
+      "quotedBy": "SlashFilm"
+    },
+    {
+      "id": "churner",
+      "person": "Leah Churner",
+      "role": "critic",
+      "outlet": "Reverse Shot",
+      "year": 2009,
+      "url": "https://reverseshot.org/symposiums/entry/10/17_no_country_old_men",
+      "access": "first-hand"
+    },
+    {
+      "id": "rosenbaum",
+      "person": "Jonathan Rosenbaum",
+      "role": "critic",
+      "outlet": "Chicago Reader, reprinted on his own site",
+      "year": 2007,
+      "url": "https://jonathanrosenbaum.net/2024/12/all-the-pretty-carnage/",
+      "access": "first-hand"
+    },
+    {
+      "id": "sarris",
+      "person": "Andrew Sarris",
+      "role": "critic",
+      "outlet": "The New York Observer",
+      "year": 2007,
+      "url": "https://observer.com/2007/10/just-shoot-me-nihilism-crashes-lumet-and-coen-bros/",
+      "access": "first-hand"
+    },
+    {
+      "id": "brophy",
+      "person": "Philip Brophy",
+      "role": "scholar",
+      "job": "Writer on film sound",
+      "outlet": "Film Comment, reprinted on his own site",
+      "year": 2008,
+      "url": "https://www.philipbrophy.com/projects/sound/09.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "rutigliano",
+      "person": "Olivia Rutigliano",
+      "role": "scholar",
+      "job": "Literature and theatre scholar",
+      "outlet": "CrimeReads",
+      "year": 2025,
+      "url": "https://crimereads.com/scene-of-the-crime-the-coin-toss-fromno-country-for-old-men/",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell and Kristin Thompson",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 7th ed., glossary",
+      "year": 2004,
+      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf",
+      "access": "first-hand"
+    }
+  ],
+  "before": [
+    {
+      "text": "Joel Coen describes Cormac McCarthy’s book as a pulpy type of novel that subverts what those formulas lead you to expect and becomes something completely different. He was also drawn to a story rooted in a specific place the brothers know something about.",
+      "spoiler": "none",
+      "sources": ["coens-filmink"]
+    },
+    {
+      "text": "Deakins says the Coens wanted the lighting and filming to be very matter of fact. They did not want to sensationalise the violence, or to play it down.",
+      "quote": {
+        "text": "It is just there and you have to accept it.",
+        "source": "deakins-rt"
+      },
+      "spoiler": "none",
+      "sources": ["deakins-rt"]
+    },
+    {
+      "text": "The film is set in West Texas, but Deakins says most of it was shot in New Mexico, which had better tax breaks. The main unit spent seven or eight days in Marfa, Texas, because they wanted the feeling of the borderland.",
+      "spoiler": "none",
+      "sources": ["deakins-rt"]
+    },
+    {
+      "text": "Burwell says a recognizable instrument told you that you were in a Hollywood movie, so they decided they could not have any. By his count there are 16 minutes of music, almost six of them in the end titles.",
+      "quote": {
+        "text": "it's always snuck in behind wind or car sounds",
+        "source": "burwell-indiewire"
+      },
+      "spoiler": "none",
+      "sources": ["burwell-indiewire", "burwell-notes"]
+    },
+    {
+      "text": "Lievsay calls the soundtrack a collaboration in minimalism, using the fewest sounds that could tell the story. He says Craig Berkey cut the entire soundtrack by himself.",
+      "quote": {
+        "text": "It was almost like sound design haiku",
+        "source": "lievsay"
+      },
+      "spoiler": "none",
+      "sources": ["lievsay"]
+    },
+    {
+      "text": "Zophres says the West Texas landscape defined the film’s palette, with Javier Bardem’s character at its darkest end. She had not worked in the genre before.",
+      "quote": {
+        "text": "The landscape spoke volumes to all of us.",
+        "source": "zophres"
+      },
+      "spoiler": "none",
+      "sources": ["zophres"]
+    },
+    {
+      "text": "Churner, an admirer who had watched it at least five times by 2009, calls it the high point of the Coens’ career. She sees their restraint most clearly in the score and the characters.",
+      "quote": {
+        "text": "the book inspired them to try out a new asceticism",
+        "source": "churner"
+      },
+      "spoiler": "none",
+      "sources": ["churner"]
+    },
+    {
+      "text": "Sarris, a dissenter, finds it too nihilistic for his taste. He expects it to top his list of movies that other people liked and he did not, though he is not sorry he saw it.",
+      "quote": {
+        "text": "an exercise in cosmic futility",
+        "source": "sarris"
+      },
+      "spoiler": "light",
+      "sources": ["sarris"]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The landscapes that open the film",
+      "notice": "The still frames. Deakins went to West Texas to shoot them while the film was being prepared.",
+      "lens": "camera",
+      "spoiler": "none",
+      "sources": ["deakins-rt"]
+    },
+    {
+      "trigger": "Whenever you hear wind or a car",
+      "notice": "Whether there is music hidden behind it.",
+      "lens": "sound",
+      "spoiler": "none",
+      "sources": ["burwell-indiewire"]
+    },
+    {
+      "trigger": "Footsteps in a quiet scene",
+      "notice": "How loud they are. Making footsteps much louder than normal was one of the things the sound team tried.",
+      "lens": "sound",
+      "spoiler": "none",
+      "sources": ["lievsay"]
+    },
+    {
+      "trigger": "Thunder in the background",
+      "notice": "The weather itself. Bardem says the thunder is real, and Brolin says the forecast had been for blue sky.",
+      "lens": "context",
+      "spoiler": "none",
+      "sources": ["cast-w"]
+    },
+    {
+      "trigger": "Someone puts on or takes off a hat",
+      "notice": "The gesture itself, and how long people’s glances last.",
+      "lens": "performance",
+      "spoiler": "none",
+      "sources": ["churner"]
+    },
+    {
+      "trigger": "A small gesture seen from a distance",
+      "notice": "That no close-up points it out. You are being trusted to pick it up.",
+      "lens": "staging",
+      "spoiler": "none",
+      "sources": ["cast-w"]
+    },
+    {
+      "trigger": "A crumpled snack wrapper on a counter",
+      "notice": "How it keeps moving after it is let go.",
+      "lens": "camera",
+      "spoiler": "none",
+      "sources": ["rutigliano"]
+    },
+    {
+      "trigger": "Any scene at dusk or dawn",
+      "notice": "The cool, bluish light.",
+      "lens": "light",
+      "spoiler": "none",
+      "sources": ["churner"]
+    },
+    {
+      "trigger": "Whenever the cuts start to come faster",
+      "notice": "The pattern of quicker and quicker cuts, as in a classic thriller.",
+      "lens": "editing",
+      "spoiler": "none",
+      "sources": ["churner"]
+    },
+    {
+      "trigger": "Any big, boxy truck",
+      "notice": "Its shape and its Seventies colours, such as yellow and powder blue.",
+      "lens": "design",
+      "spoiler": "none",
+      "sources": ["churner"]
+    }
+  ],
+  "after": [
+    {
+      "question": "What does the ending leave us with?",
+      "notes": [
+        {
+          "text": "Ethan Coen says you think it is a chase movie, which ends when the good guy and the bad guy confront each other. That expectation is confounded, he says, and reading the book you are left asking what the point is, if that was not it.",
+          "quote": {
+            "text": "it puts you at sea, in an interesting way",
+            "source": "coens-filmink"
+          },
+          "spoiler": "full",
+          "sources": ["coens-filmink"]
+        },
+        {
+          "text": "Jones calls Bell’s last speech a contemplation of hope. He asks whether hope is an illusion or just a dream, and if it is, whether the dream is real.",
+          "quote": {
+            "text": "a dream about however dark and cold the world might be",
+            "source": "jones-uncut"
+          },
+          "spoiler": "full",
+          "sources": ["jones-uncut"]
+        },
+        {
+          "text": "Jones says the speech took one take, and that it was not tough to do.",
+          "quote": {
+            "text": "I’d been practicin’.",
+            "source": "cast-w"
+          },
+          "spoiler": "full",
+          "sources": ["cast-w"]
+        },
+        {
+          "text": "Churner says the denouement is not gratifying, since Chigurh gets away. For her the core mystery is existential, and the real matter is the ugly side of surviving into old age.",
+          "spoiler": "full",
+          "sources": ["churner"]
+        },
+        {
+          "text": "Sarris recalls that the Coens introduced Bardem as their own Lee Van Cleef. Van Cleef’s villains always came to a bad end in Sergio Leone’s films, he says, while Chigurh goes on unchecked. It is one reason he prefers Leone.",
+          "spoiler": "full",
+          "sources": ["sarris"]
+        }
+      ]
+    },
+    {
+      "question": "Is Chigurh a man, or something else?",
+      "notes": [
+        {
+          "text": "Bardem is not entirely sure whether McCarthy meant the killer to be human or a force of fate that happens to the other characters. He thinks the story works so well that you do not question whether it matters.",
+          "spoiler": "full",
+          "sources": ["cast-w"]
+        },
+        {
+          "text": "Rutigliano calls him a kind of angel of death. By using coin tosses to decide whom to kill, she says, he becomes a means for the universe’s ends.",
+          "spoiler": "full",
+          "sources": ["rutigliano"]
+        },
+        {
+          "text": "Rosenbaum says the film offers almost no psychological speculation about what makes him tick. He thinks viewers are clearly expected to regard the way he kills, without so much as a twitch, with a certain awe.",
+          "spoiler": "full",
+          "sources": ["rosenbaum"]
+        }
+      ]
+    },
+    {
+      "question": "What is the violence for?",
+      "notes": [
+        {
+          "text": "Deakins says that without the violence, and the world it sets up, the latter part of the film would not have its strength.",
+          "spoiler": "full",
+          "sources": ["deakins-rt"]
+        },
+        {
+          "text": "Joel Coen says the novel is about a character trying to come to terms with a violent and unforgiving world. He does not see that as a specifically American problem, though the setting is a very specific place in West Texas.",
+          "spoiler": "full",
+          "sources": ["coens-filmink"]
+        },
+        {
+          "text": "Rosenbaum calls it a very well-made genre exercise and admires the Coens’ storytelling craft, but cannot figure out what they think it is for. He wonders whether so bleak a picture of human nature reassures some viewers about their own apathy in the face of atrocity.",
+          "quote": {
+            "text": "what use they think they’re putting that creativity and craft to",
+            "source": "rosenbaum"
+          },
+          "spoiler": "full",
+          "sources": ["rosenbaum"]
+        }
+      ]
+    },
+    {
+      "question": "Why are some of the killings left unseen?",
+      "notes": [
+        {
+          "text": "Late in the film Chigurh leaves a house and checks the soles of his boots, seen from across the street. Brolin says the Coens trust the audience to pick up on it, where a lesser director would have cut to a close-up of the foot.",
+          "spoiler": "full",
+          "sources": ["cast-w"]
+        },
+        {
+          "text": "Rosenbaum finds a certain cleverness in skipping some of the murders toward the end. He says it flatters viewers by suggesting they are sophisticated enough to imagine the carnage themselves.",
+          "spoiler": "full",
+          "sources": ["rosenbaum"]
+        }
+      ]
+    },
+    {
+      "question": "What is going on in the gas station scene?",
+      "notes": [
+        {
+          "text": "Rutigliano sees the set foreshadowing the danger the clerk is in. The turning point for her is his having married into the business: Chigurh takes it that the man has bucked his station in life and must be tested.",
+          "quote": {
+            "text": "The tire chains behind him hang like nooses",
+            "source": "rutigliano"
+          },
+          "spoiler": "full",
+          "sources": ["rutigliano"]
+        },
+        {
+          "text": "Rutigliano also points to the register, which reads .21, the lucky number in blackjack. She suggests it may show that the clerk was destined to win all along.",
+          "spoiler": "full",
+          "sources": ["rutigliano"]
+        },
+        {
+          "text": "Churner counts the scene among at least two that Bardem plays for laughs. The other is his visit to the trailer park office.",
+          "spoiler": "full",
+          "sources": ["churner"]
+        }
+      ]
+    },
+    {
+      "question": "What does the near-silence do?",
+      "notes": [
+        {
+          "text": "Burwell recalls that the brothers differed. Ethan doubted any score would work, because the silence was an important part of the tension. Joel felt some parts still needed the dramatic lift that music can bring.",
+          "spoiler": "full",
+          "sources": ["burwell-indiewire"]
+        },
+        {
+          "text": "Burwell and Lievsay traded examples early on. Lievsay sent processed sound effects, and Burwell sent tones, mostly sine and sawtooth waves and singing bowls.",
+          "quote": {
+            "text": "the music comes out of and sinks back into the sound effects",
+            "source": "burwell-notes"
+          },
+          "spoiler": "full",
+          "sources": ["burwell-notes"]
+        },
+        {
+          "text": "Brophy says Burwell’s featureless score focuses our experience of the film’s silence. He hears only five or six musical moments before the credits, and calls the cattle gun a modern instrument of musical death.",
+          "quote": {
+            "text": "a sustained, diffused choral murmur",
+            "source": "brophy"
+          },
+          "spoiler": "full",
+          "sources": ["brophy"]
+        },
+        {
+          "text": "Lievsay says that with no music the sound effects also had to be dramatic. His simplified rule is that you have to be quiet before you are loud.",
+          "spoiler": "full",
+          "sources": ["lievsay"]
+        }
+      ]
+    },
+    {
+      "question": "How was Bell’s return to the motel lit?",
+      "notes": [
+        {
+          "text": "Deakins counts this among the most successful scenes, and loves the close-up of the hole where the lock was. Bell stands backlit by his car, and they cheated so that both headlights seem to throw his silhouette on the wall. It was something they came up with at the time.",
+          "quote": {
+            "text": "this really fractured, odd image",
+            "source": "deakins-npr"
+          },
+          "spoiler": "full",
+          "sources": ["deakins-npr"]
+        }
+      ]
+    },
+    {
+      "question": "Where did Chigurh’s look come from?",
+      "notes": [
+        {
+          "text": "Joel Coen says the hair came from a photograph of a man in a bar in a Texas border town in 1979.",
+          "quote": {
+            "text": "we just copied it",
+            "source": "coens-irish"
+          },
+          "spoiler": "full",
+          "sources": ["coens-irish"]
+        },
+        {
+          "text": "Zophres says it came from a picture of a convict she found in the Warner Brothers research library. She showed it to the Coens, and hair designer Paul LeBlanc took it to another level.",
+          "spoiler": "full",
+          "sources": ["zophres"]
+        },
+        {
+          "text": "Zophres saw Chigurh as someone trying to fit in because he knew he did not. She made his cowboy boots pointed enough to seem like a possible weapon.",
+          "spoiler": "full",
+          "sources": ["zophres"]
+        }
+      ]
+    },
+    {
+      "question": "Is it a western?",
+      "notes": [
+        {
+          "text": "Ethan Coen says they were aware of the link to Sam Peckinpah, because of the southwestern setting and the very male story. Joel says Woody Harrelson’s part of the film reminded them of a Peckinpah character.",
+          "spoiler": "full",
+          "sources": ["coens-irish"]
+        },
+        {
+          "text": "Brophy calls it arguably the first Western to sidestep the genre’s later restagings and occupy the silence of John Wayne’s stare in The Searchers.",
+          "spoiler": "full",
+          "sources": ["brophy"]
+        }
+      ]
+    },
+    {
+      "question": "What changed from the book?",
+      "notes": [
+        {
+          "text": "Joel Coen repeats Ethan’s account of how they collaborate on an adaptation: one types while the other holds the book open flat.",
+          "spoiler": "full",
+          "sources": ["coens-irish"]
+        },
+        {
+          "text": "Churner finds the film funnier and more suspenseful than the novel. She notes that the Coens dropped Bell’s back story of survivor’s guilt and the young hitchhiker Moss picks up.",
+          "spoiler": "full",
+          "sources": ["churner"]
+        },
+        {
+          "text": "Rosenbaum says the Coens show off their narrative expertise by turning some of the sheriff’s monologues into terse dialogue, and even more by setting the separate movements of Moss and Chigurh side by side.",
+          "spoiler": "full",
+          "sources": ["rosenbaum"]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "RT interview: Roger Deakins on No Country for Old Men",
+      "author": "Joanna Cohen",
+      "outlet": "Rotten Tomatoes",
+      "year": 2008,
+      "kind": "interview",
+      "minutes": 4,
+      "spoiler": "light",
+      "url": "https://editorial.rottentomatoes.com/article/rt-interview-roger-deakins-on-no-country-for-old-men",
+      "covers": "The cinematographer on locations, storyboards, violence and a quiet set.",
+      "sources": ["deakins-rt"]
+    },
+    {
+      "title": "Carter Burwell Remembers the No Country for Old Men Score That Never Was",
+      "author": "Ryan Lattanzio",
+      "outlet": "IndieWire, carried by Yahoo",
+      "year": 2020,
+      "kind": "interview",
+      "minutes": 3,
+      "spoiler": "light",
+      "url": "https://www.yahoo.com/entertainment/carter-burwell-remembers-no-country-173254081.html",
+      "covers": "The composer on how little music there is, and on The Tragedy of Macbeth.",
+      "sources": ["burwell-indiewire"]
+    },
+    {
+      "title": "Serious Sounds: Skip Lievsay on Sound Design",
+      "author": "Scott Macaulay",
+      "outlet": "Focus Features",
+      "year": 2009,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "light",
+      "url": "https://www.focusfeatures.com/article/serious_sounds__skip_lievsay_on_sound_design",
+      "covers": "The sound editor on 25 years with the Coens. Mostly about A Serious Man, and describes scenes from it.",
+      "sources": ["lievsay"]
+    },
+    {
+      "title": "Roger Deakins, Keeping An Eye On The Small Things",
+      "author": "Melissa Block",
+      "outlet": "NPR",
+      "year": 2009,
+      "kind": "interview",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://www.npr.org/transcripts/114249616",
+      "covers": "Deakins watches the motel scene and talks through its light. Covers other films too.",
+      "sources": ["deakins-npr"]
+    },
+    {
+      "title": "Rewind: The Making Of No Country For Old Men",
+      "author": "David Michael",
+      "outlet": "FilmInk",
+      "year": 2016,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://www.filmink.com.au/rewind-the-making-of-no-country-for-old-men/",
+      "covers": "The Coens, Bardem and Brolin at Cannes, on casting, violence and the ending.",
+      "sources": ["coens-filmink"]
+    },
+    {
+      "title": "Macho men in Coen country",
+      "author": "John Patterson",
+      "outlet": "The Irish Times",
+      "year": 2008,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://www.irishtimes.com/news/macho-men-in-coen-country-1.930288",
+      "covers": "The Coens on Peckinpah, the haircut, casting and an abandoned war film.",
+      "sources": ["coens-irish"]
+    },
+    {
+      "title": "No Country for Old Men",
+      "author": "Kevin West",
+      "outlet": "W",
+      "year": 2007,
+      "kind": "interview",
+      "minutes": 11,
+      "spoiler": "full",
+      "url": "https://www.wmagazine.com/story/no-country-for-old-men",
+      "covers": "A profile of Jones, Bardem and Brolin, with stories from the shoot.",
+      "sources": ["cast-w"]
+    },
+    {
+      "title": "Found in Translation",
+      "author": "Leah Churner",
+      "outlet": "Reverse Shot",
+      "year": 2009,
+      "kind": "essay",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://reverseshot.org/symposiums/entry/10/17_no_country_old_men",
+      "covers": "An admiring essay that compares the film with the novel.",
+      "sources": ["churner"]
+    },
+    {
+      "title": "All the Pretty Carnage",
+      "author": "Jonathan Rosenbaum",
+      "outlet": "Chicago Reader, reprinted on his own site",
+      "year": 2007,
+      "kind": "review",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://jonathanrosenbaum.net/2024/12/all-the-pretty-carnage/",
+      "covers": "A dissenting review on the appeal of screen killers in wartime.",
+      "sources": ["rosenbaum"]
+    },
+    {
+      "title": "Just Shoot Me! Nihilism Crashes Lumet and Coen Bros.",
+      "author": "Andrew Sarris",
+      "outlet": "The New York Observer",
+      "year": 2007,
+      "kind": "review",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://observer.com/2007/10/just-shoot-me-nihilism-crashes-lumet-and-coen-bros/",
+      "covers": "A dissenting review. Also gives away the plot of Before the Devil Knows You’re Dead.",
+      "sources": ["sarris"]
+    },
+    {
+      "title": "The Sound of Nothing",
+      "author": "Philip Brophy",
+      "outlet": "Film Comment, reprinted on his own site",
+      "year": 2008,
+      "kind": "essay",
+      "minutes": 3,
+      "spoiler": "full",
+      "url": "https://www.philipbrophy.com/projects/sound/09.html",
+      "covers": "A short, dense essay on silence, the score and the cattle gun.",
+      "sources": ["brophy"]
+    },
+    {
+      "title": "Scene of the Crime: The Coin Toss from No Country for Old Men",
+      "author": "Olivia Rutigliano",
+      "outlet": "CrimeReads",
+      "year": 2025,
+      "kind": "essay",
+      "minutes": 3,
+      "spoiler": "full",
+      "url": "https://crimereads.com/scene-of-the-crime-the-coin-toss-fromno-country-for-old-men/",
+      "covers": "A close reading of the gas station scene.",
+      "sources": ["rutigliano"]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Close-up",
+      "definition": "A framing that shows something fairly large, most often a person’s head, or an object of similar size that fills most of the screen.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Cut",
+      "definition": "In a finished film, an instant change from one framing to another.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Genre",
+      "definition": "A type of film that audiences and filmmakers recognize by its familiar storytelling conventions, such as the Western.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Roger Deakins’s masterclass in British Cinematographer, on lighting the desert basin at night",
+      "why": "The site refused the request. The strongest candidate for reading by hand."
+    },
+    {
+      "what": "RogerEbert.com (Roger Ebert’s review and two Scanners posts on Rosenbaum and on the sound), the Guardian review and interview, the Cannes press conference page, Screen Daily, Senses of Cinema, The Playlist, True West, Christian Century, Uncut and a Time piece on the ending",
+      "why": "Their sites refused automated requests, so they could not be read."
+    },
+    {
+      "what": "An article in the journal Miranda, a Taylor & Francis chapter on the soundtrack, and Miguel Mera’s work on the sound at the University of Southampton",
+      "why": "Not readable: a robot check, a page with almost no text, and a refusal. These are the main gap in scholarship."
+    },
+    {
+      "what": "Carter Burwell’s own page about the film",
+      "why": "The address tried returned nothing, so his notes are cited second-hand through Disquiet."
+    },
+    {
+      "what": "Films the makers drew on",
+      "why": "None is listed. The Coens accept a likeness to Peckinpah without naming a film, Joel Coen agrees to a comparison with Hell in the Pacific, and Deakins told SlashFilm it felt in the vein of Bring Me the Head of Alfredo Garcia. None calls these an influence."
+    },
+    {
+      "what": "Read but not used: Coen interviews in Collider, The Skinny, CBS/AP and Time; Roger Deakins in SlashFilm; Javier Bardem in The Irish Times; Emanuel Levy (FIPRESCI); Emanuele Saccarelli (WSWS); Hattie Lindert (The A.V. Club)",
+      "why": "Cut to stay within 15 sources on the film. Saccarelli is a third strong dissent."
+    },
+    {
+      "what": "Jess Gonchor, production designer, at the BFI",
+      "why": "Read in full, but it is about Hail, Caesar! and says nothing specific about this film."
+    },
+    {
+      "what": "Encyclopedia, trivia, student and aggregator pages",
+      "why": "Not named, first-hand sources."
+    }
+  ]
+}
