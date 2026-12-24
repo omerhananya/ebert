@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { moving } from './picture.tsx';
 import { addFilm, findFilm, picks, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
 import { split } from './art.ts';
 import { day, directorOf, FilmCard, filmPath, Poster, runtimeOf, SettingsLink, time, tint, useLook } from './parts.tsx';
@@ -78,6 +79,40 @@ function Group({ name, children }: { name: string; children: ComponentChildren }
   return <section class="group"><h2 class="heading">{name}</h2>{children}</section>;
 }
 
+/** The order of the list. The other choices unfold under it, in the app's own style. */
+function Sort({ sorts, sort, choose }: { sorts: string[]; sort: string; choose: (name: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setOpen(false); button.current?.focus(); }
+      const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const choices = [...box.current!.querySelectorAll<HTMLElement>('[role=menuitemradio]')], at = choices.indexOf(document.activeElement as HTMLElement);
+      choices[at < 0 ? 0 : (at + step + choices.length) % choices.length].focus();
+    };
+    addEventListener('pointerdown', outside);
+    addEventListener('keydown', key);
+    return () => { removeEventListener('pointerdown', outside); removeEventListener('keydown', key); };
+  }, [open]);
+  return (
+    <div class="sort" ref={box} onFocusOut={(e) => { if (e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) setOpen(false); }}>
+      <button class="label" ref={button} aria-haspopup="menu" aria-expanded={open} aria-label={`Sort by: ${sort}`} onClick={() => setOpen(!open)}>
+        {sort}<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      {open && (
+        <div class={moving() ? 'choices unfolds' : 'choices'} role="menu" aria-label="Sort by">
+          {sorts.map((name) => <button key={name} class="heading" role="menuitemradio" aria-checked={name === sort} onClick={() => { choose(name); setOpen(false); button.current?.focus({ preventScroll: true }); }}>{name}</button>)}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Library() {
   const { library, packs, sorted } = useStore();
   const [{ query, list }, setView] = useState(kept);
@@ -104,9 +139,7 @@ export function Library() {
           <>
             <div class="lists label">
               {['Watchlist', 'Watched'].map((name) => <button key={name} class="label" aria-pressed={name === list} onClick={() => view({ list: name })}>{name}</button>)}
-              {shelves.length > 0 && <select class="label" aria-label="Sort by" value={sort} onChange={(e) => setSort(list, e.currentTarget.value)}>
-                  {sorts.map((name) => <option key={name}>{name}</option>)}
-                </select>}
+              {shelves.length > 0 && <Sort key={list} sorts={sorts} sort={sort} choose={(name) => setSort(list, name)} />}
             </div>
             {shelves.map(({ name, films }) => (
               <Group key={name} name={name}>

@@ -5,7 +5,7 @@ import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, type Scene 
 import type { Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top } from './parts.tsx';
-import { Picture } from './picture.tsx';
+import { moving, Picture } from './picture.tsx';
 
 /** Every page after the weave, in reading order. */
 export function trail(pack: Pack, watched: boolean): { name: string; page: string }[] {
@@ -192,15 +192,87 @@ export function Split({ film, pack, scene, watched }: PageProps) {
   );
 }
 
+const TURN = 460; // ms
+
+const Arrow = ({ back }: { back?: boolean }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={back ? 'M14.5 5l-7 7 7 7' : 'M9.5 5l7 7-7 7'} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+);
+
+/** Stories on cards. A card turns over under the finger, and the next story is on its back. */
 export function Stories({ film, pack, watched }: PageProps) {
-  const [at, go] = useState(0);
-  const stories = pack.anecdotes.filter((a) => sourcesFor(pack, a).length), story = stories[at % stories.length];
+  const [at, setAt] = useState(0);
+  const stories = pack.anecdotes.filter((a) => sourcesFor(pack, a).length), many = stories.length > 1;
+  const around = (i: number) => (i + stories.length) % stories.length;
+  const cards = useRef<(HTMLElement | null)[]>([]);
+  const turn = useRef({ now: 0, frame: 0, start: null as null | { x: number; y: number; width: number }, moved: false });
+
+  // `part` runs from -1, turned back to the story before, through 0 to 1, turned on to the next.
+  const show = (part: number) => {
+    turn.current.now = part;
+    const other = around(at + (part < 0 ? -1 : 1)), lift = Math.sin(Math.PI * Math.abs(part));
+    cards.current.forEach((card, i) => {
+      if (!card) return;
+      const angle = i === at ? -180 * part : i === other && part ? -180 * part + 180 * Math.sign(part) : null;
+      card.style.visibility = angle === null || Math.abs(angle) > 90 ? 'hidden' : 'visible';
+      card.style.transform = angle ? `perspective(1100px) translateY(${-14 * lift}px) scale(${1 - 0.06 * lift}) rotateY(${angle}deg)` : '';
+    });
+  };
+  useLayoutEffect(() => { show(0); return () => cancelAnimationFrame(turn.current.frame); }, [at]);
+
+  const settle = (to: -1 | 0 | 1) => {
+    cancelAnimationFrame(turn.current.frame);
+    const from = turn.current.now, began = performance.now(), time = moving() ? Math.max(1, TURN * Math.abs(to - from)) : 1;
+    const step = () => {
+      const done = Math.min(1, (performance.now() - began) / time);
+      show(from + (to - from) * (1 - (1 - done) ** 3));
+      if (done < 1) turn.current.frame = requestAnimationFrame(step);
+      else { turn.current.now = 0; if (to) setAt(around(at + to)); }
+    };
+    turn.current.frame = requestAnimationFrame(step);
+  };
+  const drag = {
+    onPointerDown: (e: PointerEvent) => {
+      turn.current.moved = false;
+      if (!many || !e.isPrimary || turn.current.now) return; // a turn already under way finishes first
+      turn.current.start = { x: e.clientX, y: e.clientY, width: (e.currentTarget as HTMLElement).offsetWidth };
+    },
+    onPointerMove: (e: PointerEvent) => {
+      const { start } = turn.current;
+      if (!start) return;
+      const across = start.x - e.clientX;
+      if (!turn.current.moved) {
+        if (Math.abs(across) < 8 || Math.abs(across) < Math.abs(e.clientY - start.y)) return;
+        turn.current.moved = true;
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      }
+      if (moving()) show(Math.max(-1, Math.min(1, across / start.width)));
+    },
+    onPointerUp: (e: PointerEvent) => {
+      const { start, moved } = turn.current;
+      turn.current.start = null;
+      if (!start || !moved) return;
+      const across = (start.x - e.clientX) / start.width;
+      settle(Math.abs(across) > 0.18 ? (across > 0 ? 1 : -1) : 0);
+    },
+    onPointerCancel: () => { if (turn.current.start && turn.current.moved) settle(0); turn.current.start = null; },
+    onClick: (e: MouseEvent) => { if (many && !turn.current.moved && !turn.current.now && !(e.target as HTMLElement).closest('a')) settle(1); },
+  };
   return (
     <Plain title="Stories from the set" page="stories" {...{ film, pack, watched }}>
-      <div class="stack-of" aria-live="polite">
-        <article key={at}><p class={story.text.length > 110 ? 'story long' : 'story'}>{story.text}</p><By pack={pack} item={story} /></article>
+      <div class="stack-of" {...drag}>
+        {stories.map((story, i) => (
+          <article key={i} ref={(el) => { cards.current[i] = el; }} aria-hidden={i !== at} class={i % 2 ? 'warm' : undefined}>
+            <p class={story.text.length > 110 ? 'story long' : 'story'}>{story.text}</p><By pack={pack} item={story} />
+          </article>
+        ))}
       </div>
-      {stories.length > 1 && <button class="btn quiet label end" onClick={() => go(at + 1)}>Next story</button>}
+      {many && (
+        <div class="flicks">
+          <button class="btn" aria-label="Previous story" onClick={() => { if (!turn.current.now) settle(-1); }}><Arrow back /></button>
+          <button class="btn" aria-label="Next story" onClick={() => { if (!turn.current.now) settle(1); }}><Arrow /></button>
+        </div>
+      )}
+      <p class="unseen" aria-live="polite">{at || turn.current.moved ? stories[at].text : ''}</p>
     </Plain>
   );
 }
