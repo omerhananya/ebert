@@ -19,6 +19,8 @@ export const state = {
   member: '',
   /** Films asked for from this phone, and where the request is. */
   requested: {} as Record<string, string>,
+  /** The chosen order of each list. */
+  sorted: {} as Record<string, string>,
   /** When the diary last brought something new. */
   feedChangedAt: null as string | null,
   problem: null as string | null,
@@ -72,12 +74,13 @@ export function setKey(key: string): Promise<boolean> {
 }
 
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'member', 'requested', 'feedChangedAt']);
+  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'member', 'requested', 'sorted', 'feedChangedAt']);
   state.packFiles = saved.packFiles ?? [];
   state.meta = saved.meta ?? {};
   state.tmdbKey = saved.tmdbKey ?? '';
   state.member = saved.member ?? '';
   state.requested = saved.requested ?? {};
+  state.sorted = saved.sorted ?? {};
   state.feedChangedAt = saved.feedChangedAt ?? null;
   const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
@@ -124,6 +127,12 @@ export function unfollow(): Promise<boolean> {
   Object.assign(state, { member: '', feedChangedAt: null });
   changed();
   return keep({ member: '', feedChangedAt: null });
+}
+
+export async function setSort(list: string, sort: string): Promise<void> {
+  state.sorted = { ...state.sorted, [list]: sort };
+  changed();
+  await keep({ sorted: state.sorted });
 }
 
 export async function requestPack(film: Film, link: string, member: string | null): Promise<void> {

@@ -3,7 +3,7 @@
   html { font: -apple-system-body; }
 }
 html { -webkit-text-size-adjust: 100%; background: var(--ground); }
-button, input, textarea { margin: 0; -webkit-appearance: none; appearance: none; }
+button, input, textarea, select { margin: 0; -webkit-appearance: none; appearance: none; }
 button:disabled { opacity: .5; cursor: default; }
 blockquote { margin: 0; }
 input[type=search]::-webkit-search-cancel-button { display: none; }
@@ -13,6 +13,8 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
   gap: var(--space-5);
   max-width: 560px;
   margin: 0 auto;
+  align-content: start;
+  min-height: 100dvh;
   outline: none;
   overflow-wrap: anywhere;
   padding: calc(env(safe-area-inset-top) + var(--space-4)) calc(env(safe-area-inset-right) + var(--space-4)) calc(env(safe-area-inset-bottom) + 56px + var(--space-5)) calc(env(safe-area-inset-left) + var(--space-4));

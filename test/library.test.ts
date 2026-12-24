@@ -131,6 +131,26 @@ test('watched: each film once, latest viewing first, undated last', () => {
   assert.equal(lib.watchedLatest(library).length, seen.length);
 });
 
+test('sorting: every order keeps the same films', () => {
+  const library = lib.mergeFeed(imported(), feed);
+  const packs = new Map([[film(library, 'Eraserhead').id, pack]]);
+  const flat = (shelves: lib.Shelf[]) => shelves.flatMap((s) => s.films);
+  const month = (date: string) => date.slice(0, 7);
+  for (const sort of lib.WATCHLIST_SORTS) assert.deepEqual(new Set(flat(lib.sortWatchlist(library, packs, sort))), new Set(lib.watchlist(library, packs)), sort);
+  for (const sort of lib.WATCHED_SORTS) {
+    const shelves = lib.sortWatched(library, sort, month);
+    assert.equal(flat(shelves).length, lib.watchedLatest(library).length, sort);
+    assert.equal(new Set(shelves.map((s) => s.name)).size, shelves.length, sort);
+  }
+  assert.equal(lib.sortWatchlist(library, packs, 'Packs first')[0].name, 'With a pack');
+  const years = flat(lib.sortWatchlist(library, packs, 'Release year')).map((f) => f.year ?? 0);
+  assert.deepEqual(years, [...years].sort((a, b) => b - a));
+  const ratings = flat(lib.sortWatched(library, 'Highest rated', month)).map((f) => lib.ratingOf(library, f) ?? -1);
+  assert.deepEqual(ratings, [...ratings].sort((a, b) => b - a));
+  const lowest = flat(lib.sortWatched(library, 'Lowest rated', month)).map((f) => lib.ratingOf(library, f) ?? 9);
+  assert.deepEqual(lowest, [...lowest].sort((a, b) => a - b));
+});
+
 test('search ignores case, accents and punctuation', () => {
   const library = imported();
   lib.addFilm(library.films, { title: 'Amélie', year: 2001 });
