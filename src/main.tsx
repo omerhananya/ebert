@@ -6,11 +6,10 @@ import './app.css';
 import { FilmPage } from './film.tsx';
 import { Library, Tonight } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
-import { guardForward } from './onward.ts';
-import { tonight } from './library.ts';
-import { tint, useLook } from './parts.tsx';
+import { Rail } from './pages.tsx';
 import { refresh, start, useStore } from './store.ts';
 import { travel } from './travel.ts';
+import { keepWay, route } from './way.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
@@ -21,8 +20,6 @@ const TABS: [to: string, name: string, icon: string][] = [
 const scrolls: Record<string, number> = {}; // where each tab was left
 let moved = false; // whether he has gone anywhere yet
 
-const route = () => location.hash.replace(/^#\/?/, '');
-
 function App() {
   const { ready, library, packs, problem } = useStore();
   const [path, setPath] = useState(route);
@@ -32,16 +29,14 @@ function App() {
     let at = route();
     const go = () => { const from = at, to = route(); at = to; moved = true; travel(from, to, () => setPath(to)); };
     const scroll = () => { if (route() === at) scrolls[at] = scrollY; };
-    addEventListener('hashchange', go);
+    const leave = keepWay(go);
     addEventListener('scroll', scroll, { passive: true });
-    return () => { removeEventListener('hashchange', go); removeEventListener('scroll', scroll); };
+    return () => { leave(); removeEventListener('scroll', scroll); };
   }, []);
 
   const [page, id, mode] = path.split('/').map(decodeURIComponent);
   const film = page === 'film' ? library.films.find((f) => f.id === id) : undefined;
   const pack = film && packs.get(film.id);
-  // The bar takes the colour of the film on screen.
-  const shown = film ?? (page ? undefined : tonight(library)), look = useLook(shown);
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
@@ -49,6 +44,7 @@ function App() {
     const inside = !!film && !mode && last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current);
     last.current = path;
     scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
+    dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
     if (moved) main.current?.focus({ preventScroll: true });
   }, [path, ready]);
 
@@ -63,8 +59,9 @@ function App() {
       {problem && <p class="card body" role="alert">{problem}</p>}
       {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
-    <nav class="tabs" aria-label="Main" style={shown && tint(look)}>
-      {TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
+    <nav class="tabs" aria-label="Main">
+      {film && pack && mode && <Rail film={film} pack={pack} page={mode} />}
+      {!(film && pack && mode) && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
         onClick={() => { if (to === path) scrollTo({ top: 0 }); }}>{to === tab ? name : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>}</a>)}
     </nav>
     </>
@@ -77,7 +74,6 @@ for (const pinch of ['gesturestart', 'gesturechange']) addEventListener(pinch, (
 // The same for the menu that Android opens on a long press.
 addEventListener('contextmenu', (e) => { if (!(e.target as Element).closest?.('input, textarea')) e.preventDefault(); });
 
-guardForward();
 render(<App />, document.getElementById('app')!);
 
 start().then(() => {

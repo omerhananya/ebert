@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { above, plan, up } from '../src/way.ts';
+
+const walk = (...to: string[]) => to.reduce<string[]>((path, next) => plan(path, next).path, []);
+
+test('back goes from a page to its film to the tab, however he moved sideways', () => {
+  const path = walk('films', 'film/heat', 'film/heat/story', 'film/heat/sound', 'film/heat/theme-1');
+  assert.deepEqual(path, ['films', 'film/heat', 'film/heat/theme-1']);
+  assert.equal(up(path), 'film/heat');
+  assert.equal(up(walk('films', 'film/heat')), 'films');
+});
+
+test('a film opened from Tonight goes back to Tonight', () => {
+  const path = walk('', 'film/heat', 'film/heat/story');
+  assert.equal(up(path), 'film/heat');
+  assert.equal(up(path.slice(0, 2)), '');
+});
+
+test('changing tabs never makes the path longer', () => {
+  assert.deepEqual(walk('', 'films', '', 'films'), ['films']);
+  assert.deepEqual(plan(['', 'film/heat', 'film/heat/story'], 'films'), { back: 2, add: false, path: ['films'] });
+});
+
+test('another film takes the place of the one it was opened from', () => {
+  assert.deepEqual(walk('films', 'film/heat', 'film/heat/story', 'film/ran'), ['films', 'film/ran']);
+});
+
+test('watching from Tonight ends on the film, one step from Tonight', () => {
+  const path = walk('', 'film/heat/watch', 'film/heat/finished', 'film/heat/stayed', 'film/heat');
+  assert.deepEqual(path, ['', 'film/heat']);
+});
+
+test('a page over a missing film still leads to it', () => {
+  assert.equal(up(['', 'film/heat/watch']), 'film/heat');
+  assert.deepEqual(above('pictures'), ['films', 'settings']);
+  assert.equal(up(['films', 'settings', 'pictures']), 'settings');
+});

@@ -40,7 +40,7 @@ export function Settings() {
   const film = usePictured();
   return (
     <div class="plain" style={tint(useLook(film))}>
-      <Top back="Films" to="#/films" />
+      <Top back="Films" />
       <h1 class="display">Settings</h1>
       <div class="settings">
         <section>
@@ -88,7 +88,7 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
   const from = Math.min(3, Math.max(1, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
   return (
     <div class="plain guide" style={tint(useLook(film))}>
-      <Top back="Settings" to="#/settings" />
+      <Top back="Settings" />
       <h1 class="display">How to read the pictures</h1>
       <p class="body soft">They are drawn from facts about each film, never from our opinion of it. They all move gently, within the same limits, and you can turn that off in Settings. These are for {film.title}.</p>
       <section>

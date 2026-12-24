@@ -4,6 +4,7 @@ import type { Film } from './library.ts';
 import { pillarName, sourcesFor, type Pack } from './pack.ts';
 import { By, filmPath, today, tint, useLook } from './parts.tsx';
 import { edit } from './store.ts';
+import { go } from './way.ts';
 
 /** Keeps the screen on, and asks again when he returns to the app. */
 function useAwake() {
@@ -28,7 +29,7 @@ export function Watch({ film, pack }: { film: Film; pack: Pack }) {
   useAwake();
   return (
     <main class="watch-mode watch">
-      <a class="close label" href={filmPath(film, 'finished')} onClick={leave}>Close</a>
+      <a class="close label" href={filmPath(film, 'finished')}>Close</a>
       <div class="cues" tabIndex={0} aria-label="Things to notice. Swipe to move between them.">
         {pack.during.filter((cue) => sourcesFor(pack, cue).length).map((cue, i) => (
           <section class="cue-text" key={i}>
@@ -44,23 +45,20 @@ export function Watch({ film, pack }: { film: Film; pack: Pack }) {
   );
 }
 
-/** Moves on without leaving this step behind the back button. */
-const leave = (e: MouseEvent) => { e.preventDefault(); location.replace((e.currentTarget as HTMLAnchorElement).href); };
-
 export function Finished({ film }: { film: Film }) {
   const yes = async () => {
     const saved = await edit((l) => {
       l.films.find((f) => f.id === film.id)!.markedWatched = today();
       if (l.pinned === film.id) l.pinned = null;
     });
-    if (saved) location.replace(filmPath(film, 'stayed'));
+    if (saved) go(filmPath(film, 'stayed'));
   };
   return (
     <main class="dark-step" style={tint(useLook(film))}>
       <h1>Did you finish it?</h1>
       <div class="stack">
         <button class="btn primary label wide" onClick={yes}>Yes, I watched it</button>
-        <a class="btn label wide" href="#/" onClick={leave}>Not yet</a>
+        <a class="btn label wide" href="#/">Not yet</a>
       </div>
     </main>
   );
@@ -68,14 +66,14 @@ export function Finished({ film }: { film: Film }) {
 
 export function Stayed({ film }: { film: Film }) {
   const { text, write, save } = useDraft(film);
-  const done = async () => { if (await save('after')) location.replace(filmPath(film)); };
+  const done = async () => { if (await save('after')) go(filmPath(film)); };
   return (
     <main class="dark-step write" style={tint(useLook(film))}>
       <h1 class="display">What stayed with you?</h1>
       <label class="body soft" for="stayed">Before you read what anyone else thought.</label>
       <textarea id="stayed" class="field words" value={text} onInput={(e) => write(e.currentTarget.value)} />
       <div class="pair">
-        <a class="btn label" href={filmPath(film)} onClick={leave}>Skip</a>
+        <a class="btn label" href={filmPath(film)}>Skip</a>
         <button class="btn primary label" disabled={!text.trim()} onClick={done}>Save</button>
       </div>
     </main>

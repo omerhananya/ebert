@@ -5,6 +5,7 @@ import { addFilm, findFilm, picks, search, sortWatched, sortWatchlist, tonight, 
 import { split } from './art.ts';
 import { day, directorOf, FilmCard, filmPath, Poster, runtimeOf, SettingsLink, time, tint, useLook } from './parts.tsx';
 import { edit, passOver, setSort, useStore } from './store.ts';
+import { go } from './way.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
 
 const START_STEP = 5 * 60 * 1000;
@@ -213,7 +214,7 @@ function Elsewhere({ query, here }: { query: string; here: Film[] }) {
   const open = async (found: Found) => {
     let film: Film | undefined;
     await edit((l) => { film = addFilm(l.films, found); });
-    location.hash = filmPath(film!);
+    go(filmPath(film!));
   };
   return (
     <>
