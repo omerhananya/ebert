@@ -1,0 +1,75 @@
+name: Sync from Letterboxd
+on:
+  workflow_dispatch:
+concurrency:
+  group: sync
+permissions:
+  contents: read
+jobs:
+  limit:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        name: Allow one sync an hour
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          since=$(date -u -d '1 hour ago' +%Y-%m-%dT%H:%M:%SZ)
+          go=true
+          runs=$(gh api "repos/$GH_REPO/actions/workflows/sync.yml/runs?created=>=$since&per_page=50" --jq '.workflow_runs[].id')
+          for id in $runs; do
+            [ "$id" = "$GITHUB_RUN_ID" ] && continue
+            done_at=$(gh api "repos/$GH_REPO/actions/runs/$id/jobs" --jq '.jobs[] | select(.name == "fetch" and .conclusion == "success") | .completed_at')
+            if [ -n "$done_at" ]; then
+              go=false
+              echo "Already synced at $done_at. Try again an hour after that." | tee -a "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+          done
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+  fetch:
+    needs: limit
+    if: needs.limit.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - id: save
+        name: Save the feed if it changed
+        run: |
+          git add public/data/feed.json
+          if git diff --cached --quiet; then
+            echo "Nothing new on Letterboxd." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync Letterboxd feed'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: fetch
+    if: needs.fetch.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

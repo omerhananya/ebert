@@ -1,0 +1,12 @@
+/* On iPhone, take the base size from the system so text follows Dynamic Type. */
+@supports (-webkit-touch-callout: none) {
+  html { font: -apple-system-body; }
+}
+html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+.screen {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + var(--space-5)) calc(env(safe-area-inset-right) + var(--space-4)) calc(env(safe-area-inset-bottom) + var(--space-5)) calc(env(safe-area-inset-left) + var(--space-4));
+}

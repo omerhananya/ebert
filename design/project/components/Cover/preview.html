@@ -1,0 +1,7 @@
+<!-- @dsCard height=320 -->
+<style>body{margin:0;background:var(--ground)}.c{position:relative;width:960px;height:320px;overflow:hidden}.c svg{position:absolute;inset:0}.t{position:absolute;left:32px;bottom:32px;width:440px}.n{font:400 120px/.95 var(--font-voice);letter-spacing:-.02em;color:var(--ink);margin:0}.g{font:400 14px/1.4 var(--font-app);color:var(--ink-soft);margin:12px 0 0}.v{fill:var(--velvet)}.d{fill:var(--velvet-deep)}.r{fill:var(--surface-raised)}.w{fill:var(--watch-red)}.v,.w{rx:var(--radius-card)}</style>
+<div class="c"><!-- blocks: velvet 380x188, watch-red 72x168, velvet-deep and surface-raised rows
+arrangement: one wide slab bleeding off the top right, a narrow slab beside it, rows across the foot
+pattern: half-rounds, from "soft" and "a dark room": a screen over rows of seats
+scales: gaps space-2 and space-3, corners radius-card, half-rounds on a 80px pitch --><svg width="960" height="320" aria-hidden="true"><rect class="w" x="496" y="-20" width="72" height="188"/><rect class="v" x="580" y="-20" width="400" height="188"/><g id="p"></g></svg><div class="t"><p class="n">Ebert</p><p class="g">A quiet companion for watching films closely.</p></div></div>
+<script>{let s='';for(const [y,o,k] of [[188,0,'r'],[252,-40,'d']])for(let x=496+(o?40:0);x<960;x+=80)s+=`<path class="${k}" d="M${x} ${y+168}v-132a36 36 0 0 1 72 0v132z"/>`;document.getElementById('p').innerHTML=s}</script>

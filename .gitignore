@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src/tokens.css
+.DS_Store
+*.zip
+# Personal data never belongs in this repository
+letterboxd-*/
+ebert-backup*.json
