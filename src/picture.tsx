@@ -51,8 +51,8 @@ export function Picture({ draw, class: name, style }: { draw: (g: CanvasRenderin
       paint.current();
     });
     const own = () => paint.current();
-    const watched = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { seen.add(own); wake(); } else seen.delete(own);
+    const watched = new IntersectionObserver((entries) => {
+      if (entries.at(-1)!.isIntersecting) { seen.add(own); wake(); } else seen.delete(own);
     });
     sized.observe(c); watched.observe(c);
     return () => { sized.disconnect(); watched.disconnect(); seen.delete(own); };

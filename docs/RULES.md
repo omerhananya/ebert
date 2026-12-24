@@ -41,6 +41,7 @@ Shown when no film is chosen for tonight. Up to three films from the watchlist, 
 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
 - **Order:** the five pillars, every theme, where they split, stories from the set, reading, then notes. Before the film, where they split and the stories are left out.
+- **Without a pack:** the same page with its poster, colours and notes, and hills traced from the poster in place of the weave.
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
 - **Notes:** each says whether it was jotted during the film.
 

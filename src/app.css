@@ -39,15 +39,26 @@ canvas { display: block; width: 100%; height: 100%; }
 .by a { padding: 4px 0; }
 .display { margin-bottom: 4px; }
 
-/* The weave */
-.weave .threads { position: absolute; top: 0; left: 0; height: calc(var(--top) + 574px); }
-.weave header { position: absolute; top: calc(var(--top) + 20px); left: var(--space-4); right: 116px; display: grid; gap: 4px; }
-.weave header h1 { font-size: 27px; line-height: 1.05; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.weave header span { color: var(--ink-soft); }
+/* A film's page: its poster, then the weave running out of it */
+.over { position: relative; }
+.over .poster { border-radius: 0; }
+.over::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(to top, var(--ground), transparent); }
+.no-poster { height: calc(var(--top) + 20px); }
+.weave { position: relative; padding-bottom: 464px; }
+.threads { position: absolute; inset: 0; }
+.weave header, .bare header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 8px var(--space-4) 26px; }
+.weave header { padding-right: 116px; }
+.weave h1, .bare h1 { font: 400 clamp(2.2rem, 11vw, 4rem)/.98 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
+.weave header .btn { margin-top: 4px; }
+.bare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.bare header .stack { width: 100%; margin-top: 4px; }
+.bare > section { padding: 0 var(--space-4); }
+.traced { height: 250px; -webkit-mask-image: linear-gradient(to top, transparent, #000 40px); mask-image: linear-gradient(to top, transparent, #000 40px); }
+.bare header { padding-bottom: 0; }
 .word { position: absolute; left: var(--space-4); right: 108px; height: 64px; font: 400 60px/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
-.themes { position: absolute; top: calc(var(--top) + 576px); left: 0; right: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.themes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 .themes a { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; font-size: min(1.4375rem, 6vw); }
-.under { display: grid; gap: var(--space-4); padding: calc(var(--top) + 630px) var(--space-4) 0; }
+.under { display: grid; gap: var(--space-4); padding: var(--space-3) var(--space-4) 0; }
 .cells { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-4); }
 .cells a { display: flex; align-items: center; min-height: 60px; border-top: 1px solid var(--line); }
 
@@ -97,7 +108,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .own:first-child { border-top: 0; padding-top: 0; }
 .words { white-space: pre-wrap; }
 .row.nudge { margin-left: calc(-1 * var(--space-3)); }
-.hd { display: grid; grid-template-columns: min(38vw, 180px) minmax(0, 1fr); gap: var(--space-4); align-items: end; }
 
 /* Tonight */
 .tonight { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot)); margin-bottom: calc(-1 * var(--space-4)); }
@@ -105,7 +115,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .backdrop .poster { border-radius: 0; }
 .tonight section { position: relative; padding: 22px var(--space-4); background: var(--ground); }
 .tonight h1 { font: 400 clamp(2.4rem, 15vw, 5rem)/.92 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
-.gear { position: absolute; z-index: 1; top: calc(var(--top) + 18px); right: 16px; background: var(--ground); }
+.gear { float: right; display: grid; place-items: center; width: 48px; height: 48px; margin: 0 -11px 0 var(--space-2); color: var(--ink-soft); }
+.next-head { display: flex; justify-content: space-between; align-items: center; }
 .times { display: flex; justify-content: space-between; align-items: end; gap: var(--space-4); margin-top: 18px; }
 .times + .btn, .tonight h1 + .btn { margin-top: 18px; }
 .times svg { flex: 1; max-width: 150px; height: 30px; }
@@ -129,6 +140,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .guide section { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--line); }
 .guide section > div:last-child { display: grid; gap: 7px; }
 .small { width: 104px; height: 165px; }
+.ends { -webkit-mask-image: linear-gradient(transparent, #000 24px calc(100% - 24px), transparent); mask-image: linear-gradient(transparent, #000 24px calc(100% - 24px), transparent); }
 .swatches { display: flex; gap: 8px; }
 .swatches span { flex: 1; height: 58px; }
 .pick { position: relative; overflow: hidden; }
