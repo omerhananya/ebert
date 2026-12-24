@@ -1,7 +1,33 @@
 # Rules
 
-Every choice the app makes, one sentence each.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/feed.test.ts` and `test/tmdb.test.ts`.
+
+## Films
+
+- **Matching:** two records are the same film if their Letterboxd film links match, otherwise if their TMDB ids match, otherwise if title and year match and no link or id contradicts it.
+- **Film link:** a diary link is reduced to the film's own Letterboxd link before films are compared.
+- **Export links:** the export's short links cannot be read as film links, so a film from the export is matched by title and year the first time and by its short link after that.
+- **Viewings:** a feed entry and an export diary row are the same viewing if they are for the same film on the same day.
+- **Watched:** a film is watched if it has a viewing, is in the export's watched file, or was marked watched here.
+- **Rating:** the rating shown is from the latest rated viewing, otherwise from the export's ratings file.
+- **TMDB:** a film with no TMDB id takes the first search result with the same title and year, or none.
+
+## Home
+
+- **Tonight:** the pinned film, otherwise the unwatched film with a pack that was opened most recently, otherwise an invitation to pick one.
+- **Watchlist order:** films with packs come first, then the rest, each newest added first.
+- **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
+- **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
+- **Recently watched:** the ten latest viewings by date watched.
+- **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
+
+## Film page
+
+- **After:** the section opens when the film is watched.
+- **Notes from a pack:** a note, cue or reading with no named source and link is not shown.
+
+## Syncing
 
 - **Sync:** a sync contacts Letterboxd only if no other sync succeeded in the runs started during the past hour.
 - **Publishing:** the feed is published again only when its entries differ from the published ones.
-- **Film link:** a diary link is reduced to the film's own Letterboxd link before films are compared.
+- **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode or while typing.

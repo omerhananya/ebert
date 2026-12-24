@@ -1,0 +1,501 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Film pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "film",
+    "sources",
+    "before",
+    "during",
+    "after",
+    "reading",
+    "drewOn",
+    "terms",
+    "leftOut"
+  ],
+  "properties": {
+    "film": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "year",
+        "director",
+        "runtime",
+        "letterboxd",
+        "tmdbId"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1800,
+          "maximum": 2200
+        },
+        "director": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "runtime": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "letterboxd": {
+          "type": "string",
+          "pattern": "^https://letterboxd\\.com/film/[a-z0-9-]+/$"
+        },
+        "tmdbId": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "person",
+          "role",
+          "outlet",
+          "year",
+          "url",
+          "access"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "person": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "role": {
+            "enum": [
+              "filmmaker",
+              "critic",
+              "scholar"
+            ]
+          },
+          "outlet": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2200
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "access": {
+            "enum": [
+              "first-hand",
+              "second-hand"
+            ]
+          },
+          "job": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "quotedBy": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "if": {
+          "properties": {
+            "access": {
+              "const": "second-hand"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "quotedBy"
+          ]
+        }
+      },
+      "minItems": 1
+    },
+    "before": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "spoiler",
+          "sources"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "spoiler": {
+            "enum": [
+              "none",
+              "light"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "quote": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "source"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 5,
+      "maxItems": 8
+    },
+    "during": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trigger",
+          "notice",
+          "lens",
+          "spoiler",
+          "sources"
+        ],
+        "properties": {
+          "trigger": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "notice": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "lens": {
+            "enum": [
+              "staging",
+              "camera",
+              "light",
+              "sound",
+              "editing",
+              "performance",
+              "design",
+              "context"
+            ]
+          },
+          "spoiler": {
+            "enum": [
+              "none",
+              "light"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "timestamp": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at",
+              "source"
+            ],
+            "properties": {
+              "at": {
+                "type": "string",
+                "pattern": "^\\d{1,2}:\\d{2}(:\\d{2})?$"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 6,
+      "maxItems": 10
+    },
+    "after": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "notes"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "spoiler",
+                "sources"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "spoiler": {
+                  "enum": [
+                    "none",
+                    "light",
+                    "full"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "quote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text",
+                    "source"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9-]*$"
+                    }
+                  }
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "reading": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "author",
+          "outlet",
+          "year",
+          "kind",
+          "minutes",
+          "spoiler",
+          "url",
+          "covers",
+          "sources"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "author": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "outlet": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2200
+          },
+          "kind": {
+            "enum": [
+              "interview",
+              "review",
+              "essay",
+              "book chapter",
+              "talk"
+            ]
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "spoiler": {
+            "enum": [
+              "none",
+              "light",
+              "full"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "covers": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "paywalled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 6,
+      "maxItems": 12
+    },
+    "drewOn": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "year",
+          "sources"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2200
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "letterboxd": {
+            "type": "string",
+            "pattern": "^https://letterboxd\\.com/film/[a-z0-9-]+/$"
+          },
+          "tmdbId": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term",
+          "definition",
+          "sources"
+        ],
+        "properties": {
+          "term": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "definition": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "leftOut": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "what",
+          "why"
+        ],
+        "properties": {
+          "what": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "why": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      "minItems": 0
+    }
+  }
+}

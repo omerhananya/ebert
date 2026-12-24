@@ -1,62 +1,78 @@
 import { render } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './tokens.css';
 import '../design/project/components/bundle.css';
 import './app.css';
-import type { Feed } from './feed.ts';
+import { FilmPage } from './film.tsx';
+import { Home } from './home.tsx';
+import { filmPath } from './parts.tsx';
+import { Settings } from './settings.tsx';
+import { refresh, start, useStore } from './store.ts';
+import { Watch } from './watch.tsx';
 
-const SYNC_PAGE = 'https://github.com/omerhananya/ebert/actions/workflows/sync.yml';
+history.scrollRestoration = 'manual';
+let homeScroll = 0;
+let moved = false; // whether there is a page of ours to go back to
 
-const day = (date: string) =>
-  new Date(date.length === 10 ? `${date}T12:00` : date).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+const route = () => location.hash.replace(/^#\/?/, '');
 
-function Home() {
-  const [feed, setFeed] = useState<Feed | null>(null);
-  const [failed, setFailed] = useState(false);
+function App() {
+  const { ready, library, packs, problem } = useStore();
+  const [path, setPath] = useState(route);
+  const main = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const load = () =>
-      fetch(`${import.meta.env.BASE_URL}data/feed.json`, { cache: 'no-cache' })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((f: Feed) => { setFeed(f); setFailed(false); })
-        .catch(() => setFailed(true));
-    const onShow = () => { if (document.visibilityState === 'visible') load(); };
-    load();
-    document.addEventListener('visibilitychange', onShow);
-    return () => document.removeEventListener('visibilitychange', onShow);
+    const go = () => { moved = true; setPath(route()); };
+    const scroll = () => { if (!route()) homeScroll = scrollY; };
+    addEventListener('hashchange', go);
+    addEventListener('scroll', scroll, { passive: true });
+    return () => { removeEventListener('hashchange', go); removeEventListener('scroll', scroll); };
   }, []);
 
+  const [page, id, mode] = path.split('/').map(decodeURIComponent);
+  const film = page === 'film' ? library.films.find((f) => f.id === id) : undefined;
+  const pack = film && packs.get(film.id);
+
+  useLayoutEffect(() => {
+    scrollTo(0, path ? 0 : homeScroll);
+    if (moved) main.current?.focus({ preventScroll: true });
+  }, [path, ready]);
+
+  if (!ready) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
+  if (film && pack && mode === 'watch') {
+    return <Watch film={film} pack={pack} onClose={() => { if (moved) history.back(); else location.replace(filmPath(film)); }} />;
+  }
   return (
-    <main class="screen">
-      <h1 class="title">Ebert</h1>
-      <section class="stack">
-        <h2 class="heading">Recently watched</h2>
-        {failed && !feed && <p class="body soft">The feed could not be loaded.</p>}
-        {feed && (
-          <div>
-            {feed.entries.map((e) => (
-              <a class="film" key={e.id} href={e.link} target="_blank" rel="noopener">
-                <div class="poster" />
-                <div>
-                  <span class="body">{e.title}</span>
-                  <span class="caption soft">{[e.year, e.watchedDate && `watched ${day(e.watchedDate)}`].filter(Boolean).join(', ')}</span>
-                </div>
-                {e.rating !== null && <span class="caption soft" aria-label={`Rated ${e.rating} out of 5`}>{e.rating}</span>}
-              </a>
-            ))}
-          </div>
-        )}
-      </section>
-      <footer class="stack">
-        <a class="btn label wide" href={SYNC_PAGE} target="_blank" rel="noopener">Sync from Letterboxd</a>
-        {feed && <p class="caption soft">Last new activity synced {day(feed.changedAt)}</p>}
-      </footer>
+    <main class="screen" ref={main} tabIndex={-1}>
+      {problem && <p class="card body" role="alert">{problem}</p>}
+      {path && <nav><a class="btn quiet label" href="#/">Home</a></nav>}
+      {film ? <FilmPage key={film.id} film={film} /> : page === 'settings' ? <Settings /> : page ? <p class="body soft">This film is not on your phone.</p> : <Home />}
     </main>
   );
 }
 
-render(<Home />, document.getElementById('app')!);
+render(<App />, document.getElementById('app')!);
+
+start().then(() => {
+  void navigator.storage?.persist?.();
+  void refresh();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void refresh(); });
+  // Pull to refresh: iOS lets the page stretch past its top, so a long pull reads as a negative scroll.
+  let pull = 0;
+  addEventListener('touchstart', () => { pull = 0; }, { passive: true });
+  addEventListener('scroll', () => { pull = Math.min(pull, scrollY); }, { passive: true });
+  addEventListener('touchend', () => { if (pull < -70) void refresh(); }, { passive: true });
+}, () => {
+  document.getElementById('app')!.textContent = 'Ebert could not open its storage on this phone. Close it and open it again.';
+});
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
+  const updating = !!navigator.serviceWorker.controller;
+  const opened = Date.now();
+  void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
+  // A new version takes over just after opening. Never while he is watching or writing.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const busy = route().endsWith('/watch') || document.activeElement?.matches('input, textarea');
+    if (updating && !busy && Date.now() - opened < 10_000) location.reload();
+  });
 }

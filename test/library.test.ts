@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { strToU8, zipSync } from 'fflate';
+import { parseFeed } from '../scripts/parse-feed.ts';
+import { parseCsv, readExport } from '../src/export.ts';
+import * as lib from '../src/library.ts';
+
+const feed = parseFeed(readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8'));
+const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
+
+// Same files and columns as a real export of 24 December 2026, with made-up links.
+const files = (extra: Record<string, string> = {}) => ({
+  'watchlist.csv': 'Date,Name,Year,Letterboxd URI\n2026-08-11,Good Time,2017,https://boxd.it/w1\n2026-08-11,Eraserhead,1977,https://boxd.it/w2\n2026-09-01,"Love, Actually",2003,https://boxd.it/w3\n',
+  'watched.csv': 'Date,Name,Year,Letterboxd URI\n2026-08-13,Dune,2021,https://boxd.it/f1\n2026-08-13,Untitled,,https://boxd.it/f2\n',
+  'ratings.csv': 'Date,Name,Year,Letterboxd URI,Rating\n2026-08-13,Dune,2021,https://boxd.it/f1,5\n2026-08-13,Untitled,,https://boxd.it/f2,2.5\n',
+  'diary.csv': 'Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date\n2026-12-14,Dune,2021,https://boxd.it/d1,4,,,2026-11-06\n2026-08-13,Dune,2021,https://boxd.it/d0,3,,,2024-01-01\n',
+  'reviews.csv': 'Date,Name,Year,Letterboxd URI,Rating,Rewatch,Review,Tags,Watched Date\n2026-12-14,Dune,2021,https://boxd.it/d1,4,,"Sand, ""lots"".\nTwo lines.",,2026-11-06\n',
+  'deleted/diary.csv': 'Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date\n2026-01-01,Deleted Film,1999,https://boxd.it/x,1,,,2026-01-01\n',
+  'likes/films.csv': 'Date,Name,Year,Letterboxd URI\n',
+  ...extra,
+});
+const zip = (contents: Record<string, string>) => zipSync(Object.fromEntries(Object.entries(contents).map(([k, v]) => [k, strToU8(v)])));
+const data = readExport(zip(files()));
+const imported = (library = lib.emptyLibrary()) => lib.mergeExport(library, data, '2026-12-24');
+const film = (library: lib.Library, title: string) => library.films.find((f) => f.title === title)!;
+const none: lib.Packs = new Map();
+
+test('csv: commas, quotes, line breaks, CRLF and no final newline', () => {
+  assert.deepEqual(parseCsv('a,b\r\n"1,2","say ""hi""\nthere"\r\n3,'), [{ a: '1,2', b: 'say "hi"\nthere' }, { a: '3', b: '' }]);
+});
+
+test('export: reads the top level only', () => {
+  assert.equal(data.watchlist.length, 3);
+  assert.equal(data.reviews[0].review, 'Sand, "lots".\nTwo lines.');
+  assert.ok(!data.diary.some((d) => d.title === 'Deleted Film'));
+});
+
+test('export: explains a wrong file', () => {
+  assert.throws(() => readExport(strToU8('hello')), /not a zip/);
+  assert.throws(() => readExport(zip({ 'a.txt': 'x' })), /does not look like a Letterboxd export/);
+});
+
+test('import and feed agree in either order, without duplicate viewings', () => {
+  const a = lib.mergeFeed(imported(), feed);
+  const b = imported(lib.mergeFeed(lib.emptyLibrary(), feed));
+  for (const library of [a, b]) {
+    const dune = library.films.filter((f) => f.title === 'Dune');
+    assert.equal(dune.length, 1);
+    assert.equal(dune[0].tmdbId, 438631);
+    assert.deepEqual(lib.viewingsOf(library, dune[0].id).map((v) => v.date), ['2026-12-20', '2026-11-06', '2024-01-01']);
+  }
+});
+
+test('repeating an import or feed changes nothing, and notes survive', () => {
+  const once = lib.mergeFeed(imported(), feed);
+  once.notes.push({ id: 'n', filmId: film(once, 'Dune').id, text: 'mine', createdAt: '1', updatedAt: '1' });
+  assert.deepEqual(lib.mergeFeed(imported(once), feed), once);
+});
+
+test('a corrected feed entry updates in place', () => {
+  const first = lib.mergeFeed(lib.emptyLibrary(), [feed[0]]);
+  const second = lib.mergeFeed(first, [{ ...feed[0], rating: 3, watchedDate: '2026-12-22' }]);
+  assert.equal(second.viewings.length, 1);
+  assert.equal(second.viewings[0].rating, 3);
+});
+
+test('a film with no year is kept and matched again', () => {
+  const twice = imported(imported());
+  assert.equal(twice.films.filter((f) => f.title === 'Untitled').length, 1);
+  assert.equal(film(twice, 'Untitled').rating, 2.5);
+});
+
+test('matching: link, then TMDB id, then title and year', () => {
+  const films: lib.Film[] = [];
+  const a = lib.addFilm(films, { title: 'Heat', year: 1995, filmLink: 'L1', tmdbId: 1 });
+  assert.equal(lib.findFilm(films, { title: 'Other', year: 1, filmLink: 'L1', tmdbId: 9 }), a);
+  assert.equal(lib.findFilm(films, { title: 'Other', year: 1, tmdbId: 1 }), a);
+  assert.equal(lib.findFilm(films, { title: 'HEAT', year: 1995 }), a);
+  assert.equal(lib.findFilm(films, { title: 'Heat', year: 1986 }), undefined);
+  const b = lib.addFilm(films, { title: 'Heat', year: 1995, filmLink: 'L2' });
+  assert.notEqual(b.id, a.id);
+});
+
+test('watched and rating', () => {
+  const library = lib.mergeFeed(imported(), feed);
+  assert.equal(lib.isWatched(library, film(library, 'Good Time')), false);
+  assert.equal(lib.isWatched(library, film(library, 'Dune')), true);
+  assert.equal(lib.ratingOf(library, film(library, 'Dune')), 5);
+  film(library, 'Good Time').markedWatched = '2026-12-24';
+  assert.equal(lib.isWatched(library, film(library, 'Good Time')), true);
+});
+
+test('tonight: the pin, then the last opened unwatched film with a pack, then nothing', () => {
+  const { library, packs } = lib.mergePacks(imported(), [pack]);
+  const fixture = film(library, 'Fixture Film');
+  assert.equal(lib.tonight(library, packs), undefined);
+  library.opened = { [film(library, 'Eraserhead').id]: '2026-12-25', [fixture.id]: '2026-12-24' };
+  assert.equal(lib.tonight(library, packs), fixture);
+  library.pinned = film(library, 'Good Time').id;
+  assert.equal(lib.tonight(library, packs)?.title, 'Good Time');
+  library.pinned = null;
+  fixture.markedWatched = '2026-12-24';
+  assert.equal(lib.tonight(library, packs), undefined);
+});
+
+test('watchlist: packs first, then newest added, dropping films watched since', () => {
+  const titles = (library: lib.Library, packs = none) => lib.watchlist(library, packs).map((f) => f.title);
+  const library = imported();
+  assert.deepEqual(titles(library), ['Love, Actually', 'Eraserhead', 'Good Time']);
+  const eraserhead = film(library, 'Eraserhead');
+  assert.deepEqual(titles(library, new Map([[eraserhead.id, pack]])), ['Eraserhead', 'Love, Actually', 'Good Time']);
+  eraserhead.markedWatched = '2020-01-01'; // before he listed it, so he wants to see it again
+  assert.equal(titles(library).length, 3);
+  eraserhead.markedWatched = '2026-12-24';
+  assert.deepEqual(titles(library), ['Love, Actually', 'Good Time']);
+  const merged = lib.mergePacks(library, [pack]);
+  assert.equal(titles(merged.library, merged.packs)[0], 'Fixture Film');
+});
+
+test('recently watched is by viewing date, ten at most', () => {
+  const dates = lib.recent(lib.mergeFeed(imported(), feed)).map((v) => v.date!);
+  assert.equal(dates.length, 10);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
+test('search ignores case, accents and punctuation', () => {
+  const library = imported();
+  lib.addFilm(library.films, { title: 'Amélie', year: 2001 });
+  assert.deepEqual(lib.search(library, 'amelie').map((f) => f.title), ['Amélie']);
+  assert.deepEqual(lib.search(library, 'love act').map((f) => f.title), ['Love, Actually']);
+  assert.deepEqual(lib.search(library, '  '), []);
+});
+
+test('backup restores exactly, and refuses other files', () => {
+  const library = lib.mergeFeed(imported(), feed);
+  library.notes.push({ id: 'n', filmId: library.films[0].id, text: 'mine', createdAt: '1', updatedAt: '1' });
+  library.unsaved = { [library.films[0].id]: 'half a thought' };
+  const text = JSON.stringify(lib.makeBackup(library, '2026-12-24T00:00:00Z'));
+  assert.deepEqual(lib.readBackup(text).library, library);
+  assert.throws(() => lib.readBackup('nope'), /not an Ebert backup/);
+  assert.throws(() => lib.readBackup('{}'), /not an Ebert backup/);
+  assert.throws(() => lib.readBackup('{"app":"ebert","version":1,"library":{}}'), /damaged/);
+  const orphan = lib.makeBackup({ ...library, films: [] }, 'x');
+  assert.throws(() => lib.readBackup(JSON.stringify(orphan)), /damaged/);
+});

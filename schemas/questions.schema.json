@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Question bank",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "text",
+      "lens",
+      "phase",
+      "source"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "text": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "lens": {
+        "enum": [
+          "staging",
+          "camera",
+          "light",
+          "sound",
+          "editing",
+          "performance",
+          "design",
+          "context"
+        ]
+      },
+      "phase": {
+        "enum": [
+          "before",
+          "after",
+          "rewatch"
+        ]
+      },
+      "source": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "author",
+          "title",
+          "year"
+        ],
+        "properties": {
+          "author": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2200
+          },
+          "page": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "page"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "minItems": 0
+}

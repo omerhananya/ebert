@@ -1,0 +1,275 @@
+{
+  "film": {
+    "title": "Fixture Film",
+    "year": 2001,
+    "director": "Fixture Director",
+    "runtime": 98,
+    "letterboxd": "https://letterboxd.com/film/fixture-film/",
+    "tmdbId": 999999999
+  },
+  "sources": [
+    {
+      "id": "camera",
+      "person": "Fixture Speaker One",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "url": "https://example.com/1",
+      "access": "first-hand"
+    },
+    {
+      "id": "admirer",
+      "person": "Fixture Speaker Two",
+      "role": "critic",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "url": "https://example.com/2",
+      "access": "first-hand"
+    },
+    {
+      "id": "dissenter",
+      "person": "Fixture Speaker Three",
+      "role": "critic",
+      "outlet": "Fixture Paper",
+      "year": 2002,
+      "url": "https://example.com/3",
+      "access": "second-hand",
+      "quotedBy": "Fixture Magazine"
+    }
+  ],
+  "before": [
+    {
+      "text": "FIXTURE. Before note 1, in one or two plain sentences.",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "text": "FIXTURE. Before note 2, in one or two plain sentences.",
+      "spoiler": "none",
+      "sources": [
+        "admirer"
+      ]
+    },
+    {
+      "text": "FIXTURE. Before note 3, in one or two plain sentences.",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "text": "FIXTURE. Before note 4, in one or two plain sentences.",
+      "spoiler": "none",
+      "sources": [
+        "admirer"
+      ]
+    },
+    {
+      "text": "FIXTURE. Before note 5, in one or two plain sentences.",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Fixture trigger 1",
+      "notice": "One thing to notice, number 1.",
+      "lens": "sound",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "trigger": "Fixture trigger 2",
+      "notice": "One thing to notice, number 2.",
+      "lens": "camera",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "trigger": "Fixture trigger 3",
+      "notice": "One thing to notice, number 3.",
+      "lens": "light",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "trigger": "Fixture trigger 4",
+      "notice": "One thing to notice, number 4.",
+      "lens": "staging",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "trigger": "Fixture trigger 5",
+      "notice": "One thing to notice, number 5.",
+      "lens": "editing",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "trigger": "Fixture trigger 6",
+      "notice": "One thing to notice, number 6.",
+      "lens": "design",
+      "spoiler": "none",
+      "sources": [
+        "camera"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "question": "Fixture question the sources argue about",
+      "notes": [
+        {
+          "text": "FIXTURE. What one critic said.",
+          "quote": {
+            "text": "a short fixture quote",
+            "source": "admirer"
+          },
+          "spoiler": "full",
+          "sources": [
+            "admirer"
+          ]
+        },
+        {
+          "text": "FIXTURE. What another said, disagreeing.",
+          "spoiler": "full",
+          "sources": [
+            "dissenter"
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "Fixture reading 1",
+      "author": "Fixture Speaker One",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "kind": "interview",
+      "minutes": 5,
+      "spoiler": "light",
+      "url": "https://example.com/r1",
+      "covers": "FIXTURE. One line on what it covers.",
+      "paywalled": false,
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "title": "Fixture reading 2",
+      "author": "Fixture Speaker One",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "kind": "essay",
+      "minutes": 10,
+      "spoiler": "full",
+      "url": "https://example.com/r2",
+      "covers": "FIXTURE. One line on what it covers.",
+      "paywalled": true,
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "title": "Fixture reading 3",
+      "author": "Fixture Speaker One",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "kind": "interview",
+      "minutes": 15,
+      "spoiler": "light",
+      "url": "https://example.com/r3",
+      "covers": "FIXTURE. One line on what it covers.",
+      "paywalled": false,
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "title": "Fixture reading 4",
+      "author": "Fixture Speaker One",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "kind": "essay",
+      "minutes": 20,
+      "spoiler": "full",
+      "url": "https://example.com/r4",
+      "covers": "FIXTURE. One line on what it covers.",
+      "paywalled": false,
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "title": "Fixture reading 5",
+      "author": "Fixture Speaker One",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "kind": "interview",
+      "minutes": 25,
+      "spoiler": "light",
+      "url": "https://example.com/r5",
+      "covers": "FIXTURE. One line on what it covers.",
+      "paywalled": false,
+      "sources": [
+        "camera"
+      ]
+    },
+    {
+      "title": "Fixture reading 6",
+      "author": "Fixture Speaker One",
+      "outlet": "Fixture Outlet",
+      "year": 2001,
+      "kind": "essay",
+      "minutes": 30,
+      "spoiler": "full",
+      "url": "https://example.com/r6",
+      "covers": "FIXTURE. One line on what it covers.",
+      "paywalled": false,
+      "sources": [
+        "camera"
+      ]
+    }
+  ],
+  "drewOn": [
+    {
+      "title": "Fixture Influence",
+      "year": 1960,
+      "sources": [
+        "camera"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Fixture term",
+      "definition": "FIXTURE. A definition.",
+      "sources": [
+        "admirer"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Fixture item",
+      "why": "Fixture reason"
+    }
+  ]
+}

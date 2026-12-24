@@ -1,0 +1,154 @@
+import type { ComponentChildren } from 'preact';
+import { useState } from 'preact/hooks';
+import tmdbLogo from './assets/tmdb.svg';
+import { readExport } from './export.ts';
+import { makeBackup, mergeExport, readBackup, type Backup } from './library.ts';
+import { Confirm, day, Outside, today } from './parts.tsx';
+import { edit, setKey, setLibrary, state, useStore } from './store.ts';
+import { testKey } from './tmdb.ts';
+
+const SYNC_PAGE = 'https://github.com/omerhananya/ebert/actions/workflows/sync.yml';
+const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
+
+function FilePick({ label, accept, onFile }: { label: string; accept: string; onFile: (file: File) => void }) {
+  return (
+    <label class="btn label pick">
+      {label}
+      <input type="file" accept={accept} onChange={(e) => {
+        const file = e.currentTarget.files?.[0];
+        e.currentTarget.value = '';
+        if (file) onFile(file);
+      }} />
+    </label>
+  );
+}
+
+function Item({ title, children }: { title: string; children: ComponentChildren }) {
+  return <section class="stack"><h2 class="heading">{title}</h2>{children}</section>;
+}
+const Said = ({ text }: { text: string }) => <p class="body soft" role="status">{text}</p>;
+
+export function Settings() {
+  const { library, feedChangedAt } = useStore();
+  return (
+    <>
+      <h1 class="title">Settings</h1>
+      <Import last={library.lastImport} />
+      <Item title="Sync recent activity">
+        <p class="body soft">On the GitHub page, press Run workflow. It works at most once an hour.</p>
+        <div class="row"><Outside class="btn label" href={SYNC_PAGE}>Open sync page</Outside></div>
+        {feedChangedAt && <p class="caption soft">Last new activity synced {day(feedChangedAt)}</p>}
+      </Item>
+      <Key />
+      <BackUp last={library.lastBackup} />
+      <Restore />
+    </>
+  );
+}
+
+function Import({ last }: { last: string | null }) {
+  const [said, setSaid] = useState('');
+  const run = async (file: File) => {
+    setSaid('Reading the export');
+    try {
+      const data = readExport(new Uint8Array(await file.arrayBuffer()));
+      setSaid((await setLibrary(mergeExport(state.library, data, today()))) ? 'Imported.' : '');
+    } catch (error) { setSaid(words(error)); }
+  };
+  return (
+    <Item title="Letterboxd export">
+      <p class="body soft">Brings in your watchlist and full history. Download the zip from <Outside href="https://letterboxd.com/settings/data/">Letterboxd</Outside>, then choose it here.</p>
+      <div class="row"><FilePick label="Choose export" accept=".zip,application/zip" onFile={run} /></div>
+      <Said text={said} />
+      {last && <p class="caption soft">Last imported {day(last)}</p>}
+    </Item>
+  );
+}
+
+function Key() {
+  const { tmdbKey } = useStore();
+  const [text, setText] = useState('');
+  const [said, setSaid] = useState('');
+  const submit = async (e: Event) => {
+    e.preventDefault();
+    const key = text.trim();
+    if (!key) return;
+    setSaid('Checking the key');
+    try {
+      await testKey(key);
+      if (await setKey(key)) { setText(''); setSaid('Key saved on this phone.'); }
+    } catch (error) { setSaid(error instanceof TypeError ? 'TMDB could not be reached. Try again when you are online.' : words(error)); }
+  };
+  return (
+    <Item title="Posters and credits">
+      {tmdbKey ? (
+        <div class="row"><span class="body soft">Your TMDB key is saved on this phone.</span><Confirm ask="Remove key" sure="Remove the key" onYes={() => { setSaid(''); void setKey(''); }} /></div>
+      ) : (
+        <form class="stack" onSubmit={submit}>
+          <p class="body soft">Paste a free key from <Outside href="https://www.themoviedb.org/settings/api">TMDB</Outside>. It stays on this phone and is left out of backups.</p>
+          <input class="field body" type="password" aria-label="TMDB key" autocomplete="off" value={text} onInput={(e) => setText(e.currentTarget.value)} />
+          <div class="row"><button class="btn label" disabled={!text.trim()}>Save key</button></div>
+        </form>
+      )}
+      <Said text={said} />
+      <Outside href="https://www.themoviedb.org/"><img class="tmdb" src={tmdbLogo} alt="TMDB" /></Outside>
+      <p class="caption soft">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </Item>
+  );
+}
+
+function BackUp({ last }: { last: string | null }) {
+  const [said, setSaid] = useState('');
+  const run = async () => {
+    const now = new Date().toISOString();
+    const text = JSON.stringify(makeBackup({ ...state.library, lastBackup: now }, now));
+    const file = new File([text], `ebert-backup-${today()}.json`, { type: 'application/json' });
+    try {
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+      else {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file);
+        link.download = file.name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+      }
+      await edit((l) => { l.lastBackup = now; });
+      setSaid('');
+    } catch (error) {
+      setSaid((error as Error).name === 'AbortError' ? '' : 'The backup could not be shared. Nothing was changed.');
+    }
+  };
+  return (
+    <Item title="Back up">
+      <p class="body soft">Saves your notes, history and watchlist as one file.</p>
+      <div class="row"><button class="btn label" onClick={run}>Back up</button></div>
+      <Said text={said} />
+      <p class="caption soft">{last ? `Last backup ${day(last)}` : 'Not backed up yet'}</p>
+    </Item>
+  );
+}
+
+function Restore() {
+  const [backup, setBackup] = useState<Backup | null>(null);
+  const [said, setSaid] = useState('');
+  const choose = async (file: File) => {
+    setBackup(null);
+    try { setBackup(readBackup(await file.text())); setSaid(''); } catch (error) { setSaid(words(error)); }
+  };
+  const run = async () => {
+    const done = await setLibrary(backup!.library);
+    setBackup(null);
+    setSaid(done ? 'Restored.' : '');
+  };
+  return (
+    <Item title="Restore">
+      {backup ? (
+        <>
+          <p class="body">This replaces the notes, history and watchlist on this phone with the backup from {day(backup.savedAt)}.</p>
+          <div class="row"><button class="btn label" onClick={run}>Replace with backup</button><button class="btn quiet label" onClick={() => setBackup(null)}>Cancel</button></div>
+        </>
+      ) : <div class="row"><FilePick label="Choose backup" accept=".json,application/json" onFile={choose} /></div>}
+      <Said text={said} />
+    </Item>
+  );
+}

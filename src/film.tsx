@@ -1,0 +1,143 @@
+import { useEffect, useState } from 'preact/hooks';
+import { isWatched, ratingOf, viewingsOf, watchlist, type Film, type Note } from './library.ts';
+import { sourcesFor } from './pack.ts';
+import { Confirm, day, filmPath, Outside, Poster, SourcedNote, today } from './parts.tsx';
+import { edit, useStore } from './store.ts';
+
+const letterboxd = (film: Film) =>
+  film.filmLink ?? film.shortLink ?? `https://letterboxd.com/search/${encodeURIComponent([film.title, film.year].filter(Boolean).join(' '))}/`;
+
+const packRequest = (film: Film) =>
+  `https://github.com/omerhananya/ebert/issues/new?title=${encodeURIComponent(`Pack request: ${film.title}${film.year ? ` (${film.year})` : ''}`)}`;
+
+export function FilmPage({ film }: { film: Film }) {
+  const { library, packs, meta } = useStore();
+  const pack = packs.get(film.id);
+  const details = meta[film.id];
+  const watched = isWatched(library, film);
+  const rating = ratingOf(library, film);
+  const lastSeen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
+  const director = pack?.film.director ?? details?.crew.filter((c) => c.job === 'Director').map((c) => c.name).join(', ');
+  const runtime = pack?.film.runtime ?? details?.runtime;
+  const pinned = library.pinned === film.id;
+  const status = [
+    watched && [lastSeen ? `Watched ${day(lastSeen)}` : 'Watched', rating !== null && `rated ${rating}/5`].filter(Boolean).join(', '),
+    watchlist(library, new Map()).includes(film) && 'On your watchlist',
+  ].filter(Boolean);
+
+  useEffect(() => { void edit((l) => { l.opened[film.id] = new Date().toISOString(); }); }, [film.id]);
+
+  const mark = (date: string | null) => edit((l) => { l.films.find((f) => f.id === film.id)!.markedWatched = date; });
+
+  return (
+    <>
+      <section class="stack loose">
+        <div class="hd">
+          <Poster film={film} big />
+          <div class="stack">
+            <h1 class="title">{film.title}</h1>
+            <p class="caption soft">{[director, film.year, runtime && `${runtime} min`].filter(Boolean).join(', ')}</p>
+            {status.map((line) => <p class="caption soft" key={String(line)}>{line}</p>)}
+          </div>
+        </div>
+        <div class="row">
+          <button class={pinned ? 'btn chosen label' : 'btn label'} aria-pressed={pinned}
+            onClick={() => edit((l) => { l.pinned = pinned ? null : film.id; })}>{pinned ? 'Pinned for tonight' : 'Pin for tonight'}</button>
+          {!watched && <button class="btn label" onClick={() => mark(today())}>Mark as watched</button>}
+          {film.markedWatched && <button class="btn quiet label" onClick={() => mark(null)}>Undo watched</button>}
+          <Outside class="btn quiet label" href={letterboxd(film)}>Open in Letterboxd</Outside>
+        </div>
+        {!pack && <p class="body soft">No pack yet. <Outside href={packRequest(film)}>Request one</Outside></p>}
+      </section>
+
+      {pack && (
+        <>
+          <section class="stack">
+            <h2 class="heading">Before</h2>
+            {pack.before.map((n, i) => <SourcedNote key={i} pack={pack} note={n} />)}
+          </section>
+
+          <a class="btn primary label wide" href={`${filmPath(film)}/watch`}>Start watching</a>
+
+          <section class="stack">
+            <h2 class="heading">After</h2>
+            {!watched && <p class="body soft">This opens once you have watched the film.</p>}
+            {watched && pack.after.map((group, i) => (
+              <div class="stack" key={i}>
+                <h3 class="label">{group.question}</h3>
+                <div class="card pair">{group.notes.map((n, j) => <SourcedNote key={j} pack={pack} note={n} card={false} />)}</div>
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2 class="heading">Reading</h2>
+            {pack.reading.filter((r) => sourcesFor(pack, r).length).map((r, i) => (
+              <div class="read" key={i}>
+                <Outside class="voice" href={r.url}>{r.title}</Outside>
+                <span class="caption soft">{r.author}, {r.outlet}, {r.year}</span>
+                <span class="caption soft">
+                  {[r.kind[0].toUpperCase() + r.kind.slice(1), `${r.minutes} min`, r.spoiler === 'none' ? 'no spoilers' : `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}
+                </span>
+                <p class="body">{r.covers}</p>
+              </div>
+            ))}
+          </section>
+        </>
+      )}
+
+      <Notes film={film} />
+    </>
+  );
+}
+
+function Notes({ film }: { film: Film }) {
+  const { library } = useStore();
+  const text = library.unsaved[film.id] ?? '';
+  const notes = library.notes.filter((n) => n.filmId === film.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const add = () => edit((l) => { addNote(l.notes, film.id, text); delete l.unsaved[film.id]; });
+  return (
+    <section class="stack">
+      <h2 class="heading">Notes</h2>
+      <textarea class="field voice" rows={4} aria-label={`New note on ${film.title}`} placeholder="Your thoughts" value={text}
+        onInput={(e) => { const value = e.currentTarget.value; void edit((l) => { if (value) l.unsaved[film.id] = value; else delete l.unsaved[film.id]; }); }} />
+      <div class="row"><button class="btn label" disabled={!text.trim()} onClick={add}>Save note</button></div>
+      <div>{notes.map((n) => <OwnNote key={n.id} note={n} />)}</div>
+    </section>
+  );
+}
+
+export function addNote(notes: Note[], filmId: string, text: string) {
+  const now = new Date().toISOString();
+  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now });
+}
+
+function OwnNote({ note }: { note: Note }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const saveEdit = async () => {
+    const saved = await edit((l) => { Object.assign(l.notes.find((n) => n.id === note.id)!, { text: draft!.trim(), updatedAt: new Date().toISOString() }); });
+    if (saved) setDraft(null);
+  };
+  return (
+    <article class="read">
+      {draft === null ? (
+        <>
+          <p class="voice own">{note.text}</p>
+          <span class="caption soft">{day(note.createdAt)}</span>
+          <div class="row nudge">
+            <button class="btn quiet label" onClick={() => setDraft(note.text)}>Edit</button>
+            <Confirm ask="Delete" sure="Delete this note" onYes={() => edit((l) => { l.notes = l.notes.filter((n) => n.id !== note.id); })} />
+          </div>
+        </>
+      ) : (
+        <div class="stack">
+          <textarea class="field voice" rows={4} aria-label="Edit note" value={draft} onInput={(e) => setDraft(e.currentTarget.value)} />
+          <div class="row">
+            <button class="btn label" disabled={!draft.trim()} onClick={saveEdit}>Save</button>
+            <button class="btn quiet label" onClick={() => setDraft(null)}>Cancel</button>
+          </div>
+        </div>
+      )}
+    </article>
+  );
+}

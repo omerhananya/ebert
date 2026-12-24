@@ -1,0 +1,143 @@
+import { useEffect, useState } from 'preact/hooks';
+import { load, save } from './db.ts';
+import type { Feed } from './feed.ts';
+import { emptyLibrary, mergeFeed, mergePacks, type Film, type Library, type Packs } from './library.ts';
+import type { Pack } from './pack.ts';
+import { BadKey, fetchMeta, type Meta } from './tmdb.ts';
+
+interface PackFile { slug: string; hash: string; pack: Pack }
+
+export const state = {
+  ready: false,
+  library: emptyLibrary(),
+  packs: new Map() as Packs,
+  packFiles: [] as PackFile[],
+  meta: {} as Record<string, Meta>,
+  /** Kept on this phone only, and never part of a backup. */
+  tmdbKey: '',
+  feedChangedAt: null as string | null,
+  problem: null as string | null,
+};
+
+const listeners = new Set<() => void>();
+const changed = () => listeners.forEach((listener) => listener());
+
+export function useStore() {
+  const [, redraw] = useState(0);
+  useEffect(() => {
+    const listener = () => redraw((n) => n + 1);
+    listeners.add(listener);
+    listener();
+    return () => { listeners.delete(listener); };
+  }, []);
+  return state;
+}
+
+async function keep(values: Record<string, unknown>): Promise<boolean> {
+  try {
+    await save(values);
+    return true;
+  } catch {
+    state.problem = 'This could not be saved on your phone. Copy any new writing somewhere safe, then reopen Ebert.';
+    changed();
+    return false;
+  }
+}
+
+export function setLibrary(library: Library): Promise<boolean> {
+  const merged = mergePacks(library, state.packFiles.map((f) => f.pack));
+  state.library = merged.library;
+  state.packs = merged.packs;
+  changed();
+  return keep({ library: state.library });
+}
+
+/** Applies an edit to a copy of the library, then saves it. */
+export function edit(change: (library: Library) => void): Promise<boolean> {
+  const library = structuredClone(state.library);
+  change(library);
+  return setLibrary(library);
+}
+
+export function setKey(key: string): Promise<boolean> {
+  state.tmdbKey = key;
+  tried.clear();
+  changed();
+  return keep({ tmdbKey: key });
+}
+
+export async function start() {
+  const saved = await load(['library', 'packFiles', 'meta', 'tmdbKey', 'feedChangedAt']);
+  state.packFiles = saved.packFiles ?? [];
+  state.meta = saved.meta ?? {};
+  state.tmdbKey = saved.tmdbKey ?? '';
+  state.feedChangedAt = saved.feedChangedAt ?? null;
+  const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
+  state.library = merged.library;
+  state.packs = merged.packs;
+  state.ready = true;
+  changed();
+}
+
+const site = async (path: string) => {
+  const response = await fetch(import.meta.env.BASE_URL + path, { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  return response.json();
+};
+
+async function refreshFeed() {
+  const feed: Feed = await site('data/feed.json');
+  if (feed.changedAt === state.feedChangedAt) return;
+  if (await setLibrary(mergeFeed(state.library, feed.entries))) {
+    state.feedChangedAt = feed.changedAt;
+    await keep({ feedChangedAt: feed.changedAt });
+    changed();
+  }
+}
+
+async function refreshPacks() {
+  const index: { slug: string; hash: string }[] = await site('packs/index.json');
+  const files = await Promise.all(index.map(async ({ slug, hash }) =>
+    state.packFiles.find((f) => f.slug === slug && f.hash === hash) ?? { slug, hash, pack: (await site(`packs/${slug}.json`)) as Pack }));
+  if (files.length === state.packFiles.length && files.every((f, i) => f === state.packFiles[i])) return;
+  state.packFiles = files;
+  if (await keep({ packFiles: files })) await setLibrary(state.library);
+}
+
+let refreshing: Promise<unknown> | undefined;
+/** Offline, both simply fail and what is saved stays. */
+export function refresh(): Promise<unknown> {
+  return (refreshing ??= Promise.allSettled([refreshFeed(), refreshPacks()]).finally(() => { refreshing = undefined; }));
+}
+
+// Film details from TMDB: asked for once per film per session, three at a time, then kept.
+const tried = new Set<string>();
+const queue: Film[] = [];
+let working = 0;
+
+export function wantMeta(film: Film) {
+  if (!state.tmdbKey || state.meta[film.id] || tried.has(film.id) || !navigator.onLine) return;
+  tried.add(film.id);
+  queue.push(film);
+  if (working < 3) void work();
+}
+
+async function work() {
+  working++;
+  for (let film = queue.shift(); film; film = queue.shift()) {
+    try {
+      const meta = await fetchMeta(film, state.tmdbKey);
+      if (!meta) continue;
+      state.meta = { ...state.meta, [film.id]: meta };
+      changed();
+      await keep({ meta: state.meta });
+      const { id } = film;
+      if (state.library.films.some((f) => f.id === id && !f.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
+        await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
+    } catch (error) {
+      if (error instanceof BadKey) queue.length = 0;
+      else tried.delete(film.id);
+    }
+  }
+  working--;
+}

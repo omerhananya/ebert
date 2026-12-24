@@ -1,0 +1,89 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { isWatched, ratingOf, type Film } from './library.ts';
+import { sourcesFor, type Pack, type PackNote } from './pack.ts';
+import { useStore, wantMeta } from './store.ts';
+
+export const day = (date: string) =>
+  new Date(date.length === 10 ? `${date}T12:00` : date).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+
+export function today(): string {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+}
+
+export const filmPath = (film: Film) => `#/film/${encodeURIComponent(film.id)}`;
+
+export function Outside({ href, class: name, children }: { href: string; class?: string; children: ComponentChildren }) {
+  return <a href={href} class={name} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
+export function Poster({ film, big }: { film: Film; big?: boolean }) {
+  const { meta, tmdbKey } = useStore();
+  const box = useRef<HTMLDivElement>(null);
+  const [broken, setBroken] = useState(false);
+  const path = meta[film.id]?.poster;
+
+  // Ask TMDB only about films he has actually scrolled to.
+  useEffect(() => {
+    if (meta[film.id] || !tmdbKey) return;
+    const watcher = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { wantMeta(film); watcher.disconnect(); } });
+    watcher.observe(box.current!);
+    return () => watcher.disconnect();
+  }, [film.id, tmdbKey, !!meta[film.id]]);
+
+  return (
+    <div class={big ? 'poster big' : 'poster'} ref={box}>
+      {path && !broken && <img src={`https://image.tmdb.org/t/p/w342${path}`} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setBroken(true)} />}
+    </div>
+  );
+}
+
+export function FilmRow({ film, detail, end }: { film: Film; detail?: string; end?: string }) {
+  const { library, packs } = useStore();
+  const rating = isWatched(library, film) ? ratingOf(library, film) : null;
+  const last = end ?? (packs.has(film.id) ? 'Pack' : rating !== null ? `${rating}/5` : null);
+  return (
+    <a class="film" href={filmPath(film)}>
+      <Poster film={film} />
+      <div>
+        <span class="body">{film.title}</span>
+        {(film.year || detail) && <span class="caption soft">{[film.year, detail].filter(Boolean).join(', ')}</span>}
+      </div>
+      {last && <span class="caption soft">{last}</span>}
+    </a>
+  );
+}
+
+/** A note is never shown without who said it and where. */
+export function SourcedNote({ pack, note, card = true }: { pack: Pack; note: PackNote; card?: boolean }) {
+  const sources = sourcesFor(pack, note);
+  if (!sources.length) return null;
+  return (
+    <article class={card ? 'card note' : 'note'}>
+      <p class="voice">{note.text}</p>
+      {note.quote && <blockquote class="voice">“{note.quote.text}”</blockquote>}
+      {sources.map((s) => (
+        <div class="by" key={s.id}>
+          <span class="label">{s.person}</span>
+          <Outside class="caption" href={s.url}>
+            {[s.job ?? s.role[0].toUpperCase() + s.role.slice(1), s.outlet, s.year].join(', ')}
+            {s.quotedBy && `, quoted by ${s.quotedBy}`}
+          </Outside>
+        </div>
+      ))}
+    </article>
+  );
+}
+
+/** A second tap confirms, in place. */
+export function Confirm({ ask, sure, onYes }: { ask: string; sure: string; onYes: () => void }) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) return <button class="btn quiet label" onClick={() => setAsking(true)}>{ask}</button>;
+  return (
+    <>
+      <button class="btn label" onClick={() => { setAsking(false); onYes(); }}>{sure}</button>
+      <button class="btn quiet label" onClick={() => setAsking(false)}>Cancel</button>
+    </>
+  );
+}

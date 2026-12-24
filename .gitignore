@@ -1,6 +1,7 @@
 node_modules/
 dist/
 src/tokens.css
+public/packs/
 .DS_Store
 *.zip
 # Personal data never belongs in this repository
