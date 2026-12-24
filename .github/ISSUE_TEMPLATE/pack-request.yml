@@ -1,0 +1,29 @@
+name: Pack request
+description: Ask for a film pack. Research starts only when the owner approves it.
+title: "Pack request: "
+labels: [pack-request]
+body:
+  - type: input
+    id: film
+    attributes:
+      label: Film
+      description: Title and year, such as There Will Be Blood (2007)
+    validations:
+      required: true
+  - type: input
+    id: letterboxd
+    attributes:
+      label: Letterboxd link
+      description: The film's own page, such as https://letterboxd.com/film/there-will-be-blood/
+    validations:
+      required: true
+  - type: input
+    id: tmdb
+    attributes:
+      label: TMDB id
+      description: Ebert fills this in when it knows it.
+  - type: input
+    id: requester
+    attributes:
+      label: Requested by
+      description: Optional. This page is public.

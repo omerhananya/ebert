@@ -8,8 +8,14 @@ const letterboxd = (film: Film) =>
   film.filmLink ?? film.shortLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null) ??
   `https://letterboxd.com/search/${encodeURIComponent([film.title, film.year].filter(Boolean).join(' '))}/`;
 
-const packRequest = (film: Film) =>
-  `https://github.com/omerhananya/ebert/issues/new?title=${encodeURIComponent(`Pack request: ${film.title}${film.year ? ` (${film.year})` : ''}`)}`;
+/** Opens the request form filled in. */
+const packRequest = (film: Film) => {
+  const name = `${film.title}${film.year ? ` (${film.year})` : ''}`;
+  return `https://github.com/omerhananya/ebert/issues/new?${new URLSearchParams({
+    template: 'pack-request.yml', title: `Pack request: ${name}`, film: name, 
+    letterboxd: film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : ''), tmdb: String(film.tmdbId ?? ''),
+  })}`;
+};
 
 export function FilmPage({ film }: { film: Film }) {
   const { library, packs, meta } = useStore();
