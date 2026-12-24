@@ -1,6 +1,6 @@
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { GROUND, PLAIN, sceneOf, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { PLAIN, sceneOf, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import type { Film } from './library.ts';
 import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
 import { state, useStore, wantLook, wantMeta } from './store.ts';
@@ -37,12 +37,12 @@ export function useLook(film: Film | undefined): Look {
 /** The film's own colours, for everything inside the element that gets this style. */
 export function tint(look: Look): CSSProperties {
   const { dim, rest } = split(look.colours);
-  return { '--accent': look.colours[0], '--second': dim === look.colours[0] ? rest[0] : look.colours[1], '--dim': dim } as CSSProperties;
+  return { '--accent': look.colours[0], '--second': dim === look.colours[0] ? rest[0] : look.colours[1], '--dim': dim, '--fade': look.fade ?? look.colours[0] } as CSSProperties;
 }
-/** Colours the strip behind the phone's clock, so that it runs on from the top of the page. See #edge in app.css. */
-export const setEdge = (colour: string) => document.documentElement.style.setProperty('--edge', colour);
-export function useEdge(colour = GROUND) {
-  useLayoutEffect(() => { setEdge(colour); return () => setEdge(GROUND); }, [colour]);
+/** Lets a poster or a picture run on up behind the phone's clock, or not. See #edge in app.css. */
+export const openTop = (open: boolean) => document.documentElement.classList.toggle('to-the-top', open);
+export function useOpenTop() {
+  useLayoutEffect(() => { openTop(true); return () => { openTop(false); }; }, []);
 }
 /** One ribbon for each theme, with a bead where someone ties it to a pillar. */
 export function ribbonsOf(pack: Pack, scene: Scene): Ribbon[] {

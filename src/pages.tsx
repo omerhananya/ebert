@@ -1,10 +1,10 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawPillar, drawTheme, GROUND, mix, SHEET, split, twistOf, type Scene } from './art.ts';
-import { hasNotes, isWatched, type Film } from './library.ts';
+import { contrast, drawPillar, drawTheme, GROUND, LONG, mix, SHEET, split, twistOf, type Scene } from './art.ts';
+import { isWatched, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
-import { By, filmPath, Outside, Top, useEdge } from './parts.tsx';
+import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { useStore } from './store.ts';
 import { glide } from './travel.ts';
@@ -12,20 +12,19 @@ import { go } from './way.ts';
 
 type Stop = { name: string; page: string };
 /** Every page of a film, in reading order: its pillars, its themes, then the rest. */
-export function trail(pack: Pack, watched: boolean, notes: boolean): Stop[][] {
+export function trail(pack: Pack, watched: boolean): Stop[][] {
   return [
     PILLARS.map((p) => ({ name: pillarName(p), page: p })),
     pack.themes.map((t, i) => ({ name: t.name, page: `theme-${i + 1}` })),
     [
       ...(watched ? [{ name: 'Where they split', page: 'split' }, { name: 'Anecdotes', page: 'stories' }] : []),
       { name: 'Reading', page: 'reading' },
-      ...(notes ? [{ name: 'Your notes', page: 'notes' }] : []),
     ],
   ];
 }
 function useTrail(film: Film, pack: Pack, page: string) {
   const { library } = useStore();
-  const parts = trail(pack, isWatched(library, film), hasNotes(library, film));
+  const parts = trail(pack, isWatched(library, film));
   return { parts, at: Math.max(0, parts.findIndex((part) => part.some((p) => p.page === page))) };
 }
 
@@ -78,24 +77,26 @@ function Said({ pack, note }: { pack: Pack; note: PackNote }) {
   );
 }
 
-const FULL = 382, BAR = 62; // the picture at its full height, and the bar over it with the way back
+const FULL = 382, NAME = 408, BAR = 62; // the least a picture has to fill, where the name starts, and the bar over them with the way back
 const PINNED = 68; // where the page's name comes to rest, just under that bar
 // Per pillar: how wide the picture is on a 390-pixel screen, how far it is pulled up at first, and once it is small.
 const PLACE: Record<Pillar, [width: number, full: number, small: number]> = {
-  story: [241, 0, -125], acting: [360, -88, -206], staging: [436, -268, -318], camera: [416, -138, -245], sound: [390, -118, -234],
+  story: [390, 0, -90], acting: [390, -112, -190], staging: [436, -268, -318], camera: [416, -138, -245], sound: [390, 0, -92],
 };
+const SOLID: Pillar[] = ['staging', 'camera'];
 type Draw = Parameters<typeof Picture>[0]['draw'];
 const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet' };
 
 /**
  * A pillar's or a theme's page: its picture, and its name as wide as the screen. The picture shrinks into a banner as the page is read,
- * and grows back at the top. The name keeps its size and slides into the picture, whose `near` side is drawn again in front of it.
- * `shade` is how much of a solid picture darkens behind the name.
+ * and grows back at the top. A picture made of lines runs on down through the name, and its `near` side is drawn again in front of it.
+ * A `solid` picture sinks into the ground where the name starts. The name slides into it, and it darkens there.
  */
-function Unfolding({ name, place: [wide, full, tucked], draw, near, shade = 0, children }: { name: string; place: [number, number, number]; draw: Draw; near: Draw; shade?: number; children: ComponentChildren }) {
+function Unfolding({ name, place: [wide, full, tucked], draw, near, solid = false, children }: { name: string; place: [number, number, number]; draw: Draw; near: Draw; solid?: boolean; children: ComponentChildren }) {
   const banner = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDivElement>(null), fade = useRef<HTMLDivElement>(null), soft = useRef<HTMLDivElement>(null), room = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null), front = useRef<HTMLDivElement>(null), frontSheet = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<CSSProperties>({});
+  useOpenTop();
 
   useLayoutEffect(() => {
     const fit = () => {
@@ -112,40 +113,41 @@ function Unfolding({ name, place: [wide, full, tucked], draw, near, shade = 0, c
     const box = banner.current!;
     let next = 0, fit = () => {};
     const measure = () => {
-      const width = box.clientWidth, inset = box.offsetHeight - FULL;
-      const scale = Math.max(width / 390, (FULL + inset) / FULL);
+      const width = box.clientWidth, inset = room.current!.offsetTop - NAME, tall = title.current!.offsetHeight;
+      const high = NAME + (solid ? 14 : tall + 10), scale = Math.max(width / 390, (FULL + inset) / FULL);
       const sheetWidth = wide * scale;
-      setPlace({ width: `${sheetWidth}px`, height: `${(sheetWidth * SHEET.height) / SHEET.width}px`, left: `${(width - sheetWidth) / 2}px` });
+      setPlace({ width: `${sheetWidth}px`, height: `${(sheetWidth * (solid ? SHEET.height : LONG)) / SHEET.width}px`, left: `${(width - sheetWidth) / 2}px` });
+      box.style.height = front.current!.style.height = soft.current!.style.top = `${inset + high}px`;
       // Once small, the part that shows is centred under the bar.
-      const tall = title.current!.offsetHeight, least = PINNED + tall + 6;
+      const least = PINNED + tall + 6;
       room.current!.style.height = `${tall}px`;
       const middle = (least + BAR) / 2, end = inset + middle - (middle - tucked) * scale;
       fit = () => {
         next = 0;
-        const gone = Math.max(0, scrollY), left = Math.max(least, FULL - gone), part = (FULL - left) / (FULL - least);
-        box.style.clipPath = `inset(0 0 ${FULL - left}px 0)`;
+        const gone = Math.max(0, scrollY), left = Math.max(least, high - gone), part = (high - left) / (high - least);
+        box.style.clipPath = `inset(0 0 ${high - left}px 0)`;
         const slide = `translate3d(0, ${full * scale + (end - full * scale) * part}px, 0)`;
         sheet.current!.style.transform = frontSheet.current!.style.transform = slide;
-        sheet.current!.style.opacity = String(1 - shade * part);
+        sheet.current!.style.opacity = String(solid ? 1 - 0.6 * part : 1);
         title.current!.style.transform = `translate3d(0, ${Math.max(inset + PINNED, room.current!.offsetTop - gone)}px, 0)`;
         front.current!.style.setProperty('--end', `${inset + left}px`);
-        fade.current!.style.transform = soft.current!.style.transform = `translate3d(0, ${left - FULL}px, 0)`;
+        fade.current!.style.transform = soft.current!.style.transform = `translate3d(0, ${left - high}px, 0)`;
       };
       fit();
     };
     const scroll = () => { next ||= requestAnimationFrame(() => fit()); };
     const sized = new ResizeObserver(measure);
-    sized.observe(box); sized.observe(title.current!);
+    sized.observe(title.current!); // as wide as the page
     addEventListener('scroll', scroll, { passive: true });
     return () => { sized.disconnect(); removeEventListener('scroll', scroll); cancelAnimationFrame(next); };
   }, [name]);
 
-  const whole = (paint: Draw): Draw => (g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); paint(g, w, h, t); };
+  const whole = (paint: Draw): Draw => (g, w, h, t) => { g.scale(w / SHEET.width, w / SHEET.width); paint(g, w, h, t); };
   return (
     <>
       <div class="banner" ref={banner}>
         <div class="sheet" ref={sheet} style={place}><Picture draw={whole(draw)} /></div>
-        <div class="fade" ref={fade} />
+        <div class={solid ? 'fade deep' : 'fade'} ref={fade} />
       </div>
       <div class="under-banner" ref={soft} />
       <h1 class="woven" ref={title}><span ref={letters} data-here>{name}</span></h1>
@@ -160,7 +162,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
   const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
   return (
     <>
-      <Unfolding name={pillarName(pillar)} place={PLACE[pillar]} shade={0.6} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
+      <Unfolding name={pillarName(pillar)} place={PLACE[pillar]} solid={SOLID.includes(pillar)} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
         <h2 class="idea">{title}</h2>
         {sound.length > 0 && <p class="caption hot">{new Intl.ListFormat('en-GB').format(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
         {notes.map((n, i) => <Said key={i} pack={pack} note={n} />)}
@@ -180,7 +182,6 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
   const people = voices(pack, theme.links.flatMap((l) => l.sources));
   const twist = twistOf(film.title, theme.name, index);
-  useEdge(ground);
   return (
     <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
       <Unfolding name={theme.name} place={[390, -104, -120]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>

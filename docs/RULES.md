@@ -45,7 +45,7 @@ Up to three films from the watchlist, picked in this order:
 ## Film page
 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
-- **Order:** the five pillars, every theme, where they split, anecdotes, reading, then notes. Before the film, where they split and the anecdotes are left out, and so are notes unless he has written one.
+- **Order:** the five pillars, every theme, where they split, anecdotes, then reading. Before the film, where they split and the anecdotes are left out.
 - **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
 - **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer, or else the art director or set decorator; the cinematographer; the composer, or else the sound designer, sound editor or sound mixer. A missing one is left out.
 - **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
@@ -57,16 +57,18 @@ Up to three films from the watchlist, picked in this order:
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
 - **Going back:** from a pillar or theme, the film's page is where it was left.
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
-- **Notes:** each says whether it was jotted during the film.
+- **Notes:** kept on the phone and in backups. For now only the one on the opening is shown.
 
 ## Pictures
 
 Tested in `test/art.test.ts`. The same rules are explained in the app under How to read the pictures.
 
-- **Colours:** the three strongest colours in the poster, lightened until they can be read on the background. A poster with fewer is filled up with its palest tone. No poster means the app's own colours.
+- **Fade:** a poster that is dark in its lower part fades straight into the page. A light one sinks through one colour, taken from the most common colour of that part: the film's own colour if the two are within 30 degrees of hue, and otherwise a deeper shade of the paper.
+- **Colours:** the three strongest colours in the poster, lightened until they can be read on the background. A poster with fewer is filled up with its palest tone, and one with none that are strong uses its faint ones. No poster means the app's own colours.
 - **Weave:** one ribbon for each theme, wider when more people raise it. A bead means someone ties the theme to that pillar, and an open bead waits for the film.
 - **Theme:** one thread for each person who raises it, from 3 to 9. The film's title and the theme's name are the seed for how they run: a rope, a plait, a warp or two sheaves, with its own turn, direction and lean. The same theme always gets the same weave, and themes next to each other never get the same kind. Genres shape the turn, as in Story. The theme's name keeps its size while the page is read: it slides into the picture, with the far threads behind it and the near ones in front.
-- **Story:** one fold for every 20 minutes.
+- **Around the name:** the lines of story, acting, sound and themes wind around the page's name. A line passes behind the letters on one side of each turn and in front on the other.
+- **Story:** one turn for every 10 minutes of the film.
 - **Acting:** the film's genres shape the line, averaged when there are several. With none known, it flows.
 - **Staging:** five layers traced from the light and dark parts of the poster.
 - **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides.
@@ -75,7 +77,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.
 - **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
-- **Behind the clock:** on an iPhone the strip behind the clock takes the colour of the top of the page: the poster's top edge, the theme's ground, or the app's own.
+- **Behind the clock:** posters and pictures run up to the top of the screen, where an iPhone adds a blur of its own. Pages with words at the top keep that strip plain.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
 ## Contacting others

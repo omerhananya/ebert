@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, type Ribbon } from './art.ts';
-import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note, hasNotes } from './library.ts';
+import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
-import { Plain, PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, Confirm, day, directorOf, filmPath, Outside, ribbonsOf, runtimeOf, setEdge, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
+import { Backdrop, day, directorOf, filmPath, openTop, Outside, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -35,7 +35,6 @@ function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }
   if (pillar) return <PillarPage key={pillar} {...props} pillar={pillar} />;
   if (props.pack.themes[theme]) return <ThemePage {...props} index={theme} />;
   if (page === 'reading') return <Reading {...props} />;
-  if (page === 'notes') return <Plain title="Your notes" page="notes" {...props}><Notes film={props.film} /></Plain>;
   if (props.watched && page === 'split') return <Split {...props} />;
   if (props.watched && page === 'stories') return <Stories {...props} />;
   return <Whole {...props} />;
@@ -75,13 +74,13 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   return (
     <>
       <Leave film={film} />
-      <div class={look.pale ? 'opening pale' : 'opening'}>
+      <div class={look.fade ? 'opening pale' : 'opening'}>
         <Backdrop film={film} />
         <header>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
           <p class="body soft">{[directorOf(film), film.year, runtime && `${runtime} minutes`].filter(Boolean).join(', ')}</p>
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
-          {words && <a class="stayed" href={pack ? filmPath(film, 'notes') : undefined}>{words.text}</a>}
+          {words && <p class="stayed">{words.text}</p>}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
         </header>
@@ -112,11 +111,9 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           <nav class="lines" aria-label="More on this film">
             {watched && <><a href={filmPath(film, 'split')}>Where they split</a><a href={filmPath(film, 'stories')}>Anecdotes</a></>}
             <a href={filmPath(film, 'reading')}>Reading</a>
-            {hasNotes(library, film) && <a href={filmPath(film, 'notes')}>Your notes</a>}
           </nav>
         )}
         <Actions film={film} />
-        {!pack && hasNotes(library, film) && <section class="stack"><h2 class="big">Your notes</h2><Notes film={film} /></section>}
       </div>
     </>
   );
@@ -124,7 +121,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
 
 /** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
 function Leave({ film }: { film: Film }) {
-  const bar = useRef<HTMLDivElement>(null), { top } = useLook(film);
+  const bar = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const follow = () => {
       const large = document.querySelector('.opening h1'), here = bar.current;
@@ -132,13 +129,13 @@ function Leave({ film }: { film: Film }) {
       here.classList.toggle('still', !moving());
       const on = large.getBoundingClientRect().top < here.offsetHeight;
       here.classList.toggle('on', on);
-      setEdge(on || !top ? GROUND : top);
+      openTop(!on);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
     addEventListener('resize', follow);
-    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); setEdge(GROUND); };
-  }, [film.id, top]);
+    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); openTop(false); };
+  }, [film.id]);
   return <Top back={wayUp() ? 'Films' : 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 
@@ -227,51 +224,4 @@ export function useDraft(film: Film) {
     write: (value: string) => { void edit((l) => { if (value) l.unsaved[film.id] = value; else delete l.unsaved[film.id]; }); },
     save: (moment?: Note['moment']) => edit((l) => { addNote(l.notes, film.id, text, moment); delete l.unsaved[film.id]; }),
   };
-}
-
-function Notes({ film }: { film: Film }) {
-  const { library } = useStore();
-  const { text, write, save } = useDraft(film);
-  const notes = library.notes.filter((n) => n.filmId === film.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return (
-    <div>
-      {notes.map((n) => <OwnNote key={n.id} note={n} />)}
-      <div class="stack">
-        <textarea class="field reading" rows={4} aria-label={`New note on ${film.title}`} placeholder="Your thoughts" value={text} onInput={(e) => write(e.currentTarget.value)} />
-        <button class="btn primary label wide" disabled={!text.trim()} onClick={() => save()}>Save note</button>
-      </div>
-    </div>
-  );
-}
-
-const MOMENTS = { during: 'Jotted during the film', after: 'After the film' };
-
-function OwnNote({ note }: { note: Note }) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const saveEdit = async () => {
-    const saved = await edit((l) => { Object.assign(l.notes.find((n) => n.id === note.id)!, { text: draft!.trim(), updatedAt: new Date().toISOString() }); });
-    if (saved) setDraft(null);
-  };
-  return (
-    <article class="own">
-      {draft === null ? (
-        <>
-          <p class="caption hot">{[note.moment && MOMENTS[note.moment], day(note.createdAt)].filter(Boolean).join(', ')}</p>
-          <p class="words">{note.text}</p>
-          <div class="row">
-            <button class="btn quiet label" onClick={() => setDraft(note.text)}>Edit</button>
-            <Confirm ask="Delete" sure="Delete this note" onYes={() => edit((l) => { l.notes = l.notes.filter((n) => n.id !== note.id); })} />
-          </div>
-        </>
-      ) : (
-        <div class="stack">
-          <textarea class="field reading" rows={4} aria-label="Edit note" value={draft} onInput={(e) => setDraft(e.currentTarget.value)} />
-          <div class="row">
-            <button class="btn label" disabled={!draft.trim()} onClick={saveEdit}>Save</button>
-            <button class="btn quiet label" onClick={() => setDraft(null)}>Cancel</button>
-          </div>
-        </div>
-      )}
-    </article>
-  );
 }

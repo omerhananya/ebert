@@ -3,7 +3,7 @@ import { load, remove, save } from './db.ts';
 import { API } from './feed.ts';
 import { emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
-import type { Look } from './art.ts';
+import { READ, type Look } from './art.ts';
 import { readLook } from './look.ts';
 import { fetchMeta, isStale, type Meta } from './tmdb.ts';
 
@@ -180,13 +180,16 @@ async function work() {
 const reading = new Set<string>();
 export async function wantLook(film: Film): Promise<void> {
   const poster = state.meta[film.id]?.poster;
-  if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].top !== undefined) || reading.has(poster)) return;
+  if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].read === READ) || reading.has(poster)) return;
   reading.add(poster);
   try {
     const look = await readLook(poster); // several are read at once, so the others are gathered only after it
     state.looks = { ...state.looks, [film.id]: look };
     changed();
     await keep({ looks: state.looks });
-  } catch { /* the plain colours stay until the poster can be read */ }
+  } catch {
+    // The app's own colours stand in until the poster can be read. What an older reading left may be wrong.
+    if (state.looks[film.id] && state.looks[film.id].read !== READ) { const { [film.id]: _, ...looks } = state.looks; state.looks = looks; changed(); }
+  }
   reading.delete(poster);
 }

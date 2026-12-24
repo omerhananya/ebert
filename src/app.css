@@ -19,10 +19,11 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
 canvas { display: block; width: 100%; height: 100%; }
 [role=status]:empty { display: none; }
 
-/* From iOS 26, an iPhone blurs whatever is at the top of the screen, up to 40 pixels under the clock. It leaves that out, and paints the strip
-   behind the clock one colour, only for a fixed box across the very top, over 10 pixels tall, with a solid background colour. This is that
-   box. Its colour is declared but clipped to letters it does not have, so nothing of it is seen on the page itself. */
-#edge { position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 12px; background-color: var(--edge, var(--ground)); -webkit-background-clip: text; background-clip: text; }
+/* From iOS 26, an iPhone blurs the top of a web page itself. It paints one plain colour there instead when a solid box lies across the very top,
+   more than 10 pixels tall. This is that box, for pages with words at the top. It is clipped to letters it does not have, so nothing of it is
+   seen. A poster or a picture runs on up behind the clock, and there the box is taken away. */
+#edge { position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 12px; background-color: var(--ground); -webkit-background-clip: text; background-clip: text; }
+.to-the-top #edge { display: none; }
 
 .screen {
   --top: env(safe-area-inset-top);
@@ -86,8 +87,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening { isolation: isolate; }
 .opening header::before, .opening header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
 .opening header::after { content: none; }
-/* A pale poster sinks into the page through the film's own colour. Straight to black, it would turn a dirty grey. */
-.opening.pale header::before { height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--accent) 45%, var(--ground)) 34%, var(--accent) 62%, #fff); mix-blend-mode: multiply; }
+/* A pale poster sinks into the page through a colour that is already in it; see fadeOf. Straight to black, it would turn a dirty grey. */
+.opening.pale header::before { height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--fade) 45%, var(--ground)) 34%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
 .opening.pale header::after { content: ""; height: 70px; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
@@ -127,11 +128,12 @@ canvas { display: block; width: 100%; height: 100%; }
 .cells a { display: flex; align-items: center; min-height: 60px; border-top: 1px solid var(--line); }
 
 /* A pillar or a theme. The picture shrinks as the page scrolls, and the name slides into it; see Unfolding. */
-.banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); height: calc(var(--top) + 382px); background: var(--ground); overflow: hidden; pointer-events: none; will-change: clip-path; }
+.banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); background: var(--ground); overflow: hidden; pointer-events: none; will-change: clip-path; }
 .sheet { position: absolute; top: 0; will-change: transform, opacity; }
-.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(to top, var(--ground), transparent); }
+.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to top, var(--ground), transparent); }
+.fade.deep { height: 130px; background: linear-gradient(to top, var(--ground) 12%, transparent); }
 /* Text fades out as it slides under the picture, instead of being cut. */
-.under-banner { position: fixed; z-index: 1; top: calc(var(--top) + 382px); left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); pointer-events: none; will-change: transform; }
+.under-banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); pointer-events: none; will-change: transform; }
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: calc(100dvh + 180px); align-content: start; padding: calc(var(--top) + 408px) var(--space-4) 0; }
 .late { display: grid; gap: 10px; padding-top: 16px; border-top: 2px solid var(--accent); }
 .later { padding-top: 16px; border-top: 1px solid var(--line); }
@@ -141,7 +143,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .woven, .front { position: fixed; z-index: 3; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); pointer-events: none; will-change: transform; }
 .woven { padding: 0 var(--space-4); font: 400 100px/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; }
 /* The near threads, only from under the way back down to where the picture ends. */
-.front { height: calc(var(--top) + 382px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 30px), transparent var(--end)); mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 30px), transparent var(--end)); }
+.front { overflow: hidden; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 56px), transparent var(--end)); mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 56px), transparent var(--end)); }
 .links { position: relative; display: grid; gap: 34px; padding: 6px 0 10px 46px; }
 .links::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 10px; background: linear-gradient(transparent, var(--strand) 26px calc(100% - 60px), transparent); }
 .links .said { position: relative; }
@@ -175,7 +177,6 @@ canvas { display: block; width: 100%; height: 100%; }
 
 .read { display: grid; gap: 5px; padding: 14px 0 18px; border-top: 1px solid var(--line); }
 .read > :first-child { display: flex; justify-content: space-between; color: var(--ink-soft); }
-.own { display: grid; gap: 8px; padding: 18px 0 14px; border-top: 1px solid var(--line); }
 .own:first-child { border-top: 0; padding-top: 0; }
 .words { white-space: pre-wrap; }
 
@@ -189,7 +190,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .cover .poster .voice { display: none; } /* its name is right below */
 .cover::before, .cover::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: min(260px, 60%); background: linear-gradient(to top, var(--ground) 23%, transparent); }
 .cover::before { content: none; }
-.cover.pale::before { content: ""; height: min(275px, 70%); background: linear-gradient(to top, var(--ground) 18%, color-mix(in srgb, var(--accent) 45%, var(--ground)) 40%, var(--accent) 62%, #fff); mix-blend-mode: multiply; }
+.cover.pale::before { content: ""; height: min(275px, 70%); background: linear-gradient(to top, var(--ground) 18%, color-mix(in srgb, var(--fade) 45%, var(--ground)) 40%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
 .cover.pale::after { height: min(170px, 45%); background: linear-gradient(to top, var(--ground) 34%, transparent); }
 .tonight section { position: relative; display: grid; gap: 8px; margin-top: auto; padding: 0 var(--space-4) 12px; pointer-events: none; }
 .tonight section a, .tonight section button { pointer-events: auto; }

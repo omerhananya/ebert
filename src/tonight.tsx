@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { evening, swap, type Film } from './library.ts';
-import { directorOf, filmPath, Poster, runtimeOf, time, tint, useEdge, useLook } from './parts.tsx';
+import { directorOf, filmPath, Poster, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
 import { go } from './way.ts';
@@ -45,7 +45,7 @@ function Sheet({ film, from }: { film: Film; from: [left: number, right: number]
     });
     box.current!.animate(steps, { duration: RISE });
   }, []);
-  return <div class={look.pale ? 'cover pale' : 'cover'} ref={box} style={tint(look)}><Poster film={film} size={780} /></div>;
+  return <div class={look.fade ? 'cover pale' : 'cover'} ref={box} style={tint(look)}><Poster film={film} size={780} /></div>;
 }
 
 /** One place on the shelf. The film taken from it leaves upwards, and the one put back follows. */
@@ -97,7 +97,7 @@ function Evening({ films, show }: { films: Film[]; show: (films: Film[]) => void
   const { library, packs } = useStore();
   const film = films[0], shelf = films.slice(1), many = shelf.length;
   const look = useLook(film), start = useStart(), minutes = runtimeOf(film), stack = useStack(film);
-  useEdge(look.top);
+  useOpenTop();
   const row = useRef<HTMLDivElement>(null), from = useRef<[number, number] | null>(null);
   const turned = useRef(0); // the place last picked, from which a swipe goes on
   const touch = useRef<{ films: Film[]; place: number } | null>(null), began = useRef<{ x: number; y: number } | null>(null);
