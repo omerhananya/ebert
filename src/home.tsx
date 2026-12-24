@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { addFilm, findFilm, search, sortWatched, sortWatchlist, tonight, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
 import { day, filmPath, FilmRow, Parts, Poster } from './parts.tsx';
 import { edit, setSort, useStore } from './store.ts';
-import { BadKey, searchFilms, type Found } from './tmdb.ts';
+import { posterUrl, searchFilms, type Found } from './tmdb.ts';
 
 export function Tonight() {
   const { library, packs, meta } = useStore();
@@ -108,28 +108,27 @@ let answer: { query: string; films: Found[] } = { query: '', films: [] };
 
 /** Films from TMDB that the search on this phone did not show. One joins the library only when he opens it. */
 function Elsewhere({ query, here }: { query: string; here: Film[] }) {
-  const { library, tmdbKey } = useStore();
+  const { library } = useStore();
   const [, redraw] = useState(0);
   const [problem, setProblem] = useState('');
 
   useEffect(() => {
     setProblem('');
-    if (!tmdbKey || answer.query === query) return;
+    if (answer.query === query) return;
     let current = true;
     const timer = setTimeout(async () => {
       try {
-        const films = await searchFilms(query, tmdbKey);
+        const films = await searchFilms(query);
         if (!current) return;
         answer = { query, films };
         redraw((n) => n + 1);
-      } catch (error) {
-        if (current) setProblem(error instanceof BadKey ? 'TMDB did not accept your key. Check it in Settings.' : 'TMDB could not be reached, so only films on your phone are shown.');
+      } catch {
+        if (current) setProblem('TMDB could not be reached, so only films on your phone are shown.');
       }
     }, 300);
     return () => { current = false; clearTimeout(timer); };
-  }, [query, tmdbKey]);
+  }, [query]);
 
-  if (!tmdbKey) return <p class="body soft">To search every film, <a href="#/settings">add your TMDB key</a>.</p>;
   if (problem) return <p class="body soft" role="status">{problem}</p>;
   if (answer.query !== query) return <p class="body soft" role="status">Searching all films</p>;
 
@@ -146,7 +145,7 @@ function Elsewhere({ query, here }: { query: string; here: Film[] }) {
       <div>
         {rows.map(({ found, known }) => known ? <FilmRow key={found.tmdbId} film={known} /> : (
           <button class="film found" key={found.tmdbId} onClick={() => open(found)}>
-            <div class="poster">{found.poster && <img src={`https://image.tmdb.org/t/p/w154${found.poster}`} alt="" crossOrigin="anonymous" loading="lazy" />}</div>
+            <div class="poster">{found.poster && <img src={posterUrl(found.poster, 154)} alt="" crossOrigin="anonymous" loading="lazy" />}</div>
             <div>
               <span class="body">{found.title}</span>
               {found.year && <span class="caption soft">{found.year}</span>}

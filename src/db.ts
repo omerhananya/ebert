@@ -32,3 +32,7 @@ export async function save(values: Record<string, unknown>): Promise<void> {
     change.onerror = change.onabort = () => reject(change.error);
   });
 }
+
+export async function remove(key: string): Promise<void> {
+  (await open()).transaction('kv', 'readwrite').objectStore('kv').delete(key);
+}

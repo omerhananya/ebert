@@ -39,7 +39,7 @@ export interface Note {
   updatedAt: string;
 }
 
-/** Everything personal, and all of it goes in the backup. The TMDB key is kept elsewhere. */
+/** Everything personal, and all of it goes in the backup. */
 export interface Library {
   films: Film[];
   viewings: Viewing[];

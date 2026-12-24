@@ -5,8 +5,7 @@ import { readExport } from './export.ts';
 import { memberName } from './feed.ts';
 import { makeBackup, mergeExport, readBackup, type Backup } from './library.ts';
 import { Confirm, day, Outside, today } from './parts.tsx';
-import { edit, follow, setKey, setLibrary, state, unfollow, useStore } from './store.ts';
-import { testKey } from './tmdb.ts';
+import { edit, follow, setLibrary, state, unfollow, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
@@ -42,7 +41,7 @@ export function Settings() {
       <div>
         <Diary />
         <Import last={library.lastImport} />
-        <Key />
+        <Details />
         <BackUp last={library.lastBackup} />
         <Restore />
       </div>
@@ -104,32 +103,10 @@ function Import({ last }: { last: string | null }) {
   );
 }
 
-function Key() {
-  const { tmdbKey } = useStore();
-  const [text, setText] = useState('');
-  const [said, setSaid] = useState('');
-  const submit = async (e: Event) => {
-    e.preventDefault();
-    const key = text.trim();
-    if (!key) return;
-    setSaid('Checking the key');
-    try {
-      await testKey(key);
-      if (await setKey(key)) { setText(''); setSaid('Key saved on this phone.'); }
-    } catch (error) { setSaid(error instanceof TypeError ? 'TMDB could not be reached. Try again when you are online.' : words(error)); }
-  };
+function Details() {
   return (
-    <Item title="Posters and credits" now={tmdbKey ? 'Key saved' : 'No key'}>
-      {tmdbKey ? (
-        <div class="row"><span class="body soft">Your TMDB key is saved on this phone.</span><Confirm ask="Remove key" sure="Remove the key" onYes={() => { setSaid(''); void setKey(''); }} /></div>
-      ) : (
-        <form class="stack" onSubmit={submit}>
-          <p class="body soft">Paste a free key from <Outside href="https://www.themoviedb.org/settings/api">TMDB</Outside>. It stays on this phone and is left out of backups.</p>
-          <input class="field body" type="password" aria-label="TMDB key" autocomplete="off" value={text} onInput={(e) => setText(e.currentTarget.value)} />
-          <div class="row"><button class="btn label" disabled={!text.trim()}>Save key</button></div>
-        </form>
-      )}
-      <Said text={said} />
+    <Item title="Posters and film details">
+      <p class="body soft">These come from TMDB. Your phone keeps a copy of each one it has shown, so they work offline.</p>
       <Outside href="https://www.themoviedb.org/"><img class="tmdb" src={tmdbLogo} alt="TMDB" /></Outside>
       <p class="caption soft">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     </Item>
