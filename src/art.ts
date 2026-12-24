@@ -202,36 +202,57 @@ function shot(g: Pen, s: Scene, n: number, x: number, y: number, w: number, h: n
 
 /** Every pillar's picture is drawn on a sheet of this size and then scaled. */
 export const SHEET = { width: 240, height: 380 };
+/** Lines run on below the sheet, down through the page's name. */
+export const LONG = 500;
+
+/** One line that winds through depth, from -1 at the back to 1 at the front. The part in front passes over the part behind, and over the
+    name when `near`, with a gap of the ground beside it as in the weave. It sinks away softly where it turns back. */
+function cord(g: Pen, points: number[][], width: number, colour: string, back: number, near: boolean) {
+  const run = (front: boolean, gap: number) => {
+    for (let i = 1; i < points.length; i++) {
+      const [x, y, depth] = points[i - 1], [x2, y2] = points[i];
+      if (depth > 0 !== front) continue;
+      const long = Math.hypot(x2 - x, y2 - y) || 1, over = 0.4 / long;
+      g.beginPath(); g.moveTo(x - (x2 - x) * over, y - (y2 - y) * over); g.lineTo(x2 + (x2 - x) * over, y2 + (y2 - y) * over);
+      g.globalAlpha = gap ? min(1, max(0, depth - 0.12) * 4) : near ? min(1, depth * 5) : 1;
+      if (gap && !near) g.globalCompositeOperation = 'destination-out';
+      g.strokeStyle = gap ? GROUND : mix(colour, GROUND, back + (1 - back) * min(1, max(0, 0.5 + depth))); g.lineWidth = width * (1 + 0.22 * depth) + gap; g.stroke();
+      g.globalCompositeOperation = 'source-over';
+    }
+  };
+  if (!near) run(false, 0);
+  run(true, 4); run(true, 0);
+  g.globalAlpha = 1;
+}
 
 const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => void> = {
   story(g, s, t, near) {
-    const [sharp, flow, bounce] = s.line, folds = s.runtime / 20, last = 420, points: number[][] = [];
+    const [sharp, flow, bounce] = s.line, folds = s.runtime / 10, last = 640, points: number[][] = [];
     for (let i = 0; i <= last; i++) {
-      const u = i / last, a = u * folds * Math.PI + 0.4, reach = 62 + 30 * sin(u * 5 + s.runtime);
-      points.push([120 + (flow + bounce) * sin(a) * reach + sharp * zig(a) * reach + sin(t * 0.5 + u * 6) * 5, 34 + u * 312 + bounce * cos(a) * 34]);
+      const u = i / last, a = u * folds * Math.PI + 0.4 + t * 0.06, reach = 101 + 9 * sin(u * 5 + s.runtime);
+      points.push([120 + (flow + bounce) * sin(a) * reach + sharp * zig(a) * reach + sin(t * 0.5 + u * 6) * 4, u * (LONG + 60) - 30 + (flow * 7 + bounce * 26) * cos(a), cos(a)]);
     }
-    const line = (from: number, to: number, colour: string) => {
-      g.beginPath();
-      for (let i = from; i <= to; i++) g.lineTo(points[i][0], points[i][1]);
-      g.strokeStyle = colour; g.lineWidth = 9; g.stroke();
-    };
-    if (!near) { g.globalAlpha = 0.45; line(0, last, s.dim); g.globalAlpha = 1; }
-    const k = floor((t * 26) % (last + 90));
-    line(max(0, min(last, k - 90)), min(last, k), s.colours[0]);
+    const k = floor((t * 34) % (last + 170)), from = max(0, min(last, k - 170)), to = min(last, k);
+    if (from) cord(g, points.slice(0, from + 1), 6.4, s.dim, 0.4, near);
+    if (to < last) cord(g, points.slice(to), 6.4, s.dim, 0.4, near);
+    if (to > from) cord(g, points.slice(from, to + 1), 7.6, s.colours[0], 0.5, near);
   },
   acting(g, s, t, near) {
     const [sharp, flow, bounce] = s.line;
-    for (let k = 0; k < 13; k++) {
-      if (near && k % 4) continue;
-      const r = (9 + k * 7.6) * (1 + 0.05 * sin(t * 0.9 - k * 0.32));
-      g.beginPath();
+    for (let k = 0; k < 29; k++) {
+      const bold = k % 4 === 0;
+      if (near && !bold) continue;
+      const r = (9 + k * 7.6) * (1 + 0.05 * sin(t * 0.9 - k * 0.32)), points: number[][] = [];
       for (let i = 0; i <= 240; i++) {
         const a = (i / 240) * TAU, turn = t * 0.35 + k * 0.12;
         const q = r * (1 + flow * (0.14 * sin(a * 2 + turn) + 0.08 * sin(a * 3 - turn * 1.3)) + sharp * 0.3 * zig(a * 7 + sin(turn) * 0.6) + bounce * 0.24 * (sin(a * 2.5 + turn * 0.5) ** 2 - 0.4));
-        g.lineTo(120 + cos(a) * q * 0.95, 190 + sin(a) * q * 1.2);
+        points.push([120 + cos(a) * q * 0.95, 190 + sin(a) * q * 1.2, (k % 8 ? -1 : 1) * cos(a + 0.25 * sin(t * 0.2 + k))]); // each passes in front on the other side from the last
       }
+      if (bold) { cord(g, points, k ? 4 : 3, s.colours[0], 0.5, near); continue; }
+      g.beginPath();
+      for (const [x, y] of points) g.lineTo(x, y);
       g.closePath();
-      g.strokeStyle = s.colours[k % 4 ? 1 : 0]; g.lineWidth = k % 4 ? 1.4 : 3; g.stroke();
+      g.strokeStyle = mix(s.colours[1], GROUND, 0.62); g.lineWidth = 1.2; g.stroke();
     }
   },
   staging(g, s, t, near) {
@@ -264,13 +285,13 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
     }
   },
   sound(g, s, t, near) {
-    const [sharp, flow, bounce] = s.line, count = 30, told = s.sound.size > 0;
+    const [sharp, flow, bounce] = s.line, count = 44, told = s.sound.size > 0;
     const level = s.sound.has('build') ? 0.45 + 0.55 * (0.5 - 0.5 * cos((t * TAU) / 16)) : 0.85 + 0.15 * sin(t * 0.5);
     for (let i = 0; i < count; i++) {
-      if (near && i % 6) continue;
-      const on = s.music === null || (i * 7) % count < count * s.music, a = i * 0.45 + t * 0.9;
-      g.beginPath();
-      for (let x = 0; x <= 240; x += 2) {
+      const bold = i % 7 === 5;
+      if (near && !bold) continue;
+      const on = bold || s.music === null || (i * 7) % 30 < 30 * s.music, a = i * 0.45 + t * 0.9, points: number[][] = [];
+      for (let x = -4; x <= 244; x += bold ? 1.5 : 2) {
         const p = x / 240;
         let d = 0;
         if (on && told) {
@@ -278,11 +299,15 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
           if (s.sound.has('quiet')) d *= 0.45;
           if (s.sound.has('buzz')) d += sin(p * 110 + i * 2.1 + t * 3) * 2.2 * (0.6 + 0.4 * sin(p * 7 - t * 0.4 + i * 0.3));
         } else if (on) d = flow * sin(p * 13 + a) * 8 + sharp * zig(p * 22 + a) * 7 - bounce * sin(p * 11 + a * 0.6) ** 2 * 9;
-        g.lineTo(x, 30 + i * 11 + d * sin(p * Math.PI) * level);
+        // The bold ones swing right over the name and under it, in front on the way down and behind on the way up.
+        const turn = p * 15 + t * 0.45 + i;
+        points.push([x, 30 + i * 11 + d * sin(p * Math.PI) * level * (bold ? 0.5 : 1) + (bold ? sin(turn) * 37 : 0), cos(turn)]);
       }
-      g.globalAlpha = on ? 1 : 0.4; g.strokeStyle = on ? s.colours[0] : s.dim; g.lineWidth = on ? 2 : 1; g.stroke();
+      if (bold) { cord(g, points, 4.2, s.colours[0], 0.5, near); continue; }
+      g.beginPath();
+      for (const [x, y] of points) g.lineTo(x, y);
+      g.strokeStyle = on ? mix(s.colours[0], GROUND, 0.55) : mix(s.dim, GROUND, 0.4); g.lineWidth = on ? 1.4 : 1; g.stroke();
     }
-    g.globalAlpha = 1;
   },
 };
 
@@ -291,7 +316,7 @@ export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number, near = f
   g.lineJoin = s.line[0] > 0.5 ? 'miter' : 'round';
   g.lineCap = s.line[0] > 0.5 ? 'butt' : 'round';
   DRAWINGS[pillar](g, s, t, near);
-  if (!near) grain(g, SHEET.width, SHEET.height, t);
+  if (!near) grain(g, SHEET.width, LONG, t);
 }
 
 export type Bead = 'none' | 'open' | 'waiting';
@@ -376,7 +401,7 @@ export function twistOf(film: string, theme: string, index: number): Twist {
 
 /** One thread for each person who raises the theme. The film's genres shape the turn, as in the story. `near` draws only the side facing us, to pass in front of the name. */
 export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, people: number, twist: Twist, t: number, near = false) {
-  const { width: W, height: H } = SHEET, count = max(3, min(9, people)), steps = 72;
+  const { width: W, height: H } = SHEET, count = max(3, min(9, people)), steps = 96, last = LONG / H;
   const [sharp, flow, bounce] = s.line, parts: { depth: number; line: number[]; thick: number }[] = [];
   const { kind, turns, hand, waist, lean, phase } = twist;
   const wave = (a: number) => (flow + bounce) * sin(a) + sharp * zig(a);
@@ -385,7 +410,7 @@ export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, peop
     let x, depth;
     if (kind === 0) { // a rope that twists together towards its foot
       const a = own + phase + hand * (u * 7.5 * turns + t * 0.22);
-      x = (14 + 96 * (1 - u * u * (3 - 2 * u))) * wave(a); depth = cos(a);
+      const foot = min(1, u); x = (14 + 96 * (1 - foot * foot * (3 - 2 * foot))) * wave(a); depth = cos(a);
     } else if (kind === 1) { // a plait, each thread crossing over and then under
       const a = own + phase + hand * (u * 8.5 * turns + t * 0.18);
       x = (62 + 38 * open) * wave(a); depth = sin(2 * a);
@@ -396,10 +421,10 @@ export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, peop
       const a = own + phase + hand * (u * 6 * turns + t * 0.2);
       x = (22 + 88 * open) * wave(a); depth = cos(a);
     }
-    return [W / 2 + x + lean * (u - 0.5) + sin(t * 0.4 + u * 4) * 5, u * H, depth];
+    return [W / 2 + x + lean * (min(1, u) - 0.5) + sin(t * 0.4 + u * 4) * 5, u * H, depth];
   };
   for (let n = 0; n < count; n++) for (let i = 0; i < steps; i++) {
-    const [x, y, depth] = point(n, i / steps), [x2, y2] = point(n, (i + 1) / steps);
+    const [x, y, depth] = point(n, (i / steps) * last), [x2, y2] = point(n, ((i + 1) / steps) * last);
     parts.push({ depth, line: [x, y, x2, y2], thick: 6 + depth * 2.4 });
   }
   g.lineCap = 'round';

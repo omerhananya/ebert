@@ -195,9 +195,6 @@ export type Packs = Map<string, Pack>;
 
 export const tonight = (library: Library): Film | undefined => library.films.find((f) => f.id === library.pinned);
 
-/** His notes have a place once the film is watched, or once he has written any. */
-export const hasNotes = (library: Library, film: Film) =>
-  isWatched(library, film) || library.notes.some((n) => n.filmId === film.id) || !!library.unsaved[film.id];
 
 const watchedSince = (library: Library, film: Film, added: string) =>
   (film.markedWatched ?? '') >= added || library.viewings.some((v) => v.filmId === film.id && (v.date ?? '') >= added);

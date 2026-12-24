@@ -128,11 +128,12 @@ canvas { display: block; width: 100%; height: 100%; }
 .cells a { display: flex; align-items: center; min-height: 60px; border-top: 1px solid var(--line); }
 
 /* A pillar or a theme. The picture shrinks as the page scrolls, and the name slides into it; see Unfolding. */
-.banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); height: calc(var(--top) + 382px); background: var(--ground); overflow: hidden; pointer-events: none; will-change: clip-path; }
+.banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); background: var(--ground); overflow: hidden; pointer-events: none; will-change: clip-path; }
 .sheet { position: absolute; top: 0; will-change: transform, opacity; }
-.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(to top, var(--ground), transparent); }
+.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to top, var(--ground), transparent); }
+.fade.deep { height: 130px; background: linear-gradient(to top, var(--ground) 12%, transparent); }
 /* Text fades out as it slides under the picture, instead of being cut. */
-.under-banner { position: fixed; z-index: 1; top: calc(var(--top) + 382px); left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); pointer-events: none; will-change: transform; }
+.under-banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); pointer-events: none; will-change: transform; }
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: calc(100dvh + 180px); align-content: start; padding: calc(var(--top) + 408px) var(--space-4) 0; }
 .late { display: grid; gap: 10px; padding-top: 16px; border-top: 2px solid var(--accent); }
 .later { padding-top: 16px; border-top: 1px solid var(--line); }
@@ -142,7 +143,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .woven, .front { position: fixed; z-index: 3; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); pointer-events: none; will-change: transform; }
 .woven { padding: 0 var(--space-4); font: 400 100px/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; }
 /* The near threads, only from under the way back down to where the picture ends. */
-.front { height: calc(var(--top) + 382px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 30px), transparent var(--end)); mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 30px), transparent var(--end)); }
+.front { overflow: hidden; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 56px), transparent var(--end)); mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 56px), transparent var(--end)); }
 .links { position: relative; display: grid; gap: 34px; padding: 6px 0 10px 46px; }
 .links::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 10px; background: linear-gradient(transparent, var(--strand) 26px calc(100% - 60px), transparent); }
 .links .said { position: relative; }
@@ -176,7 +177,6 @@ canvas { display: block; width: 100%; height: 100%; }
 
 .read { display: grid; gap: 5px; padding: 14px 0 18px; border-top: 1px solid var(--line); }
 .read > :first-child { display: flex; justify-content: space-between; color: var(--ink-soft); }
-.own { display: grid; gap: 8px; padding: 18px 0 14px; border-top: 1px solid var(--line); }
 .own:first-child { border-top: 0; padding-top: 0; }
 .words { white-space: pre-wrap; }
 
