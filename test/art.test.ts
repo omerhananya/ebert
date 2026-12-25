@@ -85,11 +85,11 @@ test('ribbons never bend sharply where they pass a pillar', () => {
   }
 });
 
-test('reading: one leaf for every minute, and one more that turns', () => {
+test('reading: one leaf for every minute', () => {
   let shapes = 0;
   const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? (() => { if (key === 'fill') shapes++; return { addColorStop() {} }; }) });
   drawReading(pen, [4, 11, 27].map((minutes) => ({ minutes, colour: '#ff8040' })), 3);
-  assert.equal(shapes, 4 + 11 + 27 + 2); // the turning one has a dark edge of its own
+  assert.equal(shapes, 4 + 11 + 27);
 });
 
 test('without a pack every ribbon ends at a bead of its own', () => {

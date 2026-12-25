@@ -80,7 +80,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides. The name stands in a frame of its own, and the nearest layer of that shot is in front of it.
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
 - **Debate, the picture:** one wave for each answer, in the colour it has further down. The first is in front of the name.
-- **Reading, the picture:** an open book. It has one leaf for every minute there is to read, and one block of leaves for each piece, coloured by kind. A leaf turns over it every 11 seconds. In front of the name lies the near edge of the same blocks.
+- **Reading, the picture:** an open book. It has one leaf for every minute there is to read, and one block of leaves for each piece, coloured by kind. The leaves sway a little, and none turns. In front of the name lies the near edge of the same blocks.
 - **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.

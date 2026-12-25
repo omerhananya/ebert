@@ -421,7 +421,7 @@ function leaf(a: number): number[][] {
 }
 /**
  * An open book: one leaf for every minute there is to read, and one block of leaves for each piece, in the order of the page and the colour of its
- * kind. A leaf turns over it from right to left. In front of the name's feet lies the near edge of the same blocks.
+ * kind. The leaves sway a little. In front of the name's feet lies the near edge of the same blocks.
  */
 export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
   const { width: W } = SHEET, all = pieces.reduce((sum, { minutes }) => sum + minutes, 0), shape = (points: number[][], colour: string) => { g.beginPath(); for (const [x, y] of points) g.lineTo(x, y); g.closePath(); g.fillStyle = colour; g.fill(); };
@@ -441,10 +441,6 @@ export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
     for (let m = 0; m < minutes; m++) { shape([...leaf(sway(a)), ...leaf(sway(a + each)).reverse()], mix(colour, GROUND, m % 2 ? 0.8 : 1)); a += each; }
     a += space;
   }
-  // The turning leaf takes its time at the top, where it is seen best, and lies down flat before the next one lifts.
-  const turn = (t / 11) % 1, over = 1.12 - 2.24 * (turn * turn * (3 - 2 * turn)), { colour } = pieces[floor(t / 11) % pieces.length];
-  shape([...leaf(over - 0.035), ...leaf(over + 0.035).reverse()], GROUND);
-  shape([...leaf(over - 0.02), ...leaf(over + 0.02).reverse()], mix(colour, '#ffffff', 0.6));
   dusk(g);
   wear(g, W, LONG);
 }
