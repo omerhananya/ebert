@@ -1,10 +1,11 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { drawPillar, drawTheme, drawWeave, GROUND, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { drawDebate, drawPillar, drawReading, drawTheme, drawWeave, GROUND, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
 import { makeBackup, mergeExport, readBackup, tonight, type Backup, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
+import { piecesOf, voicesIn } from './pages.tsx';
 import { Confirm, day, Outside, ribbonsOf, Switch, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
@@ -72,8 +73,8 @@ function Sample({ film }: { film: Film }) {
 const MEANING: { pillar: Pillar; says: string; from: string }[] = [
   { pillar: 'story', says: 'One fold for every 20 minutes of film.', from: 'Running time, from the pack' },
   { pillar: 'acting', says: 'The genre shapes the line. Drama flows, crime and thrillers turn sharp, comedy bounces.', from: 'Genres, from TMDB' },
-  { pillar: 'staging', says: 'The hills are traced from the light and dark parts of the poster.', from: 'The poster, from TMDB' },
-  { pillar: 'camera', says: 'Each frame has the film’s real shape. The strip slides on as often as the film cuts, on average. With no published count, it glides.', from: 'Published frame shapes and shot counts' },
+  { pillar: 'staging', says: 'The set is traced from the light and dark parts of the poster. The name of the page stands inside it.', from: 'The poster, from TMDB' },
+  { pillar: 'camera', says: 'Each frame has the film’s real shape. The strip slides on as often as the film cuts, on average. With no published count, it glides. The name of the page stands inside one of the frames.', from: 'Published frame shapes and shot counts' },
   { pillar: 'sound', says: 'The words people use for the music choose the movement. Buzzing trembles, clashing drifts out of step, building swells, quiet barely stirs. At least two people must agree, or the genre decides. If we know how much music there is, only that share moves.', from: 'The people quoted in the pack, or genres from TMDB' },
 ];
 
@@ -109,6 +110,14 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
           <div><h2 class="title">{pillarName(pillar)}</h2><p class="body">{says}</p><p class="caption hot">{from}</p></div>
         </section>
       ))}
+      <section>
+        <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawDebate(g, scene, voicesIn(pack), t); }} />
+        <div><h2 class="title">Debate</h2><p class="body">One wave for each answer people give to the questions they differ on.</p><p class="caption hot">The people quoted in the pack</p></div>
+      </section>
+      <section>
+        <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawReading(g, piecesOf(pack, scene).map((p) => ({ minutes: p.swings, colour: p.colour })), t); }} />
+        <div><h2 class="title">Reading</h2><p class="body">One line for each piece, with one swing for every minute it takes to read. Its colour is the kind of piece it is.</p><p class="caption hot">The reading list in the pack</p></div>
+      </section>
       <section>
         <div class="swatches" aria-hidden="true">{scene.colours.map((c) => <span key={c} style={{ background: c }} />)}</div>
         <div><h2 class="title">Colours</h2><p class="body">The strongest colours in the poster.</p><p class="caption hot">The poster, from TMDB</p></div>

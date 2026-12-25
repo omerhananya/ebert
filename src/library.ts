@@ -254,12 +254,8 @@ export function evening(library: Library, packs: Packs, details: Details, passed
   return [...new Set([...(chosen ? [chosen] : []), ...picks(library, left, details), ...left, ...all])].slice(0, TONIGHT);
 }
 
-/** The large film and the one at `place` on the shelf change places. Nothing else moves. */
-export function swap<T>(films: T[], place: number): T[] {
-  const next = [...films];
-  [next[0], next[place]] = [next[place], next[0]];
-  return next;
-}
+/** Names or words in a sentence: "A and B", or "A, B, and C". */
+export const listed = (words: string[]) => new Intl.ListFormat('en-US').format(words);
 
 export interface Shelf { name: string; films: Film[] }
 

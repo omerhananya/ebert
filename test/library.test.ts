@@ -238,9 +238,8 @@ test('the evening: his film first, then the suggestions, then the watchlist', ()
   assert.equal(new Set(titles()).size, titles().length);
 });
 
-test('the shelf: two films change places and nothing else moves', () => {
-  const films = ['a', 'b', 'c', 'd'];
-  assert.deepEqual(lib.swap(films, 2), ['c', 'b', 'a', 'd']);
-  assert.deepEqual(lib.swap(lib.swap(films, 2), 2), films);
-  assert.deepEqual(films, ['a', 'b', 'c', 'd']);
+test('lists: a comma before the last of three or more', () => {
+  assert.equal(lib.listed(['A']), 'A');
+  assert.equal(lib.listed(['A', 'B']), 'A and B');
+  assert.equal(lib.listed(['A', 'B', 'C']), 'A, B, and C');
 });

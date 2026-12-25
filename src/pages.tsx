@@ -1,8 +1,8 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawPillar, drawTheme, GROUND, LONG, mix, SHEET, split, twistOf, type Scene } from './art.ts';
-import { isWatched, type Film } from './library.ts';
+import { contrast, drawDebate, drawMinutes, drawPillar, drawReading, drawTheme, drawVoice, FEET, GROUND, LONG, mix, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { isWatched, listed, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
@@ -17,7 +17,7 @@ export function trail(pack: Pack, watched: boolean): Stop[][] {
     PILLARS.map((p) => ({ name: pillarName(p), page: p })),
     pack.themes.map((t, i) => ({ name: t.name, page: `theme-${i + 1}` })),
     [
-      ...(watched ? [{ name: 'Where they split', page: 'split' }, { name: 'Anecdotes', page: 'stories' }] : []),
+      ...(watched ? [{ name: 'Debate', page: 'debate' }, { name: 'Anecdotes', page: 'stories' }] : []),
       { name: 'Reading', page: 'reading' },
     ],
   ];
@@ -78,21 +78,20 @@ function Said({ pack, note }: { pack: Pack; note: PackNote }) {
 }
 
 const FULL = 382, NAME = 408; // the least a picture has to fill, and where the name starts under the clock. app.css has the same.
-/** Per pillar: how wide the picture is on a 390-pixel screen, and how far it is pulled up. */
-const PLACE: Record<Pillar, [width: number, up: number]> = { story: [390, 0], acting: [390, -112], staging: [436, -268], camera: [416, -138], sound: [390, 0] };
-const SOLID: Pillar[] = ['staging', 'camera'];
+/** How far up a picture made of lines is pulled. The others stand on the feet of the name's letters. */
+const UP: Partial<Record<Pillar, number>> = { story: 0, acting: -112, sound: 0 };
 type Draw = Parameters<typeof Picture>[0]['draw'];
 const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet' };
 
 /**
- * A pillar's or a theme's page: its picture, its name as wide as the screen, and what it says in one line. They move up with the page like
- * everything else on it, until the name is under the way back. There they stay, and the rest is read below them. The page itself does this,
- * so scrolling never moves a line. A picture made of lines runs down through the name, and what is `near` is drawn again in front of it.
- * A `solid` picture sinks into the ground where the name starts.
+ * The way most pages of a film open: a picture, the page's name as wide as the screen, and what it says in one line. They move up with the
+ * page like everything else on it, until the name is under the way back. There they stay, and the rest is read below them. The page itself does
+ * this, so scrolling never moves a picture. It runs down behind the name, and what is `near` is drawn again in front of it. With no `up`,
+ * the picture stands on the feet of the letters. `--pin` is how far down the part that stays reaches, for a line that is to stay under it.
  */
-function Unfolding({ name, idea, place: [wide, up], draw, near, solid = false, children }: { name: string; idea?: string; place: [number, number]; draw: Draw; near: Draw; solid?: boolean; children: ComponentChildren }) {
+function Unfolding({ name, idea, up, draw, near, children }: { name: string; idea?: string; up?: number; draw: Draw; near: Draw; children: ComponentChildren }) {
   const view = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null);
-  const [place, setPlace] = useState<CSSProperties>({});
+  const [place, setPlace] = useState<CSSProperties>({}), [pin, setPin] = useState(0);
   useOpenTop();
 
   useLayoutEffect(() => {
@@ -105,8 +104,10 @@ function Unfolding({ name, idea, place: [wide, up], draw, near, solid = false, c
         size = Math.min(150, (size * (h.parentElement!.clientWidth - 40)) / h.offsetWidth);
         h.style.fontSize = `${size}px`;
       }
-      const width = box.clientWidth, inset = title.current!.offsetTop - NAME, scale = Math.max(width / 390, (FULL + inset) / FULL), sheet = wide * scale;
-      setPlace({ width: `${sheet}px`, height: `${(sheet * (solid ? SHEET.height : LONG)) / SHEET.width}px`, left: `${(width - sheet) / 2}px`, top: `${up * scale}px` });
+      const width = box.clientWidth, inset = title.current!.offsetTop - NAME, scale = Math.max(width / 390, (FULL + inset) / FULL), sheet = 390 * scale;
+      const feet = title.current!.offsetTop + title.current!.offsetHeight * 0.79;
+      setPlace({ width: `${sheet}px`, height: `${(sheet * LONG) / SHEET.width}px`, left: `${(width - sheet) / 2}px`, top: `${up === undefined ? feet - (FEET * sheet) / SHEET.width : up * scale}px` });
+      setPin(box.offsetHeight - 340);
     };
     fit();
     void document.fonts.ready.then(fit);
@@ -116,13 +117,13 @@ function Unfolding({ name, idea, place: [wide, up], draw, near, solid = false, c
 
   const whole = (paint: Draw): Draw => (g, w, h, t) => { g.scale(w / SHEET.width, w / SHEET.width); paint(g, w, h, t); };
   return (
-    <article class="pillar">
+    <article class="pillar" style={{ '--pin': `${pin}px` } as CSSProperties}>
       <div class="banner">
-        <div class="view" ref={view}>
+        <div class={up === undefined ? 'view solid' : 'view'} ref={view}>
           <div class="sheet" style={place}><Picture draw={whole(draw)} /></div>
-          <div class={solid ? 'fade deep' : 'fade'} />
+          <div class="fade" />
           <h1 class="woven" ref={title}><span ref={letters} data-here>{name}</span></h1>
-          {!solid && <div class="front"><div class="sheet" style={place}><Picture draw={whole(near)} /></div></div>}
+          <div class="front"><div class="sheet" style={place}><Picture draw={whole(near)} /></div></div>
         </div>
         {idea && <h2 class="idea">{idea}</h2>}
       </div>
@@ -136,8 +137,8 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
   const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
   return (
     <>
-      <Unfolding name={pillarName(pillar)} idea={title} place={PLACE[pillar]} solid={SOLID.includes(pillar)} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
-        {sound.length > 0 && <p class="caption hot">{new Intl.ListFormat('en-GB').format(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
+      <Unfolding name={pillarName(pillar)} idea={title} up={UP[pillar]} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
+        {sound.length > 0 && <p class="caption hot">{listed(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
         {notes.map((n, i) => <Said key={i} pack={pack} note={n} />)}
         {after && (watched
           ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} /></section>
@@ -157,7 +158,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
   const twist = twistOf(film.title, theme.name, index);
   return (
     <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
-      <Unfolding name={theme.name} place={[390, -104]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
+      <Unfolding name={theme.name} up={-104} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
         <div class="links">
           {links.map((l) => watched || l.spoiler !== 'full'
             ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>
@@ -182,30 +183,44 @@ export function Plain({ title, film, pack, watched, page, children }: { title: s
   );
 }
 
-export function Split({ film, pack, scene, watched }: PageProps) {
-  const { dim, rest } = split(scene.colours);
-  const bands = [rest[0], mix(dim, GROUND, 0.7), mix(rest[1], GROUND, 0.3), '#000000'];
-  const ink = (band: string) => (contrast(band, '#1d0f08') > contrast(band, '#fff3e6') ? '#1d0f08' : '#fff3e6');
+/** How many answers there are to all the questions together. */
+export const voicesIn = (pack: Pack) => pack.reactions.reduce((sum, r) => sum + r.views.filter((v) => sourcesFor(pack, v).length).length, 0);
+
+const LIFT = 40; // how far a voice's wave starts above its own place, in pixels. app.css has the same.
+/** The questions people answer differently. Each question stays under the page's name while its voices are read. */
+export function Debate({ film, pack, scene }: PageProps) {
+  const tones = voiceTones(scene), heard = pack.reactions.map((r) => ({ ...r, views: r.views.filter((v) => sourcesFor(pack, v).length) }));
+  const ink = (tone: string) => (contrast(tone, '#1d0f08') > contrast(tone, '#fff3e6') ? '#1d0f08' : '#fff3e6');
+  const all = voicesIn(pack);
+  let voice = 0;
   return (
-    <Plain title="Where they split" page="split" {...{ film, pack, watched }}>
-      {pack.reactions.map((r) => (
-        <section class="bands" key={r.question}>
-          <h2 class="heading">{r.question}</h2>
-          {r.views.filter((v) => sourcesFor(pack, v).length).map((v, i) => (
-            <div class="band" key={i} style={{ background: bands[i], color: ink(bands[i]) }}>
-              {v.quote && <blockquote style={{ fontSize: `min(${Math.min(74, 640 / Math.max(...v.quote.text.split(' ').map((w) => w.length + 2), v.quote.text.length / 2)) / 3.9}vw, 84px)` }}>“{v.quote.text}”</blockquote>}
-              <p class={v.quote ? 'body' : 'heading'}>{v.text}</p>
-              <By pack={pack} item={v} />
-            </div>
-          ))}
-        </section>
-      ))}
-    </Plain>
+    <>
+      <Unfolding name="Debate" draw={(g, _w, _h, t) => drawDebate(g, scene, all, t)} near={(g, _w, _h, t) => drawDebate(g, scene, all, t, true)}>
+        {heard.map(({ question, views }) => (
+          <section class="asked" key={question}>
+            <h2 class="idea">{question}</h2>
+            {views.map((v, i) => {
+              const n = voice++, tone = tones[i % tones.length];
+              return (
+                <div class="voice-of" key={i} style={{ color: ink(tone) }}>
+                  <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, tone, n, LIFT)} />
+                  {v.quote && <blockquote style={{ fontSize: `min(${Math.min(74, 640 / Math.max(...v.quote.text.split(' ').map((w) => w.length + 2), v.quote.text.length / 2)) / 3.9}vw, 84px)` }}>“{v.quote.text}”</blockquote>}
+                  <p class={v.quote ? 'reading' : 'said-alone'}>{v.text}</p>
+                  <By pack={pack} item={v} />
+                </div>
+              );
+            })}
+            <div class="ebb"><Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, voice, LIFT)} /></div>
+          </section>
+        ))}
+        <Onward film={film} pack={pack} page="debate" />
+      </Unfolding>
+      <Top back={film.title} film={film} />
+    </>
   );
 }
 
 const TURN = 460; // ms
-
 
 /** Stories on cards. A card turns over under the finger, and the next story is on its back. */
 export function Stories({ film, pack, watched }: PageProps) {
@@ -301,19 +316,41 @@ export function Stories({ film, pack, watched }: PageProps) {
   );
 }
 
-export function Reading({ film, pack, watched }: PageProps) {
+/** What there is to read, in one line: "Interviews, an essay and a review." */
+export function kindsOf(kinds: string[]): string {
+  const said = [...new Set(kinds)].map((kind) => (kinds.filter((k) => k === kind).length > 1 ? `${kind}s` : `${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind}`));
+  return `${listed(said).replace(/^./, (c) => c.toUpperCase())}.`;
+}
+
+/** What there is to read, with a colour for each kind. */
+export function piecesOf(pack: Pack, scene: Scene) {
+  const items = pack.reading.filter((r) => sourcesFor(pack, r).length), kinds = [...new Set(items.map((r) => r.kind))];
+  const tones = [...scene.colours, mix(scene.colours[0], '#ffffff', 0.55)];
+  return items.map((r) => ({ ...r, swings: Math.max(1, Math.round(r.minutes)), colour: tones[kinds.indexOf(r.kind) % tones.length] }));
+}
+
+export function Reading({ film, pack, scene }: PageProps) {
+  const list = useRef<HTMLDivElement>(null);
+  const items = piecesOf(pack, scene), pieces = items.map(({ swings, colour }) => ({ minutes: swings, colour }));
   return (
-    <Plain title="Reading" page="reading" {...{ film, pack, watched }}>
-      <div>
-        {pack.reading.filter((r) => sourcesFor(pack, r).length).map((r) => (
-          <Outside class="read" href={r.url} key={r.url}>
-            <span class="caption"><span class="hot">{r.kind[0].toUpperCase() + r.kind.slice(1)}</span>{[`${r.minutes} min`, r.spoiler !== 'none' && `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}</span>
-            <span class="heading">{r.title}</span>
-            <span class="caption soft">{r.author}, {r.outlet}, {r.year}</span>
-            <span class="body soft">{r.covers}</span>
-          </Outside>
-        ))}
-      </div>
-    </Plain>
+    <>
+      <Unfolding name="Reading" idea={kindsOf(items.map((r) => r.kind))} up={0} draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
+        <div class="to-read" ref={list}>
+          <Picture class="minutes" draw={(g, w, h, t) => {
+            const places = [...list.current!.querySelectorAll<HTMLElement>('.read')].map((el): [number, number] => [el.offsetTop, el.offsetHeight]);
+            if (places.length === pieces.length) drawMinutes(g, w, h, t, pieces, places);
+          }} />
+          {items.map((r) => (
+            <Outside class="read" href={r.url} key={r.url}>
+              <span class="caption"><span style={{ color: r.colour }}>{r.kind[0].toUpperCase() + r.kind.slice(1)}</span> <span class="soft">{[`${r.minutes} min`, r.spoiler !== 'none' && `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}</span></span>
+              <span class="piece">{r.title}</span>
+              <span class="reading">{r.covers}</span>
+              <span class="caption soft">{r.author}, {r.outlet}, {r.year}</span>
+            </Outside>
+          ))}
+        </div>
+      </Unfolding>
+      <Top back={film.title} film={film} />
+    </>
   );
 }

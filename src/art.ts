@@ -175,39 +175,22 @@ const zig = (a: number) => Math.asin(0.9 * sin(a)) / 1.1198;
 /** The same numbers every time for the same seed, so a film's pictures never change between visits. */
 function dice(seed: number) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
-let speckle: HTMLCanvasElement | undefined;
-function grain(g: Pen, W: number, H: number, t: number) {
-  if (!speckle) {
-    speckle = document.createElement('canvas');
-    speckle.width = speckle.height = 160;
-    const pen = speckle.getContext('2d')!, image = pen.createImageData(160, 160), roll = dice(91);
-    for (let i = 0; i < image.data.length; i += 4) { image.data.fill(floor(roll() * 256), i, i + 3); image.data[i + 3] = 26; }
-    pen.putImageData(image, 0, 0);
-  }
-  const f = floor(t * 8), ox = (f * 67) % 160, oy = (f * 101) % 160;
-  g.save();
-  g.globalCompositeOperation = 'source-atop';
-  for (let x = -ox; x < W; x += 160) for (let y = -oy; y < H; y += 160) g.drawImage(speckle, x, y);
-  g.fillStyle = '#000';
-  g.globalAlpha = 0.05 + 0.05 * sin(t * 0.9);
-  g.fillRect(0, 0, W, H);
-  g.restore();
-}
-
-let specks: HTMLCanvasElement | undefined;
-/** The wear on a printed line. It lies still on the picture, so nothing flickers. */
-function wear(g: Pen) {
+const tiles = new Map<string, HTMLCanvasElement>();
+/** The wear on everything drawn, as on old print. It lies still, so nothing flickers. `tile` is how large its pattern is, and `ground` what shows through. */
+function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
+  let specks = tiles.get(ground);
   if (!specks) {
     specks = document.createElement('canvas');
     specks.width = specks.height = 256;
-    const pen = specks.getContext('2d')!, image = pen.createImageData(256, 256), roll = dice(7);
-    for (let i = 3; i < image.data.length; i += 4) image.data[i] = roll() < 0.36 ? roll() * 120 : 0;
+    const pen = specks.getContext('2d')!, image = pen.createImageData(256, 256), roll = dice(7), [red, green, blue] = rgb(ground);
+    for (let i = 0; i < image.data.length; i += 4) { image.data[i] = red; image.data[i + 1] = green; image.data[i + 2] = blue; image.data[i + 3] = roll() < 0.36 ? roll() * 120 : 0; }
     pen.putImageData(image, 0, 0);
-    for (let k = 0; k < 90; k++) { pen.fillStyle = `rgba(13, 9, 10, ${0.2 + roll() * 0.4})`; pen.fillRect(roll() * 256, roll() * 256, 1 + roll() * 9, 1); }
+    for (let k = 0; k < 90; k++) { pen.fillStyle = `rgba(${red}, ${green}, ${blue}, ${0.2 + roll() * 0.4})`; pen.fillRect(roll() * 256, roll() * 256, 1 + roll() * 9, 1); }
+    tiles.set(ground, specks);
   }
   g.save();
   g.globalCompositeOperation = 'source-atop';
-  for (let x = 0; x < SHEET.width; x += 80) for (let y = 0; y < LONG; y += 80) g.drawImage(specks, x, y, 80, 80);
+  for (let x = 0; x < W; x += tile) for (let y = 0; y < H; y += tile) g.drawImage(specks, x, y, tile, tile);
   g.restore();
 }
 
@@ -246,8 +229,10 @@ function shot(g: Pen, s: Scene, n: number, x: number, y: number, w: number, h: n
 
 /** Every pillar's picture is drawn on a sheet of this size and then scaled. */
 export const SHEET = { width: 240, height: 380 };
-/** Lines run on below the sheet, down through the page's name. */
+/** Pictures run on below the sheet, down through the page's name. */
 export const LONG = 500;
+/** Where the feet of the name's letters stand on the sheet. */
+export const FEET = 308;
 
 /** A heavy line. Each point is x, y and how near it is, from -1 to 1. `front` lines pass in front of the page's name, the others behind it. */
 interface Cord { points: number[][]; width: number; front: boolean; colour: (i: number) => string }
@@ -279,6 +264,13 @@ function cords(g: Pen, lines: Cord[], near: boolean, wind: boolean) {
   }
   for (const line of lines) if (!line.front) run(g, line, 0, 'none');
   for (const line of lines) if (line.front) { run(g, line, 0, 'cut'); run(g, line, 0, 'none'); }
+}
+
+/** Darkens a solid picture where the name stands, so that it can be read. */
+function dusk(g: Pen) {
+  const dark = g.createLinearGradient(0, 197, 0, 271);
+  dark.addColorStop(0, '#0d090a00'); dark.addColorStop(1, '#0d090acc');
+  g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = dark; g.fillRect(0, 197, SHEET.width, 303); g.restore();
 }
 
 const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => void> = {
@@ -315,32 +307,43 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
     cords(g, heavy, near, false); // rings never cross
   },
   staging(g, s, t, near) {
-    if (near) return; // its hills are solid, and would hide the name
+    // One layer of the set, from its ridge down past the name.
+    const layer = (k: number, top: number, tall: number, colour: string, shift = 0) => {
+      const left = sin((t + shift) * 0.25) * (2 + k * 2.4) - 12;
+      g.beginPath(); g.moveTo(-20, 400);
+      ridge(g, s, s.hills[k], left, 264 / s.hills[k].length, (v) => top - v * tall);
+      g.lineTo(270, 400); g.closePath(); g.fillStyle = colour; g.fill();
+    };
+    // The nearest layers stand in front of the letters' feet, so the name is inside the set.
+    if (near) { layer(2, FEET + 22, 46, s.dim, 4); layer(4, FEET + 34, 74, s.rest[0], 9); return; }
     const path = (t * 0.018 + 0.3) % 1;
-    g.fillStyle = s.colours[0]; g.beginPath(); g.arc(20 + path * 200, 210 - sin(path * Math.PI) * 24, 21, 0, TAU); g.fill();
-    s.hills.forEach((row, k) => {
-      const left = sin(t * 0.25) * (2 + k * 2.4) - 12, down = (22 + k * 6) * 0.2;
-      g.beginPath(); g.moveTo(-20, 380);
-      ridge(g, s, row, left, 264 / row.length, (v) => 366 - v * 330 + down);
-      g.lineTo(270, 380); g.closePath();
-      g.globalAlpha = 1; g.fillStyle = GROUND; g.fill();
-      g.globalAlpha = [0.3, 0.55, 1, 1, 1][k]; g.fillStyle = [s.dim, s.dim, s.dim, s.rest[1], s.rest[0]][k]; g.fill();
-    });
-    g.globalAlpha = 1;
+    g.fillStyle = s.colours[0]; g.beginPath(); g.arc(20 + path * 200, 117 - sin(path * Math.PI) * 43, 21, 0, TAU); g.fill();
+    [mix(s.dim, GROUND, 0.42), mix(s.dim, GROUND, 0.68), s.dim, s.rest[1], mix(s.rest[0], GROUND, 0.9)].forEach((colour, k) => layer(k, [289, 295, 308, 320, 329][k], [283, 277, 289, 308, 345][k], colour));
+    dusk(g);
   },
   camera(g, s, t, near) {
-    if (near) return;
-    const { width: W, height: H } = SHEET, w = W * 0.94, h = w / s.frame, step = h + 12;
+    const { width: W } = SHEET, w = W * 0.94, h = w / s.frame, step = h + 10, left = (W - w) / 2;
     const every = s.shot ?? 16, at = t / every, n = floor(at), f = at - n;
     // A cut is a two-second slide at the end of each shot. With no published count, the strip glides instead.
     const v = max(0, ((f - 1 + 2 / every) * every) / 2), moved = s.shot ? v ** 3 * (v * (v * 6 - 15) + 10) : f;
-    const top = H / 2 - h / 2 - moved * step;
-    for (let k = -3; k <= 4; k++) {
-      const y = top + k * step;
-      if (y > H || y + h < 0) continue;
-      shot(g, s, n + k, (W - w) / 2, y, w, h, 0.5 + 0.5 * sin(t * 0.16 + (n + k) * 1.7));
-      g.fillStyle = GROUND; g.globalAlpha = 0.62 * (1 - max(0, 1 - abs(y + h / 2 - H / 2) / step));
-      g.fillRect((W - w) / 2 - 1, y - 1, w + 2, h + 2); g.globalAlpha = 1;
+    // One frame stands behind the name, and the brightest is the one above it.
+    for (let k = -Math.ceil(FEET / step) - 1; k <= 2; k++) {
+      const y = FEET + 34 - h + (k - moved) * step, u = 0.5 + 0.5 * sin(t * 0.16 + (n + k) * 1.7);
+      if (y > 400 || y + h < 0) continue;
+      if (near) {
+        // The nearest thing in the shot is in front of the letters' feet, and moves on with its frame.
+        const row = s.hills[3], roll = dice(5000 + (n + k + 50) * 311), tall = min(75, h * 0.8);
+        roll();
+        const x = left - 36 - roll() * 36 + u * 16, wide = (w * 1.5) / row.length;
+        g.save(); g.beginPath(); g.rect(left, y, w, h); g.clip();
+        g.beginPath(); g.moveTo(x, y + h);
+        ridge(g, s, row, x, wide, (part) => y + h - 5 - part * tall);
+        g.lineTo(x + wide * row.length, y + h); g.closePath(); g.fillStyle = [s.rest[0], s.rest[1], s.dim][(((n + k) % 3) + 3) % 3]; g.fill();
+        g.restore();
+        continue;
+      }
+      shot(g, s, n + k, left, y, w, h, u);
+      g.fillStyle = GROUND; g.globalAlpha = 0.1 + 0.62 * min(1, abs(k + 1 - moved)); g.fillRect(left - 1, y - 1, w + 2, h + 2); g.globalAlpha = 1;
     }
   },
   sound(g, s, t, near) {
@@ -371,12 +374,68 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
   },
 };
 
-/** `near` draws only the lines that pass in front of the pillar's name. */
+/** `near` draws only what passes in front of the pillar's name. */
 export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number, near = false) {
   g.lineJoin = s.line[0] > 0.5 ? 'miter' : 'round';
   g.lineCap = s.line[0] > 0.5 ? 'butt' : 'round';
   DRAWINGS[pillar](g, s, t, near);
-  if (pillar === 'staging' || pillar === 'camera') { if (!near) grain(g, SHEET.width, LONG, t); } else wear(g);
+  wear(g, SHEET.width, LONG);
+}
+
+/** The colours of the people who disagree, in turn. Pale and dark follow each other, so that two next to one another are never alike. */
+export const voiceTones = ({ dim, rest }: Scene) => [rest[0], mix(dim, GROUND, 0.72), mix(rest[1], GROUND, 0.42), mix(dim, GROUND, 0.3)];
+
+/** One wave for each voice in the debate, in the colour it has below. They come in over each other from both sides, and the first voice is in front of the name. */
+export function drawDebate(g: Pen, s: Scene, voices: number, t: number, near = false) {
+  const { width: W } = SHEET, tones = voiceTones(s), many = max(2, voices);
+  for (let i = near ? 0 : many - 1; i >= 0; i--) {
+    const way = i % 2 ? -1 : 1, top = i ? FEET - 18 - (i / (many - 1)) * 220 : FEET + 8, tall = i ? 15 + 5 * sin(i * 2.3) : 7;
+    const crest = (x: number, lift: number) => top - lift + sin(x / 34 + way * t * 0.32 + i * 1.9) * tall + sin(x / 15 - way * t * 0.23 + i) * 2.4;
+    const fill = (lift: number, colour: string) => { g.beginPath(); g.moveTo(-5, 400); for (let x = -5; x <= W + 5; x += 4) g.lineTo(x, crest(x, lift)); g.lineTo(W + 5, 400); g.closePath(); g.fillStyle = colour; g.fill(); };
+    fill(12, mix(tones[i % 4], GROUND, 0.45)); fill(6, GROUND); fill(0, tones[i % 4]);
+    if (!near && i === 1) dusk(g);
+  }
+  wear(g, W, LONG);
+}
+/** One voice on the page, a wave that comes in over the one before. `lift` is how far above its own place the picture starts. */
+export function drawVoice(g: Pen, W: number, H: number, t: number, tone: string, index: number, lift: number) {
+  const fill = (up: number, colour: string) => { g.beginPath(); g.moveTo(-5, H); for (let x = -5; x <= W + 5; x += 5) g.lineTo(x, lift - 6 - up + sin(x / 58 + t * 0.55 + index * 1.9) * 11 + sin(x / 23 - t * 0.4 + index) * 3); g.lineTo(W + 5, H); g.closePath(); g.fillStyle = colour; g.fill(); };
+  if (tone !== GROUND) { fill(20, mix(tone, GROUND, 0.45)); fill(10, GROUND); }
+  fill(0, tone);
+  wear(g, W, H, 128);
+}
+
+export interface Piece { minutes: number; colour: string }
+/** How far through its swings a line is, `u` of the way along its piece. It starts and ends each piece at rest. */
+const swung = (u: number, minutes: number) => TAU * minutes * (u - 0.7 * sin(TAU * u) / TAU);
+
+/** One coil for each piece to read, side by side, each swinging once for every minute it takes. The shortest, which hangs loosest, is in front of the name. */
+export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
+  const lane = SHEET.width / pieces.length, last = 352, loosest = pieces.reduce((best, { minutes }, k) => (minutes < pieces[best].minutes ? k : best), 0);
+  cords(g, pieces.map(({ minutes, colour }, k) => {
+    const points: number[][] = [], steps = max(160, minutes * 26), pitch = last / minutes;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps, a = TAU * minutes * u + k * 1.7 + t * 0.3;
+      points.push([lane * (k + 0.5) + sin(a) * (k === loosest ? 58 : min(34, lane * 0.62)) + sin(t * 0.4 + u * 5 + k) * 3, u * (last + 14) - 14 + cos(a) * min(6, pitch * 0.2), cos(a)]);
+    }
+    return { points, width: min(k === loosest ? 4.2 : 6, pitch * 0.42), front: k === loosest, colour: () => colour };
+  }), near, true);
+  wear(g, SHEET.width, LONG);
+}
+/** The line beside the pieces: it swings once for every minute of the one it passes, and runs straight between them. `places` is where each stands. */
+export function drawMinutes(g: Pen, W: number, H: number, t: number, pieces: Piece[], places: [top: number, tall: number][]) {
+  let from = -4;
+  const x0 = W / 2, drift = t * 0.35;
+  const straight = (to: number, colour: string) => { const points: number[][] = []; for (let y = from; y <= to; y += 4) points.push([x0, y, cos(drift)]); points.push([x0, to, cos(drift)]); if (to > from) run(g, { points, width: 6, front: true, colour: () => colour }, 0, 'none'); };
+  pieces.forEach(({ minutes, colour }, k) => {
+    const [top, tall] = places[k], points: number[][] = [], steps = max(80, minutes * 26);
+    straight(top, colour);
+    for (let i = 0; i <= steps; i++) { const u = i / steps, a = swung(u, minutes) + drift, wide = min(1, u * 6, (1 - u) * 6); points.push([x0 + sin(a) * (W / 2 - 8) * wide * wide * (3 - 2 * wide), top + u * tall, cos(a)]); }
+    const width = min(6, (tall / minutes) * 0.5);
+    run(g, { points, width: max(1.5, width), front: true, colour: () => colour }, 0, 'none');
+    from = top + tall;
+  });
+  wear(g, W, H, 128);
 }
 
 export type Bead = 'none' | 'open' | 'waiting';
@@ -394,25 +453,61 @@ const LANES: Record<number, number[][]> = {
 export const BAND = 132;
 /** The places the ribbons leave the weave by, from the right edge. */
 const EXITS = [94, 62, 30];
-/** `filled` runs from 0 to 1 as the beads that waited for the film open. Ribbons without beads hang loose, side by side. */
+function stroke(g: Pen, points: number[][], width: number, colour: string) {
+  g.beginPath();
+  for (const [x, y] of points) g.lineTo(x, y);
+  g.strokeStyle = colour; g.lineWidth = width; g.stroke();
+}
+/** Ribbons come in from the left, under the title, and turn down to the first pillar. */
+function entry(k: number, x: number, W: number, t: number): number[][] {
+  const right = W - x, y0 = 12 + (right - 30) * 0.42;
+  return Array.from({ length: 61 }, (_, n) => {
+    const u = n / 60, v = 1 - u, bend = 3 * v * v * u + 3 * v * u * u, sway = sin(Math.PI * u) ** 2 * 6;
+    return [-20 * v ** 3 + x * (bend + u ** 3) + sin(t * 0.7 + k) * sway * u, y0 * (v ** 3 + bend) + WEAVE_ROWS[0] * u ** 3 + sin(t * 0.8 + u * 7 + k * 2.1) * sway * v];
+  });
+}
+
+/** A bead of his own on a ribbon: where it is, and how full, from 0 to 1. */
+export interface Own { y: number; full: number }
+/**
+ * The ribbons that end at Tonight, Watchlist and Watched. Without a pack there are three, which come in under the title and each end at a bead
+ * of their own: when one ends, the next moves over into its place, and one with no bead left sinks away. With a pack there is one, for all of them.
+ */
+export function drawOwn(g: Pen, W: number, H: number, t: number, colours: string[], beads: Own[]) {
+  const alone = colours.length < 2, first = colours.length - 1, soft = (v: number) => { const p = max(0, min(1, v)); return p * p * (3 - 2 * p); };
+  if (!beads.length) return;
+  const sway = (k: number, y: number) => sin(t * 0.8 + y * 0.013 + k * 2.1) * 6 * (alone ? 0.7 : soft((y - WEAVE_ROWS[0]) / 90));
+  // `n` counts the ribbons from the outermost, which ends first.
+  const x = (n: number, y: number) => W - 30 - 32 * n + (alone ? 0 : beads.slice(0, min(n, beads.length - 1)).reduce((over, bead) => over + 32 * soft((y - bead.y - 8) / 54), 0)) + sway(first - n, y);
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  for (let n = first; n >= 0; n--) {
+    const k = first - n, end = alone ? beads.at(-1)!.y : beads[n]?.y ?? WEAVE_END, points = alone ? [] : entry(k, W - 30 - 32 * n, W, t);
+    for (let y = alone ? 0 : WEAVE_ROWS[0]; y < end; y += 4) points.push([x(n, y), y]);
+    points.push([x(n, end), end]);
+    stroke(g, points, 12.6, GROUND); stroke(g, points, 6.6, colours[k]);
+    if (alone || !beads[n]) { // out of nothing at the top, or away into it at the foot
+      const [from, to, at] = alone ? [30, 0, 0] : [WEAVE_END - 60, WEAVE_END, WEAVE_END - 60], fade = g.createLinearGradient(0, from, 0, to);
+      fade.addColorStop(0, '#0000'); fade.addColorStop(1, '#000');
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(points.at(-1)![0] - 16, at, 32, alone ? 30 : 70); g.globalCompositeOperation = 'source-over';
+    }
+  }
+  beads.forEach(({ y, full }, i) => {
+    const n = alone ? 0 : min(i, first), at = x(n, y), colour = colours[first - n];
+    for (const [size, tone] of [[15, GROUND], [11, colour], [8 * (1 - full), GROUND]] as const) if (size > 0.2) { g.beginPath(); g.arc(at, y, size, 0, TAU); g.fillStyle = tone; g.fill(); }
+  });
+  wear(g, W, H, 128);
+}
+
+/** `filled` runs from 0 to 1 as the beads that waited for the film open. */
 export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number) {
-  const ys = [0, ...WEAVE_ROWS, WEAVE_END], loose = ribbons.every((r) => !r.beads.length), exits = EXITS.slice(-ribbons.length);
-  const lanes = ribbons.map((_, k) => [...(loose ? Array(6).fill(exits[k]) : LANES[ribbons.length][k]), exits[k]].map((right) => W - right));
+  const ys = [0, ...WEAVE_ROWS, WEAVE_END], exits = EXITS.slice(-ribbons.length);
+  const lanes = ribbons.map((_, k) => [...LANES[ribbons.length][k], exits[k]].map((right) => W - right));
   // Both the lane and the sway are level where two stretches meet, so a ribbon never bends sharply there.
   const at = (k: number, i: number, y: number) => {
     const u = (y - ys[i]) / (ys[i + 1] - ys[i]);
     return lanes[k][i] + (lanes[k][i + 1] - lanes[k][i]) * u * u * (3 - 2 * u) + sin(Math.PI * u) ** 2 * sin(t * 0.8 + i * 1.3 + k * 2.1) * 6;
   };
-  // They come in from the left, under the title, and turn down into the first pillar.
-  const enter = (k: number, width: number, colour: string) => {
-    const x = lanes[k][1], right = W - x, y0 = 12 + (right - 30) * 0.42;
-    g.beginPath();
-    for (let n = 0; n <= 60; n++) {
-      const u = n / 60, v = 1 - u, bend = 3 * v * v * u + 3 * v * u * u, sway = sin(Math.PI * u) ** 2 * 6;
-      g.lineTo(-20 * v ** 3 + x * (bend + u ** 3) + sin(t * 0.7 + k) * sway * u, y0 * (v ** 3 + bend) + ys[1] * u ** 3 + sin(t * 0.8 + u * 7 + k * 2.1) * sway * v);
-    }
-    g.strokeStyle = colour; g.lineWidth = width; g.stroke();
-  };
+  const enter = (k: number, width: number, colour: string) => stroke(g, entry(k, lanes[k][1], W, t), width, colour);
   const strand = (k: number, i: number, from: number, to: number, width: number, colour: string) => {
     g.beginPath();
     for (let y = from; y < to + 4; y += 4) g.lineTo(at(k, i, min(y, to)), min(y, to));
@@ -424,12 +519,6 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
     if (!i) { enter(k, width + 6, GROUND); enter(k, width, colour); continue; }
     strand(k, i, ys[i], ys[i + 1], width + 6, GROUND);
     strand(k, i, max(ys[0], ys[i] - 1), min(H, ys[i + 1] + 1), width, colour);
-  }
-  // Without a pack they sink away at the foot, all but the outermost, which runs on into the ribbon below.
-  if (loose) {
-    const fade = g.createLinearGradient(0, H - 60, 0, H);
-    fade.addColorStop(0, '#0000'); fade.addColorStop(1, '#000');
-    g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(0, H - 60, W - exits.at(-1)! - 12, 60); g.globalCompositeOperation = 'source-over';
   }
   // Below the weave each ribbon runs on through the bands, and ends at its own theme.
   if (H > WEAVE_END) ribbons.forEach(({ colour, people }, k) => {
@@ -449,6 +538,7 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
     if (part) dot(11 * part, colour);
     g.beginPath(); g.arc(x, y, 10, 0, TAU); g.strokeStyle = colour; g.lineWidth = 3; g.stroke();
   }));
+  wear(g, W, H, 128);
 }
 
 /** How one theme's threads run. */
@@ -499,4 +589,5 @@ export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, peop
     g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2);
     g.strokeStyle = mix(colour, ground, 0.42 + 0.29 * (depth + 1)); g.lineWidth = thick; g.stroke();
   }
+  wear(g, W, LONG, 80, ground);
 }
