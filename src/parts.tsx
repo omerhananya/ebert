@@ -22,6 +22,11 @@ export function Outside({ href, class: name, children }: { href: string; class?:
   return <a href={href} class={name} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
+/** The film at Letterboxd, or a search for it there. */
+export const letterboxd = (film: Film) =>
+  film.filmLink ?? film.shortLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null) ??
+  `https://letterboxd.com/search/${encodeURIComponent([film.title, film.year].filter(Boolean).join(' '))}/`;
+
 export const directorOf = (film: Film): string | undefined =>
   state.packs.get(film.id)?.film.director ?? (state.meta[film.id]?.crew.filter((c) => c.job === 'Director').map((c) => c.name).join(', ') || undefined);
 export const runtimeOf = (film: Film): number | null =>
@@ -52,10 +57,10 @@ export function ribbonsOf(pack: Pack, scene: Scene): Ribbon[] {
     beads: PILLARS.map((p): Bead => { const link = theme.links.find((l) => l.pillar === p); return !link ? 'none' : link.spoiler === 'full' ? 'waiting' : 'open'; }),
   }));
 }
-export function useScene(film: Film, pack: Pack): Scene {
+export function useScene(film: Film, pack?: Pack): Scene {
   const look = useLook(film);
   const { meta } = useStore();
-  return sceneOf(pack, look, meta[film.id]?.genres ?? []);
+  return sceneOf(pack ?? null, look, meta[film.id]?.genres ?? []);
 }
 
 export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 780; onSeen?: () => void }) {

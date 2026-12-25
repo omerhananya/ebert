@@ -4,11 +4,8 @@ import { moving } from './picture.tsx';
 import { addFilm, findFilm, search, sortWatched, sortWatchlist, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
 import { day, FilmCard, filmPath, SettingsLink } from './parts.tsx';
 import { edit, setSort, useStore } from './store.ts';
-import { go } from './way.ts';
+import { AGAIN, go } from './way.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
-
-/** Sent when the tab he is on is touched again. */
-export const AGAIN = 'again';
 
 // Kept while the app is open, so coming back from a film finds the same list.
 let kept = { query: '', list: 'Watchlist' };

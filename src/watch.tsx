@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { addNote, useDraft } from './film.tsx';
+import { addNote, Paper, useDraft } from './notes.tsx';
 import type { Film } from './library.ts';
 import { pillarName, sourcesFor, type Pack } from './pack.ts';
 import { By, filmPath, today, tint, useLook } from './parts.tsx';
@@ -65,19 +65,9 @@ export function Finished({ film }: { film: Film }) {
 }
 
 export function Stayed({ film }: { film: Film }) {
-  const { text, write, save } = useDraft(film);
-  const done = async () => { if (await save('after')) go(filmPath(film)); };
-  return (
-    <main class="dark-step write" style={tint(useLook(film))}>
-      <h1 class="display">What stayed with you?</h1>
-      <label class="body soft" for="stayed">Before you read what anyone else thought.</label>
-      <textarea id="stayed" class="field words" value={text} onInput={(e) => write(e.currentTarget.value)} />
-      <div class="pair">
-        <a class="btn label" href={filmPath(film)}>Skip</a>
-        <button class="btn primary label" disabled={!text.trim()} onClick={done}>Save</button>
-      </div>
-    </main>
-  );
+  const { text, write, save } = useDraft(film.id), home = filmPath(film);
+  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, 'after'))) go(home); };
+  return <Paper film={film} name="What stayed with you?" idea="Before you read what anyone else thought." text={text} write={write} onSave={done} under={<a class="btn quiet label" href={home}>Skip</a>} />;
 }
 
 function Jot({ film }: { film: Film }) {

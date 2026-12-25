@@ -33,6 +33,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - A theme's page is the one page with a ground of its own: a deep shade of that theme's colour.
 - The card being read in Anecdotes is `print` on `paper`, for every film. The cards behind it take the film's colours.
 - On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
+- What he writes, he writes in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
 - `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme.
 
 ## Type
@@ -47,10 +48,10 @@ The same for every film, with or without a pack, before it and after.
 
 1. The poster, running up behind the clock and fading into the page.
 2. The film's name, then one line: who, when and how long. Never two lines.
-3. The main action.
+3. The main action. After the film, his own words from last time, under a written line. They come before anyone else's.
 4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
 5. The themes, each a band in its colour, where its ribbon ends.
-6. Debate, Anecdotes and Reading.
+6. Debate, Anecdotes, Reading and Notes.
 7. Tonight, Watchlist and Watched, each a bead on a ribbon.
 8. The same film on other sites, as three marks.
 
@@ -68,7 +69,7 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 - **It ends where the text does.** No empty space to scroll into. At the end is the way on to the next page.
 - **Nothing else moves the reader.** One way back at the top left, and beside each other's pages along the ribbon at the bottom.
 
-Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, a book. A new page never borrows one.
+Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, a book, written lines. A new page never borrows one.
 
 Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
 
@@ -98,14 +99,22 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - Use `space-4` for the screen gutter.
 - Every edge at the side lines up: the words, the marks of other sites and the ends of lines.
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
-- Every target is at least 44px. The two tabs stay in place.
-- Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, the way back, and the tab that is not open.
+- Every target is at least 44px. The three tabs, Tonight, Films and Notebook, stay in place.
+- Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, the way back, and the tabs that are not open.
 - No name is cut short to fit a small place. Set it smaller, or leave it out.
 - The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The open tab's name is in `ink`. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
 - Words slide under the top bar at a clean edge. They are never faded or fogged. On a film's page the ribbons run on over that edge, behind the way back, to the top of the screen.
 - On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen.
+
+## His own words
+
+- They are as large as anyone's, in the same face, and dated. On the film's page they come first.
+- Their picture is made of written lines: one slab for each word, as long as the word is. Bare ruled lines mean nothing has been written yet. The lines never spell anything out.
+- Each film has its page of Notes, and the Notebook has them all, film by film, with the newest first.
+- They stay on the phone. A review goes to Letterboxd only when he copies it and pastes it there himself.
+- Never count them, rate them or ask for more.
 
 ## Behaves like an app
 
@@ -115,6 +124,14 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
 - Tapping the open tab goes to its top and leaves a search.
 - Everything already seen works without a connection, and nothing waits on the network to appear.
+
+## Staying in step
+
+The app and this design system change together, in the same pull request.
+
+- A new part, page or picture gets its preview here. Every picture the app draws has to be in one, which a test checks.
+- What a page changes about these principles is written here. A rule the app no longer follows is corrected or removed.
+- The copy in Claude Design is brought up to date from this folder each time.
 
 ## Before a page is done
 

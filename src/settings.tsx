@@ -1,9 +1,9 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { drawDebate, drawPillar, drawReading, drawTheme, drawWeave, GROUND, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { drawDebate, drawNotes, drawPillar, drawReading, drawTheme, drawWeave, GROUND, lengthsOf, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
-import { makeBackup, mergeExport, readBackup, tonight, type Backup, type Film } from './library.ts';
+import { makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
 import { Confirm, day, Outside, ribbonsOf, Switch, tint, today, Top, useLook, useScene } from './parts.tsx';
@@ -84,6 +84,7 @@ export function Pictures() {
 }
 
 function Guide({ film, pack }: { film: Film; pack: Pack }) {
+  const { library } = useStore();
   const scene = useScene(film, pack), ribbons = ribbonsOf(pack, scene);
   // Two pillars of the film's own weave, with an open bead among them if it has one.
   const from = Math.min(3, Math.max(1, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
@@ -117,6 +118,10 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawReading(g, piecesOf(pack, scene).map((p) => ({ minutes: p.leaves, colour: p.colour })), t); }} />
         <div><h2 class="title">Reading</h2><p class="body">An open book, with one leaf for every minute there is to read. Each piece is a block of leaves, and its colour is the kind of piece it is.</p><p class="caption hot">The reading list in the pack</p></div>
+      </section>
+      <section>
+        <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawNotes(g, scene, wordsOf(library, film.id).map((n) => lengthsOf(n.text)), t); }} />
+        <div><h2 class="title">Notes</h2><p class="body">One slab for each word you wrote about the film, as long as the word is, over again until the picture is full. Bare lines wait for your first note.</p><p class="caption hot">Your own notes, which stay on this phone</p></div>
       </section>
       <section>
         <div class="swatches" aria-hidden="true">{scene.colours.map((c) => <span key={c} style={{ background: c }} />)}</div>
