@@ -1,0 +1,24 @@
+<!-- @dsCard group="Pictures" height=800 width=960 subtitle="Seven kinds of work, and their films in order" -->
+<link rel="stylesheet" href="../app.css">
+<style>.who-of{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px;padding:24px;max-width:960px}.who-of button{position:relative;display:block;width:100%;padding:0;border:0;background:none;aspect-ratio:390/345;overflow:hidden;cursor:pointer}.who-of canvas{position:absolute;inset:0}</style>
+<div class="who-of" id="works"></div>
+<div style="max-width:430px;padding:8px 24px"><ol class="made" id="films"></ol></div>
+<script>
+const E = Ebert, colours = [...E.PLAIN.colours, '#3079e6', '#b77948', '#aba62f', '#de3e84', '#5888a5'];
+const face = document.createElement('canvas'), f = face.getContext('2d');
+face.width = 500; face.height = 750; f.fillStyle = '#fff'; f.fillRect(0, 0, 500, 750); f.fillStyle = '#333';
+f.beginPath(); f.ellipse(250, 270, 120, 160, 0, 0, 7); f.fill(); f.beginPath(); f.ellipse(250, 760, 260, 280, 0, 0, 7); f.fill();
+[['acting', 'Actor'], ['camera', 'Cinematographer'], ['sound', 'Composer'], ['story', 'Writer'], ['staging', 'Production designer'], ['editing', 'Editor'], ['directing', 'Director'], ['directing', 'Director and writer']].forEach(([work, called], i) => {
+  const box = document.createElement('div');
+  box.innerHTML = `<button aria-label="${called}"><canvas></canvas><canvas></canvas><canvas></canvas><div class="fade"></div></button><p class="heading" style="margin-top:8px">${called}</p>`;
+  let goal = 0, gone = 0, before = 0;
+  box.firstChild.onclick = () => { goal = 1 - goal; };
+  box.querySelectorAll('canvas').forEach((c, k) => E.play(c, (g, w, h, t) => {
+    if (!k) { gone += (goal - gone) * (1 - Math.exp(-Math.max(0, t - before) * 3)); before = t; }
+    g.scale(w / E.PERSON.width, w / E.PERSON.width);
+    E.drawPerson(g, ['behind', 'photo', 'front'][k], { work, colours, wrote: i === 7, face, gone: gone > .999 ? 1 : gone, up: 0 }, t);
+  }));
+  document.getElementById('works').append(box);
+});
+document.getElementById('films').innerHTML = [['A film they made', 1997, 1], ['One not seen yet, with a longer name', 2007, 0], ['Another', 2014, 1]].map(([title, year, seen], i) => `<li style="--own:${colours[i]}"><button><span class="poster"></span><span class="called-it"><span class="voice">${title}</span><span class="caption soft">${year}</span></span><span class="reach${seen ? ' full' : ''}"></span></button></li>`).join('');
+</script>

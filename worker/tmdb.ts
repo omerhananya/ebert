@@ -1,12 +1,8 @@
 // Asks TMDB with the owner's key, which never leaves the Worker.
 import { plain, type FilmRef } from '../src/library.ts';
+import { JOBS, type Credit, type Person, type Work } from '../src/people.ts';
 import type { Found, Meta } from '../src/tmdb.ts';
 
-const JOBS = [
-  'Director', 'Screenplay', 'Writer', 'Editor', 'Director of Photography',
-  'Production Design', 'Production Designer', 'Art Direction', 'Set Decoration',
-  'Original Music Composer', 'Sound Designer', 'Supervising Sound Editor', 'Sound Re-Recording Mixer', 'Production Sound Mixer',
-];
 type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null; vote_count?: number };
 
 /**
@@ -57,15 +53,35 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
   const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
   const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images', include_image_language: 'null' });
   if (!movie) return null;
+  const crew = (movie.credits?.crew ?? []).filter((c: any) => Object.hasOwn(JOBS, c.job));
+  const cast = (movie.credits?.cast ?? []).slice(0, 3); // TMDB lists them in billing order
   return {
     tmdbId: id,
     poster: movie.poster_path ?? null,
     others: (movie.images?.posters ?? []).map((p: any) => p.file_path).filter((path: string) => path !== movie.poster_path).slice(0, 20),
     runtime: movie.runtime || null,
     genres: (movie.genres ?? []).map((g: any) => g.name),
-    crew: (movie.credits?.crew ?? []).filter((c: any) => JOBS.includes(c.job)).map((c: any) => ({ name: c.name, job: c.job })),
-    cast: (movie.credits?.cast ?? []).slice(0, 3).map((c: any) => c.name), // TMDB lists them in billing order
+    crew: crew.map((c: any) => ({ name: c.name, job: c.job })),
+    cast: cast.map((c: any) => c.name),
+    ids: Object.fromEntries([...crew, ...cast].filter((c: any) => c.id).map((c: any) => [c.name, c.id])),
     imdb: /^tt\d+$/.test(movie.external_ids?.imdb_id) ? movie.external_ids.imdb_id : null,
     tomatoes: await tomatoes(movie.external_ids?.wikidata_id, get),
   };
+}
+
+const NOT_ACTED = /\b(self|himself|herself|themselves|uncredited|archive footage)\b/i;
+
+/** Someone who makes films: their photo, and every film they are credited on for work the app shows. */
+export async function person(id: number, key: string, get: typeof fetch): Promise<Person | null> {
+  const found = await ask(`person/${id}`, key, get, { append_to_response: 'movie_credits' });
+  if (!found) return null;
+  const films = new Map<number, Credit>();
+  const add = (credit: any, work: Work) => {
+    const film: Credit = films.get(credit.id) ?? { ...toFound([credit])[0], works: [], released: credit.release_date ?? '', votes: credit.vote_count ?? 0 };
+    if (!film.works.includes(work)) film.works.push(work);
+    films.set(credit.id, film);
+  };
+  for (const c of found.movie_credits?.crew ?? []) if (Object.hasOwn(JOBS, c.job)) add(c, JOBS[c.job].work);
+  for (const c of found.movie_credits?.cast ?? []) if (!NOT_ACTED.test(c.character ?? '')) add(c, 'acting');
+  return { id, name: found.name, photo: found.profile_path ?? null, films: [...films.values()] };
 }

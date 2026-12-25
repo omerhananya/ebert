@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawMarks, drawNotes, drawOwn, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawMarks, drawNotes, drawOwn, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -113,6 +113,7 @@ test('every picture the app draws can be seen in the design system', () => {
 test('the colours in the code are those of the design system', () => {
   const tokens = JSON.parse(readFileSync(new URL('../design/project/tokens.json', import.meta.url), 'utf8')).color.tokens as { name: string; value: string }[];
   const value = (name: string) => tokens.find((t) => t.name === name)?.value;
+  assert.equal(PRINT, value('bar-colour'));
   assert.deepEqual([GROUND, ON_LIGHT, ON_DEEP], ['ground', 'on-light', 'on-deep'].map(value));
   assert.deepEqual(PLAIN.colours, ['accent', 'second', 'dim'].map(value));
 });

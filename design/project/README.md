@@ -99,7 +99,7 @@ How they go together:
 
 ## People
 
-Decided on 25 December 2026. Not built yet: boards 82 to 88 of "Ebert navigation" in Claude Design show it.
+Every name in a credit leads to that person's page: who they are on this film, and their films in order.
 
 - **The work chooses the picture.** It is the one their pillar has, so going from Sound to its composer stays among waves. An editor belongs to no pillar and has a picture of their own.
 
@@ -124,7 +124,7 @@ Decided on 25 December 2026. Not built yet: boards 82 to 88 of "Ebert navigation
 
 - Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
 - A picture fades out at its lower edge. It should never look cut.
-- Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. It is on every ribbon, bead and written line, those of buttons and of the bar at the bottom too. It is never on text, icons, posters or paper: those are always sharp.
+- Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. It is on every ribbon, bead and written line, those of buttons and of the bar at the bottom too. A very short ribbon, like the way back, lies on the most worn part of the pattern, so that it does not look new beside the others. It is never on text, icons, posters or paper: those are always sharp.
 - A ribbon ends at something: a name, a bead or the next page. One that has nowhere to go fades out, and never stops short.
 - A bead shows a state that can be changed by touching it: empty, half full or full. Where it has more than two, a word beside it says which.
 
@@ -188,7 +188,6 @@ The app and this design system change together, in the same pull request.
 
 Each was chosen on 25 December 2026 from a board of "Ebert navigation" in Claude Design. When one is built, it moves to its own place above.
 
-- **People:** see above. Boards 82 to 88.
 - **Lineage, board 54:** the films before and after this one. One line for each film, in its poster's colour, with this film's line in front. The ribbon to a film's bead is full when it has been seen.
 - **A term, boards 62 and 75:** explained on a paper card. The cards behind it and the line under the word have the film's own colours.
 - **A double feature, board 64:** two posters that flow into each other, with when each starts and ends.

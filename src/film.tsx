@@ -1,14 +1,16 @@
 import type { ComponentChildren, CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawOwn, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
-import { addToWatchlist, isWatched, listed, listedAs, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
-import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
+import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
+import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Names, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { LastTime, NotesPage, Returning } from './notes.tsx';
+import { readPersonPage } from './people.ts';
+import { Credits, creditsOf, PersonPage, workOf } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -22,8 +24,8 @@ export const markWatched = (film: Film, date: string | null) => edit((l) => { l.
 export function FilmPage({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
   const pack = packs.get(film.id);
-  const look = useLook(film);
-  return <div class="tinted" style={tint(look)}>{page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
+  const look = useLook(film), who = readPersonPage(page);
+  return <div class="tinted" style={tint(look)}>{who ? <PersonPage key={page} film={film} {...who} /> : page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
 }
 
 function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }) {
@@ -40,21 +42,6 @@ function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }
 // Films whose waiting beads have already been seen filling up, until the app closes.
 const opened = new Set<string>();
 
-const list = (names: string[], most = 2) => listed([...new Set(names)].slice(0, most));
-
-/** Who made each part of the film, as far as TMDB says. */
-function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar, string> {
-  const by = (...jobs: string[]) => { const found = meta?.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name) ?? []; return found.length ? list(found) : ''; };
-  const line = (words: string, names: string) => (names ? `${words} ${names}` : '');
-  return {
-    story: line('Written by', by('Screenplay', 'Writer')) || line('Directed by', by('Director') || (directorOf(film) ?? '')),
-    acting: meta?.cast?.length ? list(meta.cast, 3) : '',
-    staging: line('Designed by', by('Production Design', 'Production Designer')) || line('Art direction by', by('Art Direction')) || line('Sets by', by('Set Decoration')),
-    camera: line('Shot by', by('Director of Photography')),
-    sound: line('Music by', by('Original Music Composer')) || line('Sound design by', by('Sound Designer')) || line('Sound edited by', by('Supervising Sound Editor')) || line('Sound mixed by', by('Sound Re-Recording Mixer', 'Production Sound Mixer')),
-  };
-}
-
 /** Every film's page, the same whether it has a pack or not, before the film and after. */
 function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?: Pack }) {
   const { library, meta } = useStore();
@@ -65,6 +52,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const look = useLook(film);
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
+  const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
   const notes = watched || wordsOf(library, film.id).length > 0;
   return (
     <>
@@ -73,7 +61,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         <Backdrop film={film} />
         <header>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
-          <Facts text={[directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ')} />
+          <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
@@ -91,8 +79,12 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           drawWeave(g, w, h, t, ribbons, !watched ? 0 : !fresh || !moving() ? 1 : Math.min(1, Math.max(0, (since - 0.4) / 2.4)));
         }} />}
         {PILLARS.map((p, i) => {
-          const inside = <><span class="word" data-part={p}>{pillarName(p)}</span>{credits[p] && <span class="caption soft"><Names text={credits[p]} /></span>}</>;
-          return pack ? <a class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }} href={filmPath(film, p)}>{inside}</a> : <div class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }}>{inside}</div>;
+          return (
+            <div class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }}>
+              {pack ? <a class="word" data-part={p} href={filmPath(film, p)}>{pillarName(p)}</a> : <span class="word">{pillarName(p)}</span>}
+              {credits[p] && <span class="caption soft"><Credits film={film} text={credits[p]} work={workOf(p, credits[p])} /></span>}
+            </div>
+          );
         })}
       </div>
       {pack && (

@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { drawDebate, drawNotes, drawPillar, drawReading, drawTheme, drawWeave, GROUND, lengthsOf, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { drawDebate, drawNotes, drawPerson, drawPillar, drawReading, drawTheme, drawWeave, GROUND, lengthsOf, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
 import { makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film } from './library.ts';
@@ -123,6 +123,10 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawNotes(g, scene, wordsOf(library, film.id).map((n) => lengthsOf(n.text)), t); }} />
         <div><h2 class="title">Notes</h2><p class="body">One slab for each word you wrote about the film, as long as the word is, over again until the picture is full. Bare lines wait for your first note.</p><p class="caption hot">Your own notes, which stay on this phone</p></div>
+      </section>
+      <section>
+        <Picture class="small" draw={(g, w, h, t) => { const k = Math.max(w / PERSON.width, h / PERSON.foot); g.scale(k, k); g.translate((w / k - PERSON.width) / 2, 0); drawPerson(g, 'behind', { work: 'directing', colours: scene.colours, face: null, gone: 1, up: 0 }, t); }} />
+        <div><h2 class="title">The people</h2><p class="body">Touch a name to see their other films. The picture is the one of the pillar they work in. A director has arches, in words if they also wrote the film, and an editor has strips of cut film. Its colours come from up to eight of their films.</p><p class="caption hot">Credits, photos, and posters from TMDB</p></div>
       </section>
       <section>
         <div class="swatches" aria-hidden="true">{scene.colours.map((c) => <span key={c} style={{ background: c }} />)}</div>

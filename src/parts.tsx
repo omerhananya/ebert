@@ -99,7 +99,7 @@ export function Names({ text }: { text: string }) {
 }
 
 /** The one line under a film's name. */
-export const Facts = ({ text }: { text: string }) => <p class="body facts" style={{ '--letters': text.length } as CSSProperties}>{text}</p>;
+export const Facts = ({ text, children }: { text: string; children?: ComponentChildren }) => <p class="body facts" style={{ '--letters': text.length } as CSSProperties}>{children ?? text}</p>;
 
 /** The poster across the top of a film's page, fading into it. */
 export function Backdrop({ film }: { film: Film }) {

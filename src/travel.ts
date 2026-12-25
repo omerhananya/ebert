@@ -13,7 +13,10 @@ function pair(showing: string, other: string): HTMLElement[] {
     return [found];
   };
   if (page !== 'film' && otherPage === 'film' && !otherPart) return shared(`[data-film="${CSS.escape(otherId)}"] .poster`, 'poster');
-  if (page !== 'film' || otherPage !== 'film' || id !== otherId || !part === !otherPart) return [];
+  if (page !== 'film' || otherPage !== 'film' || id !== otherId) return [];
+  // A name on a pillar's page grows into the page of that person.
+  if (part && otherPart) return otherPart.startsWith('person-') ? shared(`[data-part="${CSS.escape(otherPart)}"]`, 'name') : part.startsWith('person-') ? shared('[data-here]', 'name') : [];
+  if (!part === !otherPart) return [];
   return shared(part ? '[data-here]' : `[data-part="${CSS.escape(otherPart)}"]`, 'name');
 }
 

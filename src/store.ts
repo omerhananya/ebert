@@ -5,7 +5,8 @@ import { emptyLibrary, mergePacks, type Film, type Library, type Packs } from '.
 import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';
 import { choosePoster, readLook } from './look.ts';
-import { fetchMeta, isStale, type Meta } from './tmdb.ts';
+import type { Person } from './people.ts';
+import { fetchMeta, fetchPerson, isOld, isPast, isStale, type Meta } from './tmdb.ts';
 
 interface PackFile { slug: string; hash: string; pack: Pack }
 
@@ -27,6 +28,10 @@ export const state = {
   motion: null as boolean | null,
   passed: new Set<string>(),
   looks: {} as Record<string, Look>,
+  /** People whose page has been opened, by TMDB's number. */
+  people: {} as Record<number, Person>,
+  /** The strongest colour of posters of films that are not on this phone, by poster. */
+  shades: {} as Record<string, string>,
   problem: null as string | null,
 };
 
@@ -71,7 +76,7 @@ export function edit(change: (library: Library) => void): Promise<boolean> {
 }
 
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks']);
+  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
   state.meta = saved.meta ?? {};
@@ -80,6 +85,8 @@ export async function start() {
   state.sorted = saved.sorted ?? {};
   state.motion = saved.motion ?? null;
   state.looks = saved.looks ?? {};
+  state.people = Object.fromEntries(Object.entries((saved.people ?? {}) as Record<string, Person>).filter(([, person]) => !isPast(person.at)));
+  state.shades = saved.shades ?? {};
   const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
   state.packs = merged.packs;
@@ -195,4 +202,34 @@ export async function wantLook(film: Film): Promise<void> {
     if (state.looks[film.id] && state.looks[film.id].read !== READ) { const { [film.id]: _, ...looks } = state.looks; state.looks = looks; changed(); }
   }
   reading.delete(poster);
+}
+
+/** Someone's photo and films, asked for when their page opens. False when they could not be reached. */
+export async function wantPerson(id: number): Promise<boolean> {
+  const known = state.people[id];
+  if (known && !isOld(known)) return true;
+  try {
+    const person = await fetchPerson(id);
+    if (!person) return !!known;
+    state.people = { ...state.people, [id]: { ...person, at: new Date().toISOString() } };
+    changed();
+    await keep({ people: state.people });
+    return true;
+  } catch { return !!known; }
+}
+
+const shading = new Set<string>();
+/** The strongest colour of a poster, read once, one after another so that the page stays smooth. */
+export async function wantShades(posters: string[]): Promise<void> {
+  const left = posters.filter((poster) => !state.shades[poster] && !shading.has(poster));
+  for (const poster of left) shading.add(poster);
+  for (const poster of left) {
+    try {
+      const { colours: [colour] } = await readLook(poster);
+      state.shades = { ...state.shades, [poster]: colour };
+      changed();
+    } catch { /* its part stays grey until next time */ }
+    shading.delete(poster);
+  }
+  if (left.length) await keep({ shades: state.shades });
 }
