@@ -52,7 +52,7 @@ Up to three films from the watchlist, picked in this order:
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom, and each page opens as the finger reaches it.
 - **Pillars and themes:** both open with their picture and their name as wide as the screen. The name keeps its size while the page is read, and slides into the picture.
-- **Anecdotes:** cards, always black on paper white. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes.
+- **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes. A long story is set smaller, so every card has one height and the page does not scroll.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
 - **Going back:** from a pillar or theme, the film's page is where it was left.
@@ -65,6 +65,8 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 
 - **Fade:** a poster that is dark in its lower part fades straight into the page. A light one sinks through one colour, taken from the most common colour of that part: the film's own colour if the two are within 30 degrees of hue, and otherwise a deeper shade of the paper.
 - **Colours:** the three strongest colours in the poster, lightened until they can be read on the background. A poster with fewer is filled up with its palest tone, and one with none that are strong uses its faint ones. No poster means the app's own colours.
+- **Below the weave:** Tonight, Watchlist and Watched sit on a ribbon in the colour of the outermost one above. Without a pack it is that same ribbon, running on.
+- **Under the name:** who, when and how long take one line, set smaller when the names are long.
 - **Weave:** one ribbon for each theme, wider when more people raise it. A bead means someone ties the theme to that pillar, and an open bead waits for the film.
 - **Theme:** one thread for each person who raises it, from 3 to 9. The film's title and the theme's name are the seed for how they run: a rope, a plait, a warp or two sheaves, with its own turn, direction and lean. The same theme always gets the same weave, and themes next to each other never get the same kind. Genres shape the turn, as in Story. The theme's name keeps its size while the page is read: it slides into the picture, with the far threads behind it and the near ones in front.
 - **Around the name:** the lines of story, acting, sound and themes wind around the page's name. A line passes behind the letters on one side of each turn and in front on the other.

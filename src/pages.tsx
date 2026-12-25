@@ -233,9 +233,6 @@ export function Split({ film, pack, scene, watched }: PageProps) {
 
 const TURN = 460; // ms
 
-const Arrow = ({ back }: { back?: boolean }) => (
-  <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d={back ? 'M45 12H4M13 3l-9 9 9 9' : 'M3 12h41M35 3l9 9-9 9'} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
-);
 
 /** Stories on cards. A card turns over under the finger, and the next story is on its back. */
 export function Stories({ film, pack, watched }: PageProps) {
@@ -257,6 +254,20 @@ export function Stories({ film, pack, watched }: PageProps) {
     });
   };
   useLayoutEffect(() => { show(0); return () => cancelAnimationFrame(turn.current.frame); }, [at]);
+
+  // A story too long for its card is set smaller, a little at a time, until it fits.
+  useLayoutEffect(() => {
+    const fit = () => cards.current.forEach((card) => {
+      const words = card?.firstElementChild as HTMLElement | null;
+      if (!card || !words) return;
+      words.style.fontSize = '';
+      for (let size = parseFloat(getComputedStyle(words).fontSize); card.scrollHeight > card.clientHeight && size > 14; size--) words.style.fontSize = `${size}px`;
+    });
+    fit();
+    void document.fonts.ready.then(fit);
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
+  }, []);
 
   const settle = (to: -1 | 0 | 1) => {
     cancelAnimationFrame(turn.current.frame);
@@ -296,21 +307,22 @@ export function Stories({ film, pack, watched }: PageProps) {
     onPointerCancel: () => { if (turn.current.start && turn.current.moved) settle(0); turn.current.start = null; },
     onClick: (e: MouseEvent) => { if (many && !turn.current.moved && !turn.current.now && !(e.target as HTMLElement).closest('a')) settle(1); },
   };
+  // The same for a keyboard, or a screen reader.
+  const keys = (e: KeyboardEvent) => {
+    const to = e.key === 'ArrowLeft' ? -1 : ['ArrowRight', 'Enter', ' '].includes(e.key) ? 1 : 0;
+    if (!to || turn.current.now || (e.target as HTMLElement).closest('a')) return;
+    e.preventDefault();
+    settle(to);
+  };
   return (
     <Plain title="Anecdotes" page="stories" {...{ film, pack, watched }}>
-      <div class="stack-of" {...drag}>
+      <div class="stack-of" {...drag} {...(many && { tabIndex: 0, role: 'group', 'aria-roledescription': 'cards', 'aria-label': `Anecdote ${at + 1} of ${stories.length}`, onKeyDown: keys })}>
         {stories.map((story, i) => (
           <article key={i} ref={(el) => { cards.current[i] = el; }} aria-hidden={i !== at}>
             <p class={story.text.length > 110 ? 'story long' : 'story'}>{story.text}</p><By pack={pack} item={story} />
           </article>
         ))}
       </div>
-      {many && (
-        <div class="flicks">
-          <button class="btn" aria-label="Previous story" onClick={() => { if (!turn.current.now) settle(-1); }}><Arrow back /></button>
-          <button class="btn" aria-label="Next story" onClick={() => { if (!turn.current.now) settle(1); }}><Arrow /></button>
-        </div>
-      )}
       <p class="unseen" aria-live="polite">{at || turn.current.moved ? stories[at].text : ''}</p>
     </Plain>
   );

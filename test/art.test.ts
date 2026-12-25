@@ -71,7 +71,7 @@ test('every picture draws with and without facts, at any moment, using real numb
 
 test('ribbons never bend sharply where they pass a pillar', () => {
   const lines: number[][][] = [];
-  const pen = new Proxy({} as Record<string, unknown>, { get: (own, name: string) => own[name] ?? ((...a: number[]) => { if (name === 'beginPath') lines.push([]); if (name === 'lineTo') lines.at(-1)!.push(a); }) });
+  const pen = new Proxy({} as Record<string, unknown>, { get: (own, name: string) => own[name] ?? ((...a: number[]) => { if (name === 'beginPath') lines.push([]); if (name === 'lineTo') lines.at(-1)!.push(a); return { addColorStop() {} }; }) });
   for (let t = 0; t < 8; t++) drawWeave(pen as never, 390, WEAVE_END, t, [0, 1, 2].map(() => ({ colour: '#fff', people: 3, beads: [] })), 0);
   for (const line of lines) for (let i = 1; i < line.length; i++) {
     const [x, y] = line[i], [px, py] = line[i - 1];
