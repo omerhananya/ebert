@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { moving } from './picture.tsx';
 import { addFilm, findFilm, search, sortWatched, sortWatchlist, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
-import { day, FilmCard, filmPath, SettingsLink } from './parts.tsx';
+import { day, FilmCard, filmPath } from './parts.tsx';
 import { edit, setSort, useStore } from './store.ts';
 import { AGAIN, go } from './way.ts';
 import { posterUrl, searchFilms, type Found } from './tmdb.ts';
@@ -85,7 +85,7 @@ export function Library() {
 
   return (
     <div class="plain films">
-      <div class="head"><h1 class="display">Films</h1><SettingsLink /></div>
+      <h1 class="display">Films</h1>
       <section class="stack">
         <div class="search">
           <input class="field body" type="search" placeholder="Search films" aria-label="Search films" autocomplete="off"

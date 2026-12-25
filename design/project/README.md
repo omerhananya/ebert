@@ -170,14 +170,14 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - Use `space-4` for the screen gutter.
 - Every edge at the side lines up: the words, the marks of other sites and the ends of lines.
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
-- Every target is at least 44px. The three tabs, Tonight, Films and Notebook, stay in place.
-- Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, the way back, and the tabs that are not open.
+- Every target is at least 44px. The four tabs, Tonight, Films, Notebook, and Settings, stay in place.
+- Use words instead of icons, except for the sites a film links to, the way back, and the tabs that are not open.
 - No name is cut short to fit a small place. Set it smaller, or leave it out.
 - The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The open tab's name is in `ink`. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one. Under a sliding finger the name opens and closes without steps, and the page follows when the finger rests or lifts.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
 - **Nothing lies behind the film's name at the top of its page.** Only words go: they fade out over a short way just under it, and are never blurred. What is drawn or coloured, the poster, the ribbons and the bands of the themes, runs on behind the name to the top of the screen. On pages of plain words the same short fade is used.
-- On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen.
+- On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen. Touching it again opens its page. Left alone, the next film takes its place after 25 seconds.
 
 ## Their own words
 
@@ -197,6 +197,8 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - The swipe back is the app's own. The page goes with the finger, and the one it came from is already there under it, a little darker and moving more slowly. No picture jumps when it lands.
 - A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
 - Tapping the open tab goes to its top and leaves a search.
+- A large poster never loses its fade on the way from one page to another. It keeps it between two large posters, and going back to a small one the fade goes along and clears.
+- No large word is left standing half hidden behind the film's name at the top. It goes as a whole just before it gets there.
 - Everything already seen works without a connection, and nothing waits on the network to appear.
 
 ## Staying in step
