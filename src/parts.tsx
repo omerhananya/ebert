@@ -63,6 +63,9 @@ export function useScene(film: Film, pack?: Pack): Scene {
   return sceneOf(pack ?? null, look, meta[film.id]?.genres ?? []);
 }
 
+/** Posters whose small copy has been on screen. On a film's page they are shown at once, and nothing is waited for. */
+const small = new Set<string>();
+
 export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 780; onSeen?: () => void }) {
   const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
@@ -84,9 +87,9 @@ export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 
   return (
     <div class="poster" ref={box}>
       {/* The small copy is often there already, and stands in until the large one is. */}
-      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" onLoad={onSeen} />}
+      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" decoding="sync" onLoad={() => { small.add(path); onSeen?.(); }} />}
       {path && use
-        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onLoad={onSeen} onError={() => setFailed(use)} />
+        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onLoad={() => { if (use === 342) small.add(path); onSeen?.(); }} onError={() => setFailed(use)} />
         : <span class="voice" aria-hidden="true">{film.title}</span>}
     </div>
   );
@@ -105,7 +108,7 @@ export const Facts = ({ text, children }: { text: string; children?: ComponentCh
 export function Backdrop({ film }: { film: Film }) {
   const { meta, looks } = useStore();
   const poster = meta[film.id]?.poster, read = looks[film.id]?.poster === poster;
-  const [seen, setSeen] = useState(false), [late, setLate] = useState(false);
+  const [seen, setSeen] = useState(() => !!poster && small.has(poster)), [late, setLate] = useState(seen);
   // Its colours can fail to be read, and then it is shown without them.
   useEffect(() => { const wait = setTimeout(() => setLate(true), 2500); return () => clearTimeout(wait); }, [poster]);
   return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
@@ -127,7 +130,7 @@ export function FilmCard({ film, detail }: { film: Film; detail?: string }) {
   const ready = packs.has(film.id);
   const line = detail ?? (ready ? 'Pack ready' : film.year);
   return (
-    <a class="film" data-film={film.id} href={filmPath(film)}>
+    <a class="film" data-film={film.id} href={filmPath(film)} onPointerDown={() => void wantLook(film)}>
       <Poster film={film} />
       <span class="voice">{film.title}</span>
       {line && <span class={ready && !detail ? 'caption hot' : 'caption soft'}>{line}</span>}

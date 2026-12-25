@@ -709,7 +709,7 @@ export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, peop
 
 /** Who a page is about by what they do: the five pillars, and two kinds of work that belong to none. The same words as `Work` in people.ts. */
 type Craft = Pillar | 'editing' | 'directing';
-/** The sheet a person's picture is drawn on, 390 wide. `FOOT` is where it has faded out, just above what they are called. */
+/** The sheet a person's picture is drawn on, 390 wide. `FOOT` is where it has faded out, just above the name. */
 export const PERSON = { width: 390, foot: 345 };
 /** Where the photo lies on it: x, y, width and height, and how far down the photo the part that is shown begins. */
 const PHOTO: Record<Craft, number[]> = {
@@ -724,13 +724,20 @@ function shade(fill: CanvasGradient, at: (k: number) => number) {
   return fill;
 }
 
+/** A line without corners: it bends through the middle of each piece. */
+function flow(g: Pen, points: number[][], width: number, colour: string) {
+  g.beginPath(); g.moveTo(points[0][0], points[0][1]);
+  for (let i = 1; i < points.length - 1; i++) g.quadraticCurveTo(points[i][0], points[i][1], (points[i][0] + points[i + 1][0]) / 2, (points[i][1] + points[i + 1][1]) / 2);
+  g.lineTo(points.at(-1)![0], points.at(-1)![1]);
+  g.strokeStyle = colour; g.lineWidth = width; g.stroke();
+}
 function oval(g: Pen, rx: number, ry: number, i: number, t: number, colour: string, width: number) {
   const points = [];
   for (let a = 0; a <= TAU + 0.05; a += 0.06) {
     const k = 1 + (sin(a * 2 + t * 0.22 + i * 0.35) * 0.035 + sin(a * 3 - t * 0.17 + i * 0.5) * 0.03) * min(1, i / 3 + 0.25);
     points.push([195 + cos(a) * rx * k, 176 + sin(a) * ry * k]);
   }
-  stroke(g, points, width, colour);
+  flow(g, points, width, colour);
 }
 function view(g: Pen, x: number, y: number, w: number, h: number, c: string, i: number, t: number) {
   g.save();
@@ -773,7 +780,7 @@ const wave = (x: number, t: number, k: number) => sin(x / 47 + t * 0.5) * 12 + s
 function coil(g: Pen, i: number, y: number, t: number, colour: string, front: boolean) {
   const points = [], from = front ? 0 : Math.PI;
   for (let a = from; a <= from + Math.PI + 0.01; a += 0.06) points.push([195 + cos(a) * (150 + sin(t * 0.3 + i * 0.7) * 9), y + sin(a) * 20 + cos(a) * 9]);
-  stroke(g, points, front ? 11 : 8, front ? colour : mix(colour, GROUND, 0.55));
+  flow(g, points, front ? 11 : 8, front ? colour : mix(colour, GROUND, 0.55));
 }
 const COILS = [44, 68, 262, 286, 310, 334, 358, 382];
 
@@ -795,8 +802,10 @@ const spare = new Map<string, HTMLCanvasElement>();
 function sheet(name: string, width: number, height: number): Pen {
   let c = spare.get(name);
   if (!c) { c = document.createElement('canvas'); spare.set(name, c); }
-  c.width = width; c.height = height; // empties it too
-  return c.getContext('2d')!;
+  const g = c.getContext('2d')!;
+  // Emptied, not made again: that would cost a phone a new canvas on every frame.
+  if (c.width !== width || c.height !== height) { c.width = width; c.height = height; } else { g.resetTransform(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.fillStyle = '#000'; g.clearRect(0, 0, width, height); }
+  return g;
 }
 
 /** Where the photo still is. It leaves the way the picture round it runs. */
@@ -838,7 +847,7 @@ function print(face: CanvasImageSource, [, , w, h, from]: number[]): HTMLCanvasE
   let made = prints.get(face);
   if (made) return made;
   made = document.createElement('canvas');
-  made.width = w * 3; made.height = h * 3;
+  made.width = w * 2.2; made.height = h * 2.2;
   const g = made.getContext('2d')!, image = face as HTMLImageElement, iw = image.naturalWidth || image.width, ih = image.naturalHeight || image.height;
   const k = max(made.width / iw, made.height / ih);
   g.imageSmoothingQuality = 'high';
@@ -907,7 +916,7 @@ export function drawPerson(g: Pen, layer: 'behind' | 'photo' | 'front', { work, 
       if (front !== i > 5) continue;
       const points = [];
       for (let x = -5; x <= 395; x += 4) points.push([x, 36 + i * 41.7 + wave(x, t, 0.6 + i * 0.12)]);
-      stroke(g, points, i % 2 ? 6 : 10, own(i));
+      flow(g, points, i % 2 ? 6 : 10, own(i));
     }
   } else if (work === 'story') {
     // The turns that wind where the photo is come only as it goes.
@@ -935,8 +944,7 @@ export function drawPerson(g: Pen, layer: 'behind' | 'photo' | 'front', { work, 
       for (let a = Math.PI; a <= TAU + 0.01; a += 0.04) { const k = r + (i < 0 ? 0 : sin(a * 3 + t * 0.35 + i * 0.8) * sin(a - Math.PI) * -2); points.push([195 + cos(a) * k, 178 + sin(a) * k]); }
       points.push([195 + r, 440]);
       if (wrote) { g.setLineDash([38, 7, 20, 7, 62, 7, 30, 7, 14, 7, 47, 7]); g.lineDashOffset = -t * 3 * (i % 2 ? 1 : -1); }
-      g.beginPath(); for (const [x, y] of points) g.lineTo(x, y);
-      g.lineCap = 'butt'; g.lineWidth = 8; g.strokeStyle = own(i); g.stroke();
+      g.lineCap = 'butt'; flow(g, points, 8, own(i));
       g.setLineDash([]);
     }
   }

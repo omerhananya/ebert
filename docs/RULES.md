@@ -104,11 +104,12 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Beside the reading list:** a ribbon in the film's first colour, ending at the last bead. Each bead has the colour of its kind of piece.
 - **Notes, the picture:** written lines, one slab for each word and as long as the word, up to 300 words from each note. The notes take turns, line by line, and repeat until the picture is full. With no notes the lines are bare rules. One line is in front of the name's feet.
 - **People, the picture:** that of the pillar they work in: rings, a set, frames, waves or folds. An editor has strips of cut film and a director has arches, broken into words if they also wrote the film. Its parts take the strongest colour of eight of their films in a row, with the one the reader came from among them. If there are fewer, the colours repeat. A part is grey until its poster has been read.
-- **The photo:** from TMDB, in the same soft grey for everyone, and cut to the shapes of the picture. It leaves along those shapes over the first 240 pixels of scrolling. With animations off it follows the finger exactly. Without a photo the picture is whole.
+- **The photo:** from TMDB, in the same soft grey for everyone, and cut to the shapes of the picture. It leaves along those shapes over the first 240 pixels of scrolling. The small copy is shown first and the sharp one takes its place. With animations off it follows the finger exactly. Without a photo the picture is whole.
 - **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.
-- **Between pages:** posters and names travel to their new place. Turning animations off stops this too.
+- **Made ready:** once a page that names people has settled, their details and small photos are fetched, one person after another, so their pages open at once. This does not happen when the phone is set to save data.
+- **Between pages:** posters and names travel to their new place. The page itself moves, never a picture of it, and a touch always gets through. Turning animations off stops this too.
 - **Behind the clock:** posters and pictures run up to the top of the screen, where an iPhone adds a blur of its own. Pages with words at the top keep that strip plain.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 

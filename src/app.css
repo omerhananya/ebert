@@ -114,7 +114,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening header::before, .opening header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
 .opening header::after { content: none; }
 /* A pale poster sinks into the page through a colour that is already in it; see fadeOf. Straight to black, it would turn a dirty grey. */
-.opening.pale header::before { height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--fade) 45%, var(--ground)) 34%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
+.opening.pale header::before { animation: appear .35s; height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--fade) 45%, var(--ground)) 34%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
 .opening.pale header::after { content: ""; height: 70px; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
@@ -158,10 +158,11 @@ canvas { display: block; width: 100%; height: 100%; }
 .person .banner { padding-top: calc(var(--top) + var(--deep)); scroll-margin-top: var(--top); }
 .picture { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--top) + var(--deep)); overflow: hidden; }
 .picture canvas { position: absolute; inset: 0; }
-.person .banner .label { position: relative; padding: 0 var(--space-4); }
-.person .woven { padding-top: 2px; font-size: 78px; line-height: .92; }
+.person .banner .label { position: relative; padding: 3px var(--space-4) 0; }
+.person .woven { padding-top: 0; font-size: 78px; line-height: .92; }
 .whole { display: block; width: fit-content; }
-.whole > span { display: block; width: fit-content; }
+.whole > span { display: block; width: fit-content; white-space: nowrap; }
+.one .whole > span, .one.whole > span { display: inline; }
 .person .idea { padding: 18px var(--space-4) 10px; font-size: min(1.75rem, 8vw); line-height: 1.1; }
 .made { margin: 0; padding: 0; list-style: none; }
 .made li > :first-child { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 90px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
@@ -183,7 +184,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .reach.full::after { background: var(--own); }
 /* A name that leads to a page of its own, inside a line that may lead somewhere else. */
 .made-by { display: grid; gap: 2px; }
-.part .who { position: relative; z-index: 3; }
+.part .who { position: relative; } /* over the link that covers the whole part, and under the sheet at the top of the page */
 .who { margin: -10px -4px; padding: 10px 4px; color: var(--ink); text-decoration: none; }
 
 /* A pillar or a theme. The picture, the name and the line under it scroll with the page until the name is just under the way back, and stay there; see Unfolding. */
@@ -312,7 +313,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .book { display: grid; grid-template-columns: minmax(0, 1fr); }
 /* The poster comes up from under the two words at the top, so lettering of its own never runs through them. */
 .book .over { top: calc(var(--top) + 40px); }
-.book .opening { min-height: calc(var(--top) + min(126vw, 60dvh, 540px)); view-transition-name: none; }
+.book .opening { min-height: calc(var(--top) + min(126vw, 60dvh, 540px)); }
 .book .opening::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--top) + 112px); background: linear-gradient(var(--ground) calc(var(--top) + 48px), transparent); pointer-events: none; }
 .row-of { display: flex; gap: 3px; padding: 20px var(--space-4) 0; overflow: auto hidden; overscroll-behavior-x: contain; }
 .row-of button { flex: none; width: 56px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.22, .8, .25, 1); }
@@ -337,7 +338,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .rest .slabs, .chapter-of .slabs { height: 48px; }
 .book .chapter { margin-top: 26px; }
 .book > .body { padding: 26px var(--space-4) 30px; }
-.save { padding: 10px var(--space-4) 0; }
+.save { padding: 3px var(--space-4) 0; }
 .plain .chapter { display: grid; gap: 30px; }
 .plain .chapter-of { margin: 0 calc(-1 * var(--space-4)); }
 .chapter-of { position: relative; display: flex; align-items: flex-end; gap: 20px; margin-bottom: 20px; padding: 0 var(--space-4); }
@@ -401,6 +402,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .unfolds { animation: unfold .24s cubic-bezier(.2, .8, .2, 1); }
 .lists .choices button { padding: 0 22px; color: var(--ink); text-align: right; }
 .lists .choices [aria-checked=true] { color: var(--accent); }
+@keyframes appear { from { opacity: 0; } }
 @keyframes unfold { from { opacity: 0; transform: translateY(-8px) scale(.94); } }
 .group { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
 .found { width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
@@ -435,15 +437,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .dark-step { display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh; max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 32vh) var(--space-4) calc(env(safe-area-inset-bottom) + 40px); }
 .dark-step h1:not(.display) { font: 400 4rem/.95 var(--font-voice); letter-spacing: -.035em; }
 
-/* Going from page to page, what both pages share moves from its old place to its new one. */
-.tabs { view-transition-name: tabs; }
-.opening, .cover:last-child, .top.on .tile { view-transition-name: poster; } /* with its fade and its title, never the bare poster */
-.tonight section { view-transition-name: words; }
-.tinted:has(.top.on) .opening { view-transition-name: none; } /* the small one stands for it */
-::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
-::view-transition-old(tabs) { display: none; }
-::view-transition-new(tabs) { animation: none; }
-::view-transition-group(poster) { overflow: hidden; }
-::view-transition-old(poster), ::view-transition-new(poster) { width: 100%; height: auto; } /* as wide as each other, so the two posters lie exactly on one another */
-::view-transition-old(name), ::view-transition-new(name) { height: 100%; width: auto; }
+/* Going from page to page, a poster flies from its old place to its new one, over everything that comes up round it; see travel.ts. */
+[data-flies] { position: relative; z-index: 5; }
+.over [data-flies] { z-index: auto; } /* here its fade and the film's name come up over it */
+.flying .opening { overflow: visible; }
