@@ -197,6 +197,22 @@ function specksOf(ground: string) {
   }
   return specks;
 }
+/** Where one poster goes over into another. The wave lies `at` this far down, with a ribbon along it and `image` below. */
+export function drawJoin(g: Pen, W: number, H: number, t: number, at: number, colour: string, image: CanvasImageSource & { width: number; height: number } | null) {
+  const k = W / 390;
+  const below = (down: number, fill?: string) => {
+    g.beginPath(); g.moveTo(-5, H + 5);
+    for (let x = -5; x <= 395; x += 5) g.lineTo(x * k, at + (down + sin(x / 74 + t * 0.35) * 20 + sin(x / 41 - t * 0.22) * 9) * k);
+    g.lineTo(W + 5, H + 5); g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+  };
+  below(-22, GROUND); below(-14, colour); wear(g, W, H, 128); below(-3, GROUND);
+  if (!image) return;
+  g.save(); below(5); g.clip();
+  g.drawImage(image, 0, at - 42 * k, W, (W * image.height) / image.width);
+  g.restore();
+}
+
 /** The wear on everything drawn, as on old print. It lies still, so nothing flickers. `tile` is how large its pattern is, and `ground` what shows through. */
 function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
   const specks = specksOf(ground);

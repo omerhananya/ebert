@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { evening, type Film } from './library.ts';
+import { choose, evening, type Film } from './library.ts';
 import { directorOf, Facts, filmPath, Poster, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
@@ -8,7 +8,7 @@ import { go } from './way.ts';
 
 const START_STEP = 5 * 60 * 1000;
 /** The next five-minute mark, kept current while the screen is open. */
-function useStart(): Date {
+export function useStart(): Date {
   const next = () => Math.ceil(Date.now() / START_STEP) * START_STEP;
   const [at, set] = useState(next);
   useEffect(() => { const timer = setInterval(() => set(next()), 20_000); return () => clearInterval(timer); }, []);
@@ -128,7 +128,12 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
   };
 
   const chosen = library.pinned === film.id, ready = packs.has(film.id);
-  const line = [directorOf(film), minutes && `ends at ${time(new Date(start.getTime() + minutes * 60_000))}`].filter(Boolean).join(', ');
+  // Of two in a row, the first says what comes after it, and the second when it can begin.
+  const second = library.films.find((f) => f.id === library.then), first = library.films.find((f) => f.id === library.pinned), before = second === film && first ? runtimeOf(first) : 0;
+  const clock = (after: number) => time(new Date(start.getTime() + after * 60_000));
+  const line = (second === film && first
+    ? before ? [`starts at ${clock(before)}`, minutes && `ends at ${clock(before + minutes)}`] : [`after ${first.title}`]
+    : [!(chosen && second) && directorOf(film), minutes && `ends at ${clock(minutes)}`, chosen && second && `then ${second.title}`]).filter(Boolean).join(', ');
   return (
     <div class={many > 1 ? 'tonight' : 'tonight alone'} style={tint(look)}>
       <div class="large" onPointerDown={(e) => { began.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={swipe} onPointerCancel={() => { began.current = null; }}>
@@ -139,7 +144,7 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
         {line && <Facts text={line[0].toUpperCase() + line.slice(1)} />}
         {chosen
           ? <a class="btn primary label" href={filmPath(film, ready ? 'watch' : '')}>{ready ? 'Start watching' : 'Open film'}</a>
-          : <button class="btn primary label" onClick={() => { left = null; void edit((l) => { l.pinned = film.id; }); }}>Watch it tonight</button>}
+          : <button class="btn primary label" onClick={() => { left = null; void edit((l) => choose(l, film.id)); }}>Watch it tonight</button>}
       </section>
       {many > 1 && (
         <div class="shelf" role="group" aria-label="Films for tonight" ref={row}

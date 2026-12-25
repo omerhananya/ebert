@@ -33,6 +33,7 @@ test('watching from Tonight ends on the film, one step from Tonight', () => {
 
 test('a page over a missing film still leads to it', () => {
   assert.equal(up(['', 'film/heat/watch']), 'film/heat');
+  assert.deepEqual(above('film/heat/pair-1'), ['films', 'film/heat', 'film/heat/lineage']);
   assert.deepEqual(above('pictures'), ['films', 'settings']);
   assert.deepEqual(above('film/heat/write-camera'), ['films', 'film/heat', 'film/heat/camera']);
   assert.equal(up(['films', 'settings', 'pictures']), 'settings');

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { drawPerson, mix, PERSON, PRINT } from './art.ts';
 import { addFilm, findFilm, isWatched, listed, type Film } from './library.ts';
 import { sourcesFor, type Pack, type Pillar } from './pack.ts';
-import { around, calledOn, filmsOf, lineageOf, linked, makers, personPage, relatives, twoLines, type Work } from './people.ts';
+import { allOf, around, calledOn, lineageOf, linked, makers, personPage, relatives, rolesOf, twoLines, type Work } from './people.ts';
 import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, loadPhoto, readyPhoto, useStore, wantPeople, wantPerson, wantShades } from './store.ts';
@@ -87,22 +87,23 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
   useEffect(() => { let current = true; void wantPerson(id).then((ok) => { if (current) setReached(ok); }); return () => { current = false; }; }, [id]);
 
   const onPhone = useOnPhone(film);
-  const films = useMemo(() => (person ? filmsOf(person, work, today(), (f) => !!onPhone(f)) : []), [person, onPhone, work]);
+  const films = useMemo(() => (person ? allOf(person, today(), (f) => !!onPhone(f)) : []), [person, onPhone]);
   const rows = useRows(films, onPhone);
 
   const here = rows.findIndex((r) => r.known === film), shown = around(rows, Math.max(0, here));
   const colours = shown.length ? shown.map((r) => r.colour) : [null];
-  const { face, failed } = useFace(person?.photo), called = calledOn(details, name, work);
+  const { face, failed } = useFace(person?.photo), onThis = calledOn(details, name, work), roles = useMemo(() => rolesOf(films), [films]);
+  const said = (all: string[]) => listed(all.map((role, i) => (i ? role.toLowerCase() : role)));
 
   return (
     <>
       <article class="person">
-        <Head name={name} called={called} work={work} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={called.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
+        <Head name={name} called={roles.length ? said(roles) : onThis} work={work} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={onThis.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
         {rows.length > 0 ? (
           <ol class="made">
-            {rows.map((row) => <Made key={row.credit.tmdbId} {...row} />)}
+            {rows.map((row) => <Made key={row.credit.tmdbId} {...row} note={roles.length > 1 ? said(roles.filter((role) => row.credit.called!.includes(role))).toLowerCase() : undefined} />)}
           </ol>
-        ) : <p class="body soft" role="status">{reached === null ? 'Looking for the films' : person ? 'TMDB lists no films for this.' : 'The films will show here once you are online.'}</p>}
+        ) : <p class="body soft" role="status">{reached === null ? 'Looking for the films' : person ? 'TMDB lists no films for them.' : 'The films will show here once you are online.'}</p>}
       </article>
       <Top back={film.title} film={film} />
     </>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { load, remove, save } from './db.ts';
 import { API } from './feed.ts';
-import { emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
+import { choose, emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';
 import { choosePoster, readLook } from './look.ts';
@@ -164,7 +164,7 @@ let working = 0;
 /** Takes a film off tonight. It goes to the end of the shelf there until the app is reopened. */
 export function passOver(film: Film) {
   state.passed.add(film.id);
-  return edit((l) => { l.pinned = null; });
+  return edit((l) => choose(l, null));
 }
 
 export function wantMeta(film: Film) {

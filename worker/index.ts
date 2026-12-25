@@ -43,7 +43,7 @@ const HOUR = 3600;
 const POSTER_KEPT = 90 * 24 * HOUR;
 
 /** Raise this when an answer gains or loses a part, and every saved answer is asked for again. */
-const SHAPE = '6';
+const SHAPE = '7';
 
 async function films(request: Request, env: Env, context: Context, cache: Pick<Cache, 'match' | 'put'>, get: typeof fetch): Promise<Response> {
   if (request.method !== 'GET') return refuse(405, 'Only GET works here.');

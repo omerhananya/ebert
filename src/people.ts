@@ -24,7 +24,8 @@ export const JOBS: Record<string, { work: Work; called: string }> = {
   'Production Sound Mixer': { work: 'sound', called: 'Sound mixer' },
 };
 
-export interface Credit extends Found { works: Work[]; released: string; votes: number }
+/** `called` is what they are called for all they did on the film. Answers kept from before it was sent have none. */
+export interface Credit extends Found { works: Work[]; called?: string[]; released: string; votes: number }
 export interface Person { id: number; name: string; photo: string | null; films: Credit[]; at?: string }
 
 /** The page of someone who worked on a film, after the film's own path. */
@@ -53,6 +54,19 @@ export function filmsOf(person: Person, work: Work, today: string, keep: (film: 
   const least = Math.max(0, ...out.map((f) => f.votes)) / 100;
   const known = out.filter((f) => keep(f) || f.votes >= least).sort((a, b) => Number(keep(b)) - Number(keep(a)) || b.votes - a.votes).slice(0, MOST);
   return known.sort((a, b) => a.released.localeCompare(b.released) || a.title.localeCompare(b.title));
+}
+
+/** Everything to show on someone's page, whatever way the reader came: the films of each kind of work, once each, oldest first. */
+export function allOf(person: Person, today: string, keep: (film: Credit) => boolean): Credit[] {
+  const shown = new Set(WORKS.flatMap((work) => filmsOf(person, work, today, keep)));
+  return [...shown].sort((a, b) => a.released.localeCompare(b.released) || a.title.localeCompare(b.title));
+}
+/** What someone is called for all of these films together, the most frequent first. Empty while any of them does not say. */
+export function rolesOf(films: Credit[]): string[] {
+  if (films.some((f) => !f.called)) return [];
+  const often = new Map<string, number>();
+  for (const role of films.flatMap((f) => f.called!)) often.set(role, (often.get(role) ?? 0) + 1);
+  return [...often.keys()].sort((a, b) => often.get(b)! - often.get(a)!);
 }
 
 export const PARTS = 8;

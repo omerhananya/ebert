@@ -63,12 +63,14 @@ export interface Library {
   /** What he marked to read later or as read, by link. */
   marks: Record<string, Mark>;
   pinned: string | null;
+  /** The second film of a double feature, for when the pinned one is done. */
+  then: string | null;
   lastImport: string | null;
   lastBackup: string | null;
 }
 
 export const emptyLibrary = (): Library => ({
-  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, marks: {}, pinned: null, lastImport: null, lastBackup: null,
+  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, marks: {}, pinned: null, then: null, lastImport: null, lastBackup: null,
 });
 
 export interface FilmRef {
@@ -205,6 +207,13 @@ export function ratingOf(library: Library, film: Film): number | null {
 
 export type Packs = Map<string, Pack>;
 
+/** Chooses a film for tonight, or two in a row. Changes `library`. */
+export function choose(library: Library, first: string | null, then: string | null = null) { library.pinned = first; library.then = first && then; }
+/** Once a film has been watched, tonight moves on to the second one, if there is one. Changes `library`. */
+export function moveOn(library: Library, done: string) {
+  if (library.pinned === done) choose(library, library.then);
+  else if (library.then === done) library.then = null;
+}
 export const tonight = (library: Library): Film | undefined => library.films.find((f) => f.id === library.pinned);
 
 
@@ -261,9 +270,9 @@ export const TONIGHT = 7;
 
 /** The films on Tonight, the large one first: the film he chose, the suggestions, then the watchlist. A film just taken off tonight goes last. */
 export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set()): Film[] {
-  const chosen = tonight(library), all = watchlist(library, packs).filter((f) => f !== chosen);
+  const chosen = [library.pinned, library.then].flatMap((id) => library.films.find((f) => f.id === id) ?? []), all = watchlist(library, packs).filter((f) => !chosen.includes(f));
   const left = all.filter((f) => !passed.has(f.id));
-  return [...new Set([...(chosen ? [chosen] : []), ...picks(library, left, details), ...left, ...all])].slice(0, TONIGHT);
+  return [...new Set([...chosen, ...picks(library, left, details), ...left, ...all])].slice(0, TONIGHT);
 }
 
 /** Names or words in a sentence: "A and B", or "A, B, and C". */

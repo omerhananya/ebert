@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { addNote, Paper, useDraft } from './notes.tsx';
-import type { Film } from './library.ts';
+import { moveOn, type Film } from './library.ts';
 import { pillarName, sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { By, filmPath, today, tint, useLook } from './parts.tsx';
 import { edit } from './store.ts';
@@ -53,7 +53,7 @@ export function Finished({ film }: { film: Film }) {
   const yes = async () => {
     const saved = await edit((l) => {
       l.films.find((f) => f.id === film.id)!.markedWatched = today();
-      if (l.pinned === film.id) l.pinned = null;
+      moveOn(l, film.id);
     });
     if (saved) go(filmPath(film, 'stayed'));
   };

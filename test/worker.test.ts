@@ -164,8 +164,8 @@ test('worker: finds someone and their films, asks TMDB once, and never shows the
   } }));
   const text = await (await call('/people?id=638')).text();
   assert.deepEqual(JSON.parse(text).person, { id: 638, name: 'Michael Mann', photo: '/face.jpg', films: [
-    { title: 'Heat', year: 1995, tmdbId: 949, poster: null, works: ['directing', 'story'], released: '1995-12-15', votes: 7 },
-    { title: 'A Part', year: 1995, tmdbId: 3, poster: null, works: ['acting'], released: '1995-12-15', votes: 7 },
+    { title: 'Heat', year: 1995, tmdbId: 949, poster: null, works: ['directing', 'story'], called: ['Director', 'Writer'], released: '1995-12-15', votes: 7 },
+    { title: 'A Part', year: 1995, tmdbId: 3, poster: null, works: ['acting'], called: ['Actor'], released: '1995-12-15', votes: 7 },
   ] });
   assert.ok(!text.includes(KEY));
   await call('/people?id=638&more=1');

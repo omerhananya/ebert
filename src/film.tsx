@@ -1,7 +1,7 @@
 import type { ComponentChildren, CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawOwn, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
-import { addToWatchlist, isWatched, listedAs, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
+import { addToWatchlist, choose, isWatched, listedAs, moveOn, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
@@ -9,6 +9,7 @@ import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
+import { drawnOn, Pair } from './pair.tsx';
 import { LastTime, NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
 import { Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
@@ -20,13 +21,13 @@ import { wayUp } from './way.ts';
 /** The film's own page, in one of the two forms the research workflow can read. */
 const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null);
 
-export const markWatched = (film: Film, date: string | null) => edit((l) => { l.films.find((f) => f.id === film.id)!.markedWatched = date; });
+export const markWatched = (film: Film, date: string | null) => edit((l) => { l.films.find((f) => f.id === film.id)!.markedWatched = date; if (date && l.then) moveOn(l, film.id); });
 
 export function FilmPage({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
   const pack = packs.get(film.id);
-  const look = useLook(film), who = readPersonPage(page);
-  return <div class="tinted" style={tint(look)}>{who ? <PersonPage key={page} film={film} {...who} /> : page === 'lineage' ? <Lineage film={film} pack={pack} /> : page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
+  const look = useLook(film), who = readPersonPage(page), drew = pack && drawnOn(pack, page);
+  return <div class="tinted" style={tint(look)}>{who ? <PersonPage key={page} film={film} {...who} /> : drew ? <Pair key={page} film={film} pack={pack} drew={drew} /> : page === 'lineage' ? <Lineage film={film} pack={pack} /> : page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
 }
 
 function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }) {
@@ -64,7 +65,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
           <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
-          {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
+          {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => choose(l, film.id)); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
           <Hush />
         </header>
@@ -177,7 +178,7 @@ function Actions({ film, box, children }: { film: Film; box: RefObject<HTMLEleme
   return (
     <section class="own-beads" ref={box}>
       {children}
-      <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => { l.pinned = film.id; }))}>Tonight</Toggle>
+      <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => choose(l, film.id)))}>Tonight</Toggle>
       {/* A film watched today would leave the list at once. */}
       {(onList || (lastSeen ?? '') < today()) && (
         <Toggle on={!!onList} onFlip={() => edit((l) => { if (onList) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>

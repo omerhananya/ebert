@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { around, calledOn, filmsOf, lineageOf, linked, makers, personPage, readPersonPage, twoLines, type Credit, type Person } from '../src/people.ts';
+import { allOf, around, calledOn, filmsOf, lineageOf, linked, makers, personPage, readPersonPage, rolesOf, twoLines, type Credit, type Person } from '../src/people.ts';
 
 const credit = (title: string, released: string, votes: number, works: Credit['works'] = ['camera']): Credit => ({ title, year: Number(released.slice(0, 4)) || null, tmdbId: votes, poster: null, works, released, votes });
 const person = (films: Credit[]): Person => ({ id: 2950, name: 'Robert Elswit', photo: null, films });
@@ -89,4 +89,15 @@ test('people: a name takes two lines at most, as even as they can be', () => {
   assert.deepEqual(twoLines('Paul Thomas Anderson'), ['Paul Thomas', 'Anderson']);
   assert.deepEqual(twoLines('Robert De Niro'), ['Robert', 'De Niro']);
   assert.deepEqual(twoLines('Zendaya'), ['Zendaya']);
+});
+
+test('people: a page has every kind of work, and none crowds out another', () => {
+  const acted = Array.from({ length: 30 }, (_, i): Credit => ({ ...credit(`Acted ${i}`, `${1980 + i}-01-01`, 9000 + i, ['acting']), called: ['Actor'] }));
+  const both: Credit = { ...credit('Both', '2015-01-01', 9900, ['directing', 'acting']), called: ['Director', 'Actor'] }, small: Credit = { ...credit('Small', '1994-06-01', 100, ['directing']), called: ['Director'] };
+  const films = allOf(person([...acted, both, small]), '2026-12-25', none);
+  assert.equal(films.length, 25);
+  assert.equal(films.filter((f) => f.title === 'Both').length, 1);
+  assert.equal(films.some((f) => f.title === 'Small'), true); // the acting has 24 films with more ratings
+  assert.deepEqual(rolesOf(films), ['Actor', 'Director']);
+  assert.deepEqual(rolesOf([...films, credit('Kept from before', '2016-01-01', 9000)]), []);
 });
