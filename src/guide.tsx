@@ -10,8 +10,8 @@ import { useStore } from './store.ts';
 import { Card, Marked } from './terms.tsx';
 import { hush, sound } from './tones.ts';
 
-const PICKS: Record<string, string[]> = { suspense: ['You don’t know', 'You know'], faces: ['Soup', 'A coffin', 'A woman'], sound: ['Nothing', 'A music box', 'A low note'] };
-const SLIDES: Record<string, [string, string]> = { focus: ['All of it is sharp', 'Only one is'], framing: ['The start', 'The end'] };
+const PICKS: Record<string, string[]> = { suspense: ['You don’t know', 'You know'], faces: ['Soup', 'A dead woman'], sound: ['Nothing', 'A music box', 'A low note'] };
+const SLIDES: Record<string, [string, string]> = { focus: ['All of it is sharp', 'Only one is'], framing: ['Far', 'Close'] };
 
 export function GuidePage({ page }: { page: string }) {
   useOpenTop();
@@ -36,7 +36,7 @@ const opening: Parameters<typeof Picture>[0]['draw'] = (g, w, h, t) => drawScene
 /** Each scene does by itself on the first page what a finger does in its chapter. */
 const byItself = (id: string, t: number): Stand => ({
   much: id === 'sound' ? 1 : 0.5 + 0.5 * Math.sin(t * 0.45), since: 0,
-  pick: id === 'sound' ? 1 : id === 'editing' ? Math.floor(t / 3) % 2 : id === 'faces' ? Math.floor(t / 6.4) % 3 : 0,
+  pick: id === 'sound' ? 1 : id === 'editing' ? Math.floor(t / 3) % 2 : id === 'faces' ? Math.floor(t / 6.4) % 2 : 0,
 });
 
 function Front() {

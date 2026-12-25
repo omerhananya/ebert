@@ -256,10 +256,11 @@ The app and this design system change together, in the same pull request.
 **The Guide in lines** (decided on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide", and drawn on 153 to 162). It takes the place of the light paper pages described above, which were too far from the rest of the app.
 
 - It is dark like every other page. What the books say lies on waves, like the voices in Debate. Paper is only for the card of a term.
-- **It is abstract.** The ideas are drawn in lines and simple shapes, without the paper people: an eye that sees three things, a weight on threads, strings of lights, an empty room, a stave, two discs that talk. The people were tried again on boards 143 to 152 and turned down.
+- **It is abstract.** The ideas are drawn in lines and simple shapes, without the paper people: an eye that sees two things, a weight on threads, strings of lights, an empty room, a stave, two discs that talk. The people were tried again on boards 143 to 152 and turned down.
 - **Its colours are its own,** on the dark ground: orange `#e1985b`, sand `#d5bc9f`, and blue `#3c80b6`. A film's page keeps its own colours, and so does the way back to it.
 - **The way in:** a term on a film's page brings up its card, and the card leads on to the chapter. **The way back:** the film's poster beside the arrow.
 - **Every chapter has a picture of its own.** None of them may look like that of a pillar, a theme, a person, or another page.
+- **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words, and what the book does not say is not shown.
 - **No chapter has the name of a pillar.** A chapter takes the more exact technical word: Score, not Sound.
 
 When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
