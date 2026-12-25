@@ -321,6 +321,19 @@ export function wearMask() {
   return `url(${mask.toDataURL()})`;
 }
 
+/** The grain of paper, for `--grain`: a little darker and lighter from place to place, and too fine to see as dots. It lies still, under the text. */
+export function grain() {
+  const sheet = document.createElement('canvas'), roll = dice(1957);
+  sheet.width = sheet.height = 256;
+  const g = sheet.getContext('2d')!, image = g.createImageData(256, 256);
+  for (let i = 0; i < image.data.length; i += 4) {
+    const v = roll() - 0.5, tone = v < 0 ? [74, 58, 38] : [255, 252, 244];
+    image.data.set([...tone, Math.abs(v) * 2 * (v < 0 ? 26 : 34)], i);
+  }
+  g.putImageData(image, 0, 0);
+  return `url(${sheet.toDataURL()})`;
+}
+
 /** Continues a path along one layer of hills: steps for flowing films, peaks for sharp ones, waves for bouncy ones. */
 function ridge(g: Pen, s: Scene, row: number[], x0: number, width: number, y: (v: number) => number) {
   row.forEach((v, i) => {

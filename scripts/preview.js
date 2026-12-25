@@ -1,6 +1,7 @@
 // Only for the previews in the design system. It draws the app's pictures without the app. scripts/tokens.ts puts it behind src/art.ts.
 const scene = sceneOf(null, PLAIN, ['Drama']);
 document.documentElement.style.setProperty('--wear', wearMask());
+document.documentElement.style.setProperty('--grain', grain());
 /** Keeps a canvas moving, unless the phone or computer asks for less motion. */
 function play(canvas, draw) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

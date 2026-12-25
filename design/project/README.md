@@ -168,6 +168,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
 - A picture fades out at its lower edge. It should never look cut.
 - Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. It is on every ribbon, bead and written line, those of buttons and of the bar at the bottom too. A very short ribbon, like the way back, lies on the most worn part of the pattern, so that it does not look new beside the others. It is never on text, icons, posters or paper: those are always sharp.
+- Paper is a soft, warm off-white, never a bright one, and has a very fine grain. The grain lies still under the text, and is felt more than seen. It is the same on the cards in Anecdotes, the card of a term, and the paper to write on.
 - A ribbon ends at something: a name, a bead or the next page. One that has nowhere to go fades out, and never stops short.
 - A bead shows a state that can be changed by touching it: empty, half full or full. Where it has more than two, a word beside it says which.
 
