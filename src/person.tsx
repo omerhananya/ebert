@@ -1,5 +1,5 @@
 // The page of someone who made a film: the picture of their work with their photo in it, and their films in order.
-import type { ComponentChildren, CSSProperties } from 'preact';
+import { Fragment, type ComponentChildren, type CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { drawPerson, mix, PERSON, PRINT } from './art.ts';
 import { addFilm, findFilm, isWatched, listed, type Film } from './library.ts';
@@ -7,14 +7,21 @@ import { sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { around, calledOn, filmsOf, lineageOf, linked, makers, personPage, relatives, twoLines, type Work } from './people.ts';
 import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
-import { edit, useStore, wantPerson, wantShades } from './store.ts';
+import { edit, loadPhoto, readyPhoto, useStore, wantPeople, wantPerson, wantShades } from './store.ts';
 import { posterUrl, type Meta } from './tmdb.ts';
 import { go } from './way.ts';
 
 /** A line that names people, each of them a way to their page. */
 export function Credits({ film, text, work }: { film: Film; text: string; work: Work }) {
   const { meta } = useStore();
-  const people = makers(meta[film.id], work);
+  const people = makers(meta[film.id], work), named = people.filter((p) => text.includes(p.name)).map((p) => p.id).join();
+  // Their pages are made ready once this one has settled.
+  useEffect(() => {
+    if (!named) return;
+    let here = true;
+    const wait = setTimeout(() => void wantPeople(named.split(',').map(Number), () => here), 700);
+    return () => { here = false; clearTimeout(wait); };
+  }, [named]);
   if (!people.length) return <Names text={text} />;
   const show = (line: string) => linked(line, people).map((part) => typeof part === 'string' ? part
     : <a class="who" key={part.id} data-part={personPage(part.id, work)} href={filmPath(film, personPage(part.id, work))}>{part.name}</a>);
@@ -49,20 +56,21 @@ export function MadeBy({ film, pillar }: { film: Film; pillar: Pillar }) {
 /** Without a writer, the director stands for the story. */
 export const workOf = (work: Pillar | 'editing', credit: string): Work => (work === 'story' && credit.startsWith('Directed') ? 'directing' : work);
 
-const PINNED = 72, LARGEST = 78; // where what they are called stops under the clock, and the size of a short name
+const PINNED = 72, LARGEST = 78; // where the name stops under the clock, and the size of a short name
+const ONE_LINE = 0.75; // how small a name may get, against a short one, to stay on one line
 const GONE = 240; // how far the page moves while the photo leaves
 
 /** The photo, once it can be drawn. */
 function useFace(photo: string | null | undefined): HTMLImageElement | null {
-  const [face, setFace] = useState<HTMLImageElement | null>(null);
+  const [face, setFace] = useState<HTMLImageElement | null>(() => (photo && readyPhoto(photo)) || null);
   useEffect(() => {
-    setFace(null);
+    setFace((photo && readyPhoto(photo)) || null);
     if (!photo) return;
     let current = true;
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.src = posterUrl(photo, 780);
-    image.decode().then(() => { if (current) setFace(image); }, () => {}); // without it the picture is simply whole
+    const show = (image: HTMLImageElement) => { if (current) setFace(image); };
+    // The small copy is there first, and the sharp one takes its place. Without either the picture is simply whole.
+    const small = readyPhoto(photo) ? Promise.resolve() : loadPhoto(photo, 342).then(show, () => {});
+    void small.then(() => (current ? loadPhoto(photo, 780).then(show) : undefined)).catch(() => {});
     return () => { current = false; };
   }, [photo]);
   return face;
@@ -154,7 +162,7 @@ export function tone(n: Tones, colours: (string | null)[], first: boolean, ease:
 /** From one value towards another, the same at any frame rate. */
 export const easing = (passed: number, calm: boolean) => (from: number, to: number, pace: number) => (calm || Math.abs(to - from) < 0.0005 ? to : from + (to - from) * (1 - Math.exp(-passed / pace)));
 
-/** The picture, what they are called and their name. It goes up with the page and stays under the clock, and by then the photo has left. */
+/** The picture, their name and what they are called. It goes up with the page and stays under the clock, and by then the photo has left. */
 function Head({ name, called, work, colours, face, wrote, idea }: { name: string; called: string; work: Work; colours: (string | null)[]; face: HTMLImageElement | null; wrote: boolean; idea: string }) {
   const banner = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null);
   const [{ scale, up }, setPlace] = useState({ scale: 1, up: 0 });
@@ -167,7 +175,12 @@ function Head({ name, called, work, colours, face, wrote, idea }: { name: string
       if (!h || !box) return;
       const wide = box.clientWidth / PERSON.width;
       h.style.fontSize = `${LARGEST}px`;
-      const long = Math.max(...[...h.querySelectorAll<HTMLElement>('.whole > span')].map((line) => line.offsetWidth));
+      // One line, unless that would make the name much smaller than a short one is.
+      h.classList.add('one');
+      const whole = h.querySelector<HTMLElement>('.whole')!.offsetWidth;
+      const one = (LARGEST * (box.clientWidth - 40)) / whole >= LARGEST * ONE_LINE;
+      h.classList.toggle('one', one);
+      const long = one ? whole : Math.max(...[...h.querySelectorAll<HTMLElement>('.whole > span')].map((line) => line.offsetWidth));
       h.style.fontSize = `${Math.min(LARGEST * Math.min(1.2, wide), (LARGEST * (box.clientWidth - 40)) / long)}px`;
       setPlace({ scale: wide, up: parseFloat(getComputedStyle(box).scrollMarginTop) || 0 });
     };
@@ -189,8 +202,8 @@ function Head({ name, called, work, colours, face, wrote, idea }: { name: string
     const n = now.current, calm = !moving(), passed = n.t < 0 ? 0 : t - n.t;
     if (passed === 0 && !calm && n.t >= 0) return n;
     const ease = easing(passed, calm);
-    n.at = n.t < 0 ? scrollY : ease(n.at, scrollY, 0.08);
-    n.there = ease(n.there, face ? 1 : 0, 0.45);
+    n.at = n.t < 0 ? scrollY : ease(n.at, scrollY, 0.16);
+    n.there = ease(n.there, face ? 1 : 0, 0.22);
     tone(n, colours, n.t < 0, ease);
     n.t = t;
     return n;
@@ -204,8 +217,8 @@ function Head({ name, called, work, colours, face, wrote, idea }: { name: string
   return (
     <div class="banner" ref={banner} style={{ '--deep': `${deep}px`, top: `${PINNED - deep}px` } as CSSProperties}>
       <div class="picture"><Picture draw={layer('behind')} /><Picture draw={layer('photo')} /><Picture draw={layer('front')} /><div class="fade" /></div>
+      <h1 class="woven" ref={title} aria-label={name}><span class="whole" data-here>{lines.map((line, i) => <Fragment key={line}>{i > 0 && ' '}<span>{line}</span></Fragment>)}</span></h1>
       <p class="label">{called}</p>
-      <h1 class="woven" ref={title} aria-label={name}><span class="whole" data-here>{lines.map((line) => <span key={line}>{line}</span>)}</span></h1>
       {idea && <h2 class="idea">{idea}</h2>}
     </div>
   );

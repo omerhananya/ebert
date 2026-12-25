@@ -6,7 +6,7 @@ import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';
 import { choosePoster, readLook } from './look.ts';
 import type { Person } from './people.ts';
-import { fetchMeta, fetchPerson, isOld, isPast, isStale, type Meta } from './tmdb.ts';
+import { fetchMeta, fetchPerson, isOld, isPast, isStale, type Meta, posterUrl } from './tmdb.ts';
 
 interface PackFile { slug: string; hash: string; pack: Pack }
 
@@ -42,14 +42,15 @@ export const state = {
 };
 
 const listeners = new Set<() => void>();
-const changed = () => listeners.forEach((listener) => listener());
+let version = 0;
+const changed = () => { version++; listeners.forEach((listener) => listener()); };
 
 export function useStore() {
-  const [, redraw] = useState(0);
+  const [drawn, redraw] = useState(version);
   useEffect(() => {
-    const listener = () => redraw((n) => n + 1);
+    const listener = () => redraw(version);
     listeners.add(listener);
-    listener();
+    if (drawn !== version) listener(); // something changed between drawing and listening
     return () => { listeners.delete(listener); };
   }, []);
   return state;
@@ -211,8 +212,37 @@ export async function wantLook(film: Film): Promise<void> {
   reading.delete(poster);
 }
 
-/** Someone's photo and films, asked for when their page opens. False when they could not be reached. */
-export async function wantPerson(id: number): Promise<boolean> {
+const asking = new Map<number, Promise<boolean>>();
+/** Someone's photo and films. False when they could not be reached. */
+export function wantPerson(id: number): Promise<boolean> {
+  const asked = asking.get(id) ?? askPerson(id).finally(() => asking.delete(id));
+  asking.set(id, asked);
+  return asked;
+}
+/** Everyone a page names, fetched quietly with their photos, so that their own pages open at once. */
+export async function wantPeople(ids: number[], wanted: () => boolean): Promise<void> {
+  if (!navigator.onLine || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  for (const id of ids) {
+    if (!wanted()) return;
+    if (!await wantPerson(id)) return;
+    const photo = state.people[id]?.photo;
+    if (photo) await loadPhoto(photo, 342).catch(() => {});
+  }
+}
+const photos = new Map<string, HTMLImageElement>();
+/** A photo that can be drawn at once. */
+export const readyPhoto = (photo: string) => photos.get(photo);
+export async function loadPhoto(photo: string, width: 342 | 780): Promise<HTMLImageElement> {
+  const image = new Image();
+  image.crossOrigin = 'anonymous';
+  image.src = posterUrl(photo, width);
+  await image.decode();
+  photos.delete(photo);
+  photos.set(photo, image);
+  if (photos.size > 12) photos.delete(photos.keys().next().value!);
+  return image;
+}
+async function askPerson(id: number): Promise<boolean> {
   const known = state.people[id];
   if (known && !isOld(known)) return true;
   try {

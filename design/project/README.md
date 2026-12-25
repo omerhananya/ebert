@@ -150,7 +150,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - A poster is never boxed, tilted or covered. Only its own fade lies over it.
 - A dark poster fades into the page. A pale one sinks through a colour that is already in it: the film's own where the paper has that hue, and otherwise a deeper shade of the paper. Never dye a poster with a colour it does not have there.
 - The film's own poster stays unless something is wrong with it: lettering where the page puts its own name, almost nothing to see there, or nearly all white. Then one without lettering takes its place. The rule is in `docs/RULES.md`. There is no choosing in the app.
-- A poster never comes up alone. Its fade and the film's name arrive with it, and move with it from page to page.
+- A poster never comes up alone. From page to page it flies to its new place, and its fade and the film's name come up over it on the way, so no part of the page is ever left empty.
 
 ## Motion
 
