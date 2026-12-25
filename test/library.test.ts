@@ -98,6 +98,20 @@ test('tonight: only the film he chose', () => {
   assert.equal(lib.tonight(library)?.title, 'Good Time');
 });
 
+test('tonight: of two in a row, the second takes over once the first is watched', () => {
+  const library = imported(), [a, b, c] = library.films.map((f) => f.id);
+  lib.choose(library, a, b);
+  assert.deepEqual(lib.evening(library, none, () => ({})).slice(0, 2).map((f) => f.id), [a, b]);
+  lib.moveOn(library, c);
+  assert.deepEqual([library.pinned, library.then], [a, b]);
+  lib.moveOn(library, a);
+  assert.deepEqual([library.pinned, library.then], [b, null]);
+  lib.choose(library, a, b); lib.moveOn(library, b);
+  assert.deepEqual([library.pinned, library.then], [a, null]);
+  lib.choose(library, a, b); lib.choose(library, c);
+  assert.deepEqual([library.pinned, library.then], [c, null]);
+});
+
 test('watchlist: packs first, then newest added, dropping films watched since', () => {
   const titles = (library: lib.Library, packs = none) => lib.watchlist(library, packs).map((f) => f.title);
   const library = imported();

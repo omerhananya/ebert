@@ -59,7 +59,7 @@ function App() {
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
   if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} pack={pack} page={mode} />;
-  const tab = page === 'notebook' ? page : page ? 'films' : '', rail = film && mode && !mode.startsWith('person-') && (pack || mode === 'notes' || mode === 'lineage');
+  const tab = page === 'notebook' ? page : page ? 'films' : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>

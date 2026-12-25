@@ -55,8 +55,8 @@ export async function fetchPerson(id: number): Promise<Person | null> {
   if (!response.ok) throw new Error(`The details could not be read: ${response.status}`);
   return (await response.json()).person;
 }
-/** Someone's films are looked up again after a month, because they make new ones. */
-export const isOld = (person: Person, now = new Date()) => !person.at || now.getTime() - Date.parse(person.at) > 30 * 24 * 3600 * 1000;
+/** Someone's films are looked up again after a month, because they make new ones, and when they were kept without what each was for. */
+export const isOld = (person: Person, now = new Date()) => !person.at || person.films.some((f) => !f.called) || now.getTime() - Date.parse(person.at) > 30 * 24 * 3600 * 1000;
 
 export const posterUrl = (path: string, width: 154 | 342 | 780) => `${API}/posters/w${width}${path}`;
 

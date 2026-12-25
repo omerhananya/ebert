@@ -72,7 +72,11 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 
 Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, lines of films, a book, written lines. A new page never borrows one, except a person's, which takes its pillar's.
 
-Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
+A double feature, board 64, is two posters that flow into each other along one worn ribbon, with when each film starts and ends. Like Tonight it fills the screen and does not scroll.
+
+Someone who does several things has one page. Under their name is all of it, and each film says what they did there. Its picture is that of the credit the reader touched.
+
+Two more pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
 
 ## Motifs and pictures
 
@@ -208,7 +212,7 @@ The app and this design system change together, in the same pull request.
 
 Each was chosen on 25 December 2026 from a board of "Ebert navigation" in Claude Design. When one is built, it moves to its own place above.
 
-- **A double feature, board 64:** two posters that flow into each other, with when each starts and ends.
+Nothing at the moment.
 
 Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film.
 

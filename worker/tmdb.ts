@@ -76,12 +76,13 @@ export async function person(id: number, key: string, get: typeof fetch): Promis
   const found = await ask(`person/${id}`, key, get, { append_to_response: 'movie_credits' });
   if (!found) return null;
   const films = new Map<number, Credit>();
-  const add = (credit: any, work: Work) => {
-    const film: Credit = films.get(credit.id) ?? { ...toFound([credit])[0], works: [], released: credit.release_date ?? '', votes: credit.vote_count ?? 0 };
+  const add = (credit: any, work: Work, called: string) => {
+    const film: Credit = films.get(credit.id) ?? { ...toFound([credit])[0], works: [], called: [], released: credit.release_date ?? '', votes: credit.vote_count ?? 0 };
     if (!film.works.includes(work)) film.works.push(work);
+    if (!film.called!.includes(called)) film.called!.push(called);
     films.set(credit.id, film);
   };
-  for (const c of found.movie_credits?.crew ?? []) if (Object.hasOwn(JOBS, c.job)) add(c, JOBS[c.job].work);
-  for (const c of found.movie_credits?.cast ?? []) if (!NOT_ACTED.test(c.character ?? '')) add(c, 'acting');
+  for (const c of found.movie_credits?.crew ?? []) if (Object.hasOwn(JOBS, c.job)) add(c, JOBS[c.job].work, JOBS[c.job].called);
+  for (const c of found.movie_credits?.cast ?? []) if (!NOT_ACTED.test(c.character ?? '')) add(c, 'acting', 'Actor');
   return { id, name: found.name, photo: found.profile_path ?? null, films: [...films.values()] };
 }
