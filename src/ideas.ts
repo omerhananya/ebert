@@ -7,7 +7,7 @@ const dim = (colour: string, much: number) => mix(colour, GROUND, much);
 
 /** How high each drawing is on a sheet 390 wide, and where the words under its parts begin: from the left and from the top. */
 interface Idea { high: number; says?: [x: number, y: number][]; draw(g: Pen, t: number): void }
-/** With animations off each is seen as it is at 14 seconds, so there it has to show what it is for. The pictures in scene.ts stand at 20. */
+/** With animations off each is seen as it is at 14 seconds, so there it has to show what it is for. */
 export const IDEAS: Record<string, Idea> = {
   // The same talk twice. Above, nothing, and then a bang. Below we know of it, and wait.
   suspense: {
@@ -391,9 +391,16 @@ export const IDEAS: Record<string, Idea> = {
   },
 };
 
-/** One of them, on a sheet 390 wide. */
+/** How fast each one goes, as in scene.ts. */
+const PACE: Record<string, number> = {
+  suspense: 1.5, focus: 1.4, framing: 1.6, 'close-up': 1.4, cut: 1.3, score: 1.2, expressionism: 2, interpretation: 1.8,
+  'early-cinema': 1.2, 'studio-years': 1.4, surrealism: 1.4, 'soviet-montage': 1.6, 'italian-neorealism': 1.3, 'french-new-wave': 1.3, 'new-hollywood': 1.3, 'hong-kong': 1.2,
+  'good-or-bad': 1.5, auteurs: 1.6, 'taken-for-granted': 1.2,
+};
+
+/** One of them, on a sheet 390 wide. The clock stands at 20 with animations off, and there each shows its 14th second. */
 export function drawIdea(name: string, g: Pen, t: number) {
   g.lineJoin = g.lineCap = 'round';
-  IDEAS[name].draw(g, t);
+  IDEAS[name].draw(g, 14 + (t - 20) * PACE[name]);
   wear(g, 390, IDEAS[name].high, 130);
 }
