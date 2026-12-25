@@ -14,7 +14,7 @@ import { refresh, start, useStore } from './store.ts';
 import { Tonight } from './tonight.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
-import { AGAIN, keepWay, route } from './way.ts';
+import { above, AGAIN, keepWay, route } from './way.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
@@ -49,8 +49,8 @@ function App() {
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
-    // A tab, or a film's page seen from one of its own pages or from the Guide, is found again where it was left.
-    const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current));
+    // A tab, a part of the Guide seen from one of its chapters, a chapter seen from a film it names, or a film's page seen from one of its own pages or from the Guide, is found again where it was left.
+    const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current)) || page === 'guide' && !isTab && !mode && (last.current.startsWith('film/') || above(last.current).at(-1) === path);
     last.current = path;
     scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen

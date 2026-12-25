@@ -91,13 +91,16 @@ Up to three films from the watchlist, picked in this order:
 
 Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 
-- **What is in it:** only what has been checked against a published book. Each text names the book and the place in it, and `npm run validate` turns down one that does not. A part with no checked text is left out of the page.
-- **In your films:** what the packs say under a pillar that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first.
+- **What is in it:** only what has been checked against a published book. Each chapter names the book and its pages, and `npm run validate` turns down one that does not. What has no checked text is left out.
+- **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. After a chapter comes the next one of its part, and then the next part.
+- **Films to look for:** named by the book, with their number at TMDB, which finds the poster. A film that is on the phone opens its page, and is marked once it has been seen. Another one is added when it is opened, as in Lineage.
+- **In your films:** what the packs say under a pillar or a theme that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first.
 - **Spoilers:** a passage with any spoiler is shown only once that film has been watched.
 - **Terms:** those of the Guide, which are all in the glossary of *Film Art*, 12th edition, and told in plain words, and any others the packs explain, by name.
 - **The scenes:** drawn in three colours of their own, because the Guide belongs to no film. Each plays by itself, over and over, and nothing the reader does changes it. There is no sound.
-- **Their time:** Suspense comes round every 18 seconds and Cut every 22, once with early cuts and once with late ones. The others go from one state to the other and back in about 16.5 seconds. With animations off they stand still.
-- **The way in:** a term on a film's page leads to the chapter that lists it, if there is one. The way back from there, and from any chapter opened after it, goes to that film's page.
+- **The drawing in a chapter:** one for each, beside the idea that it shows. In Cut, the four blocks are as long as those four shots of *The Birds* last.
+- **Their time:** in a chapter everything moves at seven tenths of its speed, and the picture at the top comes to rest once the page has gone 90 pixels up. Suspense comes round every 18 seconds and Cut every 22, once with early cuts and once with late ones. The others go from one state to the other and back in about 16.5 seconds. With animations off they stand still.
+- **The way in:** a term on a film's page leads to the chapter that lists it, if there is one. The way back from there, and from any chapter opened after it, goes to that film's page. Otherwise the way back goes from a chapter to its part, and from a part to the first page. A film opened from a chapter leads back to that chapter, where it was left.
 
 ## Pictures
 

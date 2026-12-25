@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
-import { chapterOf, CHAPTERS, passages, TERMS, type Guide } from '../src/lessons.ts';
+import { drawIdea, IDEAS } from '../src/ideas.ts';
+import { chapterOf, CHAPTERS, PARTS, partOf, passages, TERMS, type Chapter, type Guide } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
 import { COOL, drawScene, onScreen, PALE, SHOWN, WARM } from '../src/scene.ts';
@@ -14,19 +15,25 @@ const guide = (): Guide => read('../content/guide.json');
 test('guide: what is in the app passes, and a text without its book or not checked yet does not', () => {
   assert.deepEqual(checkGuide(guide()), []);
   const no = (change: (g: Guide) => void) => { const g = guide(); change(g); return checkGuide(g).length > 0; };
-  assert.ok(no((g) => { g.chapters[0].does = { text: 'Something', source: 'no-such-book', at: 'page 1' }; }));
-  assert.ok(no((g) => { g.chapters[0].does = { text: 'Something', source: g.sources[0].id, at: 'to be checked' }; }));
-  assert.ok(no((g) => { g.chapters[0].does = { text: 'Something', source: g.sources[0].id } as never; }));
-  assert.ok(no((g) => { g.chapters[0].terms.push('No such term'); }));
+  assert.ok(no((g) => { g.chapters[0].source = 'no-such-book'; }));
+  assert.ok(no((g) => { g.chapters[0].at = 'to be checked'; }));
+  assert.ok(no((g) => { delete (g.chapters[0] as Partial<Chapter>).at; }));
+  assert.ok(no((g) => { g.chapters[0].does = 'The guide says that this is good.'; }));
+  assert.ok(no((g) => { g.chapters[0].terms = ['No such term']; }));
   assert.ok(no((g) => { g.terms.push(g.terms[0]); }));
+  assert.ok(no((g) => { g.parts[0].chapters = ['no-such-chapter']; }));
+  assert.ok(no((g) => { g.parts[0].chapters.push(g.parts[1].chapters[0]); }), 'a chapter in two parts');
+  assert.ok(no((g) => { g.parts[0].id = g.chapters[0].id; }), 'a part and a chapter with one address');
 });
 
-test('guide: every chapter has a scene, and every scene draws at any moment, using real numbers only', () => {
-  for (const { id } of CHAPTERS) assert.ok(SHOWN.includes(id), id);
+test('guide: every part and chapter has a scene, every chapter a drawing, and each draws at any moment, using real numbers only', () => {
+  for (const { id } of [...PARTS, ...CHAPTERS]) assert.ok(SHOWN.includes(id), id);
+  for (const { id, drawing } of CHAPTERS) assert.equal(IDEAS[id].says?.length ?? 0, drawing.says?.length ?? 0, id);
   const pen = new Proxy({} as Record<string, unknown>, { get: (own, name: string) => own[name] ?? ((...args: unknown[]) => { for (const a of args) if (typeof a === 'number') assert.ok(Number.isFinite(a), `${name} got ${a}`); }) });
   Object.assign(pen, { createLinearGradient: () => ({ addColorStop() {} }), createImageData: () => ({ data: [] }) });
   Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => pen }) } });
   for (const name of SHOWN) for (const t of [0, 3.3, 8.2, 17.4, 20, 4000]) for (const near of [false, true]) drawScene(name, pen as never, t, near);
+  for (const name of Object.keys(IDEAS)) for (const t of [0, 3.3, 8.2, 11.9, 17.4, 20, 4000]) drawIdea(name, pen as never, t);
 });
 
 const pack = read('./fixtures/fixture-film.json') as Pack;
@@ -45,11 +52,44 @@ test('guide: nothing with a spoiler is shown before the film has been watched', 
   assert.equal(passages({ words }, { ...emptyLibrary(), films: [{ ...film('a'), seen: true }] }, packs).length, 1);
 });
 
-test('guide: back from a chapter goes to the Guide, however many were read', () => {
-  const path = ['', 'guide', 'guide/suspense', 'guide/close-up', 'guide/terms'].reduce<string[]>((p, to) => plan(p, to).path, []);
-  assert.deepEqual(path, ['guide', 'guide/terms']);
-  assert.equal(up(path), 'guide');
+test('guide: back from a chapter goes to its part, and from there to the Guide, however many were read', () => {
+  const path = ['', 'guide', 'guide/looking', 'guide/focus', 'guide/framing', 'guide/close-up'].reduce<string[]>((p, to) => plan(p, to).path, []);
+  assert.deepEqual(path, ['guide', 'guide/looking', 'guide/close-up']);
+  assert.equal(up(path), 'guide/looking');
+  assert.equal(up(path.slice(0, 2)), 'guide');
+  assert.deepEqual(plan(path, 'guide/joining').path, ['guide', 'guide/joining']);
+  assert.equal(up(plan(path, 'guide/cut').path), 'guide/joining', 'a chapter of another part goes back to its own');
+  assert.deepEqual(above('guide/terms'), ['guide']);
   assert.deepEqual(above('guide'), []);
+});
+
+test('guide: every chapter is in one part, and names a film no more than once in its list', () => {
+  for (const { id, films = [] } of CHAPTERS) { assert.ok(partOf(id), id); assert.equal(new Set(films.map((f) => f.tmdbId)).size, films.length, id); }
+});
+
+test('guide: every film named in a chapter\'s text is marked on both sides', () => {
+  for (const c of CHAPTERS) for (const text of [...c.is, c.does, ...(c.more ?? []).flatMap((m) => m.text), ...(c.after?.text ?? [])]) assert.equal(text.split('*').length % 2, 1, text);
+});
+
+test('guide: what is said under a theme counts too, with the same care for spoilers', () => {
+  const theme = (spoiler: 'none' | 'full') => ({ ...saying(['Nothing.', 'none']), themes: [{ name: 'Noise', words: [], links: [{ pillar: 'sound' as const, text: 'A gong.', spoiler, sources: [pack.sources[0].id] }] }] });
+  const library = { ...emptyLibrary(), films: [film('a')] }, found = (spoiler: 'none' | 'full') => passages({ words: ['gong'] }, library, new Map([['a', theme(spoiler)]]));
+  assert.deepEqual(found('none').map((p) => [p.pillar, p.note.text]), [['sound', 'A gong.']]);
+  assert.equal(found('full').length, 0);
+});
+
+test('guide: a film opened from a chapter leads back to it, also after its own pages', () => {
+  const start = ['guide', 'guide/movements', 'guide/expressionism'], film = plan(start, 'film/a');
+  assert.deepEqual(film, { back: 0, add: true, path: [...start, 'film/a'] });
+  assert.equal(up(film.path), 'guide/expressionism');
+  const page = plan(film.path, 'film/a/camera');
+  assert.deepEqual(page.path, [...start, 'film/a', 'film/a/camera']);
+  assert.equal(up(page.path), 'film/a');
+  assert.deepEqual(plan(page.path, 'film/a'), { back: 1, add: false, path: [...start, 'film/a'] });
+  assert.deepEqual(plan(film.path, 'guide/expressionism'), { back: 1, add: false, path: start });
+  assert.deepEqual(plan(start, 'film/a/camera').path, [...start, 'film/a/camera']);
+  assert.equal(up(plan(plan(start, 'film/a/camera').path, 'film/a').path), 'guide/expressionism');
+  assert.deepEqual(plan(page.path, 'films').path, ['films']);
 });
 
 test('guide: a chapter opened from a term on a film\'s page leads back to that page, and so does the next one', () => {
@@ -70,7 +110,7 @@ test('guide: a term leads to the chapter that lists it, and every term of the Gu
 });
 
 test('guide: no chapter has the name of a pillar', () => {
-  for (const { name } of CHAPTERS) assert.ok(!['Story', 'Acting', 'Staging', 'Camera', 'Sound'].includes(name), name);
+  for (const { name } of [...PARTS, ...CHAPTERS]) assert.ok(!['Story', 'Acting', 'Staging', 'Camera', 'Sound'].includes(name), name);
 });
 
 test('guide: in Cut, the film goes to the other one before the words are over, or a while after them', () => {

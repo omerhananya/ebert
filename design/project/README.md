@@ -114,15 +114,19 @@ The films before and after a film. Chosen on 25 December 2026 from board 54.
 
 ## The Guide
 
-For learning how films work, and what that does to someone watching. Chosen on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide", and drawn on 153 to 162.
+For learning how films work, and what that does to someone watching. Chosen on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide", and drawn on 153 to 162. The opening is board 163, and the chapters are boards 171 to 173.
 
 - **It stands by itself,** in the middle of the bar, and looks like the rest of the app: dark, with a picture and a large name at the top that stay while the text scrolls under them.
 - **Its pictures play by themselves.** Nothing on them answers a touch, and nothing makes a sound. Choices, sliders and a music box were all tried, and turned down as distracting (25 December 2026).
 - **Each picture goes from one way of showing a thing to the other,** and rests at both: a weight that drops unseen, then one that hangs in full view; soup, then a coffin, in an eye that never changes; every light sharp, then only one string; the room from far, then from close; small quick notes, then heavy slow ones; a cut before the words are over, then one after a pause.
 - **It is abstract:** lines and simple shapes, without people. Every chapter has a picture of its own, and none may look like that of a pillar, a theme, a person, or another page.
 - **Its colours are its own:** `guide-orange`, `guide-sand` and `guide-blue`.
-- **What it is, then what it does to you,** each on a wave like the voices in Debate, the first blue and the second orange. Then what is said in one or two of the reader's own films, then the terms. A part with no checked text is left out. Paper is only for the card of a term.
-- **Six chapters:** Suspense, Close-up, Focus, Framing, Score, and Cut. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **It opens on its parts.** Each has a picture of its own, its large name, and the names of its chapters. A part opens a page with its chapters. The way back goes up one level: chapter, part, Guide. From a film opened in a chapter it goes back to that chapter, where it was left.
+- **Everything there is to see explains something.** A chapter has one picture at the top, one drawing beside its main idea, and posters wherever films are listed. A list of films is never only text. Nothing is there for decoration.
+- **A chapter is there to be read.** Calm text on the ground, in short paragraphs. Only `What it does to you` lies on a wave, the orange one. The picture at the top is slow, and rests while the text is read. The book is named once, at the end, with its pages.
+- **The order of a chapter:** the question, what it is, what it does to you, more about it, what to look for in which films, what is said in one or two of the reader's own films, then the terms. What does not exist is left out.
+- **Films to look for** have their poster, their year, and one thing to look for. The film that a chapter is about can come first and large, fading into the page as on its own page. A touch opens a film.
+- **Eight chapters so far,** in five parts: Suspense (Telling), Focus, Framing, and Close-up (Looking), Cut and Score (Joining), Expressionism (Movements), and Interpretation (Meaning). Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
 - **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words. What the book does not say is not shown.
 - **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
 
@@ -254,7 +258,16 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-Nothing at the moment.
+**The whole Guide** (agreed on 25 December 2026). Six chapters are too few. It grows to about 42, in six parts, all from *Film Art*, 12th edition. Drawn on boards 163 to 173 of "Ebert guide".
+
+The opening, the look of a chapter, and the first eight are built. Turned down on the way: a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
+
+- **Telling:** Suspense, Cause and effect, Time, Openings and endings, Through their eyes, Narrators, Motifs.
+- **Looking:** Focus, Framing, Close-up, Light, Colour, Off screen, The moving camera, Long takes.
+- **Joining:** Cut, Score, Continuity, Crosscutting, Jump cuts, Sound off screen.
+- **Kinds of film:** Genre, Thrillers, Westerns, Horror, Musicals, Documentary, Experimental film, Animation.
+- **Movements:** Early cinema, The studio years, Expressionism, Surrealism, Soviet Montage, Italian Neorealism, French New Wave, New Hollywood, Hong Kong.
+- **Meaning:** Interpretation, Good or bad, Auteurs, Taken for granted.
 
 When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 

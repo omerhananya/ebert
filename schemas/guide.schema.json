@@ -5,6 +5,7 @@
   "additionalProperties": false,
   "required": [
     "sources",
+    "parts",
     "chapters",
     "terms"
   ],
@@ -46,6 +47,43 @@
       },
       "minItems": 1
     },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "idea",
+          "chapters"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "idea": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1
+    },
     "chapters": {
       "type": "array",
       "items": {
@@ -55,8 +93,12 @@
           "id",
           "name",
           "ask",
+          "source",
+          "at",
           "words",
-          "terms"
+          "is",
+          "does",
+          "drawing"
         ],
         "properties": {
           "id": {
@@ -71,6 +113,14 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "at": {
+            "type": "string",
+            "pattern": "\\S"
+          },
           "words": {
             "type": "array",
             "items": {
@@ -79,6 +129,46 @@
             },
             "minItems": 1,
             "uniqueItems": true
+          },
+          "is": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "does": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "drawing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "by"
+            ],
+            "properties": {
+              "by": {
+                "enum": [
+                  "is",
+                  "does",
+                  "more"
+                ]
+              },
+              "says": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              }
+            }
+          },
+          "when": {
+            "type": "string",
+            "pattern": "\\S"
           },
           "terms": {
             "type": "array",
@@ -89,72 +179,143 @@
             "minItems": 1,
             "uniqueItems": true
           },
-          "is": {
+          "ways": {
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "text",
-              "source",
-              "at"
+              "film",
+              "each"
             ],
             "properties": {
-              "text": {
-                "type": "string",
-                "pattern": "\\S"
+              "film": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "year",
+                  "tmdbId"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "year": {
+                    "type": "integer",
+                    "minimum": 1800,
+                    "maximum": 2200
+                  },
+                  "tmdbId": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
               },
-              "source": {
-                "type": "string",
-                "pattern": "^[a-z0-9][a-z0-9-]*$"
-              },
-              "at": {
-                "type": "string",
-                "pattern": "\\S"
+              "each": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "text"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  }
+                },
+                "minItems": 2
               }
             }
           },
-          "does": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "text",
-              "source",
-              "at"
-            ],
-            "properties": {
-              "text": {
-                "type": "string",
-                "pattern": "\\S"
-              },
-              "source": {
-                "type": "string",
-                "pattern": "^[a-z0-9][a-z0-9-]*$"
-              },
-              "at": {
-                "type": "string",
-                "pattern": "\\S"
+          "more": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "text"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "text": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                }
               }
-            }
+            },
+            "minItems": 1
           },
-          "but": {
+          "films": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "year",
+                "tmdbId",
+                "text"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "year": {
+                  "type": "integer",
+                  "minimum": 1800,
+                  "maximum": 2200
+                },
+                "tmdbId": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "text": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "leads": {
+            "const": true
+          },
+          "after": {
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "text",
-              "source",
-              "at"
+              "name",
+              "text"
             ],
             "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S"
+              },
               "text": {
-                "type": "string",
-                "pattern": "\\S"
-              },
-              "source": {
-                "type": "string",
-                "pattern": "^[a-z0-9][a-z0-9-]*$"
-              },
-              "at": {
-                "type": "string",
-                "pattern": "\\S"
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "minItems": 1
               }
             }
           }

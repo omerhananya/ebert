@@ -65,13 +65,17 @@ const questions = {
     source: { ...object({ author: text, title: text, year }, { page: text, url: https }), anyOf: [{ required: ['page'] }, { required: ['url'] }] },
   })),
 };
-const said = object({ text, source: id, at: text });
+const told = object({ name: text, text: list(text, 1) }), shown = { title: text, year, tmdbId: { type: 'integer', minimum: 1 } };
 const guide = {
   $schema: 'http://json-schema.org/draft-07/schema#',
   title: 'The Guide',
   ...object({
     sources: list(object({ id, person: text, title: text, year }, { url: https }), 1),
-    chapters: list(object({ id, name: text, ask: text, words: { ...list(text, 1), uniqueItems: true }, terms: { ...list(text, 1), uniqueItems: true } }, { is: said, does: said, but: said }), 1),
+    parts: list(object({ id, name: text, idea: text, chapters: cited }), 1),
+    chapters: list(object({ id, name: text, ask: text, source: id, at: text, words: { ...list(text, 1), uniqueItems: true }, is: list(text, 1), does: text, drawing: object({ by: { enum: ['is', 'does', 'more'] } }, { says: list(text, 1) }) }, {
+      when: text, terms: { ...list(text, 1), uniqueItems: true }, ways: object({ film: object(shown), each: list(object({ name: text, text }), 2) }),
+      more: list(told, 1), films: list(object({ ...shown, text }), 1), leads: { const: true }, after: told,
+    }), 1),
     terms: list(object({ term: text, text, source: id, at: text }), 1),
   }),
 };
