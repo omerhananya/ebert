@@ -63,6 +63,7 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 
 - **A picture at the top.** It is as wide as the screen, runs up behind the clock, and is drawn from facts about this film. It moves slowly from the moment the page opens.
 - **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. A line is in front for its whole length or behind for its whole length, never both. Shapes that pass close to each other either clearly overlap or do not touch: no torn ends, ticks or stray pieces. Every letter must still be readable.
+- **A name of several words** is set in two lines at most, as large as the longer line allows. It grows upward from its foot, so it is never cut and never pushes the line under it.
 - **One line under the name.** It says what this film's page is about. On Debate it is the question being answered.
 - **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture.
 - **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, a bead beside each piece to read in the colour of its leaves.
@@ -73,11 +74,33 @@ Each page has a picture of its own kind: folds, rings, a set, frames, waves of s
 
 Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
 
+## Motifs and pictures
+
+Everything drawn is one of two kinds.
+
+**A motif** comes back all over the app and means the same thing each time.
+
+- **The ribbon with beads** is a way along something: the pages of a film, the pieces to read, what is true of a film. A bead is one stop, and a full bead is where you are or what is so. A button is a short ribbon that ends in its bead.
+- **The written line**, a slab for each word, marks words that someone wrote down or kept.
+- **Paper** holds one thing at a time, to read or to write: an anecdote, a note.
+- **Posters in a row** are films to choose from. They stand still.
+
+**A picture** belongs to one kind of page and is found nowhere else: folds for Story, rings for Acting, a set, frames, waves of sound, voices, a book. A picture says what the page is about, and a motif says what you can do or whose words these are.
+
+How they go together:
+
+- One picture on a page, at the top. Below it, one motif carries on in the picture's colours. A page has no second picture, and no more than two motifs in view at once.
+- The picture is what moves most. A motif only sways.
+- A motif becomes a picture only where the page is about the thing it stands for: written lines on Notes, ribbons on a theme.
+- A new page first looks for a motif that already says it. A new picture is drawn only for a new kind of subject.
+- The same wear lies on both, at the same strength. That is what makes them one hand, whether the shape is new or known.
+- If a motif makes a page busy, it goes. Tonight has none but its posters.
+
 ## Pictures
 
 - Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
 - A picture fades out at its lower edge. It should never look cut.
-- Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. Controls are clean: the bar at the bottom, buttons and the way back.
+- Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. It is on every ribbon, bead and written line, those of buttons and of the bar at the bottom too. It is never on text, icons, posters or paper: those are always sharp.
 - A ribbon ends at something: a name, a bead or the next page. One that has nowhere to go fades out, and never stops short.
 - A bead shows a state that can be changed by touching it: empty, half full or full. Where it has more than two, a word beside it says which.
 

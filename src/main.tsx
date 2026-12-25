@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './tokens.css';
 import '../design/project/components/bundle.css';
 import './app.css';
+import { wearMask } from './art.ts';
 import { FilmPage } from './film.tsx';
 import { Library } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
@@ -15,6 +16,7 @@ import { AGAIN, keepWay, route } from './way.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
+document.documentElement.style.setProperty('--wear', wearMask());
 const TABS: [to: string, name: string, icon: string][] = [
   ['', 'Tonight', 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'],
   ['films', 'Films', 'M4 3.5h16v17H4zM8 3.5v17M16 3.5v17M4 9.2h4M4 14.8h4M16 9.2h4M16 14.8h4M8 12h8'],
