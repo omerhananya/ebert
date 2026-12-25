@@ -145,6 +145,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
         {after && (watched
           ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} /></section>
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
+        {watched && <div><a class="btn label" href={filmPath(film, `write-${pillar}`)}>Write a note</a></div>}
         <Onward film={film} pack={pack} page={pillar} />
       </Unfolding>
       <Top back={film.title} film={film} />

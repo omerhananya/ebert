@@ -1,6 +1,7 @@
 // Omer's film library: pure functions over plain data. Each rule is described in docs/RULES.md.
 import type { FeedEntry } from './feed.ts';
-import type { Pack } from './pack.ts';
+import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
+import type { Meta } from './tmdb.ts';
 
 export interface Film {
   id: string;
@@ -39,6 +40,8 @@ export interface Note {
   updatedAt: string;
   /** When it was written, if that was during the film or right after it. */
   moment?: 'during' | 'after';
+  /** What it is about. Without one, it is about the whole film. */
+  pillar?: Pillar;
   /** A draft for Letterboxd. */
   review?: boolean;
   /** Where the words come from, when they are someone else's: a line he kept from something he read. */
@@ -346,13 +349,13 @@ export interface Backup {
 }
 
 /** Something he wrote: a note, a review drafted here, or a review that came from Letterboxd, which has no `id` and is not changed here. */
-export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source }
+export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillar?: Pillar }
 
 /** Everything he wrote, or only about one film, newest first. What has no date comes last. */
 export function wordsOf(library: Library, filmId?: string): Words[] {
   const ours = (item: { filmId: string }) => !filmId || item.filmId === filmId;
   return [
-    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
+    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, pillar: PILLARS.find((p) => p === n.pillar), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
     ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, kind: 'On Letterboxd' })),
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
@@ -362,13 +365,36 @@ export function markdownOf(library: Library, day: (date: string) => string): str
   const all = wordsOf(library);
   const chapters = [...new Set(all.map((w) => w.filmId))].map((id) => {
     const { title, year } = library.films.find((f) => f.id === id)!;
-    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
+    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.pillar ? `, ${pillarName(w.pillar)}` : ''}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
   });
   return ['# Notebook', ...chapters].join('\n\n') + '\n';
 }
 
 /** The words shown under a film's title: the newest written right after it, or else the newest of all. A line he kept is not his own, so it never counts. */
 export const lastTime = (words: Words[]): Words | undefined => words.find((w) => w.kind === 'After') ?? words.find((w) => !w.from);
+
+const ROLES: [says: string, who: (meta: Meta) => string[]][] = [
+  ...([['by', 'Director'], ['written by', 'Screenplay', 'Writer'], ['shot by', 'Director of Photography'], ['with music by', 'Original Music Composer'], ['designed by', 'Production Design', 'Production Designer']])
+    .map(([says, ...jobs]): [string, (meta: Meta) => string[]] => [says, (meta) => meta.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name)]),
+  ['with', (meta) => meta.cast ?? []],
+];
+/** What two films share, in words: someone who did the same work on both, or else a theme of the same name. */
+export function sharedBy(a: string, b: string, meta: Record<string, Meta>, packs: Map<string, Pack>): string | null {
+  if (meta[a] && meta[b]) for (const [says, who] of ROLES) {
+    const name = who(meta[a]).find((person) => who(meta[b]).includes(person));
+    if (name) return `also ${says} ${name}`;
+  }
+  const theme = packs.get(a)?.themes.find((t) => packs.get(b)?.themes.some((other) => plain(other.name) === plain(t.name)));
+  return theme ? `also about ${theme.name.toLowerCase()}` : null;
+}
+/** The lines kept from other films that come back on this one, film by film, newest first. */
+export function returning(library: Library, filmId: string, meta: Record<string, Meta>, packs: Map<string, Pack>): { film: Film; why: string; lines: Words[] }[] {
+  const kept = wordsOf(library).filter((w) => w.from && w.filmId !== filmId);
+  return [...new Set(kept.map((w) => w.filmId))].flatMap((id) => {
+    const why = sharedBy(filmId, id, meta, packs);
+    return why ? [{ film: library.films.find((f) => f.id === id)!, why, lines: kept.filter((w) => w.filmId === id) }] : [];
+  });
+}
 
 /** One touch of a bead: from nothing to later, then to read, then to nothing again. */
 export function markNext(library: Library, url: string) {

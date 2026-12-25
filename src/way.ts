@@ -11,7 +11,7 @@ const EDGE = 24; // px
 /** The pages over this one, from the top. */
 export function above(to: string): string[] {
   const [page, id, part] = to.split('/');
-  if (page === 'film') return !part ? [HOME] : /^line-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/reading`] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
+  if (page === 'film') return !part ? [HOME] : /^line-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/reading`] : /^write-/.test(part) ? [HOME, `film/${id}`, `film/${id}/${part.slice(6)}`] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
   return page === 'settings' ? [HOME] : page === 'pictures' ? [HOME, 'settings'] : [];
 }
 const level = (to: string) => above(to).length;

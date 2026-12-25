@@ -278,3 +278,24 @@ test('a kept line: without its own quotation marks, never shown as his words, an
   assert.equal(lib.lastTime(lib.wordsOf(library, id)), undefined);
   assert.match(lib.markdownOf(library, () => 'today'), /> a line\n\nA\. Writer, \[A piece\]\(https:\/\/a\.example\), Paper/);
 });
+
+test('a note about a pillar says so, in the words and as text', () => {
+  const library = lib.emptyLibrary(), { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995 });
+  library.notes.push({ id: 'n', filmId: id, text: 'far away', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', pillar: 'camera' }, { id: 'odd', filmId: id, text: 'odd', createdAt: '2025-01-01T00:00:00Z', updatedAt: '', pillar: 'plot' as never });
+  assert.deepEqual(lib.wordsOf(library).map((w) => w.pillar), ['camera', undefined]);
+  assert.match(lib.markdownOf(library, () => 'today'), /### Note, Camera, today/);
+});
+
+test('a kept line comes back on films that share a person in the same work, or else a theme', () => {
+  const library = lib.emptyLibrary(), [a, b, c, d] = ['A', 'B', 'C', 'D'].map((title) => lib.addFilm(library.films, { title, year: 2000 }).id);
+  const from = { title: 'Piece', author: 'W', outlet: 'O', url: 'https://a.example' };
+  library.notes.push({ id: '1', filmId: a, text: 'first', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', from }, { id: '2', filmId: a, text: 'second', createdAt: '2026-01-02T00:00:00Z', updatedAt: '', from }, { id: '3', filmId: a, text: 'mine', createdAt: '2026-01-03T00:00:00Z', updatedAt: '' });
+  const of = (crew: [string, string][], cast: string[] = []) => ({ tmdbId: 1, poster: null, runtime: null, genres: [], crew: crew.map(([name, job]) => ({ name, job })), cast });
+  const meta = { [a]: of([['P', 'Director'], ['Q', 'Director of Photography']], ['R']), [b]: of([['Q', 'Director of Photography'], ['P', 'Screenplay']], ['R']), [c]: of([['R', 'Director']]), [d]: of([], ['R']) };
+  const themed = (...names: string[]) => ({ themes: names.map((name) => ({ name })) }) as never, packs = new Map([[a, themed('Faith', 'Family')], [c, themed('family')]]);
+  assert.deepEqual(lib.returning(library, b, meta, packs).map((r) => [r.film.id, r.why, r.lines.map((w) => w.text)]), [[a, 'also shot by Q', ['second', 'first']]]);
+  assert.equal(lib.returning(library, d, meta, packs)[0].why, 'also with R');
+  assert.equal(lib.returning(library, c, meta, packs)[0].why, 'also about family');
+  assert.deepEqual(lib.returning(library, c, meta, new Map()), []);
+  assert.deepEqual(lib.returning(library, a, meta, packs), []);
+});

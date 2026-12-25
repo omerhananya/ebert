@@ -489,6 +489,30 @@ export function drawWords(g: Pen, W: number, H: number, t: number, lengths: numb
   wear(g, W, H, 128);
 }
 
+/** The part of one long written line that is over a kept line. It is whole at both ends, and the next part goes on from it. All parts sway together. */
+export function drawRun(g: Pen, W: number, H: number, t: number, lengths: number[], colour: string) {
+  const sway = sin(t * 0.35) * 5, end = W - 15 + sway;
+  g.fillStyle = colour;
+  for (let x = 8 + sway, i = 0; lengths.length && x < end;) {
+    const long = min(lengths[i++ % lengths.length] * 5.6, end - x);
+    if (long > 4) { g.beginPath(); g.roundRect(x, 3, long, 9, 2); g.fill(); }
+    x += long + 6.5;
+  }
+  wear(g, W, H, 128);
+}
+/** A ribbon across the page with a bead for each thing to choose from. `full` says how full each bead is. */
+export function drawStops(g: Pen, W: number, H: number, t: number, colour: string, full: number[]) {
+  const y = (x: number) => 26 + sin(x / 70 + t * 0.4) * 4, points: number[][] = [];
+  for (let x = -10; x < W + 10; x += 5) points.push([x, y(x)]);
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  stroke(g, points, 8, colour);
+  full.forEach((part, i) => {
+    const x = ((i + 0.5) * W) / full.length;
+    for (const [size, tone] of [[17, GROUND], [12, colour], [8.5 * (1 - part), GROUND]] as const) if (size > 0.2) { g.beginPath(); g.arc(x, y(x), size, 0, TAU); g.fillStyle = tone; g.fill(); }
+  });
+  wear(g, W, H, 128);
+}
+
 export type Bead = 'none' | 'open' | 'waiting';
 export interface Ribbon { colour: string; people: number; beads: Bead[] }
 /** Where the five pillars sit, from the top of the weave, and where it ends. */
