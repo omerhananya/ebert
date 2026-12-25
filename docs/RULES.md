@@ -1,6 +1,6 @@
 # Rules
 
-Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/art.test.ts`, `test/feed.test.ts` and `test/tmdb.test.ts`.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/feed.test.ts` and `test/tmdb.test.ts`.
 
 ## Films
 
@@ -11,7 +11,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Watched:** a film is watched if it has a viewing, is in the export's watched file, or was marked watched here.
 - **Rating:** the rating shown is from the latest rated viewing, otherwise from the export's ratings file.
 - **TMDB:** a film with no TMDB id takes the first search result with the same title and year, or none.
-- **Film details and posters:** they come from TMDB through the Worker, and the phone asks for them again after five months.
+- **Film details and posters:** they come from TMDB through the Worker, and the phone asks for them again after five months. While Films is open, what is missing for the other films on the phone is gathered one film at a time, so that they can be ordered and found by the people who made them. Not when the phone is set to save data.
 
 ## Tonight and Films
 
@@ -22,15 +22,18 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Touching the shelf:** a film that is not shown yet is shown. The one that is shown opens its page, once it has arrived.
 - **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the one shown, unless another was chosen for tonight since.
 - **A double feature:** offered in Lineage for each film a pack says the makers drew on. The older one is first. Its page says who named it, and when each film starts and ends, counted from the next five-minute mark, once both lengths are known. Watching both puts the first on Tonight with the second beside it on the shelf. Once the first is marked as watched, the second takes its place. Choosing another film, or taking the first off tonight, ends the pair.
-- **Watchlist order:** unless another order is chosen, films with packs come first, then the rest, each newest added first.
+- **Watchlist order:** unless another order is chosen, each film leads to the next through someone who worked on both: one of the three billed first, the director, a writer, the cinematographer, the composer, the production designer or the editor. A small line says who.
+- **How it leads:** it opens on the newest film with a pack, or else on the newest. Nobody leads twice in a row, and someone who has led before counts for less. A film with few other links goes first, so it is not left over. Posters closer in colour win between equal links. When nobody is shared, the film with the closest colours follows, and no line is written. Films with no details yet come last, newest first.
+- **When it changes:** only when the list does, or when the page is opened at its top and more is known than last time. The same films with the same details always give the same order. Tested in `test/order.test.ts`.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
 - **Choosing an order:** a finger can slide over the choices, or straight from the button into them, and lifting it chooses.
-- **Other watchlist orders:** newest or oldest added, release year under decades with the newest first, or title.
+- **Other watchlist orders:** packs first and then the newest added, newest or oldest added, release year with the newest first, or title.
 - **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
-- **Watched:** each watched film once, latest viewing first, with undated films last by title, under a heading for each month. It can also be sorted oldest first, or by rating with unrated films last.
-- **Leaving a search:** the cross in the box, or touching Films in the bar again.
-- **Search:** every film on the phone whose title contains the text, ignoring case, accents and punctuation, in alphabetical order.
-- **More films:** under those, TMDB's own results in TMDB's order, without the films already shown; this needs a connection.
+- **Watched:** each watched film once, latest viewing first, with undated films last by title. It can also be sorted oldest first, or by rating with unrated films last. Under each name are the day and the rating.
+- **Leaving a search:** the cross beside the text, or touching Films in the bar again.
+- **Search:** every film on the phone whose title, director or cast (the first twelve billed) has words that begin with what was typed, ignoring case, accents and punctuation. Films found by name come first, then the others, each with the reason. One wrong, missing, extra or swapped letter is forgiven in a word of four letters or more, and two from eight on, but only when nothing was typed right.
+- **People in a search:** up to four names above the films, those on this phone first and then TMDB's. Touching one looks for the whole name, and that brings all of their films.
+- **More films:** under those, TMDB's own results in TMDB's order, or all the films of the person whose whole name was typed, without the films already shown. This needs a connection.
 - **Opening one of them:** adds the film to the phone, but not to the watchlist.
 - **Added here:** a film put on the watchlist in Ebert is marked as added here until an import finds it on Letterboxd.
 - **Importing the watchlist:** the export's watchlist replaces the one on the phone, except for films still marked as added here, which stay.
@@ -87,9 +90,13 @@ Up to three films from the watchlist, picked in this order:
 
 Tested in `test/art.test.ts`. The same rules are explained in the app under How to read the pictures.
 
-- **Which poster:** the film's own at TMDB stays unless something is wrong with it: a row of lettering above the fade, almost nothing to see there, or nearly all white where the title begins. Then the same picture without its fault, if TMDB has it among the up to twenty it marks as having no lettering. Two posters are the same picture when their light and dark parts match closely. Otherwise the first of up to eight of those, in TMDB's order, with none of these faults. If there is none, the film's own stays. A few chosen by hand, listed in `src/pick.ts`, come before this rule. Lettering is found by its shape, four or more alike in a row, so some titles are missed, and then the poster stays. Tested in `test/pick.test.ts`.
+- **Which poster:** the film's own picture, in a copy without its words when TMDB has one among the up to twenty it marks as having no lettering. Two posters are the same picture when at least three fifths of their pieces match, compared at several sizes and places, and neither is a black and white copy of the other. A copy that still has lettering is passed over. When the film's own poster has a fault (a row of lettering above the fade, almost nothing to see there, or nearly all white where the title begins) the copy must be free of the last two. Failing that, a poster with a fault gives way to the first of up to eight others without one, then to the copy after all, and otherwise stays. Nothing is chosen by hand. Tested in `test/pick.test.ts`.
 - **Fade:** a poster that is dark in its lower part fades straight into the page. A light one sinks through one colour, taken from the most common colour of that part: the film's own colour if the two are within 30 degrees of hue, and otherwise a deeper shade of the paper.
-- **Colours:** the three strongest colours in the poster, lightened until they can be read on the background. A poster with fewer is filled up with its palest tone, and one with none that are strong uses its faint ones. Until a poster has been read, and for a film without one, everything of the film's is grey, and colours found while the page is open come up out of the grey. The colours of films on a list are read ahead, one after another.
+- **Colours:** the three strongest colours in the film's own poster, title and all, even when a copy without its words is shown. Only when another picture takes its place do they come from that one. They are lightened until they can be read on the background. A poster with fewer is filled up with its palest tone, and one with none that are strong uses its faint ones. Until a poster has been read, and for a film without one, everything of the film's is grey, and colours found while the page is open come up out of the grey. The colours of films on a list are read ahead, one after another.
+- **A band on Films:** the part of the poster it shows begins at the top, right under lettering, or where there is only background. It ends once nothing that stands out in the picture is lost below, never in the middle of something, and before the poster's own lettering, with room added for the name. A title that cannot be found on a film's own poster is taken to stand low. A printed frame or a strip at the side is trimmed. Tested in `test/pick.test.ts`.
+- **Between two bands:** the dark one film ends in lets go of the next along a slow curve. How soft it is changes along the way.
+- **Names on Films:** as large as they can be on two lines, larger with a pack. A longer one takes the lines it needs, and the band grows with it. A film without a poster has a low, plain band.
+- **The curtain:** seventeen folds in the colours of the first films shown, in turn, each darkened by its own amount. It is drawn up while searching.
 - **Below the weave:** Tonight, Watchlist and Watched sit on a ribbon in the colour of the outermost one above. Without a pack each of them has a ribbon of its own, which comes in under the title, runs past the pillars and ends at its bead. When one ends, the next moves over into its place. If a film has only two of them, the third ribbon fades away.
 - **Wear:** everything drawn is worn like old print, all equally, and the wear lies still. So are the ribbons and beads on controls: the main buttons, the bar at the bottom and the way back. Text, icons, posters and paper are never worn.
 - **Under the name:** who, when and how long take one line, set smaller when the names are long.

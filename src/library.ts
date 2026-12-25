@@ -278,65 +278,44 @@ export function evening(library: Library, packs: Packs, details: Details, passed
 /** Names or words in a sentence: "A and B", or "A, B, and C". */
 export const listed = (words: string[]) => new Intl.ListFormat('en-US').format(words);
 
-export interface Shelf { name: string; films: Film[] }
-
-/** Splits a sorted list under headings, keeping its order. */
-function shelve(films: Film[], name: (film: Film) => string): Shelf[] {
-  const shelves: Shelf[] = [];
-  for (const film of films) {
-    const heading = name(film);
-    if (shelves.at(-1)?.name !== heading) shelves.push({ name: heading, films: [] });
-    shelves.at(-1)!.films.push(film);
-  }
-  return shelves;
-}
-
 const byTitle = (a: Film, b: Film) => a.title.localeCompare(b.title, 'en');
-export const WATCHLIST_SORTS = ['Packs first', 'Newest added', 'Oldest added', 'Release year', 'Title'];
+/** Before anyone chooses, each film leads to the next; see order.ts. */
+export const LEADS = 'One leads to the next';
+export const WATCHLIST_SORTS = [LEADS, 'Packs first', 'Newest added', 'Oldest added', 'Release year', 'Title'];
 export const WATCHED_SORTS = ['Latest', 'Oldest', 'Highest rated', 'Lowest rated'];
 
-export function sortWatchlist(library: Library, packs: Packs, sort: string): Shelf[] {
+export function sortWatchlist(library: Library, packs: Packs, sort: string): Film[] {
   const films = watchlist(library, packs);
-  if (sort === 'Title') return shelve([...films].sort(byTitle), () => 'By title');
-  if (sort === 'Release year') return shelve([...films].sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || byTitle(a, b)), (f) => (f.year ? `${Math.floor(f.year / 10) * 10}s` : 'No year'));
+  if (sort === 'Title') return films.sort(byTitle);
+  if (sort === 'Release year') return films.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || byTitle(a, b));
   if (sort === 'Newest added' || sort === 'Oldest added') {
     const added = new Map(library.watchlist.map((w) => [w.filmId, w.added]));
     const listed = films.filter((f) => added.has(f.id)).sort((a, b) => added.get(b.id)!.localeCompare(added.get(a.id)!));
     if (sort === 'Oldest added') listed.reverse();
-    return [...shelve(listed, () => sort), ...shelve(films.filter((f) => !added.has(f.id)), () => 'With a pack, not on your list')];
+    return [...listed, ...films.filter((f) => !added.has(f.id))];
   }
-  return shelve(films, (f) => (packs.has(f.id) ? 'With a pack' : 'Everything else'));
+  return films;
 }
 
-export function sortWatched(library: Library, sort: string, month: (date: string) => string): Shelf[] {
+export interface Seen { film: Film; date: string | null; rating: number | null }
+export function sortWatched(library: Library, sort: string): Seen[] {
   const seen = watchedLatest(library);
-  const info = new Map(seen.map((s) => [s.film.id, s]));
-  const films = seen.map((s) => s.film);
   if (sort.endsWith('rated')) {
-    const rating = (f: Film) => info.get(f.id)!.rating;
-    const rated = films.filter((f) => rating(f) !== null).sort((a, b) => (sort === 'Highest rated' ? 1 : -1) * (rating(b)! - rating(a)!));
-    return [...shelve(rated, (f) => `${rating(f)}/5`), ...shelve(films.filter((f) => rating(f) === null), () => 'Not rated')];
+    const rated = seen.filter((s) => s.rating !== null).sort((a, b) => (sort === 'Highest rated' ? 1 : -1) * (b.rating! - a.rating!));
+    return [...rated, ...seen.filter((s) => s.rating === null)];
   }
-  const dated = films.filter((f) => info.get(f.id)!.date);
+  const dated = seen.filter((s) => s.date);
   if (sort === 'Oldest') dated.reverse();
-  return [...shelve(dated, (f) => month(info.get(f.id)!.date!)), ...shelve(films.filter((f) => !info.get(f.id)!.date), () => 'No date')];
+  return [...dated, ...seen.filter((s) => !s.date)];
 }
 
 /** Each watched film once, by its latest viewing, with undated films last. */
-export function watchedLatest(library: Library): { film: Film; date: string | null; rating: number | null }[] {
+export function watchedLatest(library: Library): Seen[] {
   const latest = new Map<string, string>();
   for (const { filmId, date } of library.viewings) if (date && date > (latest.get(filmId) ?? '')) latest.set(filmId, date);
   return library.films.filter((f) => isWatched(library, f))
     .map((film) => ({ film, date: [latest.get(film.id), film.markedWatched].filter(Boolean).sort().at(-1) ?? null, rating: ratingOf(library, film) }))
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.film.title.localeCompare(b.film.title, 'en'));
-}
-
-export function search(library: Library, text: string): Film[] {
-  const wanted = plain(text);
-  if (!wanted) return [];
-  return library.films
-    .filter((f) => plain(f.title).includes(wanted))
-    .sort((a, b) => a.title.localeCompare(b.title, 'en') || (a.year ?? 0) - (b.year ?? 0));
 }
 
 /** Films only a pack knows about join the library, and each pack is keyed by its film. */

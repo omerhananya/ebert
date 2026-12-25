@@ -1,0 +1,20 @@
+<!-- @dsCard group="Pages" height=760 width=390 subtitle="Films under a curtain, each running into the next" -->
+<link rel="stylesheet" href="../app.css">
+<style>.library{--top:0px;position:relative;width:390px}.shown canvas{position:absolute;inset:0}</style>
+<main class="library"><header class="stays"><canvas class="curtain" id="curtain"></canvas><h1>Films</h1><div class="two"><button aria-pressed="true">Watchlist</button><button aria-pressed="false">Watched</button><button class="find">Find</button></div></header>
+<div class="bands" id="bands" style="height:600px"></div></main>
+<script>
+const E = Ebert, films = [['A film with a pack', '2007, pack ready', 46, 330, ['#b9793a', '#e2b04c', '#7c3b22']], ['The next one', '2015, also with someone in both', 36, 270, ['#5f93a8', '#d9c58a', '#8a4a3a']]];
+E.play(document.getElementById('curtain'), (g, w, h, t) => E.drawCurtain(g, w, h, t, E.foldsOf(films.map((f) => f[4])), 0));
+let down = 0;
+for (const [name, note, size, tall, colours] of films) {
+  const at = down, band = document.createElement('div');
+  band.className = 'band'; band.style.cssText = `top:${at - E.BEGINS}px;height:${tall + E.BEGINS}px`;
+  band.innerHTML = `<span class="shown"><canvas></canvas><span class="dims" style="background:linear-gradient(to top,#0d090a 27px,#0d090ae0 80px,#0d090a78 130px,transparent 210px)"></span></span><canvas class="seam"></canvas><span class="band-name" style="--size:${size}">${name}<span class="caption">${note}</span></span>`;
+  document.getElementById('bands').append(band);
+  const [poster, seam] = band.querySelectorAll('canvas');
+  E.play(poster, (g, w, h) => { g.fillStyle = colours[1]; g.fillRect(0, 0, w, h); g.fillStyle = colours[0]; g.beginPath(); g.arc(250, 120, 64, 0, 7); g.fill(); g.fillStyle = colours[2]; g.beginPath(); g.moveTo(0, 190); g.quadraticCurveTo(150, 90, w, 210); g.lineTo(w, h); g.lineTo(0, h); g.fill(); });
+  E.play(seam, (g, w, h, t) => { E.drawSoften(g, w); E.drawSeam(g, w, h, t, at); });
+  down += tall;
+}
+</script>

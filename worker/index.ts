@@ -43,7 +43,7 @@ const HOUR = 3600;
 const POSTER_KEPT = 90 * 24 * HOUR;
 
 /** Raise this when an answer gains or loses a part, and every saved answer is asked for again. */
-const SHAPE = '7';
+const SHAPE = '8';
 
 async function films(request: Request, env: Env, context: Context, cache: Pick<Cache, 'match' | 'put'>, get: typeof fetch): Promise<Response> {
   if (request.method !== 'GET') return refuse(405, 'Only GET works here.');
@@ -70,7 +70,7 @@ async function films(request: Request, env: Env, context: Context, cache: Pick<C
       // The phone reads the date to know when its own copy is too old.
       response = new Response(image.body, { headers: { ...headers, 'content-type': image.headers.get('content-type')!, 'cache-control': `public, max-age=${POSTER_KEPT}`, date: new Date().toUTCString(), 'access-control-expose-headers': 'date' } });
     } else {
-      const answer = people ? { person: await person(Number(id), env.TMDB_KEY, get) } : text ? { films: await search(text, env.TMDB_KEY, get) } : { film: await details({ title, year: Number(year) || null, tmdbId: Number(id) || null }, env.TMDB_KEY, get) };
+      const answer = people ? { person: await person(Number(id), env.TMDB_KEY, get) } : text ? await search(text, env.TMDB_KEY, get) : { film: await details({ title, year: Number(year) || null, tmdbId: Number(id) || null }, env.TMDB_KEY, get) };
       response = Response.json(answer, { headers: { ...headers, 'cache-control': `public, max-age=${24 * HOUR}` } });
     }
   } catch (error) {

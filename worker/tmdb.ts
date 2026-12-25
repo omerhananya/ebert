@@ -1,7 +1,7 @@
 // Asks TMDB with the owner's key, which never leaves the Worker.
 import { plain, type FilmRef } from '../src/library.ts';
 import { JOBS, type Credit, type Person, type Work } from '../src/people.ts';
-import type { Found, Meta } from '../src/tmdb.ts';
+import type { Found, Meta, Someone } from '../src/tmdb.ts';
 
 type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null; vote_count?: number };
 
@@ -36,8 +36,15 @@ async function ask(path: string, key: string, get: typeof fetch, query: Record<s
   return response.json();
 }
 
-export const search = async (text: string, key: string, get: typeof fetch): Promise<Found[]> =>
-  toFound((await ask('search/movie', key, get, { query: text }))?.results ?? []);
+export async function search(text: string, key: string, get: typeof fetch): Promise<{ films: Found[]; people: Someone[] }> {
+  const [films, people] = await Promise.all([ask('search/movie', key, get, { query: text }), ask('search/person', key, get, { query: text })]);
+  return {
+    films: toFound(films?.results ?? []),
+    // Only people TMDB knows for a film, which leaves out namesakes and people from television.
+    people: (people?.results ?? []).map((p: any): Someone => ({ id: p.id, name: p.name, known: (p.known_for ?? []).filter((f: any) => f.media_type === 'movie' && f.title).map((f: any) => f.title).slice(0, 2) }))
+      .filter((p: Someone) => p.known.length).slice(0, 3),
+  };
+}
 
 /** The film's own page on Rotten Tomatoes, from Wikidata, since TMDB does not know it. Without an answer the app opens a search. */
 async function tomatoes(id: unknown, get: typeof fetch): Promise<string | null> {
@@ -54,7 +61,7 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
   const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images', include_image_language: 'null' });
   if (!movie) return null;
   const crew = (movie.credits?.crew ?? []).filter((c: any) => Object.hasOwn(JOBS, c.job));
-  const cast = (movie.credits?.cast ?? []).slice(0, 3); // TMDB lists them in billing order
+  const [cast, billed] = [[0, 3], [3, 12]].map(([from, to]) => (movie.credits?.cast ?? []).slice(from, to)); // TMDB lists them in billing order
   return {
     tmdbId: id,
     poster: movie.poster_path ?? null,
@@ -63,6 +70,7 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
     genres: (movie.genres ?? []).map((g: any) => g.name),
     crew: crew.map((c: any) => ({ name: c.name, job: c.job })),
     cast: cast.map((c: any) => c.name),
+    billed: billed.map((c: any) => c.name),
     ids: Object.fromEntries([...crew, ...cast].filter((c: any) => c.id).map((c: any) => [c.name, c.id])),
     imdb: /^tt\d+$/.test(movie.external_ids?.imdb_id) ? movie.external_ids.imdb_id : null,
     tomatoes: await tomatoes(movie.external_ids?.wikidata_id, get),

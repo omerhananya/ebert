@@ -153,9 +153,11 @@ Every name in a credit leads to that person's page: who they are on this film, a
 
 ## Posters
 
-- A poster is never boxed, tilted or covered. Only its own fade lies over it.
+- A poster is never boxed, tilted or covered. Only its own fade lies over it. On the Films page a band shows part of it, and the rule there decides which part.
 - A dark poster fades into the page. A pale one sinks through a colour that is already in it: the film's own where the paper has that hue, and otherwise a deeper shade of the paper. Never dye a poster with a colour it does not have there.
-- The film's own poster stays unless something is wrong with it: lettering where the page puts its own name, almost nothing to see there, or nearly all white. Then one without lettering takes its place. The rule is in `docs/RULES.md`. There is no choosing in the app.
+- **Which poster:** the film's own picture, in the copy without its title when there is one, because the page sets the name itself. Another picture only when its own has a fault (lettering where the page puts the name, almost nothing to see there, or nearly all white) and no good clean copy. The rule is in `docs/RULES.md`.
+- **Its colours** always come from the film's own poster, title and all, even when the clean copy is shown: Drive keeps the pink of its lettering. Only when another picture takes its place do they come from that picture. Board 110, version C.
+- **Nothing by hand:** no list of chosen or placed posters, and no choosing in the app. When one looks wrong, the rule is what gets better.
 - A poster never comes up alone. From page to page it flies to its new place, and its fade and the film's name come up over it on the way, so no part of the page is ever left empty.
 
 ## Motion
@@ -189,6 +191,28 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - They stay on the phone, unless they save the Notebook as text themselves. A review goes to Letterboxd only when they copy it and paste it there themselves.
 - Never count them, rate them or ask for more.
 
+## The Films page
+
+Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Bands in the components, and the exact rules are in `docs/RULES.md`.
+
+- **Under a curtain.** Its folds take the colours of the films on the page, and it is drawn up while the reader searches. The name of the page and the row under it stay at the top.
+- **Every film is a band as wide as the screen.** There are no lines and no hard edges between them: each poster runs softly into the next along a slow curve.
+- **The poster is the art, so the poster decides.** It is the same poster as everywhere else in the app, by the rules under Posters. They are shown with real posters on board 109.
+  - **Where it starts:** at the top of the poster, just under its lettering, or where there is only background. Never through a head or a word.
+  - **How tall it is:** until nothing that stands out in the picture is lost below the cut, or until its lettering begins, with room below for the name. It never stops in the middle of something. In the same way, only plain background may be left out above.
+  - **A title that cannot be found** on a film's own poster is taken to be there all the same, low down, and the band stays above it.
+  - **Its own lettering** is left out where it can be. Where it cannot, it is shown whole, and the picture has faded before any that lies under our name.
+  - **A printed frame** or strip at the sides is trimmed away.
+- **The order before anyone sorts:** each film leads to the next through someone who worked on both. Chosen from board 107.
+  - A small line under the name says who, in plain words: "2015, also with Josh Brolin".
+  - It opens on the newest film with a pack. Nobody links two films in a row, so no one person fills the list.
+  - Colour decides between equal links, and picks the next film when nobody is shared. Then no line is written.
+  - The order changes only when the list does. Every other order stays a tap away, and Watched opens on the latest.
+- **A long name** gets smaller, then more lines, and the band grows with it. It is never cut short.
+- **A film without a poster** gets a low, plain band with its name.
+- **Finding a film:** by its title, its director, or an actor, even with a letter wrong. A person lies on a ribbon above the films, and touching one brings all of their films. Each film says why it is there: "With Ryan Gosling".
+- **Until a poster is known,** its band is plain grey, like everything that is not known yet. What the reader is looking at never moves when others are filled in.
+
 ## Behaves like an app
 
 - A long press does nothing, except in a text field. No selected words, no link menus.
@@ -212,9 +236,7 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-Each was chosen on 25 December 2026 from a board of "Ebert navigation" in Claude Design. When one is built, it moves to its own place above.
-
-Nothing at the moment.
+Nothing at the moment. When something is decided from a board of "Ebert navigation" in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 
 Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film.
 
