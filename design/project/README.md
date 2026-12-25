@@ -254,11 +254,10 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-**The whole Guide** (agreed on 25 December 2026). Six chapters are too few. It grows to about 42, in six parts, all from *Film Art*, 12th edition. Drawn on boards 163 to 170 of "Ebert guide".
+**The whole Guide** (agreed on 25 December 2026). Six chapters are too few. It grows to about 42, in six parts, all from *Film Art*, 12th edition. Drawn on boards 163 to 173 of "Ebert guide".
 
 - **The first page** (board 163) has the six parts, each with its picture, its name, and the names of its chapters under it. A part opens a page with its chapters. A ribbon for each part with every chapter on it (board 164) was turned down as crowded.
-- **Substance and style are in balance.** Boards 166 and 167 had too much happening, with style over substance. A chapter is there to be read, and its picture serves the idea. How that looks is being chosen from boards 168 to 170.
-
+- **Substance and style are in balance.** Boards 166 and 167 had too much happening, with style over substance. A chapter is there to be read, and its picture serves the idea. Boards 168 to 170 went too far the other way and were empty: a list of films must never be only text, it has their posters. Everything there is to see on a page explains something. How that looks is being chosen from boards 171 to 173.
 
 - **Telling:** Suspense, Cause and effect, Time, Openings and endings, Through their eyes, Narrators, Motifs.
 - **Looking:** Focus, Framing, Close-up, Light, Colour, Off screen, The moving camera, Long takes.
