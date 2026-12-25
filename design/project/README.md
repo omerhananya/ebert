@@ -7,20 +7,32 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - **Intuitive:** a control looks like what it does, and going back returns to the same place.
 - **Striking:** one large thing on each screen. Every film gets the full treatment, with or without a pack, before the film and after.
 
+## What it is not
+
+- Not a critic. It gathers what people said and shows where they agree and differ. The reader decides what matters.
+- Not a game. No streaks, scores, totals or praise.
+- Not a website. See Behaves like an app.
+- Not a showroom. No gloss, no 3D, no tilted cases, no boxes around things.
+
 ## Voice
 
 - The app says little, in sentence case and plain words: "No pack yet", "Watch it tonight".
 - A page has a one-word name: Story, Debate, Reading.
 - Three or more in a list take a comma before the "and". When a list of names needs a second line, it breaks before the "and", never inside the last name.
 - People do the talking. The text names those who made the film. Critics and scholars are "one critic" or "a scholar" there, and are credited underneath.
-- Never praise, nudge or count. No streaks, totals, exclamation marks or emoji.
+- A sentence about the film says the thing itself. It never opens with "One critic" when it can open with the film.
+- Never praise, nudge or count. No exclamation marks or emoji.
 
 ## Colour
 
 - Every screen sits on `ground`, the same for every film. Lines and space separate things, not boxes.
 - Write in `ink`, with `ink-soft` for sources and dates.
-- `accent` is for the main action, the chosen tab and the way onward. Text on it is always `on-accent`.
-- Inside a film, `accent`, `second` and `dim` take the three strongest colours of its poster. `src/art.ts` lightens them until they can be read on `ground`.
+- `accent` is for the main action, the way onward and what is chosen in a list.
+- `bar-colour` is for the bar at the bottom and nothing else. It is neutral, and the same for every film.
+- Inside a film, `accent`, `second` and `dim` take the three strongest colours of its poster. `src/art.ts` lightens them until they can be read on `ground`. Shades of grey are used only when the poster has no colour.
+- A theme's page is the one page with a ground of its own: a deep shade of that theme's colour.
+- The card being read in Anecdotes is `print` on `paper`, for every film. The cards behind it take the film's colours.
+- On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
 - `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme.
 
 ## Type
@@ -29,17 +41,34 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - Figtree is for the app: buttons, labels, dates and source details.
 - Nothing is smaller than `caption`. Text styles are in rem so that they follow the iPhone's text size setting.
 
-## How a page is built
+## How a film's page is built
 
-Every page inside a film is built the same way, so that a new one can be drawn from this list. Settle these before adding a page.
+The same for every film, with or without a pack, before it and after.
+
+1. The poster, running up behind the clock and fading into the page.
+2. The film's name, then one line: who, when and how long. Never two lines.
+3. The main action.
+4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
+5. The themes, each a band in its colour, where its ribbon ends.
+6. Debate, Anecdotes and Reading.
+7. Tonight, Watchlist and Watched, each a bead on a ribbon.
+8. The same film on other sites, as three marks.
+
+What a film does not have is left out. It is never shown as empty.
+
+## How a page inside it is built
+
+Every page inside a film is built the same way, so that a new one can be drawn from this list. Settle these before adding a page, and look at it in Claude Design before building it.
 
 - **A picture at the top.** It is as wide as the screen, runs up behind the clock, and is drawn from facts about this film. It moves slowly from the moment the page opens.
-- **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. Shapes that pass close to each other either clearly overlap or do not touch: no torn ends, ticks or stray pieces. Every letter must still be readable.
+- **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. A line is in front for its whole length or behind for its whole length, never both. Shapes that pass close to each other either clearly overlap or do not touch: no torn ends, ticks or stray pieces. Every letter must still be readable.
 - **One line under the name.** It says what this film's page is about. On Debate it is the question being answered.
 - **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture.
 - **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, a kind of reading named in the colour of its leaves.
 - **It ends where the text does.** No empty space to scroll into. At the end is the way on to the next page.
 - **Nothing else moves the reader.** One way back at the top left, and beside each other's pages along the ribbon at the bottom.
+
+Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, a book. A new page never borrows one.
 
 Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
 
@@ -50,22 +79,51 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. Controls are clean: the bar at the bottom, buttons and the way back.
 - A ribbon ends at something: a name, a bead or the next page. One that has nowhere to go fades out, and never stops short.
 
+## Posters
+
+- A poster is never boxed, tilted or covered. Only its own fade lies over it.
+- A dark poster fades into the page. A pale one sinks through a colour that is already in it: the film's own where the paper has that hue, and otherwise a deeper shade of the paper. Never dye a poster with a colour it does not have there.
+- The film's own poster stays unless something is wrong with it: lettering where the page puts its own name, almost nothing to see there, or nearly all white. Then one without lettering takes its place. The rule is in `docs/RULES.md`. There is no choosing in the app.
+- A poster never comes up alone. Its fade and the film's name arrive with it, and move with it from page to page.
+
 ## Motion
 
-- Slow, smooth and within the same limits for every film. Never harsh, never a flash.
+- Slow, smooth and within the same limits for every film. Never harsh, never a flash. A picture sways or drifts, and nothing in it performs: no turning pages, nothing flying in.
+- Nothing else moves when one thing does. Choosing a film leaves the shelf alone.
 - A touch is answered at once by something small, and the large change follows calmly. Touching quickly never makes a screen flicker.
 - The Animations switch stops everything. Pictures stay, and ease to a stop. Watch mode never moves.
 
 ## Space and shape
 
 - Use `space-4` for the screen gutter.
+- Every edge at the side lines up: the words, the marks of other sites and the ends of lines.
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
 - Every target is at least 44px. The two tabs stay in place.
-- Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, and the tab that is not open.
+- Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, the way back, and the tab that is not open.
+- No name is cut short to fit a small place. Set it smaller, or leave it out.
 - The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The open tab's name is in `ink`. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
-- A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view. A dark poster fades into the page; a pale one sinks through a colour that is already in it: the film's own where the paper has that hue, and otherwise a deeper shade of the paper. Never dye a poster with a colour it does not have there.
+- A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
 - Words slide under the top bar at a clean edge. They are never faded or fogged. On a film's page the ribbons run on over that edge, behind the way back, to the top of the screen.
-- A poster never comes up alone. Its fade and the film's name arrive with it, and move with it from page to page.
-- Nothing covers a poster but the end of its own fade. Tonight and every film's page show it across the top, with the text below.
 - On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen.
+
+## Behaves like an app
+
+- A long press does nothing, except in a text field. No selected words, no link menus.
+- The page only scrolls. No pinch, no double-tap zoom, no stretching past an edge, no scroll bar.
+- Swiping back goes up one level. Swiping forward does nothing.
+- A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
+- Tapping the open tab goes to its top and leaves a search.
+- Everything already seen works without a connection, and nothing waits on the network to appear.
+
+## Before a page is done
+
+Look at it, not only at its code.
+
+- At 393, 375 and 320 pixels wide, in Safari's engine and in Chrome.
+- With a film that has a pack and one that has none, with a dark poster, a pale one and none.
+- Before the film and after it.
+- With animations off, and scrolled to the very end.
+- For a while: letters stay readable at every moment, no line is torn, and it keeps up on a slow phone.
+
+The previews under Components are drawn by the app's own code and styles, so they show what the app does now.

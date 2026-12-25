@@ -49,7 +49,6 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 .tabs { --accent: var(--bar-colour); z-index: 5; padding-bottom: var(--base); }
 .tabs a { min-height: var(--bar); }
-.tabs a[aria-current] { color: var(--ink); }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
 .rail { position: relative; display: flex; justify-content: center; width: 100%; max-width: 560px; }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar) / 2 - 3px); height: 6px; background: var(--accent); }
@@ -147,8 +146,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .sites { display: flex; gap: 14px; margin: 10px 0 0 -8.5px; } /* the marks start where the letters above them do */
 .sites a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--ink-soft); }
 .sites svg { width: 28px; height: 28px; }
-.cells { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-4); }
-.cells a { display: flex; align-items: center; min-height: 60px; border-top: 1px solid var(--line); }
 
 /* A pillar or a theme. The picture, the name and the line under it scroll with the page until the name is just under the way back, and stay there; see Unfolding. */
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 0 var(--space-4); }
@@ -193,7 +190,6 @@ canvas { display: block; width: 100%; height: 100%; }
 /* Stories */
 .stack-of { position: relative; display: grid; margin: 8px 14px 14px; touch-action: pan-y; cursor: pointer; }
 .stack-of::before, .stack-of::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-poster); }
-.stack-of { --paper: #f4f0e8; --print: #1f1c1a; }
 .stack-of::before { background: var(--second); transform: rotate(3.5deg); }
 .stack-of::after { background: var(--accent); transform: rotate(-2.5deg); }
 /* Every card shares one place and one height, which leaves the page nothing to scroll. A long story is set smaller to fit; see Stories. */

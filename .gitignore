@@ -1,6 +1,8 @@
 node_modules/
 dist/
 src/tokens.css
+design/project/components/app.css
+design/project/components/bundle.js
 public/packs/
 .DS_Store
 *.zip

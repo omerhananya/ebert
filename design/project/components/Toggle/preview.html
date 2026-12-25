@@ -1,0 +1,8 @@
+<!-- @dsCard group="Controls" height=240 width=390 subtitle="What is true of this film for him" -->
+<link rel="stylesheet" href="../app.css">
+<main style="padding:0 20px"><section class="own-beads"><canvas class="own-ribbons"></canvas><button class="own-bead" aria-pressed="true"><span class="big">Tonight</span></button><button class="own-bead" aria-pressed="false"><span class="big">Watchlist</span></button><button class="own-bead" aria-pressed="false"><span class="big">Watched</span></button></section></main>
+<script>
+const all = [...document.querySelectorAll('.own-bead')], full = [1, 0, 0];
+all.forEach((b) => { b.onclick = () => b.setAttribute('aria-pressed', String(b.ariaPressed !== 'true')); });
+Ebert.play(document.querySelector('canvas'), (g, w, h, t) => Ebert.drawOwn(g, w, h, t, [Ebert.PLAIN.colours[0]], all.map((b, i) => { full[i] += ((b.ariaPressed === 'true' ? 1 : 0) - full[i]) * 0.16; return { y: b.offsetTop + b.offsetHeight / 2 + 26, full: full[i] }; })));
+</script>
