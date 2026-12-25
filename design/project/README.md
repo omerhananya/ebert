@@ -255,8 +255,9 @@ The app and this design system change together, in the same pull request.
 
 **The Guide in lines** (decided on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide"). It takes the place of the light paper pages described above, which were too far from the rest of the app.
 
-- It is dark like every other page, and drawn in lines, with one of them in front of the name. What the books say lies on waves, like the voices in Debate. Paper is only for the card of a term.
-- **Its colours are a film's:** the one the reader came from, or else the one of theirs that shows the idea best.
+- It is dark like every other page. What the books say lies on waves, like the voices in Debate. Paper is only for the card of a term.
+- **Its people stay,** wherever an idea is about people. Each scene also has a line of its own, such as a fuse, a string of lights, or a stave, and that line is what crosses the name.
+- **Its colours are its own,** on the dark ground: orange `#e1985b`, sand `#d5bc9f`, and blue `#3c80b6`. A film's page keeps its own colours, and so does the way back to it.
 - **The way in:** a term on a film's page brings up its card, and the card leads on to the chapter. **The way back:** the film's poster beside the arrow.
 - **Every chapter has a picture of its own.** None of them may look like that of a pillar, a theme, a person, or another page.
 - **No chapter has the name of a pillar.** A chapter takes the more exact technical word: Score, not Sound.
