@@ -65,12 +65,12 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 - **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. A line is in front for its whole length or behind for its whole length, never both. Shapes that pass close to each other either clearly overlap or do not touch: no torn ends, ticks or stray pieces. Every letter must still be readable.
 - **A name of several words** is set in two lines at most, as large as the longer line allows. It grows upward from its foot, so it is never cut and never pushes the line under it.
 - **One line under the name.** It says what this film's page is about. On Debate it is the question being answered.
-- **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture.
+- **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture. On a person's page it only fills the place their photo had.
 - **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, a bead beside each piece to read in the colour of its leaves.
 - **It ends where the text does.** No empty space to scroll into. At the end is the way on to the next page.
 - **Nothing else moves the reader.** One way back at the top left, and beside each other's pages along the ribbon at the bottom.
 
-Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, a book, written lines. A new page never borrows one.
+Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, a book, written lines. A new page never borrows one, except a person's, which takes its pillar's.
 
 Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
 
@@ -85,7 +85,7 @@ Everything drawn is one of two kinds.
 - **Paper** holds one thing at a time, to read or to write: an anecdote, a note.
 - **Posters in a row** are films to choose from. They stand still.
 
-**A picture** belongs to one kind of page and is found nowhere else: folds for Story, rings for Acting, a set, frames, waves of sound, voices, a book. A picture says what the page is about, and a motif says what you can do or whose words these are.
+**A picture** belongs to one subject: folds for Story, rings for Acting, a set, frames, waves of sound, voices, a book. The page of someone who made films uses the picture of the pillar they work in. A picture says what the page is about, and a motif says what you can do or whose words these are.
 
 How they go together:
 
@@ -95,6 +95,30 @@ How they go together:
 - A new page first looks for a motif that already says it. A new picture is drawn only for a new kind of subject.
 - The same wear lies on both, at the same strength. That is what makes them one hand, whether the shape is new or known.
 - If a motif makes a page busy, it goes. Tonight has none but its posters.
+- Pages that belong together are joined by what they share: the same picture, the same colour, the same bead. Never by a line that runs or drips down the page from one thing to the next. A ribbon in a list is short and lies across its own row.
+
+## People
+
+Decided on 25 December 2026. Not built yet: boards 82 to 88 of "Ebert navigation" in Claude Design show it.
+
+- **The work chooses the picture.** It is the one their pillar has, so going from Sound to its composer stays among waves. An editor belongs to no pillar and has a picture of their own.
+
+| Who | Picture |
+|---|---|
+| Actor | Acting's rings, around the face |
+| Cinematographer | Camera's frames, with the person in the largest |
+| Composer | Sound's waves, behind and in front |
+| Writer | Story's folds, wound around the person |
+| Production designer | Staging's set, with the person behind it |
+| Editor | Strips of cut film |
+| Director | Arches, one inside another. Broken into words when they also wrote the film |
+
+- **The films bring the colour.** Each part of the picture has the colour of one of their films, from its poster.
+- **The person is soft grey.** A photo is printed on `bar-colour`, the same wherever the reader came from. It never takes a film's colour, because one person has many films. Only its tone and its outline change, never the face.
+- **The photo is part of the picture.** It is cut to the picture's own shapes: a ring, an arch, the steps of a set, the slant of a cut. It never lies on top as a plain box or circle that the picture knows nothing of.
+- **Scrolling gives the photo back to the picture.** By the time the name has stopped at the top, only the picture is above it. The photo leaves the way the picture runs: rings and arches close inwards, waves and folds take it from below along their curve, frames one at a time, strips from both sides, and a set is raised in front of it. It is soft and slow, follows the finger with a slight glide, never passes through black, and comes back the same way. What is already drawn stays where it is.
+- **Beside each film is a ribbon that ends in a bead,** in that film's colour. Full means seen. A thin ribbon and an open bead mean not yet.
+- Without a photo, the picture is whole from the start.
 
 ## Pictures
 
@@ -158,6 +182,18 @@ The app and this design system change together, in the same pull request.
 - A new part, page or picture gets its preview here. Every picture the app draws has to be in one, which a test checks.
 - What a page changes about these principles is written here. A rule the app no longer follows is corrected or removed.
 - The copy in Claude Design is brought up to date from this folder each time.
+- **A decision is written here as soon as it is final,** before it is built, with the date and the board that shows it. Until it is built it says so. What was turned down is written too when it would be easy to try again.
+
+## Decided, not built yet
+
+Each was chosen on 25 December 2026 from a board of "Ebert navigation" in Claude Design. When one is built, it moves to its own place above.
+
+- **People:** see above. Boards 82 to 88.
+- **Lineage, board 54:** the films before and after this one. One line for each film, in its poster's colour, with this film's line in front. The ribbon to a film's bead is full when it has been seen.
+- **A term, boards 62 and 75:** explained on a paper card. The cards behind it and the line under the word have the film's own colours.
+- **A double feature, board 64:** two posters that flow into each other, with when each starts and ends.
+
+Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film.
 
 ## Before a page is done
 
