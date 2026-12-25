@@ -9,6 +9,10 @@ export const moving = () => state.motion ?? !calm.matches;
 const seen = new Set<() => void>();
 let clock = 20, speed = moving() ? 1 : 0, last = 0, next = 0;
 
+/** The time on that clock. Set back to where it was, the pictures go on from there. */
+export const timeNow = () => clock;
+export const setTime = (t: number) => { clock = t; };
+
 function step(now: number) {
   const passed = Math.min(0.05, (now - last) / 1000), goal = moving() ? 1 : 0;
   last = now;

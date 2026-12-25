@@ -101,8 +101,9 @@ How they go together:
 
 The films before and after a film. Chosen on 25 December 2026 from board 54.
 
-- **One line for each film,** in its poster's colour, oldest from the left. They come in from all over, pass the name together and leave as one. This film's line is the only one in front of the name. It crosses the foot of the L, where there is room, so every letter stays whole.
+- **One line for each film,** in its poster's colour, oldest from the left. They come in from all over, pass the name together and leave as one. This film's line is the only one in front of the name, about twice as wide as the others and in full colour. The others are darker and stand back. It crosses the foot of the L, where there is room, so every letter stays whole.
 - **The list is the one a person's page has:** a poster, a name, and a short ribbon to a bead that is full once the film has been seen. The board had one long ribbon down the page. That was turned down later for every page, so it is not here.
+- **This film stands out in the list too:** a band in its own deep colour from side to side, like the themes on a film's page, with a larger poster and name.
 - **The names lead on.** The director and the crew in the headings open their own pages.
 - **Lines come in once.** Until it is known how many films there are, none are drawn, so that no line has to jump aside.
 
@@ -135,7 +136,8 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - **The photo is part of the picture.** It is cut to the picture's own shapes: a ring, an arch, the steps of a set, the slant of a cut. It never lies on top as a plain box or circle that the picture knows nothing of.
 - **Scrolling gives the photo back to the picture.** By the time the name has stopped at the top, only the picture is above it. The photo leaves the way the picture runs: rings and arches close inwards, waves and folds take it from below along their curve, frames one at a time, strips from both sides, and a set is raised in front of it. It is soft and slow, follows the finger with a slight glide, never passes through black, and comes back the same way. What is already drawn stays where it is.
 - **Beside each film is a ribbon that ends in a bead,** in that film's colour. Full means seen. A thin ribbon and an open bead mean not yet.
-- Without a photo, the picture is whole from the start.
+- Without a photo, the picture is whole from the start. A photo that is still coming has its place kept, and never fades in.
+- **Grey means not known yet.** A film whose poster has not been read is grey, never in some other film's colours or the app's own.
 
 ## Pictures
 
@@ -167,10 +169,10 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - Every target is at least 44px. The three tabs, Tonight, Films and Notebook, stay in place.
 - Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, the way back, and the tabs that are not open.
 - No name is cut short to fit a small place. Set it smaller, or leave it out.
-- The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The open tab's name is in `ink`. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one.
+- The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The open tab's name is in `ink`. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one. Under a sliding finger the name opens and closes without steps, and the page follows when the finger rests or lifts.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
-- Words slide under the top bar at a clean edge. They are never faded or fogged. On a film's page the ribbons run on over that edge, behind the way back, to the top of the screen.
+- **Nothing lies behind the film's name at the top of its page.** Only words go: they fade out over a short way just under it, and are never blurred. What is drawn or coloured, the poster, the ribbons and the bands of the themes, runs on behind the name to the top of the screen. On pages of plain words the same short fade is used.
 - On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen.
 
 ## Their own words
@@ -188,6 +190,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - A long press does nothing, except in a text field. No selected words, no link menus.
 - The page only scrolls. No pinch, no double-tap zoom, no stretching past an edge, no scroll bar.
 - Swiping back goes up one level. Swiping forward does nothing.
+- The swipe back is the app's own. The page goes with the finger, and the one it came from is already there under it, a little darker and moving more slowly. No picture jumps when it lands.
 - A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
 - Tapping the open tab goes to its top and leaves a search.
 - Everything already seen works without a connection, and nothing waits on the network to appear.

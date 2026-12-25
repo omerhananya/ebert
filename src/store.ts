@@ -183,7 +183,10 @@ async function work() {
       const { others = [], ...meta } = found;
       // The poster is settled before it is shown, so it never changes in front of him. If it cannot be read now, that is tried again another day.
       if (meta.poster) await choosePoster(meta.poster, others).then((poster) => { meta.poster = poster; }, () => { meta.shape = undefined; });
+      // Its colours are read before it is shown, so the two arrive together.
+      const look = meta.poster ? await readLook(meta.poster).catch(() => null) : null;
       state.meta = { ...state.meta, [film.id]: { ...meta, at: new Date().toISOString() } };
+      if (look) { state.looks = { ...state.looks, [film.id]: look }; readAt.set(film.id, performance.now()); void keep({ looks: state.looks }); }
       changed();
       await keep({ meta: state.meta });
       const { id } = film;
@@ -196,6 +199,23 @@ async function work() {
 
 /** Reads a film's poster once for its colours and shapes, and again only if the poster changes. */
 const reading = new Set<string>();
+/** When a film's colours were read, for those read since the app was opened. */
+export const readAt = new Map<string, number>();
+const toRead: Film[] = [];
+let quiet = false;
+/** The colours of films that are only on a list, read one after another with a rest between, so that their pages open with them. */
+export function wantLooks(film: Film) {
+  toRead.push(film);
+  if (quiet) return;
+  quiet = true;
+  const next = async () => {
+    const one = toRead.shift();
+    if (!one) { quiet = false; return; }
+    const poster = state.meta[one.id]?.poster;
+    if (poster && state.looks[one.id]?.poster !== poster) { await wantLook(one); setTimeout(next, 120); } else void next();
+  };
+  setTimeout(next, 400);
+}
 export async function wantLook(film: Film): Promise<void> {
   const poster = state.meta[film.id]?.poster;
   if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].read === READ) || reading.has(poster)) return;
@@ -203,6 +223,7 @@ export async function wantLook(film: Film): Promise<void> {
   try {
     const look = await readLook(poster); // several are read at once, so the others are gathered only after it
     state.looks = { ...state.looks, [film.id]: look };
+    readAt.set(film.id, performance.now());
     changed();
     await keep({ looks: state.looks });
   } catch {

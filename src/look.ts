@@ -1,5 +1,5 @@
 import { fadeOf, hills, palette, READ, type Look } from './art.ts';
-import { hasLetters, isPoor, pickPoster } from './pick.ts';
+import { hasLetters, isPoor, isTwin, pickPoster } from './pick.ts';
 import { posterUrl } from './tmdb.ts';
 
 async function load(poster: string): Promise<HTMLImageElement> {
@@ -10,11 +10,15 @@ async function load(poster: string): Promise<HTMLImageElement> {
   return image;
 }
 
-/** The poster a film is shown with, by the rules in docs/RULES.md. Posters are looked at only as far as the first good one. */
-export const choosePoster = (own: string, others: string[]) => pickPoster(own, others, async (poster) => {
-  const image = await load(poster);
-  const copy = async (width: number, height: number) => {
-    const canvas = document.createElement('canvas');
+/** Lets the phone draw a frame if it wants to. A timer would wait four thousandths of a second each time, and there are many. */
+const breathe = () => new Promise<void>((done) => { const { port1, port2 } = new MessageChannel(); port1.onmessage = () => { port1.close(); done(); }; port2.postMessage(0); });
+
+/** The poster a film is shown with, by the rules in docs/RULES.md. The others are fetched only when something is wrong with its own. */
+export function choosePoster(own: string, others: string[]): Promise<string> {
+  const images = new Map<string, Promise<HTMLImageElement>>();
+  const copy = async (poster: string, width: number, height: number) => {
+    if (!images.has(poster)) images.set(poster, load(poster));
+    const image = await images.get(poster)!, canvas = document.createElement('canvas');
     canvas.width = width; canvas.height = height;
     const pen = canvas.getContext('2d', { willReadFrequently: true })!;
     pen.imageSmoothingQuality = 'high';
@@ -26,8 +30,10 @@ export const choosePoster = (own: string, others: string[]) => pickPoster(own, o
     }
     throw new Error('The poster could not be drawn.');
   };
-  return isPoor(await copy(60, 90)) || hasLetters(await copy(240, 360), () => new Promise((done) => setTimeout(done, 0)));
-});
+  return pickPoster(own, others, async (poster) =>
+    isPoor(await copy(poster, 60, 90)) || hasLetters(await copy(poster, 240, 360), breathe),
+  async (poster) => isTwin(await copy(own, 60, 90), await copy(poster, 60, 90)));
+}
 
 /** Reads a poster's colours and shapes from two small copies of it. */
 export async function readLook(poster: string): Promise<Look> {

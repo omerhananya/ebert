@@ -61,23 +61,25 @@ const ONE_LINE = 0.75; // how small a name may get, against a short one, to stay
 const GONE = 240; // how far the page moves while the photo leaves
 
 /** The photo, once it can be drawn. */
-function useFace(photo: string | null | undefined): HTMLImageElement | null {
+function useFace(photo: string | null | undefined): { face: HTMLImageElement | null; failed: boolean } {
   const [face, setFace] = useState<HTMLImageElement | null>(() => (photo && readyPhoto(photo)) || null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
+    setFailed(false);
     setFace((photo && readyPhoto(photo)) || null);
     if (!photo) return;
     let current = true;
     const show = (image: HTMLImageElement) => { if (current) setFace(image); };
     // The small copy is there first, and the sharp one takes its place. Without either the picture is simply whole.
     const small = readyPhoto(photo) ? Promise.resolve() : loadPhoto(photo, 342).then(show, () => {});
-    void small.then(() => (current ? loadPhoto(photo, 780).then(show) : undefined)).catch(() => {});
+    void small.then(() => (current ? loadPhoto(photo, 780).then(show) : undefined)).catch(() => { if (current) setFailed(true); });
     return () => { current = false; };
   }, [photo]);
-  return face;
+  return { face, failed };
 }
 
 export function PersonPage({ film, id, work }: { film: Film; id: number; work: Work }) {
-  const { meta, looks, people } = useStore();
+  const { meta, people } = useStore();
   const person = people[id], details = meta[film.id];
   const name = person?.name ?? Object.entries(details?.ids ?? {}).find(([, n]) => n === id)?.[0] ?? '';
   const [reached, setReached] = useState<boolean | null>(null);
@@ -89,13 +91,13 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
   const rows = useRows(films, onPhone);
 
   const here = rows.findIndex((r) => r.known === film), shown = around(rows, Math.max(0, here));
-  const colours = shown.length ? shown.map((r) => r.colour) : [looks[film.id]?.colours[0] ?? null];
-  const face = useFace(person?.photo), called = calledOn(details, name, work);
+  const colours = shown.length ? shown.map((r) => r.colour) : [null];
+  const { face, failed } = useFace(person?.photo), called = calledOn(details, name, work);
 
   return (
     <>
       <article class="person">
-        <Head name={name} called={called} work={work} colours={colours} face={face} wrote={called.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
+        <Head name={name} called={called} work={work} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={called.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
         {rows.length > 0 ? (
           <ol class="made">
             {rows.map((row) => <Made key={row.credit.tmdbId} {...row} />)}
@@ -146,7 +148,7 @@ export function Made({ credit, known, poster, colour, note, here, children }: { 
     go(filmPath(added!));
   };
   return (
-    <li style={{ '--own': colour ?? PRINT } as CSSProperties}>
+    <li class={here ? 'this' : undefined} style={{ '--own': colour ?? PRINT } as CSSProperties}>
       {here ? <div>{inside}</div> : known ? <a href={filmPath(known)}>{inside}</a> : <button onClick={open}>{inside}</button>}
       {children}
     </li>
@@ -163,7 +165,7 @@ export function tone(n: Tones, colours: (string | null)[], first: boolean, ease:
 export const easing = (passed: number, calm: boolean) => (from: number, to: number, pace: number) => (calm || Math.abs(to - from) < 0.0005 ? to : from + (to - from) * (1 - Math.exp(-passed / pace)));
 
 /** The picture, their name and what they are called. It goes up with the page and stays under the clock, and by then the photo has left. */
-function Head({ name, called, work, colours, face, wrote, idea }: { name: string; called: string; work: Work; colours: (string | null)[]; face: HTMLImageElement | null; wrote: boolean; idea: string }) {
+function Head({ name, called, work, colours, face, coming, wrote, idea }: { name: string; called: string; work: Work; colours: (string | null)[]; face: HTMLImageElement | null; coming: boolean; wrote: boolean; idea: string }) {
   const banner = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null);
   const [{ scale, up }, setPlace] = useState({ scale: 1, up: 0 });
   const [, redraw] = useState(0);
@@ -196,14 +198,13 @@ function Head({ name, called, work, colours, face, wrote, idea }: { name: string
     return () => removeEventListener('scroll', follow);
   }, []);
 
-  // What is shown now. It glides after the finger, and a photo or a colour that arrives late comes in softly.
-  const now = useRef({ t: -1, at: 0, there: 0, known: [] as number[], tones: [] as string[] });
+  // What is shown now. It glides after the finger, and a colour that arrives late comes in softly. A photo is simply there, and its place is kept for it.
+  const now = useRef({ t: -1, at: 0, known: [] as number[], tones: [] as string[] });
   const step = (t: number) => {
     const n = now.current, calm = !moving(), passed = n.t < 0 ? 0 : t - n.t;
     if (passed === 0 && !calm && n.t >= 0) return n;
     const ease = easing(passed, calm);
     n.at = n.t < 0 ? scrollY : ease(n.at, scrollY, 0.16);
-    n.there = ease(n.there, face ? 1 : 0, 0.22);
     tone(n, colours, n.t < 0, ease);
     n.t = t;
     return n;
@@ -211,7 +212,7 @@ function Head({ name, called, work, colours, face, wrote, idea }: { name: string
   const layer = (which: 'behind' | 'photo' | 'front') => (g: CanvasRenderingContext2D, w: number, _h: number, t: number) => {
     const n = step(t), left = Math.min(1, Math.max(0, n.at / (GONE * scale)));
     g.scale(w / PERSON.width, w / PERSON.width);
-    drawPerson(g, which, { work, wrote, face, up: up / scale, colours: n.tones.slice(0, colours.length), gone: face ? 1 - (1 - left) * n.there : 1 }, t);
+    drawPerson(g, which, { work, wrote, face, up: up / scale, colours: n.tones.slice(0, colours.length), gone: face || coming ? left : 1 }, t);
   };
   const deep = PERSON.foot * scale;
   return (

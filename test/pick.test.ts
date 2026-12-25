@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hasLetters, isPoor, pickPoster, type Pixels } from '../src/pick.ts';
+import { hasLetters, isPoor, isTwin, pickPoster, type Pixels } from '../src/pick.ts';
 
 const paint = (width: number, height: number, tone: (x: number, y: number) => number): Pixels => {
   const data = new Uint8ClampedArray(width * height * 4);
@@ -30,4 +30,13 @@ test('posters: one that works stays, a poor one gives way to the first good one,
   assert.equal(await pickPoster('/own', [], wrong('/own')), '/own');
   assert.equal(await pickPoster('/own', ['/a', '/rrMsbSukzMhe9ik5oLGO9gvaaVB.jpg'], wrong()), '/rrMsbSukzMhe9ik5oLGO9gvaaVB.jpg');
   await assert.rejects(pickPoster('/gone', ['/a'], wrong()));
+});
+
+test('posters: the same picture without its fault comes first', async () => {
+  const scene = (x: number, y: number) => (x * y) % 200;
+  assert.equal(isTwin(paint(60, 90, scene), paint(60, 90, (x, y) => (y > 10 && y < 16 && x > 20 && x < 40 ? 250 : scene(x, y)))), true);
+  assert.equal(isTwin(paint(60, 90, scene), paint(60, 90, busy)), false);
+  const all = Array.from({ length: 12 }, (_, i) => `/${i}`), wrong = async (p: string) => p === '/own';
+  assert.equal(await pickPoster('/own', all, wrong, async (p) => p === '/11'), '/11');
+  assert.equal(await pickPoster('/own', all, async (p) => p === '/own' || p === '/11', async (p) => p === '/11'), '/0');
 });
