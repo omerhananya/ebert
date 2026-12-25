@@ -110,7 +110,7 @@ Decided on 25 December 2026. Not built yet: boards 82 to 88 of "Ebert navigation
 | Composer | Sound's waves, behind and in front |
 | Writer | Story's folds, wound around the person |
 | Production designer | Staging's set, with the person behind it |
-| Editor | Strips of cut film |
+| Editor | Strips of cut film, with the photo as one slanted piece among them. No cut lines cross the face |
 | Director | Arches, one inside another. Broken into words when they also wrote the film |
 
 - **The films bring the colour.** Each part of the picture has the colour of one of their films, from its poster.
