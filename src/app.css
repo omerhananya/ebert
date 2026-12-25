@@ -271,7 +271,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .card::before, .card::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--radius-poster); }
 .card::before { background: var(--second); transform: rotate(2.4deg); }
 .card::after { background: var(--accent); transform: rotate(-1.7deg); }
-.paper { box-sizing: border-box; max-height: calc(100dvh - var(--top) - 120px); overflow: auto; overscroll-behavior: contain; padding: 28px 24px 24px; border-radius: var(--radius-poster); background: var(--paper); box-shadow: inset 0 0 44px #8a7d641f; }
+.paper { box-sizing: border-box; max-height: calc(100dvh - var(--top) - 120px); overflow: auto; overscroll-behavior: contain; padding: 28px 24px 24px; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); box-shadow: inset 0 0 44px #8a7d641f; }
 .paper h2 { margin: 0; font: 400 min(2.75rem, 12vw)/1 var(--font-voice); letter-spacing: -.035em; }
 .means { margin-top: 14px; font: 400 1.5rem/1.26 var(--font-voice); letter-spacing: -.015em; }
 .paper .by { margin-top: 22px; color: inherit; }
@@ -286,7 +286,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .stack-of::before { background: var(--second); transform: rotate(3.5deg); }
 .stack-of::after { background: var(--accent); transform: rotate(-2.5deg); }
 /* Every card shares one place and one height, which leaves the page nothing to scroll. A long story is set smaller to fit; see Stories. */
-.stack-of article { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; box-sizing: border-box; height: min(460px, 100dvh - var(--top) - var(--foot) - 214px); padding: 28px 26px; overflow: hidden; border-radius: var(--radius-poster); background: var(--paper); color: var(--print); box-shadow: inset 0 0 44px #8a7d641f; }
+.stack-of article { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; box-sizing: border-box; height: min(460px, 100dvh - var(--top) - var(--foot) - 214px); padding: 28px 26px; overflow: hidden; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); color: var(--print); box-shadow: inset 0 0 44px #8a7d641f; }
 .stack-of .by { color: inherit; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .story { font: 400 2.375rem/1.08 var(--font-voice); letter-spacing: -.02em; }
@@ -381,7 +381,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .writing h1 { font: 400 min(2.375rem, 10vw)/1.08 var(--font-voice); letter-spacing: -.025em; }
 .sheet-of { position: relative; margin: 8px 0; }
 .sheet-of::before { content: ""; position: absolute; inset: 0; border-radius: var(--radius-poster); background: var(--second); transform: rotate(2.2deg); }
-.sheet-of textarea { position: relative; display: block; width: 100%; height: clamp(200px, 38dvh, 340px); padding: 24px; border: 0; border-radius: var(--radius-poster); resize: none; background: var(--paper); color: var(--print); caret-color: var(--print); font: 400 1.6875rem/1.28 var(--font-voice); letter-spacing: -.015em; }
+.sheet-of textarea { position: relative; display: block; width: 100%; height: clamp(200px, 38dvh, 340px); padding: 24px; border: 0; border-radius: var(--radius-poster); resize: none; background: var(--grain, none) 0 0 / 128px var(--paper); color: var(--print); caret-color: var(--print); font: 400 1.6875rem/1.28 var(--font-voice); letter-spacing: -.015em; }
 .sheet-of textarea:focus-visible { outline: none; } /* the caret shows it */
 .sheet-of textarea::placeholder { color: var(--print); opacity: .62; }
 
