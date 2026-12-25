@@ -313,6 +313,151 @@ const SCENES: Record<string, Drawing> = {
     }
     cords(g, walls.map((w, i) => cord([[w[0] + lean, w[1], 0.4], [between(w[0] + lean, w[2], 0.5) + (i % 2 ? 5 : -5), between(w[1], w[3], 0.5), 0.4], [w[2], w[3], 0.4]], i % 5 ? 5.5 : 7, i % 2 ? PALE : WARM)), near, false);
   },
+  // Light through a gate, and a small picture that never quite holds still.
+  'early-cinema'(g, t, near) {
+    if (near) return;
+    const X = 350, Y = 60, shake = floor(t * 9), gone = turn(t * 0.12, 1), size = 0.25 + gone * 2.4, x = between(80, 128, gone), y = between(136, 168, gone);
+    const box = [[26, 88], [196, 74], [196, 214], [26, 232]].map(([a, b]) => [a + sin(shake * 7.1) * 0.8, b + cos(shake * 3.7) * 1.2]);
+    for (let i = 0; i <= 26; i++) line(g, [[X, Y], [196, between(74, 214, i / 26)]], mix(i < 13 ? PALE : WARM, GROUND, 0.3 + 0.25 * abs(sin(i * 1.7 + t * 0.8))), 1.6);
+    shape(g, box, mix(PALE, GROUND, 0.92));
+    g.save(); g.beginPath(); for (const [a, b] of box) g.lineTo(a, b); g.clip();
+    // A train comes in.
+    line(g, [[20, 226], [x - 20, y]], GROUND, 2.5); line(g, [[150, 226], [x + 6, y + 10 * size]], GROUND, 3);
+    for (let i = 5; i >= 0; i--) { const w = size * (1 - i * 0.13), at = x - i * 7; shape(g, [[at - 13 * w, y - 34 * w], [at + 13 * w, y - 34 * w], [at + 13 * w, y + 14 * w], [at - 13 * w, y + 14 * w]], i ? mix(COOL, GROUND, 0.8 - i * 0.1) : GROUND); }
+    disc(g, x, y - 18 * size, 5.5 * size, WARM);
+    g.restore();
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 12; i++) line(g, steps(4, (_, n) => { const a = t * 1.3 + (i / 12) * TAU + n * 0.1, r = 12 + j * 9; return [X + cos(a) * r, Y + sin(a) * r]; }), j === 2 ? WARM : mix(PALE, GROUND, 0.6), j === 2 ? 5 : 2);
+  },
+  // Searchlights over steps.
+  'studio-years'(g, t, near) {
+    if (near) return;
+    for (const [x, tone, late, wide] of [[70, COOL, 0, 26], [320, PALE, 2, 22], [195, WARM, 4, 30]] as const) {
+      const aim = -PI / 2 + sin(t * 0.28 + late) * 0.55;
+      for (let i = -7; i <= 7; i++) { const a = aim + i * wide * 0.00062; line(g, [[x + i * 1.6, 262], [x + cos(a) * 420, 262 + sin(a) * 420]], mix(tone, GROUND, 0.62 - abs(i) * 0.05), i ? 1.7 : 4); }
+    }
+    for (let i = 0; i < 6; i++) {
+      const w = 60 + i * 34, y = 172 + i * 17;
+      shape(g, [[195 - w, y], [195 + w, y], [195 + w, y + 20], [195 - w, y + 20]], GROUND);
+      line(g, [[195 - w, y + 17], [195 - w, y], [195 + w, y], [195 + w, y + 17]], mix(i % 2 ? WARM : PALE, GROUND, 0.9 - i * 0.06), i ? 2.4 : 6);
+    }
+    for (let i = 0; i < 9; i++) line(g, [[159 + i * 9, 172], [159 + i * 9, 257]], mix(COOL, GROUND, 0.55), 1.7);
+    sink(g, 262, 424);
+  },
+  // A cloud as thin as a blade goes across the moon.
+  surrealism(g, t, near) {
+    if (near) return;
+    const x = between(-240, 560, turn(t * 0.055 + 0.42, 1)), cloud = [[x - 230, 140], [x - 40, 131], [x + 190, 141], [x - 20, 149]];
+    for (let i = 1; i < 15; i++) line(g, steps(73, (q) => { const a = q * TAU, r = 74 + i * 17 + sin(a * 5 + t * 0.5 + i * 0.5) * i * 0.5; return [206 + cos(a) * r, 138 + sin(a) * r]; }), mix(COOL, GROUND, 0.7 - i * 0.042), 1.8);
+    disc(g, 206, 138, 66, PALE);
+    for (const [a, r, size] of [[0.5, 30, 9], [2.4, 38, 6], [4, 20, 12], [5.4, 44, 5]]) disc(g, 206 + cos(a) * r, 138 + sin(a) * r, size, mix(PALE, GROUND, 0.84));
+    shape(g, cloud, GROUND); line(g, [...cloud, cloud[0]], WARM, 3.5);
+  },
+  // A wedge is driven into a circle, and something new comes of it.
+  'soviet-montage'(g, t, near) {
+    if (near) return;
+    const q = turn(t + 4, 7) / 7, back = 1 - ease((q - 0.82) / 0.18), hit = ease((q - 0.12) / 0.1) * back, bits = ease((q - 0.2) / 0.3) * back;
+    for (let i = -6; i < 22; i++) line(g, [[i * 30 - 94, 424], [i * 30 + 95, -10]], mix(COOL, GROUND, 0.4), 1.8);
+    for (const side of [-1, 1]) { g.save(); g.translate(250 + side * hit * 17, 138 + side * hit * 24); g.rotate(-0.42); shape(g, steps(41, (k) => [cos(k * PI) * 84, side * sin(k * PI) * 84]), PALE); g.restore(); }
+    g.save(); g.translate(between(-70, 176, hit), 172 + (1 - hit) * 40); g.rotate(-0.42); shape(g, [[-240, -52], [84, 0], [-240, 52]], GROUND); shape(g, [[-240, -45], [74, 0], [-240, 45]], WARM); g.restore();
+    for (let i = 0; i < 7; i++) { const a = i * 0.42 - 1.2, far = 104 + bits * (20 + ((i * 37) % 40)), w = 13 * bits; g.save(); g.translate(250 + cos(a) * far, 138 + sin(a) * far); g.rotate(a + bits * 2); shape(g, [[-w, -4], [w, -4], [w, 4], [-w, 4]], i % 2 ? COOL : WARM); g.restore(); }
+    sink(g, 225, 424);
+  },
+  // Wheels along a real street.
+  'italian-neorealism'(g, t, near) {
+    if (near) return;
+    const roll = t * 26, past = roll * 0.45;
+    for (let i = -1; i < 9; i++) {
+      const x = i * 62 - turn(past, 62), top = 250 - 156 - ((turn(i + floor(past / 62), 5) * 37) % 60);
+      shape(g, [[x, 250], [x, top], [x + 58, top], [x + 58, 250]], mix(COOL, GROUND, 0.22));
+      for (let row = 0; row < 5; row++) for (const at of [15, 42]) { const y = top + 16 + row * 30; if (y < 214) line(g, [[x + at, y], [x + at, y + 15]], mix(COOL, GROUND, 0.68), 7); }
+    }
+    for (let j = 0; j < 6; j++) line(g, across((x) => [x, 250 + j * 9 + sin(x * 0.03 + roll * 0.03 + j) * 1.5]), mix(WARM, GROUND, 0.7 - j * 0.09), 2);
+    for (const x of [118, 276]) {
+      line(g, steps(61, (q) => [x + cos(q * TAU) * 52, 196 + sin(q * TAU) * 52]), PALE, 6);
+      for (let i = 0; i < 18; i++) { const a = roll / 52 + (i / 18) * TAU; line(g, [[x, 196], [x + cos(a + 0.12) * 52, 196 + sin(a + 0.12) * 52]], mix(PALE, GROUND, 0.72), 1.6); }
+      disc(g, x, 196, 6, PALE);
+    }
+    for (const part of [[[196, 196], [118, 196], [158, 128], [246, 126], [196, 196], [158, 128], [152, 112]], [[276, 196], [240, 108], [262, 98], [274, 108]], [[136, 110], [168, 112]]]) line(g, part, WARM, 6.5);
+  },
+  // The sea, with pieces of time left out.
+  'french-new-wave'(g, t, near) {
+    const part = floor(t / 2.6), now = t * 0.8 + part * 5.3, heavy: Cord[] = [];
+    if (!near) disc(g, 60 + turn(part * 97, 270), 46, 19, WARM);
+    for (let i = 0; i < 17; i++) {
+      const high = 3 + i * 1.15, points = across((x) => [x, 92 + i * 15 + i * i * 0.28 + sin(x * (0.034 - i * 0.0012) + now * (1 + i * 0.03) + i * 1.7) * high + sin(x * 0.011 - now * 0.6 + i) * high * 0.8, 0.4]);
+      if (i % 5 === 3) heavy.push(cord(points, 5 + i * 0.14, i === 8 ? PALE : WARM, i === 13)); else if (!near) line(g, points, mix(i % 2 ? COOL : PALE, GROUND, 0.42 + i * 0.018), 1.8);
+    }
+    cords(g, heavy, near, false);
+  },
+  // A road at the end of the day.
+  'new-hollywood'(g, t, near) {
+    if (near) return;
+    const H = 150, drive = t * 1.1;
+    for (let i = 0; i < 12; i++) { const y = H - 104 + i * 9.4, w = sqrt(max(0, 96 ** 2 - (H - y) ** 2)), high = min(8.6 - i * 0.5, H - y); shape(g, [[195 - w, y], [195 + w, y], [195 + w, y + high], [195 - w, y + high]], mix(WARM, GROUND, 1 - i * 0.035)); }
+    for (let i = 1; i < 8; i++) for (const side of [-1, 1]) line(g, across((x) => [x, H - 6 - i * 13 + sin(x * 0.013 + i + t * 0.1) * 5]).filter(([x]) => (x - 195) * side > 104 - i * 3), mix(COOL, GROUND, 0.7 - i * 0.07), 1.8);
+    shape(g, [[190, H], [200, H], [470, 430], [-80, 430]], mix(COOL, GROUND, 0.2));
+    line(g, [[189, H], [-80, 430]], PALE, 4.5); line(g, [[201, H], [470, 430]], PALE, 4.5); line(g, [[-10, H], [400, H]], WARM, 5);
+    for (let i = 0; i < 9; i++) { const z = 1 / (1 - turn(i + drive, 9) / 9.2), a = H + (z - 1) * 16, b = H + (z * 1.22 - 1) * 16; if (a < 430) shape(g, [[195 - z * 0.7, a], [195 + z * 0.7, a], [195 + z * 0.85, b], [195 - z * 0.85, b]], WARM); }
+    for (let i = 0; i < 6; i++) { const z = 1 / (1 - turn(i * 1.5 + drive, 9) / 9.2), x = 12 + z * 26, y = H + (z - 1) * 16; for (const side of [-1, 1]) line(g, [[195 + side * x, y], [195 + side * x, y - z * 15]], mix(COOL, GROUND, 0.85), min(9, 0.8 + z * 0.8)); }
+    sink(g, 250, 424);
+  },
+  // Signs at night, smeared.
+  'hong-kong'(g, t, near) {
+    if (near) return;
+    const tones = [WARM, COOL, PALE], held = floor(t * 6) / 6;
+    for (let i = 0; i < 8; i++) {
+      const x = 16 + i * 50, high = 60 + ((i * 71) % 110), y = 18 + ((i * 43) % 50), lit = 0.75 + 0.25 * sin(t * (0.6 + i * 0.1) + i * 2);
+      line(g, [[x, y], [x + 30, y], [x + 30, y + high], [x, y + high], [x, y]], mix(tones[i % 3], GROUND, lit), 4.5);
+      for (let k = 0; k < high / 24 - 1; k++) line(g, [[x + 9, y + 15 + k * 22], [x + 21, y + 15 + k * 22]], mix(tones[(i + 1) % 3], GROUND, lit * 0.9), 4);
+    }
+    for (let j = 0; j < 30; j++) {
+      const y = 150 + ((j * 53) % 118), long = 70 + ((j * 91) % 170), x = turn(held * (60 + ((j * 37) % 90)) + j * 71, 390 + long) - long, tone = tones[j % 3];
+      for (let k = 0; k < 6; k++) line(g, [[x + (long * k) / 6, y], [x + long, y]], mix(tone, GROUND, 0.15 + k * 0.15), 1.5 + (j % 4) * 1.6);
+    }
+  },
+  // Two heaps on a balance, one large thing and many small ones. It never quite comes to rest.
+  'good-or-bad'(g, t, near) {
+    const tip = 0.2 * sin(t * 0.45) + 0.05 * sin(t * 1.3), X = 195, Y = 62, arm = 120, end = (side: number): Point => [X + side * cos(tip) * arm, Y + side * sin(tip) * arm];
+    if (!near) {
+      for (let i = 0; i < 21; i++) line(g, [[X, Y], [X + (i - 10) * 34, 330]], mix(COOL, GROUND, 0.42 - abs(i - 10) * 0.022), 1.7);
+      line(g, [[X, Y], [X, 300]], GROUND, 14); line(g, [[X, Y], [X, 300]], PALE, 6);
+      for (const side of [-1, 1]) {
+        const [x, y] = end(side), sway = sin(t * 0.8 + side) * 4, low = y + 118, pan = steps(31, (q) => [x + sway - cos(q * PI) * 58, low + sin(q * PI) * 24]);
+        shape(g, pan, mix(side < 0 ? WARM : COOL, GROUND, 0.3));
+        for (const at of [-58, 0, 58]) line(g, [[x, y], [x + sway + at, low]], mix(PALE, GROUND, 0.7), 2);
+        if (side < 0) disc(g, x + sway, low - 32, 31, WARM);
+        else for (const [a, b, r] of [[-34, 9, 9], [-14, 10, 10], [8, 9, 9], [29, 10, 10], [-24, 27, 9], [-3, 28, 9], [18, 27, 9], [-13, 44, 8], [8, 45, 8]]) disc(g, x + sway + a, low - b, r, a % 2 ? COOL : PALE);
+        line(g, [...pan, pan[0]], side < 0 ? WARM : COOL, 5);
+      }
+    }
+    cords(g, [cord([end(-1), [X, Y], end(1)].map(([x, y]) => [x, y, 0.4]), 9, INK)], near, false);
+    if (near) return;
+    disc(g, X, Y, 14, GROUND); disc(g, X, Y, 9, WARM);
+    sink(g, 262, 424);
+  },
+  // One line, written by one hand, and it goes on and on.
+  auteurs(g, t, near) {
+    const pen = t * 1.5, first = pen - 24;
+    const at = (u: number, back: number): Point => [300 + (u - pen) * 13 + sin(u + 0.5) * (34 + 8 * sin(u * 0.13)), 160 + cos(u) * (62 + 22 * sin(u * 0.45 + 1)) + sin(u * 0.16) * 18 + back];
+    if (!near) for (let i = 7; i > 0; i--) line(g, steps(181, (q) => at(between(first - 4, pen, q), (i % 2 ? 1 : -1) * i * 11)), mix([COOL, WARM, PALE][i % 3], GROUND, 0.5 - i * 0.045), 1.7);
+    cords(g, [cord(steps(241, (q) => { const u = between(first - 4, pen, q); return [...at(u, 0), 0.45 + 0.45 * sin(u)]; }), 8, WARM)], near, false);
+    if (near) return;
+    const [x, y] = at(pen, 0);
+    line(g, [[x, y], [x + 46, y - 92]], GROUND, 17); line(g, [[x, y], [x + 46, y - 92]], INK, 8); disc(g, x, y, 8, WARM);
+  },
+  // Lines, and nothing else. Then some of them shift, and there was a house in them all along.
+  'taken-for-granted'(g, t, near) {
+    if (near) return;
+    const seen = ease(0.5 + 0.85 * cos(t * 0.33)), house = [[92, 330], [92, 146], [195, 58], [298, 146], [298, 330]];
+    const field = (off: number, tone: (i: number) => string) => { for (let i = -2; i < 27; i++) line(g, across((x) => [x, i * 15 + off + sin(x * 0.014 + t * 0.2 + i * 0.12) * 11]), tone(i), 3.6); };
+    const plain = (i: number) => mix(i % 3 ? COOL : PALE, GROUND, i % 3 ? 0.62 : 0.72);
+    field(0, plain);
+    g.save(); g.beginPath(); for (const [x, y] of house) g.lineTo(x, y); g.closePath(); g.clip();
+    g.fillStyle = GROUND; g.fillRect(0, 0, 390, 424);
+    field(seen * 7.5, (i) => mix(WARM, plain(i), seen));
+    g.restore();
+    sink(g, 262, 424);
+  },
   // One thing turns, and throws a different shadow on each side.
   interpretation(g, t, near) {
     if (near) return;

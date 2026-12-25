@@ -125,8 +125,9 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 - **Everything there is to see explains something.** A chapter has one picture at the top, one drawing beside its main idea, and posters wherever films are listed. A list of films is never only text. Nothing is there for decoration.
 - **A chapter is there to be read.** Calm text on the ground, in short paragraphs. Only `What it does to you` lies on a wave, the orange one. The picture at the top is slow, and rests while the text is read. The book is named once, at the end, with its pages.
 - **The order of a chapter:** the question, what it is, what it does to you, more about it, what to look for in which films, what is said in one or two of the reader's own films, then the terms. What does not exist is left out.
-- **Films to look for** have their poster, their year, and one thing to look for. The film that a chapter is about can come first and large, fading into the page as on its own page. A touch opens a film.
-- **Eight chapters so far,** in five parts: Suspense (Telling), Focus, Framing, and Close-up (Looking), Cut and Score (Joining), Expressionism (Movements), and Interpretation (Meaning). Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **With animations off** each picture stands at a moment that still explains what it is for.
+- **Films to look for** have their poster, their year, and one thing to look for. The film that a chapter is about can come first and large, fading into the page as on its own page. A poster with a border of its own is not used for that, because its edge would show. A touch opens a film.
+- **Nineteen chapters so far,** in five parts. Movements and Meaning are complete. Telling has Suspense, Looking has Focus, Framing, and Close-up, and Joining has Cut and Score. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
 - **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words. What the book does not say is not shown.
 - **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
 
@@ -260,7 +261,7 @@ The app and this design system change together, in the same pull request.
 
 **The whole Guide** (agreed on 25 December 2026). Six chapters are too few. It grows to about 42, in six parts, all from *Film Art*, 12th edition. Drawn on boards 163 to 173 of "Ebert guide".
 
-The opening, the look of a chapter, and the first eight are built. Turned down on the way: a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
+The opening, the look of a chapter, the first eight, and all of Movements and Meaning are built. Nineteen of the 42 are there. Turned down on the way: a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
 
 - **Telling:** Suspense, Cause and effect, Time, Openings and endings, Through their eyes, Narrators, Motifs.
 - **Looking:** Focus, Framing, Close-up, Light, Colour, Off screen, The moving camera, Long takes.

@@ -183,10 +183,31 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "film",
               "each"
             ],
             "properties": {
+              "each": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "text"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "text": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  }
+                },
+                "minItems": 2
+              },
               "film": {
                 "type": "object",
                 "additionalProperties": false,
@@ -210,28 +231,6 @@
                     "minimum": 1
                   }
                 }
-              },
-              "each": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "name",
-                    "text"
-                  ],
-                  "properties": {
-                    "name": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    },
-                    "text": {
-                      "type": "string",
-                      "pattern": "\\S"
-                    }
-                  }
-                },
-                "minItems": 2
               }
             }
           },
