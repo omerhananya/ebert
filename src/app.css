@@ -129,6 +129,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening { isolation: isolate; background: var(--ground); }
 /* The fade is drawn into a copy of the poster's lower part, never blended by the page: a phone drops such a blend while things move. */
 .over .poster, .cover .poster { position: relative; isolation: isolate; }
+/* The large copy lies over the small one only once all of it is there. */
+.poster .large-copy { transition: opacity .25s; }
+.poster .large-copy.coming { opacity: 0; }
 .sink-of { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
@@ -387,8 +390,12 @@ canvas { display: block; width: 100%; height: 100%; }
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 150vw, 840px); overflow: hidden; background: var(--ground); isolation: isolate; pointer-events: none; }
 .cover .poster { border-radius: 0; }
 .cover .poster .voice { display: none; } /* its name is right below */
-.tonight section { position: relative; display: grid; gap: 8px; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
+.tonight section { position: relative; display: grid; align-items: end; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
+.words-of { grid-area: 1 / 1; display: grid; gap: 8px; min-width: 0; }
 .tonight section a, .tonight section button { pointer-events: auto; }
+.tonight [inert] :is(a, button) { pointer-events: none; }
+.clears { z-index: 3; pointer-events: none; overflow: hidden; }
+.clears * { pointer-events: none !important; }
 .tonight h1 { font: 400 clamp(2.1rem, min(16vw, 300vw / var(--letters)), 5rem)/.94 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
 .shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 3px; height: var(--shelf); touch-action: none; }
 .shelf button { position: relative; flex: none; width: calc((100% - 18px) / 7); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.22, .8, .25, 1); }

@@ -99,12 +99,24 @@ function Sink({ path, fade, loads }: { path: string; fade: string | null; loads:
   return <canvas class="sink-of" ref={canvas} aria-hidden="true" />;
 }
 
+/** Large posters that have been loaded once, and so are there at once the next time. */
+const largeSeen = new Set<string>();
+/** Fetches a large poster before it is shown. */
+export function readyLarge(path: string) {
+  if (largeSeen.has(path)) return;
+  const image = new Image();
+  image.crossOrigin = 'anonymous';
+  image.onload = () => { largeSeen.add(path); keepFace(image); };
+  image.src = posterUrl(path, 780);
+}
+
 /** `fade` is given for a large poster that sinks into its page: the colour it sinks through, or null when it is dark. */
 export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 342 | 780; onSeen?: () => void; fade?: string | null }) {
   const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
   const [loads, setLoads] = useState(0);
   const loaded = (e: Event) => { if (fade === undefined) return; keepFace(e.currentTarget as HTMLImageElement); setLoads((n) => n + 1); };
+  const [came, setCame] = useState<string | null>(null); // the large copy that has arrived
   const [failed, setFailed] = useState(0); // the last size that would not load
   const known = meta[film.id];
   const path = known?.poster;
@@ -126,7 +138,7 @@ export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 
       {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" decoding="sync" onLoad={(e) => { loaded(e); small.add(path); onSeen?.(); }} />}
       {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} />}
       {path && use
-        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onLoad={(e) => { loaded(e); if (use === 342) small.add(path); onSeen?.(); }} onError={() => setFailed(use)} />
+        ? <img src={posterUrl(path, use)} alt="" class={use === 780 ? (came === path || largeSeen.has(path) ? 'large-copy' : 'large-copy coming') : undefined} crossOrigin="anonymous" loading={use === 780 ? 'eager' : 'lazy'} onLoad={(e) => { loaded(e); if (use === 780) { largeSeen.add(path); setCame(path); } if (use === 342) small.add(path); onSeen?.(); }} onError={() => setFailed(use)} />
         : <span class="voice" aria-hidden="true">{film.title}</span>}
     </div>
   );

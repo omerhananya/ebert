@@ -16,8 +16,8 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 ## Tonight and Films
 
 - **Tonight:** seven films at most: the film chosen for it, then the suggestions below, then the top of the watchlist. They all stand on the shelf, and one of them is shown large. A film taken off tonight goes last until the app is reopened.
-- **The shelf:** it never moves. The film that is shown stays in its place and stands a little taller. A finger can slide along it. A swipe on the large poster goes to the next film on the shelf or the one before, and a tap opens the film's page.
-- **Quick touches on the shelf:** the film touched stands up at once. The large poster takes 0.76 seconds to arrive and changes at most once every 0.6 seconds. Of the touches in between, only the last one counts.
+- **The shelf:** it never moves. The film that is shown stays in its place and stands a little taller. A finger can slide along it. A swipe on the large poster goes to the next film on the shelf or the one before, and a tap opens the film's page. The other film dissolves in as far as the finger has gone, and fully after 70% of the screen's width. Let go after 30 pixels it stays, and moved back again it goes.
+- **Quick touches on the shelf:** the film touched stands up at once. The large poster takes 0.7 seconds to dissolve into the next and changes at most once every 0.6 seconds. Of the touches in between, only the last one counts.
 - **Left alone:** after 25 seconds the next film on the shelf is shown, and after the last the first again. Any touch starts the 25 seconds over. It stays on one film with the animations off, and while the app is out of sight.
 - **Touching the shelf:** a film that is not shown yet is shown. The one that is shown opens its page, once it has arrived.
 - **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the one shown, unless another was chosen for tonight since.
