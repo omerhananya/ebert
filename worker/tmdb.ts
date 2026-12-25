@@ -55,11 +55,12 @@ async function tomatoes(id: unknown, get: typeof fetch): Promise<string | null> 
 
 export async function details(film: FilmRef, key: string, get: typeof fetch): Promise<Meta | null> {
   const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
-  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids' });
+  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images', include_image_language: 'null' });
   if (!movie) return null;
   return {
     tmdbId: id,
     poster: movie.poster_path ?? null,
+    others: (movie.images?.posters ?? []).map((p: any) => p.file_path).filter((path: string) => path !== movie.poster_path).slice(0, 20),
     runtime: movie.runtime || null,
     genres: (movie.genres ?? []).map((g: any) => g.name),
     crew: (movie.credits?.crew ?? []).filter((c: any) => JOBS.includes(c.job)).map((c: any) => ({ name: c.name, job: c.job })),

@@ -113,3 +113,17 @@ test('fade: a pale poster only sinks through a colour it has there', () => {
   assert.equal(fadeOf(poster([20, 20, 20], [235, 205, 170]), ['#df793d']), '#df793d'); // warm paper, warm film
   assert.equal(fadeOf(poster([250, 250, 250], [20, 20, 20]), ['#ed2f4d']), null);
 });
+
+test('pictures: a heavy line is in front of the name for its whole length, or not at all', () => {
+  const pieces = (pillar: 'story' | 'acting' | 'sound') => {
+    const found: string[] = []; let line = '';
+    const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? (key === 'moveTo' ? (...at: number[]) => { line = at.join(); } : key === 'lineTo' ? (...at: number[]) => { line += `/${at}`; } : key === 'stroke' ? () => { if (own.strokeStyle !== GROUND) found.push(line); } : () => {}) });
+    drawPillar(pillar, pen, sceneOf(null, PLAIN, ['Drama']), 5, true);
+    return found;
+  };
+  // Every piece joins the one before it, except where the next line begins: one in story, four rings, four waves.
+  for (const [pillar, lines] of [['story', 1], ['acting', 4], ['sound', 3]] as const) {
+    const all = pieces(pillar), starts = all.filter((piece, i) => !i || piece.split('/')[0] !== all[i - 1].split('/')[1]);
+    assert.equal(starts.length, lines, pillar);
+  }
+});

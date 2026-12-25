@@ -5,6 +5,8 @@ import type { FilmRef } from './library.ts';
 export interface Meta {
   tmdbId: number;
   poster: string | null;
+  /** Posters without lettering, in TMDB's order. Only in the Worker's answer: the app keeps the one it picks. */
+  others?: string[];
   runtime: number | null;
   genres: string[];
   crew: { name: string; job: string }[];
@@ -33,7 +35,7 @@ async function get(query: Record<string, string>): Promise<any> {
 export const searchFilms = async (text: string): Promise<Found[]> => (await get({ search: text })).films;
 
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
-const SHAPE = 1;
+const SHAPE = 2;
 
 /** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
@@ -41,7 +43,8 @@ export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, s
   const guessed = !sure && !!(film.filmLink ?? film.shortLink) && film.year !== null;
   let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
   if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
-  return found && { ...found, shape: SHAPE };
+  // A Worker from before this version sends no other posters, and is asked again another day.
+  return found && { ...found, shape: found.others ? SHAPE : undefined };
 }
 
 export const posterUrl = (path: string, width: 154 | 342 | 780) => `${API}/posters/w${width}${path}`;

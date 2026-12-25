@@ -1,12 +1,37 @@
 import { fadeOf, hills, palette, READ, type Look } from './art.ts';
+import { hasLetters, isPoor, pickPoster } from './pick.ts';
 import { posterUrl } from './tmdb.ts';
 
-/** Reads a poster's colours and shapes from two small copies of it. */
-export async function readLook(poster: string): Promise<Look> {
+async function load(poster: string): Promise<HTMLImageElement> {
   const image = new Image();
   image.crossOrigin = 'anonymous';
   image.src = posterUrl(poster, 342);
   await image.decode();
+  return image;
+}
+
+/** The poster a film is shown with, by the rules in docs/RULES.md. Posters are looked at only as far as the first good one. */
+export const choosePoster = (own: string, others: string[]) => pickPoster(own, others, async (poster) => {
+  const image = await load(poster);
+  const copy = async (width: number, height: number) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const pen = canvas.getContext('2d', { willReadFrequently: true })!;
+    pen.imageSmoothingQuality = 'high';
+    for (let wait = 0; wait < 4; wait++) {
+      if (wait) await new Promise((done) => setTimeout(done, 250 * wait));
+      pen.drawImage(image, 0, 0, width, height);
+      const pixels = pen.getImageData(0, 0, width, height);
+      if (pixels.data[3]) return pixels;
+    }
+    throw new Error('The poster could not be drawn.');
+  };
+  return isPoor(await copy(60, 90)) || hasLetters(await copy(240, 360), () => new Promise((done) => setTimeout(done, 0)));
+});
+
+/** Reads a poster's colours and shapes from two small copies of it. */
+export async function readLook(poster: string): Promise<Look> {
+  const image = await load(poster);
   const canvas = document.createElement('canvas');
   const pen = canvas.getContext('2d', { willReadFrequently: true })!;
   const copy = (from: CanvasImageSource, width: number, height: number) => {
