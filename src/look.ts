@@ -50,7 +50,10 @@ const rowsOf = ({ data, width, height }: Pixels) => Array.from({ length: height 
  */
 export async function readLook(poster: string, { own, clean = false, place = true }: { own?: string; clean?: boolean; place?: boolean } = {}): Promise<Look> {
   const image = await load(poster), source = own && own !== poster ? await load(own).catch(() => image) : image;
-  const large = await copy(image, 180, 270), rows = rowsOf(large), colours = palette(source === image ? rows.flat() : rowsOf(await copy(source, 180, 270)).flat());
+  const large = await copy(image, 180, 270), rows = rowsOf(large);
+  await breathe();
+  const colours = palette(source === image ? rows.flat() : rowsOf(await copy(source, 180, 270)).flat());
+  await breathe();
   return {
     read: READ, poster, fade: fadeOf(rows, colours), colours, hills: hills(rowsOf(await copy(image, 40, 60))),
     ...(place && { place: await placeOf(await copy(image, 60, 90), await copy(image, 240, 360), clean, breathe) }),

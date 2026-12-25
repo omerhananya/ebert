@@ -103,7 +103,9 @@ function strongest(pixels: RGB[], sat: number, val: number): string[] {
 /** Fewer than three are filled up with the poster's palest tone. */
 function filled(pixels: RGB[], colours: string[]): string[] {
   if (colours.length < 3) {
-    let pale = mean([...pixels].sort((a, b) => light(b) - light(a)).slice(0, Math.max(1, Math.floor(pixels.length / 10))));
+    // How light each one is, worked out once: there are tens of thousands, and everything on the page waits for this.
+    const lit = pixels.map((p): [number, RGB] => [light(p), p]).sort((a, b) => b[0] - a[0]);
+    let pale = mean(lit.slice(0, Math.max(1, Math.floor(lit.length / 10))).map(([, p]) => p));
     while (contrast(hex(pale), GROUND) < 7) pale = pale.map((v) => v + (255 - v) * 0.1);
     for (let part = 1; colours.length < 3; part -= 0.15) {
       let shade = part;
