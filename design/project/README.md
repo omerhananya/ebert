@@ -37,7 +37,7 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 - **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. Shapes that pass close to each other either clearly overlap or do not touch: no torn ends, ticks or stray pieces. Every letter must still be readable.
 - **One line under the name.** It says what this film's page is about. On Debate it is the question being answered.
 - **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture.
-- **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, the line that swings beside the reading.
+- **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, a kind of reading named in the colour of its leaves.
 - **It ends where the text does.** No empty space to scroll into. At the end is the way on to the next page.
 - **Nothing else moves the reader.** One way back at the top left, and beside each other's pages along the ribbon at the bottom.
 

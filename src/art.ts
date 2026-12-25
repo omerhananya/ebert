@@ -409,8 +409,6 @@ export function drawVoice(g: Pen, W: number, H: number, t: number, tone: string,
 }
 
 export interface Piece { minutes: number; colour: string }
-/** How far through its swings a line is, `u` of the way along its piece. It starts and ends each piece at rest. */
-const swung = (u: number, minutes: number) => TAU * minutes * (u - 0.7 * sin(TAU * u) / TAU);
 
 /** A leaf of the open book, from its spine outwards. `a` runs from -1, lying flat on the left, to 1 on the right. */
 function leaf(a: number): number[][] {
@@ -443,29 +441,6 @@ export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
   }
   dusk(g);
   wear(g, W, LONG);
-}
-/** The line beside the pieces: it swings once for every minute of the one it passes, and runs straight between them. `places` is where each stands, and only what lies between `seen` is drawn. */
-export function drawMinutes(g: Pen, W: number, H: number, t: number, pieces: Piece[], places: [top: number, tall: number][], seen = [-Infinity, Infinity]) {
-  let from = -4;
-  const x0 = W / 2, drift = t * 0.35;
-  // Between two pieces the colour of the one turns into that of the next.
-  const straight = (to: number, before: string, after: string) => {
-    if (to <= from) return;
-    const start = from, points: number[][] = [];
-    for (let y = start; y < to; y += 2) points.push([x0, y, cos(drift)]);
-    points.push([x0, to, cos(drift)]);
-    run(g, { points, width: 6, front: true, colour: (i) => mix(after, before, i / points.length) }, 0, 'none');
-  };
-  pieces.forEach(({ minutes, colour }, k) => {
-    const [top, tall] = places[k], points: number[][] = [], steps = max(200, minutes * 34);
-    if (top + tall < seen[0] || from > seen[1]) { from = top + tall; return; }
-    straight(top, pieces[max(0, k - 1)].colour, colour);
-    for (let i = 0; i <= steps; i++) { const u = i / steps, a = swung(u, minutes) + drift, wide = min(1, u * 6, (1 - u) * 6); points.push([x0 + sin(a) * (W / 2 - 8) * wide * wide * (3 - 2 * wide), top + u * tall, cos(a)]); }
-    const width = min(6, (tall / minutes) * 0.5);
-    run(g, { points, width: max(1.5, width), front: true, colour: () => colour }, 0, 'none');
-    from = top + tall;
-  });
-  wear(g, W, H, 128);
 }
 
 export type Bead = 'none' | 'open' | 'waiting';
