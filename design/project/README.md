@@ -253,7 +253,15 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-Nothing at the moment. When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
+**The Guide in lines** (decided on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide"). It takes the place of the light paper pages described above, which were too far from the rest of the app.
+
+- It is dark like every other page, and drawn in lines, with one of them in front of the name. What the books say lies on waves, like the voices in Debate. Paper is only for the card of a term.
+- **Its colours are a film's:** the one the reader came from, or else the one of theirs that shows the idea best.
+- **The way in:** a term on a film's page brings up its card, and the card leads on to the chapter. **The way back:** the film's poster beside the arrow.
+- **Every chapter has a picture of its own.** None of them may look like that of a pillar, a theme, a person, or another page.
+- **No chapter has the name of a pillar.** A chapter takes the more exact technical word: Score, not Sound.
+
+When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 
 Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film. For the Guide: a dictionary sorted by pillar, and a dark stage with one idea on each screen.
 
