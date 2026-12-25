@@ -682,3 +682,241 @@ export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, peop
   }
   wear(g, W, LONG, 80, ground);
 }
+
+/** Who a page is about by what they do: the five pillars, and two kinds of work that belong to none. The same words as `Work` in people.ts. */
+type Craft = Pillar | 'editing' | 'directing';
+/** The sheet a person's picture is drawn on, 390 wide. `FOOT` is where it has faded out, just above what they are called. */
+export const PERSON = { width: 390, foot: 345 };
+/** Where the photo lies on it: x, y, width and height, and how far down the photo the part that is shown begins. */
+const PHOTO: Record<Craft, number[]> = {
+  acting: [107, 68, 176, 216, 0.06], camera: [6, 59, 249, 280, 0], sound: [65, 34, 260, 290, 0], story: [92, 56, 206, 330, 0],
+  staging: [60, 22, 270, 270, 0], editing: [102, 54, 256, 250, 0], directing: [107, 92, 176, 300, 0],
+};
+const part = (k: number) => max(0, min(1, k));
+const soft = (k: number) => { const v = part(k); return v * v * v * (v * (v * 6 - 15) + 10); };
+/** A colour stop at every step, so that a soft edge has no corner in it. */
+function shade(fill: CanvasGradient, at: (k: number) => number) {
+  for (let i = 0; i <= 14; i++) fill.addColorStop(i / 14, `rgba(0, 0, 0, ${part(at(i / 14)).toFixed(3)})`);
+  return fill;
+}
+
+function oval(g: Pen, rx: number, ry: number, i: number, t: number, colour: string, width: number) {
+  const points = [];
+  for (let a = 0; a <= TAU + 0.05; a += 0.06) {
+    const k = 1 + (sin(a * 2 + t * 0.22 + i * 0.35) * 0.035 + sin(a * 3 - t * 0.17 + i * 0.5) * 0.03) * min(1, i / 3 + 0.25);
+    points.push([195 + cos(a) * rx * k, 176 + sin(a) * ry * k]);
+  }
+  stroke(g, points, width, colour);
+}
+function view(g: Pen, x: number, y: number, w: number, h: number, c: string, i: number, t: number) {
+  g.save();
+  g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.fillStyle = mix(c, GROUND, 0.3); g.fillRect(x, y, w, h);
+  g.fillStyle = c; g.beginPath(); g.arc(x + w * (0.2 + (i * 0.31) % 0.6) + sin(t * 0.2 + i) * 4, y + h * 0.42, h * 0.2, 0, TAU); g.fill();
+  g.fillStyle = mix(c, GROUND, 0.68); g.beginPath(); g.moveTo(x, y + h);
+  for (let k = 0; k <= w; k += 4) g.lineTo(x + k, y + h * 0.72 - sin((k / w) * 5 + i * 1.9 + t * 0.1) * h * 0.16);
+  g.lineTo(x + w, y + h); g.fill();
+  g.restore();
+}
+function terrace(g: Pen, y: number, high: number, i: number, t: number, colour: string) {
+  const wide = 30, slip = t * (1.2 + i * 0.25);
+  g.fillStyle = colour; g.beginPath(); g.moveTo(-1, 560);
+  for (let x = -wide + ((slip + i * 17) % wide); x < 390 + wide; x += wide) {
+    const n = Math.round((x - slip) / wide), up = sin(n * 0.9 + i * 1.7) * high + sin(n * 0.37 + i) * high * 0.8;
+    g.lineTo(x, y - up); g.lineTo(x + wide, y - up);
+  }
+  g.lineTo(391, 560); g.closePath(); g.fill();
+}
+const LEAN = 0.32; // how far a cut leans
+function cutFilm(g: Pen, y: number, h: number, i: number, t: number, colour: string) {
+  let x = -((i * 71) % 130) - 20 + sin(t * 0.22 + i) * 12;
+  for (let k = i; x < 410; k++) {
+    const long = 74 + ((k * 61) % 150), lean = h * LEAN;
+    g.fillStyle = k % 3 === 1 ? mix(colour, GROUND, 0.42) : colour;
+    g.beginPath(); g.moveTo(x + lean, y); g.lineTo(x + long + lean, y); g.lineTo(x + long, y + h); g.lineTo(x, y + h); g.fill();
+    x += long + 5;
+  }
+}
+const STRIPS = [30, 14, 44, 20, 36, 12, 52, 24];
+/** The rows of cut film from the top of the screen down. Rows 2 to 8 are those the photo lies across. */
+function eachStrip(from: number, draw: (y: number, h: number, i: number) => void) {
+  let up = 0;
+  for (let i = -1; up > from; i--) { const h = STRIPS[(i + 80) % 8]; up -= h + 5; draw(up, h, i + 80); }
+  for (let y = 0, i = 0; y < 400; i++) { const h = STRIPS[i % 8]; draw(y, h, i); y += h + 5; }
+}
+const across = (draw: (y: number, h: number, i: number) => void) => eachStrip(0, (y, h, i) => { if (i > 1 && i < 9) draw(y, h, i); });
+const wave = (x: number, t: number, k: number) => sin(x / 47 + t * 0.5) * 12 + sin(x / 21 - t * 0.35) * 5 * k;
+function coil(g: Pen, i: number, y: number, t: number, colour: string, front: boolean) {
+  const points = [], from = front ? 0 : Math.PI;
+  for (let a = from; a <= from + Math.PI + 0.01; a += 0.06) points.push([195 + cos(a) * (150 + sin(t * 0.3 + i * 0.7) * 9), y + sin(a) * 20 + cos(a) * 9]);
+  stroke(g, points, front ? 11 : 8, front ? colour : mix(colour, GROUND, 0.55));
+}
+const COILS = [44, 68, 262, 286, 310, 334, 358, 382];
+
+export interface Portrait {
+  work: Craft;
+  /** One for each of their films, in order. */
+  colours: string[];
+  /** They also wrote it, and the arches are in words. */
+  wrote?: boolean;
+  /** Their photo, or null when there is none. */
+  face: CanvasImageSource | null;
+  /** How much of the photo the picture has taken back, from 0 to 1. */
+  gone: number;
+  /** How far above the sheet the screen goes on, behind the clock. */
+  up: number;
+}
+/** Spare canvases, kept so that none is made on every frame. */
+const spare = new Map<string, HTMLCanvasElement>();
+function sheet(name: string, width: number, height: number): Pen {
+  let c = spare.get(name);
+  if (!c) { c = document.createElement('canvas'); spare.set(name, c); }
+  c.width = width; c.height = height; // empties it too
+  return c.getContext('2d')!;
+}
+
+/** Where the photo still is. It leaves the way the picture round it runs. */
+function remains(work: Craft, gone: number, t: number, wide = false): HTMLCanvasElement {
+  const g = sheet('mask', 780, 900), p = gone;
+  g.scale(2, 2);
+  if (work === 'acting') {
+    const edge = 1.7 * (1 - part((p - 0.28) / 0.68));
+    g.translate(195, 176); g.scale(88, 108);
+    g.fillStyle = shade(g.createRadialGradient(0, 0, 0, 0, 0, 1.1), (r) => soft((edge - r * 1.1) / 0.7)); g.fillRect(-1.2, -1.2, 2.4, 2.4);
+  } else if (work === 'directing') {
+    const edge = 124 * (1 - part((p - 0.22) / 0.74)), at = (r: number) => soft((edge - r) / 34);
+    g.fillStyle = shade(g.createRadialGradient(195, 178, 0, 195, 178, 92), (k) => at(k * 92)); g.fillRect(100, 80, 190, 98);
+    g.fillStyle = shade(g.createLinearGradient(103, 0, 287, 0), (k) => at(abs(k * 184 - 92))); g.fillRect(100, 178, 190, 260);
+  } else if (work === 'camera') {
+    for (let y = 1; y < 6; y++) for (let x = 0; x < 2; x++) {
+      g.globalAlpha = 1 - soft((p - (5 - y + (y % 2 ? x : 1 - x) * 0.5) * 0.11) / 0.5);
+      g.fillRect(x ? 130.5 : 0, y * 57 - (y > 1 ? 0.5 : 4), x ? 130 : 130.5, y > 1 ? 57 : 60.5);
+    }
+  } else if (work === 'sound' || work === 'story') {
+    const edge = 580 - p * 350, off = work === 'sound'
+      ? (x: number) => sin(x / 47 + t * 0.5) * 26 + sin(x / 21 - t * 0.35) * 8
+      : (x: number) => 24 * Math.sqrt(max(0, 1 - ((x - 195) / 160) ** 2)) + ((x - 195) / 150) * 9;
+    g.fillStyle = shade(g.createLinearGradient(0, edge - 180, 0, edge), (k) => 1 - soft(k));
+    if (p < 1 || wide) for (let x = 0; x < 390; x += 2) { g.save(); g.translate(0, off(x)); g.fillRect(x, -60, 2, 560); g.restore(); }
+  } else if (work === 'staging') { g.globalAlpha = 1 - soft((p - 0.5) / 0.5); g.fillRect(0, 0, 390, 450); }
+  else across((y, h, i) => {
+    const edge = 124 * (1 - soft((p - (8 - i) * 0.065) / 0.6));
+    g.save(); g.transform(1, 0, -LEAN, 1, 287, 0);
+    g.fillStyle = shade(g.createLinearGradient(-96, 0, 96, 0), (k) => soft((edge - abs(k * 192 - 96)) / 28)); g.fillRect(-96, y, 192, h + 5);
+    g.restore();
+  });
+  return g.canvas;
+}
+
+const prints = new WeakMap<object, HTMLCanvasElement>();
+/** The photo in soft grey, made once, and with blends only. */
+function print(face: CanvasImageSource, [, , w, h, from]: number[]): HTMLCanvasElement {
+  let made = prints.get(face);
+  if (made) return made;
+  made = document.createElement('canvas');
+  made.width = w * 3; made.height = h * 3;
+  const g = made.getContext('2d')!, image = face as HTMLImageElement, iw = image.naturalWidth || image.width, ih = image.naturalHeight || image.height;
+  const k = max(made.width / iw, made.height / ih);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(face, (made.width - iw * k) / 2, (made.height - ih * k) * from, iw * k, ih * k);
+  for (const [blend, tone] of [['saturation', '#808080'], ['color-dodge', '#5e5e5e'], ['color-burn', '#e8e8e8'], ['multiply', PRINT]] as const) {
+    g.globalCompositeOperation = blend; g.fillStyle = tone; g.fillRect(0, 0, made.width, made.height);
+  }
+  prints.set(face, made);
+  return made;
+}
+/** What a photo is printed on: the grey of the bar, the same for everyone. Also in the design system's tokens. */
+export const PRINT = '#b4afab';
+
+/** Cuts the photo to its picture's own shape. */
+function outline(g: Pen, work: Craft, t: number) {
+  const [x, y, w, h] = PHOTO[work];
+  g.beginPath();
+  if (work === 'acting') g.ellipse(195, 176, 88, 108, 0, 0, TAU);
+  else if (work === 'directing') { g.moveTo(107, 392); g.arc(195, 180, 88, Math.PI, TAU); g.lineTo(283, 392); }
+  else if (work === 'camera') g.rect(x, y, w, h);
+  else if (work === 'story') { g.ellipse(195, y + 16, w / 2, 16, 0, Math.PI, TAU); g.ellipse(195, y + h - 16, w / 2, 16, 0, 0, Math.PI); g.closePath(); }
+  else if (work === 'sound') {
+    for (let k = x; k <= x + w; k += 4) g.lineTo(k, y + 22 + wave(k, t, 1));
+    for (let k = x + w; k >= x; k -= 4) g.lineTo(k, y + 262 + wave(k, t, 1));
+  } else if (work === 'staging') [78, 42, 20, 8, 0, 8, 20, 42, 78].forEach((q, i) => g.rect(x + i * 30, y + q, 30.5, h - q));
+  else leaning(g, 88, 54, 302);
+}
+const leaning = (g: Pen, half: number, y0: number, y1: number) => {
+  g.moveTo(287 - half - LEAN * y0, y0); g.lineTo(287 + half - LEAN * y0, y0); g.lineTo(287 + half - LEAN * y1, y1); g.lineTo(287 - half - LEAN * y1, y1); g.closePath();
+};
+
+/**
+ * The picture of someone who makes films, in three layers that lie on each other: what is behind their photo, the photo, and what is in
+ * front. It is the picture of the pillar they work in, with the colour of one of their films in each part, and it is whole behind the photo.
+ */
+export function drawPerson(g: Pen, layer: 'behind' | 'photo' | 'front', { work, colours, wrote, face, gone, up }: Portrait, t: number) {
+  const own = (i: number) => colours[((i % colours.length) + colours.length) % colours.length], W = 390, H = PERSON.foot + 80;
+  g.save();
+  g.translate(0, up);
+  if (layer === 'photo') {
+    if (face && gone < 1) {
+      const [x, y, w, h] = PHOTO[work];
+      if (work === 'editing') { g.beginPath(); leaning(g, 94, 53, 303); g.fillStyle = GROUND; g.fill(); }
+      g.save(); outline(g, work, t); g.clip(); g.drawImage(print(face, PHOTO[work]), x, y, w, h); g.restore();
+      g.globalCompositeOperation = 'destination-in';
+      g.drawImage(remains(work, gone, t), 0, 0, 390, 450);
+    }
+    g.restore();
+    return;
+  }
+  const front = layer === 'front';
+  if (work === 'acting' && !front) {
+    for (let i = 11; i >= -3; i--) {
+      const rx = 100 + i * 27, ry = 122 + i * 27;
+      oval(g, rx, ry, i < 0 ? 0 : i, t, own(i), 9);
+      if (i !== -1) oval(g, rx + 13, ry + 13, (i < 0 ? 0 : i) + 0.5, t, mix(own(i), GROUND, 0.5), 1.6);
+    }
+  } else if (work === 'camera' && !front) {
+    for (let y = -Math.ceil(up / 57) - 1; y < 6; y++) for (let x = 0; x < 3; x++) {
+      // The frames beside the photo come first, so that each film has one there.
+      const i = y < 1 ? x - y * 3 : x === 2 ? y + 2 : 8 + (y - 1) * 2 + x;
+      view(g, 6 + x * 127, 2 + y * 57, 122, 52, own(i < 8 ? i : i * 3 + 1), i, t);
+    }
+  } else if (work === 'sound') {
+    for (let i = -Math.ceil((up + 40) / 42); i < 8; i++) {
+      if (front !== i > 5) continue;
+      const points = [];
+      for (let x = -5; x <= 395; x += 4) points.push([x, 36 + i * 41.7 + wave(x, t, 0.6 + i * 0.12)]);
+      stroke(g, points, i % 2 ? 6 : 10, own(i));
+    }
+  } else if (work === 'story') {
+    // The turns that wind where the photo is come only as it goes.
+    const inner = (pen: Pen) => { for (let i = 0; i < 7; i++) coil(pen, i + 2, 92 + i * 24.3, t, own(i + 2), front); };
+    if (gone >= 1 || !face) inner(g);
+    else if (gone > 0) {
+      const pen = sheet('coils', 780, 900);
+      pen.scale(2, 2); inner(pen);
+      pen.globalCompositeOperation = 'destination-out'; pen.drawImage(remains(work, gone, t, true), 0, 0, 390, 450);
+      g.drawImage(pen.canvas, 0, 0, 390, 450);
+    }
+    COILS.forEach((y, i) => coil(g, i, y, t, own(i), front));
+  } else if (work === 'staging') {
+    const tone = (c: string, i: number) => (i % 2 ? c : mix(c, GROUND, 0.72));
+    if (!front) for (let i = 0; i < 2; i++) terrace(g, 150 + i * 34, 13, i, t, tone(own(i), i));
+    else {
+      // The rest of the set is raised in front of them, each part from behind the one before it.
+      for (let j = 5; j >= 0; j--) { const k = face ? soft((gone - j * 0.1) / 0.5) : 1; if (k) terrace(g, 216 - j * 34 + (1 - k) * 62, 9, j + 7, t, tone(own(j * 3 + 1), j)); }
+      for (let i = 2; i < 8; i++) terrace(g, 246 + (i - 2) * 20, 9, i, t, tone(own(i), i));
+    }
+  } else if (work === 'editing' && !front) eachStrip(-up, (y, h, i) => cutFilm(g, y, h, i, t, own(i)));
+  else if (work === 'directing' && !front) {
+    for (let i = -7; i < 12; i++) {
+      const r = i < 0 ? 95 + i * 13 : 101 + i * 13.5, points = [[195 - r, 440]];
+      for (let a = Math.PI; a <= TAU + 0.01; a += 0.04) { const k = r + (i < 0 ? 0 : sin(a * 3 + t * 0.35 + i * 0.8) * sin(a - Math.PI) * -2); points.push([195 + cos(a) * k, 178 + sin(a) * k]); }
+      points.push([195 + r, 440]);
+      if (wrote) { g.setLineDash([38, 7, 20, 7, 62, 7, 30, 7, 14, 7, 47, 7]); g.lineDashOffset = -t * 3 * (i % 2 ? 1 : -1); }
+      g.beginPath(); for (const [x, y] of points) g.lineTo(x, y);
+      g.lineCap = 'butt'; g.lineWidth = 8; g.strokeStyle = own(i); g.stroke();
+      g.setLineDash([]);
+    }
+  }
+  g.translate(0, -up);
+  wear(g, W, H + up, 128);
+  g.restore();
+}

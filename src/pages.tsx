@@ -5,6 +5,7 @@ import { contrast, drawDebate, drawMarks, drawPillar, drawReading, drawTheme, dr
 import { isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
+import { MadeBy } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, useStore } from './store.ts';
 import { glide } from './travel.ts';
@@ -140,6 +141,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
   return (
     <>
       <Unfolding name={pillarName(pillar)} idea={title} up={UP[pillar]} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
+        <MadeBy film={film} pillar={pillar} />
         {sound.length > 0 && <p class="caption hot">{listed(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
         {notes.map((n, i) => <Said key={i} pack={pack} note={n} />)}
         {after && (watched

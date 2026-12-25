@@ -55,7 +55,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar) / 2 - 3px); height: 6px; background: var(--accent); }
 .rail { touch-action: none; }
 .tabs .rail a { position: relative; flex: 0 1 auto; min-width: 48px; height: var(--bar); color: var(--ink); }
-.rail::before, .stop::before, .back::before, .caption > i { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
+.rail::before, .stop::before, .back::before, .caption > i, .reach::before, .reach::after { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
 .stop::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 50%; }
 .stop { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); transition: opacity .2s; }
 .rail .name { max-width: 0; overflow: hidden; background: var(--ground); font: 400 1.5rem/1.3 var(--font-voice); white-space: nowrap; text-overflow: ellipsis; opacity: 0; transition: max-width .42s cubic-bezier(.22, .8, .25, 1), padding .42s, opacity .3s; }
@@ -68,7 +68,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* A clean edge, never a haze: words slide under it whole. Over the picture of a pillar or a theme it needs nothing. */
 .top::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 70px); background: var(--ground); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); }
 .top.on::before, .plain .top::before { transform: none; }
-.pillar + .top::before, .shade + .top::before { content: none; }
+.pillar + .top::before, .person + .top::before, .shade + .top::before { content: none; }
 /* On a film's own page the ground is a sheet of its own: words slide under it, and the ribbons run on over it to the top of the screen. */
 .shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 70px); background: var(--ground); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
 .shade.on { transform: none; }
@@ -76,9 +76,11 @@ canvas { display: block; width: 100%; height: 100%; }
 .shade + .top .called { padding-right: 108px; } /* room for the ribbons */
 .back { position: relative; z-index: 0; display: flex; align-items: center; gap: 10px; min-width: 60px; height: 54px; padding-right: 4px; color: var(--ink); pointer-events: auto; }
 .back::before { content: ""; width: 18px; height: 6px; background: var(--accent); }
+/* So short a ribbon would show next to none of the wear, so it lies on a well-worn part of the pattern, twice. */
+.top .back::before { -webkit-mask: var(--wear) -40px -72px / 256px, var(--wear) -20px -37px / 128px; mask: var(--wear) -40px -72px / 256px, var(--wear) -20px -37px / 128px; -webkit-mask-composite: source-in; mask-composite: intersect; }
 .back svg { position: relative; flex: none; }
 /* Over a poster, which may be white, or a picture in solid colours, the arrow brings its own dark ground. */
-.top:not(.on) .back::after, .pillar:has(.solid) + .top .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
+.top:not(.on) .back::after, .pillar:has(.solid) + .top .back::after, .person + .top .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
 .tile { width: 0; height: 54px; overflow: hidden; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); opacity: 0; transform: translateY(-34px); transition: width .42s cubic-bezier(.22, .8, .25, 1), transform .42s cubic-bezier(.22, .8, .25, 1), opacity .3s; }
 .tile img { display: block; width: 36px; height: 54px; object-fit: cover; }
 .top.on .tile { width: 36px; opacity: 1; transform: none; }
@@ -118,11 +120,13 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
 /* Who, when and how long: always one line, set smaller when the names are long. */
 .facts { width: 100%; color: var(--ink-soft); font-size: min(1rem, 20px, (min(100vw, 560px) - 40px) / (var(--letters) * .495)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opening .facts { margin: -10px 0; padding: 10px 0; }
 .opening .stack { width: 100%; }
 .opening .btn { margin-top: 6px; }
 .weave { position: relative; height: 706px; }
 .threads { position: absolute; top: 0; left: 0; }
 .part .caption { font-size: min(.8125rem, 17px); line-height: 1.35; }
+.part .word::after { content: ""; position: absolute; inset: 0; }
 .part { position: absolute; left: var(--space-4); right: 112px; display: grid; gap: 2px; }
 .word { font: 400 60px/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
 /* A list of names that needs a second line breaks before its last name, never inside it. */
@@ -148,6 +152,32 @@ canvas { display: block; width: 100%; height: 100%; }
 .sites { display: flex; gap: 14px; margin: 10px 0 0 -8.5px; } /* the marks start where the letters above them do */
 .sites a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--ink-soft); }
 .sites svg { width: 28px; height: 28px; }
+
+/* Someone who made the film. The picture and their photo go up with the page, and the name stays; see Head in person.tsx. */
+.person { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; padding: 0 var(--space-4); }
+.person .banner { padding-top: calc(var(--top) + var(--deep)); scroll-margin-top: var(--top); }
+.picture { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--top) + var(--deep)); overflow: hidden; }
+.picture canvas { position: absolute; inset: 0; }
+.person .banner .label { position: relative; padding: 0 var(--space-4); }
+.person .woven { padding-top: 2px; font-size: 78px; line-height: .92; }
+.whole { display: block; width: fit-content; }
+.whole > span { display: block; width: fit-content; }
+.person .idea { padding: 18px var(--space-4) 10px; font-size: min(1.75rem, 8vw); line-height: 1.1; }
+.made { margin: 0; padding: 0; list-style: none; }
+.made li > * { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 90px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+.made .poster { flex: none; width: 50px; border-radius: 3px; }
+.called-it { flex: 0 1 auto; max-width: 62%; min-width: 0; display: grid; gap: 4px; }
+.called-it .voice { font-size: 1.5625rem; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+/* A ribbon to a bead, full once the film has been seen. */
+.reach { position: relative; flex: 1 0 44px; height: 24px; margin-right: 2px; }
+.reach::before { content: ""; position: absolute; left: 0; right: 22px; top: 10.5px; height: 3px; background: linear-gradient(to right, transparent, var(--own) 45%); transition: background .4s; }
+.reach.full::before { top: 8px; height: 8px; }
+.reach::after { content: ""; box-sizing: border-box; position: absolute; right: 0; top: 0; width: 24px; height: 24px; border: 3.3px solid var(--own); border-radius: 50%; }
+.reach.full::after { background: var(--own); }
+/* A name that leads to a page of its own, inside a line that may lead somewhere else. */
+.made-by { display: grid; gap: 2px; }
+.part .who { position: relative; z-index: 3; }
+.who { margin: -10px -4px; padding: 10px 4px; color: var(--ink); text-decoration: none; }
 
 /* A pillar or a theme. The picture, the name and the line under it scroll with the page until the name is just under the way back, and stay there; see Unfolding. */
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 0 var(--space-4); }

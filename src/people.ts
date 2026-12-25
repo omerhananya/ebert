@@ -1,0 +1,92 @@
+// The people who made a film, and their other films. Pure functions over plain data. The rules are in docs/RULES.md.
+import type { Pillar } from './pack.ts';
+import type { Found, Meta } from './tmdb.ts';
+
+/** What someone does on a film. Each has a picture: the one of its pillar, or its own for the two that belong to none. */
+export type Work = Pillar | 'editing' | 'directing';
+export const WORKS: Work[] = ['story', 'acting', 'staging', 'camera', 'sound', 'editing', 'directing'];
+
+/** TMDB's names for the jobs, with the work each belongs to and what someone who does it is called. */
+export const JOBS: Record<string, { work: Work; called: string }> = {
+  Director: { work: 'directing', called: 'Director' },
+  Screenplay: { work: 'story', called: 'Writer' },
+  Writer: { work: 'story', called: 'Writer' },
+  Editor: { work: 'editing', called: 'Editor' },
+  'Director of Photography': { work: 'camera', called: 'Cinematographer' },
+  'Production Design': { work: 'staging', called: 'Production designer' },
+  'Production Designer': { work: 'staging', called: 'Production designer' },
+  'Art Direction': { work: 'staging', called: 'Art director' },
+  'Set Decoration': { work: 'staging', called: 'Set decorator' },
+  'Original Music Composer': { work: 'sound', called: 'Composer' },
+  'Sound Designer': { work: 'sound', called: 'Sound designer' },
+  'Supervising Sound Editor': { work: 'sound', called: 'Sound editor' },
+  'Sound Re-Recording Mixer': { work: 'sound', called: 'Sound mixer' },
+  'Production Sound Mixer': { work: 'sound', called: 'Sound mixer' },
+};
+
+export interface Credit extends Found { works: Work[]; released: string; votes: number }
+export interface Person { id: number; name: string; photo: string | null; films: Credit[]; at?: string }
+
+/** The page of someone who worked on a film, after the film's own path. */
+export const personPage = (id: number, work: Work) => `person-${id}-${work}`;
+export function readPersonPage(page: string): { id: number; work: Work } | null {
+  const [, id, work] = /^person-([1-9]\d{0,9})-([a-z]+)$/.exec(page) ?? [];
+  return WORKS.includes(work as Work) ? { id: Number(id), work: work as Work } : null;
+}
+
+/** What they are called on this film. A director who also wrote it is both. */
+export function calledOn(meta: Pick<Meta, 'crew'> | undefined, name: string, work: Work): string {
+  if (work === 'acting') return 'Actor';
+  const jobs = meta?.crew.filter((c) => c.name === name).map((c) => JOBS[c.job]).filter(Boolean) ?? [];
+  if (work === 'directing') return jobs.some((j) => j.work === 'story') ? 'Director and writer' : 'Director';
+  return jobs.find((j) => j.work === work)?.called ?? Object.values(JOBS).find((j) => j.work === work)!.called;
+}
+
+const MOST = 24;
+/**
+ * The films to show for one kind of work, oldest first. Unreleased ones are left out, and so are those with fewer than one rating for every
+ * hundred that the best known has, which keeps out music videos and odds and ends. Of the rest, the 24 with the most ratings. A film in
+ * `keep` stays whatever its ratings.
+ */
+export function filmsOf(person: Person, work: Work, today: string, keep: (film: Credit) => boolean): Credit[] {
+  const out = person.films.filter((f) => f.works.includes(work) && f.released && f.released <= today);
+  const least = Math.max(0, ...out.map((f) => f.votes)) / 100;
+  const known = out.filter((f) => keep(f) || f.votes >= least).sort((a, b) => Number(keep(b)) - Number(keep(a)) || b.votes - a.votes).slice(0, MOST);
+  return known.sort((a, b) => a.released.localeCompare(b.released) || a.title.localeCompare(b.title));
+}
+
+export const PARTS = 8;
+/** The films the picture is made of: eight that follow each other, with the one the reader came from among them. */
+export function around<T>(films: T[], here: number): T[] {
+  const from = Math.min(Math.max(0, here - Math.floor(PARTS / 2)), Math.max(0, films.length - PARTS));
+  return films.slice(from, from + PARTS);
+}
+
+/** Cuts a line of names where someone who has a page is named. The longest name is found first, so no one is cut in two. */
+export function linked(text: string, people: { name: string; id: number }[]): (string | { name: string; id: number })[] {
+  const names = [...people].filter((p) => p.name).sort((a, b) => b.name.length - a.name.length);
+  for (const person of names) {
+    const at = text.indexOf(person.name);
+    if (at < 0) continue;
+    const rest = names.filter((p) => p !== person);
+    return [...linked(text.slice(0, at), rest), person, ...linked(text.slice(at + person.name.length), rest)].filter((part) => part !== '');
+  }
+  return text ? [text] : [];
+}
+
+/** Everyone TMDB credits with one kind of work on a film, as far as they have a page there. */
+export function makers(meta: Meta | undefined, work: Work): { name: string; id: number }[] {
+  const names = work === 'acting' ? meta?.cast ?? [] : meta?.crew.filter((c) => JOBS[c.job]?.work === work).map((c) => c.name) ?? [];
+  return [...new Set(names)].flatMap((name) => (meta?.ids?.[name] ? [{ name, id: meta.ids[name] }] : []));
+}
+
+/** Breaks a name into the two lines that leave the longer one shortest. A single word stays on one. */
+export function twoLines(name: string): string[] {
+  const words = name.trim().split(/\s+/);
+  let best = [name.trim()], least = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')], long = Math.max(...lines.map((l) => l.length));
+    if (long < least) { least = long; best = lines; }
+  }
+  return best;
+}
