@@ -47,8 +47,9 @@ canvas { display: block; width: 100%; height: 100%; }
   outline: none;
   overflow-wrap: break-word;
 }
-.tabs { --accent: var(--accent-soft); z-index: 5; padding-bottom: var(--base); }
+.tabs { --accent: var(--bar-colour); z-index: 5; padding-bottom: var(--base); }
 .tabs a { min-height: var(--bar); }
+.tabs a[aria-current] { color: var(--ink); }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
 .rail { position: relative; display: flex; justify-content: center; width: 100%; max-width: 560px; }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar) / 2 - 3px); height: 6px; background: var(--accent); }
@@ -74,8 +75,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .back { position: relative; z-index: 0; display: flex; align-items: center; gap: 10px; min-width: 60px; height: 54px; padding-right: 4px; color: var(--ink); pointer-events: auto; }
 .back::before { content: ""; width: 18px; height: 6px; background: var(--accent); }
 .back svg { position: relative; flex: none; }
-/* Over a poster, which may be white, the arrow brings its own dark ground. */
-.top:not(.on) .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
+/* Over a poster, which may be white, or a picture in solid colours, the arrow brings its own dark ground. */
+.top:not(.on) .back::after, .pillar:has(.solid) + .top .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
 .tile { width: 0; height: 54px; overflow: hidden; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); opacity: 0; transform: translateY(-34px); transition: width .42s cubic-bezier(.22, .8, .25, 1), transform .42s cubic-bezier(.22, .8, .25, 1), opacity .3s; }
 .tile img { display: block; width: 36px; height: 54px; object-fit: cover; }
 .top.on .tile { width: 36px; opacity: 1; transform: none; }

@@ -34,7 +34,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 Every page inside a film is built the same way, so that a new one can be drawn from this list. Settle these before adding a page.
 
 - **A picture at the top.** It is as wide as the screen, runs up behind the clock, and is drawn from facts about this film. It moves slowly from the moment the page opens.
-- **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. Every letter must still be readable.
+- **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. Shapes that pass close to each other either clearly overlap or do not touch: no torn ends, ticks or stray pieces. Every letter must still be readable.
 - **One line under the name.** It says what this film's page is about. On Debate it is the question being answered.
 - **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture.
 - **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, the line that swings beside the reading.
@@ -62,7 +62,7 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
 - Every target is at least 44px. The two tabs stay in place.
 - Use words instead of icons, except for Settings beside the title on Films, the sites a film links to, and the tab that is not open.
-- The bar at the bottom is always `accent-soft`, whatever film is on screen. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one.
+- The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The open tab's name is in `ink`. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view. A dark poster fades into the page; a pale one sinks through a colour that is already in it: the film's own where the paper has that hue, and otherwise a deeper shade of the paper. Never dye a poster with a colour it does not have there.
 - Words slide under the top bar at a clean edge. They are never faded or fogged. On a film's page the ribbons run on over that edge, behind the way back, to the top of the screen.

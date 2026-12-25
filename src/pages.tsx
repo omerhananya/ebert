@@ -334,11 +334,12 @@ export function Reading({ film, pack, scene }: PageProps) {
   const items = piecesOf(pack, scene), pieces = items.map(({ swings, colour }) => ({ minutes: swings, colour }));
   return (
     <>
-      <Unfolding name="Reading" idea={kindsOf(items.map((r) => r.kind))} up={0} draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
+      <Unfolding name="Reading" idea={kindsOf(items.map((r) => r.kind))} draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
         <div class="to-read" ref={list}>
           <Picture class="minutes" draw={(g, w, h, t) => {
             const places = [...list.current!.querySelectorAll<HTMLElement>('.read')].map((el): [number, number] => [el.offsetTop, el.offsetHeight]);
-            if (places.length === pieces.length) drawMinutes(g, w, h, t, pieces, places);
+            const { top } = g.canvas.getBoundingClientRect();
+            if (places.length === pieces.length) drawMinutes(g, w, h, t, pieces, places, [-top - 60, innerHeight - top + 60]);
           }} />
           {items.map((r) => (
             <Outside class="read" href={r.url} key={r.url}>
