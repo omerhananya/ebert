@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawDebate, drawPillar, drawReading, drawTheme, drawVoice, FEET, GROUND, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
-import { isWatched, listed, type Film } from './library.ts';
+import { isWatched, listed, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
@@ -12,24 +12,26 @@ import { go } from './way.ts';
 
 type Stop = { name: string; page: string };
 /** Every page of a film, in reading order: its pillars, its themes, then the rest. */
-export function trail(pack: Pack, watched: boolean): Stop[][] {
-  return [
+export function trail(pack: Pack | undefined, watched: boolean, notes = watched): Stop[][] {
+  const last = notes ? [{ name: 'Notes', page: 'notes' }] : [];
+  return !pack ? [last] : [
     PILLARS.map((p) => ({ name: pillarName(p), page: p })),
     pack.themes.map((t, i) => ({ name: t.name, page: `theme-${i + 1}` })),
     [
       ...(watched ? [{ name: 'Debate', page: 'debate' }, { name: 'Anecdotes', page: 'stories' }] : []),
       { name: 'Reading', page: 'reading' },
+      ...last,
     ],
   ];
 }
-function useTrail(film: Film, pack: Pack, page: string) {
+function useTrail(film: Film, pack: Pack | undefined, page: string) {
   const { library } = useStore();
-  const parts = trail(pack, isWatched(library, film));
+  const watched = isWatched(library, film), parts = trail(pack, watched, page === 'notes' || watched || wordsOf(library, film.id).length > 0);
   return { parts, at: Math.max(0, parts.findIndex((part) => part.some((p) => p.page === page))) };
 }
 
 /** The pages beside this one, as beads on a ribbon along the bottom. The one he is on is its name. A finger can slide along them. */
-export function Rail({ film, pack, page }: { film: Film; pack: Pack; page: string }) {
+export function Rail({ film, pack, page }: { film: Film; pack?: Pack; page: string }) {
   const { parts, at } = useTrail(film, pack, page);
   const slide = useRef<{ x: number; on: boolean } | null>(null);
   const over = (e: PointerEvent) => {
@@ -89,7 +91,7 @@ const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', buil
  * this, so scrolling never moves a picture. It runs down behind the name, and what is `near` is drawn again in front of it. With no `up`,
  * the picture stands on the feet of the letters. `--pin` is how far down the part that stays reaches, for a line that is to stay under it.
  */
-function Unfolding({ name, idea, up, draw, near, children }: { name: string; idea?: string; up?: number; draw: Draw; near: Draw; children: ComponentChildren }) {
+export function Unfolding({ name, idea, up, draw, near, children }: { name: string; idea?: string; up?: number; draw: Draw; near: Draw; children: ComponentChildren }) {
   const view = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null);
   const [place, setPlace] = useState<CSSProperties>({}), [pin, setPin] = useState(0);
   useOpenTop();
@@ -344,6 +346,7 @@ export function Reading({ film, pack, scene }: PageProps) {
             </Outside>
           ))}
         </div>
+        <Onward film={film} pack={pack} page="reading" />
       </Unfolding>
       <Top back={film.title} film={film} />
     </>

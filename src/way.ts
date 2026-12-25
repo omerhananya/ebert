@@ -1,6 +1,9 @@
 // The way back. It goes up one level, from a page to its film to the tab he came from, however he moved about in between.
 // The browser's own history is kept to those levels, so the phone's swipe back follows them too.
 
+/** Sent when the tab he is on is touched again. */
+export const AGAIN = 'again';
+
 const HOME = 'films';
 const FURTHEST = 'furthest';
 const EDGE = 24; // px
@@ -8,7 +11,7 @@ const EDGE = 24; // px
 /** The pages over this one, from the top. */
 export function above(to: string): string[] {
   const [page, id, part] = to.split('/');
-  if (page === 'film') return part ? [HOME, `film/${id}`] : [HOME];
+  if (page === 'film') return !part ? [HOME] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
   return page === 'settings' ? [HOME] : page === 'pictures' ? [HOME, 'settings'] : [];
 }
 const level = (to: string) => above(to).length;

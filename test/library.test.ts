@@ -243,3 +243,15 @@ test('lists: a comma before the last of three or more', () => {
   assert.equal(lib.listed(['A', 'B']), 'A and B');
   assert.equal(lib.listed(['A', 'B', 'C']), 'A, B, and C');
 });
+
+test('his words: newest first, with reviews from Letterboxd, and the ones shown under the title', () => {
+  const library = lib.emptyLibrary(), note = (id: string, createdAt: string, more = {}) => ({ id, filmId: 'a', text: id, createdAt, updatedAt: createdAt, ...more });
+  library.notes.push(note('jot', '2026-12-01T20:00:00Z', { moment: 'during' }), note('after', '2026-12-01T22:00:00Z', { moment: 'after' }), note('later', '2026-12-09T10:00:00Z'), { ...note('other', '2026-12-10T10:00:00Z'), filmId: 'b' }, note('draft', '2026-12-08T10:00:00Z', { review: true }));
+  const viewing = (review: string | null, date: string | null) => ({ filmId: 'a', date, rating: null, liked: false, rewatch: false, review, feedId: null, entryLink: null, exportLink: null });
+  library.viewings.push(viewing('from there', '2026-12-05'), viewing(null, '2026-12-06'), viewing('undated', null));
+  assert.deepEqual(lib.wordsOf(library, 'a').map((w) => [w.text, w.kind]), [['later', 'Note'], ['draft', 'Review'], ['from there', 'On Letterboxd'], ['after', 'After'], ['jot', 'During'], ['undated', 'On Letterboxd']]);
+  assert.equal(lib.wordsOf(library)[0].text, 'other');
+  assert.equal(lib.lastTime(lib.wordsOf(library, 'a'))?.text, 'after');
+  assert.equal(lib.lastTime(lib.wordsOf(library, 'b'))?.text, 'other');
+  assert.equal(lib.lastTime([]), undefined);
+});

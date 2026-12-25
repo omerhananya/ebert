@@ -447,6 +447,32 @@ export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
   wear(g, W, LONG);
 }
 
+/** How long each word is. The pictures of his notes are made of these, never of the words. */
+export const lengthsOf = (text: string) => text.split(/\s+/).filter(Boolean).slice(0, 300).map((word) => word.length);
+/** A written line: one slab for each word, as long as the word. It runs off both sides and sways as one. With no words it is a ruled line. */
+function slabs(g: Pen, W: number, y: number, tall: number, lengths: number[], row: number, t: number, colour: string) {
+  g.fillStyle = colour;
+  if (!lengths.length) { g.fillRect(-5, y + tall * 0.8, W + 10, tall * 0.13); return; }
+  let i = row * 3;
+  for (let x = -tall * (4 + ((row * 4.7) % 6)) + sin(t * 0.22 + row * 1.9) * tall; x < W + 5;) {
+    const long = lengths[i++ % lengths.length] * tall * 0.62;
+    g.beginPath(); g.roundRect(x, y, long, tall, tall * 0.2); g.fill();
+    x += long + tall * 0.72;
+  }
+}
+/** His notes on a film as written lines, one note after the other, each in its own colour and over again until the picture is full. One line is in front of the name's feet. */
+export function drawNotes(g: Pen, s: Scene, notes: number[][], t: number, near = false) {
+  const { width: W } = SHEET, many = max(1, notes.length), line = (row: number, y: number, deep: number) => slabs(g, W, y, 9.2, notes[row % many] ?? [], row, t, mix(s.colours[(notes.length ? row % many : row) % 3], GROUND, deep));
+  if (near) line(0, notes.length ? FEET - 7 : FEET - 2, 1);
+  else for (let row = 0; row < 15; row++) line(row, 4 + row * 19, [1, 0.62, 0.36][(row + (row % many)) % 3] * (row > 10 ? 0.6 : 1));
+  wear(g, W, LONG);
+}
+/** Single written lines on a page, each at its height and in its colour. */
+export function drawWords(g: Pen, W: number, H: number, t: number, lengths: number[], lines: [y: number, colour: string][], tall: number) {
+  lines.forEach(([y, colour], row) => slabs(g, W, y, tall, lengths, row, t, colour));
+  wear(g, W, H, 128);
+}
+
 export type Bead = 'none' | 'open' | 'waiting';
 export interface Ribbon { colour: string; people: number; beads: Bead[] }
 /** Where the five pillars sit, from the top of the weave, and where it ends. */

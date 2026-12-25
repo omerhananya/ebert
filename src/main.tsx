@@ -4,19 +4,21 @@ import './tokens.css';
 import '../design/project/components/bundle.css';
 import './app.css';
 import { FilmPage } from './film.tsx';
-import { AGAIN, Library } from './home.tsx';
+import { Library } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
 import { Rail } from './pages.tsx';
+import { Notebook, Write, WRITES } from './notes.tsx';
 import { refresh, start, useStore } from './store.ts';
 import { Tonight } from './tonight.tsx';
 import { travel } from './travel.ts';
-import { keepWay, route } from './way.ts';
+import { AGAIN, keepWay, route } from './way.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
 const TABS: [to: string, name: string, icon: string][] = [
   ['', 'Tonight', 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'],
   ['films', 'Films', 'M4 3.5h16v17H4zM8 3.5v17M16 3.5v17M4 9.2h4M4 14.8h4M16 9.2h4M16 14.8h4M8 12h8'],
+  ['notebook', 'Notebook', 'M5 3.5h14v17H5zM8.5 8.500h7M8.5 12h7M8.5 15.500h3.500'],
 ];
 const scrolls: Record<string, number> = {}; // where each tab was left
 let moved = false; // whether he has gone anywhere yet
@@ -53,16 +55,17 @@ function App() {
   if (film && pack && mode === 'watch') return <Watch film={film} pack={pack} />;
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
-  const tab = page ? 'films' : '';
+  if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} page={mode} />;
+  const tab = page === 'notebook' ? page : page ? 'films' : '', rail = film && mode && (pack || mode === 'notes');
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>
       {problem && <p class="body" role="alert">{problem}</p>}
-      {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
+      {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page === 'notebook' ? <Notebook /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
     <nav class="tabs" aria-label="Main">
-      {film && pack && mode && <Rail film={film} pack={pack} page={mode} />}
-      {!(film && pack && mode) && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
+      {rail && <Rail film={film} pack={pack} page={mode} />}
+      {!rail && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
         onClick={() => { if (to === path) { dispatchEvent(new Event(AGAIN)); scrollTo({ top: 0 }); } }}>{to === tab ? name : <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>}</a>)}
     </nav>
     </>

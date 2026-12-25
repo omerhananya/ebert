@@ -45,13 +45,13 @@ Up to three films from the watchlist, picked in this order:
 ## Film page
 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
-- **Order:** the five pillars, every theme, debate, anecdotes, then reading. Before the film, debate and anecdotes are left out.
-- **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
+- **Order:** the five pillars, every theme, debate, anecdotes, reading, then notes. Before the film, debate and anecdotes are left out, and so is notes unless something has been written.
+- **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day and the rating.
 - **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer, or else the art director or set decorator; the cinematographer; the composer, or else the sound designer, sound editor or sound mixer. A missing one is left out. Lists of names take a comma before the last "and" when there are three or more, and one that needs a second line breaks before that "and".
 - **Without a pack:** the same page. The pillars do not open, and have no beads.
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom, and each page opens as the finger reaches it.
-- **How a page opens:** pillars, themes, debate and reading all open the same way, with a picture, the page's name as wide as the screen and one line under it. They move up with the page and stop at the top, and the rest is read below them. Scrolling never moves a picture, and a page ends where its text does. A theme has no line under its name.
+- **How a page opens:** pillars, themes, debate, reading and notes all open the same way, with a picture, the page's name as wide as the screen and one line under it. They move up with the page and stop at the top, and the rest is read below them. Scrolling never moves a picture, and a page ends where its text does. A theme has no line under its name.
 - **Debate:** opens after the film. The line under the name is the question being answered, and the next question pushes it out. Each answer lies on a wave of its own, in the order the pack gives them.
 - **Reading:** the line under the name says which kinds there are. Each piece names its kind in the colour of its leaves in the book.
 - **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes. A long story is set smaller, so every card has one height and the page does not scroll.
@@ -59,7 +59,12 @@ Up to three films from the watchlist, picked in this order:
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
 - **Going back:** from a pillar or theme, the film's page is where it was left.
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
-- **Notes:** kept on the phone and in backups. For now only the one on the opening is shown.
+- **Last time:** once the film is watched, the newest words written right after it are shown under the opening, or otherwise the newest of all. They say Today on the day they were written.
+- **Notes:** every note, review draft and Letterboxd review of the film, newest first by the day it was written. A Letterboxd review cannot be changed here.
+- **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
+- **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
+- **Notebook:** the same words for every film. The film written about last comes first, and under it all its words, newest first. The search finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
+- **Kept safe:** notes stay on the phone and are in the backup.
 
 ## Pictures
 
@@ -81,6 +86,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
 - **Debate, the picture:** one wave for each answer, in the colour it has further down. The first is in front of the name.
 - **Reading, the picture:** an open book. It has one leaf for every minute there is to read, and one block of leaves for each piece, coloured by kind. The leaves sway a little, and none turns. In front of the name lies the near edge of the same blocks.
+- **Notes, the picture:** written lines, one slab for each word and as long as the word, up to 300 words from each note. The notes take turns, line by line, and repeat until the picture is full. With no notes the lines are bare rules. One line is in front of the name's feet.
 - **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.

@@ -1,21 +1,18 @@
 import type { ComponentChildren, CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawOwn, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
-import { addToWatchlist, isWatched, listed, listedAs, ratingOf, viewingsOf, type Film, type Note } from './library.ts';
+import { addToWatchlist, isWatched, listed, listedAs, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, day, directorOf, filmPath, Facts, Names, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Names, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { LastTime, NotesPage } from './notes.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
 import { wayUp } from './way.ts';
-
-const letterboxd = (film: Film) =>
-  film.filmLink ?? film.shortLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null) ??
-  `https://letterboxd.com/search/${encodeURIComponent([film.title, film.year].filter(Boolean).join(' '))}/`;
 
 /** The film's own page, in one of the two forms the research workflow can read. */
 const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null);
@@ -26,7 +23,7 @@ export function FilmPage({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
   const pack = packs.get(film.id);
   const look = useLook(film);
-  return <div class="tinted" style={tint(look)}>{pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
+  return <div class="tinted" style={tint(look)}>{page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
 }
 
 function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }) {
@@ -68,8 +65,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const look = useLook(film);
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
-  const notes = library.notes.filter((n) => n.filmId === film.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  const words = watched && (notes.find((n) => n.moment === 'after') ?? notes[0]);
+  const notes = watched || wordsOf(library, film.id).length > 0;
   return (
     <>
       <Leave film={film} />
@@ -79,11 +75,11 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
           <Facts text={[directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ')} />
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
-          {words && <p class="stayed">{words.text}</p>}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
         </header>
       </div>
+      <LastTime film={film} />
       <div class={pack ? undefined : 'hung'}>
       {!pack && <Picture class="own-ribbons" draw={own.draw} />}
       <div class="weave">
@@ -108,10 +104,11 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         </nav>
       )}
       <div class="under">
-        {pack && (
+        {(pack || notes) && (
           <nav class="lines" aria-label="More on this film">
-            {watched && <><a href={filmPath(film, 'debate')}><span data-part="debate">Debate</span></a><a href={filmPath(film, 'stories')}>Anecdotes</a></>}
-            <a href={filmPath(film, 'reading')}><span data-part="reading">Reading</span></a>
+            {pack && watched && <><a href={filmPath(film, 'debate')}><span data-part="debate">Debate</span></a><a href={filmPath(film, 'stories')}>Anecdotes</a></>}
+            {pack && <a href={filmPath(film, 'reading')}><span data-part="reading">Reading</span></a>}
+            {notes && <a href={filmPath(film, 'notes')}><span data-part="notes">Notes</span></a>}
           </nav>
         )}
         <Actions film={film} box={own.box}>{pack && <Picture class="own-ribbons" draw={own.draw} />}</Actions>
@@ -139,7 +136,7 @@ function Leave({ film }: { film: Film }) {
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
   }, [film.id]);
-  return <><div class="shade" ref={shade} /><Top back={wayUp() ? 'Films' : 'Tonight'} film={film} name={film.title} bar={bar} /></>;
+  return <><div class="shade" ref={shade} /><Top back={{ films: 'Films', notebook: 'Notebook' }[wayUp()] ?? 'Tonight'} film={film} name={film.title} bar={bar} /></>;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {
@@ -226,20 +223,4 @@ function NoPack({ film }: { film: Film }) {
       <p class="body soft" role="status">{said}</p>
     </div>
   );
-}
-
-export function addNote(notes: Note[], filmId: string, text: string, moment?: Note['moment']) {
-  const now = new Date().toISOString();
-  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now, ...(moment && { moment }) });
-}
-
-/** The words being written, kept safe before they are saved. */
-export function useDraft(film: Film) {
-  const { library } = useStore();
-  const text = library.unsaved[film.id] ?? '';
-  return {
-    text,
-    write: (value: string) => { void edit((l) => { if (value) l.unsaved[film.id] = value; else delete l.unsaved[film.id]; }); },
-    save: (moment?: Note['moment']) => edit((l) => { addNote(l.notes, film.id, text, moment); delete l.unsaved[film.id]; }),
-  };
 }

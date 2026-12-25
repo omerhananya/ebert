@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, ON_DEEP, ON_LIGHT, drawDebate, drawOwn, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawNotes, drawOwn, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -71,6 +71,7 @@ test('every picture draws with and without facts, at any moment, using real numb
   for (const t of [0, 13, 4000]) for (const near of [false, true]) {
     for (const voices of [0, 1, 2, 7]) drawDebate(pen as never, scene, voices, t, near);
     for (const pieces of [[], [piece(1)], [piece(5), piece(40), piece(300)]]) { drawReading(pen as never, pieces, t, near); }
+    for (const notes of [[], [[]], [[3]], [[1, 7, 4], [90], [2, 2]]]) { drawNotes(pen as never, scene, notes, t, near); drawWords(pen as never, 390, 80, t, notes[0] ?? [], [[4, '#ff8040']], 9); }
     for (const beads of [0, 1, 2, 3]) for (const colours of [['#ff8040'], ['#ff8040', '#80ff40', '#4080ff']]) drawOwn(pen as never, 390, 1000, t, colours, Array.from({ length: beads }, (_, i) => ({ y: 780 + i * 72, full: 0.5 })));
   }
 });
@@ -90,6 +91,22 @@ test('reading: one leaf for every minute', () => {
   const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? (() => { if (key === 'fill') shapes++; return { addColorStop() {} }; }) });
   drawReading(pen, [4, 11, 27].map((minutes) => ({ minutes, colour: '#ff8040' })), 3);
   assert.equal(shapes, 4 + 11 + 27);
+});
+
+test('notes: a slab is as long as its word', () => {
+  const long: number[] = [];
+  const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? ((...a: number[]) => { if (key === 'roundRect') long.push(a[2]); return { addColorStop() {} }; }) });
+  assert.deepEqual(lengthsOf(' One  two,\nthree '), [3, 4, 5]);
+  drawWords(pen, 390, 40, 0, lengthsOf('I remember'), [[4, '#ff8040']], 10);
+  assert.ok(long.length > 6 && long.every((l, i) => Math.abs(l - (i % 2 ? 8 : 1) * 6.2) < 0.001));
+});
+
+test('every picture the app draws can be seen in the design system', () => {
+  const parts = new URL('../design/project/components/', import.meta.url);
+  const shown = readdirSync(parts).map((part) => new URL(`${part}/preview.html`, parts)).filter((file) => existsSync(file)).map((file) => readFileSync(file, 'utf8')).join('');
+  const drawn = [...readFileSync(new URL('../src/art.ts', import.meta.url), 'utf8').matchAll(/^export function (draw\w+)/gm)].map(([, name]) => name);
+  assert.ok(drawn.length > 8);
+  assert.deepEqual(drawn.filter((name) => !shown.includes(name)), []);
 });
 
 test('the colours in the code are those of the design system', () => {

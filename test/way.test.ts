@@ -36,3 +36,10 @@ test('a page over a missing film still leads to it', () => {
   assert.deepEqual(above('pictures'), ['films', 'settings']);
   assert.equal(up(['films', 'settings', 'pictures']), 'settings');
 });
+
+test('writing leads back to the notes, and the Notebook is a tab', () => {
+  assert.equal(up(walk('films', 'film/heat', 'film/heat/notes', 'film/heat/write')), 'film/heat/notes');
+  assert.equal(up(['notebook', 'film/heat/edit-1']), 'film/heat/notes');
+  assert.equal(up(walk('notebook', 'film/heat/notes', 'film/heat')), 'notebook');
+  assert.deepEqual(walk('films', 'film/heat', 'notebook'), ['notebook']);
+});

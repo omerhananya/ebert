@@ -39,6 +39,8 @@ export interface Note {
   updatedAt: string;
   /** When it was written, if that was during the film or right after it. */
   moment?: 'during' | 'after';
+  /** A draft for Letterboxd. */
+  review?: boolean;
 }
 
 /** Everything personal, and all of it goes in the backup. */
@@ -335,6 +337,21 @@ export interface Backup {
   savedAt: string;
   library: Library;
 }
+
+/** Something he wrote: a note, a review drafted here, or a review that came from Letterboxd, which has no `id` and is not changed here. */
+export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' }
+
+/** Everything he wrote, or only about one film, newest first. What has no date comes last. */
+export function wordsOf(library: Library, filmId?: string): Words[] {
+  const ours = (item: { filmId: string }) => !filmId || item.filmId === filmId;
+  return [
+    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, kind: n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
+    ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, kind: 'On Letterboxd' })),
+  ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+}
+
+/** The words shown under a film's title: the newest written right after it, or else the newest of all. */
+export const lastTime = (words: Words[]): Words | undefined => words.find((w) => w.kind === 'After') ?? words[0];
 
 export const makeBackup = (library: Library, savedAt: string): Backup => ({ app: 'ebert', version: 1, savedAt, library });
 
