@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, drawDebate, drawMinutes, drawOwn, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, drawDebate, drawOwn, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -70,7 +70,7 @@ test('every picture draws with and without facts, at any moment, using real numb
   const scene = sceneOf(pack, PLAIN, ['Drama']), piece = (minutes: number) => ({ minutes, colour: '#ff8040' });
   for (const t of [0, 13, 4000]) for (const near of [false, true]) {
     for (const voices of [0, 1, 2, 7]) drawDebate(pen as never, scene, voices, t, near);
-    for (const pieces of [[], [piece(1)], [piece(5), piece(40), piece(300)]]) { drawReading(pen as never, pieces, t, near); drawMinutes(pen as never, 76, 900, t, pieces, pieces.map((_, i) => [i * 200, 150])); }
+    for (const pieces of [[], [piece(1)], [piece(5), piece(40), piece(300)]]) { drawReading(pen as never, pieces, t, near); }
     for (const beads of [0, 1, 2, 3]) for (const colours of [['#ff8040'], ['#ff8040', '#80ff40', '#4080ff']]) drawOwn(pen as never, 390, 1000, t, colours, Array.from({ length: beads }, (_, i) => ({ y: 780 + i * 72, full: 0.5 })));
   }
 });
@@ -83,6 +83,13 @@ test('ribbons never bend sharply where they pass a pillar', () => {
     const [x, y] = line[i], [px, py] = line[i - 1];
     if (y > py && WEAVE_ROWS.slice(0, 4).some((row) => Math.abs((y + py) / 2 - row) < 3)) assert.ok(Math.abs((x - px) / (y - py)) < 0.15, `bends at ${y}`);
   }
+});
+
+test('reading: one leaf for every minute', () => {
+  let shapes = 0;
+  const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? (() => { if (key === 'fill') shapes++; return { addColorStop() {} }; }) });
+  drawReading(pen, [4, 11, 27].map((minutes) => ({ minutes, colour: '#ff8040' })), 3);
+  assert.equal(shapes, 4 + 11 + 27);
 });
 
 test('without a pack every ribbon ends at a bead of its own', () => {

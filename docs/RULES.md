@@ -53,7 +53,7 @@ Up to three films from the watchlist, picked in this order:
 - **Along the ribbon:** a finger can slide across the beads at the bottom, and each page opens as the finger reaches it.
 - **How a page opens:** pillars, themes, debate and reading all open the same way, with a picture, the page's name as wide as the screen and one line under it. They move up with the page and stop at the top, and the rest is read below them. Scrolling never moves a picture, and a page ends where its text does. A theme has no line under its name.
 - **Debate:** opens after the film. The line under the name is the question being answered, and the next question pushes it out. Each answer lies on a wave of its own, in the order the pack gives them.
-- **Reading:** the line under the name says which kinds there are. Beside the pieces runs a line that swings once for every minute of the one it passes, coloured by kind.
+- **Reading:** the line under the name says which kinds there are. Each piece names its kind in the colour of its leaves in the book.
 - **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes. A long story is set smaller, so every card has one height and the page does not scroll.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
@@ -80,7 +80,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides. The name stands in a frame of its own, and the nearest layer of that shot is in front of it.
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
 - **Debate, the picture:** one wave for each answer, in the colour it has further down. The first is in front of the name.
-- **Reading, the picture:** one coil for each piece, with one swing for every minute it takes. The shortest is in front of the name.
+- **Reading, the picture:** an open book. It has one leaf for every minute there is to read, and one block of leaves for each piece, coloured by kind. The leaves sway a little, and none turns. In front of the name lies the near edge of the same blocks.
 - **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.

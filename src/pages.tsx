@@ -1,7 +1,7 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawDebate, drawMinutes, drawPillar, drawReading, drawTheme, drawVoice, FEET, GROUND, LONG, mix, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { contrast, drawDebate, drawPillar, drawReading, drawTheme, drawVoice, FEET, GROUND, LONG, mix, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { isWatched, listed, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
@@ -326,20 +326,15 @@ export function kindsOf(kinds: string[]): string {
 export function piecesOf(pack: Pack, scene: Scene) {
   const items = pack.reading.filter((r) => sourcesFor(pack, r).length), kinds = [...new Set(items.map((r) => r.kind))];
   const tones = [...scene.colours, mix(scene.colours[0], '#ffffff', 0.55)];
-  return items.map((r) => ({ ...r, swings: Math.max(1, Math.round(r.minutes)), colour: tones[kinds.indexOf(r.kind) % tones.length] }));
+  return items.map((r) => ({ ...r, leaves: Math.max(1, Math.round(r.minutes)), colour: tones[kinds.indexOf(r.kind) % tones.length] }));
 }
 
 export function Reading({ film, pack, scene }: PageProps) {
-  const list = useRef<HTMLDivElement>(null);
-  const items = piecesOf(pack, scene), pieces = items.map(({ swings, colour }) => ({ minutes: swings, colour }));
+  const items = piecesOf(pack, scene), pieces = items.map(({ leaves, colour }) => ({ minutes: leaves, colour }));
   return (
     <>
-      <Unfolding name="Reading" idea={kindsOf(items.map((r) => r.kind))} up={0} draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
-        <div class="to-read" ref={list}>
-          <Picture class="minutes" draw={(g, w, h, t) => {
-            const places = [...list.current!.querySelectorAll<HTMLElement>('.read')].map((el): [number, number] => [el.offsetTop, el.offsetHeight]);
-            if (places.length === pieces.length) drawMinutes(g, w, h, t, pieces, places);
-          }} />
+      <Unfolding name="Reading" idea={kindsOf(items.map((r) => r.kind))} draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
+        <div class="to-read">
           {items.map((r) => (
             <Outside class="read" href={r.url} key={r.url}>
               <span class="caption"><span style={{ color: r.colour }}>{r.kind[0].toUpperCase() + r.kind.slice(1)}</span> <span class="soft">{[`${r.minutes} min`, r.spoiler !== 'none' && `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}</span></span>

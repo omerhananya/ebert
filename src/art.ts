@@ -240,14 +240,17 @@ interface Cord { points: number[][]; width: number; front: boolean; colour: (i: 
 /** One pass along a line, piece by piece: it swells and brightens as it turns towards us, and thins and darkens as it turns away. */
 function run(g: Pen, { points, width, front, colour }: Cord, half: -1 | 0 | 1, gap: 'none' | 'cut' | 'ground') {
   const [low, high] = front ? [0.5, 1] : [0.26, 0.66];
-  g.lineCap = gap === 'none' ? 'round' : 'butt';
+  g.lineCap = gap === 'cut' ? 'butt' : 'round';
   if (gap === 'cut') g.globalCompositeOperation = 'destination-out';
   for (let i = 1; i < points.length; i++) {
     const [x, y, depth] = points[i - 1], [x2, y2] = points[i];
     if (half && depth > 0 !== half > 0) continue;
     // Where a line changes halves the gap beside it fades away, or it would cut into itself.
     g.globalAlpha = gap !== 'none' && half ? min(1, max(0, depth - 0.15) * 3) : 1;
-    g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2);
+    g.beginPath();
+    if (gap === 'cut' && i > 1) { g.moveTo(points[i - 2][0], points[i - 2][1]); g.lineTo(x, y); } // over the piece before, or a bend would leave fine ticks between them
+    else g.moveTo(x, y);
+    g.lineTo(x2, y2);
     g.strokeStyle = gap === 'none' ? mix(colour(i), GROUND, low + (high - low) * min(1, max(0, 0.5 + depth * 0.62))) : GROUND;
     g.lineWidth = width * (1 + 0.24 * depth) + (gap === 'none' ? 0 : 4); g.stroke();
   }
@@ -406,36 +409,38 @@ export function drawVoice(g: Pen, W: number, H: number, t: number, tone: string,
 }
 
 export interface Piece { minutes: number; colour: string }
-/** How far through its swings a line is, `u` of the way along its piece. It starts and ends each piece at rest. */
-const swung = (u: number, minutes: number) => TAU * minutes * (u - 0.7 * sin(TAU * u) / TAU);
 
-/** One coil for each piece to read, side by side, each swinging once for every minute it takes. The shortest, which hangs loosest, is in front of the name. */
-export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
-  const lane = SHEET.width / pieces.length, last = 352, loosest = pieces.reduce((best, { minutes }, k) => (minutes < pieces[best].minutes ? k : best), 0);
-  cords(g, pieces.map(({ minutes, colour }, k) => {
-    const points: number[][] = [], steps = max(160, minutes * 26), pitch = last / minutes;
-    for (let i = 0; i <= steps; i++) {
-      const u = i / steps, a = TAU * minutes * u + k * 1.7 + t * 0.3;
-      points.push([lane * (k + 0.5) + sin(a) * (k === loosest ? 58 : min(34, lane * 0.62)) + sin(t * 0.4 + u * 5 + k) * 3, u * (last + 14) - 14 + cos(a) * min(6, pitch * 0.2), cos(a)]);
-    }
-    return { points, width: min(k === loosest ? 4.2 : 6, pitch * 0.42), front: k === loosest, colour: () => colour };
-  }), near, true);
-  wear(g, SHEET.width, LONG);
+/** A leaf of the open book, from its spine outwards. `a` runs from -1, lying flat on the left, to 1 on the right. */
+function leaf(a: number): number[][] {
+  const points: number[][] = [], steps = 22, long = 372 / steps;
+  let x = SHEET.width / 2 + a * 5, y = FEET + 46;
+  for (let i = 0; i <= steps; i++) { points.push([x, y]); const lean = a * 1.42 * (0.3 + (0.95 * i) / steps); x += sin(lean) * long; y -= cos(lean) * long; }
+  return points;
 }
-/** The line beside the pieces: it swings once for every minute of the one it passes, and runs straight between them. `places` is where each stands. */
-export function drawMinutes(g: Pen, W: number, H: number, t: number, pieces: Piece[], places: [top: number, tall: number][]) {
-  let from = -4;
-  const x0 = W / 2, drift = t * 0.35;
-  const straight = (to: number, colour: string) => { const points: number[][] = []; for (let y = from; y <= to; y += 4) points.push([x0, y, cos(drift)]); points.push([x0, to, cos(drift)]); if (to > from) run(g, { points, width: 6, front: true, colour: () => colour }, 0, 'none'); };
-  pieces.forEach(({ minutes, colour }, k) => {
-    const [top, tall] = places[k], points: number[][] = [], steps = max(80, minutes * 26);
-    straight(top, colour);
-    for (let i = 0; i <= steps; i++) { const u = i / steps, a = swung(u, minutes) + drift, wide = min(1, u * 6, (1 - u) * 6); points.push([x0 + sin(a) * (W / 2 - 8) * wide * wide * (3 - 2 * wide), top + u * tall, cos(a)]); }
-    const width = min(6, (tall / minutes) * 0.5);
-    run(g, { points, width: max(1.5, width), front: true, colour: () => colour }, 0, 'none');
-    from = top + tall;
-  });
-  wear(g, W, H, 128);
+/**
+ * An open book: one leaf for every minute there is to read, and one block of leaves for each piece, in the order of the page and the colour of its
+ * kind. The leaves sway a little. In front of the name's feet lies the near edge of the same blocks.
+ */
+export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
+  const { width: W } = SHEET, all = pieces.reduce((sum, { minutes }) => sum + minutes, 0), shape = (points: number[][], colour: string) => { g.beginPath(); for (const [x, y] of points) g.lineTo(x, y); g.closePath(); g.fillStyle = colour; g.fill(); };
+  if (!all) return;
+  if (near) {
+    // Seen from its near edge, the book rises to both sides of its spine.
+    const edge = (down: number) => Array.from({ length: 63 }, (_, i) => { const x = i * 4 - 4, u = min(1, abs(x - W / 2) / 74); return [x, FEET + 12 + down - 15 * sin(u * 1.9) * u + sin(t * 0.5 + x / 50) * 1.2]; });
+    let down = 0;
+    shape([...edge(-4), [W + 5, 420], [-5, 420]], GROUND);
+    for (const { minutes, colour } of pieces) { shape([...edge(down), [W + 5, 420], [-5, 420]], colour); down += max(5, (46 * minutes) / all); shape([...edge(down - 1.6), [W + 5, 420], [-5, 420]], GROUND); }
+    wear(g, W, LONG);
+    return;
+  }
+  const sway = (a: number) => a + 0.022 * sin(t * 0.45 + a * 3) * (1 - a * a), space = min(0.03, 0.2 / pieces.length), each = (2 - space * (pieces.length - 1)) / all;
+  let a = -1;
+  for (const { minutes, colour } of pieces) {
+    for (let m = 0; m < minutes; m++) { shape([...leaf(sway(a)), ...leaf(sway(a + each)).reverse()], mix(colour, GROUND, m % 2 ? 0.8 : 1)); a += each; }
+    a += space;
+  }
+  dusk(g);
+  wear(g, W, LONG);
 }
 
 export type Bead = 'none' | 'open' | 'waiting';
