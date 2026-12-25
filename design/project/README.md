@@ -254,7 +254,14 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-Nothing at the moment.
+**The whole Guide** (agreed on 25 December 2026). Six chapters are too few. It grows to about 42, in six parts, all from *Film Art*, 12th edition. How the first page and the new chapters look is being chosen from boards 163 to 167 of "Ebert guide".
+
+- **Telling:** Suspense, Cause and effect, Time, Openings and endings, Through their eyes, Narrators, Motifs.
+- **Looking:** Focus, Framing, Close-up, Light, Colour, Off screen, The moving camera, Long takes.
+- **Joining:** Cut, Score, Continuity, Crosscutting, Jump cuts, Sound off screen.
+- **Kinds of film:** Genre, Thrillers, Westerns, Horror, Musicals, Documentary, Experimental film, Animation.
+- **Movements:** Early cinema, The studio years, Expressionism, Surrealism, Soviet Montage, Italian Neorealism, French New Wave, New Hollywood, Hong Kong.
+- **Meaning:** Interpretation, Good or bad, Auteurs, Taken for granted.
 
 When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 
