@@ -102,7 +102,7 @@ const SCENES: Record<string, Drawing> = {
   },
   // The eye never changes. What it sees does.
   'close-up'(g, t, near) {
-    const much = swing(t), X = 195, Y = 158, blink = 1 - 0.93 * ease(1 - abs((t % 7.3) - 0.13) / 0.13), light = mix(mix(INK, GROUND, 0.55), WARM, much);
+    const much = swing(t), X = 195, Y = 158, blink = 1 - 0.93 * ease(1 - abs((t % 15) - 0.3) / 0.3), light = mix(mix(INK, GROUND, 0.55), WARM, much);
     const lid = (up: 1 | -1, lift: number) => steps(81, (_, i) => {
       const x = i * 5 - 200, q = max(0, 1 - (x / (182 + lift * 1.5)) ** 2);
       return [X + x, Y + up * (q ** 0.82 * (up < 0 ? 98 * blink : 66) + lift * (0.72 + 0.28 * q)) + x * 0.045, 0.55 * cos(x * 0.012 + lift * 0.05)];
@@ -278,7 +278,7 @@ const SCENES: Record<string, Drawing> = {
   },
   // Meaning. A little of it shows above the water, and most of it lies below.
   meaning(g, t, near) {
-    const rise = sin(t * 0.4) * 5, water = (x: number, i = 0) => 116 + i * 17 + sin(x * 0.02 + t * 0.5 + i * 0.8) * (4 + i * 0.4);
+    const rise = sin(t * 0.4) * 8, water = (x: number, i = 0) => 116 + i * 17 + sin(x * 0.02 + t * 0.5 + i * 0.8) * (4 + i * 0.4);
     if (!near) {
       const top = [[128, 122], [158, 66], [186, 82], [212, 30], [246, 88], [272, 122]], under = [[104, 122], [70, 178], [96, 244], [150, 286], [204, 330], [262, 272], [318, 214], [296, 150], [280, 122]];
       const move = (points: number[][]) => points.map(([x, y]) => [x, y + rise]), clip = (points: number[][]) => { g.beginPath(); for (const [x, y] of points) g.lineTo(x, y); g.closePath(); g.clip(); };
@@ -294,7 +294,7 @@ const SCENES: Record<string, Drawing> = {
   },
   // Nothing stands straight.
   expressionism(g, t, near) {
-    const s = sin(t * 0.25), lean = s * 9, walls = [[-30, 60, 18, 250], [58, -20, 44, 238], [128, 40, 150, 226], [262, 26, 236, 226], [338, -26, 352, 238], [420, 40, 384, 250]];
+    const s = sin(t * 0.25), lean = s * 17, walls = [[-30, 60, 18, 250], [58, -20, 44, 238], [128, 40, 150, 226], [262, 26, 236, 226], [338, -26, 352, 238], [420, 40, 384, 250]];
     if (!near) {
       const X = 206 + s * 10, Y = 220;
       for (let i = 0; i < 15; i++) { const a = PI * (0.03 + 0.94 * (i / 14)); line(g, [[X + cos(a) * 26, Y], [X + cos(a) * 520, Y + sin(a) * 330]], mix(i % 2 ? WARM : PALE, GROUND, i % 2 ? 0.72 : 0.4), i % 2 ? 4.5 : 2); }
@@ -306,7 +306,7 @@ const SCENES: Record<string, Drawing> = {
         line(g, [half(0, 1), half(2, 3)], GROUND, 4); line(g, [half(0, 3), half(1, 2)], GROUND, 4);
       }
       // A doorway, and a shadow that comes out of it.
-      const long = 1 + 0.35 * sin(t * 0.4);
+      const long = 1 + 0.5 * sin(t * 0.4);
       shape(g, [[168, 218], [180 + lean * 0.5, 108], [236 + lean * 0.5, 92], [244, 218]], mix(PALE, GROUND, 0.92));
       shape(g, [[196, 218], [201, 150], [208, 142], [215, 150], [220, 218]], GROUND);
       shape(g, [[196, 218], [220, 218], [150 - 60 * long, 330 + 70 * long], [96 - 70 * long, 330 + 60 * long]], GROUND);
@@ -316,7 +316,7 @@ const SCENES: Record<string, Drawing> = {
   // Light through a gate, and a small picture that never quite holds still.
   'early-cinema'(g, t, near) {
     if (near) return;
-    const X = 350, Y = 60, shake = floor(t * 9), gone = turn(t * 0.12, 1), size = 0.25 + gone * 2.4, x = between(80, 128, gone), y = between(136, 168, gone);
+    const X = 350, Y = 60, shake = floor(t * 5.6), gone = turn(t * 0.12, 1), size = 0.25 + gone * 2.4, x = between(80, 128, gone), y = between(136, 168, gone);
     const box = [[26, 88], [196, 74], [196, 214], [26, 232]].map(([a, b]) => [a + sin(shake * 7.1) * 0.8, b + cos(shake * 3.7) * 1.2]);
     for (let i = 0; i <= 26; i++) line(g, [[X, Y], [196, between(74, 214, i / 26)]], mix(i < 13 ? PALE : WARM, GROUND, 0.3 + 0.25 * abs(sin(i * 1.7 + t * 0.8))), 1.6);
     shape(g, box, mix(PALE, GROUND, 0.92));
@@ -461,7 +461,7 @@ const SCENES: Record<string, Drawing> = {
   // One thing turns, and throws a different shadow on each side.
   interpretation(g, t, near) {
     if (near) return;
-    const Y = 150, R = 36, H = 40, round = 0.62 + 0.175 * sin(t * 0.3);
+    const Y = 150, R = 36, H = 40, round = 0.66 + 0.42 * sin(t * 0.3);
     for (const side of [-1, 1]) {
       const tone = side < 0 ? COOL : WARM;
       g.save(); g.translate(195 + side * 122, Y); g.transform(1, side * -0.2, 0, 1, 0, 0);
@@ -480,9 +480,19 @@ const SCENES: Record<string, Drawing> = {
 };
 export const SHOWN = Object.keys(SCENES);
 
+/** How fast each one goes, so that a change can be seen within a few seconds. Those with little in them need more. */
+const PACE: Record<string, number> = {
+  guide: 1.3, telling: 1.4, looking: 1.8, joining: 1.8, movements: 2.4, meaning: 2.2,
+  suspense: 1.5, focus: 1.9, framing: 1.8, 'close-up': 2.2, cut: 1.3, score: 1.6, expressionism: 2.6, interpretation: 3,
+  'early-cinema': 1.6, 'studio-years': 2, surrealism: 2, 'soviet-montage': 1.6, 'italian-neorealism': 1.4, 'french-new-wave': 1.3, 'new-hollywood': 1.8, 'hong-kong': 1.5,
+  'good-or-bad': 2, auteurs: 1.3, 'taken-for-granted': 2,
+};
+/** When each stands with animations off. The pace turns on this moment, so it never changes what is seen then. */
+const STILL = 20;
+
 /** One of the pictures, on a sheet 390 wide. */
 export function drawScene(name: string, g: Pen, t: number, near = false) {
   g.lineJoin = g.lineCap = 'round';
-  SCENES[name](g, t, near);
+  SCENES[name](g, STILL + (t - STILL) * PACE[name], near);
   wear(g, FRAME.width, FRAME.height, 130);
 }

@@ -28,7 +28,7 @@ export function GuidePage({ page, from }: { page: string; from: string }) {
 }
 
 const onSheet = (g: CanvasRenderingContext2D, w: number, up = 0) => { g.scale(w / FRAME.width, w / FRAME.width); g.translate(0, -up); };
-const READING = 0.7, RESTS = 90; // how fast things move in a chapter, and how far down it, in pixels, the picture at the top comes to rest
+const READING = 0.5, READS = 90; // how fast the picture at the top of a chapter goes while the text is read, and how far down, in pixels, that begins
 
 /** Keeps names on one line and as large as they can be: `most` of the page's width, or less for a long one. */
 function fitted(names: () => HTMLElement[], most: number) {
@@ -45,16 +45,16 @@ function fitted(names: () => HTMLElement[], most: number) {
   return () => removeEventListener('resize', fit);
 }
 
-/** The picture and the name, as large as the page is wide. They stay at the top. With `rests` the picture is slower, and comes to rest while the text is read. */
-function Head({ name, scene, inside, rests }: { name: string; scene: string; inside?: boolean; rests?: boolean }) {
+/** The picture and the name, as large as the page is wide. They stay at the top. With `calms` the picture goes slower while the text is read. */
+function Head({ name, scene, inside, calms }: { name: string; scene: string; inside?: boolean; calms?: boolean }) {
   const word = useRef<HTMLSpanElement>(null), own = useRef({ last: -1, at: 0, pace: 1 });
   const time = (t: number) => {
     const o = own.current, passed = o.last < 0 ? 0 : t - o.last;
     if (o.last < 0) o.at = t;
     o.last = t;
-    if (!rests) return t;
-    o.pace += ((scrollY > RESTS ? 0 : 1) - o.pace) * (1 - Math.exp(-passed * 3));
-    return (o.at += passed * READING * o.pace);
+    if (!calms) return t;
+    o.pace += ((scrollY > READS ? READING : 1) - o.pace) * (1 - Math.exp(-passed * 3));
+    return (o.at += passed * o.pace);
   };
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
@@ -139,7 +139,7 @@ function Idea({ id, says = [] }: { id: string; says?: string[] }) {
   const { high, says: places } = IDEAS[id];
   return (
     <div class="shows" style={{ aspectRatio: `${FRAME.width} / ${high}` }}>
-      <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawIdea(id, g, t * READING); }} />
+      <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawIdea(id, g, t); }} />
       {says.map((words, i) => <p key={words} class="caption" style={{ left: `${(places![i][0] / FRAME.width) * 100}%`, top: `${(places![i][1] / high) * 100}%` }}>{words}</p>)}
     </div>
   );
@@ -177,17 +177,17 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
   const last = at.lastIndexOf(' ');
   return (
     <>
-      <Head name={name} scene={id} inside rests />
+      <Head name={name} scene={id} inside calms />
       <div class="idea">{when && <p class="caption">{when}</p>}<p>{ask}</p></div>
       <section class="lesson"><Prose text={is} />{idea('is')}
         {ways && <>{ways.film && <Films films={[ways.film]} leads />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose">{w.text}</dd></div>)}</dl></>}
       </section>
       <section class="voice-of" style={{ color: contrast(tone, ON_LIGHT) > contrast(tone, ON_DEEP) ? ON_LIGHT : ON_DEEP }}>
-        <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t * READING, tone, 1, LIFT)} />
+        <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, tone, 1, LIFT)} />
         <h2>What it does to you</h2><Prose text={[does]} />
       </section>
       <div class="lesson after-wave">
-        <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t * READING, GROUND, 2, LIFT)} />
+        <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, 2, LIFT)} />
         {idea('does')}
         {more.map((m, i) => <section key={m.name}><h2>{m.name}</h2>{!i && idea('more')}<Prose text={m.text} /></section>)}
         {films && <section><h2>What to look for</h2><Films films={films} leads={leads} /></section>}

@@ -13,6 +13,6 @@ document.querySelectorAll('[data-scene]').forEach((canvas) => {
   Ebert.play(canvas, (g, w, h, t) => { g.scale(w / 390, w / 390); g.translate(0, -up); Ebert.drawScene(scene, g, t, near !== undefined); });
 });
 document.querySelectorAll('[data-wave]').forEach((canvas) => { const i = Number(canvas.dataset.wave); Ebert.play(canvas, (g, w, h, t) => Ebert.drawVoice(g, w, h, t, Ebert.WAVES[i], i, 40)); });
-document.querySelectorAll('[data-idea]').forEach((canvas) => Ebert.play(canvas, (g, w, h, t) => { g.scale(w / 390, w / 390); Ebert.drawIdea(canvas.dataset.idea, g, t * .7); }));
+document.querySelectorAll('[data-idea]').forEach((canvas) => Ebert.play(canvas, (g, w, h, t) => { g.scale(w / 390, w / 390); Ebert.drawIdea(canvas.dataset.idea, g, t); }));
 document.querySelectorAll('[data-ebb]').forEach((canvas) => Ebert.play(canvas, (g, w, h, t) => Ebert.drawVoice(g, w, h, t * .7, Ebert.GROUND, 2, 40)));
 </script>
