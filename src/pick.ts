@@ -1,16 +1,4 @@
-// Which of a film's posters to use. A poster stays unless something is wrong with it, by the rules in docs/RULES.md.
-
-/** Posters chosen by hand, by their names at TMDB. One of these is used wherever a film has it. */
-const CHOSEN = new Set([
-  '5Ulsu9bkvaAd2us1gUzDd9oNwkz.jpg', '6yfUrKuLTY9ekWxpmkhFeADLrlD.jpg', '82LbtI1uPNiVEgpALcHvchQxOAY.jpg',
-  '8JSCh4eBOQMZRQIjeuJfVX10lBc.jpg', '8lQOvLNZrge8w1ovSATDmMEUBpZ.jpg', '9KkCXMiAXHqVoeEk1K08epNaoXH.jpg',
-  '9VeqoKEMhiuvOL3XtNHgSnSTIKR.jpg', 'RlnnmH8G6qbUanCxbRK2ht5rqK.jpg', 'evraoQG0l9URU1dKPXTtjMzPOPo.jpg',
-  'gEFE36jmr1FCNv0mUX8EUVws073.jpg', 'hQBGGoecYccQP6NHpUxyIapBQQz.jpg', 'jc6xkhDb5eCNawP0MrfcE5mLJw1.jpg',
-  'k1XTh35FY3O5g4p8ER4BYCx05yx.jpg', 'nl1SAmCwaOCCI6TLZp6yu9dzqBq.jpg', 'nprODlgWtWhoqpypAvbUhQTXhP6.jpg',
-  'qFKs6A4PGKMz6ESswQaSjUlamly.jpg', 'rEo860V07AXZGUJByxe3wA8hf9J.jpg', 'rPDxoZlizVEk3jyLYu7nJBOVZuS.jpg',
-  'rrMsbSukzMhe9ik5oLGO9gvaaVB.jpg', 't2Wj3qvHUCLFqe2HZIfGvMOmWDy.jpg', 'ubgZ6CiNzKpW77jV8B1FosUY9aR.jpg',
-  'wwDbalOYCUuwPt1nd3TONja9KGz.jpg', 'zu4OYtNVI78evEWtAI3VSi9ash0.jpg',
-]);
+// Which of a film's posters to use, and which part of it a band on the Films page shows. The rules are in docs/RULES.md. Nothing is chosen or placed by hand.
 
 /** A picture as rows of red, green, blue and alpha, as a canvas gives it. */
 export interface Pixels { data: ArrayLike<number>; width: number; height: number }
@@ -26,26 +14,75 @@ export function isPoor({ data, width }: Pixels): boolean {
   return change / (52 * 54) < 0.055 || white / (22 * 60) > 0.7;
 }
 
-/** Whether two posters are the same picture, with or without its lettering. Both are 60 by 90. */
-export function isTwin(a: Pixels, b: Pixels): boolean {
-  let n = 0, ma = 0, mb = 0, aa = 0, bb = 0, ab = 0;
-  for (let k = 0; k < 60 * 90 * 4; k += 4) { const p = bright(a.data, k), q = bright(b.data, k); n++; ma += p; mb += q; aa += p * p; bb += q * q; ab += p * q; }
-  return (ab / n - (ma / n) * (mb / n)) / Math.sqrt((aa / n - (ma / n) ** 2) * (bb / n - (mb / n) ** 2) || 1) > 0.85;
+const lights = ({ data }: Pixels) => Float32Array.from({ length: 60 * 90 }, (_, i) => bright(data, i * 4) / 255);
+/** How far a poster leans to red, green, or blue on average, to tell a black and white copy from one in colour. */
+function tint({ data }: Pixels): [number, number] {
+  let warm = 0, cold = 0;
+  for (let k = 0; k < 60 * 90 * 4; k += 4) { warm += data[k] - data[k + 1]; cold += data[k + 1] - data[k + 2]; }
+  return [warm / 5400 / 255, cold / 5400 / 255];
 }
+const SIZES = [1, 0.96, 1.04, 0.92, 1.08, 0.88, 0.82, 0.76, 0.7];
+/**
+ * How much of a copy without lettering is found in the film's own poster, from 0 to 1. They are compared piece by piece, so a title across one of them
+ * does not count for much, and at several sizes and places, because the copies are often cropped a little differently. Both are 60 by 90.
+ */
+export async function alike(own: Pixels, clean: Pixels, rest: Rest = none): Promise<number> {
+  const a = lights(own), b = lights(clean), one = tint(own), other = tint(clean);
+  if (Math.hypot(one[0] - other[0], one[1] - other[1]) >= 0.13) return 0;
+  const pieces: { x: number; y: number; mean: number; spread: number }[] = [];
+  for (let y = 1; y < 89; y += 8) for (let x = 2; x < 58; x += 8) {
+    let sum = 0, squares = 0;
+    for (let j = y; j < y + 8; j++) for (let i = x; i < x + 8; i++) { const v = b[j * 60 + i]; sum += v; squares += v * v; }
+    pieces.push({ x, y, mean: sum / 64, spread: Math.sqrt(Math.max(0, squares / 64 - (sum / 64) ** 2)) });
+  }
+  let best = 0;
+  for (const size of SIZES) {
+    const far = size < 0.86 ? 14 : 4;
+    for (let down = -far; down <= far; down++) for (let across = -2; across <= 2; across++) {
+      let detailed = 0, found = 0, all = 0, good = 0;
+      for (const { x, y, mean, spread } of pieces) {
+        let n = 0, sum = 0, squares = 0, both = 0;
+        for (let j = y; j < y + 8; j++) {
+          const v = Math.round((j - 45) * size + 45 + down);
+          if (v < 0 || v > 89) continue;
+          for (let i = x; i < x + 8; i++) {
+            const u = Math.round((i - 30) * size + 30 + across);
+            if (u < 0 || u > 59) continue;
+            const p = a[v * 60 + u];
+            n++; sum += p; squares += p * p; both += p * b[j * 60 + i];
+          }
+        }
+        if (n < 40) continue;
+        const here = sum / n, varies = Math.sqrt(Math.max(0, squares / n - here * here)), apart = Math.abs(here - mean), detail = spread > DETAIL;
+        const same = n < 64 ? apart < 0.2 : detail ? (both / n - here * mean) / (varies * spread + 1e-6) > 0.75 && apart < 0.25 : apart < 0.16 && varies < 0.07;
+        all++;
+        if (same) good++;
+        if (detail) { detailed++; if (same) found++; }
+      }
+      if (all >= 50) best = Math.max(best, Math.min(detailed ? found / detailed : 0, good / all + 0.15));
+    }
+    await rest();
+  }
+  return best;
+}
+const DETAIL = 0.045, SAME = 0.6;
 
+type Rest = () => Promise<unknown>;
+const none: Rest = async () => {};
 interface Shape { left: number; right: number; top: number; foot: number; tall: number; tone: number }
+/** The three ways a poster is read for lettering: by its light, its red, and its blue. */
+const READINGS = [bright, (d: ArrayLike<number>, k: number) => d[k], (d: ArrayLike<number>, k: number) => d[k + 2]];
 
 /**
  * Whether there is lettering above the fade: four or more flat, sharp shapes of one height and tone, side by side on one line.
  * `picture` is 240 by 360. It gives way after each step, so that a phone keeps drawing meanwhile.
  */
-export async function hasLetters({ data, width: W, height: H }: Pixels, rest: () => Promise<unknown> = async () => {}): Promise<boolean> {
+export async function hasLetters({ data, width: W, height: H }: Pixels, rest: Rest = none, tallest = 130): Promise<boolean> {
   const tones = new Float32Array(W * H), seen = new Uint8Array(W * H), line = new Int32Array(W * H);
-  const read = [(k: number) => bright(data, k), (k: number) => data[k], (k: number) => data[k + 2]];
-  for (const tone of read) {
-    for (let k = 0; k < W * H; k++) tones[k] = tone(k * 4);
+  for (const read of READINGS) {
+    for (let k = 0; k < W * H; k++) tones[k] = read(data, k * 4);
     for (let level = 40; level <= 220; level += 20) for (const over of [false, true]) {
-      if (inRow(shapes(tones, seen, line, W, H, level, over), H)) return true;
+      if (inRow(shapes(tones, seen, line, W, H, level, over, tallest), H)) return true;
       await rest();
     }
   }
@@ -53,7 +90,7 @@ export async function hasLetters({ data, width: W, height: H }: Pixels, rest: ()
 }
 
 /** Every flat, sharp-edged piece that is brighter, or not brighter, than `level` and could be a letter. */
-function shapes(tones: Float32Array, seen: Uint8Array, line: Int32Array, W: number, H: number, level: number, over: boolean): Shape[] {
+function shapes(tones: Float32Array, seen: Uint8Array, line: Int32Array, W: number, H: number, level: number, over: boolean, tallest: number): Shape[] {
   const found: Shape[] = [];
   seen.fill(0);
   for (let start = 0; start < W * H; start++) {
@@ -74,7 +111,7 @@ function shapes(tones: Float32Array, seen: Uint8Array, line: Int32Array, W: numb
       }
     }
     const wide = right - left + 1, tall = foot - top + 1;
-    if (tall < 7 || tall > 70 || wide < 2 || wide > tall * 1.7 || size / (wide * tall) < 0.2 || left < 3 || right > W - 4 || top < 4) continue;
+    if (tall < 7 || tall > tallest || wide < 2 || wide > tall * 1.7 || size / (wide * tall) < 0.2 || left < 3 || right > W - 4 || top < 4) continue;
     if (sharp / rim < 70 || Math.sqrt(Math.max(0, squares / size - (sum / size) ** 2)) > 34) continue;
     found.push({ left, right, top, foot, tall, tone: sum / size });
   }
@@ -95,13 +132,191 @@ function inRow(all: Shape[], H: number): boolean {
   return false;
 }
 
-/** The film's own poster, unless something is `wrong` with it and one of the `others` is better. The same picture without its fault, a `twin`, comes before any other. */
-export async function pickPoster(own: string, others: string[], wrong: (poster: string) => Promise<boolean>, twin: (poster: string) => Promise<boolean> = async () => false): Promise<string> {
-  const chosen = others.find((poster) => CHOSEN.has(poster.slice(1)));
-  if (chosen) return chosen;
-  if (!others.length || !(await wrong(own))) return own;
-  const alike = await Promise.all(others.map((poster) => twin(poster).catch(() => false)));
-  const order = [...others.filter((_, i) => alike[i]), ...others.slice(0, 8).filter((_, i) => !alike[i])];
-  for (const poster of order) if (!(await wrong(poster).catch(() => true))) return poster;
-  return own;
+
+interface Line { from: number; to: number; wide: number; tall: number; tone: number }
+/**
+ * Where a poster has lettering, as blocks of its 90 rows. `picture` is 240 by 360. A copy that is said to have none is asked for more before a row of
+ * shapes counts, so that a shark keeps its teeth.
+ */
+export async function lettering({ data, width: W, height: H }: Pixels, clean: boolean, rest: Rest = none): Promise<[from: number, to: number][]> {
+  const tones = new Float32Array(W * H), seen = new Uint8Array(W * H), line = new Int32Array(W * H), rows = new Float32Array(90), sure: Line[] = [];
+  let maybe: Line[] = [];
+  for (const read of READINGS) {
+    for (let k = 0; k < W * H; k++) tones[k] = read(data, k * 4);
+    for (let level = 40; level <= 220; level += 30) for (const over of [false, true]) {
+      const all = shapes(tones, seen, line, W, H, level, over, 130);
+      for (const first of all) {
+        const row = [first];
+        let near = true;
+        for (const next of all) {
+          const last = row.at(-1)!, gap = next.left - last.right;
+          if (next.left <= last.left + 1 || gap < -2 || gap > last.tall * 1.1) continue;
+          if (Math.abs(next.foot - last.foot) > last.tall * 0.16 || Math.abs(next.tall - last.tall) > last.tall * 0.3 || Math.abs(next.tone - last.tone) > 22) continue;
+          if (gap > last.tall * 0.28) near = false;
+          row.push(next);
+        }
+        const made = { from: first.top >> 2, to: first.foot >> 2, wide: (row.at(-1)!.right - first.left) / W, tall: first.tall, tone: first.tone };
+        const many = row.length;
+        if (clean ? many >= 6 || (many >= 4 && near && made.to < 54) : many >= 4 || (many === 3 && near && first.tall >= 26)) sure.push(made);
+        else if (many >= 2) maybe.push(made);
+      }
+      await rest();
+    }
+  }
+  // Two or three letters count when they stand right above or below a line of lettering, in its size and tone.
+  for (let turn = 0; turn < 2; turn++) maybe = maybe.filter((m) => {
+    const beside = sure.some((s) => Math.abs(m.tall - s.tall) < s.tall * 0.45 && Math.abs(m.tone - s.tone) < 30 && ((m.from - s.to >= -1 && m.from - s.to <= 6) || (s.from - m.to >= -1 && s.from - m.to <= 6)));
+    if (beside) sure.push(m);
+    return !beside;
+  });
+  const fill = (from: number, to: number, wide: number) => { for (let y = from; y <= Math.min(89, to); y++) rows[y] = Math.max(rows[y], wide); };
+  for (const s of sure) fill(s.from, s.to, s.wide);
+  const big = clean ? undefined : sure.filter((s) => s.tall >= 40).sort((a, b) => b.wide - a.wide)[0];
+  if (big) { const all = sameInk(data, W, H, big); if (all) fill(...all, 0.5); }
+  const blocks: [number, number][] = [];
+  for (let y = 0; y < 90; y++) if (rows[y] > 0.12) { const last = blocks.at(-1); if (last && y - last[1] <= 4) last[1] = y; else blocks.push([y, y]); }
+  return blocks;
+}
+/** Large lettering that runs off the poster or is broken: the rest of it is in the same even ink, right above or below what was found. */
+function sameInk(data: ArrayLike<number>, W: number, H: number, { from, to, tone }: Line): [number, number] | null {
+  const light = Float32Array.from({ length: W * H }, (_, k) => bright(data, k * 4)), ink = new Float32Array(90), around = [1, -1, 2, -2, W, -W, 2 * W, -2 * W];
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
+    const k = y * W + x;
+    if (Math.abs(light[k] - tone) < 18 && around.every((s) => Math.abs(light[k + s] - light[k]) < 12)) ink[y >> 2] += 1 / (4 * W);
+  }
+  const reach = (y: number, way: number) => { let end = y; for (let gap = 0; y >= 0 && y < 90 && gap <= 7; y += way) if (ink[y] > 0.035) { end = y; gap = 0; } else gap++; return end; };
+  const top = reach(from, -1), foot = reach(to, 1);
+  let elsewhere = 0;
+  for (let y = 0; y < 90; y++) if (y < top || y > foot) elsewhere += ink[y];
+  // Where that tone is all over the poster it is no ink.
+  return foot - top < 72 && elsewhere / Math.max(1, 90 - (foot - top + 1)) < 0.02 ? [top, foot] : null;
+}
+
+/** The part of a poster that a band shows, in 90ths of its height, with what is trimmed off its sides as parts of its width. */
+export interface Place {
+  from: number; rows: number; left: number; right: number;
+  /** Lettering ends right above it, so nothing from above may show. */
+  under: boolean;
+  /** The row by which the picture has to be gone, because its lettering begins. */
+  stop: number | null;
+}
+const LEAST = 34, MOST = 80;
+/** Where a band begins and ends. `small` is 60 by 90 and `large` 240 by 360. `clean` when the poster is said to have no lettering. */
+export async function placeOf(small: Pixels, large: Pixels, clean: boolean, rest: Rest = none): Promise<Place> {
+  const W = 60, H = 90, d = small.data, at = (x: number, y: number) => bright(d, (y * W + x) * 4) / 255;
+  const blocks = await lettering(large, clean, rest), inside = (y: number) => blocks.some(([a, b]) => y >= a && y <= b);
+  const mean = [0, 1, 2].map((c) => { let sum = 0; for (let k = c; k < W * H * 4; k += 4) sum += d[k]; return sum / (W * H); });
+  // How much stands out in each row: sharp detail, a colour unlike the rest, and skin. The middle counts for more than the sides.
+  const stands = new Float32Array(H), across = new Float32Array(H), flat = new Uint8Array(H);
+  let total = 0;
+  for (let y = 0; y < H; y++) {
+    let sum = 0, low = 9, high = -9;
+    for (let x = 0; x < W; x++) {
+      const k = (y * W + x) * 4, r = d[k], g = d[k + 1], b = d[k + 2], most = Math.max(r, g, b), least = Math.min(r, g, b);
+      const strong = most ? (most - least) / most : 0, hue = most === least ? 0 : most === r ? ((g - b) / (most - least)) * 60 : 200;
+      const skin = r > g && g > b && hue > 4 && hue < 42 && strong > 0.15 && strong < 0.72 && most > 75 ? 1 : 0;
+      const v = at(x, y), edge = x < W - 1 && y < H - 1 ? Math.abs(v - at(x + 1, y)) + Math.abs(v - at(x, y + 1)) : 0;
+      sum += (edge * 1.5 + ((Math.abs(r - mean[0]) + Math.abs(g - mean[1]) + Math.abs(b - mean[2])) / 765) * 0.6 + skin * 0.16) * (1 - 0.5 * Math.abs(x / 30 - 1));
+      if (x < W - 1) across[y] += Math.abs(v - at(x + 1, y));
+      if (x > 2 && x < W - 3) { low = Math.min(low, v); high = Math.max(high, v); }
+    }
+    stands[y] = inside(y) ? 0 : sum;
+    flat[y] = high - low < 0.13 && across[y] < 0.9 ? 1 : 0;
+    total += stands[y];
+  }
+  for (let y = 0; y < H; y++) stands[y] /= total || 1;
+
+  // Where it starts: at the top, right under lettering, or where there is only background. Anywhere else costs a lot.
+  const busiest = Math.max(...across) || 1;
+  let best: { from: number; rows: number; score: number } | null = null;
+  for (let from = 0; from <= H - LEAST; from++) {
+    if (inside(from)) continue;
+    const under = blocks.some(([, b]) => from - b >= 1 && from - b <= 3), start = !from || (flat[from] && flat[from - 1]) ? 0 : under ? 0.03 : 0.1 + (0.45 * across[from]) / busiest;
+    for (let rows = LEAST; rows <= 62 && from + rows <= H; rows++) {
+      let kept = 0, words = 0;
+      for (let y = from; y < from + rows; y++) kept += stands[y] * (y > from + rows - 7 ? 0.6 : 1);
+      for (const [a, b] of blocks) if (b >= from && a < from + rows - 1) words += a < from || b >= from + rows - 10 ? 0.6 : 0.3;
+      const score = kept - 0.0085 * Math.min(rows, 48) - 0.0112 * Math.max(0, rows - 48) - start - words - 0.0012 * from;
+      if (!best || score > best.score) best = { from, rows, score };
+    }
+  }
+  const middle = (list: number[]) => [...list].sort((p, q) => p - q)[list.length >> 1];
+  if (best) {
+    const foot = blocks.find(([a]) => a >= best!.from + 30)?.[0] ?? H;
+    if (clean && best.from > 0 && !blocks.some(([a]) => a < best!.from)) {
+      // With no lettering above, only plain background may be left out.
+      const seen = [...stands.slice(0, foot)], base = middle(seen) * 0.7, out = seen.map((v) => Math.max(0, v - base)), all = out.reduce((p, q) => p + q, 0) || 1;
+      if (out.slice(0, best.from).reduce((p, q) => p + q, 0) / all > 0.05) {
+        let kept = 0, y = 0;
+        for (; y < best.from; y++) { kept += out[y]; if (kept > all * 0.012) break; }
+        y = Math.max(0, y - 3);
+        best = { ...best, from: y, rows: Math.min(MOST, best.rows + best.from - y) };
+      }
+    }
+    // Where it ends. A film's own poster has its title somewhere. If it was not found it is taken to stand low, and the band stays above that.
+    if (clean || blocks.length) {
+      const end = blocks.find(([a]) => a >= best!.from + 30)?.[0] ?? H, seen = [...stands.slice(best.from, end)], base = middle(seen) * 0.7;
+      const out = seen.map((_, i) => { const near = seen.slice(Math.max(0, i - 1), i + 2); return Math.max(0, near.reduce((p, q) => p + q, 0) / near.length - base); });
+      const all = out.reduce((p, q) => p + q, 0) || 1, quiet = (all / seen.length) * 0.12;
+      let kept = 0, n = 0;
+      for (; n < seen.length; n++) { kept += out[n]; if (kept >= all * 0.93) break; }
+      // Never through something that is still going on.
+      while (clean && n < seen.length - 3 && (out[n + 1] > quiet || out[n + 2] > quiet)) n++;
+      best.rows = Math.max(best.rows, Math.min(MOST, n + 2, end - best.from));
+    }
+  } else {
+    const last = blocks.at(-1), from = last && last[1] <= 62 ? last[1] + 2 : 0;
+    best = { from, rows: from ? H - from : 48, score: 0 };
+  }
+  let { from, rows } = best;
+
+  // A printed frame or a strip at the side: even columns that end in one hard edge down most of the band.
+  const row = (y: number) => Math.min(359, Math.round(y * 4)), light = (x: number, y: number) => bright(large.data, (y * 240 + x) * 4);
+  const strip = (edge: number, way: number) => {
+    for (let j = 2; j < 56; j++) {
+      let hard = 0, n = 0, sum = 0, squares = 0;
+      for (let y = row(from) + 4; y < row(from + rows) - 20; y += 3) {
+        const v = light(edge + way * (j - 2), y);
+        n++; sum += v; squares += v * v;
+        if (Math.abs(light(edge + way * (j + 2), y) - v) > 26) hard++;
+      }
+      if (Math.sqrt(Math.max(0, squares / n - (sum / n) ** 2)) > 16) return 0;
+      if (hard / n > 0.68) return (j + 2) / 240;
+    }
+    return 0;
+  };
+  let left = strip(0, 1), right = strip(239, -1);
+  const under = blocks.some(([, b]) => b < from && from - b <= 6);
+  if (left && right && Math.abs(left - right) < 16 / 240) {
+    left = right = Math.max(left, right);
+    const frame = Math.ceil(left * 60); // it runs along the top as well
+    if (from < frame) { rows -= Math.min(6, frame - from); from = frame; }
+  } else { if (left > 26 / 240) left = 0; if (right > 26 / 240) right = 0; }
+  const next = blocks.find(([a]) => a >= from + rows - 3);
+  return { from, rows, left, right, under, stop: next ? next[0] - 1 : null };
+}
+
+/** How the rule sees a poster: 60 by 90, and 240 by 360. */
+export interface Eyes { small(poster: string): Promise<Pixels>; large(poster: string): Promise<Pixels> }
+/** The film's own picture, in a copy without its words when there is one. Another picture only when its own has a fault and no good clean copy. `twin` says that it is still the film's own picture. */
+export async function pickPoster(own: string, others: string[], eyes: Eyes, rest: Rest = none): Promise<{ poster: string; twin: boolean }> {
+  const weak = async (poster: string) => isPoor(await eyes.small(poster)) || hasLetters(await eyes.large(poster), rest), stays = { poster: own, twin: true };
+  const mine = await eyes.small(own);
+  if (!others.length) return stays;
+  const near: { poster: string; how: number }[] = [];
+  for (const poster of others) {
+    const how = await eyes.small(poster).then((clean) => alike(mine, clean, rest), () => 0);
+    if (how >= SAME) near.push({ poster, how });
+  }
+  const twins: string[] = [], bad = await weak(own);
+  for (const { poster } of near.sort((a, b) => b.how - a.how)) {
+    // Some that are said to have no lettering still do.
+    const words = await eyes.large(poster).then(async (large) => (await hasLetters(large, rest, 70)) || (await lettering(large, true, rest)).length > 0, () => true);
+    if (words) continue;
+    if (!bad || !isPoor(await eyes.small(poster))) return { poster, twin: true };
+    twins.push(poster);
+  }
+  if (!bad) return stays;
+  for (const poster of others.slice(0, 8)) if (!twins.includes(poster) && !(await weak(poster).catch(() => true))) return { poster, twin: false };
+  return twins.length ? { poster: twins[0], twin: true } : stays;
 }

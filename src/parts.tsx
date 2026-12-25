@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import type { Film } from './library.ts';
 import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
-import { readAt, state, useStore, wantLook, wantLooks, wantMeta } from './store.ts';
+import { isRead, readAt, state, useStore, wantLook, wantLooks, wantMeta } from './store.ts';
 import { moving } from './picture.tsx';
 import { isStale, posterUrl } from './tmdb.ts';
 import { wayUp } from './way.ts';
@@ -84,7 +84,7 @@ export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 
 
   // Ask only about films he has actually scrolled to.
   useEffect(() => {
-    if (enough && (size !== 342 || state.looks[film.id]?.poster === path)) return;
+    if (enough && (!path || isRead(film))) return;
     const watcher = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { wantMeta(film); wantLooks(film); watcher.disconnect(); } });
     watcher.observe(box.current!);
     return () => watcher.disconnect();
@@ -118,19 +118,6 @@ export function Backdrop({ film }: { film: Film }) {
   // Its colours can fail to be read, and then it is shown without them.
   useEffect(() => { const wait = setTimeout(() => setLate(true), 2500); return () => clearTimeout(wait); }, [poster]);
   return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
-}
-
-export function FilmCard({ film, detail }: { film: Film; detail?: string }) {
-  const { packs } = useStore();
-  const ready = packs.has(film.id);
-  const line = detail ?? (ready ? 'Pack ready' : film.year);
-  return (
-    <a class="film" data-film={film.id} href={filmPath(film)} onPointerDown={() => void wantLook(film)}>
-      <Poster film={film} />
-      <span class="voice">{film.title}</span>
-      {line && <span class={ready && !detail ? 'caption hot' : 'caption soft'}>{line}</span>}
-    </a>
-  );
 }
 
 /** Nothing is ever shown without who said it and where. */

@@ -107,18 +107,20 @@ test('requests: refuses other sites, floods, bad text and a full queue', async (
 });
 
 const movie = { poster_path: '/abcdefghij12.jpg', images: { posters: [{ file_path: '/plain1.jpg' }, { file_path: '/abcdefghij12.jpg' }, { file_path: '/plain2.jpg' }] }, runtime: 170, genres: [{ id: 80, name: 'Crime' }], external_ids: { imdb_id: 'tt0113277', wikidata_id: 'Q42198' }, credits: { cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer', 'Jon Voight'].map((name) => ({ name })), crew: [{ id: 638, name: 'Michael Mann', job: 'Director' }, { id: 5, name: 'Someone', job: 'Driver' }] } };
-const tmdb = (url: string) => Response.json(url.includes('wikidata.org') ? { claims: { P1258: [{ mainsnak: { datavalue: { value: 'm/heat_1995' } } }] } } : url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
+const tmdb = (url: string) => Response.json(url.includes('wikidata.org') ? { claims: { P1258: [{ mainsnak: { datavalue: { value: 'm/heat_1995' } } }] } } : url.includes('/search/person') ? { results: [{ id: 638, name: 'Michael Mann', known_for: [{ media_type: 'movie', title: 'Heat' }, { media_type: 'tv', name: 'Miami Vice' }] }, { id: 7, name: 'Michael Mann', known_for: [] }] } : url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
 
 test('worker: finds a film and its details, asks TMDB once, and never shows the key', async () => {
   const { call, asked } = setup(tmdb);
   const response = await call('/films?title=Heat&year=1995');
   const text = await response.text();
-  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', others: ['/plain1.jpg', '/plain2.jpg'], runtime: 170, genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'], ids: { 'Michael Mann': 638 }, imdb: 'tt0113277', tomatoes: 'm/heat_1995' });
+  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', others: ['/plain1.jpg', '/plain2.jpg'], runtime: 170, genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'], billed: ['Jon Voight'], ids: { 'Michael Mann': 638 }, imdb: 'tt0113277', tomatoes: 'm/heat_1995' });
   assert.ok(!text.includes(KEY) && ![...response.headers.values()].some((v) => v.includes(KEY)));
   await call('/films?title=Heat&year=1995&again=1');
   assert.equal(asked.length, 3);
   assert.ok(!asked[2].includes(KEY)); // Wikidata is never sent it
-  assert.equal((await (await call('/films?search=heat')).json()).films[0].tmdbId, 949);
+  const searched = await (await call('/films?search=heat')).json();
+  assert.equal(searched.films[0].tmdbId, 949);
+  assert.deepEqual(searched.people, [{ id: 638, name: 'Michael Mann', known: ['Heat'] }]); // not a namesake without a film
   assert.equal((await (await call('/films?title=Nothing&year=1995')).json()).film, null);
 });
 

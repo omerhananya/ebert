@@ -1,20 +1,19 @@
-import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { moving } from './picture.tsx';
-import { addFilm, findFilm, search, sortWatched, sortWatchlist, WATCHED_SORTS, watchedLatest, watchlist, WATCHLIST_SORTS, type Film } from './library.ts';
-import { day, FilmCard, filmPath } from './parts.tsx';
-import { edit, setSort, useStore } from './store.ts';
+// Films: every film a band as wide as the screen, under a curtain in their colours.
+import type { CSSProperties } from 'preact';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { BEGINS, drawCurtain, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, type Look } from './art.ts';
+import { lookUp } from './find.ts';
+import { addFilm, findFilm, LEADS, plain, sortWatched, sortWatchlist, WATCHED_SORTS, WATCHLIST_SORTS, type Film } from './library.ts';
+import { leadOn, type Step } from './order.ts';
+import { day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
+import { allOf } from './people.ts';
+import { moving, Picture } from './picture.tsx';
+import { edit, isRead, lost, setSort, state, strangerLook, useStore, wantAll, wantLook, wantPerson, wantStrangers } from './store.ts';
+import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
 import { AGAIN, go } from './way.ts';
-import { posterUrl, searchFilms, type Found } from './tmdb.ts';
 
 // Kept while the app is open, so coming back from a film finds the same list.
-let kept = { query: '', list: 'Watchlist' };
-
-const month = (date: string) => new Date(`${date.slice(0, 10)}T12:00`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-
-function Group({ name, children }: { name: string; children: ComponentChildren }) {
-  return <section class="group"><h2 class="heading">{name}</h2>{children}</section>;
-}
+let kept = { query: '', list: 'Watchlist', finding: false };
 
 /** The order of the list. The other choices unfold under it, in the app's own style. */
 function Sort({ sorts, sort, choose }: { sorts: string[]; sort: string; choose: (name: string) => void }) {
@@ -70,75 +69,233 @@ function Sort({ sorts, sort, choose }: { sorts: string[]; sort: string; choose: 
   );
 }
 
-export function Library() {
-  const { library, packs, sorted } = useStore();
-  const [{ query, list }, setView] = useState(kept);
-  const view = (next: Partial<typeof kept>) => { kept = { ...kept, ...next }; setView(kept); };
-  // Touching Films in the bar while already here leaves the search.
-  useEffect(() => { const leave = () => view({ query: '' }); addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
-  const found = search(library, query);
-  const watched = list === 'Watched';
-  const sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS;
-  const sort = sorts.find((s) => s === sorted[list]) ?? sorts[0];
-  const shelves = watched ? sortWatched(library, sort, month) : sortWatchlist(library, packs, sort);
-  const seen = new Map(watched ? watchedLatest(library).map((s) => [s.film.id, s]) : []);
+const WIDE = 390; // every length below is for a screen this wide, and grows with it
+const ROW = 6.5; // a poster as wide as that is 585 high, and is measured in 90 rows
+const HEADER = 318, STAYS = 184; // the curtain, and how much of it stays at the top
 
+interface Band {
+  key: string; title: string; note: string; look?: Look;
+  /** The film, when it is on this phone. Otherwise `poster` is what TMDB has. */
+  film?: Film; poster?: string | null; found?: Found; packed?: boolean;
+}
+interface Placed extends Band { top: number; tall: number; size: number; text: number; bare: boolean }
+
+/** Null when there is none or nothing can be found out, and undefined until that is known. */
+const posterOf = ({ id }: Film) => (state.meta[id] ? state.meta[id].poster : lost.has(id) ? null : undefined);
+
+/** How many lines a name takes at a size, by the average width of a letter. */
+function linesOf(title: string, size: number): number {
+  let lines = 1, at = 0;
+  for (const word of title.split(' ')) { const wide = (word.length + 1) * size * 0.47; if (at && at + wide > 318) { lines++; at = 0; } at += wide; }
+  return lines;
+}
+/** Where every band lies. A name is set as large as it can be on two lines, and one that is longer takes the lines it needs. */
+function lay(bands: Band[], from = 0): Placed[] {
+  let top = from;
+  return bands.map((band) => {
+    const sizes = band.packed ? [46, 40, 34, 28] : [36, 32, 28], size = sizes.find((s) => linesOf(band.title, s) <= 2) ?? sizes.at(-1)!;
+    const text = linesOf(band.title, size) * size * 1.02, bare = band.poster === null, place = band.look?.place;
+    const zoom = place ? 1 / (1 - place.left - place.right) : 1, tall = Math.round((bare ? 16 : place?.rows ?? 48) * ROW * zoom + 8 + text);
+    const placed = { ...band, top, tall, size, text, bare };
+    top += tall;
+    return placed;
+  });
+}
+
+const px = (n: number) => `calc(${n.toFixed(2)} * var(--u))`;
+
+/** One film. Its poster is there only while the band is `near` the screen. */
+function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (found: Found) => void }) {
+  const { title, note, look, film, poster, found, top, tall, size, text, bare } = band;
+  const place = look?.place, zoom = place ? 1 / (1 - place.left - place.right) : 1, from = (place?.from ?? 0) * ROW * zoom, high = 90 * ROW * zoom;
+  // It waits a moment for where it is cut, and is then shown from its top.
+  const read = bare || (film ? isRead(film) : !!look);
+  const [late, setLate] = useState(false);
+  useEffect(() => { if (read || !near || !poster) return; const wait = setTimeout(() => setLate(true), 4000); return () => clearTimeout(wait); }, [read, near, poster]);
+  // The picture is gone before its lettering begins, and before it ends.
+  const ends = Math.min(place?.stop ?? 90, 90) * ROW * zoom - from + BEGINS, room = tall + BEGINS;
+  const deep = Math.min(tall * 0.78, 138 + text), full = (text + 52) / deep;
+  const shade = [
+    `linear-gradient(to top, #0d090a ${px(BEGINS)}, #0d090ae0 ${px(BEGINS + Math.min(0.5, full * 0.55) * deep)}, #0d090a78 ${px(BEGINS + Math.min(0.8, full) * deep)}, transparent ${px(BEGINS + deep)})`,
+    ...(ends < room ? [`linear-gradient(transparent ${px(ends - 46)}, #0d090a ${px(ends)})`] : []),
+  ].join(', ');
+  const box = useRef<HTMLDivElement>(null), extend = !from || !!place?.under;
+  const seam = useCallback((g: CanvasRenderingContext2D, W: number, H: number, t: number) => {
+    const image = extend ? [...box.current?.querySelectorAll('img') ?? []].filter((i) => i.complete && i.naturalWidth).at(-1) : undefined;
+    // Above its first row nothing of the poster shows but that row, so lettering right above it never comes through.
+    if (image) {
+      const { naturalWidth: w, naturalHeight: h } = image, k = W / WIDE;
+      g.drawImage(image, 0, Math.min(h - 3, Math.ceil(((place?.from ?? 0) / 90) * h) + 1), w, 2, -(place?.left ?? 0) * W * zoom, 0, W * zoom, BEGINS * k + 1);
+    }
+    if (image) drawSoften(g, W);
+    drawSeam(g, W, H, t, top);
+  }, [top, extend, place, zoom]);
+  const inside = (
+    <>
+      {near && !bare && (
+        <span class={read || late ? 'shown' : 'shown waiting'} ref={box}>
+          <span class="put" style={{ left: px(-(place?.left ?? 0) * WIDE * zoom), top: px(BEGINS - from), width: px(WIDE * zoom), height: px(high) }}>
+            {film ? <Poster film={film} size={780} /> : <span class="poster">{poster && <img src={posterUrl(poster, 780)} alt="" crossOrigin="anonymous" />}</span>}
+          </span>
+          <span class="dims" style={{ background: shade }} />
+        </span>
+      )}
+      {near && <Picture class="seam" draw={seam} />}
+      <span class="band-name" style={{ '--size': size } as CSSProperties}>{title}{note && <span class="caption">{note}</span>}</span>
+    </>
+  );
+  const how = { class: bare ? 'band bare' : read || late ? 'band' : 'band unread', // grey until something is known
+     style: { top: px(top - BEGINS), height: px(room) } };
+  return film
+    ? <a {...how} data-film={film.id} href={filmPath(film)} onPointerDown={() => void wantLook(film)}>{inside}</a>
+    : <button {...how} onClick={() => open(found!)}>{inside}</button>;
+}
+
+/** The part of the page that is on the screen or near it, in lengths of a screen 390 wide. */
+function useNear(): [from: number, to: number] {
+  const read = (): [number, number] => {
+    const unit = Math.min(innerWidth, 560) / WIDE, step = 300; // it changes in steps, not with every pixel
+    return [Math.floor((scrollY / unit - 700) / step) * step, Math.ceil(((scrollY + innerHeight) / unit + 700) / step) * step];
+  };
+  const [near, setNear] = useState(read);
+  useLayoutEffect(() => {
+    const follow = () => setNear((was) => { const now = read(); return was[0] === now[0] && was[1] === now[1] ? was : now; });
+    addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow);
+    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
+  }, []);
+  return near;
+}
+
+function Bands({ bands, open }: { bands: Band[]; open: (found: Found) => void }) {
+  const placed = useMemo(() => lay(bands), [bands]), box = useRef<HTMLDivElement>(null), near = useNear(), [start, setStart] = useState(HEADER);
+  const last = useRef<Placed[]>(placed);
+  useLayoutEffect(() => {
+    const unit = Math.min(innerWidth, 560) / WIDE, down = box.current!.offsetTop;
+    if (Math.abs(down / unit - start) > 40) setStart(down / unit);
+    // When a poster above has been read and its band changes, what is being looked at stays where it is.
+    const was = last.current, top = (scrollY - down) / unit + STAYS, seen = was.find((b) => b.top + b.tall > top), now = seen && placed.find((b) => b.key === seen.key);
+    last.current = placed;
+    if (was !== placed && seen && now && scrollY > 0 && was.length === placed.length && was.every((b, i) => b.key === placed[i].key) && now.top !== seen.top) scrollBy(0, (now.top - seen.top) * unit);
+  }, [placed]);
+  const end = placed.at(-1);
   return (
-    <div class="plain films">
-      <h1 class="display">Films</h1>
-      <section class="stack">
-        <div class="search">
-          <input class="field body" type="search" placeholder="Search films" aria-label="Search films" autocomplete="off"
-            value={query} onInput={(e) => view({ query: e.currentTarget.value })} />
-          {query && <button aria-label="Clear the search" onClick={() => view({ query: '' })}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>}
-        </div>
-        {query.trim() ? (
-          <>
-            {found.length > 0 && <Films films={found} />}
-            <Elsewhere key="elsewhere" query={query.trim()} here={found} />
-          </>
+    <div class="bands" ref={box} style={{ height: px(end ? end.top + end.tall : 0) }}>
+      {placed.map((band) => <BandOf key={band.key} band={band} open={open} near={start + band.top + band.tall > near[0] && start + band.top < near[1]} />)}
+    </div>
+  );
+}
+
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/** The curtain. It is drawn up while searching, and its folds go over slowly into the colours of the films now shown. */
+function Curtain({ films, up }: { films: string[][]; up: boolean }) {
+  const goal = foldsOf(films), at = useRef<{ dyes: number[][]; lift: number } | null>(null), key = goal.join();
+  const draw = useCallback((g: CanvasRenderingContext2D, W: number, H: number, t: number) => {
+    const now = (at.current ??= { dyes: goal.map(channels), lift: up ? 1 : 0 }), ease = moving() ? 0.08 : 1;
+    now.lift += ((up ? 1 : 0) - now.lift) * ease;
+    now.dyes = now.dyes.map((dye, i) => { const to = channels(goal[i]); return dye.map((v, c) => v + (to[c] - v) * ease); });
+    drawCurtain(g, W, H, t, now.dyes.map((dye) => `rgb(${dye.map(Math.round)})`), now.lift);
+  }, [key, up]);
+  return <Picture class="curtain" draw={draw} />;
+}
+
+/** The order before anyone sorts. It is settled when the page is opened at its top, and again only when the list changes, so films never move under a finger. */
+let settled: { films: string; known: string; steps: Step[] } | undefined;
+function useLeads(films: Film[], on: boolean): Step[] {
+  const { packs } = useStore(), fresh = useRef(true);
+  return useMemo(() => {
+    if (!on) return [];
+    const same = films.map((f) => f.id).join('\n'), known = () => films.map((f) => (state.meta[f.id] ? 1 : 0) + (state.looks[f.id] ? 1 : 0)).join('');
+    const opened = fresh.current && !left;
+    fresh.current = false;
+    if (!settled || settled.films !== same || (opened && settled.known !== known())) settled = { films: same, known: known(), steps: leadOn(films, state.meta, (f) => state.looks[f.id]?.colours, (f) => packs.has(f.id)) };
+    const now = new Map(films.map((f) => [f.id, f]));
+    return settled.steps.map((step) => ({ ...step, film: now.get(step.film.id)! }));
+  }, [films, on, packs]);
+}
+let left = 0; // how far down the page was when it was left
+
+export function Library() {
+  const { library, packs, sorted, meta, looks } = useStore();
+  const [{ query, list, finding }, setView] = useState(kept);
+  const view = (next: Partial<typeof kept>) => { kept = { ...kept, ...next }; setView(kept); };
+  const field = useRef<HTMLInputElement>(null), stays = useRef<HTMLElement>(null);
+  useOpenTop();
+  const leave = () => view({ query: '', finding: false });
+  // Touching Films in the bar while already here leaves the search.
+  useEffect(() => { addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
+  useEffect(() => { const keep = () => { if (stays.current?.isConnected) left = scrollY; }; addEventListener('scroll', keep, { passive: true }); return () => removeEventListener('scroll', keep); }, []);
+  useEffect(() => { void wantAll([...sortWatchlist(library, packs, LEADS), ...library.films]); }, [library]);
+
+  const watched = list === 'Watched', sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS, sort = sorts.find((s) => s === sorted[list]) ?? sorts[0], leads = !watched && sort === LEADS;
+  const films = useMemo(() => (watched ? [] : sortWatchlist(library, packs, sort)), [library, packs, sort, watched]), steps = useLeads(films, leads);
+  const bandOf = (film: Film, notes: (string | number | null | undefined | false)[]): Band =>
+    ({ key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note: notes.filter(Boolean).join(', ') });
+  const shown = useMemo(() => {
+    if (watched) return sortWatched(library, sort).map(({ film, date, rating }) => bandOf(film, [date ? day(date) : film.year, rating !== null && `${rating}/5`]));
+    return (leads ? steps : films.map((film) => ({ film, link: null }))).map(({ film, link }) => bandOf(film, [film.year, packs.has(film.id) && 'pack ready', link]));
+  }, [library, packs, meta, looks, sort, watched, films, steps]);
+
+  const searching = finding && !!plain(query);
+  const { hits, people } = useMemo(() => (searching ? lookUp(library.films, meta, query) : { hits: [], people: [] }), [library, meta, query, searching]);
+  const found = useMemo(() => hits.map(({ film, why }) => bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready'])), [hits, packs, meta, looks]);
+  const now = searching && found.length ? found : shown, dyes = now.slice(0, FOLDS).map((b) => b.look?.colours ?? UNKNOWN.colours);
+
+  const open = async (one: Found) => {
+    let film: Film | undefined;
+    await edit((l) => { film = addFilm(l.films, one); });
+    go(filmPath(film!));
+  };
+  /** Back up to where the row with the lists has just come to stand. */
+  const settle = () => { const down = (HEADER - STAYS) * (stays.current!.offsetWidth / WIDE); if (scrollY > down) scrollTo(0, down); };
+  return (
+    <div class="library">
+      <header class="stays" ref={stays}>
+        <Curtain films={dyes} up={finding} />
+        <h1>Films</h1>
+        {finding ? (
+          <div class="two">
+            <input ref={field} type="search" placeholder="A film, actor, or director" aria-label="Find a film, an actor, or a director" autocomplete="off" autocorrect="off" spellcheck={false}
+              value={query} onInput={(e) => { view({ query: e.currentTarget.value }); settle(); }} />
+            <button class="cross" aria-label="Leave the search" onClick={leave}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
+            <i class="rule" />
+          </div>
         ) : (
-          <>
-            <div class="lists label">
-              {['Watchlist', 'Watched'].map((name) => <button key={name} class="label" aria-pressed={name === list} onClick={() => view({ list: name })}>{name}</button>)}
-              {shelves.length > 0 && <Sort key={list} sorts={sorts} sort={sort} choose={(name) => setSort(list, name)} />}
-            </div>
-            {shelves.map(({ name, films }) => (
-              <Group key={name} name={name}>
-                <div class="grid">{films.map((film) => {
-                  const last = seen.get(film.id);
-                  return <FilmCard key={film.id} film={film} detail={last && [last.date && day(last.date), last.rating !== null && `${last.rating}/5`].filter(Boolean).join(', ')} />;
-                })}</div>
-              </Group>
-            ))}
-            {!shelves.length && (watched
-              ? <p class="body soft">Films you finish appear here.</p>
-              : <p class="body soft">Search for a film to start your watchlist, or <a href="#/settings">bring yours from Letterboxd</a>.</p>)}
-          </>
+          <div class="two">
+            {['Watchlist', 'Watched'].map((name) => <button key={name} aria-pressed={name === list} onClick={() => { view({ list: name }); settle(); }}>{name}</button>)}
+            <button class="find" onClick={() => { view({ finding: true }); scrollTo(0, 0); requestAnimationFrame(() => field.current?.focus({ preventScroll: true })); }}>Find</button>
+          </div>
         )}
-      </section>
+      </header>
+      {searching ? <Results key="results" query={query.trim()} here={found} people={people} open={open} choose={(name) => view({ query: name })} /> : (
+        <>
+          <div class="ordered">{shown.length > 1 && <Sort key={list} sorts={sorts} sort={sort} choose={(name) => { setSort(list, name); settle(); }} />}</div>
+          <Bands key={list + sort} bands={shown} open={open} />
+          {!shown.length && (watched
+            ? <p class="body soft">Films you finish appear here.</p>
+            : <p class="body soft">Find a film to start your watchlist, or <a href="#/settings">bring yours from Letterboxd</a>.</p>)}
+        </>
+      )}
     </div>
   );
 }
 
 // The last answer is kept, so coming back from a film shows the same results at once.
-let answer: { query: string; films: Found[] } = { query: '', films: [] };
+let answer: { query: string; films: Found[]; people: Someone[] } = { query: '', films: [], people: [] };
 
-/** Films from TMDB that the search on this phone did not show. One joins the library only when he opens it. */
-function Elsewhere({ query, here }: { query: string; here: Film[] }) {
-  const { library } = useStore();
+/** What was found on this phone, and under it what TMDB has. Someone's whole name brings all of their films. A film joins the library only when it is opened. */
+function Results({ query, here, people, open, choose }: { query: string; here: Band[]; people: string[]; open: (found: Found) => void; choose: (name: string) => void }) {
+  const { library, meta, looks, packs, people: known } = useStore();
   const [, redraw] = useState(0);
   const [problem, setProblem] = useState('');
-
   useEffect(() => {
     setProblem('');
     if (answer.query === query) return;
     let current = true;
     const timer = setTimeout(async () => {
       try {
-        const films = await searchFilms(query);
+        const more = await searchFilms(query);
         if (!current) return;
-        answer = { query, films };
+        answer = { query, ...more };
         redraw((n) => n + 1);
       } catch {
         if (current) setProblem('TMDB could not be reached, so only films on your phone are shown.');
@@ -147,32 +304,45 @@ function Elsewhere({ query, here }: { query: string; here: Film[] }) {
     return () => { current = false; clearTimeout(timer); };
   }, [query]);
 
-  if (problem) return <p class="body soft" role="status">{problem}</p>;
-  if (answer.query !== query) return <p class="body soft" role="status">Searching all films</p>;
+  const answered = answer.query === query, someone = answered ? answer.people.find((p) => plain(p.name) === plain(query)) : undefined, person = someone && known[someone.id];
+  useEffect(() => { if (someone) void wantPerson(someone.id); }, [someone?.id]);
+  const more = useMemo((): Band[] => {
+    if (!answered) return [];
+    const theirs = person ? allOf(person, today(), (f) => !!findFilm(library.films, f)) : [];
+    const all: (Found & { why?: string })[] = [...theirs.map((c) => ({ tmdbId: c.tmdbId, title: c.title, year: c.year, poster: c.poster, why: c.called?.join(', ') })), ...(person ? [] : answer.films)];
+    const done = new Set(here.map((b) => b.key)), numbers = new Set<number>();
+    return all.flatMap((found): Band[] => {
+      const film = findFilm(library.films, found);
+      if (numbers.has(found.tmdbId) || (film && done.has(film.id))) return [];
+      numbers.add(found.tmdbId);
+      const note = [found.year, found.why?.toLowerCase()].filter(Boolean).join(', ');
+      return [film ? { key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note }
+        : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note }];
+    });
+  }, [answered, person, here, library, looks, meta, packs, ...answer.films.map((f) => strangerLook(f.poster)), strangersRead(person?.films)]);
+  // Where their posters are cut is found out one after another, from the top.
+  const unread = more.filter((b) => !b.film && b.poster && !b.look).map((b) => b.poster!).slice(0, 24).join();
+  useEffect(() => {
+    if (!unread) return;
+    let current = true;
+    void wantStrangers(unread.split(','), () => current);
+    return () => { current = false; };
+  }, [unread]);
 
-  const rows = answer.films.map((found) => ({ found, known: findFilm(library.films, found) })).filter(({ known }) => !known || !here.includes(known));
-  if (!rows.length) return here.length ? null : <p class="body soft" role="status">No film by that name.</p>;
-  const open = async (found: Found) => {
-    let film: Film | undefined;
-    await edit((l) => { film = addFilm(l.films, found); });
-    go(filmPath(film!));
-  };
+  const names = [...new Map([...people.map((name) => ({ name, known: [] as string[] })), ...(answered ? answer.people : [])].filter((p) => plain(p.name) !== plain(query)).reverse().map((p) => [plain(p.name), p])).values()].reverse().slice(0, 4);
   return (
     <>
-      <h2 class="heading">More films</h2>
-      <div class="grid">
-        {rows.map(({ found, known }) => known ? <FilmCard key={found.tmdbId} film={known} /> : (
-          <button class="film found" key={found.tmdbId} onClick={() => open(found)}>
-            <div class="poster">{found.poster ? <img src={posterUrl(found.poster, 342)} alt="" crossOrigin="anonymous" loading="lazy" /> : <span class="voice" aria-hidden="true">{found.title}</span>}</div>
-            <span class="voice">{found.title}</span>
-            {found.year && <span class="caption soft">{found.year}</span>}
-          </button>
+      <div class="persons">
+        {names.map((p) => (
+          <button key={p.name} onClick={() => choose(p.name)}><span class="heading">{p.name}{p.known.length > 0 && <span class="caption soft">{p.known.join(', ')}</span>}</span><i class="reach-of" /><i class="ring" /></button>
         ))}
       </div>
+      <Bands key="here" bands={here} open={open} />
+      {more.length > 0 && <>{here.length > 0 && <h2 class="heading beyond">More films</h2>}<Bands key="more" bands={more} open={open} /></>}
+      {problem ? <p class="body soft" role="status">{problem}</p> : !answered ? <p class="body soft" role="status">Searching all films</p>
+        : !here.length && !more.length && !names.length && <p class="body soft" role="status">Nothing by that name.</p>}
     </>
   );
 }
-
-function Films({ films }: { films: Film[] }) {
-  return <div class="grid">{films.map((f) => <FilmCard key={f.id} film={f} />)}</div>;
-}
+/** Changes when the poster of one of these has been read. */
+const strangersRead = (films: { poster: string | null }[] = []) => films.filter((f) => strangerLook(f.poster)).length;

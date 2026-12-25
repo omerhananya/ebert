@@ -6,6 +6,10 @@ import type { Person } from './people.ts';
 export interface Meta {
   tmdbId: number;
   poster: string | null;
+  /** The film's own poster at TMDB, when `poster` is another one. */
+  own?: string;
+  /** `poster` is the same picture as `own`, only without its words. */
+  twin?: boolean;
   /** Posters without lettering, in TMDB's order. Only in the Worker's answer: the app keeps the one it picks. */
   others?: string[];
   runtime: number | null;
@@ -13,6 +17,8 @@ export interface Meta {
   crew: { name: string; job: string }[];
   /** The three billed first. */
   cast?: string[];
+  /** Those billed after them, so that a film can be found by them too. */
+  billed?: string[];
   /** TMDB's number for each of these people, by name. */
   ids?: Record<string, number>;
   /** The film's page on each site, or null when none is known. */
@@ -35,10 +41,15 @@ async function get(query: Record<string, string>): Promise<any> {
   return response.json();
 }
 
-export const searchFilms = async (text: string): Promise<Found[]> => (await get({ search: text })).films;
+/** Someone TMDB finds by name, with up to two of the films they are known for. */
+export interface Someone { id: number; name: string; known: string[] }
+export async function searchFilms(text: string): Promise<{ films: Found[]; people: Someone[] }> {
+  const { films, people = [] } = await get({ search: text });
+  return { films, people };
+}
 
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
-const SHAPE = 4;
+const SHAPE = 5;
 
 /** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
@@ -46,8 +57,8 @@ export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, s
   const guessed = !sure && !!(film.filmLink ?? film.shortLink) && film.year !== null;
   let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
   if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
-  // A Worker from before this version sends no numbers for people, and is asked again another day.
-  return found && { ...found, shape: found.others && found.ids ? SHAPE : undefined };
+  // A Worker from before this version sends fewer names, and is asked again another day.
+  return found && { ...found, shape: found.others && found.billed ? SHAPE : undefined };
 }
 
 export async function fetchPerson(id: number): Promise<Person | null> {

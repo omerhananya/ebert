@@ -1,5 +1,6 @@
 // The pictures. Each is drawn from facts about the film, by the rules in docs/RULES.md, and never from an opinion of it.
 import type { Pack, Pillar } from './pack.ts';
+import type { Place } from './pick.ts';
 
 // These three are also in the design system's tokens, and a test keeps them the same.
 export const GROUND = '#0d090a';
@@ -30,7 +31,7 @@ function fromHsv(h: number, s: number, v: number): RGB {
   return [5, 3, 1].map((n) => { const k = (n + h * 6) % 6; return 255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))); });
 }
 
-export const READ = 2;
+export const READ = 3;
 /** What a poster gives the pictures. */
 export interface Look {
   /** Raised when posters are read differently, and every one is read again. */
@@ -42,6 +43,8 @@ export interface Look {
   hills: number[][];
   /** The colour its lower part sinks through, when that part is light. */
   fade?: string | null;
+  /** The part of it that a band on the Films page shows. */
+  place?: Place;
 }
 
 /** The part of a poster that sinks into the page: its rows from two fifths down to just above the foot. */
@@ -211,6 +214,57 @@ export function drawJoin(g: Pen, W: number, H: number, t: number, at: number, co
   g.save(); below(5); g.clip();
   g.drawImage(image, 0, at - 42 * k, W, (W * image.height) / image.width);
   g.restore();
+}
+
+/** The curtain over the Films page, 390 by 318 at its own size. Each fold takes a colour of its own, and `lift` from 0 to 1 draws it up. */
+export function drawCurtain(g: Pen, W: number, H: number, t: number, folds: string[], lift: number) {
+  const k = W / 390, wide = folds.map((_, i) => 1 + 0.42 * sin(i * 2.4) + 0.2 * sin(i * 5.1)), sum = wide.reduce((a, b) => a + b, 0);
+  // It sways more the lower it hangs. Neighbours share an edge, so the cloth never tears.
+  const edge = (x: number, y: number, i: number) => x + (y / 220) ** 1.6 * (sin(t * 0.55 + i * 0.5) * 7 + sin(t * 0.31 + i * 1.1) * 4);
+  g.save(); g.scale(k, k);
+  let x = -12;
+  folds.forEach((colour, i) => {
+    const w = (wide[i] / sum) * 414, hem = 196 + sin(i * 1.3 + t * 0.5) * 9 + sin(i * 0.55 - t * 0.33) * 13 - lift * 88;
+    g.beginPath(); g.moveTo(edge(x, 0, i), -2);
+    for (let y = 8; y <= hem; y += 8) g.lineTo(edge(x, y, i), y);
+    const a = edge(x, hem, i), b = edge(x + w, hem, i + 1);
+    g.lineTo(a, hem); g.quadraticCurveTo((a + b) / 2, hem + 15, b, hem);
+    for (let y = hem; y >= 0; y -= 8) g.lineTo(edge(x + w, y, i + 1), y);
+    g.lineTo(edge(x + w, 0, i + 1), -2); g.closePath();
+    g.fillStyle = colour; g.fill(); g.lineWidth = 2.5; g.strokeStyle = GROUND; g.stroke();
+    x += w;
+  });
+  g.restore();
+  wear(g, W, H, 128);
+}
+export const FOLDS = 17;
+/** The colours of the folds: those of the films on the page, in turn, each darkened by its own amount. */
+export const foldsOf = (films: string[][]) => Array.from({ length: FOLDS }, (_, i) => {
+  const colours = films[i % films.length] ?? UNKNOWN.colours;
+  return mix(colours[Math.floor(i / Math.max(1, films.length)) % colours.length], GROUND, [0.72, 0.5, 0.63, 0.4][i % 4]);
+});
+
+/** How far down a band its seam reaches, and where in it the picture begins, in pixels at a width of 390. */
+export const SEAM = 54;
+export const BEGINS = SEAM / 2;
+/** Where one film's band goes over into the next: the dark that the last one ended in, let go along a slow curve. `down` is how far down the page it lies, so that no two are alike. */
+export function drawSeam(g: Pen, W: number, H: number, t: number, down: number) {
+  const k = W / 390, step = 3;
+  for (let x = 0; x < W; x += step) {
+    const u = x / k, wave = 8 * sin(u / 82 + down * 0.011 + sin(t * 0.13 + u * 0.004) * 0.4) + 3 * sin(u / 190 - down * 0.02 + t * 0.06);
+    // How soft it is changes along the way: almost closed in one place, open in the next.
+    const soft = 3 + 9 * (0.5 + 0.5 * sin(u * 0.021 + down * 0.017 + t * 0.11)) ** 1.6 + 4 * (0.5 + 0.5 * sin(u * 0.009 - down * 0.031 - t * 0.07));
+    const at = (BEGINS + wave) * k, fade = g.createLinearGradient(0, at - soft * k, 0, at + soft * k);
+    for (const [stop, part] of [[0, 'ff'], [0.25, 'd8'], [0.5, '80'], [0.75, '28'], [1, '00']] as [number, string][]) fade.addColorStop(stop, GROUND + part);
+    g.fillStyle = fade; g.fillRect(x, 0, step, H);
+  }
+}
+
+/** Darkens what goes on above a poster's first row, so that it is no more than a glow behind the seam. */
+export function drawSoften(g: Pen, W: number) {
+  const k = W / 390, dark = g.createLinearGradient(0, 8 * k, 0, (BEGINS + 1) * k);
+  dark.addColorStop(0, GROUND); dark.addColorStop(1, GROUND + '00');
+  g.fillStyle = dark; g.fillRect(0, 0, W, (BEGINS + 1) * k);
 }
 
 /** The wear on everything drawn, as on old print. It lies still, so nothing flickers. `tile` is how large its pattern is, and `ground` what shows through. */

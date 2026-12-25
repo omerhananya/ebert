@@ -109,7 +109,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .called.long span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; text-wrap: balance; }
 .top.on .called { opacity: 1; }
 .top.still .called { transition: none; }
-.plain.films { padding-top: calc(var(--top) + 26px); }
 .onward { justify-self: end; display: flex; align-items: center; min-height: 48px; }
 .said { display: grid; gap: 7px; }
 .by { color: var(--ink-soft); }
@@ -418,14 +417,46 @@ canvas { display: block; width: 100%; height: 100%; }
 .pair .by { display: inline; }
 .pair .btn { font-size: min(2rem, 8.2vw); white-space: nowrap; }
 
-/* Films */
+/* Films: bands as wide as the screen, under a curtain. Every length grows with the width: --u is one pixel of a screen 390 wide. */
+.library { --u: calc(min(100vw, 560px) / 390); --more: max(0px, var(--top) - 44px); }
+.library > p { padding: var(--space-3) var(--space-4); }
+.stays { position: sticky; z-index: 3; top: calc(-134 * var(--u)); height: calc(318 * var(--u) + var(--more)); background: var(--ground); }
+.stays::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(var(--ground), transparent); pointer-events: none; }
+.curtain { position: absolute; left: 0; top: 0; }
+.stays h1 { position: absolute; left: calc(18 * var(--u)); bottom: calc(52 * var(--u)); font: 400 calc(88 * var(--u))/.9 var(--font-voice); letter-spacing: -.045em; }
+.two { position: absolute; left: var(--space-4); right: var(--space-4); bottom: 4px; display: flex; align-items: center; gap: 20px; height: 50px; }
+.two button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(26px, calc(26 * var(--u)))/1.1 var(--font-voice); letter-spacing: -.02em; cursor: pointer; }
+.two [aria-pressed=true] { color: var(--ink); }
+.two .find { margin-left: auto; }
+.two .cross { display: grid; place-items: center end; width: 44px; }
+.two input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; border-radius: 0; background: none; color: var(--ink); font: 400 min(26px, calc(26 * var(--u)))/1.2 var(--font-voice); letter-spacing: -.02em; }
+.two input::placeholder { color: var(--ink-soft); opacity: 1; }
+.rule { position: absolute; left: 0; right: 0; bottom: -2px; height: 6px; background: linear-gradient(90deg, var(--bar-colour) 70%, transparent); }
+.rule, .reach-of, .ring { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
+.ordered { position: relative; z-index: 2; display: flex; justify-content: flex-end; min-height: 48px; padding: 0 var(--space-4); }
+.bands { position: relative; margin-top: 8px; }
+.band { position: absolute; left: 0; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.band:active { opacity: 1; }
+.shown { position: absolute; inset: 0; overflow: hidden; clip-path: inset(3px 0 0); /* or a hair of it shows above the seam */ background: var(--ground); transition: opacity .35s; }
+.shown.waiting { opacity: 0; }
+.put { position: absolute; }
+.put .poster { width: 100%; height: 100%; border-radius: 0; }
+.put .poster .voice { display: none; } /* its name is right below */
+.dims { position: absolute; inset: 0; }
+.bare, .unread { background: linear-gradient(to top, var(--ground) calc(27 * var(--u)), transparent calc(74 * var(--u))), var(--surface-raised); }
+.seam { position: absolute; left: 0; top: 0; height: calc(54 * var(--u)); }
+.band-name { position: absolute; left: var(--space-4); right: calc(52 * var(--u)); bottom: calc(31 * var(--u)); font: 400 calc(var(--size) * var(--u))/1.02 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }
+.band-name .caption { display: block; margin-top: 6px; color: #cbbfb3; }
+.persons { padding: 12px var(--space-4) 10px; }
+.persons button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.persons .caption { display: block; }
+.reach-of { flex: 1; min-width: 24px; height: 6px; background: linear-gradient(90deg, transparent, var(--bar-colour) 45%); }
+.ring { box-sizing: border-box; flex: none; width: 18px; height: 18px; margin-left: -14px; border: 3px solid var(--bar-colour); border-radius: 50%; }
+.beyond { padding: 26px var(--space-4) 6px; }
+.sort > button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
 .search { position: relative; }
 .search .field { width: 100%; padding-right: 52px; }
 .search button { position: absolute; top: 0; bottom: 0; right: 0; display: grid; place-items: center; width: 50px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
-.lists { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); }
-.lists > * { flex: none; }
-.lists button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
-.lists [aria-pressed=true] { color: var(--accent); }
 .sort { position: relative; margin-left: auto; }
 .sort > button { touch-action: none; display: flex; align-items: center; gap: 7px; }
 .sort [aria-expanded=true] { color: var(--ink); }
@@ -433,13 +464,11 @@ canvas { display: block; width: 100%; height: 100%; }
 .choices { position: absolute; z-index: 2; top: 48px; right: calc(-1 * var(--space-2)); display: grid; width: max-content; padding: 8px 0; border-radius: 22px; background: var(--surface-raised); box-shadow: 0 18px 50px #000a; transform-origin: top right; }
 .choices { touch-action: none; }
 .choices .glide { position: absolute; left: 8px; right: 8px; top: 0; border-radius: 14px; background: color-mix(in srgb, var(--accent) 24%, transparent); opacity: 0; transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .15s; pointer-events: none; }
-.choices button { position: relative; }
+.choices button { position: relative; min-height: 48px; border: 0; background: none; cursor: pointer; }
 .unfolds { animation: unfold .24s cubic-bezier(.2, .8, .2, 1); }
-.lists .choices button { padding: 0 22px; color: var(--ink); text-align: right; }
-.lists .choices [aria-checked=true] { color: var(--accent); }
+.sort .choices button { padding: 0 22px; color: var(--ink); text-align: right; }
+.sort .choices [aria-checked=true] { color: var(--accent); }
 @keyframes unfold { from { opacity: 0; transform: translateY(-8px) scale(.94); } }
-.group { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
-.found { width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
 
 /* Settings and the guide to the pictures */
 .settings > section { padding-bottom: 18px; border-top: 1px solid var(--line); }
@@ -473,7 +502,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* Going from page to page, a poster flies from its old place to its new one, over everything that comes up round it; see travel.ts. */
 [data-flies] { position: relative; z-index: 5; }
-.over [data-flies], .cover [data-flies] { z-index: auto; } /* here its fade and the film's name lie over it */
+.over [data-flies], .cover [data-flies], .band [data-flies] { z-index: auto; } /* here its fade and the film's name lie over it */
 [data-flies] { isolation: isolate; }
 .sinks { position: absolute; inset: 0; pointer-events: none; }
 .flying .opening { overflow: visible; }

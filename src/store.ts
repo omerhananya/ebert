@@ -158,6 +158,8 @@ export function refresh(): Promise<unknown> {
 
 // Film details from TMDB: asked for once per film per session, three at a time, then kept for a few months.
 const tried = new Set<string>();
+/** Films nothing could be found out about since the app was opened. */
+export const lost = new Set<string>();
 const queue: Film[] = [];
 let working = 0;
 
@@ -174,17 +176,20 @@ export function wantMeta(film: Film) {
   if (working < 3) void work();
 }
 
+/** Which poster its colours come from, and whether it has lettering. Another picture than the film's own gives its own colours. */
+const readAs = (meta: Meta) => ({ own: meta.twin ? meta.own : undefined, clean: !!meta.own });
+
 async function work() {
   working++;
   for (let film = queue.shift(); film; film = queue.shift()) {
     try {
       const found = await fetchMeta(film, state.packs.has(film.id));
-      if (!found) continue;
+      if (!found) { lost.add(film.id); changed(); continue; }
       const { others = [], ...meta } = found;
       // The poster is settled before it is shown, so it never changes in front of him. If it cannot be read now, that is tried again another day.
-      if (meta.poster) await choosePoster(meta.poster, others).then((poster) => { meta.poster = poster; }, () => { meta.shape = undefined; });
+      if (meta.poster) await choosePoster(meta.poster, others).then(({ poster, twin, settled }) => { if (poster !== meta.poster) Object.assign(meta, { own: meta.poster, twin, poster }); if (!settled) meta.shape = undefined; }, () => { meta.shape = undefined; });
       // Its colours are read before it is shown, so the two arrive together.
-      const look = meta.poster ? await readLook(meta.poster).catch(() => null) : null;
+      const look = meta.poster ? await readLook(meta.poster, readAs(meta)).catch(() => null) : null;
       state.meta = { ...state.meta, [film.id]: { ...meta, at: new Date().toISOString() } };
       if (look) { state.looks = { ...state.looks, [film.id]: look }; readAt.set(film.id, performance.now()); void keep({ looks: state.looks }); }
       changed();
@@ -192,11 +197,29 @@ async function work() {
       const { id } = film;
       if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
         await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
-    } catch { tried.delete(film.id); }
+    } catch { tried.delete(film.id); if (!state.meta[film.id]) { lost.add(film.id); changed(); } }
   }
   working--;
 }
 
+let gathering = false;
+/** Gathers what is missing for every film on this phone, one after another with a rest between, so that they can be ordered and found by the people who made them. */
+export async function wantAll(films: Film[]): Promise<void> {
+  if (gathering || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  gathering = true;
+  for (const film of films) {
+    const known = state.meta[film.id];
+    if ((known && !isStale(known)) || tried.has(film.id)) continue;
+    wantMeta(film);
+    // Each film needs several requests, and the Worker takes only so many a minute.
+    do await new Promise((done) => setTimeout(done, 1500)); while (working || document.hidden);
+    if (!navigator.onLine || !tried.has(film.id)) break; // it could not be reached, and the rest wait until the page is opened again
+  }
+  gathering = false;
+}
+
+/** Whether a film's poster has been read, by the rules of today. */
+export const isRead = ({ id }: Film) => { const look = state.looks[id]; return !!look && look.poster === state.meta[id]?.poster && look.read === READ; };
 /** Reads a film's poster once for its colours and shapes, and again only if the poster changes. */
 const reading = new Set<string>();
 /** When a film's colours were read, for those read since the app was opened. */
@@ -212,16 +235,16 @@ export function wantLooks(film: Film) {
     const one = toRead.shift();
     if (!one) { quiet = false; return; }
     const poster = state.meta[one.id]?.poster;
-    if (poster && state.looks[one.id]?.poster !== poster) { await wantLook(one); setTimeout(next, 120); } else void next();
+    if (poster && !isRead(one)) { await wantLook(one); setTimeout(next, 120); } else void next();
   };
   setTimeout(next, 400);
 }
 export async function wantLook(film: Film): Promise<void> {
   const poster = state.meta[film.id]?.poster;
-  if (!poster || (state.looks[film.id]?.poster === poster && state.looks[film.id].read === READ) || reading.has(poster)) return;
+  if (!poster || isRead(film) || reading.has(poster)) return;
   reading.add(poster);
   try {
-    const look = await readLook(poster); // several are read at once, so the others are gathered only after it
+    const look = await readLook(poster, readAs(state.meta[film.id])); // several are read at once, so the others are gathered only after it
     state.looks = { ...state.looks, [film.id]: look };
     readAt.set(film.id, performance.now());
     changed();
@@ -293,11 +316,22 @@ export async function wantShades(posters: string[]): Promise<void> {
   for (const poster of left) shading.add(poster);
   for (const poster of left) {
     try {
-      const { colours: [colour] } = await readLook(poster);
+      const { colours: [colour] } = await readLook(poster, { place: false });
       state.shades = { ...state.shades, [poster]: colour };
       changed();
     } catch { /* its part stays grey until next time */ }
     shading.delete(poster);
   }
   if (left.length) await keep({ shades: state.shades });
+}
+
+/** How posters of films that are not on this phone are shown on the Films page. Kept while the app is open. */
+const strangers = new Map<string, Look>();
+export const strangerLook = (poster: string | null) => (poster ? strangers.get(poster) : undefined);
+export async function wantStrangers(posters: string[], wanted: () => boolean): Promise<void> {
+  for (const poster of posters) {
+    if (!wanted()) return;
+    if (strangers.has(poster)) continue;
+    try { strangers.set(poster, await readLook(poster)); changed(); } catch { /* it is shown from its top */ }
+  }
 }

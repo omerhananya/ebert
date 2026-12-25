@@ -46,6 +46,8 @@ async function poster(request) {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  // The smallest copies are only compared with each other, once, and are not kept.
+  if (request.url.startsWith('${API}/posters/w154/')) return;
   if (request.url.startsWith('${API}/posters/')) return event.respondWith(poster(request));
   const { scope } = self.registration;
   if (!request.url.startsWith(scope) || /^(data|packs)\\//.test(request.url.slice(scope.length))) return;

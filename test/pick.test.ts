@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hasLetters, isPoor, isTwin, pickPoster, type Pixels } from '../src/pick.ts';
+import { alike, hasLetters, isPoor, lettering, pickPoster, placeOf, type Pixels } from '../src/pick.ts';
 
 const paint = (width: number, height: number, tone: (x: number, y: number) => number): Pixels => {
   const data = new Uint8ClampedArray(width * height * 4);
@@ -22,21 +22,43 @@ test('posters: lettering counts only above the fade, and only as a row', async (
   assert.equal(await hasLetters(letters(60, 3)), false);
 });
 
-test('posters: one that works stays, a poor one gives way to the first good one, and a chosen one always wins', async () => {
-  const wrong = (...bad: string[]) => async (poster: string) => { if (poster === '/gone') throw new Error('gone'); return bad.includes(poster); };
-  assert.equal(await pickPoster('/own', ['/a', '/b'], wrong()), '/own');
-  assert.equal(await pickPoster('/own', ['/a', '/gone', '/b'], wrong('/own', '/a')), '/b');
-  assert.equal(await pickPoster('/own', ['/a'], wrong('/own', '/a')), '/own');
-  assert.equal(await pickPoster('/own', [], wrong('/own')), '/own');
-  assert.equal(await pickPoster('/own', ['/a', '/rrMsbSukzMhe9ik5oLGO9gvaaVB.jpg'], wrong()), '/rrMsbSukzMhe9ik5oLGO9gvaaVB.jpg');
-  await assert.rejects(pickPoster('/gone', ['/a'], wrong()));
+/** A made-up picture at both sizes. `x` and `y` go from 0 to 1. */
+const both = (tone: (x: number, y: number) => number) => ({ small: paint(60, 90, (x, y) => tone(x / 60, y / 90)), large: paint(240, 360, (x, y) => tone(x / 240, y / 360)) });
+const hillsOf = (n: number) => (x: number, y: number) => 100 + 45 * Math.sin(x * 9 + n * 2 + y * 3) * Math.cos(y * (8 + n) - n + x * 4) + 40 * Math.sin(x * (40 + n * 7) + y * 20) * Math.sin(y * (50 + n * 9));
+const words = (tone: (x: number, y: number) => number, top = 0.2) => (x: number, y: number) => (y >= top && y < top + 0.07 && x > 0.15 && x < 0.75 && (x * 240 - 36) % 20 < 12 ? 250 : tone(x, y));
+const eyesOf = (all: Record<string, ReturnType<typeof both>>) => ({ small: async (p: string) => all[p].small, large: async (p: string) => all[p].large });
+
+test('posters: the same picture is known by its pieces, with a title across it or a little off', async () => {
+  const own = both(words(hillsOf(1))).small;
+  assert.ok(await alike(own, both(hillsOf(1)).small) >= 0.6);
+  assert.ok(await alike(own, both((x, y) => hillsOf(1)(x, y + 2 / 90)).small) >= 0.6);
+  assert.ok(await alike(own, both(hillsOf(4)).small) < 0.6);
 });
 
-test('posters: the same picture without its fault comes first', async () => {
-  const scene = (x: number, y: number) => (x * y) % 200;
-  assert.equal(isTwin(paint(60, 90, scene), paint(60, 90, (x, y) => (y > 10 && y < 16 && x > 20 && x < 40 ? 250 : scene(x, y)))), true);
-  assert.equal(isTwin(paint(60, 90, scene), paint(60, 90, busy)), false);
-  const all = Array.from({ length: 12 }, (_, i) => `/${i}`), wrong = async (p: string) => p === '/own';
-  assert.equal(await pickPoster('/own', all, wrong, async (p) => p === '/11'), '/11');
-  assert.equal(await pickPoster('/own', all, async (p) => p === '/own' || p === '/11', async (p) => p === '/11'), '/0');
+test('posters: its own picture without the title comes first, and another only when its own has a fault', async () => {
+  const all = { '/own': both(hillsOf(1)), '/titled': both(words(hillsOf(1))), '/clean': both((x, y) => hillsOf(1)(x, y) + 2), '/other': both(hillsOf(4)), '/dark': both(() => 20) };
+  const eyes = eyesOf(all);
+  assert.deepEqual(await pickPoster('/own', [], eyes), { poster: '/own', twin: true });
+  assert.deepEqual(await pickPoster('/own', ['/other'], eyes), { poster: '/own', twin: true });
+  assert.deepEqual(await pickPoster('/own', ['/other', '/clean'], eyes), { poster: '/clean', twin: true });
+  assert.deepEqual(await pickPoster('/titled', ['/other', '/clean'], eyes), { poster: '/clean', twin: true });
+  assert.deepEqual(await pickPoster('/titled', ['/dark', '/other'], eyes), { poster: '/other', twin: false });
+  assert.deepEqual(await pickPoster('/titled', ['/dark', '/gone'], eyes), { poster: '/titled', twin: true });
+  await assert.rejects(pickPoster('/gone', ['/other'], eyes));
+});
+
+test('bands: one starts under the lettering and never leaves the poster', async () => {
+  const titled = both(words(hillsOf(1), 0.05)), [block] = await lettering(titled.large, false);
+  assert.ok(block[0] >= 3 && block[1] <= 12, String(block));
+  const place = await placeOf(titled.small, titled.large, false);
+  assert.ok(place.from > block[1] && place.under);
+  for (const n of [1, 2, 3, 4]) for (const clean of [true, false]) {
+    const { small, large } = both(hillsOf(n)), { from, rows } = await placeOf(small, large, clean);
+    assert.ok(from >= 0 && rows >= 34 && from + rows <= 90, `${n}: ${from} and ${rows}`);
+  }
+});
+
+test('bands: a printed frame is trimmed on both sides alike', async () => {
+  const framed = both((x, y) => (x < 0.06 || x > 0.94 || y < 0.04 || y > 0.96 ? 235 : 30 + hillsOf(2)(x, y) * 0.5)), { left, right } = await placeOf(framed.small, framed.large, true);
+  assert.ok(left > 0.05 && left < 0.1 && left === right, `${left} and ${right}`);
 });
