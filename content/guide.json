@@ -40,7 +40,15 @@
       "name": "Movements",
       "idea": "How films changed, and where.",
       "chapters": [
-        "expressionism"
+        "early-cinema",
+        "studio-years",
+        "expressionism",
+        "surrealism",
+        "soviet-montage",
+        "italian-neorealism",
+        "french-new-wave",
+        "new-hollywood",
+        "hong-kong"
       ]
     },
     {
@@ -48,7 +56,10 @@
       "name": "Meaning",
       "idea": "What a film says, and how we know.",
       "chapters": [
-        "interpretation"
+        "interpretation",
+        "good-or-bad",
+        "auteurs",
+        "taken-for-granted"
       ]
     }
   ],
@@ -504,6 +515,753 @@
           ]
         }
       ]
+    },
+    {
+      "id": "early-cinema",
+      "name": "Early cinema",
+      "ask": "What do you film when nobody has made a film before?",
+      "when": "1893 to 1903",
+      "source": "film-art",
+      "at": "pages 113, 114, 177, 178, and 459 to 462",
+      "words": [
+        "early cinema",
+        "silent film",
+        "Lumière",
+        "Méliès"
+      ],
+      "is": [
+        "The first films were one shot each, and ran for a few minutes at most. Thomas Edison showed his to one person at a time, through a peephole. On December 28, 1895, the Lumière brothers showed theirs on a screen, in a café in Paris, to a whole room.",
+        "The Lumières took their camera to parks, beaches, and stations. Georges Méliès was a stage magician, and built a studio with trapdoors. One day, the story goes, his camera jammed in the street as a bus went by. When it ran again, a hearse stood there. On the screen the bus turned into a hearse."
+      ],
+      "does": "We see something happen that never did. Nothing on the screen shows that the camera had stopped, so our eyes tell us it was magic. A plain street or a train coming in could hold people just as well.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "What was filmed. The camera stopped at the line",
+          "What we see"
+        ]
+      },
+      "more": [
+        {
+          "name": "Then came stories",
+          "text": [
+            "Méliès began to join scenes with cuts, and his films grew longer. In America, Edwin S. Porter followed a robbery from one place to the next, step by step. Before long, most of the films that people paid to see told a story."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "A Trip to the Moon",
+          "year": 1902,
+          "tmdbId": 775,
+          "text": "The painted moon and the rocket. Méliès drew his shots before he filmed them."
+        },
+        {
+          "title": "The Arrival of a Train at La Ciotat",
+          "year": 1896,
+          "tmdbId": 160,
+          "text": "Where the camera stands. It is at an angle to the platform, so the train comes from far away to very near."
+        },
+        {
+          "title": "The Great Train Robbery",
+          "year": 1903,
+          "tmdbId": 5698,
+          "text": "The window of the telegraph office. The train outside was filmed separately, and put in later."
+        },
+        {
+          "title": "Hugo",
+          "year": 2011,
+          "tmdbId": 44826,
+          "text": "Méliès at work. Martin Scorsese staged some of his films again."
+        }
+      ],
+      "leads": true
+    },
+    {
+      "id": "studio-years",
+      "name": "The studio years",
+      "ask": "How did Hollywood come to tell stories the way it does?",
+      "when": "Hollywood, 1908 to 1950",
+      "source": "film-art",
+      "at": "pages 462 to 464 and 476 to 479",
+      "words": [
+        "studio system",
+        "Technicolor",
+        "classical Hollywood"
+      ],
+      "is": [
+        "Film companies moved to Los Angeles for its weather, and for its mountains, ocean, desert, and city. Small firms joined into large ones, and many of those are still there today.",
+        "Each of them worked like a factory. A film was divided into tasks, every task had its specialists, and a producer watched the time and the money. They wanted many films, and every one had to be easy to follow."
+      ],
+      "does": "We forget that we are watching pieces. Each thing leads to the next, we know where everyone is, and a cut goes by without our seeing it. It feels as if films had always been made this way, but it took years to work out.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Written",
+          "Built",
+          "Filmed",
+          "Cut"
+        ]
+      },
+      "more": [
+        {
+          "name": "When films began to talk",
+          "text": [
+            "In the first years of sound, the camera stood in a closed booth so that the microphone would not hear it. It could hardly move, and the actors had to stay near the microphone. Quieter cameras and microphones on poles soon set them free again."
+          ]
+        },
+        {
+          "name": "Each studio had its own",
+          "text": [
+            "MGM spent freely, on stars, sets, and costumes. Warner Bros. made gangster films and musicals for less money. Universal had few stars, and made horror films full of shadows."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Citizen Kane",
+          "year": 1941,
+          "tmdbId": 15,
+          "text": "Someone close to the camera, someone far behind, and both of them sharp."
+        },
+        {
+          "title": "Our Hospitality",
+          "year": 1923,
+          "tmdbId": 701,
+          "text": "Railroad tracks, water, and pistols. They keep coming back, each time in a new way."
+        },
+        {
+          "title": "King Kong",
+          "year": 1933,
+          "tmdbId": 244,
+          "text": "The music. Sometimes it follows the frenzy, and sometimes it only leans on a single sentence."
+        },
+        {
+          "title": "The Old Dark House",
+          "year": 1932,
+          "tmdbId": 31592,
+          "text": "Heavy shadows and spiky shapes, with a little humour in them."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "What stayed",
+        "text": [
+          "Sound, colour, and deep focus came one after another, and Hollywood fitted each into the same way of telling. Directors who wanted something else had a set of habits to break."
+        ]
+      }
+    },
+    {
+      "id": "surrealism",
+      "name": "Surrealism",
+      "ask": "What if a film made no more sense than a dream?",
+      "when": "France, 1924 to 1930",
+      "source": "film-art",
+      "at": "pages 470 to 472",
+      "words": [
+        "surrealism",
+        "surrealist",
+        "surreal",
+        "dreamlike",
+        "dream logic"
+      ],
+      "is": [
+        "The Surrealists were writers and painters who trusted dreams more than reason. They wanted strange pictures side by side, with nobody to explain them. Some of them started to make films, which were paid for by rich patrons and shown to small groups of artists.",
+        "Most films are held together by causes. This happens, and so that happens. The Surrealists took the causes out."
+      ],
+      "does": "We go on looking for a reason, and the film teases us with it. We can’t even say that someone in the story is dreaming. What is left is what the pictures do to us, before we have understood anything. They hoped to reach wishes and fears that we hide from ourselves.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "In a story, one thing makes the next one happen",
+          "In a dream, it only comes after it"
+        ]
+      },
+      "more": [
+        {
+          "name": "No style of its own",
+          "text": [
+            "A fixed style would have been a kind of order, so they had none. They took ants from Salvador Dalí’s paintings, and empty squares from Giorgio de Chirico’s. Sometimes they cut as smoothly as Hollywood did. In *Un Chien Andalou* a woman locks a man out of a room, turns, and finds him behind her."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Un Chien Andalou",
+          "year": 1929,
+          "tmdbId": 626,
+          "text": "Two pianos, dragged across a room. The film also opens with something that is hard to watch."
+        },
+        {
+          "title": "L’Âge d’or",
+          "year": 1930,
+          "tmdbId": 5729,
+          "text": "A woman, alone with a statue. There is no reason for what she does."
+        },
+        {
+          "title": "Belle de Jour",
+          "year": 1967,
+          "tmdbId": 649,
+          "text": "Luis Buñuel again, almost forty years later, and still in his own kind of Surrealism."
+        },
+        {
+          "title": "Blue Velvet",
+          "year": 1986,
+          "tmdbId": 793,
+          "text": "An ear in the grass, with ants on it. David Lynch owes much to the Surrealists."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "How it ended",
+        "text": [
+          "In 1929 they began to quarrel over politics, and soon the money for their films stopped too. Buñuel carried on alone for fifty years."
+        ]
+      }
+    },
+    {
+      "id": "soviet-montage",
+      "name": "Soviet Montage",
+      "ask": "Can two shots say something that neither of them shows?",
+      "when": "Soviet Union, 1924 to 1930",
+      "source": "film-art",
+      "at": "pages 226, 259 to 262, and 472 to 475",
+      "words": [
+        "montage",
+        "Eisenstein",
+        "Kuleshov"
+      ],
+      "terms": [
+        "Typage",
+        "Montage sequence"
+      ],
+      "is": [
+        "After the revolution of 1917 there was little film to shoot on, so young directors studied. They took American films as their model, and Lev Kuleshov tried out what happens when shots are joined. They came to believe that a film’s power is not in its actors, but in how its shots are put together. “Montage” is the word they used for it.",
+        "In *October*, soldiers crouch in a trench. Somewhere else, workers lower a heavy cannon in a factory. Sergei Eisenstein cuts back and forth between them."
+      ],
+      "does": "We put the two together ourselves. In no shot does the cannon come down on the men, but we feel its weight on them, and think of who sent them there. A cut that jolts makes us work, and what we have worked out stays with us.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "In a factory",
+          "In a trench, somewhere else"
+        ]
+      },
+      "more": [
+        {
+          "name": "Bricks, or a collision",
+          "text": [
+            "They agreed that editing came first, and argued about the rest. Vsevolod Pudovkin saw shots as bricks, laid one by one. Eisenstein wanted them to clash. Dziga Vertov wanted no invented stories at all."
+          ]
+        },
+        {
+          "name": "A crowd as the hero",
+          "text": [
+            "What moves these stories is not what one person wants, but what happens to a whole people. So a crowd can be the hero. Many of the faces belong to people who had never acted, and who were chosen for how they looked."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Battleship Potemkin",
+          "year": 1925,
+          "tmdbId": 643,
+          "text": "The film that made the movement famous outside the Soviet Union."
+        },
+        {
+          "title": "October (Ten Days that Shook the World)",
+          "year": 1928,
+          "tmdbId": 697,
+          "text": "The cannon, the trench, and the women who wait for bread."
+        },
+        {
+          "title": "Man with a Movie Camera",
+          "year": 1929,
+          "tmdbId": 26317,
+          "text": "A city with no story and no actors, held together by the cuts."
+        },
+        {
+          "title": "Storm Over Asia",
+          "year": 1928,
+          "tmdbId": 84273,
+          "text": "An officer’s wife and a priest, both being dressed up. Cut together, they both look a little absurd."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "How it ended",
+        "text": [
+          "The government wanted simple films that everyone could follow, and had the style condemned. By 1933 it was over. By then Hollywood had borrowed it, for passages where weeks go by in a few seconds."
+        ]
+      }
+    },
+    {
+      "id": "italian-neorealism",
+      "name": "Italian Neorealism",
+      "ask": "What if a film looked like the street outside?",
+      "when": "Italy, 1942 to 1951",
+      "source": "film-art",
+      "at": "pages 479 to 481",
+      "words": [
+        "neorealism",
+        "neorealist",
+        "nonprofessional",
+        "non-professional",
+        "on location"
+      ],
+      "is": [
+        "Under Mussolini, Italian films were grand histories, and love stories among the rich. Younger people found them false. When the war ended, much of Rome’s great studio was in ruins, and there was little equipment left. So directors went out into the streets.",
+        "They filmed in real places, often in the light that was there, and put people who had never acted beside famous actors. The man at the centre of *Bicycle Thieves* was a factory worker. Vittorio De Sica chose him for how he moved, how he sat down, and what he did with his hands."
+      ],
+      "does": "We stop waiting for the plot. When it rains, people stand under a roof until it is over, and nothing comes of it. So we begin to look at small things for themselves. The films often don’t tell us how it all turned out, and we have to go on thinking about it.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "Everything leads somewhere",
+          "A day, with a shower of rain in it"
+        ]
+      },
+      "more": [
+        {
+          "name": "Not a clean break",
+          "text": [
+            "These were not beginners. Nearly all of them had made films before, and had learned from Hollywood and the rest of Europe. They also added the voices later, as Italian films had long done. That let them work with few people, and move the camera freely."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Bicycle Thieves",
+          "year": 1948,
+          "tmdbId": 5156,
+          "text": "The rain, and the priests who wait under the same roof."
+        },
+        {
+          "title": "Rome, Open City",
+          "year": 1945,
+          "tmdbId": 307,
+          "text": "How the picture changes from shot to shot. Some of the film was bought in scraps from street photographers."
+        },
+        {
+          "title": "Umberto D.",
+          "year": 1952,
+          "tmdbId": 833,
+          "text": "A housemaid grinds the coffee in the morning. That is the whole scene."
+        },
+        {
+          "title": "The Apple",
+          "year": 1998,
+          "tmdbId": 43978,
+          "text": "Iran, fifty years later. The two girls and their family play themselves."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "How it ended",
+        "text": [
+          "Italy grew richer, and its government did not like to be shown as poor. After 1949 it made such films harder to make. But people all over the world had seen that a film needs no studio."
+        ]
+      }
+    },
+    {
+      "id": "french-new-wave",
+      "name": "French New Wave",
+      "ask": "What happens when critics start to make films?",
+      "when": "France, 1959 to 1964",
+      "source": "film-art",
+      "at": "pages 420, 421, and 481 to 484",
+      "words": [
+        "New Wave",
+        "Godard",
+        "Truffaut"
+      ],
+      "terms": [
+        "Handheld camera"
+      ],
+      "is": [
+        "In the 1950s some young men wrote for a film magazine in Paris, Cahiers du cinéma. They were rude about the respected French directors of the day, and loved Hollywood. Then they borrowed money from friends, and made films of their own. Their names were Claude Chabrol, Jean-Luc Godard, Jacques Rivette, Eric Rohmer, and François Truffaut.",
+        "They filmed in real streets and small rooms, quickly and for little money. A new camera was light enough to hold in the hands. In *Breathless*, the man who filmed it sat in a wheelchair and was pushed along behind the actor."
+      ],
+      "does": "We feel that anything could happen next, because the film itself seems to be making it up. People drift, talk, and change their minds. A joke turns up in the middle of something serious. Often we are left with a question.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "On rails",
+          "In someone’s hands"
+        ]
+      },
+      "more": [
+        {
+          "name": "Films about films",
+          "text": [
+            "These directors had seen everything, and wanted us to know it. Their people go to the movies, and copy the stars. A scene may repeat a shot from a film they loved, the way a writer quotes a poem."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Breathless",
+          "year": 1960,
+          "tmdbId": 269,
+          "text": "Michel runs his thumb across his lips, like Humphrey Bogart. The film also skips forward in the middle of things."
+        },
+        {
+          "title": "The 400 Blows",
+          "year": 1959,
+          "tmdbId": 147,
+          "text": "The small apartment, and how the camera finds its way around in it."
+        },
+        {
+          "title": "Band of Outsiders",
+          "year": 1964,
+          "tmdbId": 8073,
+          "text": "Three friends agree to say nothing for a minute, and the film turns off all the sound."
+        },
+        {
+          "title": "Shoot the Piano Player",
+          "year": 1960,
+          "tmdbId": 1818,
+          "text": "A man in the street talks about his marriage, walks off, and is never seen again."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "What it left",
+        "text": [
+          "By 1964 the five were part of the film business they had made fun of. Young people in many countries had started new waves of their own."
+        ]
+      }
+    },
+    {
+      "id": "new-hollywood",
+      "name": "New Hollywood",
+      "ask": "What happens when film students get the studios?",
+      "when": "United States, 1970 to 1989",
+      "source": "film-art",
+      "at": "pages 484 to 488",
+      "words": [
+        "New Hollywood",
+        "film school",
+        "blockbuster"
+      ],
+      "is": [
+        "By 1969 the studios were losing more than 200 million dollars a year. People stayed at home with television. Then a few films, such as *Jaws* and *Star Wars*, made far more money than anyone had thought they would, and without famous stars.",
+        "The studios learned to plan for that. A few huge films would earn enough to pay for smaller and riskier ones. In the business it is called a tentpole."
+      ],
+      "does": "We often feel at home in these films, and surprised by them. Many of their directors had been to film school, and knew the old films by heart. They took cheap old kinds of story, such as the space adventure and the monster film, and made them with great care. Beside them were small films about ordinary people, where little is explained.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "One large film keeps the small ones dry"
+        ]
+      },
+      "more": [
+        {
+          "name": "Many lives, no hero",
+          "text": [
+            "Robert Altman let a whole crowd share a film. In *Nashville* a great many people cross each other’s paths, and nobody is the main one. He recorded several talks at once, each with its own microphone, and then chose which of them we would hear best."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Jaws",
+          "year": 1975,
+          "tmdbId": 578,
+          "text": "How much goes on near the camera and far behind it, in the same shot."
+        },
+        {
+          "title": "Nashville",
+          "year": 1975,
+          "tmdbId": 3121,
+          "text": "Who meets whom, and how often by chance."
+        },
+        {
+          "title": "The Conversation",
+          "year": 1974,
+          "tmdbId": 592,
+          "text": "What was really said, and what was only imagined. The film won’t always tell."
+        },
+        {
+          "title": "The Long Goodbye",
+          "year": 1973,
+          "tmdbId": 1847,
+          "text": "A detective who seems to know that he is playing a detective."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "And then",
+        "text": [
+          "In 1980 *Heaven’s Gate* lost so much that the studios stopped trusting directors with their largest films. The more personal ones moved to small companies, which could pay for them with money from cable television and videotapes."
+        ]
+      }
+    },
+    {
+      "id": "hong-kong",
+      "name": "Hong Kong",
+      "ask": "How do you make a fight feel like a dance?",
+      "when": "1980s and 1990s",
+      "source": "film-art",
+      "at": "pages 230 and 490 to 494",
+      "words": [
+        "Hong Kong",
+        "martial arts",
+        "kung fu",
+        "kung-fu"
+      ],
+      "is": [
+        "Hong Kong had made sword and kung-fu films for years. In the 1980s new directors took them over. Some had grown up in the business as stuntmen, like Jackie Chan. Others had been to film school abroad, or worked in television, like Tsui Hark.",
+        "Everything had to move, and even when people only talk, the camera hardly stands still. In a fight, a burst of fast movement ends in a sudden stop. The beat comes from martial arts, and from Peking Opera. Three shots from *Yes, Madam!* are this many frames long:"
+      ],
+      "does": "Our bodies follow along. The stop is what makes it work, because it gives us time to feel how fast it was, and to brace ourselves for the next one.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "7 frames, 15, and 17. There are 24 in a second"
+        ]
+      },
+      "more": [
+        {
+          "name": "Fights first",
+          "text": [
+            "These films were made in a hurry. The fights were planned with great care, and the scenes in between were often made up on the day. So the story jumps, and the mood goes from sad to silly and back. The light is seldom real either: red, blue, and yellow, out of smoky clubs and narrow streets."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Yes, Madam!",
+          "year": 1985,
+          "tmdbId": 39448,
+          "text": "Michelle Yeoh turns, strikes, and comes to rest on a rail."
+        },
+        {
+          "title": "Police Story",
+          "year": 1985,
+          "tmdbId": 9056,
+          "text": "The leap onto a pole in a shopping mall. The film shows it again at once, from another side."
+        },
+        {
+          "title": "A Better Tomorrow",
+          "year": 1986,
+          "tmdbId": 11471,
+          "text": "A man walks to meet his fate, as in a Western."
+        },
+        {
+          "title": "Peking Opera Blues",
+          "year": 1986,
+          "tmdbId": 39776,
+          "text": "How people pop up into the picture, and drop out of it."
+        },
+        {
+          "title": "Kill Bill: Vol. 1",
+          "year": 2003,
+          "tmdbId": 24,
+          "text": "The yellow tracksuit. Bruce Lee wore one like it."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "Where it went",
+        "text": [
+          "In the 1990s many of them left for Hollywood. Yuen Wo-ping, who had directed Jackie Chan, planned the fights in *The Matrix*."
+        ]
+      }
+    },
+    {
+      "id": "good-or-bad",
+      "name": "Good or bad",
+      "ask": "Is it a good film, or do you just like it?",
+      "source": "film-art",
+      "at": "pages 61 and 62",
+      "words": [
+        "masterpiece",
+        "flawed",
+        "overrated",
+        "underrated"
+      ],
+      "terms": [
+        "Unity"
+      ],
+      "is": [
+        "Those are two questions. We can love a film that we know is bad, and be bored by a good one. To say that a film is good, we need something to measure it by, and it has to work for other films too.",
+        "Some people ask if a film is true to life, or if it is right about what matters. That helps with some films, but many never try to be like life. These four look at how the film is made:"
+      ],
+      "does": "Liking happens to us. Judging makes us look again. “It’s a masterpiece” tells nobody much. But if someone shows us two scenes that answer each other, we see something we had missed, and may change our minds.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Unity",
+          "Intensity",
+          "Complexity",
+          "Originality"
+        ]
+      },
+      "ways": {
+        "each": [
+          {
+            "name": "Unity",
+            "text": "Its parts belong together, and answer each other."
+          },
+          {
+            "name": "Intensity",
+            "text": "It is vivid, and it gets to us."
+          },
+          {
+            "name": "Complexity",
+            "text": "It works in several ways at once, and gives us more than one feeling."
+          },
+          {
+            "name": "Originality",
+            "text": "It takes something we know, and makes it feel new. To be different is not enough."
+          }
+        ]
+      },
+      "more": [
+        {
+          "name": "They pull against each other",
+          "text": [
+            "Ninety minutes of a black screen would be original, and not very complex. A horror film can have terrible force in a few scenes, and fall apart in between. We have to weigh one thing against another."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Wizard of Oz",
+          "year": 1939,
+          "tmdbId": 630,
+          "text": "Two orders. In Kansas a neighbour has one for Dorothy’s dog, on paper. In Oz the witch writes hers in the sky."
+        },
+        {
+          "title": "Solaris",
+          "year": 1972,
+          "tmdbId": 593,
+          "text": "It goes to space, but it does not play by the rules of Star Wars. That is no fault."
+        },
+        {
+          "title": "Star Wars",
+          "year": 1977,
+          "tmdbId": 11,
+          "text": "The same journey into space, with other rules."
+        }
+      ],
+      "leads": true
+    },
+    {
+      "id": "auteurs",
+      "name": "Auteurs",
+      "ask": "Who is the author of a film?",
+      "source": "film-art",
+      "at": "pages 33, 34, 418, 419, and 482, and the glossary, page G-1",
+      "words": [
+        "auteur",
+        "signature",
+        "trademark"
+      ],
+      "terms": [
+        "Auteur"
+      ],
+      "is": [
+        "A book has one author. A film may have hundreds of people working on it. The producer watches over it, the writer’s script gets changed, and the person behind the camera may have a style of their own.",
+        "Still, most people who study films name the director. It is the director who decides about the acting, the light, the framing, the cuts, and the sound. In the 1950s young French critics went further. They said that even in Hollywood, where the studio gave the orders, some directors put themselves into every film. They called them auteurs, the French word for authors."
+      ],
+      "does": "We start to see each film as part of a larger world. A shot or a kind of story comes back, and we feel that we know who is speaking. Then even a thriller that was made to sell tickets can matter to us as much as a great book.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "Three stories, and one hand"
+        ]
+      },
+      "more": [
+        {
+          "name": "Not alone",
+          "text": [
+            "A director does not do it all. Gregg Toland filmed *Citizen Kane* for Orson Welles and *The Best Years of Our Lives* for William Wyler, and each pushed his camera another way. Some directors also had to be clever. John Ford often filmed a shot only once, so that the studio could put it together in no other way than his."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Moonrise Kingdom",
+          "year": 2012,
+          "tmdbId": 83666,
+          "text": "Rooms seen straight on, and people who face us or stand in profile. Wes Anderson keeps to these rules, and bends them for the two children."
+        },
+        {
+          "title": "The Maltese Falcon",
+          "year": 1941,
+          "tmdbId": 963,
+          "text": "Humphrey Bogart, for John Huston."
+        },
+        {
+          "title": "Casablanca",
+          "year": 1943,
+          "tmdbId": 289,
+          "text": "Bogart again, for Michael Curtiz."
+        },
+        {
+          "title": "The Big Sleep",
+          "year": 1946,
+          "tmdbId": 910,
+          "text": "And for Howard Hawks. It is one actor, used in three different ways."
+        }
+      ],
+      "leads": true
+    },
+    {
+      "id": "taken-for-granted",
+      "name": "Taken for granted",
+      "ask": "What does a film believe without saying it?",
+      "source": "film-art",
+      "at": "pages 60, 340, and 443 to 449, and the glossary, page G-2",
+      "words": [
+        "ideology",
+        "propaganda",
+        "stereotype",
+        "racism",
+        "patriarchy"
+      ],
+      "terms": [
+        "Ideology"
+      ],
+      "is": [
+        "Every group of people has beliefs that seem so natural that nobody mentions them. A film made among them has those beliefs in it, whether or not anyone meant to put them there. The word for it is ideology.",
+        "*Meet Me in St. Louis* is about a family that may have to move to New York. It never says that home is best. But it is told in four seasons, and every one begins by moving in towards the house."
+      ],
+      "does": "We nod along, and don’t notice that we have agreed to something. If a family’s life goes round like the seasons, it seems that it could not be any other way. Once we notice, we can enjoy the film and still ask what it leaves out.",
+      "drawing": {
+        "by": "does"
+      },
+      "more": [
+        {
+          "name": "What to ask",
+          "text": [
+            "Who is at the centre, and who is missing? What does nobody question? In *Meet Me in St. Louis* it never comes up that the daughters might want to travel or go on studying. For a long time, Westerns treated the settlers’ way west as a mission, and the people who already lived there as savages."
+          ]
+        },
+        {
+          "name": "Why then",
+          "text": [
+            "Look at the year, too. *Meet Me in St. Louis* came out in 1944. Many men were away at war, and many women worked in factories and offices. The film looked back to a time when families were together. It could comfort people, and it also told women where they belonged."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Meet Me in St. Louis",
+          "year": 1944,
+          "tmdbId": 909,
+          "text": "The light in the house, and the food on the table. They are there whenever the family is together."
+        },
+        {
+          "title": "Ali: Fear Eats the Soul",
+          "year": 1974,
+          "tmdbId": 216,
+          "text": "It shows what people around it took for granted. A cleaning woman and a younger man from Morocco fall in love, and everyone has something to say."
+        }
+      ],
+      "leads": true
     }
   ],
   "terms": [
@@ -732,6 +1490,12 @@
     {
       "term": "High-key lighting",
       "text": "Light with little contrast between bright and dark. The shadows are soft enough to see into.",
+      "source": "film-art",
+      "at": "glossary, page G-2"
+    },
+    {
+      "term": "Ideology",
+      "text": "Values and beliefs that a group of people share, and often take to be simply natural or true.",
       "source": "film-art",
       "at": "glossary, page G-2"
     },
@@ -982,8 +1746,20 @@
       "at": "glossary, page G-4"
     },
     {
+      "term": "Typage",
+      "text": "Choosing and showing people so that they look typical of a class or another group. It was used in Soviet Montage.",
+      "source": "film-art",
+      "at": "glossary, page G-4"
+    },
+    {
       "term": "Underlighting",
       "text": "Light from below the people in the scene.",
+      "source": "film-art",
+      "at": "glossary, page G-4"
+    },
+    {
+      "term": "Unity",
+      "text": "How well the parts of a film fit together, so that everything in it has a reason to be there.",
       "source": "film-art",
       "at": "glossary, page G-4"
     },

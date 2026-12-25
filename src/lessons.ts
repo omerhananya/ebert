@@ -17,7 +17,7 @@ export interface Chapter {
   is: string[]; does: string;
   /** Which part its drawing stands beside, and the words under what is drawn. */
   drawing: { by: 'is' | 'does' | 'more'; says?: string[] };
-  ways?: { film: Named; each: { name: string; text: string }[] };
+  ways?: { film?: Named; each: { name: string; text: string }[] };
   more?: Told[];
   /** Films, with what to look for in them. With `leads`, the first one is large. */
   films?: (Named & { text: string })[]; leads?: true;

@@ -180,7 +180,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
       <Head name={name} scene={id} inside rests />
       <div class="idea">{when && <p class="caption">{when}</p>}<p>{ask}</p></div>
       <section class="lesson"><Prose text={is} />{idea('is')}
-        {ways && <><Films films={[ways.film]} leads /><dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose">{w.text}</dd></div>)}</dl></>}
+        {ways && <>{ways.film && <Films films={[ways.film]} leads />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose">{w.text}</dd></div>)}</dl></>}
       </section>
       <section class="voice-of" style={{ color: contrast(tone, ON_LIGHT) > contrast(tone, ON_DEEP) ? ON_LIGHT : ON_DEEP }}>
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t * READING, tone, 1, LIFT)} />
