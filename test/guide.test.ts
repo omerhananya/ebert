@@ -104,7 +104,8 @@ test('guide: a chapter opened from a term on a film\'s page leads back to that p
 
 test('guide: a term leads to the chapter that lists it, and every term of the Guide is told once', () => {
   assert.equal(chapterOf('close-up')?.id, 'close-up');
-  assert.equal(chapterOf('Long take')?.id, 'cut');
+  // Several chapters list these. The one that is about it comes first.
+  for (const [term, id] of [['Long take', 'long-takes'], ['Cut', 'cut'], ['Eyeline match', 'continuity'], ['Tracking shot', 'moving-camera'], ['Point-of-view shot', 'through-their-eyes'], ['Narration', 'narrators'], ['Plot', 'time']]) assert.equal(chapterOf(term)?.id, id, term);
   assert.equal(chapterOf('Wipe'), undefined);
   assert.equal(new Set(TERMS.map((t) => t.term)).size, TERMS.length);
 });

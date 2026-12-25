@@ -389,6 +389,239 @@ export const IDEAS: Record<string, Idea> = {
       shape(g, [[X - 21, Y + 18], [X - 7, Y + 18], [X - 7, Y + 41], [X - 21, Y + 41]], INK);
     },
   },
+  // Above, rings on the water, and nothing that made them. Below, a stone, and water that is still flat.
+  'cause-and-effect': {
+    high: 268, says: [[20, 98], [20, 246]],
+    draw(g, t) {
+      const rings = (y: number, age: (i: number) => number) => { for (let i = 0; i < 4; i++) { const a = age(i); if (a > 0 && a < 1) line(g, steps(61, (q) => [195 + cos(q * TAU) * a * 172, y + sin(q * TAU) * a * 27]), dim(COOL, 1 - a * 0.85), 4 - a * 2); } };
+      rings(62, (i) => turn(t * 0.22 + i / 4, 1));
+      for (const y of [62, 200]) for (let i = 0; i < 4; i++) line(g, across((x) => [x, y - 22 + i * 15 + sin(x * 0.03 + i * 2 + t * 0.5) * 1.6]), dim(COOL, 0.22), 1.6);
+      const y = 165 + 7 * sin(t * 1.3);
+      shape(g, steps(25, (q) => { const a = q * TAU, r = 19 + 3 * sin(a * 3 + 1); return [195 + cos(a) * r * 1.2, y + sin(a) * r * 0.86]; }), WARM);
+      for (const x of [-17, 0, 17]) line(g, [[195 + x, y - 27], [195 + x, y - 40 - abs(x) * -0.4]], dim(WARM, 0.55), 2.6);
+      line(g, steps(41, (q) => [195 + cos(q * TAU) * 24, 207 + sin(q * TAU) * 5]), dim(COOL, 0.85), 3);
+    },
+  },
+  // Four beads in the order in which they happened, and the same four in the order of the film.
+  time: {
+    high: 236, says: [[20, 52], [20, 214]],
+    draw(g, t) {
+      const order = [2, 0, 1, 3], tones = [PALE, COOL, WARM, INK], X = (i: number) => 56 + i * 93, now = Math.floor(turn(t / 1.5, 4)), k = ease(turn(t / 1.5, 1) * 2);
+      line(g, [[X(0), 22], [X(3), 22]], dim(PALE, 0.5), 4); line(g, [[X(0), 176], [X(3), 176]], dim(PALE, 0.5), 4);
+      order.forEach((from, to) => {
+        const path = steps(41, (q) => [between(X(from), X(to), ease(q)), between(80, 160, q)]);
+        line(g, path, GROUND, 11); line(g, path, dim(tones[from], to === now ? 0.95 : 0.36), to === now ? 5.5 : 3);
+        if (to === now) { const [x, y] = path[Math.round(k * 40)]; disc(g, x, y, 11, GROUND); disc(g, x, y, 7.5, tones[from]); }
+      });
+      for (let i = 0; i < 4; i++) { const on = order[now] === i; disc(g, X(i), 22, 18, GROUND); disc(g, X(i), 22, on ? 15 : 12, dim(tones[i], on ? 1 : 0.72)); const o = order[i], lit = i === now; disc(g, X(i), 176, 18, GROUND); disc(g, X(i), 176, lit ? 15 : 12, dim(tones[o], lit ? 1 : 0.72)); }
+    },
+  },
+  // Many ways on, and then only two.
+  'openings-and-endings': {
+    high: 232, says: [[20, 210], [250, 210]],
+    draw(g, t) {
+      const ways = 13, Y = (i: number, x: number) => { const from = 14 + i * 14, to = i < 7 ? 70 : 128; return between(from, to, ease((x - 60) / 190)) + sin(x * 0.03 + i + t * 0.6) * 5 * (1 - ease((x - 60) / 190)); };
+      const ends = (i: number) => (i === 3 || i === 9 ? 400 : 110 + ((i * 67) % 130));
+      const at = turn(t * 46, 460) - 20;
+      for (let i = 0; i < ways; i++) { const last = ends(i), main = last === 400, tone = i < 7 ? WARM : COOL; line(g, across((x) => [x, Y(i, x)]).filter(([x]) => x < last), dim(tone, main ? 0.95 : 0.5), main ? 6 : 2.4); if (!main) { const x = last - 2; line(g, [[x - 5, Y(i, x) - 5], [x + 5, Y(i, x) + 5]], dim(tone, 0.6), 2.4); line(g, [[x - 5, Y(i, x) + 5], [x + 5, Y(i, x) - 5]], dim(tone, 0.6), 2.4); } }
+      for (let i = 0; i < ways; i++) if (at < ends(i) - 6) { disc(g, at, Y(i, at), 8.5, GROUND); disc(g, at, Y(i, at), 5.5, INK); }
+    },
+  },
+  // The same tree three times: with the one who sees it, as they see it, and as it is in their mind.
+  'through-their-eyes': {
+    high: 196, says: [[14, 152], [142, 152], [270, 152]],
+    draw(g, t) {
+      const W = 106, H = 124, blink = ease(1 - abs(turn(t, 5.2) - 0.3) / 0.22);
+      const tree = (x: number, foot: number, k: number, tone: string, grows = 0) => { line(g, [[x, foot], [x + 1, foot - 52 * k]], tone, 5 * k + 1); for (let i = 0; i < 4; i++) for (const s of [-1, 1]) line(g, [[x, foot - (16 + i * 10) * k], [x + s * (24 - i * 4) * k, foot - (30 + i * 11 + grows * 8) * k]], tone, 2.6 * k + 1); };
+      [14, 142, 270].forEach((L, i) => {
+        g.save(); g.beginPath(); g.rect(L, 8, W, H); g.clip(); g.fillStyle = dim(COOL, i === 2 ? 0.05 : 0.17); g.fillRect(L, 8, W, H);
+        if (i === 0) {
+          line(g, [[L, 116], [L + W, 116]], COOL, 3); tree(L + 78, 116, 0.86, WARM);
+          const x = L + 28, y = 62, lid = (s: number) => steps(21, (q) => [x - 19 + q * 38, y + s * sin(q * PI) * 12 * (1 - blink * 0.9)]);
+          line(g, [...lid(-1), ...lid(1).reverse()], INK, 3.4); if (blink < 0.6) disc(g, x + 6, y, 6, INK); line(g, [[x + 25, y], [x + 36, y + 2]], dim(PALE, 0.6), 2);
+        } else if (i === 1) {
+          line(g, [[L, 112], [L + W, 112]], COOL, 4); tree(L + 53 + sin(t * 0.9) * 4, 118, 1.5, WARM);
+          const shut = blink * 58; for (const s of [-1, 1]) shape(g, [[L, s < 0 ? 8 : 8 + H], [L + W, s < 0 ? 8 : 8 + H], ...steps(21, (q) => [L + W - q * W, 70 + s * (22 + sin(q * PI) * 36 - min(shut, 22 + sin(q * PI) * 36))])], GROUND);
+        } else {
+          disc(g, L + 62, 46, 26 + sin(t * 0.9) * 3, PALE); for (let k = 0; k < 4; k++) line(g, steps(31, (q) => [L + q * W, 100 + k * 9 + sin(q * 8 + t * 1.5 + k) * 4]), COOL, 2.6);
+          tree(L + 48, 86 + sin(t * 1.1) * 5, 0.86, WARM, 1 + sin(t * 1.4)); for (let k = -2; k < 3; k++) line(g, steps(9, (q) => [L + 48 + k * 7 * q, 88 + sin(t * 1.1) * 5 + q * 15]), WARM, 2);
+        }
+        g.restore(); line(g, [[L, 8], [L + W, 8], [L + W, 8 + H], [L, 8 + H], [L, 8]], i === 2 ? WARM : INK, 4);
+      });
+    },
+  },
+  // A voice that comes from someone in the picture, and one that comes from outside it.
+  narrators: {
+    high: 214, says: [[20, 192], [208, 192]],
+    draw(g, t) {
+      [20, 208].forEach((L, i) => {
+        const T = 34, W = 162, H = 132, X = i ? L + 81 : L + 42, Y = i ? 8 : 116;
+        g.save(); g.beginPath(); g.rect(L, T, W, H); g.clip(); g.fillStyle = dim(COOL, 0.16); g.fillRect(L, T, W, H);
+        for (let k = 0; k < 3; k++) line(g, steps(31, (q) => [L + q * W, 132 + k * 12 + sin(q * 6 + k) * 4]), dim(COOL, 0.8 - k * 0.15), 2.6);
+        for (const [x, tone] of i ? [[42, PALE], [92, WARM], [126, PALE]] as const : [[92, PALE], [126, PALE]] as const) { disc(g, L + x, 116, 13, tone); line(g, [[L + x, 129], [L + x, 142]], tone, 5); }
+        if (!i) { line(g, [[X, 129], [X, 142]], WARM, 5); }
+        g.restore(); const wave = () => { g.save(); g.beginPath(); g.rect(L + 2, i ? 0 : T + 2, W - 4, i ? T + H - 2 : H - 4); g.clip(); for (let k = 0; k < 6; k++) { const r = 16 + turn(k * 16 + t * 20, 96), a = 1 - (r - 16) / 96; g.globalAlpha = a; line(g, steps(25, (q) => { const b = i ? PI * 0.12 + q * PI * 0.76 : -PI * 0.62 + q * PI * 0.62; return [X + cos(b) * r, Y + sin(b) * r]; }), WARM, 1 + a * 3); } g.restore(); };
+        line(g, [[L, T], [L + W, T], [L + W, T + H], [L, T + H], [L, T]], INK, 4); wave();
+        disc(g, X, Y, i ? 9 : 15, GROUND); disc(g, X, Y, i ? 7 : 13, WARM);
+      });
+    },
+  },
+  // The same door three times. First it is one thing among others, and at last it is open.
+  motifs: {
+    high: 200, says: [[14, 152], [142, 152], [270, 152]],
+    draw(g, t) {
+      const W = 106, H = 124, now = Math.floor(turn(t / 1.8, 3)), swing = ease(0.5 + 0.9 * sin(t * 0.9));
+      [14, 142, 270].forEach((L, i) => {
+        const on = i === now ? 1 : 0.62, door = (x: number, y: number, w: number, h: number, tone: string) => { shape(g, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], tone); disc(g, x + w * 0.8, y + h * 0.54, max(1.4, w * 0.055), GROUND); };
+        g.save(); g.beginPath(); g.rect(L, 8, W, H); g.clip(); g.fillStyle = dim(COOL, 0.14); g.fillRect(L, 8, W, H);
+        if (i === 0) for (let k = 0; k < 5; k++) { const x = L + 4 + k * 21, h = 40 + ((k * 37) % 48); shape(g, [[x, 132], [x, 132 - h], [x + 8, 122 - h], [x + 17, 132 - h], [x + 17, 132]], dim(k % 2 ? PALE : COOL, 0.5)); for (let j = 0; j < 2; j++) line(g, [[x + 5, 104 - j * 17], [x + 12, 104 - j * 17]], GROUND, 3); if (k === 3) door(x + 4, 113, 9, 19, dim(WARM, on)); }
+        else {
+          const x = L + (i === 1 ? 36 : 29), w = i === 1 ? 36 : 48, h = i === 1 ? 74 : 96;
+          for (let k = 0; k < 9; k++) line(g, [[L, 18 + k * 13], [L + W, 18 + k * 13]], dim(COOL, 0.4), 1.8);
+          line(g, [[x - 4, 132], [x - 4, 128 - h], [x + w + 4, 128 - h], [x + w + 4, 132]], dim(PALE, on), 4);
+          if (i === 1) door(x, 132 - h, w, h, dim(WARM, on));
+          else { shape(g, [[x, 132], [x, 132 - h], [x + w, 132 - h], [x + w, 132]], INK); const c = w * (1 - 0.72 * swing); shape(g, [[x, 132 - h], [x + c, 132 - h + 10 * swing], [x + c, 140 + 6 * swing], [x, 132]], dim(WARM, on)); }
+        }
+        g.restore(); line(g, [[L, 8], [L + W, 8], [L + W, 8 + H], [L, 8 + H], [L, 8]], dim(INK, i === now ? 1 : 0.55), 4);
+      });
+    },
+  },
+  // One ball and one lamp, which stands in three places.
+  light: {
+    high: 178, says: [[20, 144], [148, 144], [276, 144]],
+    draw(g, t) {
+      [66, 194, 322].forEach((X, i) => {
+        const Y = 68, R = 41, sway = sin(t * 0.9 + i) * 0.16, a = [PI / 2, PI, -PI / 2][i] + sway, glow = 0.86 + 0.14 * sin(t * 1.7 + i * 2);
+        disc(g, X, Y, R, dim(COOL, 0.2));
+        g.save(); g.beginPath(); g.arc(X, Y, R, 0, TAU); g.clip();
+        for (let y = -R; y <= R; y += 3) for (let x = -R; x <= R; x += 3) {
+          const r = min(1, Math.hypot(x, y) / R), z = Math.sqrt(1 - r * r);
+          const lit = i === 0 ? z * 0.95 + (x * sin(sway)) / R * 0.5 : i === 1 ? (-x * cos(sway) + y * sin(sway)) / R + 0.04 : ease((r - 0.86) / 0.12) * (0.75 - (y / R) * 0.35);
+          if (lit > 0.05) { g.fillStyle = mix(INK, dim(COOL, 0.2), min(1, lit) * glow); g.fillRect(X + x - 1.6, Y + y - 1.6, 3.3, 3.3); }
+        }
+        g.restore();
+        const lx = i === 0 ? X + sin(sway) * 40 : X + cos(a) * 58, ly = i === 0 ? 126 : i === 1 ? Y - sin(sway) * 58 : 14;
+        disc(g, lx, ly, 6.5, WARM); for (let k = 0; k < 8; k++) { const b = (k / 8) * TAU + t * 0.4; line(g, [[lx + cos(b) * 9.5, ly + sin(b) * 9.5], [lx + cos(b) * 14, ly + sin(b) * 14]], WARM, 2); }
+      });
+    },
+  },
+  // Two crowds of dots. In each, one is ringed after a while. In the first we have already found it.
+  colour: {
+    high: 230, says: [[20, 176], [208, 176]],
+    draw(g, t) {
+      [20, 208].forEach((L, i) => {
+        g.save(); g.beginPath(); g.rect(L, 8, 162, 152); g.clip(); g.fillStyle = dim(COOL, 0.13); g.fillRect(L, 8, 162, 152);
+        for (let n = 0; n < 30; n++) {
+          const x = L + 14 + (n % 6) * 27 + ((n * 41) % 9) - 4 + sin(t * 0.9 + n * 1.7) * 4, y = 24 + Math.floor(n / 6) * 30 + ((n * 29) % 9) - 4 + cos(t * 0.8 + n * 2.3) * 4, it = n === 15;
+          disc(g, x, y, 9.5, it && !i ? WARM : dim(COOL, 0.5 + ((n * 13) % 5) * 0.1));
+          if (it && i) { const k = ease((turn(t, 6) - 3.2) / 0.8) * (1 - ease((turn(t, 6) - 5.4) / 0.6)); if (k > 0.02) line(g, steps(41, (q) => [x + cos(q * TAU) * (24 - k * 9), y + sin(q * TAU) * (24 - k * 9)]), mix(INK, dim(COOL, 0.4), k), 2.6); }
+        }
+        g.restore();
+      });
+    },
+  },
+  // A shadow falls into the picture. What throws it is only in our heads.
+  'off-screen': {
+    high: 236, says: [[20, 212], [246, 212]],
+    draw(g, t) {
+      const L = 20, T = 14, W = 196, H = 174, F = 118, near = 0.5 + 0.5 * sin(t * 0.7), X = between(304, 288, near);
+      const claw = (x: number, foot: number, k: number, way: number): number[][] => [[-15, 0], [-18, 34], [-42, 54], [-60, 92], [-37, 72], [-24, 68], [-36, 126], [-14, 76], [-5, 74], [3, 138], [12, 73], [20, 70], [42, 118], [34, 62], [44, 50], [68, 66], [44, 34], [20, 20], [16, 0]].map(([u, v]) => [x + u * k - way * v * k * 1.35, foot + (way ? v * k * 0.36 : -v * k)]);
+      g.save(); g.beginPath(); g.rect(L, T, W, H); g.clip(); g.fillStyle = dim(PALE, 0.42); g.fillRect(L, T, W, F - T); g.fillStyle = dim(WARM, 0.75); g.fillRect(L, F, W, H);
+      for (let i = 0; i < 7; i++) line(g, [[L + i * 34, T], [L + i * 34, F]], dim(PALE, 0.6), 2);
+      disc(g, 92, 112, 17, INK); line(g, [[92, 124], [92, 146]], INK, 7);
+      shape(g, claw(X - 26, F + 14, 1.42, 1), GROUND); g.restore();
+      line(g, [[L, T], [L + W, T], [L + W, T + H], [L, T + H], [L, T]], INK, 5);
+      const p = claw(X + 8, 172, 1.02 + near * 0.12, 0); for (let i = 0; i < p.length; i++) { const [a, b] = [p[i], p[(i + 1) % p.length]]; for (const q of [0.08, 0.58]) line(g, [[between(a[0], b[0], q), between(a[1], b[1], q)], [between(a[0], b[0], q + 0.3), between(a[1], b[1], q + 0.3)]], dim(WARM, 0.5 + near * 0.5), 3); }
+    },
+  },
+  // Two rows of trees by a road. On the left we go forward, on the right they are only made larger.
+  'moving-camera': {
+    high: 236, says: [[20, 190], [208, 190]],
+    draw(g, t) {
+      const k = turn(t / 5, 1), H = 78, hides = min(1, min(k, 1 - k) * 9);
+      const post = (x: number, foot: number, s: number, tone: string) => { line(g, [[x, foot], [x, foot - 46 * s]], tone, max(1.4, 5 * s)); disc(g, x, foot - 54 * s, 14 * s, tone); };
+      [20, 208].forEach((L, i) => {
+        const X = L + 81; g.save(); g.beginPath(); g.rect(L, 10, 162, 152); g.clip(); g.fillStyle = dim(COOL, 0.15); g.fillRect(L, 10, 162, 152); g.globalAlpha = hides;
+        const grow = i ? 1 + k * 1.5 : 1; line(g, [[L, H], [L + 162, H]], COOL, 3);
+        disc(g, X, H - 14 * grow, 9 * grow, PALE);
+        for (let n = 5; n >= 0; n--) { const z = i ? 1.3 + n * 1.05 : 1.3 + n * 1.05 - k * 2.6; if (z < 0.32) continue; const s = (1.25 / z) * grow; for (const side of [-1, 1]) post(X + side * 58 * s, H + 38 * s, s, dim(n % 2 ? WARM : INK, min(1, 0.45 + 0.6 / z))); }
+        for (const side of [-1, 1]) line(g, [[X, H], [X + side * 150, H + 210]], dim(PALE, 0.4), 2);
+        g.restore(); line(g, [[L, 10], [L + 162, 10], [L + 162, 162], [L, 162], [L, 10]], INK, 4);
+      });
+    },
+  },
+  // As much time, twice: cut into pieces, and whole.
+  'long-takes': {
+    high: 206, says: [[20, 78], [20, 184]],
+    draw(g, t) {
+      const at = 20 + turn(t, 11) / 10.4 * 350; let x = 20;
+      for (let i = 0; i < 13; i++) { const w = [20, 34, 15, 26, 40, 12, 18, 31, 22, 14, 37, 19, 26][i], tone = [WARM, PALE, COOL][i % 3]; for (const [on, y] of [[false, 0], [true, 0]] as const) { const e = on ? min(w, at - x) : w; if (e > 0) shape(g, [[x, 14 + y], [x + e, 14 + y], [x + e, 60 + y], [x, 60 + y]], dim(tone, on ? 0.95 : 0.3)); } x += w + 3; }
+      const wave = (q: number) => sin(q * 0.026 + t * 0.5) * 8, band = (to: number, tone: string) => { if (to > 21) shape(g, [...steps(60, (q) => { const u = 20 + q * (to - 20); return [u, 120 + wave(u)]; }), ...steps(60, (q) => { const u = to - q * (to - 20); return [u, 158 + wave(u)]; })], tone); };
+      band(370, dim(WARM, 0.3)); band(min(370, at), WARM);
+      if (at < 371) for (const [a, b] of [[4, 70], [106 + wave(at), 172 + wave(at)]]) { line(g, [[at, a], [at, b]], GROUND, 11); line(g, [[at, a], [at, b]], INK, 4.5); }
+    },
+  },
+  // The two and the line, seen from above, with the camera going round. Below is what it sees.
+  continuity: {
+    high: 330, says: [[20, 290], [208, 290]],
+    draw(g, t) {
+      const Y = 70, q = turn(t, 12), past = q > 7.4 && q < 11.4, a = past ? -PI * 0.5 + 0.5 * sin((q - 7.4) * 1.1) : PI * 0.5 + 0.95 * sin(q * 0.85), x = 195 + cos(a) * 108, y = Y + sin(a) * (past ? 52 : 74);
+      shape(g, [[195, Y], ...steps(41, (p) => [195 + cos(p * PI) * 138, Y + sin(p * PI) * 90])], dim(COOL, 0.26));
+      for (let i = 0; i < 19; i++) line(g, [[44 + i * 17, Y], [53 + i * 17, Y]], INK, 3);
+      const cone = [x + (195 - x) * 0.95, y + (Y - y) * 0.95], n = [-(Y - y), 195 - x].map((v) => v / Math.hypot(195 - x, Y - y)); shape(g, [[x, y], [cone[0] + n[0] * 50, cone[1] + n[1] * 50], [cone[0] - n[0] * 50, cone[1] - n[1] * 50]], dim(PALE, 0.34));
+      disc(g, 137, Y, 19, GROUND); disc(g, 137, Y, 15, WARM); disc(g, 253, Y, 19, GROUND); disc(g, 253, Y, 15, PALE); disc(g, x, y, 13, GROUND); disc(g, x, y, 9.5, INK);
+      [20, 208].forEach((L, i) => {
+        const on = !!i === past, T = 182, W = 162, H = 88, turned = i ? -1 : 1; g.save(); g.beginPath(); g.rect(L, T, W, H); g.clip(); g.fillStyle = dim(COOL, on ? 0.24 : 0.12); g.fillRect(L, T, W, H);
+        const drift = on ? cos(a) * 11 : 0; for (const [s, tone] of [[-1, WARM], [1, PALE]] as const) { const u = L + 81 + s * turned * 42 + drift, r = 20 + (on ? s * cos(a) * 7 : 0); disc(g, u, T + 40, r, dim(tone, on ? 1 : 0.42)); shape(g, steps(21, (p) => [u + cos(PI + p * PI) * r * 1.35, T + H + 8 + sin(PI + p * PI) * r * 1.1]), dim(tone, on ? 1 : 0.42)); }
+        g.restore(); line(g, [[L, T], [L + W, T], [L + W, T + H], [L, T + H], [L, T]], dim(INK, on ? 1 : 0.4), 4);
+      });
+    },
+  },
+  // The cabin, and the riders. Below, the film, which takes a piece of one and then a piece of the other.
+  crosscutting: {
+    high: 300, says: [[20, 82], [20, 176], [20, 278]],
+    draw(g, t) {
+      const at = turn(t + 6, 13) / 12.4, X = 20 + at * 350, cuts = [0, 0.2, 0.36, 0.52, 0.65, 0.76, 0.85, 0.92, 0.97, 1.01], which = max(0, cuts.findIndex((c, i) => at >= c && at < (cuts[i + 1] ?? 2)));
+      const row = (y: number, tone: string, lit: boolean) => { shape(g, [[20, y], [370, y], [370, y + 52], [20, y + 52]], dim(tone, lit ? 0.3 : 0.12)); };
+      row(10, WARM, which % 2 === 0); row(104, COOL, which % 2 === 1);
+      const on = (k: number) => (which % 2 === k ? 1 : 0.45), house = 330; shape(g, [[house - 20, 62], [house - 20, 38], [house, 20], [house + 20, 38], [house + 20, 62]], dim(WARM, on(0))); shape(g, [[house - 6, 62], [house - 6, 46], [house + 6, 46], [house + 6, 62]], GROUND);
+      for (let i = 0; i < 11; i++) { const r = between(270, 34, min(1, at) * 0.96), u = house - 26 - r - i * 15 + sin(t * 3 + i) * 3, v = 24 + ((i * 17) % 25); if (u > 34) line(g, [[u - 9, v - 6], [u, v], [u - 9, v + 6]], dim(COOL, on(0)), 4); }
+      for (let i = 0; i < 5; i++) { const u = min(1, at) * 270 + 26 - i * 19, v = 146 - abs(sin(t * 7 + i * 1.3)) * 11; if (u > 40) { disc(g, u, v, 7, dim(PALE, on(1))); line(g, [[u - 8, v + 3], [u - 18, v + 5]], dim(PALE, on(1) * 0.6), 2.6); } }
+      line(g, [[house, 154], [house, 112]], dim(PALE, on(1) * 0.7), 3); shape(g, [[house, 112], [house + 22, 119], [house, 127]], dim(WARM, on(1)));
+      cuts.slice(0, -1).forEach((c, i) => { const a = 20 + c * 350, b = min(370, 20 + cuts[i + 1] * 350) - 3, tone = i % 2 ? COOL : WARM; shape(g, [[a, 206], [b, 206], [b, 254], [a, 254]], dim(tone, 0.3)); const e = min(b, X); if (e > a) shape(g, [[a, 206], [e, 206], [e, 254], [a, 254]], tone); });
+      if (at < 1.005) { line(g, [[X, 196], [X, 264]], GROUND, 11); line(g, [[X, 196], [X, 264]], INK, 4.5); }
+    },
+  },
+  // A ball that bounces along. Below, some of its way is gone.
+  'jump-cuts': {
+    high: 256, says: [[20, 102], [20, 234]],
+    draw(g, t) {
+      const q = turn(t + 1.2, 6) / 6, high = (x: number) => 62 * abs(sin(((x - 20) / 350) * PI * 3)), kept = [[0, 0.17], [0.31, 0.42], [0.62, 0.72], [0.9, 1]];
+      [84, 216].forEach((F, i) => {
+        line(g, [[14, F], [376, F]], dim(COOL, 0.9), 3);
+        const there = (p: number) => !i || kept.some(([a, b]) => p >= a && p <= b);
+        for (let n = 0; n <= 42; n++) { const p = n / 42, x = 20 + p * 350; if (there(p)) disc(g, x, F - 11 - high(x), 3, dim(p <= q ? WARM : PALE, p <= q ? 0.75 : 0.34)); }
+        let p = q; if (i) { const all = kept.reduce((s, [a, b]) => s + b - a, 0); let left = q * all; for (const [a, b] of kept) { if (left <= b - a) { p = a + left; break; } left -= b - a; } for (let n = 0; n < 3; n++) { const m = 20 + 350 * (kept[n][1] + kept[n + 1][0]) / 2; line(g, [[m - 5, F - 84], [m + 5, F + 6]], dim(COOL, 0.55), 2.4); } }
+        const x = 20 + p * 350; disc(g, x, F - 13 - high(x), 15, GROUND); disc(g, x, F - 13 - high(x), 11.5, INK);
+      });
+    },
+  },
+  // Two seats and a window are all there is. The rest of the plane is only heard.
+  'sound-off-screen': {
+    high: 236, says: [[118, 160], [20, 212]],
+    draw(g, t) {
+      const L = 118, T = 46, W = 154, H = 100, hum = (x: number) => sin(x * 0.16 + t * 7) * 2.2;
+      const hull = steps(91, (q) => { const a = q * TAU; return [195 + cos(a) * 186 * (cos(a) < 0 ? 1 : 0.96), 98 + Math.sign(sin(a)) * abs(sin(a)) ** 0.72 * 92]; });
+      for (let i = 0; i < hull.length - 1; i += 2) line(g, [hull[i], hull[i + 1]], dim(WARM, 0.55 + 0.3 * sin(t * 2 + i * 0.4)), 3);
+      for (const [x, y, late, tone] of [[40, 100, 0, COOL], [336, 66, 0.4, WARM], [330, 136, 0.7, PALE]] as const) for (let k = 0; k < 4; k++) { const r = 5 + turn(k * 9 + t * 13 + late * 20, 36), a = 1 - (r - 5) / 36; line(g, steps(33, (q) => [x + cos(q * TAU) * r, y + sin(q * TAU) * r]), dim(tone, a), 1 + a * 2.4); }
+      line(g, across((x) => [x, 28 + hum(x)]).filter(([x]) => x > 100 && x < 290), dim(COOL, 0.85), 2.4);
+      shape(g, [[L - 6, T - 6], [L + W + 6, T - 6], [L + W + 6, T + H + 6], [L - 6, T + H + 6]], GROUND);
+      g.save(); g.beginPath(); g.rect(L, T, W, H); g.clip(); g.fillStyle = dim(COOL, 0.25); g.fillRect(L, T, W, H);
+      shape(g, steps(41, (q) => { const a = q * TAU; return [L + 77 + Math.sign(cos(a)) * abs(cos(a)) ** 0.6 * 13, T + 28 + Math.sign(sin(a)) * abs(sin(a)) ** 0.6 * 18]; }), dim(PALE, 0.85));
+      for (const x of [36, 118]) { shape(g, steps(31, (q) => { const a = PI + q * PI; return [L + x + cos(a) * 25, T + 58 + sin(a) * 24]; }).concat([[L + x + 25, T + H], [L + x - 25, T + H]]), WARM); disc(g, L + x, T + 48 + sin(t * 1.2 + x) * 1, 12, INK); }
+      g.restore(); line(g, [[L, T], [L + W, T], [L + W, T + H], [L, T + H], [L, T]], INK, 4.5);
+    },
+  },
 };
 
 /** How fast each one goes, as in scene.ts. */
@@ -396,6 +629,9 @@ const PACE: Record<string, number> = {
   suspense: 1.5, focus: 1.4, framing: 1.6, 'close-up': 1.4, cut: 1.3, score: 1.2, expressionism: 2, interpretation: 1.8,
   'early-cinema': 1.2, 'studio-years': 1.4, surrealism: 1.4, 'soviet-montage': 1.6, 'italian-neorealism': 1.3, 'french-new-wave': 1.3, 'new-hollywood': 1.3, 'hong-kong': 1.2,
   'good-or-bad': 1.5, auteurs: 1.6, 'taken-for-granted': 1.2,
+  'cause-and-effect': 1.1, time: 1, 'openings-and-endings': 1.2, 'through-their-eyes': 1.1, narrators: 1.1, motifs: 1,
+  light: 1.3, colour: 1, 'off-screen': 1.4, 'moving-camera': 1, 'long-takes': 1.2,
+  continuity: 1, crosscutting: 1.1, 'jump-cuts': 1, 'sound-off-screen': 1,
 };
 
 /** One of them, on a sheet 390 wide. The clock stands at 20 with animations off, and there each shows its 14th second. */

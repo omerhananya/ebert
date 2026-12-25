@@ -137,10 +137,12 @@ const Section = ({ name, text }: Told) => <><h2>{name}</h2><Prose text={text} />
 /** The drawing that shows a chapter's idea, with what its parts are. */
 function Idea({ id, says = [] }: { id: string; says?: string[] }) {
   const { high, says: places } = IDEAS[id];
+  // Words end before the next words on their line begin.
+  const wide = (i: number) => { const [x, y] = places![i], next = places![i + 1]; return `${(((next?.[1] === y ? next[0] - 8 : FRAME.width - 12) - x) / FRAME.width) * 100}%`; };
   return (
     <div class="shows" style={{ aspectRatio: `${FRAME.width} / ${high}` }}>
       <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawIdea(id, g, t); }} />
-      {says.map((words, i) => <p key={words} class="caption" style={{ left: `${(places![i][0] / FRAME.width) * 100}%`, top: `${(places![i][1] / high) * 100}%` }}>{words}</p>)}
+      {says.map((words, i) => <p key={words} class="caption" style={{ left: `${(places![i][0] / FRAME.width) * 100}%`, top: `${(places![i][1] / high) * 100}%`, maxWidth: wide(i) }}>{words}</p>)}
     </div>
   );
 }
