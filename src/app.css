@@ -126,12 +126,10 @@ canvas { display: block; width: 100%; height: 100%; }
 .over.waiting .poster { opacity: 0; }
 .over .poster { border-radius: 0; }
 .opening header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 4px var(--space-4) 14px; background: var(--ground); }
-.opening { isolation: isolate; background: var(--ground); } /* a pale poster's fade is blended with what lies under it, and over nothing it turns white */
-.opening header::before, .opening header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
-.opening header::after { content: none; }
-/* A pale poster sinks into the page through a colour that is already in it; see fadeOf. Straight to black, it would turn a dirty grey. */
-.opening.pale header::before { height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--fade) 45%, var(--ground)) 34%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
-.opening.pale header::after { content: ""; height: 70px; }
+.opening { isolation: isolate; background: var(--ground); }
+/* The fade is drawn into a copy of the poster's lower part, never blended by the page: a phone drops such a blend while things move. */
+.over .poster, .cover .poster { position: relative; isolation: isolate; }
+.sink-of { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
 /* Who, when and how long: always one line, set smaller when the names are long. */
@@ -389,10 +387,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 150vw, 840px); overflow: hidden; background: var(--ground); isolation: isolate; pointer-events: none; }
 .cover .poster { border-radius: 0; }
 .cover .poster .voice { display: none; } /* its name is right below */
-.cover::before, .cover::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: min(260px, 60%); background: linear-gradient(to top, var(--ground) 23%, transparent); }
-.cover::before { content: none; }
-.cover.pale::before { content: ""; height: min(275px, 70%); background: linear-gradient(to top, var(--ground) 18%, color-mix(in srgb, var(--fade) 45%, var(--ground)) 40%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
-.cover.pale::after { height: min(170px, 45%); background: linear-gradient(to top, var(--ground) 34%, transparent); }
 .tonight section { position: relative; display: grid; gap: 8px; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
 .tonight section a, .tonight section button { pointer-events: auto; }
 .tonight h1 { font: 400 clamp(2.1rem, min(16vw, 300vw / var(--letters)), 5rem)/.94 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
@@ -504,5 +498,5 @@ canvas { display: block; width: 100%; height: 100%; }
 [data-flies] { position: relative; z-index: 5; }
 .over [data-flies], .cover [data-flies], .band [data-flies] { z-index: auto; } /* here its fade and the film's name lie over it */
 [data-flies] { isolation: isolate; }
-.sinks { position: absolute; inset: 0; pointer-events: none; }
 .flying .opening { overflow: visible; }
+.flying .opening header::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); opacity: 0; }

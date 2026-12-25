@@ -129,7 +129,7 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { const k = Math.max(w / PERSON.width, h / PERSON.foot); g.scale(k, k); g.translate((w / k - PERSON.width) / 2, 0); drawPerson(g, 'behind', { work: 'directing', colours: scene.colours, face: null, gone: 1, up: 0 }, t); }} />
-        <div><h2 class="title">The people</h2><p class="body">Touch a name to see their other films. The picture is the one of the pillar they work in. A director has arches, in words if they also wrote the film, and an editor has strips of cut film. Its colours come from up to eight of their films.</p><p class="caption hot">Credits, photos, and posters from TMDB</p></div>
+        <div><h2 class="title">The people</h2><p class="body">Touch a name to see their other films. The picture is that of the work TMDB says they are known for. A director has arches, in words if they also wrote at least half of the films they directed, and an editor has strips of cut film. Its colours come from up to eight of their films.</p><p class="caption hot">Credits, photos, and posters from TMDB</p></div>
       </section>
       <section>
         <div class="swatches" aria-hidden="true">{scene.colours.map((c) => <span key={c} style={{ background: c }} />)}</div>

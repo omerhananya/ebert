@@ -26,7 +26,28 @@ export const JOBS: Record<string, { work: Work; called: string }> = {
 
 /** `called` is what they are called for all they did on the film. Answers kept from before it was sent have none. */
 export interface Credit extends Found { works: Work[]; called?: string[]; released: string; votes: number }
-export interface Person { id: number; name: string; photo: string | null; films: Credit[]; at?: string }
+/** `known` is the work TMDB says they are known for, or null when it is none that the app shows. Answers kept from before it was sent have none. */
+export interface Person { id: number; name: string; photo: string | null; known?: Work | null; films: Credit[]; at?: string }
+
+/** TMDB's names for the departments someone can be known for. */
+export const DEPARTMENTS: Record<string, Work> = { Directing: 'directing', Writing: 'story', Acting: 'acting', Camera: 'camera', Editing: 'editing', Art: 'staging', Sound: 'sound' };
+
+/**
+ * The one work whose picture someone's page has, whichever credit led there: what TMDB says they are known for, if they have a film for it.
+ * Otherwise what they did on the most films, and of two as frequent, the one that comes first here.
+ */
+const FIRST: Work[] = ['directing', 'story', 'acting', 'camera', 'editing', 'staging', 'sound'];
+export function mainWork(person: Pick<Person, 'known' | 'films'>): Work | null {
+  const often = (work: Work) => person.films.filter((f) => f.works.includes(work)).length;
+  if (person.known && often(person.known)) return person.known;
+  const most = [...FIRST].sort((a, b) => often(b) - often(a))[0];
+  return often(most) ? most : null;
+}
+/** Whether a director writes their films: at least half of those they directed. */
+export function writesToo(films: Credit[]): boolean {
+  const directed = films.filter((f) => f.works.includes('directing'));
+  return directed.length > 0 && directed.filter((f) => f.works.includes('story')).length * 2 >= directed.length;
+}
 
 /** The page of someone who worked on a film, after the film's own path. */
 export const personPage = (id: number, work: Work) => `person-${id}-${work}`;

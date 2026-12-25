@@ -1,5 +1,6 @@
 // Moves from page to page. What both pages share, a poster or a name, travels from its old place to its new one, and the rest comes up round it.
 // The page itself is moved, never pictures of it: Safari leaves parts of such pictures empty until they have landed, and no touch gets through them.
+import { keepFace } from './faces.ts';
 import { moving } from './picture.tsx';
 
 const FLIGHT = { duration: 380, easing: 'cubic-bezier(.22, .8, .25, 1)' };
@@ -25,22 +26,14 @@ function shared(showing: string, other: string): { kind: 'poster' | 'name'; el: 
   if (otherPage === 'film' && !otherPart) return as('poster', find(page ? `[data-film="${CSS.escape(otherId)}"] .poster` : '.cover:last-child .poster'));
 }
 
-/** The fade that lies over a film's large poster, as something that can go along with it. `scale` is how much smaller the poster will be. */
-function sinkOf(poster: HTMLElement) {
-  const header = poster.closest('.opening')?.querySelector('header'), cover = poster.closest('.cover');
-  if (!header && !cover) return;
-  const box = poster.getBoundingClientRect(), own = getComputedStyle(header ?? cover!), pale = !!poster.closest('.pale');
-  const [ground, fade] = ['--ground', '--fade'].map((name) => own.getPropertyValue(name).trim());
-  const [end, height] = header ? [header.getBoundingClientRect().top - box.top, pale ? 230 : 130] : [cover!.getBoundingClientRect().bottom - box.top, 230];
-  return (scale: number) => {
-    const sink = document.createElement('i'), px = (y: number) => `${y * scale}px`;
-    sink.className = 'sinks';
-    sink.style.background = pale
-      ? `linear-gradient(#fff ${px(end - height)}, ${fade} ${px(end - height * 0.62)}, color-mix(in srgb, ${fade} 45%, ${ground}) ${px(end - height * 0.34)}, ${ground} ${px(end)})`
-      : `linear-gradient(transparent ${px(end - height)}, ${ground} ${px(end)})`;
-    if (pale) sink.style.mixBlendMode = 'multiply';
-    return sink;
-  };
+/** A copy of the fade on a large poster, to go along with it to its next place, where it lies on it at any size. */
+function sinkOf(poster: HTMLElement): HTMLCanvasElement | undefined {
+  const own = poster.querySelector<HTMLCanvasElement>('.sink-of');
+  if (!own?.width) return;
+  const copy = own.cloneNode() as HTMLCanvasElement;
+  copy.width = own.width; copy.height = own.height;
+  copy.getContext('2d')!.drawImage(own, 0, 0);
+  return copy;
 }
 
 let playing: Animation[] = [], copy: HTMLElement | undefined, carried: HTMLElement | undefined, lifted: HTMLElement | undefined;
@@ -57,7 +50,7 @@ function land() {
 }
 const play = (el: Element, frames: PropertyIndexedKeyframes, how: KeyframeAnimationOptions) => { const a = el.animate(frames, how); playing.push(a); return a; };
 
-/** Everything on the page but `still` comes up softly. With `faded`, the poster was already fading into the page before, and that is not done again. */
+/** Everything on the page but `still` comes up softly. With `faded`, the poster was already fading into the page before. */
 function comeUp(still?: Element, faded = false) {
   const main = document.querySelector('main');
   if (!main) return;
@@ -68,9 +61,6 @@ function comeUp(still?: Element, faded = false) {
       if (beside === at || !(inView(beside) || beside.matches('.top, .shade'))) continue;
       if (!beside.matches('.opening > header')) { play(beside, { opacity: [0, 1] }, RISE); continue; }
       for (const line of beside.children) play(line, { opacity: faded ? [0, 1] : [0, 0, 1] }, faded ? RISE : { ...RISE, duration: FLIGHT.duration }); // a poster coming from a list passes here first
-      if (faded) continue;
-      // The fade of a pale poster is blended with the poster. Faded as one with its text it would blend with nothing, and show as white.
-      for (const pseudoElement of ['::before', '::after']) play(beside, { opacity: [0, 1] }, { ...RISE, pseudoElement });
       play(beside, { backgroundColor: ['transparent', getComputedStyle(beside).backgroundColor] }, RISE);
     }
 }
@@ -97,7 +87,8 @@ export function travel(from: string, to: string, change: () => void) {
   }
   if (!moving() || swiped || document.hidden) { swiped = false; land(); change(); return; }
   const left = shared(from, to), was = left?.el.getBoundingClientRect(), size = left && parseFloat(getComputedStyle(left.el).fontSize), face = left && picture(left.el), drawn = left?.kind === 'poster' ? [...left.el.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth).at(-1) : undefined;
-  const sinks = left?.kind === 'poster' ? sinkOf(left.el) : undefined;
+  const sink = left?.kind === 'poster' ? sinkOf(left.el) : undefined;
+  if (drawn) keepFace(drawn);
   land();
   change();
   // The new page is drawn before the next frame, so nothing of it is seen until it has been set going.
@@ -110,14 +101,19 @@ export function travel(from: string, to: string, change: () => void) {
       here.el.dataset.flies = '';
       // The picture from the old page goes along, because the new page's own may take a moment to be drawn.
       if (drawn && !drawn.isConnected) { drawn.setAttribute('aria-hidden', 'true'); here.el.append(drawn); carried = drawn; }
-      // Between two large posters the fade stays where it is. Going back to a small one, it goes along and clears on the way.
+      // The fade of the old page goes along too. Between two large posters it goes over into the new one, and on a small one it clears.
       const large = here.el.closest('.over, .cover');
       comeUp(here.el, !!large && Math.abs(was.width - now.width) < 2);
-      if (sinks && !large) {
-        const scale = now.width / was.width, sink = sinks(scale);
+      // A poster that comes from below passes behind the words here, and the edge of their ground is soft until it has landed.
+      const words = large?.parentElement?.querySelector(':scope > header');
+      if (words && Math.abs(was.top - now.top) > 2) play(words, { opacity: [0, 1, 1, 0] }, { duration: FLIGHT.duration, pseudoElement: '::before' });
+      const own = here.el.querySelector('.sink-of');
+      if (own) play(own, { opacity: [0, 1] }, { ...RISE, duration: 120 });
+      // The new fade is there in full before the old one leaves, so the poster is never bare between them.
+      if (sink) {
         here.el.append(sink);
         lifted = sink;
-        play(sink, { opacity: [1, 0] }, { ...FLIGHT, fill: 'forwards' });
+        play(sink, { opacity: large ? [1, 1, 0] : [1, 0] }, { duration: FLIGHT.duration, easing: large ? 'linear' : FLIGHT.easing, fill: 'forwards' });
       }
       const flight = play(here.el, { transformOrigin: ['0 0', '0 0'], transform: [`translate(${was.left - now.left}px, ${was.top - now.top}px) scale(${was.width / now.width})`, 'none'] }, FLIGHT);
       const done = () => { drawn?.remove(); lifted?.remove(); delete here.el.dataset.flies; document.documentElement.classList.remove('flying'); };

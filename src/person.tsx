@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { drawPerson, mix, PERSON, PRINT } from './art.ts';
 import { addFilm, findFilm, isWatched, listed, type Film } from './library.ts';
 import { sourcesFor, type Pack, type Pillar } from './pack.ts';
-import { allOf, around, calledOn, lineageOf, linked, makers, personPage, relatives, rolesOf, twoLines, type Work } from './people.ts';
+import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, rolesOf, twoLines, writesToo, type Work } from './people.ts';
 import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, loadPhoto, readyPhoto, useStore, wantPeople, wantPerson, wantShades } from './store.ts';
@@ -93,12 +93,14 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
   const here = rows.findIndex((r) => r.known === film), shown = around(rows, Math.max(0, here));
   const colours = shown.length ? shown.map((r) => r.colour) : [null];
   const { face, failed } = useFace(person?.photo), onThis = calledOn(details, name, work), roles = useMemo(() => rolesOf(films), [films]);
+  // The picture is theirs, not the credit's. It waits for what they are known for, so that it never changes to another one.
+  const settled = person?.known !== undefined || reached !== null, main = settled ? (person && mainWork(person)) ?? work : null;
   const said = (all: string[]) => listed(all.map((role, i) => (i ? role.toLowerCase() : role)));
 
   return (
     <>
       <article class="person">
-        <Head name={name} called={roles.length ? said(roles) : onThis} work={work} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={onThis.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
+        <Head name={name} called={roles.length ? said(roles) : onThis} work={main} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={person ? writesToo(films) : onThis.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
         {rows.length > 0 ? (
           <ol class="made">
             {rows.map((row) => <Made key={row.credit.tmdbId} {...row} note={roles.length > 1 ? said(roles.filter((role) => row.credit.called!.includes(role))).toLowerCase() : undefined} />)}
@@ -166,7 +168,7 @@ export function tone(n: Tones, colours: (string | null)[], first: boolean, ease:
 export const easing = (passed: number, calm: boolean) => (from: number, to: number, pace: number) => (calm || Math.abs(to - from) < 0.0005 ? to : from + (to - from) * (1 - Math.exp(-passed / pace)));
 
 /** The picture, their name and what they are called. It goes up with the page and stays under the clock, and by then the photo has left. */
-function Head({ name, called, work, colours, face, coming, wrote, idea }: { name: string; called: string; work: Work; colours: (string | null)[]; face: HTMLImageElement | null; coming: boolean; wrote: boolean; idea: string }) {
+function Head({ name, called, work, colours, face, coming, wrote, idea }: { name: string; called: string; work: Work | null; colours: (string | null)[]; face: HTMLImageElement | null; coming: boolean; wrote: boolean; idea: string }) {
   const banner = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null);
   const [{ scale, up }, setPlace] = useState({ scale: 1, up: 0 });
   const [, redraw] = useState(0);
@@ -211,6 +213,7 @@ function Head({ name, called, work, colours, face, coming, wrote, idea }: { name
     return n;
   };
   const layer = (which: 'behind' | 'photo' | 'front') => (g: CanvasRenderingContext2D, w: number, _h: number, t: number) => {
+    if (!work) return;
     const n = step(t), left = Math.min(1, Math.max(0, n.at / (GONE * scale)));
     g.scale(w / PERSON.width, w / PERSON.width);
     drawPerson(g, which, { work, wrote, face, up: up / scale, colours: n.tones.slice(0, colours.length), gone: face || coming ? left : 1 }, t);

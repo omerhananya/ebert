@@ -123,7 +123,7 @@ A craft term is explained where it is used. Chosen on 25 December 2026 from boar
 
 Every name in a credit leads to that person's page: who they are on this film, and their films in order.
 
-- **The work chooses the picture.** It is the one their pillar has, so going from Sound to its composer stays among waves. An editor belongs to no pillar and has a picture of their own.
+- **The person chooses the picture, never the credit that was touched.** Everyone has one, that of the work they are known for according to TMDB, so Paul Thomas Anderson has a director's arches even when reached as a writer. It is the picture their pillar has, so a composer stays among Sound's waves. An editor belongs to no pillar and has a picture of their own.
 
 | Who | Picture |
 |---|---|
@@ -133,7 +133,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 | Writer | Story's folds, wound around the person |
 | Production designer | Staging's set, with the person behind it |
 | Editor | Strips of cut film, with the photo as one slanted piece among them. No cut lines cross the face |
-| Director | Arches, one inside another. Broken into words when they also wrote the film |
+| Director | Arches, one inside another. Broken into words when they also wrote at least half of the films they directed |
 
 - **The films bring the colour.** Each part of the picture has the colour of one of their films, from its poster.
 - **The person is soft grey.** A photo is printed on `bar-colour`, the same wherever the reader came from. It never takes a film's colour, because one person has many films. Only its tone and its outline change, never the face.
@@ -204,7 +204,7 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
   - **Its own lettering** is left out where it can be. Where it cannot, it is shown whole, and the picture has faded before any that lies under our name.
   - **A printed frame** or strip at the sides is trimmed away.
 - **The order before anyone sorts:** each film leads to the next through someone who worked on both. Chosen from board 107.
-  - A small line under the name says who, in plain words: "2015, also with Josh Brolin". **Two neighbours who share someone always say so,** in every order and on Watched, even when it is the same person again.
+  - A small line under the name says who, in plain words: "2015, also starring Josh Brolin". **Two neighbours who share someone always say so,** in every order and on Watched, even when it is the same person again. An actor is always "starring", never "with". The words take turns ("also starring", "starring … too", "starring … again"), so no word repeats all the way down.
   - It opens on the newest film with a pack, and avoids being led by one person twice in a row, so no one fills the list.
   - Colour decides between equal links, and picks the next film when nobody is shared.
   - The order changes only when the list does. Every other order stays a tap away, and Watched opens on the latest.
@@ -221,7 +221,7 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
 - The swipe back is the app's own. The page goes with the finger, and the one it came from is already there under it, a little darker and moving more slowly. No picture jumps when it lands.
 - A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
 - Tapping the open tab goes to its top and leaves a search.
-- A large poster never loses its fade on the way from one page to another. It keeps it between two large posters, and going back to a small one the fade goes along and clears.
+- A large poster never loses its fade on the way from one page to another. The fade is drawn into the poster itself, never blended over it by the page. It keeps it between two large posters, and going back to a small one the fade goes along and clears.
 - No large word is left standing half hidden behind the film's name at the top. It goes as a whole just before it gets there.
 - Everything already seen works without a connection, and nothing waits on the network to appear.
 

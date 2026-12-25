@@ -14,7 +14,7 @@ test('order: it opens on the newest film with a pack, and each film leads to the
   const led = leadOn(films, about, () => undefined, (f) => f.id === 'B' || f.id === 'E');
   assert.deepEqual(led.slice(0, 3).map((f) => f.id), ['B', 'C', 'A']);
   assert.deepEqual(led.slice(3).map((f) => f.id).sort(), ['D', 'E']);
-  assert.deepEqual(sharedNotes(led, about), [null, 'also with Bo', 'also directed by One', null, 'also with Cy']);
+  assert.deepEqual(sharedNotes(led, about), [null, 'also starring Bo', 'directed by One too', null, 'starring Cy']);
 });
 
 test('order: the same films always give the same order, and every film is in it once', () => {
@@ -36,10 +36,10 @@ test('notes: neighbours who share someone always say so, even the same person ag
     Whiplash: meta('Damien Chazelle', ['Miles Teller']), 'La La Land': meta('Damien Chazelle', ['Ryan Gosling'], ['J.K. Simmons']), Babylon: meta('Damien Chazelle', ['Brad Pitt']),
     'Dog Day Afternoon': meta('Sidney Lumet', ['Al Pacino']), Serpico: meta('Sidney Lumet', ['Al Pacino'], ['Tony Roberts']), Heat: meta('Michael Mann', ['Al Pacino']),
   };
-  assert.deepEqual(sharedNotes(all, known), [null, 'also directed by Damien Chazelle', 'also directed by Damien Chazelle', null, 'also with Al Pacino', 'also with Al Pacino']);
+  assert.deepEqual(sharedNotes(all, known), [null, 'also directed by Damien Chazelle', 'directed by Damien Chazelle again', null, 'starring Al Pacino too', 'starring Al Pacino again']);
   const small = { ...known, Whiplash: meta('Damien Chazelle', ['Miles Teller'], ['J.K. Simmons']) };
   assert.equal(sharedNotes(all.slice(0, 2), small)[1], 'also directed by Damien Chazelle');
-  assert.equal(sharedNotes([film('X'), film('Y')], { X: meta('P', ['A'], ['Z']), Y: meta('Q', ['B'], ['Z']) })[1], 'also with Z');
+  assert.equal(sharedNotes([film('X'), film('Y')], { X: meta('P', ['A'], ['Z']), Y: meta('Q', ['B'], ['Z']) })[1], 'also starring Z');
   assert.deepEqual(sharedNotes(all, {}), all.map(() => null)); // nothing is known yet
 });
 
@@ -57,7 +57,7 @@ test('search: films are found by title, director, and actor, with the reason, an
   const who = { Heat: meta('Michael Mann', ['Al Pacino'], ['Ashley Judd']), Drive: meta('Nicolas Winding Refn', ['Ryan Gosling']), 'Blade Runner 2049': meta('Denis Villeneuve', ['Ryan Gosling']) };
   const found = (q: string) => lookUp(all, who, q);
   assert.deepEqual(found('heat').hits.map((h) => h.film.title), ['Heat']);
-  assert.deepEqual(found('goslin').hits.map((h) => [h.film.title, h.why]), [['Blade Runner 2049', 'With Ryan Gosling'], ['Drive', 'With Ryan Gosling']]);
+  assert.deepEqual(found('goslin').hits.map((h) => [h.film.title, h.why]), [['Blade Runner 2049', 'Starring Ryan Gosling'], ['Drive', 'Starring Ryan Gosling']]);
   assert.deepEqual(found('goslin').people, ['Ryan Gosling']);
   assert.deepEqual(found('mann').hits.map((h) => h.why), ['Directed by Michael Mann']);
   assert.deepEqual(found('ashley').hits.map((h) => h.film.title), ['Heat']);
