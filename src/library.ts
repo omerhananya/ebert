@@ -41,7 +41,12 @@ export interface Note {
   moment?: 'during' | 'after';
   /** A draft for Letterboxd. */
   review?: boolean;
+  /** Where the words come from, when they are someone else's: a line he kept from something he read. */
+  from?: Source;
 }
+export interface Source { title: string; author: string; outlet: string; url: string }
+/** What he has said of something to read. */
+export type Mark = 'later' | 'read';
 
 /** Everything personal, and all of it goes in the backup. */
 export interface Library {
@@ -52,13 +57,15 @@ export interface Library {
   notes: Note[];
   /** Unsaved text, by film. */
   unsaved: Record<string, string>;
+  /** What he marked to read later or as read, by link. */
+  marks: Record<string, Mark>;
   pinned: string | null;
   lastImport: string | null;
   lastBackup: string | null;
 }
 
 export const emptyLibrary = (): Library => ({
-  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, pinned: null, lastImport: null, lastBackup: null,
+  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, marks: {}, pinned: null, lastImport: null, lastBackup: null,
 });
 
 export interface FilmRef {
@@ -339,13 +346,13 @@ export interface Backup {
 }
 
 /** Something he wrote: a note, a review drafted here, or a review that came from Letterboxd, which has no `id` and is not changed here. */
-export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' }
+export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source }
 
 /** Everything he wrote, or only about one film, newest first. What has no date comes last. */
 export function wordsOf(library: Library, filmId?: string): Words[] {
   const ours = (item: { filmId: string }) => !filmId || item.filmId === filmId;
   return [
-    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, kind: n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
+    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
     ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, kind: 'On Letterboxd' })),
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
@@ -355,13 +362,21 @@ export function markdownOf(library: Library, day: (date: string) => string): str
   const all = wordsOf(library);
   const chapters = [...new Set(all.map((w) => w.filmId))].map((id) => {
     const { title, year } = library.films.find((f) => f.id === id)!;
-    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.text.trim()}`)].join('\n\n');
+    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
   });
   return ['# Notebook', ...chapters].join('\n\n') + '\n';
 }
 
-/** The words shown under a film's title: the newest written right after it, or else the newest of all. */
-export const lastTime = (words: Words[]): Words | undefined => words.find((w) => w.kind === 'After') ?? words[0];
+/** The words shown under a film's title: the newest written right after it, or else the newest of all. A line he kept is not his own, so it never counts. */
+export const lastTime = (words: Words[]): Words | undefined => words.find((w) => w.kind === 'After') ?? words.find((w) => !w.from);
+
+/** One touch of a bead: from nothing to later, then to read, then to nothing again. */
+export function markNext(library: Library, url: string) {
+  const now = library.marks[url];
+  if (now === 'read') delete library.marks[url]; else library.marks[url] = now ? 'read' : 'later';
+}
+/** A copied line without the quotation marks around it, as the app sets its own. */
+export const bare = (line: string) => line.trim().replace(/^["“”«„]+|["“”»]+$/g, '').trim();
 
 export const makeBackup = (library: Library, savedAt: string): Backup => ({ app: 'ebert', version: 1, savedAt, library });
 

@@ -118,7 +118,7 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawReading(g, piecesOf(pack, scene).map((p) => ({ minutes: p.leaves, colour: p.colour })), t); }} />
-        <div><h2 class="title">Reading</h2><p class="body">An open book, with one leaf for every minute there is to read. Each piece is a block of leaves, and its colour is the kind of piece it is.</p><p class="caption hot">The reading list in the pack</p></div>
+        <div><h2 class="title">Reading</h2><p class="body">An open book, with one leaf for every minute there is to read. Each piece is a block of leaves, and its colour is the kind of piece it is. Below it each piece has a bead: touch it once for later, and again when you have read it.</p><p class="caption hot">The reading list in the pack</p></div>
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawNotes(g, scene, wordsOf(library, film.id).map((n) => lengthsOf(n.text)), t); }} />

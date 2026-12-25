@@ -55,7 +55,7 @@ function App() {
   if (film && pack && mode === 'watch') return <Watch film={film} pack={pack} />;
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
-  if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} page={mode} />;
+  if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} pack={pack} page={mode} />;
   const tab = page === 'notebook' ? page : page ? 'films' : '', rail = film && mode && (pack || mode === 'notes');
   return (
     <>

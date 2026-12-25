@@ -533,6 +533,22 @@ export function drawOwn(g: Pen, W: number, H: number, t: number, colours: string
   wear(g, W, H, 128);
 }
 
+/** What there is to read: a ribbon down the right side, with a bead beside each piece. A bead fills from below, half for later and whole once read. */
+export function drawMarks(g: Pen, W: number, H: number, t: number, colour: string, beads: (Own & { colour: string })[]) {
+  if (!beads.length) return;
+  const x = (y: number) => W - 40 + sin(y / 88 + t * 0.35) * 5, end = beads.at(-1)!.y, points: number[][] = [];
+  for (let y = -10; y < end; y += 5) points.push([x(y), y]);
+  points.push([x(end), end]);
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  stroke(g, points, 17, GROUND); stroke(g, points, 9, colour);
+  for (const { y, full, colour: own } of beads) {
+    const dot = (size: number, tone: string) => { g.beginPath(); g.arc(x(y), y, size, 0, TAU); g.fillStyle = tone; g.fill(); };
+    dot(18, GROUND); dot(13, own); dot(9.6, GROUND);
+    if (full > 0.02) { g.save(); g.beginPath(); g.rect(x(y) - 14, y + 13 - 26 * full, 28, 30); g.clip(); dot(13, own); g.restore(); }
+  }
+  wear(g, W, H, 128);
+}
+
 /** `filled` runs from 0 to 1 as the beads that waited for the film open. */
 export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number) {
   const ys = [0, ...WEAVE_ROWS, WEAVE_END], exits = EXITS.slice(-ribbons.length);

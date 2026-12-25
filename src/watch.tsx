@@ -66,7 +66,7 @@ export function Finished({ film }: { film: Film }) {
 
 export function Stayed({ film }: { film: Film }) {
   const { text, write, save } = useDraft(film.id), home = filmPath(film);
-  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, 'after'))) go(home); };
+  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after' }))) go(home); };
   return <Paper film={film} name="What stayed with you?" idea="Before you read what anyone else thought." text={text} write={write} onSave={done} under={<a class="btn quiet label" href={home}>Skip</a>} />;
 }
 
@@ -79,7 +79,7 @@ function Jot({ film }: { film: Film }) {
   if (text === null) return <button class="btn label" onClick={() => { setSaved(false); setText(''); }} aria-live="polite">{saved ? 'Saved. Jot another' : 'Jot a note'}</button>;
   const submit = async (e: Event) => {
     e.preventDefault();
-    if (text.trim() && !(await edit((l) => addNote(l.notes, film.id, text, 'during')))) return;
+    if (text.trim() && !(await edit((l) => addNote(l.notes, film.id, text, { moment: 'during' })))) return;
     setSaved(!!text.trim());
     setText(null);
   };

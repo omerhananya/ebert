@@ -65,7 +65,7 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 - **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. A line is in front for its whole length or behind for its whole length, never both. Shapes that pass close to each other either clearly overlap or do not touch: no torn ends, ticks or stray pieces. Every letter must still be readable.
 - **One line under the name.** It says what this film's page is about. On Debate it is the question being answered.
 - **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture.
-- **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, a kind of reading named in the colour of its leaves.
+- **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, a bead beside each piece to read in the colour of its leaves.
 - **It ends where the text does.** No empty space to scroll into. At the end is the way on to the next page.
 - **Nothing else moves the reader.** One way back at the top left, and beside each other's pages along the ribbon at the bottom.
 
@@ -79,6 +79,7 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - A picture fades out at its lower edge. It should never look cut.
 - Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. Controls are clean: the bar at the bottom, buttons and the way back.
 - A ribbon ends at something: a name, a bead or the next page. One that has nowhere to go fades out, and never stops short.
+- A bead shows a state he can change by touching it: empty, half full or full. Where it has more than two, a word beside it says which.
 
 ## Posters
 
@@ -113,6 +114,7 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - They are as large as anyone's, in the same face, and dated. On the film's page they come first.
 - Their picture is made of written lines: one slab for each word, as long as the word is. Bare ruled lines mean nothing has been written yet. The lines never spell anything out.
 - Each film has its page of Notes, and the Notebook has them all, film by film, with the newest first.
+- A line he kept from something he read is someone else's. It stands in quotation marks with its writer, and is never shown as his own.
 - They stay on the phone, unless he saves the Notebook as text himself. A review goes to Letterboxd only when he copies it and pastes it there himself.
 - Never count them, rate them or ask for more.
 

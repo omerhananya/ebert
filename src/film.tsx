@@ -9,7 +9,7 @@ import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Names, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { LastTime, NotesPage } from './notes.tsx';
-import { moving, Picture } from './picture.tsx';
+import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
 import { wayUp } from './way.ts';
@@ -154,18 +154,10 @@ function sites(film: Film, meta: Meta | undefined): [name: string, href: string,
   ];
 }
 
-/** Draws the ribbons that end at his own beads, wherever those stand on the page. A bead fills and empties softly. */
+/** The ribbons that end at his own beads, wherever those stand on the page. */
 function useOwn(colours: string[]) {
-  const box = useRef<HTMLElement>(null), full = useRef<number[]>([]);
-  const draw = (g: CanvasRenderingContext2D, w: number, h: number, t: number) => {
-    const { top } = g.canvas.getBoundingClientRect();
-    drawOwn(g, w, h, t, colours, [...box.current?.querySelectorAll('.own-bead') ?? []].map((bead, i) => {
-      const at = bead.getBoundingClientRect(), goal = bead.getAttribute('aria-pressed') === 'true' ? 1 : 0, now = full.current[i] ?? goal;
-      full.current[i] = moving() ? now + (goal - now) * 0.16 : goal;
-      return { y: at.top + at.height / 2 - top, full: full.current[i] };
-    }));
-  };
-  return { box, draw };
+  const { box, beads } = useBeads();
+  return { box, draw: (g: CanvasRenderingContext2D, w: number, h: number, t: number) => drawOwn(g, w, h, t, colours, beads(g)) };
 }
 
 /** `children` is the ribbon its beads are on, when that starts here. */
@@ -198,7 +190,7 @@ function Actions({ film, box, children }: { film: Film; box: RefObject<HTMLEleme
 /** A word and a bead on a ribbon, filled when it is true of the film. */
 function Toggle({ on, fixed, detail, onFlip, children }: { on: boolean; fixed?: boolean; detail?: string; onFlip: () => void; children: string }) {
   return (
-    <button class="own-bead" aria-pressed={on} disabled={fixed} onClick={onFlip}>
+    <button class="own-bead" data-full={on ? 1 : 0} aria-pressed={on} disabled={fixed} onClick={onFlip}>
       <span><span class="big">{children}</span>{detail && <span class="caption soft">{detail}</span>}</span>
     </button>
   );
