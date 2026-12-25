@@ -84,6 +84,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .hush { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
 .hush::before { content: ""; display: block; position: sticky; top: 0; height: calc(var(--top) + 90px); margin: calc(-90px - var(--top)) 0; background: var(--under); } /* the margin below lets it stay until the last of the part has gone */
 .earlier, .under { position: relative; }
+.part, .bands-of a > span, .lines a { transition: opacity .2s; }
+.gone { opacity: 0; }
 .opening .btn::before, .opening .btn::after, .opening .btn > * { z-index: 2; }
 .shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
 .shade.on { transform: none; }
@@ -403,8 +405,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .shelf [aria-current]:last-child { transform-origin: 100% 100%; }
 .shelf .poster { position: absolute; inset: 0; border-radius: 0; }
 .shelf .poster .voice { padding: 4px 3px; overflow-wrap: anywhere; font-size: .625rem; line-height: 1.1; }
-.gear { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 -11px 0 0; color: var(--ink-soft); }
-.head { display: flex; justify-content: space-between; align-items: center; }
 
 /* Two films in one evening: one poster flows into the other. It fills the screen, as Tonight does. */
 .pair { position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
@@ -473,5 +473,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* Going from page to page, a poster flies from its old place to its new one, over everything that comes up round it; see travel.ts. */
 [data-flies] { position: relative; z-index: 5; }
-.over [data-flies] { z-index: auto; } /* here its fade and the film's name come up over it */
+.over [data-flies], .cover [data-flies] { z-index: auto; } /* here its fade and the film's name lie over it */
+[data-flies] { isolation: isolate; }
+.sinks { position: absolute; inset: 0; pointer-events: none; }
 .flying .opening { overflow: visible; }

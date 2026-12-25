@@ -143,6 +143,14 @@ function Leave({ film }: { film: Film }) {
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
   }, [film.id]);
+  // A large word goes as a whole just before it would reach the film's name, so none is ever left standing half hidden.
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const height = bar.current!.offsetHeight - 24;
+    const watcher = new IntersectionObserver((words) => { for (const { target, boundingClientRect } of words) target.classList.toggle('gone', boundingClientRect.top < height); }, { rootMargin: `${-height}px 0px 0px`, threshold: [0, 1] });
+    for (const word of document.querySelectorAll('.part, .bands-of a > span, .lines a')) watcher.observe(word);
+    return () => watcher.disconnect();
+  });
   return <Top back={{ films: 'Films', notebook: 'Notebook' }[wayUp()] ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 

@@ -17,6 +17,7 @@ export function useStart(): Date {
 
 const RISE = 760; // how long a film takes to fill the screen, in ms
 const PACE = 600; // and how long before the next may start
+const STAYS = 25_000; // how long one is shown before the next takes its place by itself
 const ease = (x: number) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
 
 /** What was shown stays under what is shown now, until that has arrived. */
@@ -109,13 +110,27 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
     }
     setMark(null);
   };
+  // Left alone, it goes on to the next film. Any touch starts the wait again, and with the animations off it stays.
+  const [touches, setTouches] = useState(0);
+  const next = useRef(() => {});
+  next.current = () => { if (moving() && !document.hidden && !began.current && !held.current && !document.querySelector('.tonight :focus-visible')) pick((marked + 1) % many); };
+  useEffect(() => {
+    if (many < 2) return;
+    const timer = setInterval(() => next.current(), STAYS);
+    return () => clearInterval(timer);
+  }, [film.id, many, touches]);
+
+  // Touching the film that is already shown opens it. One that is still arriving does not count, so a quick second touch does nothing.
+  const held = useRef(false), opens = useRef(false);
+  const settled = (place: number) => place === at && marked === at && performance.now() - last.current.at > PACE;
   // A finger on the shelf shows the film under it, and goes on to the next as it slides.
   const over = (e: PointerEvent) => {
     const x = e.clientX - row.current!.getBoundingClientRect().left;
     const place = ([...row.current!.children] as HTMLElement[]).findIndex((c) => x >= c.offsetLeft - 2 && x < c.offsetLeft + c.offsetWidth + 2);
     if (place < 0 || place === touched.current) return;
+    opens.current = touched.current < 0 && settled(place);
     touched.current = place;
-    pick(place);
+    if (!opens.current) pick(place);
   };
   const swipe = (e: PointerEvent) => {
     const start = began.current;
@@ -135,7 +150,7 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
     ? before ? [`starts at ${clock(before)}`, minutes && `ends at ${clock(before + minutes)}`] : [`after ${first.title}`]
     : [!(chosen && second) && directorOf(film), minutes && `ends at ${clock(minutes)}`, chosen && second && `then ${second.title}`]).filter(Boolean).join(', ');
   return (
-    <div class={many > 1 ? 'tonight' : 'tonight alone'} style={tint(look)}>
+    <div class={many > 1 ? 'tonight' : 'tonight alone'} style={tint(look)} onPointerDown={() => setTouches((n) => n + 1)}>
       <div class="large" onPointerDown={(e) => { began.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={swipe} onPointerCancel={() => { began.current = null; }}>
         {stack.map(({ key, film }) => <Sheet key={key} film={film} from={key ? from.current : null} />)}
       </div>
@@ -148,9 +163,11 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
       </section>
       {many > 1 && (
         <div class="shelf" role="group" aria-label="Films for tonight" ref={row}
-          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); touched.current = -1; over(e); }}
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); held.current = true; touched.current = -1; over(e); }}
+          onPointerUp={() => { held.current = false; if (opens.current) { opens.current = false; go(filmPath(film)); } }}
+          onPointerCancel={() => { held.current = opens.current = false; }}
           onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) over(e); }}>
-          {films.map((f, i) => <Place key={f.id} film={f} here={i === marked} pick={() => pick(i)} />)}
+          {films.map((f, i) => <Place key={f.id} film={f} here={i === marked} pick={() => (settled(i) ? go(filmPath(f)) : pick(i))} />)}
         </div>
       )}
     </div>

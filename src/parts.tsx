@@ -120,17 +120,6 @@ export function Backdrop({ film }: { film: Film }) {
   return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
 }
 
-export function SettingsLink() {
-  return (
-    <a class="gear" href="#/settings" aria-label="Settings">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2.4" />
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path key={a} d="M12 5.2V2.6" transform={`rotate(${a} 12 12)`} stroke-width="3" />)}
-      </svg>
-    </a>
-  );
-}
-
 export function FilmCard({ film, detail }: { film: Film; detail?: string }) {
   const { packs } = useStore();
   const ready = packs.has(film.id);

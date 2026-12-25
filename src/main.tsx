@@ -22,6 +22,7 @@ const TABS: [to: string, name: string, icon: string][] = [
   ['', 'Tonight', 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z'],
   ['films', 'Films', 'M4 3.5h16v17H4zM8 3.5v17M16 3.5v17M4 9.2h4M4 14.8h4M16 9.2h4M16 14.8h4M8 12h8'],
   ['notebook', 'Notebook', 'M5 3.5h14v17H5zM8.5 8.500h7M8.5 12h7M8.5 15.500h3.500'],
+  ['settings', 'Settings', 'M3.500 7h9.500M18 7h2.500M3.500 17h2.500M11 17h9.500M15.500 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM8.500 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z'],
 ];
 const scrolls: Record<string, number> = {}; // where each tab was left
 let moved = false; // whether he has gone anywhere yet
@@ -59,7 +60,7 @@ function App() {
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
   if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} pack={pack} page={mode} />;
-  const tab = page === 'notebook' ? page : page ? 'films' : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
+  const tab = page === 'pictures' ? 'settings' : page === 'notebook' || page === 'settings' ? page : page ? 'films' : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>

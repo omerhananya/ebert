@@ -41,8 +41,7 @@ export function Settings() {
   const { motion } = useStore();
   const film = usePictured();
   return (
-    <div class="plain" style={tint(useLook(film))}>
-      <Top back="Films" />
+    <div class="plain films" style={tint(useLook(film))}>
       <h1 class="display">Settings</h1>
       <div class="settings">
         <section>
