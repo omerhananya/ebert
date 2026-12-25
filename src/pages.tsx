@@ -8,6 +8,7 @@ import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, useStore } from './store.ts';
+import { Told } from './terms.tsx';
 import { glide } from './travel.ts';
 import { go } from './way.ts';
 
@@ -74,7 +75,7 @@ function Said({ pack, note }: { pack: Pack; note: PackNote }) {
   if (!sourcesFor(pack, note).length) return null;
   return (
     <div class="said">
-      <p class="reading">{note.text}</p>
+      <p class="reading"><Told pack={pack} text={note.text} /></p>
       {note.quote && !note.text.includes(note.quote.text) && <blockquote class="reading">“{note.quote.text}”</blockquote>}
       <By pack={pack} item={note} />
     </div>
@@ -167,7 +168,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
       <Unfolding name={theme.name} up={-104} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
         <div class="links">
           {links.map((l) => watched || l.spoiler !== 'full'
-            ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>
+            ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading"><Told pack={pack} text={l.text} /></p><By pack={pack} item={l} /></div>
             : <div class="said waiting" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="body">Opens after the film.</p></div>)}
         </div>
         <Onward film={film} pack={pack} page={`theme-${index + 1}`} />
@@ -211,7 +212,7 @@ export function Debate({ film, pack, scene }: PageProps) {
                 <div class="voice-of" key={i} style={{ color: ink(tone) }}>
                   <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, tone, n, LIFT)} />
                   {v.quote && <blockquote style={{ fontSize: `min(${Math.min(74, 640 / Math.max(...v.quote.text.split(' ').map((w) => w.length + 2), v.quote.text.length / 2)) / 3.9}vw, 84px)` }}>“{v.quote.text}”</blockquote>}
-                  <p class={v.quote ? 'reading' : 'said-alone'}>{v.text}</p>
+                  <p class={v.quote ? 'reading' : 'said-alone'}><Told pack={pack} text={v.text} /></p>
                   <By pack={pack} item={v} />
                 </div>
               );

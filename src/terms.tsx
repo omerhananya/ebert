@@ -1,0 +1,55 @@
+// A craft term, explained on a card where it is used.
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { sourcesFor, withTerms, type Pack, type Term } from './pack.ts';
+import { By } from './parts.tsx';
+import { moving } from './picture.tsx';
+
+/** Text from a pack, with a line under each term it explains. `dark` is for watch mode, where nothing is bright and nothing moves. */
+export function Told({ pack, text, dark }: { pack: Pack; text: string; dark?: boolean }) {
+  const [open, setOpen] = useState<Term | null>(null);
+  const parts = withTerms(text, pack.terms.filter((t) => sourcesFor(pack, t).length));
+  return (
+    <>
+      {parts.map((part, i) => (typeof part === 'string' ? part : <button key={i} class="term" aria-haspopup="dialog" onClick={() => setOpen(part.term)}>{part.said}</button>))}
+      {open && <Card pack={pack} term={open} dark={dark} onClose={() => setOpen(null)} />}
+    </>
+  );
+}
+
+const AWAY = 340; // ms. app.css has the same.
+/** It comes up from below. A tap anywhere, a flick down or Escape sends it away. */
+function Card({ pack, term, dark, onClose }: { pack: Pack; term: Term; dark?: boolean; onClose: () => void }) {
+  const box = useRef<HTMLDialogElement>(null), card = useRef<HTMLDivElement>(null), start = useRef<number | null>(null), leaving = useRef(0), pulled = useRef(false);
+  const still = dark || !moving();
+  useLayoutEffect(() => {
+    const dialog = box.current!;
+    dialog.showModal();
+    void dialog.offsetWidth; // it has to be seen below before it can come up
+    dialog.classList.add('on');
+    return () => clearTimeout(leaving.current);
+  }, []);
+  const leave = () => {
+    if (leaving.current) return;
+    card.current!.style.cssText = '';
+    box.current!.classList.remove('on');
+    leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); }, still ? 0 : AWAY);
+  };
+  const pull = (y: number) => { const by = Math.max(0, y - start.current!); if (by > 6) pulled.current = true; return by; };
+  return (
+    <dialog class={['term-card', dark && 'dark', still && 'still'].filter(Boolean).join(' ')} ref={box} aria-label={term.term} onWheel={(e) => { if (!(e.target as HTMLElement).closest('.paper')) e.preventDefault(); }} onCancel={(e) => { e.preventDefault(); leave(); }}
+      onClick={(e) => { if (!pulled.current && !(e.target as HTMLElement).closest('a')) leave(); }}
+      onPointerDown={(e) => { pulled.current = false; start.current = e.isPrimary && !still ? e.clientY : null; }}
+      onPointerMove={(e) => { if (start.current !== null && !leaving.current && pull(e.clientY)) card.current!.style.cssText = `transform: translateY(${pull(e.clientY)}px); transition: none`; }}
+      onPointerUp={(e) => { if (start.current !== null && !leaving.current) { if (pull(e.clientY) > 50) leave(); else card.current!.style.cssText = ''; } start.current = null; }}
+      onPointerCancel={() => { start.current = null; if (!leaving.current) card.current!.style.cssText = ''; }}>
+      <div class="veil" />
+      <div class="card" ref={card} tabIndex={-1} autofocus>
+        <div class="paper">
+          <h2>{term.term}</h2>
+          <p class="means">{term.definition}</p>
+          <By pack={pack} item={term} />
+        </div>
+      </div>
+    </dialog>
+  );
+}

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { Ajv } from 'ajv';
-import { PILLARS, voices, type Pack, type PackNote } from '../src/pack.ts';
+import { PILLARS, voices, type Pack, type PackNote, withTerms } from '../src/pack.ts';
 
 const ajv = new Ajv({ allErrors: true });
 const load = (name: string) => ajv.compile(JSON.parse(readFileSync(new URL(`../schemas/${name}.schema.json`, import.meta.url), 'utf8')));
@@ -42,6 +42,8 @@ export function checkPack(pack: Pack, slug: string): string[] {
   for (const [i, r] of pack.reading.entries()) if (NOBODY.test(r.author.trim())) problems.push(`reading ${i + 1}: needs a named author, not "${r.author}"`);
 
   const { pillarNotes, views, notes, links, cited } = parts(pack);
+  const shown = [...[...pillarNotes, ...views, ...links].map(([, n]) => n.text), ...pack.during.flatMap((cue) => [cue.trigger, cue.notice])];
+  for (const t of pack.terms) if (!shown.some((text) => withTerms(text, [t]).some((part) => typeof part !== 'string'))) problems.push(`terms: "${t.term}" is not used in any paragraph, answer or cue`);
   for (const [where, ids] of cited) for (const id of ids) if (!known.has(id)) problems.push(`${where}: no source called "${id}"`);
 
   for (const [where, n] of notes) {

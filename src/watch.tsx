@@ -4,6 +4,7 @@ import type { Film } from './library.ts';
 import { pillarName, sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { By, filmPath, today, tint, useLook } from './parts.tsx';
 import { edit } from './store.ts';
+import { Told } from './terms.tsx';
 import { go } from './way.ts';
 
 /** Keeps the screen on, and asks again when he returns to the app. */
@@ -37,8 +38,8 @@ export function Watch({ film, pack }: { film: Film; pack: Pack }) {
         {cues.map((cue, i) => (
           <section class="cue-text" key={i}>
             <p class="label">{pillarName(cue.pillar)}{cue.timestamp && `, around ${cue.timestamp.at}`}</p>
-            <h2 class="cue">{cue.trigger}</h2>
-            <p class="notice">{cue.notice}</p>
+            <h2 class="cue"><Told pack={pack} text={cue.trigger} dark /></h2>
+            <p class="notice"><Told pack={pack} text={cue.notice} dark /></p>
             <By pack={pack} item={cue} />
           </section>
         ))}
