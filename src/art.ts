@@ -180,8 +180,8 @@ const zig = (a: number) => Math.asin(0.9 * sin(a)) / 1.1198;
 function dice(seed: number) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
 const tiles = new Map<string, HTMLCanvasElement>();
-/** The wear on everything drawn, as on old print. It lies still, so nothing flickers. `tile` is how large its pattern is, and `ground` what shows through. */
-function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
+/** The specks of old print, 256 pixels square, in the colour of what shows through. */
+function specksOf(ground: string) {
   let specks = tiles.get(ground);
   if (!specks) {
     specks = document.createElement('canvas');
@@ -192,10 +192,26 @@ function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
     for (let k = 0; k < 90; k++) { pen.fillStyle = `rgba(${red}, ${green}, ${blue}, ${0.2 + roll() * 0.4})`; pen.fillRect(roll() * 256, roll() * 256, 1 + roll() * 9, 1); }
     tiles.set(ground, specks);
   }
+  return specks;
+}
+/** The wear on everything drawn, as on old print. It lies still, so nothing flickers. `tile` is how large its pattern is, and `ground` what shows through. */
+function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
+  const specks = specksOf(ground);
   g.save();
   g.globalCompositeOperation = 'source-atop';
   for (let x = 0; x < W; x += tile) for (let y = 0; y < H; y += tile) g.drawImage(specks, x, y, tile, tile);
   g.restore();
+}
+
+/** The same wear for the ribbons and beads that the stylesheet draws, as a mask for `--wear`. It is never put on text. */
+export function wearMask() {
+  const mask = document.createElement('canvas');
+  mask.width = mask.height = 256;
+  const g = mask.getContext('2d')!;
+  g.fillRect(0, 0, 256, 256);
+  g.globalCompositeOperation = 'destination-out';
+  g.drawImage(specksOf(GROUND), 0, 0);
+  return `url(${mask.toDataURL()})`;
 }
 
 /** Continues a path along one layer of hills: steps for flowing films, peaks for sharp ones, waves for bouncy ones. */

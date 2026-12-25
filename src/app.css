@@ -55,7 +55,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar) / 2 - 3px); height: 6px; background: var(--accent); }
 .rail { touch-action: none; }
 .tabs .rail a { position: relative; flex: 0 1 auto; min-width: 48px; height: var(--bar); color: var(--ink); }
-.stop { flex: none; box-sizing: border-box; width: 20px; height: 20px; border: 3px solid var(--accent); border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); transition: opacity .2s; }
+.rail::before, .stop::before, .back::before, .caption > i { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
+.stop::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 50%; }
+.stop { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); transition: opacity .2s; }
 .rail .name { max-width: 0; overflow: hidden; background: var(--ground); font: 400 1.5rem/1.3 var(--font-voice); white-space: nowrap; text-overflow: ellipsis; opacity: 0; transition: max-width .42s cubic-bezier(.22, .8, .25, 1), padding .42s, opacity .3s; }
 .rail [aria-current] .name { max-width: 230px; padding: 0 12px; opacity: 1; }
 .rail [aria-current] .stop { position: absolute; opacity: 0; }
