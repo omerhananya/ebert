@@ -36,8 +36,12 @@ export const CHAPTERS = PARTS.flatMap((part) => part.chapters.map((id) => (guide
 export const chapterAt = (to: string) => CHAPTERS.find((c) => to === `guide/${c.id}`);
 export const partOf = (chapter: string) => PARTS.find((part) => part.chapters.includes(chapter));
 
-/** The chapter that a term belongs to, if there is one. */
-export const chapterOf = (term: string) => CHAPTERS.find((c) => c.terms?.some((t) => t.toLowerCase() === term.toLowerCase()));
+const among = (list: string[] | undefined, term: string) => !!list?.some((t) => t.toLowerCase() === term.toLowerCase());
+/** The chapter that a term belongs to, if there is one: of those that list it, the one that is about it, or else the first. */
+export const chapterOf = (term: string) => {
+  const listed = CHAPTERS.filter((c) => among(c.terms, term));
+  return listed.find((c) => among(c.words, term)) ?? listed[0];
+};
 
 const uses = (text: string, word: string) => withTerms(text, [{ term: word, definition: '', sources: [] }]).some((part) => typeof part !== 'string');
 

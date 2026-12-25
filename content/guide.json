@@ -13,7 +13,13 @@
       "name": "Telling",
       "idea": "How a story is told.",
       "chapters": [
-        "suspense"
+        "suspense",
+        "cause-and-effect",
+        "time",
+        "openings-and-endings",
+        "through-their-eyes",
+        "narrators",
+        "motifs"
       ]
     },
     {
@@ -23,7 +29,12 @@
       "chapters": [
         "focus",
         "framing",
-        "close-up"
+        "close-up",
+        "light",
+        "colour",
+        "off-screen",
+        "moving-camera",
+        "long-takes"
       ]
     },
     {
@@ -32,7 +43,11 @@
       "idea": "One shot, one sound, and the next.",
       "chapters": [
         "cut",
-        "score"
+        "score",
+        "continuity",
+        "crosscutting",
+        "jump-cuts",
+        "sound-off-screen"
       ]
     },
     {
@@ -77,7 +92,6 @@
       ],
       "terms": [
         "Narration",
-        "Plot",
         "Point-of-view shot"
       ],
       "is": [
@@ -285,8 +299,7 @@
       "at": "pages 217, 218, 220, 224, 225, and 273",
       "words": [
         "cut",
-        "editing",
-        "long take"
+        "editing"
       ],
       "terms": [
         "Cut",
@@ -1262,6 +1275,996 @@
         }
       ],
       "leads": true
+    },
+    {
+      "id": "cause-and-effect",
+      "name": "Cause and effect",
+      "ask": "Why did that happen?",
+      "source": "film-art",
+      "at": "pages 63 and 77 to 80",
+      "words": [
+        "cause and effect",
+        "causes",
+        "consequence",
+        "protagonist",
+        "antagonist"
+      ],
+      "terms": [
+        "Narrative form"
+      ],
+      "is": [
+        "A story needs something to change, and each change needs a cause. Most often the cause is a person. They want something, they do something, and more comes of it.",
+        "It can also be an earthquake, or a shark. But even then it is soon about people, and what they want. In *Jaws* the town tries one plan after another."
+      ],
+      "does": "We link things without being asked. In *My Man Godfrey* a man in rags stands in the middle of an elegant party, and we want to know how he got there. When a film keeps a cause from us, we become curious. When it keeps an effect from us, we wait and worry.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "Something happened, and we ask what",
+          "Something will happen, and we wait"
+        ]
+      },
+      "more": [
+        {
+          "name": "Shown early",
+          "text": [
+            "What will matter later is often shown long before. *Raiders of the Lost Ark* tells us in its first scene that Indiana Jones is bold, quick, and sometimes afraid. All of it is needed later."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "My Man Godfrey",
+          "year": 1936,
+          "tmdbId": 13562,
+          "text": "What someone in rags is doing among the rich."
+        },
+        {
+          "title": "Raiders of the Lost Ark",
+          "year": 1981,
+          "tmdbId": 85,
+          "text": "How much we know about Indiana Jones after a few minutes."
+        },
+        {
+          "title": "Contagion",
+          "year": 2011,
+          "tmdbId": 39538,
+          "text": "A virus starts it all. After that, watch what people do."
+        },
+        {
+          "title": "Moonlight",
+          "year": 2016,
+          "tmdbId": 376867,
+          "text": "Three parts of one life, and what we are not told about the years between."
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": "Time",
+      "ask": "What if the end came first?",
+      "source": "film-art",
+      "at": "pages 80 to 85",
+      "words": [
+        "flashback",
+        "flashforward",
+        "chronological",
+        "nonlinear",
+        "non-linear",
+        "out of order"
+      ],
+      "terms": [
+        "Story",
+        "Plot",
+        "Flashforward"
+      ],
+      "is": [
+        "The story is everything that happened, in the order in which it happened. The plot is what the film shows us, in the order that it chose.",
+        "A plot can go back, which is a flashback, or ahead for a moment. It can skip whole years. It can stretch a few moments into minutes, or show the same thing three times."
+      ],
+      "does": "In *D.O.A.* a man walks into a police station to report a murder. It is his own. Then the film goes back to the days before, when nothing much was wrong. Told in order, those scenes might seem dull. But now we know, and with everyone he meets we wonder whether this is what will kill him.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "What happened",
+          "What we are shown"
+        ]
+      },
+      "more": [
+        {
+          "name": "Playing with it",
+          "text": [
+            "*Groundhog Day* lives one day over and over. *Run Lola Run* tells the same story three times, each time with a small change. *Memento* goes backwards in its scenes in colour, and forwards in those in black and white."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "D.O.A.",
+          "year": 1949,
+          "tmdbId": 18995,
+          "text": "How different an ordinary day looks once we know what comes after it."
+        },
+        {
+          "title": "Memento",
+          "year": 2000,
+          "tmdbId": 77,
+          "text": "Colour goes one way, and black and white the other."
+        },
+        {
+          "title": "Pulp Fiction",
+          "year": 1994,
+          "tmdbId": 680,
+          "text": "The scenes are out of order. Try to put them right."
+        },
+        {
+          "title": "12 Angry Men",
+          "year": 1957,
+          "tmdbId": 389,
+          "text": "The film takes about as long as the talk in the room does."
+        }
+      ]
+    },
+    {
+      "id": "openings-and-endings",
+      "name": "Openings and endings",
+      "ask": "When does a film begin?",
+      "source": "film-art",
+      "at": "pages 86, 87, 95, and 96",
+      "words": [
+        "opening",
+        "climax",
+        "epilogue",
+        "ending",
+        "title sequence",
+        "opening credits"
+      ],
+      "terms": [
+        "Plot",
+        "Narration"
+      ],
+      "is": [
+        "The opening tells us what kind of thing can happen here. About the first quarter of a film often goes into this. Some films begin by telling us who everyone is. Others throw us into the middle of something, and explain it later.",
+        "Then things narrow. At the climax only a few outcomes are left, and often no more than two."
+      ],
+      "does": "At the start many things could happen, and we are curious. At the climax few still can, and we are tense. We know by then exactly what to hope for. That is why the relief of the people in a film can be ours as well.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "At the start, many ways on",
+          "At the climax, two"
+        ]
+      },
+      "more": [
+        {
+          "name": "Before the first scene",
+          "text": [
+            "The names at the start can already tell us something. Those of *Se7en* come with scratches, cuts, and stitches. Those of *Catch Me If You Can* are a cartoon in the style of the 1960s, with some of the plot in it."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Close Encounters of the Third Kind",
+          "year": 1977,
+          "tmdbId": 840,
+          "text": "Old planes in a desert, and nobody tells us why."
+        },
+        {
+          "title": "The Terminator",
+          "year": 1984,
+          "tmdbId": 218,
+          "text": "It runs and shoots for almost forty minutes before anyone explains why."
+        },
+        {
+          "title": "Se7en",
+          "year": 1995,
+          "tmdbId": 807,
+          "text": "What the names at the start already say about the film."
+        },
+        {
+          "title": "Catch Me If You Can",
+          "year": 2002,
+          "tmdbId": 640,
+          "text": "The cartoon at the start, and what of it comes true."
+        }
+      ]
+    },
+    {
+      "id": "through-their-eyes",
+      "name": "Through their eyes",
+      "ask": "Are we looking, or are they?",
+      "source": "film-art",
+      "at": "pages 91 to 94, and 290",
+      "words": [
+        "point of view",
+        "point-of-view",
+        "pov",
+        "subjective",
+        "subjectivity",
+        "point-of-view shot"
+      ],
+      "terms": [
+        "Point-of-view shot",
+        "Narration",
+        "Sound perspective"
+      ],
+      "is": [
+        "Most of the time a film watches people from outside. We see what they do, and hear what they say. It can also come closer, and let us see and hear just what they do.",
+        "And it can go into their heads, to a memory, a dream, or a wish. When someone is drunk or drugged, the picture may blur or slow down."
+      ],
+      "does": "Being inside someone’s head can make us feel more for them, and it tells us what they might do next. Staying outside keeps a secret. In *The Big Sleep* we are always with the detective, but we never hear what he thinks, and so he stays ahead of us.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "We see them",
+          "We see what they see",
+          "We see what they think"
+        ]
+      },
+      "more": [
+        {
+          "name": "Without a warning",
+          "text": [
+            "Usually we first see someone look, and so we know whose eyes these are. *Slumdog Millionaire* once leaves that out. Something terrible seems to happen, and it was only somebody’s anger."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Slumdog Millionaire",
+          "year": 2008,
+          "tmdbId": 12405,
+          "text": "What comes to mind during the quiz."
+        },
+        {
+          "title": "Sansho the Bailiff",
+          "year": 1954,
+          "tmdbId": 20532,
+          "text": "A mother remembers. Whose memory is it when we come back?"
+        },
+        {
+          "title": "8½",
+          "year": 1963,
+          "tmdbId": 422,
+          "text": "Memories and daydreams of someone who makes films."
+        },
+        {
+          "title": "The King’s Speech",
+          "year": 2010,
+          "tmdbId": 45269,
+          "text": "Someone reads aloud with headphones on. We hear only the music."
+        }
+      ]
+    },
+    {
+      "id": "narrators",
+      "name": "Narrators",
+      "ask": "Who is telling you this?",
+      "source": "film-art",
+      "at": "pages 94, 97, and 98",
+      "words": [
+        "narrator",
+        "narrates",
+        "narrated",
+        "voice-over",
+        "voiceover",
+        "narration"
+      ],
+      "terms": [
+        "Narration",
+        "Nondiegetic sound"
+      ],
+      "is": [
+        "Some films have someone who tells the story. It can be a person in it, such as the dying man in *D.O.A.*, who talks to the police. Or it is a voice that belongs to no one we meet, as in many documentaries.",
+        "Someone in the story may tell us things that they never saw. And a voice from outside does not have to know everything. It may know only what one person knows."
+      ],
+      "does": "A voice sets us to work. We take what it says, expect something, and build the story from it. So what we believe depends on what the teller tells us, and on what they leave out.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Someone in the story",
+          "A voice from outside it"
+        ]
+      },
+      "more": [
+        {
+          "name": "Who was that?",
+          "text": [
+            "*Mad Max 2* opens with an old voice that remembers Max. Then the voice falls silent, and we have not been told whose it is."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Daughters of the Dust",
+          "year": 1991,
+          "tmdbId": 68427,
+          "text": "The story is told by a child who is not born yet."
+        },
+        {
+          "title": "Amélie",
+          "year": 2001,
+          "tmdbId": 194,
+          "text": "A cosy voice that adds a touch of fantasy."
+        },
+        {
+          "title": "The Quiet Man",
+          "year": 1952,
+          "tmdbId": 3109,
+          "text": "The village priest tells us about it, and was not always there."
+        },
+        {
+          "title": "Roger & Me",
+          "year": 1989,
+          "tmdbId": 1779,
+          "text": "Michael Moore tells it, and is in it too."
+        }
+      ]
+    },
+    {
+      "id": "motifs",
+      "name": "Motifs",
+      "ask": "Where have you seen that before?",
+      "source": "film-art",
+      "at": "pages 63 to 66, 118, and 119",
+      "words": [
+        "motif",
+        "motifs",
+        "recurring",
+        "recurs"
+      ],
+      "terms": [
+        "Motif",
+        "Unity"
+      ],
+      "is": [
+        "A motif is something that comes back, and matters because it does. It can be a thing, a colour, a place, a sound, or a line that someone says. Even a kind of light, or a place for the camera, can be one.",
+        "*Where Is the Friend’s House?* opens on a closed door, with the voices of children behind it. In the film a boy comes to many closed doors."
+      ],
+      "does": "At first we may not notice it at all. When it comes back we remember, and after that we expect it. To find it again is part of the pleasure, as with rhymes in a poem. And because we know it so well, we see at once when something about it has changed.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "At first we pass it by",
+          "Then we know it",
+          "Then it has changed"
+        ]
+      },
+      "more": [
+        {
+          "name": "Did they mean it?",
+          "text": [
+            "Often they did. Stanley Kubrick told Nicole Kidman that a director has to repeat things, so that people can keep up. The Coens say that they only make one choice after another. If it all fits in the end, somebody will call it a style."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Where Is the Friend’s House?",
+          "year": 1987,
+          "tmdbId": 49964,
+          "text": "All the doors, and what each one does to the boy."
+        },
+        {
+          "title": "The Shining",
+          "year": 1980,
+          "tmdbId": 694,
+          "text": "The knives on the kitchen wall, right above the boy’s head."
+        },
+        {
+          "title": "Jurassic Park",
+          "year": 1993,
+          "tmdbId": 329,
+          "text": "How Dr. Grant is with children, early on and later."
+        },
+        {
+          "title": "Election",
+          "year": 1999,
+          "tmdbId": 9451,
+          "text": "Everything that gets thrown away."
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "ask": "What does the dark hide?",
+      "source": "film-art",
+      "at": "pages 124 to 130",
+      "words": [
+        "lighting",
+        "shadow",
+        "shadows",
+        "silhouette",
+        "low-key",
+        "high-key",
+        "backlit",
+        "candlelight"
+      ],
+      "terms": [
+        "Key light",
+        "Fill light",
+        "Backlighting",
+        "Three-point lighting",
+        "Low-key lighting",
+        "High-key lighting"
+      ],
+      "is": [
+        "Light tells us where to look. A bright spot draws the eye, and a shadow can keep something from it. Light can be hard, as from the sun at noon, or soft, as on a cloudy day.",
+        "It also comes from somewhere. A ball that is lit from the front looks round. From the side, the same ball looks like half a circle."
+      ],
+      "does": "Soft light with pale shadows suits most comedies. Take the softer lamps away, and the shadows turn deep and hard. Now the same room looks sad, dangerous, or full of secrets. Light from below bends a face out of shape, which is why horror films like it.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "From the front",
+          "From the side",
+          "From behind"
+        ]
+      },
+      "more": [
+        {
+          "name": "Three lamps",
+          "text": [
+            "Hollywood lit people with at least three. The key light is the brightest. The fill light softens its shadows. The backlight comes from behind, and draws a thin bright edge around a person. For most new shots, all of them are moved."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Sixth Sense",
+          "year": 1999,
+          "tmdbId": 745,
+          "text": "A torch that lights the boy’s face from below, so that we share his fear."
+        },
+        {
+          "title": "A Prophet",
+          "year": 2009,
+          "tmdbId": 21575,
+          "text": "Light from above, which leaves the eyes in the dark."
+        },
+        {
+          "title": "Rashomon",
+          "year": 1950,
+          "tmdbId": 548,
+          "text": "A fierce fight, in a wood full of cheerful spots of sun."
+        },
+        {
+          "title": "Skyfall",
+          "year": 2012,
+          "tmdbId": 37724,
+          "text": "James Bond’s face early on, in hard pale light, and later in the warm casino."
+        }
+      ]
+    },
+    {
+      "id": "colour",
+      "name": "Colour",
+      "ask": "What did you see first?",
+      "source": "film-art",
+      "at": "pages 118 to 121, 130, 131, 144, 147, and 150",
+      "words": [
+        "colour",
+        "colours",
+        "color",
+        "colors",
+        "palette",
+        "monochrome"
+      ],
+      "terms": [
+        "Monochromatic colour design",
+        "Mise-en-scène",
+        "Motif"
+      ],
+      "is": [
+        "Someone chooses the colours of a film: those of the walls, of the clothes, and sometimes of the light. A bright dress in a pale room stands out. Clothes in the colour of the room almost vanish into it."
+      ],
+      "does": "The eye goes to what is different. Red, orange, and yellow pull it harder than green and purple do. Warm, strong colours seem to come towards us, and cool, pale ones to lie further back. So a film can tell us where to look without a word.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "One warm dot among cool ones",
+          "One dot among others like it"
+        ]
+      },
+      "more": [
+        {
+          "name": "A story in colours",
+          "text": [
+            "*Women in Love* begins with strong, bright colours. In the middle, in the country, they turn soft and pale. Later there is hardly anything but black and white."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "An Autumn Afternoon",
+          "year": 1962,
+          "tmdbId": 50759,
+          "text": "The red and silver of the first shot, and where we meet them again."
+        },
+        {
+          "title": "L’Argent",
+          "year": 1983,
+          "tmdbId": 42112,
+          "text": "The same blues and creams, in a rich home and in a prison."
+        },
+        {
+          "title": "THX 1138",
+          "year": 1971,
+          "tmdbId": 636,
+          "text": "White clothes in a white prison."
+        },
+        {
+          "title": "Ivan the Terrible, Part II",
+          "year": 1958,
+          "tmdbId": 43118,
+          "text": "A blue light that comes out of nowhere, and what it says about fear."
+        }
+      ]
+    },
+    {
+      "id": "off-screen",
+      "name": "Off screen",
+      "ask": "What is just past the edge?",
+      "source": "film-art",
+      "at": "pages 85, and 185 to 187",
+      "words": [
+        "offscreen",
+        "off-screen",
+        "off screen",
+        "outside the frame"
+      ],
+      "terms": [
+        "Framing",
+        "Eyeline match"
+      ],
+      "is": [
+        "A camera shows a much smaller piece of the world than our eyes do. But we know that the world goes on past the edges, and a film can use that.",
+        "It takes very little. Someone looks to the side. A sound comes from behind a door. A shadow falls into the picture. We do the rest."
+      ],
+      "does": "What we can’t see, we imagine. A stranger’s shadow makes us expect the worst. And when a hand suddenly comes into the picture, we are startled, because we had forgotten that there was anything out there.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "What is shown",
+          "What we add"
+        ]
+      },
+      "more": [
+        {
+          "name": "Behind the camera",
+          "text": [
+            "There is also the place where the camera stands. In *Through the Olive Trees* two actors spoil one take after another. We see it as the camera does, and feel the crew behind it lose patience."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Jezebel",
+          "year": 1938,
+          "tmdbId": 1976,
+          "text": "At a party, a hand with a glass, and nobody we can see."
+        },
+        {
+          "title": "The Musketeers of Pig Alley",
+          "year": 1912,
+          "tmdbId": 42553,
+          "text": "Smoke drifts in before we know who is smoking."
+        },
+        {
+          "title": "Exodus",
+          "year": 1960,
+          "tmdbId": 1941,
+          "text": "Dov Landau tells what happened to him in the camp. We only ever see his face."
+        }
+      ]
+    },
+    {
+      "id": "moving-camera",
+      "name": "The moving camera",
+      "ask": "Who is moving, you or the picture?",
+      "source": "film-art",
+      "at": "pages 194 to 199",
+      "words": [
+        "tracking shot",
+        "camera movement",
+        "camera moves",
+        "moving camera",
+        "dolly",
+        "steadicam",
+        "handheld",
+        "hand-held",
+        "crane shot",
+        "zoom lens"
+      ],
+      "terms": [
+        "Pan",
+        "Tilt",
+        "Tracking shot",
+        "Crane shot",
+        "Handheld camera",
+        "Zoom lens"
+      ],
+      "is": [
+        "The camera can turn to the side, which is a pan, or up and down, which is a tilt. It can travel along the ground, which is a tracking shot. In a crane shot it moves through the air.",
+        "A zoom only looks like that. The camera stays where it is, and a part of the picture grows, as when we adjust a telescope."
+      ],
+      "does": "When the camera moves, we feel that we are moving. If it goes forward, we come closer to something. If it rises from the ground, we feel a little weightless. And when it shakes in someone’s hands, we grow uneasy, as if we had only just caught what we see.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "The camera moves, and near things pass faster",
+          "The lens zooms, and everything grows alike"
+        ]
+      },
+      "more": [
+        {
+          "name": "Smooth or shaky",
+          "text": [
+            "Rails, cranes, and the Steadicam, which is worn on the body, keep the picture steady. In the late 1950s many documentaries began to carry the camera on the shoulder instead. Some films choose that look when they could have a smooth one."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Raging Bull",
+          "year": 1980,
+          "tmdbId": 1578,
+          "text": "From the dressing room, through the crowd, and up to the ring."
+        },
+        {
+          "title": "Vertigo",
+          "year": 1958,
+          "tmdbId": 426,
+          "text": "The camera goes back while the lens zooms in, and we feel dizzy too."
+        },
+        {
+          "title": "Reservoir Dogs",
+          "year": 1992,
+          "tmdbId": 500,
+          "text": "The first scene, and the camera that circles the talk."
+        },
+        {
+          "title": "The Thin Red Line",
+          "year": 1998,
+          "tmdbId": 8741,
+          "text": "The camera glides over the tall grass of the hills."
+        }
+      ]
+    },
+    {
+      "id": "long-takes",
+      "name": "Long takes",
+      "ask": "What if nobody cuts?",
+      "source": "film-art",
+      "at": "pages 209 to 215",
+      "words": [
+        "long take",
+        "long takes",
+        "unbroken shot",
+        "single take",
+        "one take",
+        "single shot",
+        "sequence shot"
+      ],
+      "terms": [
+        "Long take",
+        "Cut",
+        "Elliptical editing"
+      ],
+      "is": [
+        "A long take is a shot that lasts much longer than usual, sometimes for minutes. It is not a long shot, which is a view from far away.",
+        "Some films are made of them. *Rope* has only 11 shots. *Russian Ark* has one, and it lasts almost 90 minutes."
+      ],
+      "does": "No cut tells us where to look, so we look around for ourselves. We start to ask how it will go on, and when it will end. If something cruel happens, there is no cut to let us off, and we have to stay.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Many shots",
+          "One shot"
+        ]
+      },
+      "more": [
+        {
+          "name": "A story in one shot",
+          "text": [
+            "*Touch of Evil* begins with a bomb, set to go off, in the back of a car. Then the camera goes along, over roofs and through streets. It loses the car, and finds it again. There is no cut, and all that time we wait."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Touch of Evil",
+          "year": 1958,
+          "tmdbId": 1480,
+          "text": "The first shot, with a bomb in it."
+        },
+        {
+          "title": "Hunger",
+          "year": 2008,
+          "tmdbId": 10360,
+          "text": "Two people talk, and for almost 18 minutes the camera doesn’t move."
+        },
+        {
+          "title": "Russian Ark",
+          "year": 2002,
+          "tmdbId": 16646,
+          "text": "One walk through a palace, and through the history of Russia."
+        },
+        {
+          "title": "Elephant",
+          "year": 2003,
+          "tmdbId": 1807,
+          "text": "The camera follows one student after another, often from behind."
+        }
+      ]
+    },
+    {
+      "id": "continuity",
+      "name": "Continuity",
+      "ask": "Why didn’t you notice the cut?",
+      "source": "film-art",
+      "at": "pages 230 to 235, 246, 254, and 255",
+      "words": [
+        "continuity",
+        "180-degree",
+        "180°",
+        "shot/reverse shot",
+        "reverse shot",
+        "match on action",
+        "eyeline",
+        "eyeline match"
+      ],
+      "terms": [
+        "Continuity editing",
+        "180° system",
+        "Axis of action",
+        "Shot/reverse shot",
+        "Eyeline match",
+        "Match on action",
+        "Establishing shot",
+        "Reestablishing shot"
+      ],
+      "is": [
+        "Most films are cut so that we follow the story and don’t think about the cuts. We see the whole room first, then the people in it from closer. When someone new comes in, we see the whole room again.",
+        "The main rule is a line. Two people talk, and we imagine a line from one to the other. The camera stays on one side of it. So one of them is always on the left, and the other on the right."
+      ],
+      "does": "We always know where everyone is, and so we can think about the story. When someone starts to move in one shot and goes on in the next, we follow the movement and miss the cut. But if the camera crosses the line, two people who walk towards each other can seem to walk the same way.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Each stays on their side",
+          "Past the line, they change places"
+        ]
+      },
+      "more": [
+        {
+          "name": "Without the line",
+          "text": [
+            "Yasujiro Ozu and Jacques Tati put the camera anywhere around their people. By the rules that is a grave mistake. We understand their films all the same."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Maltese Falcon",
+          "year": 1941,
+          "tmdbId": 963,
+          "text": "The first scene in the office. Who looks to the left, and who to the right?"
+        },
+        {
+          "title": "Early Summer",
+          "year": 1951,
+          "tmdbId": 50247,
+          "text": "The grandfather drinks, and the cut goes to the other side of him."
+        },
+        {
+          "title": "Playtime",
+          "year": 1967,
+          "tmdbId": 10227,
+          "text": "The same event, seen from nearly every side."
+        },
+        {
+          "title": "Unstoppable",
+          "year": 2010,
+          "tmdbId": 44048,
+          "text": "The same rules, only faster. One talk of 28 seconds has 15 shots."
+        }
+      ]
+    },
+    {
+      "id": "crosscutting",
+      "name": "Crosscutting",
+      "ask": "Will they get there in time?",
+      "source": "film-art",
+      "at": "pages 82, 244, and 245",
+      "words": [
+        "crosscutting",
+        "cross-cutting",
+        "crosscuts",
+        "cross-cuts",
+        "crosscut",
+        "intercut",
+        "intercuts",
+        "intercutting"
+      ],
+      "terms": [
+        "Crosscutting",
+        "Narration"
+      ],
+      "is": [
+        "Crosscutting goes back and forth between two or more places, usually at the same moment. D. W. Griffith used it for rescues: the people in the cabin, the riders on their way, and the cabin again."
+      ],
+      "does": "We know more than anybody in the film, because we are in both places. We see the danger come closer, and the help that is still far off, and so we grow tense. It can also show us that two people are alike, even if they don’t know it themselves.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "The cabin",
+          "The riders",
+          "What we see"
+        ]
+      },
+      "more": [
+        {
+          "name": "Across the years",
+          "text": [
+            "It doesn’t have to be the same moment. *Intolerance* goes between stories that lie centuries apart. *Wonderstruck* goes between 1927 and 1977, to show how much its two children have in common."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Intolerance",
+          "year": 1916,
+          "tmdbId": 3059,
+          "text": "Four stories, from four different times."
+        },
+        {
+          "title": "Jerry Maguire",
+          "year": 1996,
+          "tmdbId": 9390,
+          "text": "Two agents on the phone, after the same clients."
+        },
+        {
+          "title": "The Dark Knight",
+          "year": 2008,
+          "tmdbId": 155,
+          "text": "The scene with the bombs, and how often it goes from place to place."
+        },
+        {
+          "title": "Dunkirk",
+          "year": 2017,
+          "tmdbId": 374720,
+          "text": "A week, a day, and an hour, as if they were all happening at once."
+        }
+      ]
+    },
+    {
+      "id": "jump-cuts",
+      "name": "Jump cuts",
+      "ask": "Did you just miss something?",
+      "source": "film-art",
+      "at": "pages 254 to 256",
+      "words": [
+        "jump cut",
+        "jump cuts",
+        "jump-cut",
+        "jump-cuts"
+      ],
+      "terms": [
+        "Jump cut",
+        "Elliptical editing",
+        "Nondiegetic insert",
+        "Graphic match"
+      ],
+      "is": [
+        "A jump cut joins two shots of the same thing, taken from almost the same place. It looks as if a piece had been cut out of a single shot.",
+        "Many people who make films avoid it. They move the camera by at least 30 degrees before the next shot, and the cut looks smooth."
+      ],
+      "does": "The picture jumps, and we can’t help noticing the cut. For a long time that was thought to be a mistake. Then people got used to it. Now a jump cut can stand for a shock, for violence, for a troubled mind, or for time that flies.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "One shot",
+          "The same shot, with pieces missing"
+        ]
+      },
+      "more": [
+        {
+          "name": "Other ways to break the flow",
+          "text": [
+            "A film can cut to something that is not in the story at all, as a comment on it. Or it can join two things only because they look alike. In *An Autumn Afternoon* one man begins to drink, and another one finishes the movement."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Breathless",
+          "year": 1960,
+          "tmdbId": 269,
+          "text": "The shots of Patricia, which skip as if some frames were gone."
+        },
+        {
+          "title": "The Wolf of Wall Street",
+          "year": 2013,
+          "tmdbId": 106646,
+          "text": "A firm that grows, as if by magic, in a few jumps."
+        },
+        {
+          "title": "Good Morning",
+          "year": 1959,
+          "tmdbId": 28276,
+          "text": "A red sweater on a line, and then a red lamp in the same place."
+        }
+      ]
+    },
+    {
+      "id": "sound-off-screen",
+      "name": "Sound off screen",
+      "ask": "What did you hear, but not see?",
+      "source": "film-art",
+      "at": "pages 286 to 291",
+      "words": [
+        "offscreen sound",
+        "off-screen sound",
+        "sound off screen",
+        "diegetic",
+        "sound design",
+        "sound bridge"
+      ],
+      "terms": [
+        "Diegetic sound",
+        "Nondiegetic sound",
+        "Sound perspective",
+        "Sound bridge"
+      ],
+      "is": [
+        "We hear things that we don’t see. Two people sit side by side. We hear an engine, other people, and the creak of a cart, and we know that they are on a plane. Nobody had to build one.",
+        "A sound can also come from inside someone’s head: a thought, a memory, or a voice that nobody else hears."
+      ],
+      "does": "Sound makes a place larger than the picture of it. It also tells us that something is coming. In *Seven Samurai* we hear the horses before we see them. And when a film lets us hear only what one person hears, we listen as hard as they do.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "What we see",
+          "What we hear around it"
+        ]
+      },
+      "more": [
+        {
+          "name": "One scene, three times",
+          "text": [
+            "*Jackie Brown* shows what happens in one shop three times, each time with someone else. We hear the same words and the same phone again, now near and now far, and so we know where we are."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "No Country for Old Men",
+          "year": 2007,
+          "tmdbId": 6977,
+          "text": "The hotel room at night. We hear only what the man in it hears."
+        },
+        {
+          "title": "Jackie Brown",
+          "year": 1997,
+          "tmdbId": 184,
+          "text": "The shop, and the sounds that come back."
+        },
+        {
+          "title": "Zodiac",
+          "year": 2007,
+          "tmdbId": 1949,
+          "text": "Someone wakes up in a car, and bottles clink."
+        },
+        {
+          "title": "Wings of Desire",
+          "year": 1987,
+          "tmdbId": 144,
+          "text": "The library, and the thoughts that only angels can hear."
+        }
+      ]
     }
   ],
   "terms": [
@@ -1580,6 +2583,12 @@
     {
       "term": "Mise-en-scène",
       "text": "All that is placed in front of the camera to be filmed: the settings and props, the lighting, the costumes and makeup, and how the figures behave.",
+      "source": "film-art",
+      "at": "glossary, page G-3"
+    },
+    {
+      "term": "Monochromatic colour design",
+      "text": "Colours that are all shades of a single one, and close to each other.",
       "source": "film-art",
       "at": "glossary, page G-3"
     },

@@ -128,7 +128,7 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 - **Its movement can be seen without waiting for it.** Each picture has its own pace, and those with little in them move further and faster. They were slower at first, and could hardly be noticed (25 December 2026).
 - **With animations off** each picture stands at a moment that still explains what it is for.
 - **Films to look for** have their poster, their year, and one thing to look for. The film that a chapter is about can come first and large, fading into the page as on its own page. A poster with a border of its own is not used for that, because its edge would show. A touch opens a film.
-- **Nineteen chapters so far,** in five parts. Movements and Meaning are complete. Telling has Suspense, Looking has Focus, Framing, and Close-up, and Joining has Cut and Score. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **Thirty-four chapters so far,** in five parts, all of them complete: Telling, Looking, Joining, Movements, and Meaning. Kinds of film is still to come. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
 - **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words. What the book does not say is not shown.
 - **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
 
@@ -263,7 +263,7 @@ The app and this design system change together, in the same pull request.
 
 **The whole Guide** (agreed on 25 December 2026). Six chapters are too few. It grows to about 42, in six parts, all from *Film Art*, 12th edition. Drawn on boards 163 to 173 of "Ebert guide".
 
-The opening, the look of a chapter, the first eight, and all of Movements and Meaning are built. Nineteen of the 42 are there. Turned down on the way: a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
+The opening, the look of a chapter, and all of Telling, Looking, Joining, Movements, and Meaning are built. Thirty-four of the 42 are there. The eight of Kinds of film are left. Turned down on the way: a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
 
 - **Telling:** Suspense, Cause and effect, Time, Openings and endings, Through their eyes, Narrators, Motifs.
 - **Looking:** Focus, Framing, Close-up, Light, Colour, Off screen, The moving camera, Long takes.

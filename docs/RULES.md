@@ -100,7 +100,7 @@ Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 - **The scenes:** drawn in three colours of their own, because the Guide belongs to no film. Each plays by itself, over and over, and nothing the reader does changes it. There is no sound.
 - **The drawing in a chapter:** one for each, beside the idea that it shows. In Cut, the four blocks are as long as those four shots of *The Birds* last. In Hong Kong, the three are as long as those of *Yes, Madam!*, slowed down.
 - **Their time:** each picture and drawing has its own pace, in `src/scene.ts` and `src/ideas.ts`. Suspense comes round every 12 seconds and Cut every 17, once with early cuts and once with late ones. Focus, Framing, Close-up, and Score go from one state to the other and back in 7 to 10 seconds. Once a chapter has gone 90 pixels up, the picture at its top goes at half its speed. With animations off they stand still, the picture at the top at 20 seconds and the drawing at 14.
-- **The way in:** a term on a film's page leads to the chapter that lists it, if there is one. The way back from there, and from any chapter opened after it, goes to that film's page. Otherwise the way back goes from a chapter to its part, and from a part to the first page. A film opened from a chapter leads back to that chapter, where it was left.
+- **The way in:** a term on a film's page leads to the chapter that lists it, if there is one. If several do, it is the one that also has it among its words, or else the first. The way back from there, and from any chapter opened after it, goes to that film's page. Otherwise the way back goes from a chapter to its part, and from a part to the first page. A film opened from a chapter leads back to that chapter, where it was left.
 
 ## Pictures
 
