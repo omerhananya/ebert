@@ -47,13 +47,23 @@ function comeUp(still?: Element) {
 let swiped = false;
 addEventListener('popstate', (e) => { swiped = (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition ?? false; });
 
-let gliding = false;
-/** Moves without a journey between the two pages, for a finger that is still sliding. The new page only comes up softly. */
-export function glide(move: () => void) { gliding = true; move(); gliding = false; }
+let side = 0;
+/** Goes to the page beside this one. It comes in a little from the side it lies on, 1 for the right and -1 for the left. */
+export function glide(move: () => void, from: number) { side = from; move(); side = 0; }
+
+let landed: (() => void) | undefined;
+/** The next page is simply there, because the swipe back has already shown it coming. `then` is called once it is drawn. */
+export function arriveStill(then: () => void) { landed = then; }
 
 /** Runs `change`, which draws the new page. Without motion, or after a swipe the phone already animated, it just happens. */
 export function travel(from: string, to: string, change: () => void) {
-  if (gliding) { land(); change(); if (moving()) document.querySelector('main')?.animate({ opacity: [0.15, 1] }, { duration: 260, easing: 'ease-out' }); return; }
+  if (landed) { const then = landed; landed = undefined; swiped = false; land(); document.documentElement.classList.add('at-once'); change(); setTimeout(then, 0); return; }
+  if (side) {
+    const from = side * 40;
+    land(); change();
+    if (moving()) void Promise.resolve().then(() => {}).then(() => { for (const el of document.querySelectorAll('.tinted > :not(.top, .shade)')) play(el, { opacity: [0, 1], transform: [`translateX(${from}px)`, 'none'] }, { duration: 340, easing: FLIGHT.easing }); });
+    return;
+  }
   if (!moving() || swiped || document.hidden) { swiped = false; land(); change(); return; }
   const left = shared(from, to), was = left?.el.getBoundingClientRect(), size = left && parseFloat(getComputedStyle(left.el).fontSize), face = left && picture(left.el);
   land();

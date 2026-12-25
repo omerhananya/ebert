@@ -45,22 +45,31 @@ canvas { display: block; width: 100%; height: 100%; }
   margin: 0 auto;
   padding-bottom: calc(var(--foot) + var(--space-4));
   outline: none;
+  overflow-x: clip; /* a page that comes in from the side makes nothing wider */
   overflow-wrap: break-word;
 }
 .tabs { --accent: var(--bar-colour); z-index: 5; padding-bottom: var(--base); }
 .tabs a { min-height: var(--bar); }
 .tabs:not(:has(.rail)) { padding-left: 16px; padding-right: 16px; }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
-.rail { position: relative; display: flex; justify-content: center; width: 100%; max-width: 560px; }
+.rail { position: relative; width: 100%; max-width: 560px; height: var(--bar); }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar) / 2 - 3px); height: 6px; background: var(--accent); }
 .rail { touch-action: none; }
-.tabs .rail a { position: relative; flex: 0 1 auto; min-width: 48px; height: var(--bar); color: var(--ink); }
+/* Where each bead is, and how far its name is open, is set in Beads in pages.tsx. */
+.tabs .rail a { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 0; width: 48px; height: var(--bar); overflow: hidden; color: var(--ink); }
+.rail a > * { grid-area: 1 / 1; }
+.rail .stop { z-index: 1; }
 .rail::before, .stop::before, .back::before, .caption > i, .reach::before, .reach::after, .term::after { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
 .stop::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 50%; }
-.stop { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); transition: opacity .2s; }
-.rail .name { max-width: 0; overflow: hidden; background: var(--ground); font: 400 1.5rem/1.3 var(--font-voice); white-space: nowrap; text-overflow: ellipsis; opacity: 0; transition: max-width .42s cubic-bezier(.22, .8, .25, 1), padding .42s, opacity .3s; }
-.rail [aria-current] .name { max-width: 230px; padding: 0 12px; opacity: 1; }
-.rail [aria-current] .stop { position: absolute; opacity: 0; }
+.stop { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
+.rail .name { width: max-content; box-sizing: border-box; padding: 0 12px; overflow: hidden; background: var(--ground); font: 400 1.5rem/1.3 var(--font-voice); white-space: nowrap; text-overflow: ellipsis; }
+
+/* A page standing still while the swipe back moves it; see swipe.ts. */
+.standing { position: fixed; z-index: 4; inset: 0; overflow: hidden; background: var(--ground); will-change: transform; }
+.standing *, .standing *::before, .standing *::after { animation: none !important; transition: none !important; }
+.at-once .top *, .at-once .top::before, .at-once .shade { transition: none !important; }
+.leaving { box-shadow: 0 0 40px #000a; }
+
 .plain { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; padding: calc(var(--top) + 86px) var(--space-4) 0; }
 
 /* The way back stays at the top. Its own shade keeps it readable over whatever moves behind it. */
@@ -170,6 +179,13 @@ canvas { display: block; width: 100%; height: 100%; }
 .called-it { flex: 0 1 auto; max-width: 62%; min-width: 0; display: grid; gap: 4px; }
 .called-it .voice { font-size: 1.5625rem; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
 .made li > div:first-child { cursor: default; }
+/* The film the page is about: a band in its own colour from side to side, and everything on it larger. */
+.made .this { margin: 10px calc(-1 * var(--space-4)); padding: 0 var(--space-4); background: color-mix(in srgb, var(--own) 30%, var(--ground)); }
+.made .this > :first-child { min-height: 150px; }
+.made .this .poster { width: 82px; }
+.made .this .voice { font-size: 2.125rem; line-height: 1; letter-spacing: -.02em; }
+.made .this .caption { color: var(--ink); }
+.made .this .reach::before { top: 6px; height: 12px; }
 .kin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 6px; }
 .kin .big { font: 400 min(2.125rem, 9.4vw)/1.08 var(--font-voice); letter-spacing: -.025em; text-wrap: balance; }
 .kin .big .who { margin: 0; padding: 4px 0; }

@@ -11,6 +11,7 @@ import { Rail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
 import { refresh, start, useStore } from './store.ts';
 import { Tonight } from './tonight.tsx';
+import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
 import { AGAIN, keepWay, route } from './way.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
@@ -32,11 +33,11 @@ function App() {
 
   useEffect(() => {
     let at = route();
-    const go = () => { const from = at, to = route(); at = to; moved = true; travel(from, to, () => setPath(to)); };
+    const go = () => { const from = at, to = route(); at = to; moved = true; leaveBehind(from, to); travel(from, to, () => setPath(to)); };
     const scroll = () => { if (route() === at) scrolls[at] = scrollY; };
-    const leave = keepWay(go);
+    const leave = keepWay(go), rest = keepSwipe();
     addEventListener('scroll', scroll, { passive: true });
-    return () => { leave(); removeEventListener('scroll', scroll); };
+    return () => { leave(); rest(); removeEventListener('scroll', scroll); };
   }, []);
 
   const [page, id, mode] = path.split('/').map(decodeURIComponent);

@@ -146,7 +146,7 @@ export function Made({ credit, known, poster, colour, note, here, children }: { 
     go(filmPath(added!));
   };
   return (
-    <li style={{ '--own': colour ?? PRINT } as CSSProperties}>
+    <li class={here ? 'this' : undefined} style={{ '--own': colour ?? PRINT } as CSSProperties}>
       {here ? <div>{inside}</div> : known ? <a href={filmPath(known)}>{inside}</a> : <button onClick={open}>{inside}</button>}
       {children}
     </li>

@@ -33,30 +33,110 @@ function useTrail(film: Film, pack: Pack | undefined, page: string) {
   return { parts, at: Math.max(0, parts.findIndex((part) => part.some((p) => p.page === page))) };
 }
 
-/** The pages beside this one, as beads on a ribbon along the bottom. The one he is on is its name. A finger can slide along them. */
+const BEAD = 48, REST = 110; // px a bead has to itself, and ms the finger rests before the page follows
+const between = (a: number, b: number, k: number) => a + (b - a) * k;
+
+/**
+ * The pages beside this one, as beads on a ribbon along the bottom. The one he is on is its name. A finger slides along them: the name opens
+ * under it all the way, and the page follows once it rests or is lifted, so that no page is built in the middle of a movement.
+ */
 export function Rail({ film, pack, page }: { film: Film; pack?: Pack; page: string }) {
   const { parts, at } = useTrail(film, pack, page);
-  const slide = useRef<{ x: number; on: boolean } | null>(null);
-  const over = (e: PointerEvent) => {
-    const now = slide.current, rail = e.currentTarget as HTMLElement;
-    if (!now) return;
-    if (!now.on) {
-      if (Math.abs(e.clientX - now.x) < 8) return; // still a tap
-      now.on = true;
-      rail.setPointerCapture(e.pointerId);
-    }
-    const beads = [...rail.children], here = beads.findIndex((bead) => bead.hasAttribute('aria-current'));
-    const under = beads.findIndex((bead) => { const r = bead.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; });
-    // The beads are still making room for a name as the finger goes on, so only one that lies the way it is going counts.
-    if (under < 0 || under === here || (under > here) !== (e.clientX > now.x)) return;
-    now.x = e.clientX;
-    glide(() => go(beads[under].getAttribute('href')!));
+  return <Beads key={at} film={film} stops={parts[at]} page={page} />;
+}
+function Beads({ film, stops, page }: { film: Film; stops: Stop[]; page: string }) {
+  const rail = useRef<HTMLDivElement>(null), here = Math.max(0, stops.findIndex((p) => p.page === page)), many = stops.length;
+  const live = useRef({ here, at: here, goal: here, frame: 0, last: 0, wait: 0, sliding: false, names: [] as number[] });
+  live.current.here = here;
+
+  // Where everything lies when the name is open at `at`, which can be anywhere between two beads.
+  const lay = (at: number) => {
+    const wide = rail.current!.clientWidth, most = wide - (many - 1) * BEAD - 16;
+    const open = stops.map((_, i) => Math.max(0, 1 - Math.abs(i - at))), widths = open.map((o, i) => between(BEAD, Math.max(BEAD, Math.min(most, live.current.names[i] ?? 0)), o));
+    let x = (wide - widths.reduce((a, b) => a + b, 0)) / 2;
+    return widths.map((w, i) => { x += w; return { left: x - w, w, open: open[i] }; });
   };
+  const place = () => lay(live.current.at).forEach(({ left, w, open }, i) => {
+    const a = rail.current!.querySelectorAll('a')[i], [stop, name] = a.children as unknown as HTMLElement[];
+    a.style.width = `${w}px`; a.style.transform = `translateX(${left}px)`;
+    stop.style.opacity = String(Math.max(0, 1 - open * 2.5)); name.style.clipPath = `inset(0 ${(1 - open) * 50}%)`; /* the ribbon parts from the middle, and the word comes up in the gap */ name.style.color = `color-mix(in srgb, var(--ink) ${Math.min(1, Math.max(0, (open - 0.4) / 0.45)) * 100}%, transparent)`; name.style.maxWidth = `${rail.current!.clientWidth - (many - 1) * BEAD - 16}px`; name.style.visibility = open ? 'visible' : 'hidden';
+  });
+  const follow = () => {
+    const n = live.current;
+    if (n.frame) return;
+    n.last = performance.now();
+    const step = (t: number) => {
+      n.at = moving() ? between(n.at, n.goal, 1 - Math.exp(-Math.max(0, t - n.last) / 65)) : n.goal;
+      n.last = t;
+      const still = Math.abs(n.at - n.goal) < 0.002;
+      if (still) n.at = n.goal;
+      place();
+      n.frame = still ? 0 : requestAnimationFrame(step);
+    };
+    n.frame = requestAnimationFrame(step);
+  };
+  const open = (i: number) => {
+    clearTimeout(live.current.wait);
+    const from = live.current.here;
+    if (i !== from) glide(() => go(filmPath(film, stops[i].page)), i > from ? 1 : -1);
+  };
+  /** The place between the beads that a finger is over, held a little by each bead. */
+  const under = (x: number) => {
+    const left = rail.current!.getBoundingClientRect().left, middles = stops.map((_, i) => { const { left: from, w } = lay(i)[i]; return left + from + w / 2; });
+    const next = middles.findIndex((m) => m > x);
+    if (next === 0 || many < 2) return 0;
+    if (next < 0) return many - 1;
+    const k = (x - middles[next - 1]) / (middles[next] - middles[next - 1]);
+    return next - 1 + k * k * (3 - 2 * k);
+  };
+
+  useLayoutEffect(() => {
+    const measure = () => { live.current.names = [...rail.current!.querySelectorAll<HTMLElement>('.name')].map((name) => { name.style.maxWidth = 'none'; name.style.width = 'max-content'; const wide = Math.ceil(name.getBoundingClientRect().width) + 1; name.style.maxWidth = name.style.width = ''; return wide; }); place(); };
+    measure();
+    void document.fonts.ready.then(() => { if (rail.current) measure(); });
+    addEventListener('resize', measure);
+    return () => { removeEventListener('resize', measure); cancelAnimationFrame(live.current.frame); clearTimeout(live.current.wait); };
+  }, [stops.map((p) => p.name).join()]);
+  useLayoutEffect(() => { if (!live.current.sliding) { live.current.goal = here; follow(); } }, [here]);
+
+  // Touches are taken whole, from the first moment: a bead is a link, and the phone would like to do things of its own with those.
+  useLayoutEffect(() => {
+    const el = rail.current!, n = live.current;
+    let from: { x: number; id: number } | null = null;
+    const find = (e: TouchEvent) => [...e.changedTouches].find((t) => t.identifier === from?.id);
+    const start = (e: TouchEvent) => { e.preventDefault(); if (!from) from = { x: e.changedTouches[0].clientX, id: e.changedTouches[0].identifier }; };
+    const move = (e: TouchEvent) => {
+      const touch = find(e);
+      if (!from || !touch) return;
+      if (!n.sliding && Math.abs(touch.clientX - from.x) < 6) return;
+      n.sliding = true;
+      const before = Math.round(n.goal);
+      n.goal = under(touch.clientX);
+      const over = Math.round(n.goal);
+      if (over !== before) { clearTimeout(n.wait); n.wait = window.setTimeout(() => latest.current(over), REST); }
+      follow();
+    };
+    const end = (e: TouchEvent) => {
+      const touch = find(e);
+      if (!from || !touch) return;
+      const slid = n.sliding;
+      from = null; n.sliding = false;
+      if (!slid && e.type === 'touchcancel') return;
+      if (!slid) { const box = el.getBoundingClientRect(), x = touch.clientX - box.left, on = lay(n.at).findIndex(({ left, w }) => x >= left && x < left + w); if (on < 0) return; n.goal = on; } else n.goal = Math.round(n.goal);
+      follow();
+      latest.current(n.goal);
+    };
+    el.addEventListener('touchstart', start, { passive: false }); el.addEventListener('touchmove', move, { passive: true });
+    el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+    return () => { el.removeEventListener('touchstart', start); el.removeEventListener('touchmove', move); el.removeEventListener('touchend', end); el.removeEventListener('touchcancel', end); };
+  }, [stops.map((p) => p.name).join()]);
+  const latest = useRef(open);
+  latest.current = open;
+
   return (
-    <div class="rail" key={at} onPointerDown={(e) => { slide.current = { x: e.clientX, on: false }; }} onPointerMove={over}
-      onPointerUp={() => { slide.current = null; }} onPointerCancel={() => { slide.current = null; }}>
-      {parts[at].map((p) => (
-        <a key={p.page} href={filmPath(film, p.page)} aria-label={p.name} aria-current={p.page === page ? 'page' : undefined}><span class="stop" /><span class="name">{p.name}</span></a>
+    <div class="rail" ref={rail}>
+      {stops.map((p, i) => (
+        <a key={p.page} href={filmPath(film, p.page)} aria-label={p.name} aria-current={p.page === page ? 'page' : undefined} onClick={(e) => { e.preventDefault(); open(i); }}><span class="stop" /><span class="name">{p.name}</span></a>
       ))}
     </div>
   );
