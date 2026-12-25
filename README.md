@@ -38,6 +38,6 @@ In the app, open Settings, then **Back up and restore**. Press **Back up** to sa
 
 ## Design
 
-`design/project/` holds the design system. The app's colours, type and spacing are generated from its `tokens.json`. Newsreader and Figtree are used under the SIL Open Font License.
+`design/project/` holds the design system. The app's colours, type and spacing are generated from its `tokens.json`. Its previews are drawn with the app's own styles and pictures, which `npm run tokens` copies there. Newsreader and Figtree are used under the SIL Open Font License.
 
 The app's rules are in `docs/RULES.md`.

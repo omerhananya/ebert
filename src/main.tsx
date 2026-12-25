@@ -57,7 +57,7 @@ function App() {
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>
-      {problem && <p class="card body" role="alert">{problem}</p>}
+      {problem && <p class="body" role="alert">{problem}</p>}
       {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
     <nav class="tabs" aria-label="Main">

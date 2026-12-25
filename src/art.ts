@@ -1,7 +1,11 @@
 // The pictures. Each is drawn from facts about the film, by the rules in docs/RULES.md, and never from an opinion of it.
 import type { Pack, Pillar } from './pack.ts';
 
+// These three are also in the design system's tokens, and a test keeps them the same.
 export const GROUND = '#0d090a';
+/** Words on a light wave, and on a deeper one. */
+export const ON_LIGHT = '#1d0f08';
+export const ON_DEEP = '#fff3e6';
 type RGB = number[];
 
 const hex = (c: RGB) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');

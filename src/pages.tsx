@@ -1,7 +1,7 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawDebate, drawPillar, drawReading, drawTheme, drawVoice, FEET, GROUND, LONG, mix, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { contrast, drawDebate, drawPillar, drawReading, drawTheme, drawVoice, FEET, GROUND, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { isWatched, listed, type Film } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
@@ -190,7 +190,7 @@ const LIFT = 40; // how far a voice's wave starts above its own place, in pixels
 /** The questions people answer differently. Each question stays under the page's name while its voices are read. */
 export function Debate({ film, pack, scene }: PageProps) {
   const tones = voiceTones(scene), heard = pack.reactions.map((r) => ({ ...r, views: r.views.filter((v) => sourcesFor(pack, v).length) }));
-  const ink = (tone: string) => (contrast(tone, '#1d0f08') > contrast(tone, '#fff3e6') ? '#1d0f08' : '#fff3e6');
+  const ink = (tone: string) => (contrast(tone, ON_LIGHT) > contrast(tone, ON_DEEP) ? ON_LIGHT : ON_DEEP);
   const all = voicesIn(pack);
   let voice = 0;
   return (

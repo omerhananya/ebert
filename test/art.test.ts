@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, drawDebate, drawOwn, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, ON_DEEP, ON_LIGHT, drawDebate, drawOwn, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -90,6 +90,13 @@ test('reading: one leaf for every minute', () => {
   const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? (() => { if (key === 'fill') shapes++; return { addColorStop() {} }; }) });
   drawReading(pen, [4, 11, 27].map((minutes) => ({ minutes, colour: '#ff8040' })), 3);
   assert.equal(shapes, 4 + 11 + 27);
+});
+
+test('the colours in the code are those of the design system', () => {
+  const tokens = JSON.parse(readFileSync(new URL('../design/project/tokens.json', import.meta.url), 'utf8')).color.tokens as { name: string; value: string }[];
+  const value = (name: string) => tokens.find((t) => t.name === name)?.value;
+  assert.deepEqual([GROUND, ON_LIGHT, ON_DEEP], ['ground', 'on-light', 'on-deep'].map(value));
+  assert.deepEqual(PLAIN.colours, ['accent', 'second', 'dim'].map(value));
 });
 
 test('without a pack every ribbon ends at a bead of its own', () => {

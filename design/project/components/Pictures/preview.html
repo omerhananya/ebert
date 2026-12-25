@@ -1,0 +1,8 @@
+<!-- @dsCard group="Pictures" height=760 width=960 subtitle="Five pillars, a theme, debate and reading" -->
+<link rel="stylesheet" href="../app.css">
+<style>.all{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px;padding:24px;max-width:960px}.all canvas{height:auto;aspect-ratio:240/340}</style>
+<div class="all"><div><canvas></canvas><p class="heading" style="margin-top:8px">Story</p></div><div><canvas></canvas><p class="heading" style="margin-top:8px">Acting</p></div><div><canvas></canvas><p class="heading" style="margin-top:8px">Staging</p></div><div><canvas></canvas><p class="heading" style="margin-top:8px">Camera</p></div><div><canvas></canvas><p class="heading" style="margin-top:8px">Sound</p></div><div><canvas></canvas><p class="heading" style="margin-top:8px">A theme</p></div><div><canvas></canvas><p class="heading" style="margin-top:8px">Debate</p></div><div><canvas></canvas><p class="heading" style="margin-top:8px">Reading</p></div></div>
+<script>
+const E = Ebert, draws = [(g, t) => E.drawPillar('story', g, E.scene, t), (g, t) => E.drawPillar('acting', g, E.scene, t), (g, t) => E.drawPillar('staging', g, E.scene, t), (g, t) => E.drawPillar('camera', g, E.scene, t), (g, t) => E.drawPillar('sound', g, E.scene, t), (g, t) => E.drawTheme(g, E.scene, E.PLAIN.colours[0], E.GROUND, 5, E.twistOf('Ebert', 'Family', 0), t), (g, t) => E.drawDebate(g, E.scene, 5, t), (g, t) => E.drawReading(g, [[4, 0], [15, 0], [11, 1], [7, 2]].map(([minutes, k]) => ({ minutes, colour: E.PLAIN.colours[k] })), t)];
+document.querySelectorAll('.all canvas').forEach((c, i) => E.play(c, (g, w, h, t) => { g.scale(w / 240, w / 240); draws[i](g, t); }));
+</script>

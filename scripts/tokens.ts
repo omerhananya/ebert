@@ -1,5 +1,7 @@
-// Turns the design system's tokens into the stylesheet the app loads.
+// Turns the design system's tokens into the stylesheet the app loads, and gives the design system's previews the app's own styles and pictures,
+// so that neither can fall behind the other.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 
 const dir = '../design/project/';
 const tokens = JSON.parse(readFileSync(new URL(dir + 'tokens.json', import.meta.url), 'utf8'));
@@ -16,3 +18,11 @@ const styles = tokens.type.groups.flatMap((g: any) => g.styles.map((s: any) =>
 
 writeFileSync(new URL('../src/tokens.css', import.meta.url),
   ['/* Generated from design/project/tokens.json */', `:root {\n  ${vars.join('\n  ')}\n}`, ...fonts, ...styles].join('\n') + '\n');
+
+const source = (file: string) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8');
+const names: string[] = [];
+const art = stripTypeScriptTypes(source('art.ts')).replace(/^import .*$/gm, '')
+  .replace(/^export ((?:const|function) (\w+))/gm, (_, what: string, name: string) => { names.push(name); return what; }).replace(/^export /gm, '');
+const parts = new URL(`${dir}components/`, import.meta.url);
+writeFileSync(new URL('app.css', parts), `/* Generated from src/app.css */\n${source('app.css')}`);
+writeFileSync(new URL('bundle.js', parts), `/* Generated from src/art.ts and scripts/preview.js */\nwindow.Ebert = (() => {\n${art}\n${readFileSync(new URL('preview.js', import.meta.url), 'utf8')}\nreturn { ${names.join(', ')}, scene, play, page };\n})();\n`);
