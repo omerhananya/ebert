@@ -38,7 +38,7 @@ async function get(query: Record<string, string>): Promise<any> {
 export const searchFilms = async (text: string): Promise<Found[]> => (await get({ search: text })).films;
 
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
-const SHAPE = 3;
+const SHAPE = 4;
 
 /** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {

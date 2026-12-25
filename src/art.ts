@@ -121,12 +121,15 @@ export function hills(rows: RGB[][]): number[][] {
   });
 }
 
-/** Used until a film's poster is known. */
+/** The app's own colours, for what belongs to no film. */
 export const PLAIN: Look = {
   poster: null,
   colours: ['#df793d', '#edda3f', '#e62e4e'],
   hills: [0.62, 0.5, 0.38, 0.27, 0.16].map((h, k) => Array.from({ length: 20 }, (_, i) => h + 0.08 * Math.sin(i * 0.5 + k * 1.7))),
 };
+
+/** A film whose poster has not been read yet, or that has none, is grey. Any colour would be some other film's. */
+export const UNKNOWN: Look = { ...PLAIN, colours: ['#b4afab', '#8f8984', '#6c6661'] };
 
 /** The darkest of the three colours, then the others in order. */
 export function split(colours: string[]): { dim: string; rest: string[] } {
@@ -921,7 +924,7 @@ export function drawPerson(g: Pen, layer: 'behind' | 'photo' | 'front', { work, 
   } else if (work === 'story') {
     // The turns that wind where the photo is come only as it goes.
     const inner = (pen: Pen) => { for (let i = 0; i < 7; i++) coil(pen, i + 2, 92 + i * 24.3, t, own(i + 2), front); };
-    if (gone >= 1 || !face) inner(g);
+    if (gone >= 1) inner(g);
     else if (gone > 0) {
       const pen = sheet('coils', 780, 900);
       pen.scale(2, 2); inner(pen);
@@ -934,7 +937,7 @@ export function drawPerson(g: Pen, layer: 'behind' | 'photo' | 'front', { work, 
     if (!front) for (let i = 0; i < 2; i++) terrace(g, 150 + i * 34, 13, i, t, tone(own(i), i));
     else {
       // The rest of the set is raised in front of them, each part from behind the one before it.
-      for (let j = 5; j >= 0; j--) { const k = face ? soft((gone - j * 0.1) / 0.5) : 1; if (k) terrace(g, 216 - j * 34 + (1 - k) * 62, 9, j + 7, t, tone(own(j * 3 + 1), j)); }
+      for (let j = 5; j >= 0; j--) { const k = soft((gone - j * 0.1) / 0.5); if (k) terrace(g, 216 - j * 34 + (1 - k) * 62, 9, j + 7, t, tone(own(j * 3 + 1), j)); }
       for (let i = 2; i < 8; i++) terrace(g, 246 + (i - 2) * 20, 9, i, t, tone(own(i), i));
     }
   } else if (work === 'editing' && !front) eachStrip(-up, (y, h, i) => cutFilm(g, y, h, i, t, own(i)));

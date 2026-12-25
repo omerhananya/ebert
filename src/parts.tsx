@@ -1,9 +1,10 @@
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { PLAIN, sceneOf, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import type { Film } from './library.ts';
 import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
-import { state, useStore, wantLook, wantMeta } from './store.ts';
+import { readAt, state, useStore, wantLook, wantLooks, wantMeta } from './store.ts';
+import { moving } from './picture.tsx';
 import { isStale, posterUrl } from './tmdb.ts';
 import { wayUp } from './way.ts';
 
@@ -37,8 +38,13 @@ export function useLook(film: Film | undefined): Look {
   const { meta, looks } = useStore();
   const poster = film && meta[film.id]?.poster;
   useEffect(() => { if (film) { wantMeta(film); void wantLook(film); } }, [film?.id, poster]);
-  return (film && looks[film.id]) || PLAIN;
+  // Colours that are found while the page is open come up out of the grey.
+  const [, redraw] = useState(0), look = film && looks[film.id], since = film && look && moving() ? (performance.now() - (readAt.get(film.id) ?? -Infinity)) / COMES : 1;
+  useEffect(() => { if (since < 1) { const next = setTimeout(() => redraw((n) => n + 1), 33); return () => clearTimeout(next); } });
+  if (!look) return UNKNOWN;
+  return since < 1 ? { ...look, colours: look.colours.map((c, i) => mix(c, UNKNOWN.colours[i], Math.max(0, since))) } : look;
 }
+const COMES = 400; // ms
 /** The film's own colours, for everything inside the element that gets this style. */
 export function tint(look: Look): CSSProperties {
   const { dim, rest } = split(look.colours);
@@ -78,8 +84,8 @@ export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 
 
   // Ask only about films he has actually scrolled to.
   useEffect(() => {
-    if (enough) return;
-    const watcher = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { wantMeta(film); watcher.disconnect(); } });
+    if (enough && (size !== 342 || state.looks[film.id]?.poster === path)) return;
+    const watcher = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { wantMeta(film); wantLooks(film); watcher.disconnect(); } });
     watcher.observe(box.current!);
     return () => watcher.disconnect();
   }, [film.id, enough]);

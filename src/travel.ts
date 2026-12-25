@@ -25,12 +25,14 @@ function shared(showing: string, other: string): { kind: 'poster' | 'name'; el: 
   if (otherPage === 'film' && !otherPart) return as('poster', find(page ? `[data-film="${CSS.escape(otherId)}"] .poster` : '.cover:last-child .poster'));
 }
 
-let playing: Animation[] = [], copy: HTMLElement | undefined;
+let playing: Animation[] = [], copy: HTMLElement | undefined, carried: HTMLElement | undefined;
 function land() {
   for (const a of playing) a.cancel();
   playing = [];
   copy?.remove();
   copy = undefined;
+  carried?.remove();
+  carried = undefined;
   document.documentElement.classList.remove('flying');
 }
 const play = (el: Element, frames: PropertyIndexedKeyframes, how: KeyframeAnimationOptions) => { const a = el.animate(frames, how); playing.push(a); return a; };
@@ -39,9 +41,17 @@ const play = (el: Element, frames: PropertyIndexedKeyframes, how: KeyframeAnimat
 function comeUp(still?: Element) {
   const main = document.querySelector('main');
   if (!main) return;
+  still ??= main.querySelector('.person .picture') ?? undefined; // someone's photo is simply there
   if (!still || !main.contains(still)) { play(main, { opacity: [0.2, 1] }, RISE); return; }
   for (let at = still; at !== main; at = at.parentElement!)
-    for (const beside of at.parentElement!.children) if (beside !== at && (inView(beside) || beside.matches('.top, .shade'))) play(beside, { opacity: [0, 1] }, RISE);
+    for (const beside of at.parentElement!.children) {
+      if (beside === at || !(inView(beside) || beside.matches('.top, .shade'))) continue;
+      if (!beside.matches('.pale > header')) { play(beside, { opacity: [0, 1] }, RISE); continue; }
+      // The fade of a pale poster is blended with the poster. Faded as one with its text it would blend with nothing, and show as white.
+      for (const pseudoElement of ['::before', '::after']) play(beside, { opacity: [0, 1] }, { ...RISE, pseudoElement });
+      for (const line of beside.children) play(line, { opacity: [0, 1] }, RISE);
+      play(beside, { backgroundColor: ['transparent', getComputedStyle(beside).backgroundColor] }, RISE);
+    }
 }
 
 let swiped = false;
@@ -65,7 +75,7 @@ export function travel(from: string, to: string, change: () => void) {
     return;
   }
   if (!moving() || swiped || document.hidden) { swiped = false; land(); change(); return; }
-  const left = shared(from, to), was = left?.el.getBoundingClientRect(), size = left && parseFloat(getComputedStyle(left.el).fontSize), face = left && picture(left.el);
+  const left = shared(from, to), was = left?.el.getBoundingClientRect(), size = left && parseFloat(getComputedStyle(left.el).fontSize), face = left && picture(left.el), drawn = left?.kind === 'poster' ? [...left.el.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth).at(-1) : undefined;
   land();
   change();
   // The new page is drawn before the next frame, so nothing of it is seen until it has been set going.
@@ -76,10 +86,12 @@ export function travel(from: string, to: string, change: () => void) {
     if (here.kind === 'poster') {
       document.documentElement.classList.add('flying');
       here.el.dataset.flies = '';
+      // The picture from the old page goes along, because the new page's own may take a moment to be drawn.
+      if (drawn && !drawn.isConnected) { drawn.setAttribute('aria-hidden', 'true'); here.el.append(drawn); carried = drawn; }
       comeUp(here.el);
       const flight = play(here.el, { transformOrigin: ['0 0', '0 0'], transform: [`translate(${was.left - now.left}px, ${was.top - now.top}px) scale(${was.width / now.width})`, 'none'] }, FLIGHT);
-      const done = () => { delete here.el.dataset.flies; document.documentElement.classList.remove('flying'); };
-      flight.finished.then(done, () => { delete here.el.dataset.flies; });
+      const done = () => { drawn?.remove(); delete here.el.dataset.flies; document.documentElement.classList.remove('flying'); };
+      flight.finished.then(done, () => { drawn?.remove(); delete here.el.dataset.flies; });
       return;
     }
     // A name flies as a copy over the page, because its own place is cut off by the picture round it.

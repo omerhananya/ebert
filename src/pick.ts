@@ -26,6 +26,13 @@ export function isPoor({ data, width }: Pixels): boolean {
   return change / (52 * 54) < 0.055 || white / (22 * 60) > 0.7;
 }
 
+/** Whether two posters are the same picture, with or without its lettering. Both are 60 by 90. */
+export function isTwin(a: Pixels, b: Pixels): boolean {
+  let n = 0, ma = 0, mb = 0, aa = 0, bb = 0, ab = 0;
+  for (let k = 0; k < 60 * 90 * 4; k += 4) { const p = bright(a.data, k), q = bright(b.data, k); n++; ma += p; mb += q; aa += p * p; bb += q * q; ab += p * q; }
+  return (ab / n - (ma / n) * (mb / n)) / Math.sqrt((aa / n - (ma / n) ** 2) * (bb / n - (mb / n) ** 2) || 1) > 0.85;
+}
+
 interface Shape { left: number; right: number; top: number; foot: number; tall: number; tone: number }
 
 /**
@@ -88,11 +95,13 @@ function inRow(all: Shape[], H: number): boolean {
   return false;
 }
 
-/** The film's own poster, unless something is `wrong` with it and one of the `others` is better. */
-export async function pickPoster(own: string, others: string[], wrong: (poster: string) => Promise<boolean>): Promise<string> {
+/** The film's own poster, unless something is `wrong` with it and one of the `others` is better. The same picture without its fault, a `twin`, comes before any other. */
+export async function pickPoster(own: string, others: string[], wrong: (poster: string) => Promise<boolean>, twin: (poster: string) => Promise<boolean> = async () => false): Promise<string> {
   const chosen = others.find((poster) => CHOSEN.has(poster.slice(1)));
   if (chosen) return chosen;
   if (!others.length || !(await wrong(own))) return own;
-  for (const poster of others.slice(0, 8)) if (!(await wrong(poster).catch(() => true))) return poster;
+  const alike = await Promise.all(others.map((poster) => twin(poster).catch(() => false)));
+  const order = [...others.filter((_, i) => alike[i]), ...others.slice(0, 8).filter((_, i) => !alike[i])];
+  for (const poster of order) if (!(await wrong(poster).catch(() => true))) return poster;
   return own;
 }

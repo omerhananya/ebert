@@ -119,11 +119,11 @@ canvas { display: block; width: 100%; height: 100%; }
 .over.waiting .poster { opacity: 0; }
 .over .poster { border-radius: 0; }
 .opening header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 4px var(--space-4) 14px; background: var(--ground); }
-.opening { isolation: isolate; }
+.opening { isolation: isolate; background: var(--ground); } /* a pale poster's fade is blended with what lies under it, and over nothing it turns white */
 .opening header::before, .opening header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); pointer-events: none; }
 .opening header::after { content: none; }
 /* A pale poster sinks into the page through a colour that is already in it; see fadeOf. Straight to black, it would turn a dirty grey. */
-.opening.pale header::before { animation: appear .35s; height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--fade) 45%, var(--ground)) 34%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
+.opening.pale header::before { height: 230px; background: linear-gradient(to top, var(--ground), color-mix(in srgb, var(--fade) 45%, var(--ground)) 34%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
 .opening.pale header::after { content: ""; height: 70px; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
@@ -418,7 +418,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .unfolds { animation: unfold .24s cubic-bezier(.2, .8, .2, 1); }
 .lists .choices button { padding: 0 22px; color: var(--ink); text-align: right; }
 .lists .choices [aria-checked=true] { color: var(--accent); }
-@keyframes appear { from { opacity: 0; } }
 @keyframes unfold { from { opacity: 0; transform: translateY(-8px) scale(.94); } }
 .group { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
 .found { width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }

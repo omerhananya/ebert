@@ -136,7 +136,8 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - **The photo is part of the picture.** It is cut to the picture's own shapes: a ring, an arch, the steps of a set, the slant of a cut. It never lies on top as a plain box or circle that the picture knows nothing of.
 - **Scrolling gives the photo back to the picture.** By the time the name has stopped at the top, only the picture is above it. The photo leaves the way the picture runs: rings and arches close inwards, waves and folds take it from below along their curve, frames one at a time, strips from both sides, and a set is raised in front of it. It is soft and slow, follows the finger with a slight glide, never passes through black, and comes back the same way. What is already drawn stays where it is.
 - **Beside each film is a ribbon that ends in a bead,** in that film's colour. Full means seen. A thin ribbon and an open bead mean not yet.
-- Without a photo, the picture is whole from the start.
+- Without a photo, the picture is whole from the start. A photo that is still coming has its place kept, and never fades in.
+- **Grey means not known yet.** A film whose poster has not been read is grey, never in some other film's colours or the app's own.
 
 ## Pictures
 
