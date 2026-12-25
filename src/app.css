@@ -72,17 +72,23 @@ canvas { display: block; width: 100%; height: 100%; }
 
 .plain { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; padding: calc(var(--top) + 86px) var(--space-4) 0; }
 
+/* What hides words at the top: solid as far as the way back reaches, then gone over a short way. Set on each, because it takes the colour it lies in. */
+.top, .shade, .hush { --under: linear-gradient(var(--ground) calc(var(--top) + 56px), transparent); }
 /* The way back stays at the top. Its own shade keeps it readable over whatever moves behind it. */
 .top { position: fixed; z-index: 4; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; align-items: flex-start; gap: 12px; height: calc(var(--top) + 98px); padding-top: calc(var(--top) + 8px); pointer-events: none; }
-/* A clean edge, never a haze: words slide under it whole. Over the picture of a pillar or a theme it needs nothing. */
-.top::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 70px); background: var(--ground); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); }
+/* Words fade out over its last part. Over the picture of a pillar or a theme it needs nothing. */
+.top::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); }
 .top.on::before, .plain .top::before { transform: none; }
-.pillar + .top::before, .person + .top::before, .shade + .top::before { content: none; }
-/* On a film's own page the ground is a sheet of its own: words slide under it, and the ribbons run on over it to the top of the screen. */
-.shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 70px); background: var(--ground); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
+.pillar + .top::before, .person + .top::before, .clear::before { content: none; }
+/* A film's own page has no strip. Each part hides its own words there, in its own colour, and the poster, ribbons and bands run on to the top of the screen. */
+.hush { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
+.hush::before { content: ""; display: block; position: sticky; top: 0; height: calc(var(--top) + 90px); margin: calc(-90px - var(--top)) 0; background: var(--under); } /* the margin below lets it stay until the last of the part has gone */
+.earlier, .under { position: relative; }
+.opening .btn::before, .opening .btn::after, .opening .btn > * { z-index: 2; }
+.shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
 .shade.on { transform: none; }
 .shade.still { transition: none; }
-.shade + .top .called { padding-right: 108px; } /* room for the ribbons */
+.clear .called { padding-right: 108px; } /* room for the ribbons */
 .back { position: relative; z-index: 0; display: flex; align-items: center; gap: 10px; min-width: 60px; height: 54px; padding-right: 4px; color: var(--ink); pointer-events: auto; }
 .back::before { content: ""; width: 18px; height: 6px; background: var(--accent); }
 /* So short a ribbon would show next to none of the wear, so it lies on a well-worn part of the pattern, twice. */
@@ -94,7 +100,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .tile img { display: block; width: 36px; height: 54px; object-fit: cover; }
 .top.on .tile { width: 36px; opacity: 1; transform: none; }
 .top.still .tile, .top.still::before { transition: none; }
-.called { position: relative; display: flex; align-items: center; height: 54px; min-width: 0; padding-right: var(--space-4); font: 400 min(1.75rem, 34px, 7vw)/1.1 var(--font-voice); letter-spacing: -.015em; opacity: 0; transition: opacity .3s; }
+.called { position: relative; display: flex; align-items: center; height: 54px; min-width: 0; padding-right: var(--space-4); font: 400 min(1.75rem, 34px, 6vw)/1.1 var(--font-voice); letter-spacing: -.015em; opacity: 0; transition: opacity .3s; }
 .called span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .called.long { font-size: min(1.25rem, 24px); }
 .called.longest { font-size: min(1rem, 18px); }
@@ -142,7 +148,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .last { display: inline-block; }
 /* The themes. The ribbons run on over them, and each ends at its own name. */
 .bands-of { display: grid; }
-.bands-of a { display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+.bands-of a { position: relative; background: var(--ground); display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
 .weave .threads { z-index: 2; pointer-events: none; }
 .under { display: grid; gap: 30px; padding: 26px var(--space-4) 0; }
 .lines { display: grid; }

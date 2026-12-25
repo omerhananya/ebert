@@ -66,10 +66,14 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
+          <Hush />
         </header>
       </div>
-      <LastTime film={film} />
-      <Returning film={film} />
+      <div class="earlier">
+        <LastTime film={film} />
+        <Returning film={film} />
+        <Hush />
+      </div>
       <div class={pack ? undefined : 'hung'}>
       {!pack && <Picture class="own-ribbons" draw={own.draw} />}
       <div class="weave">
@@ -87,12 +91,14 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
             </div>
           );
         })}
+        <Hush />
       </div>
       {pack && (
         <nav class="bands-of" aria-label="Themes">
           {pack.themes.map((theme, i) => (
-            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(60px, 13.4vw, ${116 / theme.name.length}vw)`, background: mix(ribbons[i].colour, GROUND, 0.27) }}>
+            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(60px, 13.4vw, ${116 / theme.name.length}vw)`, '--ground': mix(ribbons[i].colour, GROUND, 0.27) } as CSSProperties}>
               <span data-part={`theme-${i + 1}`}>{theme.name}</span>
+              <Hush />
             </a>
           ))}
         </nav>
@@ -107,31 +113,36 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           </nav>
         )}
         <Actions film={film} box={own.box}>{pack && <Picture class="own-ribbons" draw={own.draw} />}</Actions>
+        <Hush />
       </div>
       </div>
     </>
   );
 }
 
+/**
+ * Hides the words of the part it is in while they pass behind the film's name at the top. It is as high as that and in the part's own colour,
+ * so only words are seen to go, and what is drawn runs on over it. It holds itself in place, with no script that could lag behind a finger.
+ */
+const Hush = () => <i class="hush" aria-hidden="true" />;
+
 /** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
 function Leave({ film }: { film: Film }) {
-  const bar = useRef<HTMLDivElement>(null), shade = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   useOpenTop();
   useLayoutEffect(() => {
     const follow = () => {
       const large = document.querySelector('.opening h1'), here = bar.current;
       if (!large || !here) return; // on the way to another page
-      const sheets = [here, shade.current!];
-      sheets.forEach((el) => el.classList.toggle('still', !moving()));
-      const on = large.getBoundingClientRect().top < here.offsetHeight;
-      sheets.forEach((el) => el.classList.toggle('on', on));
+      here.classList.toggle('still', !moving());
+      here.classList.toggle('on', large.getBoundingClientRect().top < here.offsetHeight);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
   }, [film.id]);
-  return <><div class="shade" ref={shade} /><Top back={{ films: 'Films', notebook: 'Notebook' }[wayUp()] ?? 'Tonight'} film={film} name={film.title} bar={bar} /></>;
+  return <Top back={{ films: 'Films', notebook: 'Notebook' }[wayUp()] ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {

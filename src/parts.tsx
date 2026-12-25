@@ -179,7 +179,7 @@ export function Top({ back, film, name, bar }: { back: string; film?: Film; name
   const { meta } = useStore();
   const poster = film && meta[film.id]?.poster;
   return (
-    <div class={film && !bar ? 'top on' : 'top'} ref={bar}>
+    <div class={bar ? 'top clear' : film ? 'top on' : 'top'} ref={bar}>
       <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${back}`}>
         <svg viewBox="0 0 11 18" width="11" height="18" aria-hidden="true"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         {poster && <span class="tile"><img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" /></span>}
