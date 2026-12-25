@@ -57,9 +57,9 @@ export function filmsOf(person: Person, work: Work, today: string, keep: (film: 
 
 export const PARTS = 8;
 /** The films the picture is made of: eight that follow each other, with the one the reader came from among them. */
-export function around<T>(films: T[], here: number): T[] {
-  const from = Math.min(Math.max(0, here - Math.floor(PARTS / 2)), Math.max(0, films.length - PARTS));
-  return films.slice(from, from + PARTS);
+export function around<T>(films: T[], here: number, parts = PARTS): T[] {
+  const from = Math.min(Math.max(0, here - Math.floor(parts / 2)), Math.max(0, films.length - parts));
+  return films.slice(from, from + parts);
 }
 
 /** Cuts a line of names where someone who has a page is named. The longest name is found first, so no one is cut in two. */
@@ -78,6 +78,46 @@ export function linked(text: string, people: { name: string; id: number }[]): (s
 export function makers(meta: Meta | undefined, work: Work): { name: string; id: number }[] {
   const names = work === 'acting' ? meta?.cast ?? [] : meta?.crew.filter((c) => JOBS[c.job]?.work === work).map((c) => c.name) ?? [];
   return [...new Set(names)].flatMap((name) => (meta?.ids?.[name] ? [{ name, id: meta.ids[name] }] : []));
+}
+
+/** Films that belong together because of who made them. */
+export interface Kin {
+  work: Work;
+  who: { name: string; id: number }[];
+  /** `by` names who made it, when that is not everyone in `who`. */
+  films: { credit: Credit; by?: string[] }[];
+}
+/** Whose other films stand on the page Lineage, after the director's, and in which order. */
+const CREW: Work[] = ['camera', 'editing', 'staging', 'sound'];
+const CALLED = ['Cinematographer', 'Editor', 'Production designer', 'Composer'];
+/** Everyone whose films Lineage asks for: the directors, then the crew, two for each kind of work at most. */
+export function relatives(meta: Meta | undefined): { work: Work; who: { name: string; id: number }[] }[] {
+  const crew = CREW.map((work) => ({ work, who: makers(meta, work).filter((p) => CALLED.includes(calledOn(meta, p.name, work))).slice(0, 2) }));
+  return [{ work: 'directing' as Work, who: makers(meta, 'directing').slice(0, 2) }, ...crew].filter(({ who }) => who.length);
+}
+/**
+ * The films around a film. First all of the director's, this one among them, then those on this phone that someone else in the crew made too.
+ * A film that has been named is not named again. People who have not been looked up yet are passed over.
+ */
+export function lineageOf(meta: Meta | undefined, people: Record<number, Person>, today: string, mine: (film: Credit) => boolean, here: (film: Credit) => boolean): Kin[] {
+  const kin: Kin[] = [], named = new Set<number>();
+  for (const { work, who } of relatives(meta)) {
+    // Two who direct together have their films in one list. Two of the crew have one each.
+    for (const group of work === 'directing' ? [who] : who.map((p) => [p])) {
+      const found = new Map<number, { credit: Credit; by: string[] }>(), known = group.filter((p) => people[p.id]);
+      for (const p of known) for (const credit of filmsOf(people[p.id], work, today, mine)) {
+        if (work !== 'directing' && (!mine(credit) || here(credit) || named.has(credit.tmdbId))) continue;
+        const film = found.get(credit.tmdbId) ?? { credit, by: [] };
+        film.by.push(p.name);
+        found.set(credit.tmdbId, film);
+      }
+      if (![...found.values()].some(({ credit }) => !here(credit))) continue;
+      for (const id of found.keys()) named.add(id);
+      const films = [...found.values()].sort((a, b) => a.credit.released.localeCompare(b.credit.released) || a.credit.title.localeCompare(b.credit.title));
+      kin.push({ work, who: known, films: films.map(({ credit, by }) => (by.length < known.length && !here(credit) ? { credit, by } : { credit })) });
+    }
+  }
+  return kin;
 }
 
 /** Breaks a name into the two lines that leave the longer one shortest. A single word stays on one. */

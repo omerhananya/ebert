@@ -463,6 +463,30 @@ export function drawReading(g: Pen, pieces: Piece[], t: number, near = false) {
   wear(g, W, LONG);
 }
 
+/**
+ * One line for each film, oldest from the left, in the colour of its poster. They come in from all over, pass the name together and leave as one.
+ * The line of the film the page is about, `own`, is in front of the name, and all others are behind it. It crosses the
+ * foot of the first letter, at `gap`, so that every letter can be read. `come` is how far they have run in.
+ */
+export function drawLineage(g: Pen, colours: string[], own: number, gap: number, come: number, t: number, near = false) {
+  const n = colours.length, wide = n < 6 ? 7 : 5, last = 6 + come * (LONG - 100);
+  const ease = (v: number) => { const k = max(0, min(1, v)); return k * k * (3 - 2 * k); };
+  const line = (i: number) => {
+    const from = ((i + 0.5) / n) * 320 - 40, mid = i === own ? gap : 58 + ((i * 0.618) % 1) * 128, points: number[][] = [];
+    for (let y = -6; y <= last; y += 4) {
+      const a = ease(y / 203), b = ease((y - (i === own ? 298 : 255)) / (i === own ? 54 : 83)), x = from + (mid - from) * a, sway = i === own ? 10 * (1 - ease((y - 150) / 92)) : 10 * (1 - b) + 1.2;
+      points.push([x + (215 + (i - (n - 1) / 2) * 1.2 - x) * b + sin(y * 0.034 + t * 0.4 + i * 1.7) * sway, y]);
+    }
+    if (points.length < 2) return;
+    g.lineCap = g.lineJoin = 'round';
+    if (!near) stroke(g, points, wide + 4.4, GROUND); // over the letters an edge would take too much of them
+    stroke(g, points, wide, colours[i]);
+  };
+  if (!near) for (let i = 0; i < n; i++) if (i !== own) line(i);
+  if (n) line(own);
+  wear(g, SHEET.width, LONG);
+}
+
 /** How long each word is. The pictures of his notes are made of these, never of the words. */
 export const lengthsOf = (text: string) => text.split(/\s+/).filter(Boolean).slice(0, 300).map((word) => word.length);
 /** A written line: one slab for each word, as long as the word. It runs off both sides and sways as one. With no words it is a ruled line. */

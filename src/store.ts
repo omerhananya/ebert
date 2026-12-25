@@ -10,6 +10,10 @@ import { fetchMeta, fetchPerson, isOld, isPast, isStale, type Meta } from './tmd
 
 interface PackFile { slug: string; hash: string; pack: Pack }
 
+/** The number and poster of a film that need not be on this phone. */
+export interface Named { tmdbId: number; poster: string | null; at: string }
+export const namedAs = (film: { title: string; year: number | null }) => `${film.title}, ${film.year}`;
+
 export const state = {
   ready: false,
   library: emptyLibrary(),
@@ -32,6 +36,8 @@ export const state = {
   people: {} as Record<number, Person>,
   /** The strongest colour of posters of films that are not on this phone, by poster. */
   shades: {} as Record<string, string>,
+  /** What TMDB has on films that makers named in a pack, by title and year. */
+  named: {} as Record<string, Named>,
   problem: null as string | null,
 };
 
@@ -76,7 +82,7 @@ export function edit(change: (library: Library) => void): Promise<boolean> {
 }
 
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades']);
+  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades', 'named']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
   state.meta = saved.meta ?? {};
@@ -87,6 +93,7 @@ export async function start() {
   state.looks = saved.looks ?? {};
   state.people = Object.fromEntries(Object.entries((saved.people ?? {}) as Record<string, Person>).filter(([, person]) => !isPast(person.at)));
   state.shades = saved.shades ?? {};
+  state.named = Object.fromEntries(Object.entries((saved.named ?? {}) as Record<string, Named>).filter(([, film]) => !isPast(film.at)));
   const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
   state.packs = merged.packs;
@@ -216,6 +223,16 @@ export async function wantPerson(id: number): Promise<boolean> {
     await keep({ people: state.people });
     return true;
   } catch { return !!known; }
+}
+
+/** Looks up films that makers named in a pack, for their posters. Those that cannot be found keep their names alone. */
+export async function wantNamed(films: { title: string; year: number; tmdbId?: number }[]): Promise<void> {
+  await Promise.all(films.filter((film) => !state.named[namedAs(film)]).map(async (film) => {
+    const found = await fetchMeta({ title: film.title, year: film.year, tmdbId: film.tmdbId ?? null }, true).catch(() => null);
+    if (found) state.named = { ...state.named, [namedAs(film)]: { tmdbId: found.tmdbId, poster: found.poster, at: new Date().toISOString() } };
+  }));
+  changed();
+  await keep({ named: state.named });
 }
 
 const shading = new Set<string>();

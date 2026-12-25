@@ -5,7 +5,7 @@ import { contrast, drawDebate, drawMarks, drawPillar, drawReading, drawTheme, dr
 import { isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
-import { MadeBy } from './person.tsx';
+import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, useStore } from './store.ts';
 import { glide } from './travel.ts';
@@ -13,21 +13,22 @@ import { go } from './way.ts';
 
 type Stop = { name: string; page: string };
 /** Every page of a film, in reading order: its pillars, its themes, then the rest. */
-export function trail(pack: Pack | undefined, watched: boolean, notes = watched): Stop[][] {
-  const last = notes ? [{ name: 'Notes', page: 'notes' }] : [];
-  return !pack ? [last] : [
+export function trail(pack: Pack | undefined, watched: boolean, notes = watched, lineage = false): Stop[][] {
+  const kin = lineage ? [{ name: 'Lineage', page: 'lineage' }] : [], last = notes ? [{ name: 'Notes', page: 'notes' }] : [];
+  return !pack ? [[...kin, ...last]] : [
     PILLARS.map((p) => ({ name: pillarName(p), page: p })),
     pack.themes.map((t, i) => ({ name: t.name, page: `theme-${i + 1}` })),
     [
       ...(watched ? [{ name: 'Debate', page: 'debate' }, { name: 'Anecdotes', page: 'stories' }] : []),
+      ...kin,
       { name: 'Reading', page: 'reading' },
       ...last,
     ],
   ];
 }
 function useTrail(film: Film, pack: Pack | undefined, page: string) {
-  const { library } = useStore();
-  const watched = isWatched(library, film), parts = trail(pack, watched, page === 'notes' || watched || wordsOf(library, film.id).length > 0);
+  const { library } = useStore(), kin = useHasLineage(film, pack);
+  const watched = isWatched(library, film), parts = trail(pack, watched, page === 'notes' || watched || wordsOf(library, film.id).length > 0, page === 'lineage' || kin);
   return { parts, at: Math.max(0, parts.findIndex((part) => part.some((p) => p.page === page))) };
 }
 
@@ -90,9 +91,9 @@ const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', buil
  * The way most pages of a film open: a picture, the page's name as wide as the screen, and what it says in one line. They move up with the
  * page like everything else on it, until the name is under the way back. There they stay, and the rest is read below them. The page itself does
  * this, so scrolling never moves a picture. It runs down behind the name, and what is `near` is drawn again in front of it. With no `up`,
- * the picture stands on the feet of the letters. `--pin` is how far down the part that stays reaches, for a line that is to stay under it.
+ * the picture stands on the feet of the letters. A `deep` one has room below the name. `--pin` is how far down the part that stays reaches, for a line that is to stay under it.
  */
-export function Unfolding({ name, idea, up, draw, near, children }: { name: string; idea?: string; up?: number; draw: Draw; near: Draw; children: ComponentChildren }) {
+export function Unfolding({ name, idea, up, deep, draw, near, children }: { name: string; idea?: string; up?: number; deep?: boolean; draw: Draw; near: Draw; children: ComponentChildren }) {
   const view = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null);
   const [place, setPlace] = useState<CSSProperties>({}), [pin, setPin] = useState(0);
   useOpenTop();
@@ -122,7 +123,7 @@ export function Unfolding({ name, idea, up, draw, near, children }: { name: stri
   return (
     <article class="pillar" style={{ '--pin': `${pin}px` } as CSSProperties}>
       <div class="banner">
-        <div class={up === undefined ? 'view solid' : 'view'} ref={view}>
+        <div class={up === undefined ? 'view solid' : deep ? 'view deep' : 'view'} ref={view}>
           <div class="sheet" style={place}><Picture draw={whole(draw)} /></div>
           <div class="fade" />
           <h1 class="woven" ref={title}><span ref={letters} data-here>{name}</span></h1>

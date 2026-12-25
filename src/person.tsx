@@ -1,10 +1,10 @@
 // The page of someone who made a film: the picture of their work with their photo in it, and their films in order.
 import type { ComponentChildren, CSSProperties } from 'preact';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { drawPerson, mix, PERSON, PRINT } from './art.ts';
 import { addFilm, findFilm, isWatched, listed, type Film } from './library.ts';
-import type { Pillar } from './pack.ts';
-import { around, calledOn, filmsOf, linked, makers, personPage, twoLines, type Work } from './people.ts';
+import { sourcesFor, type Pack, type Pillar } from './pack.ts';
+import { around, calledOn, filmsOf, lineageOf, linked, makers, personPage, relatives, twoLines, type Work } from './people.ts';
 import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, useStore, wantPerson, wantShades } from './store.ts';
@@ -69,23 +69,16 @@ function useFace(photo: string | null | undefined): HTMLImageElement | null {
 }
 
 export function PersonPage({ film, id, work }: { film: Film; id: number; work: Work }) {
-  const { library, meta, looks, people, shades } = useStore();
+  const { meta, looks, people } = useStore();
   const person = people[id], details = meta[film.id];
   const name = person?.name ?? Object.entries(details?.ids ?? {}).find(([, n]) => n === id)?.[0] ?? '';
   const [reached, setReached] = useState<boolean | null>(null);
   useOpenTop();
   useEffect(() => { let current = true; void wantPerson(id).then((ok) => { if (current) setReached(ok); }); return () => { current = false; }; }, [id]);
 
-  const films = useMemo(() => {
-    const known = (f: { title: string; year: number | null; tmdbId: number }) => (f.tmdbId === film.tmdbId ? film : findFilm(library.films, f));
-    return person ? filmsOf(person, work, today(), (f) => !!known(f)).map((credit) => ({ credit, known: known(credit) })) : [];
-  }, [person, library, film, work]);
-  const rows = films.map(({ credit, known }) => {
-    const poster = (known && meta[known.id]?.poster) || credit.poster;
-    return { credit, known, poster, colour: (known && looks[known.id]?.colours[0]) || (poster && shades[poster]) || null };
-  });
-  const unread = rows.filter((r) => !r.colour && r.poster).map((r) => r.poster!).join();
-  useEffect(() => { if (unread) void wantShades(unread.split(',')); }, [unread]);
+  const onPhone = useOnPhone(film);
+  const films = useMemo(() => (person ? filmsOf(person, work, today(), (f) => !!onPhone(f)) : []), [person, onPhone, work]);
+  const rows = useRows(films, onPhone);
 
   const here = rows.findIndex((r) => r.known === film), shown = around(rows, Math.max(0, here));
   const colours = shown.length ? shown.map((r) => r.colour) : [looks[film.id]?.colours[0] ?? null];
@@ -97,12 +90,7 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
         <Head name={name} called={called} work={work} colours={colours} face={face} wrote={called.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
         {rows.length > 0 ? (
           <ol class="made">
-            {rows.map(({ credit, known, poster, colour }) => <Made key={credit.tmdbId} title={known?.title ?? credit.title} year={credit.year} poster={poster} colour={colour ?? PRINT}
-              seen={!!known && isWatched(library, known)} href={known && filmPath(known)} open={async () => {
-                let added: Film | undefined;
-                await edit((l) => { added = addFilm(l.films, credit); });
-                go(filmPath(added!));
-              }} />)}
+            {rows.map((row) => <Made key={row.credit.tmdbId} {...row} />)}
           </ol>
         ) : <p class="body soft" role="status">{reached === null ? 'Looking for the films' : person ? 'TMDB lists no films for this.' : 'The films will show here once you are online.'}</p>}
       </article>
@@ -111,15 +99,60 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
   );
 }
 
-function Made({ title, year, poster, colour, seen, href, open }: { title: string; year: number | null; poster: string | null; colour: string; seen: boolean; href?: string; open: () => void }) {
-  const inside: ComponentChildren = <>
+/** Whether there is anything to show on Lineage. Until its people have been looked up, it is taken that there is. */
+export function useHasLineage(film: Film, pack?: Pack): boolean {
+  const { meta, people } = useStore(), onPhone = useOnPhone(film), details = meta[film.id];
+  return useMemo(() => !!pack?.drewOn.some((d) => sourcesFor(pack, d).length) || relatives(details).some(({ who }) => who.some((p) => !people[p.id]))
+    || lineageOf(details, people, today(), (f) => !!onPhone(f), (f) => onPhone(f) === film).length > 0, [pack, details, people, onPhone]);
+}
+
+export interface Ref { title: string; year: number | null; tmdbId?: number | null; poster?: string | null }
+/** Finds a film among those on this phone. The one the reader came from is known even when its number is not. */
+export function useOnPhone(film: Film): (f: Ref) => Film | undefined {
+  const { library } = useStore();
+  return useCallback((f) => (f.tmdbId && f.tmdbId === film.tmdbId ? film : findFilm(library.films, f)), [library, film]);
+}
+/** Films with what this phone has on them, and the colour of each poster once it has been read. */
+export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | undefined) {
+  const { meta, looks, shades } = useStore();
+  const rows = films.map((credit) => {
+    const known = onPhone(credit), poster = (known && meta[known.id]?.poster) || credit.poster || null;
+    return { credit, known, poster, colour: (known && looks[known.id]?.colours[0]) || (poster && shades[poster]) || null };
+  });
+  const unread = [...new Set(rows.filter((r) => !r.colour && r.poster).map((r) => r.poster!))].join();
+  useEffect(() => { if (unread) void wantShades(unread.split(',')); }, [unread]);
+  return rows;
+}
+
+/** One film in a list: a touch opens it, and its bead is full once it has been seen. `here` is the film the page is about. */
+export function Made({ credit, known, poster, colour, note, here, children }: { credit: Ref; known?: Film; poster: string | null; colour: string | null; note?: string; here?: boolean; children?: ComponentChildren }) {
+  const { library } = useStore(), seen = !!known && isWatched(library, known);
+  const inside = <>
     <span class="poster">{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" loading="lazy" />}</span>
-    <span class="called-it"><span class="voice">{title}</span><span class="caption soft">{year}{seen && <span class="unseen">, seen</span>}</span></span>
+    <span class="called-it"><span class="voice">{known?.title ?? credit.title}</span><span class="caption soft">{[credit.year, note].filter(Boolean).join(', ')}{seen && <span class="unseen">, seen</span>}</span></span>
     <span class={seen ? 'reach full' : 'reach'} aria-hidden="true" />
   </>;
-  const style = { '--own': colour } as CSSProperties;
-  return <li style={style}>{href ? <a href={href}>{inside}</a> : <button onClick={open}>{inside}</button>}</li>;
+  const open = async () => {
+    let added: Film | undefined;
+    await edit((l) => { added = addFilm(l.films, { title: credit.title, year: credit.year, tmdbId: credit.tmdbId ?? null }); });
+    go(filmPath(added!));
+  };
+  return (
+    <li style={{ '--own': colour ?? PRINT } as CSSProperties}>
+      {here ? <div>{inside}</div> : known ? <a href={filmPath(known)}>{inside}</a> : <button onClick={open}>{inside}</button>}
+      {children}
+    </li>
+  );
 }
+
+/** Colours that come in softly from grey as they become known. */
+export interface Tones { known: number[]; tones: string[] }
+export function tone(n: Tones, colours: (string | null)[], first: boolean, ease: (from: number, to: number, pace: number) => number) {
+  colours.forEach((c, i) => { n.known[i] = ease(n.known[i] ?? (c && first ? 1 : 0), c ? 1 : 0, 0.4); n.tones[i] = c ? (n.known[i] === 1 ? c : mix(c, PRINT, n.known[i])) : PRINT; });
+  return n.tones.slice(0, colours.length);
+}
+/** From one value towards another, the same at any frame rate. */
+export const easing = (passed: number, calm: boolean) => (from: number, to: number, pace: number) => (calm || Math.abs(to - from) < 0.0005 ? to : from + (to - from) * (1 - Math.exp(-passed / pace)));
 
 /** The picture, what they are called and their name. It goes up with the page and stays under the clock, and by then the photo has left. */
 function Head({ name, called, work, colours, face, wrote, idea }: { name: string; called: string; work: Work; colours: (string | null)[]; face: HTMLImageElement | null; wrote: boolean; idea: string }) {
@@ -155,10 +188,10 @@ function Head({ name, called, work, colours, face, wrote, idea }: { name: string
   const step = (t: number) => {
     const n = now.current, calm = !moving(), passed = n.t < 0 ? 0 : t - n.t;
     if (passed === 0 && !calm && n.t >= 0) return n;
-    const ease = (from: number, to: number, pace: number) => (calm || Math.abs(to - from) < 0.0005 ? to : from + (to - from) * (1 - Math.exp(-passed / pace)));
+    const ease = easing(passed, calm);
     n.at = n.t < 0 ? scrollY : ease(n.at, scrollY, 0.08);
     n.there = ease(n.there, face ? 1 : 0, 0.45);
-    colours.forEach((c, i) => { n.known[i] = ease(n.known[i] ?? (c && n.t < 0 ? 1 : 0), c ? 1 : 0, 0.4); n.tones[i] = c ? (n.known[i] === 1 ? c : mix(c, PRINT, n.known[i])) : PRINT; });
+    tone(n, colours, n.t < 0, ease);
     n.t = t;
     return n;
   };
