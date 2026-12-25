@@ -137,6 +137,12 @@ export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | u
   return rows;
 }
 
+/** Opens a film that is not on this phone yet. */
+export async function openNew({ title, year, tmdbId = null }: Ref) {
+  let added: Film | undefined;
+  await edit((l) => { added = addFilm(l.films, { title, year, tmdbId }); });
+  go(filmPath(added!));
+}
 /** One film in a list: a touch opens it, and its bead is full once it has been seen. `here` is the film the page is about. */
 export function Made({ credit, known, poster, colour, note, here, children }: { credit: Ref; known?: Film; poster: string | null; colour: string | null; note?: string; here?: boolean; children?: ComponentChildren }) {
   const { library } = useStore(), seen = !!known && isWatched(library, known);
@@ -145,14 +151,9 @@ export function Made({ credit, known, poster, colour, note, here, children }: { 
     <span class="called-it"><span class="voice">{known?.title ?? credit.title}</span><span class="caption soft">{[credit.year, note].filter(Boolean).join(', ')}{seen && <span class="unseen">, seen</span>}</span></span>
     <span class={seen ? 'reach full' : 'reach'} aria-hidden="true" />
   </>;
-  const open = async () => {
-    let added: Film | undefined;
-    await edit((l) => { added = addFilm(l.films, { title: credit.title, year: credit.year, tmdbId: credit.tmdbId ?? null }); });
-    go(filmPath(added!));
-  };
   return (
     <li class={here ? 'this' : undefined} style={{ '--own': colour ?? PRINT } as CSSProperties}>
-      {here ? <div>{inside}</div> : known ? <a href={filmPath(known)}>{inside}</a> : <button onClick={open}>{inside}</button>}
+      {here ? <div>{inside}</div> : known ? <a href={filmPath(known)}>{inside}</a> : <button onClick={() => openNew(credit)}>{inside}</button>}
       {children}
     </li>
   );

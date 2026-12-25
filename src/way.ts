@@ -1,3 +1,5 @@
+import { chapterAt, partOf } from './lessons.ts';
+
 // The way back. It goes up one level, from a page to its film to the tab he came from, however he moved about in between.
 // The browser's own history is kept to those levels, so the phone's swipe back follows them too.
 
@@ -14,12 +16,19 @@ export function above(to: string): string[] {
   if (page === 'film') return !part ? [HOME] : /^line-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/reading`] : /^pair-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/lineage`] : /^write-/.test(part) ? [HOME, `film/${id}`, `film/${id}/${part.slice(6)}`] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
   // A chapter opened from a term on a film's page lies under that page: guide/<chapter>/<film>/<page>.
   if (page === 'guide' && part) { const film = `film/${to.split('/').slice(2).join('/')}`; return [...above(film), film]; }
-  return page === 'pictures' ? ['settings'] : page === 'guide' && id ? ['guide'] : [];
+  // A chapter lies under its part.
+  const over = page === 'guide' && partOf(id);
+  return page === 'pictures' ? ['settings'] : over ? ['guide', `guide/${over.id}`] : page === 'guide' && id ? ['guide'] : [];
 }
 const level = (to: string) => above(to).length;
 
+/** A chapter of the Guide that was not opened from a film. A film opened from it lies under it. */
+const isChapter = (to: string) => !!chapterAt(to);
+
 /** How to go somewhere: how many steps back first, and the path once there. Without a step back, `add` puts the page after this one. */
 export function plan(path: string[], to: string): { back: number; add: boolean; path: string[] } {
+  const chapter = to.startsWith('film/') ? path.findIndex((p, i) => isChapter(p) && (path[i + 1] ?? to).startsWith('film/')) : -1;
+  if (chapter >= 0) { const then = plan(path.slice(chapter + 1), to); return { ...then, path: [...path.slice(0, chapter + 1), ...then.path] }; }
   const at = path.findIndex((p) => level(p) >= level(to));
   return at < 0 ? { back: 0, add: true, path: [...path, to] } : { back: path.length - 1 - at, add: false, path: [...path.slice(0, at), to] };
 }
@@ -27,6 +36,7 @@ export function plan(path: string[], to: string): { back: number; add: boolean; 
 /** Where back leads from the page at the end of the path. */
 export function up(path: string[]): string {
   const [last, before] = [path.at(-1)!, path.at(-2)], over = above(last).at(-1) ?? HOME;
+  if (before !== undefined && isChapter(before) && over === HOME) return before;
   return before !== undefined && level(before) === level(over) && level(over) === 0 ? before : over;
 }
 

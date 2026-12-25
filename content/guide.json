@@ -7,11 +7,58 @@
       "year": 2020
     }
   ],
+  "parts": [
+    {
+      "id": "telling",
+      "name": "Telling",
+      "idea": "How a story is told.",
+      "chapters": [
+        "suspense"
+      ]
+    },
+    {
+      "id": "looking",
+      "name": "Looking",
+      "idea": "What is in the picture.",
+      "chapters": [
+        "focus",
+        "framing",
+        "close-up"
+      ]
+    },
+    {
+      "id": "joining",
+      "name": "Joining",
+      "idea": "One shot, one sound, and the next.",
+      "chapters": [
+        "cut",
+        "score"
+      ]
+    },
+    {
+      "id": "movements",
+      "name": "Movements",
+      "idea": "How films changed, and where.",
+      "chapters": [
+        "expressionism"
+      ]
+    },
+    {
+      "id": "meaning",
+      "name": "Meaning",
+      "idea": "What a film says, and how we know.",
+      "chapters": [
+        "interpretation"
+      ]
+    }
+  ],
   "chapters": [
     {
       "id": "suspense",
       "name": "Suspense",
       "ask": "What changes when you know about the bomb?",
+      "source": "film-art",
+      "at": "pages 88 to 91",
       "words": [
         "suspense",
         "surprise",
@@ -22,45 +69,47 @@
         "Plot",
         "Point-of-view shot"
       ],
-      "is": {
-        "text": "A film can let us know only what a character knows, or let us know more than they do. How it does that is part of its narration.",
-        "source": "film-art",
-        "at": "pages 90 to 91"
-      },
-      "does": {
-        "text": "Knowing only what a character knows makes us curious, and easy to surprise. Knowing more makes suspense, because we can see what is coming and they cannot. Alfred Hitchcock said that a bomb no one knew of gives fifteen seconds of surprise, and one we were shown gives fifteen minutes of suspense.",
-        "source": "film-art",
-        "at": "page 91"
-      }
-    },
-    {
-      "id": "close-up",
-      "name": "Close-up",
-      "ask": "What is this person feeling?",
-      "words": [
-        "face",
-        "close-up"
+      "is": [
+        "Every film has to decide how much to tell us, and when. We can know only what one person knows, or more than anyone in the story does. *Little Red Riding Hood* is a different story if we stay with the wolf.",
+        "In *The Big Sleep* we learn about the case as the detective does, and he is in every scene. *Lebanon* stays inside a tank, and shows us the war through its gunsight. Most films lie in between, and go from one person to another."
       ],
-      "terms": [
-        "Close-up",
-        "Constructive editing",
-        "Eyeline match"
-      ],
-      "is": {
-        "text": "A close-up shows just a head, hands, feet, or something small. It brings out the look on a face, or the detail of a gesture.",
-        "source": "film-art",
-        "at": "page 189"
+      "does": "Knowing as little as they do makes us curious, and easy to startle. Knowing more makes us afraid for them. Two people chat at a table, and a bomb goes off: Hitchcock called that fifteen seconds of surprise. If we have seen the bomb, and a clock, the same chat becomes fifteen minutes of suspense, because we long to warn them.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "Fifteen seconds of surprise",
+          "Fifteen minutes of suspense"
+        ]
       },
-      "does": {
-        "text": "What a face is cut together with changes what we see in it. Lev Kuleshov put the same calm shot of an actor beside a bowl of soup, and viewers reportedly said that he looked hungry. Beside a dead woman, they found him mournful. This is called the Kuleshov effect.",
-        "source": "film-art",
-        "at": "page 226"
-      }
+      "more": [
+        {
+          "name": "What to ask",
+          "text": [
+            "Who knows what, and when? Ask it of the people in the film, and of yourself. If you know more than they do, somebody decided that you should."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Big Sleep",
+          "year": 1946,
+          "tmdbId": 910,
+          "text": "Whether we ever know something before the detective does."
+        },
+        {
+          "title": "Lebanon",
+          "year": 2009,
+          "tmdbId": 32084,
+          "text": "How little of the war can be seen from inside the tank."
+        }
+      ]
     },
     {
       "id": "focus",
       "name": "Focus",
       "ask": "Where do you look first?",
+      "source": "film-art",
+      "at": "pages 172 to 174",
       "words": [
         "deep focus",
         "shallow focus",
@@ -72,21 +121,53 @@
         "Racking focus",
         "Depth of field"
       ],
-      "is": {
-        "text": "A lens keeps some distances sharp and lets others blur. The choice can be to focus on one plane only. In deep focus, what is near and what is far are both sharp.",
-        "source": "film-art",
-        "at": "pages 172 to 173"
+      "is": [
+        "A lens keeps some distances sharp and lets the rest blur. Often one person is kept sharp, and everything around them goes soft. The focus can also move during a shot, from what is near to what is far.",
+        "In deep focus, near and far are both sharp. It spread through Hollywood in the 1940s, partly because of *Citizen Kane*."
+      ],
+      "does": "We tend to look at what is sharpest, so a single sharp thing takes us straight to it. Deep focus makes several things as clear as each other, and then it is sound, light, and where people stand that guide our eyes.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "One of them is sharp",
+          "All of them are"
+        ]
       },
-      "does": {
-        "text": "We tend to look at what is sharpest, so a single sharp plane takes us straight to one thing. Deep focus makes several things as clear as each other, and then it is sound, light, and where people stand that guide our eyes.",
-        "source": "film-art",
-        "at": "pages 173 to 174"
-      }
+      "more": [
+        {
+          "name": "Room for surprises",
+          "text": [
+            "The director Benoît Jacquot admires films with a lot of light and a lot of depth. He says that they have little hiding places inside the picture, where a surprise can suddenly appear."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Citizen Kane",
+          "year": 1941,
+          "tmdbId": 15,
+          "text": "The signing of the contract. A head close to us, people further in, and the wall far behind them are all sharp."
+        },
+        {
+          "title": "Vagabond",
+          "year": 1985,
+          "tmdbId": 44018,
+          "text": "What is kept sharp, and what is left soft behind it."
+        },
+        {
+          "title": "The Untouchables",
+          "year": 1987,
+          "tmdbId": 117,
+          "text": "A talk close to us, while the place and the people far behind stay sharp too."
+        }
+      ]
     },
     {
       "id": "framing",
       "name": "Framing",
       "ask": "What changes when you move closer?",
+      "source": "film-art",
+      "at": "pages 186 to 190, 199, and 200",
       "words": [
         "framing",
         "frame",
@@ -99,46 +180,98 @@
         "Canted framing",
         "Tracking shot"
       ],
-      "is": {
-        "text": "Framing uses the edges of the picture to choose what we see. The angle, the height, and the distance of the camera are all part of it.",
-        "source": "film-art",
-        "at": "pages 187 to 189, and glossary, page G-2"
+      "is": [
+        "Framing uses the edges of the picture to choose what we see, and what we do not. The camera can look down at someone, up at them, or straight at them. It can be near or far, high or low, or tipped to one side."
+      ],
+      "does": "As the camera moves in, more is left out, and we feel that we are coming closer. But what is left out is still there for us. A look past the edge, or a shadow that falls into the picture, is enough to make us imagine the rest.",
+      "drawing": {
+        "by": "does"
       },
-      "does": {
-        "text": "As the camera moves in, more is left out, and we feel that we are coming closer. But no framing means the same thing every time. Someone seen from below does not always look powerful, and a slanted picture does not always say that something is wrong.",
-        "source": "film-art",
-        "at": "pages 190, 199, and 200"
-      }
+      "more": [
+        {
+          "name": "No fixed meanings",
+          "text": [
+            "Someone seen from below does not always look powerful, and a tipped picture does not always say that something is wrong. In *October* it gives more force to the pushing of a cannon. What a framing means depends on the film, and on the moment."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Late Autumn",
+          "year": 1960,
+          "tmdbId": 21967,
+          "text": "The camera is low, but it looks straight ahead. It brings the room into the picture, and gives it depth."
+        },
+        {
+          "title": "Fallen Angels",
+          "year": 1995,
+          "tmdbId": 11220,
+          "text": "How often the picture is tipped to one side."
+        },
+        {
+          "title": "Through the Olive Trees",
+          "year": 1994,
+          "tmdbId": 47104,
+          "text": "A film crew at work. For a while we only feel that they are there, behind the camera."
+        }
+      ]
     },
     {
-      "id": "score",
-      "name": "Score",
-      "ask": "How much does the music change?",
+      "id": "close-up",
+      "name": "Close-up",
+      "ask": "What is this person feeling?",
+      "source": "film-art",
+      "at": "pages 123, 134, 189, 190, and 226",
       "words": [
-        "music",
-        "score",
-        "silence"
+        "face",
+        "close-up"
       ],
       "terms": [
-        "Nondiegetic sound",
-        "Diegetic sound",
-        "Motif"
+        "Close-up",
+        "Constructive editing",
+        "Eyeline match"
       ],
-      "is": {
-        "text": "Music added to a film most often comes from outside the world of its story. We hear it, and we do not expect to see an orchestra. That is nondiegetic sound.",
-        "source": "film-art",
-        "at": "page 285"
+      "is": [
+        "A close-up shows just a head, hands, feet, or something small. It brings out the look on a face, or the detail of a gesture.",
+        "What counts is how large a thing is in the picture, not how near the camera stands. From the same place, a camera could film all of a person, or King Kong’s elbow."
+      ],
+      "does": "What a face is cut together with changes what we see in it. Lev Kuleshov put the same calm shot of an actor beside a bowl of soup, and viewers reportedly said that he looked hungry. Beside a dead woman, they found him mournful. This is called the Kuleshov effect.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "Hungry",
+          "Mournful"
+        ]
       },
-      "does": {
-        "text": "The same calm face can seem happy, excited, sad, or disturbed, depending on the music that goes with it.",
-        "source": "film-art",
-        "at": "page 277"
-      }
+      "more": [
+        {
+          "name": "What it asks of an actor",
+          "text": [
+            "Films today use many close-ups, and they make a face enormous. So an actor has to control every look, down to the smallest."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Passion of Joan of Arc",
+          "year": 1928,
+          "tmdbId": 780,
+          "text": "Faces without makeup, and how little has to change in them."
+        },
+        {
+          "title": "The Third Man",
+          "year": 1949,
+          "tmdbId": 1092,
+          "text": "How much of a person each shot shows. It goes from tiny figures to a single detail."
+        }
+      ]
     },
     {
       "id": "cut",
       "name": "Cut",
       "ask": "When would you cut?",
+      "source": "film-art",
+      "at": "pages 217, 218, 220, 224, 225, and 273",
       "words": [
         "cut",
         "editing",
@@ -150,16 +283,227 @@
         "Dialogue overlap",
         "Long take"
       ],
-      "is": {
-        "text": "A cut goes from one shot to another in an instant. It is the most common way to join two shots.",
-        "source": "film-art",
-        "at": "page 217"
+      "is": [
+        "A cut goes from one shot to another in an instant. It is the most common way to join two shots.",
+        "How long each shot lasts makes a rhythm. Shots of the same length make a steady beat, and shorter and shorter ones make it quicken. Before the birds attack in *The Birds*, four shots go like this:"
+      ],
+      "does": "Quick shots leave us little time to think, and they excite us. The moment of a cut matters too. Someone says “I love you”. The film can cut at once to the one who hears it, or stay a while with the one who said it. The editor Tom Rolf says that the choice changes who we feel for.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "41 seconds, 13, 2⅓, and 1½"
+        ]
       },
-      "does": {
-        "text": "Someone says “I love you”. The film can cut at once to the one who hears it, or stay a moment with the one who said it. The editor Tom Rolf says that the choice changes who we feel for. Cut before the words are over, and we are already waiting for the answer.",
-        "source": "film-art",
-        "at": "page 273"
+      "more": [
+        {
+          "name": "Why cut at all",
+          "text": [
+            "That scene in *The Birds* could have been a single shot, with the people near us and the window behind them. By cutting, Hitchcock decides when we look at Melanie, and when we see what she sees. Each cut to her makes her suddenly larger, like a small punch."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Birds",
+          "year": 1963,
+          "tmdbId": 571,
+          "text": "The talk by the restaurant window, and how soon the shots get shorter."
+        },
+        {
+          "title": "Seven Samurai",
+          "year": 1954,
+          "tmdbId": 346,
+          "text": "The alarm in the village. Six samurai run, one after another, in shots that look alike."
+        },
+        {
+          "title": "Mad Max 2",
+          "year": 1981,
+          "tmdbId": 8810,
+          "text": "A blow, and a few frames of pure white."
+        }
+      ]
+    },
+    {
+      "id": "score",
+      "name": "Score",
+      "ask": "How much does the music change?",
+      "source": "film-art",
+      "at": "pages 277, 278, and 285",
+      "words": [
+        "music",
+        "score",
+        "silence"
+      ],
+      "terms": [
+        "Nondiegetic sound",
+        "Diegetic sound",
+        "Motif"
+      ],
+      "is": [
+        "Music added to a film most often comes from outside the world of its story. We hear it, and we do not expect to see an orchestra. That is nondiegetic sound.",
+        "Some directors choose music that already exists. Others have it written, and then its rhythm, melody, volume, and instruments can each change what we feel."
+      ],
+      "does": "The same calm face can seem happy, excited, sad, or disturbed, depending on the music that goes with it. And once a tune belongs to someone, the tune is enough. In *Jaws*, two low notes tell us that the shark is on its way.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "Two low notes, coming closer"
+        ]
+      },
+      "more": [
+        {
+          "name": "Tunes that come back",
+          "text": [
+            "A tune can stand for a person, a place, or an idea. In *Breakfast at Tiffany’s*, “Moon River” hints at where Holly comes from. Each time it returns it is played in another way, to suit the scene."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Jaws",
+          "year": 1975,
+          "tmdbId": 578,
+          "text": "The two notes, and what they tell us about the shark."
+        },
+        {
+          "title": "Breakfast at Tiffany’s",
+          "year": 1961,
+          "tmdbId": 164,
+          "text": "The beginning. Holly looks into the windows of a jeweler in New York, and we hear a guitar and a harmonica."
+        },
+        {
+          "title": "Local Hero",
+          "year": 1983,
+          "tmdbId": 11235,
+          "text": "Two tunes, one for Texas and one for a village in Scotland."
+        }
+      ]
+    },
+    {
+      "id": "expressionism",
+      "name": "Expressionism",
+      "ask": "What if the world looked the way someone feels?",
+      "when": "Germany, 1919 to 1926",
+      "source": "film-art",
+      "at": "pages 139, 164, 343, and 465 to 468",
+      "words": [
+        "expressionism",
+        "expressionist"
+      ],
+      "is": [
+        "In 1919 two unknown writers, Carl Mayer and Hans Janowitz, wanted their story told in an unusual way. The three designers hired for the film suggested making it look like an Expressionist painting. One of them, Hermann Warm, said that the film image had to become graphic art. The film was *The Cabinet of Dr. Caligari*.",
+        "Everything in the picture is bent to show a feeling. Walls lean, and windows are crooked. Actors wear heavy makeup, and move in jerks or in slow curves. They belong to the same drawing as the walls. When Cesare falls down in a forest, his body leans like the trunks, and his arms reach like the branches."
+      ],
+      "does": "We no longer look at a street and ask where it is. We see it as someone in the story sees it, and feel what it is to live there. Later films stopped explaining it that way. The crooked world came to belong to fantasy and horror.",
+      "drawing": {
+        "by": "is"
+      },
+      "more": [
+        {
+          "name": "Why there, and then",
+          "text": [
+            "In 1916 Germany stopped nearly all foreign films at its border, and its own industry grew. There were a dozen small companies in 1911, and 131 in 1918. After the war they had to stand up to Hollywood. Most tried to copy it. A few made what Hollywood did not have.",
+            "*Caligari* cost little, and caused a sensation in Berlin, France, and the United States. It ended when the money did. *Faust* and *Metropolis* cost far too much, foreign films came back, and people left for Hollywood."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Cabinet of Dr. Caligari",
+          "year": 1920,
+          "tmdbId": 234,
+          "text": "The floor of the asylum. Its lines run out from where a man stands, and on up the walls."
+        },
+        {
+          "title": "Nosferatu",
+          "year": 1922,
+          "tmdbId": 653,
+          "text": "The coach. It was filmed so that it rushes, and seems not to belong to this world."
+        },
+        {
+          "title": "The Nibelungen: Siegfried",
+          "year": 1924,
+          "tmdbId": 31506,
+          "text": "Crowds and costumes that turn into patterns."
+        },
+        {
+          "title": "Metropolis",
+          "year": 1927,
+          "tmdbId": 19,
+          "text": "A garden with pillars like melting clay."
+        },
+        {
+          "title": "Beetlejuice",
+          "year": 1988,
+          "tmdbId": 4011,
+          "text": "The land of the dead, more than sixty years later. It still leans like Caligari’s corridor."
+        }
+      ],
+      "leads": true,
+      "after": {
+        "name": "Where it went",
+        "text": [
+          "It was over after about seven years. But some of its designers went to Hollywood, and it stayed in the sets and the light of horror and crime films there."
+        ]
       }
+    },
+    {
+      "id": "interpretation",
+      "name": "Interpretation",
+      "ask": "What is a film really saying?",
+      "source": "film-art",
+      "at": "pages 58 to 61",
+      "words": [
+        "read as",
+        "stands for",
+        "symbol"
+      ],
+      "terms": [
+        "Interpretation",
+        "Meaning"
+      ],
+      "is": [
+        "We keep asking what a film says beyond its story. Some of it is told to us outright. When we find something that is never said, we are interpreting.",
+        "There are four kinds of meaning, each further from the story than the one before. *The Wizard of Oz* has all of them."
+      ],
+      "does": "We can read a film in several ways at once, and that is part of why we enjoy it. Sometimes its makers lead us to a meaning. Sometimes we find one that they never had in mind.",
+      "drawing": {
+        "by": "more"
+      },
+      "ways": {
+        "film": {
+          "title": "The Wizard of Oz",
+          "year": 1939,
+          "tmdbId": 630
+        },
+        "each": [
+          {
+            "name": "Referential",
+            "text": "What it expects us to know. The film begins on a Kansas farm, in the hard times of the 1930s. If Dorothy lived in Beverly Hills, Oz would not look so different from home."
+          },
+          {
+            "name": "Explicit",
+            "text": "What it says openly: “There’s no place like home.” But we have also seen how dull home is, and how alluring Oz is. One line is not the meaning of a whole film."
+          },
+          {
+            "name": "Implicit",
+            "text": "What it suggests. A girl who must soon grow up longs to stay a child, and in the end accepts it. Someone else may say that it is about courage."
+          },
+          {
+            "name": "Symptomatic",
+            "text": "What its time took for granted. In those hard times, home and family could seem the last thing that was not measured in money. In another time or place, people may not see home that way."
+          }
+        ]
+      },
+      "more": [
+        {
+          "name": "Where to begin",
+          "text": [
+            "With something you can see or hear. A yellow road means nothing by itself. But Dorothy wants to go home, and it is her way there, so it comes to stand for that wish. It is made of yellow brick, so it also has some of the magic of Oz.",
+            "Then ask how your meaning fits the rest of the film. A film is more than a set of themes."
+          ]
+        }
+      ]
     }
   ],
   "terms": [
@@ -392,6 +736,12 @@
       "at": "glossary, page G-2"
     },
     {
+      "term": "Interpretation",
+      "text": "Working out what a film means when it does not say so.",
+      "source": "film-art",
+      "at": "glossary, page G-2"
+    },
+    {
       "term": "Iris",
       "text": "A round mask that closes to end a scene or to pick out a detail, or opens to begin a scene.",
       "source": "film-art",
@@ -436,6 +786,12 @@
     {
       "term": "Match on action",
       "text": "A cut between two views of the same movement, at the same moment in it, so that it seems to go on unbroken.",
+      "source": "film-art",
+      "at": "glossary, page G-3"
+    },
+    {
+      "term": "Meaning",
+      "text": "What a film refers to, says openly, suggests, or gives away about its time without wanting to. These are its referential, explicit, implicit, and symptomatic meanings.",
       "source": "film-art",
       "at": "glossary, page G-3"
     },

@@ -301,7 +301,9 @@ async function askPerson(id: number): Promise<boolean> {
 
 /** Looks up films that makers named in a pack, for their posters. Those that cannot be found keep their names alone. */
 export async function wantNamed(films: { title: string; year: number; tmdbId?: number }[]): Promise<void> {
-  await Promise.all(films.filter((film) => !state.named[namedAs(film)]).map(async (film) => {
+  const unknown = films.filter((film) => !state.named[namedAs(film)]);
+  if (!unknown.length) return;
+  await Promise.all(unknown.map(async (film) => {
     const found = await fetchMeta({ title: film.title, year: film.year, tmdbId: film.tmdbId ?? null }, true).catch(() => null);
     if (found) state.named = { ...state.named, [namedAs(film)]: { tmdbId: found.tmdbId, poster: found.poster, at: new Date().toISOString() } };
   }));

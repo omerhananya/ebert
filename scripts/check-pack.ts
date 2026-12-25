@@ -117,14 +117,16 @@ export function checkQuestions(bank: { id: string }[]): string[] {
 export function checkGuide(guide: Guide): string[] {
   if (!guideSchema(guide)) return schemaErrors(guideSchema);
   const problems: string[] = [], books = new Set(guide.sources.map((s) => s.id)), terms = new Set(guide.terms.map((t) => t.term));
-  const said = [...guide.terms.map((t) => [t.term, t] as const), ...guide.chapters.flatMap((c) => (['is', 'does', 'but'] as const).flatMap((part) => (c[part] ? [[`${c.id}, ${part}`, c[part]] as const] : [])))];
+  const said = [...guide.terms.map((t) => [t.term, t] as const), ...guide.chapters.map((c) => [c.id, { source: c.source, at: c.at, text: JSON.stringify(c) }] as const)];
   for (const [where, { source, at, text }] of said) {
     if (!books.has(source)) problems.push(`${where}: "${source}" is not one of the books`);
     if (/check/i.test(at)) problems.push(`${where}: not checked against the book yet`);
     if (VOICELESS.test(text)) problems.push(`${where}: says that the guide or the app says it`);
   }
   for (const s of guide.sources) if (NOBODY.test(s.person)) problems.push(`${s.id}: names no one`);
-  for (const c of guide.chapters) for (const t of c.terms) if (!terms.has(t)) problems.push(`${c.id}: "${t}" has no meaning in terms`);
-  for (const [what, all] of [['term', guide.terms.map((t) => t.term)], ['chapter', guide.chapters.map((c) => c.id)], ['book', guide.sources.map((s) => s.id)]] as const) for (const twice of repeated(all)) problems.push(`the ${what} "${twice}" is there twice`);
+  for (const c of guide.chapters) for (const t of c.terms ?? []) if (!terms.has(t)) problems.push(`${c.id}: "${t}" has no meaning in terms`);
+  for (const c of guide.chapters) if (guide.parts.filter((p) => p.chapters.includes(c.id)).length !== 1) problems.push(`${c.id}: has to be in one part`);
+  for (const p of guide.parts) for (const c of p.chapters) if (!guide.chapters.some((o) => o.id === c)) problems.push(`${p.id}: there is no chapter "${c}"`);
+  for (const [what, all] of [['term', guide.terms.map((t) => t.term)], ['page', [...guide.parts, ...guide.chapters].map((c) => c.id)], ['book', guide.sources.map((s) => s.id)]] as const) for (const twice of repeated(all)) problems.push(`the ${what} "${twice}" is there twice`);
   return problems;
 }

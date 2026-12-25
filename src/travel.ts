@@ -2,6 +2,7 @@
 // The page itself is moved, never pictures of it: Safari leaves parts of such pictures empty until they have landed, and no touch gets through them.
 import { keepFace } from './faces.ts';
 import { moving } from './picture.tsx';
+import { above } from './way.ts';
 
 const FLIGHT = { duration: 380, easing: 'cubic-bezier(.22, .8, .25, 1)' };
 const SOFTLY = { duration: 260, easing: 'ease-out', fill: 'backwards' } as const;
@@ -22,8 +23,8 @@ function shared(showing: string, other: string): { kind: 'poster' | 'name'; el: 
     if (!part === !otherPart) return;
     return as('name', find(part ? '[data-here]' : `[data-part="${CSS.escape(otherPart)}"]`));
   }
-  // A chapter's name in the Guide grows into its page. From one chapter to the next nothing is shared.
-  if (page === 'guide' && otherPage === 'guide') return !id === !otherId ? undefined : as('name', find(id ? '[data-here]' : `[data-part="${CSS.escape(otherId)}"]`));
+  // The name of a part or a chapter of the Guide grows into its page. From one chapter to the next nothing is shared.
+  if (page === 'guide' && otherPage === 'guide') return as('name', find(above(showing).at(-1) === other ? '[data-here]' : above(other).at(-1) === showing ? `[data-part="${CSS.escape(otherId)}"]` : ':not(*)'));
   if (page === 'film' && !part) return as('poster', document.querySelector('.top.on') ? find('.top.on .tile') : find('.over .poster'));
   if (otherPage === 'film' && !otherPart) return as('poster', find(page ? `[data-film="${CSS.escape(otherId)}"] .poster` : '.cover:last-child .poster'));
 }

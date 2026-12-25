@@ -16,6 +16,7 @@ import { Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.
 import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
+import { chapterAt } from './lessons.ts';
 import { wayUp } from './way.ts';
 
 /** The film's own page, in one of the two forms the research workflow can read. */
@@ -151,7 +152,7 @@ function Leave({ film }: { film: Film }) {
     for (const word of document.querySelectorAll('.part, .bands-of a > span, .lines a')) watcher.observe(word);
     return () => watcher.disconnect();
   });
-  return <Top back={{ films: 'Films', notebook: 'Notebook' }[wayUp()] ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
+  return <Top back={{ films: 'Films', notebook: 'Notebook', guide: 'Guide' }[wayUp()] ?? chapterAt(wayUp())?.name ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {
