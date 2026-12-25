@@ -164,10 +164,17 @@ canvas { display: block; width: 100%; height: 100%; }
 .whole > span { display: block; width: fit-content; }
 .person .idea { padding: 18px var(--space-4) 10px; font-size: min(1.75rem, 8vw); line-height: 1.1; }
 .made { margin: 0; padding: 0; list-style: none; }
-.made li > * { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 90px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+.made li > :first-child { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 90px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
 .made .poster { flex: none; width: 50px; border-radius: 3px; }
 .called-it { flex: 0 1 auto; max-width: 62%; min-width: 0; display: grid; gap: 4px; }
 .called-it .voice { font-size: 1.5625rem; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+.made li > div:first-child { cursor: default; }
+.kin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 6px; }
+.kin .big { font: 400 min(2.125rem, 9.4vw)/1.08 var(--font-voice); letter-spacing: -.025em; text-wrap: balance; }
+.kin .big .who { margin: 0; padding: 4px 0; }
+/* Who named a film stands under it, beside its poster. */
+.named { margin: -3px 0 14px 66px; }
+.named .by { display: inline; }
 /* A ribbon to a bead, full once the film has been seen. */
 .reach { position: relative; flex: 1 0 44px; height: 24px; margin-right: 2px; }
 .reach::before { content: ""; position: absolute; left: 0; right: 22px; top: 10.5px; height: 3px; background: linear-gradient(to right, transparent, var(--own) 45%); transition: background .4s; }
@@ -189,6 +196,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to top, var(--ground), transparent); }
 /* A solid picture needs a little ground of its own under the letters. */
 .view.solid { padding-bottom: 32px; }
+.view.deep { padding-bottom: 38px; }
 .pillar .idea { padding: 14px var(--space-4) 6px; font-size: min(2.125rem, 9.4vw); line-height: 1.1; text-wrap: balance; }
 @media (max-height: 700px) { .pillar .idea { font-size: min(1.625rem, 7vw); } }
 .late { display: grid; gap: 10px; padding-top: 16px; border-top: 2px solid var(--accent); }

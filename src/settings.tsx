@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { drawDebate, drawNotes, drawPerson, drawPillar, drawReading, drawTheme, drawWeave, GROUND, lengthsOf, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
 import { makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film } from './library.ts';
@@ -115,6 +115,10 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawDebate(g, scene, voicesIn(pack), t); }} />
         <div><h2 class="title">Debate</h2><p class="body">One wave for each answer people give to the questions they differ on.</p><p class="caption hot">The people quoted in the pack</p></div>
+      </section>
+      <section>
+        <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawLineage(g, [...scene.colours, ...scene.colours].map((c, i) => mix(c, GROUND, i < 3 ? 1 : 0.6)), 1, 39, 1, t); }} />
+        <div><h2 class="title">Lineage</h2><p class="body">One line for each film around this one, oldest from the left, in the colour of its poster. The line in front is this film. These are the films its makers named, the director’s own, and those on your phone by the same crew. A bead is full once you have seen the film.</p><p class="caption hot">Credits from TMDB, and what the makers said</p></div>
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawReading(g, piecesOf(pack, scene).map((p) => ({ minutes: p.leaves, colour: p.colour })), t); }} />

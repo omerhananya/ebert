@@ -8,9 +8,10 @@ import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Lineage } from './lineage.tsx';
 import { LastTime, NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
-import { Credits, creditsOf, PersonPage, workOf } from './person.tsx';
+import { Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -25,7 +26,7 @@ export function FilmPage({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
   const pack = packs.get(film.id);
   const look = useLook(film), who = readPersonPage(page);
-  return <div class="tinted" style={tint(look)}>{who ? <PersonPage key={page} film={film} {...who} /> : page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
+  return <div class="tinted" style={tint(look)}>{who ? <PersonPage key={page} film={film} {...who} /> : page === 'lineage' ? <Lineage film={film} pack={pack} /> : page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
 }
 
 function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }) {
@@ -53,7 +54,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
-  const notes = watched || wordsOf(library, film.id).length > 0;
+  const notes = watched || wordsOf(library, film.id).length > 0, kin = useHasLineage(film, pack);
   return (
     <>
       <Leave film={film} />
@@ -97,9 +98,10 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         </nav>
       )}
       <div class="under">
-        {(pack || notes) && (
+        {(pack || notes || kin) && (
           <nav class="lines" aria-label="More on this film">
             {pack && watched && <><a href={filmPath(film, 'debate')}><span data-part="debate">Debate</span></a><a href={filmPath(film, 'stories')}>Anecdotes</a></>}
+            {kin && <a href={filmPath(film, 'lineage')}><span data-part="lineage">Lineage</span></a>}
             {pack && <a href={filmPath(film, 'reading')}><span data-part="reading">Reading</span></a>}
             {notes && <a href={filmPath(film, 'notes')}><span data-part="notes">Notes</span></a>}
           </nav>

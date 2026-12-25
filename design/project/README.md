@@ -51,7 +51,7 @@ The same for every film, with or without a pack, before it and after.
 3. The main action. After the film, their own words from last time, under a written line. They come before anyone else's.
 4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
 5. The themes, each a band in its colour, where its ribbon ends.
-6. Debate, Anecdotes, Reading and Notes.
+6. Debate, Anecdotes, Lineage, Reading, and Notes.
 7. Tonight, Watchlist and Watched, each a bead on a ribbon.
 8. The same film on other sites, as three marks.
 
@@ -70,7 +70,7 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 - **It ends where the text does.** No empty space to scroll into. At the end is the way on to the next page.
 - **Nothing else moves the reader.** One way back at the top left, and beside each other's pages along the ribbon at the bottom.
 
-Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, a book, written lines. A new page never borrows one, except a person's, which takes its pillar's.
+Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, lines of films, a book, written lines. A new page never borrows one, except a person's, which takes its pillar's.
 
 Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
 
@@ -96,6 +96,15 @@ How they go together:
 - The same wear lies on both, at the same strength. That is what makes them one hand, whether the shape is new or known.
 - If a motif makes a page busy, it goes. Tonight has none but its posters.
 - Pages that belong together are joined by what they share: the same picture, the same colour, the same bead. Never by a line that runs or drips down the page from one thing to the next. A ribbon in a list is short and lies across its own row.
+
+## Lineage
+
+The films before and after a film. Chosen on 25 December 2026 from board 54.
+
+- **One line for each film,** in its poster's colour, oldest from the left. They come in from all over, pass the name together and leave as one. This film's line is the only one in front of the name. It crosses the foot of the L, where there is room, so every letter stays whole.
+- **The list is the one a person's page has:** a poster, a name, and a short ribbon to a bead that is full once the film has been seen. The board had one long ribbon down the page. That was turned down later for every page, so it is not here.
+- **The names lead on.** The director and the crew in the headings open their own pages.
+- **Lines come in once.** Until it is known how many films there are, none are drawn, so that no line has to jump aside.
 
 ## People
 
@@ -188,7 +197,6 @@ The app and this design system change together, in the same pull request.
 
 Each was chosen on 25 December 2026 from a board of "Ebert navigation" in Claude Design. When one is built, it moves to its own place above.
 
-- **Lineage, board 54:** the films before and after this one. One line for each film, in its poster's colour, with this film's line in front. The ribbon to a film's bead is full when it has been seen.
 - **A term, boards 62 and 75:** explained on a paper card. The cards behind it and the line under the word have the film's own colours.
 - **A double feature, board 64:** two posters that flow into each other, with when each starts and ends.
 

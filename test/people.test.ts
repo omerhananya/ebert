@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { around, calledOn, filmsOf, linked, makers, personPage, readPersonPage, twoLines, type Credit, type Person } from '../src/people.ts';
+import { around, calledOn, filmsOf, lineageOf, linked, makers, personPage, readPersonPage, twoLines, type Credit, type Person } from '../src/people.ts';
 
 const credit = (title: string, released: string, votes: number, works: Credit['works'] = ['camera']): Credit => ({ title, year: Number(released.slice(0, 4)) || null, tmdbId: votes, poster: null, works, released, votes });
 const person = (films: Credit[]): Person => ({ id: 2950, name: 'Robert Elswit', photo: null, films });
@@ -52,6 +52,37 @@ test('people: names in a line become links, longest first, and the words stay th
   assert.deepEqual(parts, ['Written by ', people[1], ', Bo, and ', people[0]]);
   assert.deepEqual(linked('Nobody here', people), ['Nobody here']);
   assert.deepEqual(makers({ ...meta, tmdbId: 1, poster: null, runtime: null, genres: [], ids: { 'Joel Coen': 1223 } }, 'directing'), [{ name: 'Joel Coen', id: 1223 }]);
+});
+
+const crew = (names: Record<string, [id: number, job: string]>) => ({ tmdbId: 7, poster: null, runtime: null, genres: [],
+  crew: Object.entries(names).map(([name, [, job]]) => ({ name, job })), ids: Object.fromEntries(Object.entries(names).map(([name, [id]]) => [name, id])) });
+const by = (id: number, name: string, films: Credit[]): Person => ({ id, name, photo: null, films });
+const one = (id: number, year: number, ...works: Credit['works']): Credit => ({ ...credit(`Film ${id}`, `${year}-05-01`, 100, works), tmdbId: id });
+const read = (kin: ReturnType<typeof lineageOf>) => kin.map((k) => [k.work, k.who.map((p) => p.name).join('+'), k.films.map((f) => f.credit.tmdbId)]);
+
+test('lineage: all of the director’s films, then only those on the phone by the crew, each named once', () => {
+  const meta = crew({ Ann: [1, 'Director'], Bo: [2, 'Director of Photography'], Cy: [3, 'Editor'], Di: [4, 'Sound Designer'] });
+  const people = {
+    1: by(1, 'Ann', [one(9, 2010, 'directing'), one(7, 2007, 'directing'), one(5, 2001, 'directing')]),
+    2: by(2, 'Bo', [one(7, 2007, 'camera'), one(5, 2001, 'camera'), one(20, 2003, 'camera'), one(21, 2004, 'camera')]),
+    3: by(3, 'Cy', [one(20, 2003, 'editing'), one(7, 2007, 'editing')]),
+    4: by(4, 'Di', [one(30, 2003, 'sound')]),
+  };
+  const mine = (f: Credit) => [7, 20, 30].includes(f.tmdbId), here = (f: Credit) => f.tmdbId === 7;
+  // Cy's film was already named with Bo, and Di is no composer.
+  assert.deepEqual(read(lineageOf(meta, people, '2026-12-25', mine, here)), [['directing', 'Ann', [5, 7, 9]], ['camera', 'Bo', [20]]]);
+  assert.deepEqual(read(lineageOf(meta, {}, '2026-12-25', mine, here)), []);
+  assert.deepEqual(lineageOf(undefined, people, '2026-12-25', mine, here), []);
+});
+
+test('lineage: a first film with nothing around it has none', () => {
+  assert.deepEqual(lineageOf(crew({ Ann: [1, 'Director'] }), { 1: by(1, 'Ann', [one(7, 2007, 'directing')]) }, '2026-12-25', () => true, (f) => f.tmdbId === 7), []);
+});
+
+test('lineage: two directors share one list, which says when only one of them made a film', () => {
+  const meta = crew({ Ann: [1, 'Director'], Bo: [2, 'Director'] });
+  const [kin] = lineageOf(meta, { 1: by(1, 'Ann', [one(5, 2001, 'directing'), one(7, 2007, 'directing'), one(9, 2020, 'directing')]), 2: by(2, 'Bo', [one(5, 2001, 'directing'), one(7, 2007, 'directing')]) }, '2026-12-25', () => false, (f) => f.tmdbId === 7);
+  assert.deepEqual(kin.films.map((f) => [f.credit.tmdbId, f.by]), [[5, undefined], [7, undefined], [9, ['Ann']]]);
 });
 
 test('people: a name takes two lines at most, as even as they can be', () => {
