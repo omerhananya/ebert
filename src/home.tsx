@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { BEGINS, drawCurtain, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, type Look } from './art.ts';
 import { lookUp } from './find.ts';
 import { addFilm, findFilm, LEADS, plain, sortWatched, sortWatchlist, WATCHED_SORTS, WATCHLIST_SORTS, type Film } from './library.ts';
-import { leadOn, type Step } from './order.ts';
+import { leadOn, sharedNotes } from './order.ts';
 import { day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
 import { allOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
@@ -199,17 +199,17 @@ function Curtain({ films, up }: { films: string[][]; up: boolean }) {
 }
 
 /** The order before anyone sorts. It is settled when the page is opened at its top, and again only when the list changes, so films never move under a finger. */
-let settled: { films: string; known: string; steps: Step[] } | undefined;
-function useLeads(films: Film[], on: boolean): Step[] {
+let settled: { films: string; known: string; order: Film[] } | undefined;
+function useLeads(films: Film[], on: boolean): Film[] {
   const { packs } = useStore(), fresh = useRef(true);
   return useMemo(() => {
     if (!on) return [];
     const same = films.map((f) => f.id).join('\n'), known = () => films.map((f) => (state.meta[f.id] ? 1 : 0) + (state.looks[f.id] ? 1 : 0)).join('');
     const opened = fresh.current && !left;
     fresh.current = false;
-    if (!settled || settled.films !== same || (opened && settled.known !== known())) settled = { films: same, known: known(), steps: leadOn(films, state.meta, (f) => state.looks[f.id]?.colours, (f) => packs.has(f.id)) };
+    if (!settled || settled.films !== same || (opened && settled.known !== known())) settled = { films: same, known: known(), order: leadOn(films, state.meta, (f) => state.looks[f.id]?.colours, (f) => packs.has(f.id)) };
     const now = new Map(films.map((f) => [f.id, f]));
-    return settled.steps.map((step) => ({ ...step, film: now.get(step.film.id)! }));
+    return settled.order.map((f) => now.get(f.id)!);
   }, [films, on, packs]);
 }
 let left = 0; // how far down the page was when it was left
@@ -227,13 +227,15 @@ export function Library() {
   useEffect(() => { void wantAll([...sortWatchlist(library, packs, LEADS), ...library.films]); }, [library]);
 
   const watched = list === 'Watched', sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS, sort = sorts.find((s) => s === sorted[list]) ?? sorts[0], leads = !watched && sort === LEADS;
-  const films = useMemo(() => (watched ? [] : sortWatchlist(library, packs, sort)), [library, packs, sort, watched]), steps = useLeads(films, leads);
+  const films = useMemo(() => (watched ? [] : sortWatchlist(library, packs, sort)), [library, packs, sort, watched]), led = useLeads(films, leads);
   const bandOf = (film: Film, notes: (string | number | null | undefined | false)[]): Band =>
     ({ key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note: notes.filter(Boolean).join(', ') });
   const shown = useMemo(() => {
-    if (watched) return sortWatched(library, sort).map(({ film, date, rating }) => bandOf(film, [date ? day(date) : film.year, rating !== null && `${rating}/5`]));
-    return (leads ? steps : films.map((film) => ({ film, link: null }))).map(({ film, link }) => bandOf(film, [film.year, packs.has(film.id) && 'pack ready', link]));
-  }, [library, packs, meta, looks, sort, watched, films, steps]);
+    // Who two neighbours share is said in every order, and as soon as it is known.
+    const seen = watched ? sortWatched(library, sort) : [], listed = watched ? seen.map((s) => s.film) : leads ? led : films, notes = sharedNotes(listed, meta);
+    if (watched) return seen.map(({ film, date, rating }, i) => bandOf(film, [date ? day(date) : film.year, rating !== null && `${rating}/5`, notes[i]]));
+    return listed.map((film, i) => bandOf(film, [film.year, packs.has(film.id) && 'pack ready', notes[i]]));
+  }, [library, packs, meta, looks, sort, watched, films, led]);
 
   const searching = finding && !!plain(query);
   const { hits, people } = useMemo(() => (searching ? lookUp(library.films, meta, query) : { hits: [], people: [] }), [library, meta, query, searching]);

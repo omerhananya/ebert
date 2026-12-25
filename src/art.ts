@@ -216,6 +216,40 @@ export function drawJoin(g: Pen, W: number, H: number, t: number, at: number, co
   g.restore();
 }
 
+/** Where the fade of a large poster stands above its end, in pixels: through which heights a pale one sinks, the dark over that, and a dark poster's own. */
+const SINKS = {
+  film: { pale: [0, 78, 143, 230], over: [0, 70], dark: [0, 130] },
+  tonight: { pale: [50, 110, 170, 275], over: [58, 170], dark: [60, 260] },
+};
+export type SinkOn = keyof typeof SINKS;
+/**
+ * The lower part of a large poster, sinking into the page, which it has reached at `end`. Above the fade nothing is drawn. The picture is drawn along with
+ * its fade, because a phone can drop a colour blend between two parts of a page while they move, and a pale poster then shows a hard edge.
+ * False when the picture could not be drawn yet.
+ */
+export function drawSink(g: Pen, W: number, H: number, image: CanvasImageSource & { width: number; height: number }, on: SinkOn, end: number, fade: string | null): boolean {
+  const { pale, over, dark } = SINKS[on], small = on === 'film' ? 1 : Math.min(1, (end * 0.7) / pale[3]), top = end - (fade ? pale[3] : dark[1]) * small;
+  const [w, h] = 'naturalWidth' in image ? [image.naturalWidth, image.naturalHeight] as number[] : [image.width, image.height], k = Math.max(W / w, H / h);
+  const sink = (from: number, stops: [number, string][]) => {
+    const down = g.createLinearGradient(0, end, 0, end - from * small);
+    for (const [at, colour] of stops) down.addColorStop(at / from, colour);
+    g.fillStyle = down; g.fillRect(0, top, W, H - top);
+  };
+  g.save();
+  g.beginPath(); g.rect(0, top, W, H - top); g.clip();
+  g.drawImage(image, (W - w * k) / 2, (H - h * k) / 2, w * k, h * k);
+  const { a, d, e, f } = g.getTransform();
+  const drawn = g.getImageData(Math.round((W / 2) * a + e), Math.round(Math.min(H - 2, Math.max(1, end - 4)) * d + f), 1, 1).data[3] > 0;
+  if (fade) {
+    // Through a colour that is already in it; see fadeOf. Straight to black, a pale poster would turn a dirty grey.
+    if (drawn) { g.globalCompositeOperation = 'multiply'; sink(pale[3], [[pale[0], GROUND], [pale[1], mix(fade, GROUND, 0.45)], [pale[2], fade], [pale[3], '#ffffff']]); g.globalCompositeOperation = 'source-over'; }
+    sink(over[1], [[over[0], GROUND], [over[1], GROUND + '00']]);
+  } else sink(dark[1], [[dark[0], GROUND], [dark[1], GROUND + '00']]);
+  g.fillStyle = GROUND; g.fillRect(0, end, W, H);
+  g.restore();
+  return drawn;
+}
+
 /** The curtain over the Films page, 390 by 318 at its own size. Each fold takes a colour of its own, and `lift` from 0 to 1 draws it up. */
 export function drawCurtain(g: Pen, W: number, H: number, t: number, folds: string[], lift: number) {
   const k = W / 390, wide = folds.map((_, i) => 1 + 0.42 * sin(i * 2.4) + 0.2 * sin(i * 5.1)), sum = wide.reduce((a, b) => a + b, 0);

@@ -39,7 +39,7 @@ export function lookUp(films: Film[], meta: Record<string, Meta | undefined>, qu
     if (score === 9) continue;
     const best = (list: typeof made) => list.filter((p) => p.score === score).map((p) => p.name);
     const [by, by2] = [best(made), best(played)];
-    found.push({ film, score, who: [...by, ...by2], why: title === score ? null : by.length ? `Directed by ${listed(by)}` : `With ${listed(by2)}` });
+    found.push({ film, score, who: [...by, ...by2], why: title === score ? null : by.length ? `Directed by ${listed(by)}` : `Starring ${listed(by2)}` });
   }
   const best = Math.min(...found.map((f) => f.score)), hits = found.filter((f) => f.score === best);
   const often = new Map<string, number>();

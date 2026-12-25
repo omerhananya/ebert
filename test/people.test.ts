@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { allOf, around, calledOn, filmsOf, lineageOf, linked, makers, personPage, readPersonPage, rolesOf, twoLines, type Credit, type Person } from '../src/people.ts';
+import { allOf, around, calledOn, filmsOf, lineageOf, linked, makers, personPage, readPersonPage, rolesOf, twoLines, type Credit, type Person, mainWork, writesToo } from '../src/people.ts';
 
 const credit = (title: string, released: string, votes: number, works: Credit['works'] = ['camera']): Credit => ({ title, year: Number(released.slice(0, 4)) || null, tmdbId: votes, poster: null, works, released, votes });
 const person = (films: Credit[]): Person => ({ id: 2950, name: 'Robert Elswit', photo: null, films });
@@ -100,4 +100,15 @@ test('people: a page has every kind of work, and none crowds out another', () =>
   assert.equal(films.some((f) => f.title === 'Small'), true); // the acting has 24 films with more ratings
   assert.deepEqual(rolesOf(films), ['Actor', 'Director']);
   assert.deepEqual(rolesOf([...films, credit('Kept from before', '2016-01-01', 9000)]), []);
+});
+
+test('people: someone has one picture, that of the work they are known for', () => {
+  const both = ['directing', 'story'] as Credit['works'];
+  const films = [credit('A', '1997-01-01', 10, both), credit('B', '1999-01-01', 10, both), credit('C', '2002-01-01', 10, ['directing'])];
+  assert.equal(mainWork({ known: 'story', films }), 'story');
+  assert.equal(mainWork({ known: 'acting', films }), 'directing', 'no film of theirs is for that work');
+  assert.equal(mainWork({ known: null, films: films.slice(0, 2) }), 'directing', 'as often one as the other');
+  assert.equal(mainWork({ films: [] }), null);
+  assert.ok(writesToo(films));
+  assert.ok(!writesToo(films.slice(1).concat(credit('D', '2007-01-01', 10, ['directing']))));
 });

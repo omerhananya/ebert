@@ -160,12 +160,12 @@ test('worker: a failure at TMDB is not kept, and the key stays out of the log', 
 
 test('worker: finds someone and their films, asks TMDB once, and never shows the key', async () => {
   const film = (id: number, title: string, more: object) => ({ id, title, release_date: '1995-12-15', poster_path: null, vote_count: 7, ...more });
-  const { call, asked } = setup(() => Response.json({ id: 638, name: 'Michael Mann', profile_path: '/face.jpg', biography: 'Long', movie_credits: {
+  const { call, asked } = setup(() => Response.json({ id: 638, name: 'Michael Mann', profile_path: '/face.jpg', known_for_department: 'Directing', biography: 'Long', movie_credits: {
     crew: [film(949, 'Heat', { job: 'Director' }), film(949, 'Heat', { job: 'Screenplay' }), film(1, 'Other', { job: 'Driver' })],
     cast: [film(2, 'A Documentary', { character: 'Self' }), film(3, 'A Part', { character: 'Guard' })],
   } }));
   const text = await (await call('/people?id=638')).text();
-  assert.deepEqual(JSON.parse(text).person, { id: 638, name: 'Michael Mann', photo: '/face.jpg', films: [
+  assert.deepEqual(JSON.parse(text).person, { id: 638, name: 'Michael Mann', photo: '/face.jpg', known: 'directing', films: [
     { title: 'Heat', year: 1995, tmdbId: 949, poster: null, works: ['directing', 'story'], called: ['Director', 'Writer'], released: '1995-12-15', votes: 7 },
     { title: 'A Part', year: 1995, tmdbId: 3, poster: null, works: ['acting'], called: ['Actor'], released: '1995-12-15', votes: 7 },
   ] });

@@ -3,13 +3,16 @@ import type { Film } from './library.ts';
 import type { Meta } from './tmdb.ts';
 
 const WORK: [says: string, ...jobs: string[]][] = [
-  ['also directed by', 'Director'], ['also written by', 'Screenplay', 'Writer'], ['also shot by', 'Director of Photography'],
-  ['music also by', 'Original Music Composer'], ['also designed by', 'Production Design', 'Production Designer'], ['also edited by', 'Editor'],
+  ['directed by', 'Director'], ['written by', 'Screenplay', 'Writer'], ['shot by', 'Director of Photography'],
+  ['music by', 'Original Music Composer'], ['designed by', 'Production Design', 'Production Designer'], ['edited by', 'Editor'],
 ];
+const everyone = (m: Meta) => [...new Set([...m.cast ?? [], ...m.billed ?? []])];
 interface Link { name: string; says: string; weight: number }
 /** Everyone two films share who did the same work on both. */
 function shared(a: Meta, b: Meta): Link[] {
-  const cast = (a.cast ?? []).filter((name) => b.cast?.includes(name)).map((name) => ({ name, says: `also with ${name}`, weight: 1 }));
+  const [top, others] = [a, b].map((m) => m.cast ?? []), theirs = new Set(everyone(b));
+  // Someone among the three billed first in both counts for more than a small part.
+  const cast = everyone(a).filter((name) => theirs.has(name)).map((name) => ({ name, says: `starring ${name}`, weight: top.includes(name) && others.includes(name) ? 1 : 0.6 }));
   return [...cast, ...WORK.flatMap(([says, ...jobs]) => {
     const names = new Set(a.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name));
     return [...new Set(b.crew.filter((c) => jobs.includes(c.job) && names.has(c.name)).map((c) => c.name))].map((name) => ({ name, says: `${says} ${name}`, weight: 0.9 }));
@@ -23,18 +26,37 @@ function seen(hex: string): number[] {
   return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
 }
 
-export interface Step { film: Film; /** Who led here, in words, or null when nobody did. */ link: string | null }
+// The same few words down a whole list would be tiresome, so they take turns. Someone named again right after has words of their own.
+const TURNS = [(says: string) => `also ${says}`, (says: string) => `${says} too`, (says: string) => says];
+const AGAIN = [(says: string) => `${says} again`, (says: string) => `${says} once more`];
+
+/**
+ * For each film in a list, who it shares with the one before it, in words, or null when nobody is known to. Whoever was named last gives way to
+ * someone else both films share, but when there is no one else they are named again.
+ */
+export function sharedNotes(films: Film[], meta: Record<string, Meta | undefined>): (string | null)[] {
+  let last = '', turn = 0, times = 0;
+  return films.map((film, i) => {
+    const [a, b] = [i ? meta[films[i - 1].id] : undefined, meta[film.id]], links = a && b ? shared(a, b).sort((x, y) => Number(x.name === last) - Number(y.name === last) || y.weight - x.weight) : [];
+    if (!links.length) { last = ''; return null; }
+    const [{ name, says }] = links;
+    times = name === last ? times + 1 : 0;
+    last = name;
+    return times ? AGAIN[(times - 1) % AGAIN.length](says) : TURNS[turn++ % TURNS.length](says);
+  });
+}
+
 /**
  * Starts at the first film with a pack, or else at the first. Films whose details are not known yet follow at the end, as they came.
  * `films` come newest first. The same films with the same details always give the same order.
  */
-export function leadOn(films: Film[], meta: Record<string, Meta | undefined>, colours: (film: Film) => string[] | undefined, packed: (film: Film) => boolean): Step[] {
+export function leadOn(films: Film[], meta: Record<string, Meta | undefined>, colours: (film: Film) => string[] | undefined, packed: (film: Film) => boolean): Film[] {
   const known = films.filter((f) => meta[f.id]), start = known.find(packed) ?? known[0];
-  if (!start) return films.map((film) => ({ film, link: null }));
+  if (!start) return films;
   const N = known.length, tones = known.map((f) => colours(f)?.map(seen));
   // Only films that name someone in common are compared.
   const works = new Map<string, number[]>();
-  known.forEach((f, i) => { for (const name of new Set([...meta[f.id]!.cast ?? [], ...meta[f.id]!.crew.map((c) => c.name)])) works.set(name, [...works.get(name) ?? [], i]); });
+  known.forEach((f, i) => { for (const name of new Set([...everyone(meta[f.id]!), ...meta[f.id]!.crew.map((c) => c.name)])) works.set(name, [...works.get(name) ?? [], i]); });
   const links = known.map(() => new Map<number, Link[]>());
   for (const at of works.values()) for (const a of at) for (const b of at) if (a !== b && !links[a].has(b)) links[a].set(b, shared(meta[known[a].id]!, meta[known[b].id]!));
   const partners = links.map((row) => [...row].flatMap(([i, l]) => (l.length ? [i] : [])).sort((a, b) => a - b));
@@ -44,7 +66,7 @@ export function leadOn(films: Film[], meta: Record<string, Meta | undefined>, co
     return [0.6, 0.25, 0.15].reduce((sum, w, i) => { const [x, y] = [p[i] ?? p[0], q[i] ?? q[0]]; return sum + w * Math.hypot((x[0] - y[0]) * 0.6, x[1] - y[1], x[2] - y[2]); }, 0);
   }));
   const nearest = apart.map((row, a) => row.map((_, b) => b).filter((b) => b !== a).sort((x, y) => row[x] - row[y] || x - y));
-  const used = new Map<string, number>(), gone = new Uint8Array(N), path: { at: number; link?: Link }[] = [];
+  const used = new Map<string, number>(), gone = new Uint8Array(N), path: number[] = [];
 
   /** The best film to go on to, looking a few films ahead so that none is left stranded. Whoever led here last does not lead on. */
   const next = (from: number, last: string | undefined, deep: number): { value: number; to: number; link?: Link } | null => {
@@ -57,7 +79,7 @@ export function leadOn(films: Film[], meta: Record<string, Meta | undefined>, co
       const link = [...links[from].get(to) ?? []].filter((l) => l.name !== last).sort((x, y) => (used.get(x.name) ?? 0) - (used.get(y.name) ?? 0) || y.weight - x.weight)[0];
       let value = -apart[from][to] * 0.8;
       // A film with few other ways to it goes first.
-      if (link) value += 1 + 0.6 / (1 + partners[to].filter((b) => !gone[b] && b !== to).length) - (used.get(link.name) ?? 0) * 0.12;
+      if (link) value += link.weight + 0.6 / (1 + partners[to].filter((b) => !gone[b] && b !== to).length) - (used.get(link.name) ?? 0) * 0.12;
       if (deep) { gone[to] = 1; value += 0.7 * (next(to, link?.name, deep - 1)?.value ?? 0); gone[to] = 0; }
       if (!best || value > best.value) best = { value, to, link };
     }
@@ -65,10 +87,10 @@ export function leadOn(films: Film[], meta: Record<string, Meta | undefined>, co
   };
   for (let step: { at: number; link?: Link } | null = { at: known.indexOf(start) }; step;) {
     gone[step.at] = 1;
-    path.push(step);
+    path.push(step.at);
     if (step.link) used.set(step.link.name, (used.get(step.link.name) ?? 0) + 1);
     const on = next(step.at, step.link?.name, N > 80 ? 1 : 2);
     step = on && { at: on.to, link: on.link };
   }
-  return [...path.map(({ at, link }) => ({ film: known[at], link: link?.says ?? null })), ...films.filter((f) => !meta[f.id]).map((film) => ({ film, link: null }))];
+  return [...path.map((at) => known[at]), ...films.filter((f) => !meta[f.id])];
 }

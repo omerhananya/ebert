@@ -297,7 +297,7 @@ test('a kept line comes back on films that share a person in the same work, or e
   const meta = { [a]: of([['P', 'Director'], ['Q', 'Director of Photography']], ['R']), [b]: of([['Q', 'Director of Photography'], ['P', 'Screenplay']], ['R']), [c]: of([['R', 'Director']]), [d]: of([], ['R']) };
   const themed = (...names: string[]) => ({ themes: names.map((name) => ({ name })) }) as never, packs = new Map([[a, themed('Faith', 'Family')], [c, themed('family')]]);
   assert.deepEqual(lib.returning(library, b, meta, packs).map((r) => [r.film.id, r.why, r.lines.map((w) => w.text)]), [[a, 'also shot by Q', ['second', 'first']]]);
-  assert.equal(lib.returning(library, d, meta, packs)[0].why, 'also with R');
+  assert.equal(lib.returning(library, d, meta, packs)[0].why, 'also starring R');
   assert.equal(lib.returning(library, c, meta, packs)[0].why, 'also about family');
   assert.deepEqual(lib.returning(library, c, meta, new Map()), []);
   assert.deepEqual(lib.returning(library, a, meta, packs), []);

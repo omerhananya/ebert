@@ -1,6 +1,6 @@
 // Asks TMDB with the owner's key, which never leaves the Worker.
 import { plain, type FilmRef } from '../src/library.ts';
-import { JOBS, type Credit, type Person, type Work } from '../src/people.ts';
+import { DEPARTMENTS, JOBS, type Credit, type Person, type Work } from '../src/people.ts';
 import type { Found, Meta, Someone } from '../src/tmdb.ts';
 
 type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null; vote_count?: number };
@@ -92,5 +92,5 @@ export async function person(id: number, key: string, get: typeof fetch): Promis
   };
   for (const c of found.movie_credits?.crew ?? []) if (Object.hasOwn(JOBS, c.job)) add(c, JOBS[c.job].work, JOBS[c.job].called);
   for (const c of found.movie_credits?.cast ?? []) if (!NOT_ACTED.test(c.character ?? '')) add(c, 'acting', 'Actor');
-  return { id, name: found.name, photo: found.profile_path ?? null, films: [...films.values()] };
+  return { id, name: found.name, photo: found.profile_path ?? null, known: Object.hasOwn(DEPARTMENTS, found.known_for_department) ? DEPARTMENTS[found.known_for_department] : null, films: [...films.values()] };
 }

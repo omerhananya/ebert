@@ -4,7 +4,7 @@
 <main class="library"><header class="stays"><canvas class="curtain" id="curtain"></canvas><h1>Films</h1><div class="two"><button aria-pressed="true">Watchlist</button><button aria-pressed="false">Watched</button><button class="find">Find</button></div></header>
 <div class="bands" id="bands" style="height:600px"></div></main>
 <script>
-const E = Ebert, films = [['A film with a pack', '2007, pack ready', 46, 330, ['#b9793a', '#e2b04c', '#7c3b22']], ['The next one', '2015, also with someone in both', 36, 270, ['#5f93a8', '#d9c58a', '#8a4a3a']]];
+const E = Ebert, films = [['A film with a pack', '2007, pack ready', 46, 330, ['#b9793a', '#e2b04c', '#7c3b22']], ['The next one', '2015, also starring someone in both', 36, 270, ['#5f93a8', '#d9c58a', '#8a4a3a']]];
 E.play(document.getElementById('curtain'), (g, w, h, t) => E.drawCurtain(g, w, h, t, E.foldsOf(films.map((f) => f[4])), 0));
 let down = 0;
 for (const [name, note, size, tall, colours] of films) {

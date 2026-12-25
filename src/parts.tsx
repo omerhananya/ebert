@@ -1,6 +1,7 @@
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { drawSink, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { faceOf, keepFace } from './faces.ts';
 import type { Film } from './library.ts';
 import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
 import { isRead, readAt, state, useStore, wantLook, wantLooks, wantMeta } from './store.ts';
@@ -72,9 +73,38 @@ export function useScene(film: Film, pack?: Pack): Scene {
 /** Posters whose small copy has been on screen. On a film's page they are shown at once, and nothing is waited for. */
 const small = new Set<string>();
 
-export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 780; onSeen?: () => void }) {
+/** The fade over a large poster, drawn into a copy of the poster's lower part. It lies on the poster and goes wherever that goes. */
+function Sink({ path, fade, loads }: { path: string; fade: string | null; loads: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header');
+    let again = 0, tries = 0;
+    const draw = () => {
+      const W = c.clientWidth, H = c.clientHeight, image = faceOf(path), scale = Math.min(2, devicePixelRatio);
+      if (!W || !H || !image) return;
+      const end = cover ? cover.clientHeight : header && over ? header.offsetTop - over.offsetTop : H;
+      c.width = Math.round(W * scale); c.height = Math.round(H * scale);
+      const g = c.getContext('2d')!;
+      g.scale(scale, scale);
+      // A phone can say a picture is there and still draw nothing.
+      cancelAnimationFrame(again);
+      if (!drawSink(g, W, H, image, cover ? 'tonight' : 'film', end, fade) && tries++ < 60) again = requestAnimationFrame(draw);
+    };
+    draw();
+    const sized = new ResizeObserver(draw);
+    sized.observe(c);
+    if (cover ?? header) sized.observe((cover ?? header)!);
+    return () => { sized.disconnect(); cancelAnimationFrame(again); };
+  }, [path, fade, loads]);
+  return <canvas class="sink-of" ref={canvas} aria-hidden="true" />;
+}
+
+/** `fade` is given for a large poster that sinks into its page: the colour it sinks through, or null when it is dark. */
+export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 342 | 780; onSeen?: () => void; fade?: string | null }) {
   const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
+  const [loads, setLoads] = useState(0);
+  const loaded = (e: Event) => { if (fade === undefined) return; keepFace(e.currentTarget as HTMLImageElement); setLoads((n) => n + 1); };
   const [failed, setFailed] = useState(0); // the last size that would not load
   const known = meta[film.id];
   const path = known?.poster;
@@ -93,9 +123,10 @@ export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 
   return (
     <div class="poster" ref={box}>
       {/* The small copy is often there already, and stands in until the large one is. */}
-      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" decoding="sync" onLoad={() => { small.add(path); onSeen?.(); }} />}
+      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" decoding="sync" onLoad={(e) => { loaded(e); small.add(path); onSeen?.(); }} />}
+      {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} />}
       {path && use
-        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onLoad={() => { if (use === 342) small.add(path); onSeen?.(); }} onError={() => setFailed(use)} />
+        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onLoad={(e) => { loaded(e); if (use === 342) small.add(path); onSeen?.(); }} onError={() => setFailed(use)} />
         : <span class="voice" aria-hidden="true">{film.title}</span>}
     </div>
   );
@@ -117,7 +148,7 @@ export function Backdrop({ film }: { film: Film }) {
   const [seen, setSeen] = useState(() => !!poster && small.has(poster)), [late, setLate] = useState(seen);
   // Its colours can fail to be read, and then it is shown without them.
   useEffect(() => { const wait = setTimeout(() => setLate(true), 2500); return () => clearTimeout(wait); }, [poster]);
-  return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
+  return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} fade={looks[film.id]?.fade ?? null} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
 }
 
 /** Nothing is ever shown without who said it and where. */

@@ -364,7 +364,7 @@ export const lastTime = (words: Words[]): Words | undefined => words.find((w) =>
 const ROLES: [says: string, who: (meta: Meta) => string[]][] = [
   ...([['by', 'Director'], ['written by', 'Screenplay', 'Writer'], ['shot by', 'Director of Photography'], ['with music by', 'Original Music Composer'], ['designed by', 'Production Design', 'Production Designer']])
     .map(([says, ...jobs]): [string, (meta: Meta) => string[]] => [says, (meta) => meta.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name)]),
-  ['with', (meta) => meta.cast ?? []],
+  ['starring', (meta) => meta.cast ?? []],
 ];
 /** What two films share, in words: someone who did the same work on both, or else a theme of the same name. */
 export function sharedBy(a: string, b: string, meta: Record<string, Meta>, packs: Map<string, Pack>): string | null {

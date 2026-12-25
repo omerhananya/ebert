@@ -46,7 +46,7 @@ function Sheet({ film, from }: { film: Film; from: [left: number, right: number]
     });
     box.current!.animate(steps, { duration: RISE });
   }, []);
-  return <div class={look.fade ? 'cover pale' : 'cover'} ref={box} style={tint(look)}><Poster film={film} size={780} /></div>;
+  return <div class="cover" ref={box} style={tint(look)}><Poster film={film} size={780} fade={look.fade ?? null} /></div>;
 }
 
 /** One place on the shelf. It never moves or changes: the film that is shown only stands taller. */
