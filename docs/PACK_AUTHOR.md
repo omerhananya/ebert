@@ -20,6 +20,7 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 - Do not go beyond the passage. No added reason, consequence, emphasis or summary of a mood. If someone says a scene is long, do not write that it is slow.
 - Name the people who made the film in the text. Never name a critic or a scholar there: write "one critic", "another" or "a scholar", and the credit underneath names them, in the same order. An opinion must still read as someone's opinion, never as a fact.
 - Never open a note or a theme link with "One critic" or the like. Open with the idea, and vary how it is attributed: "says one critic" later in the sentence, a question someone asks, or "may" and "could be read as" where that is how they put it.
+- Never guess a real person's pronouns from their name or a photograph. Use "he" or "she" only if a source you read uses it for them. Otherwise write "they" or repeat the name.
 - Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand".
 - Do not say that two people agree if they only touch the same subject. Say what each one said, apart.
 - A statement about the film itself, such as a year or a place, also needs a source that says it.

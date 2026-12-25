@@ -15,7 +15,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Tonight and Films
 
-- **Tonight:** seven films at most: the film he chose, then the suggestions below, then the top of the watchlist. They all stand on the shelf, and one of them is shown large. A film taken off tonight goes last until the app is reopened.
+- **Tonight:** seven films at most: the film chosen for it, then the suggestions below, then the top of the watchlist. They all stand on the shelf, and one of them is shown large. A film taken off tonight goes last until the app is reopened.
 - **The shelf:** it never moves. The film that is shown stays in its place and stands a little taller. A finger can slide along it. A swipe on the large poster goes to the next film on the shelf or the one before, and a tap opens the film's page.
 - **Quick touches on the shelf:** the film touched stands up at once. The large poster takes 0.76 seconds to arrive and changes at most once every 0.6 seconds. Of the touches in between, only the last one counts.
 - **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the one shown, unless another was chosen for tonight since.
@@ -55,7 +55,7 @@ Up to three films from the watchlist, picked in this order:
 - **Debate:** opens after the film. The line under the name is the question being answered, and the next question pushes it out. Each answer lies on a wave of its own, in the order the pack gives them.
 - **Reading:** the line under the name says which kinds there are. Each piece names its kind in the colour of its leaves in the book.
 - **Marking a reading:** the bead beside a piece is empty at first. One touch half fills it, for later, the next fills it, for read, and a third empties it. A mark belongs to the piece's link, so it holds wherever that piece is listed. The marks are never added up.
-- **A line to keep:** offered once a piece is marked as read. It is saved with the piece's title, author, outlet and link, and without the quotation marks around it. It is shown under its piece, in Notes and in the Notebook, never as his own words from last time, and it is not part of the Notes picture.
+- **A line to keep:** offered once a piece is marked as read. It is saved with the piece's title, author, outlet and link, and without the quotation marks around it. It is shown under its piece, in Notes and in the Notebook, never as the reader's own words from last time, and it is not part of the Notes picture.
 - **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes. A long story is set smaller, so every card has one height and the page does not scroll.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.

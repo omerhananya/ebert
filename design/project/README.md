@@ -33,7 +33,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - A theme's page is the one page with a ground of its own: a deep shade of that theme's colour.
 - The card being read in Anecdotes is `print` on `paper`, for every film. The cards behind it take the film's colours.
 - On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
-- What he writes, he writes in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
+- What someone writes, they write in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
 - `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme.
 
 ## Type
@@ -48,7 +48,7 @@ The same for every film, with or without a pack, before it and after.
 
 1. The poster, running up behind the clock and fading into the page.
 2. The film's name, then one line: who, when and how long. Never two lines.
-3. The main action. After the film, his own words from last time, under a written line. They come before anyone else's.
+3. The main action. After the film, their own words from last time, under a written line. They come before anyone else's.
 4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
 5. The themes, each a band in its colour, where its ribbon ends.
 6. Debate, Anecdotes, Reading and Notes.
@@ -79,7 +79,7 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - A picture fades out at its lower edge. It should never look cut.
 - Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. Controls are clean: the bar at the bottom, buttons and the way back.
 - A ribbon ends at something: a name, a bead or the next page. One that has nowhere to go fades out, and never stops short.
-- A bead shows a state he can change by touching it: empty, half full or full. Where it has more than two, a word beside it says which.
+- A bead shows a state that can be changed by touching it: empty, half full or full. Where it has more than two, a word beside it says which.
 
 ## Posters
 
@@ -109,13 +109,13 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - Words slide under the top bar at a clean edge. They are never faded or fogged. On a film's page the ribbons run on over that edge, behind the way back, to the top of the screen.
 - On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen.
 
-## His own words
+## Their own words
 
 - They are as large as anyone's, in the same face, and dated. On the film's page they come first.
 - Their picture is made of written lines: one slab for each word, as long as the word is. Bare ruled lines mean nothing has been written yet. The lines never spell anything out.
 - Each film has its page of Notes, and the Notebook has them all, film by film, with the newest first.
-- A line he kept from something he read is someone else's. It stands in quotation marks with its writer, and is never shown as his own.
-- They stay on the phone, unless he saves the Notebook as text himself. A review goes to Letterboxd only when he copies it and pastes it there himself.
+- A line kept from something they read is someone else's. It stands in quotation marks with its writer, and is never shown as their own.
+- They stay on the phone, unless they save the Notebook as text themselves. A review goes to Letterboxd only when they copy it and paste it there themselves.
 - Never count them, rate them or ask for more.
 
 ## Behaves like an app
