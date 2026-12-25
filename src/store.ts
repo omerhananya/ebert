@@ -4,7 +4,7 @@ import { API } from './feed.ts';
 import { emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';
-import { readLook } from './look.ts';
+import { choosePoster, readLook } from './look.ts';
 import { fetchMeta, isStale, type Meta } from './tmdb.ts';
 
 interface PackFile { slug: string; hash: string; pack: Pack }
@@ -163,8 +163,11 @@ async function work() {
   working++;
   for (let film = queue.shift(); film; film = queue.shift()) {
     try {
-      const meta = await fetchMeta(film, state.packs.has(film.id));
-      if (!meta) continue;
+      const found = await fetchMeta(film, state.packs.has(film.id));
+      if (!found) continue;
+      const { others = [], ...meta } = found;
+      // The poster is settled before it is shown, so it never changes in front of him. If it cannot be read now, that is tried again another day.
+      if (meta.poster) await choosePoster(meta.poster, others).then((poster) => { meta.poster = poster; }, () => { meta.shape = undefined; });
       state.meta = { ...state.meta, [film.id]: { ...meta, at: new Date().toISOString() } };
       changed();
       await keep({ meta: state.meta });

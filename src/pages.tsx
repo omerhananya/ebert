@@ -77,83 +77,57 @@ function Said({ pack, note }: { pack: Pack; note: PackNote }) {
   );
 }
 
-const FULL = 382, NAME = 408, BAR = 62; // the least a picture has to fill, where the name starts, and the bar over them with the way back
-const PINNED = 68; // where the page's name comes to rest, just under that bar
-// Per pillar: how wide the picture is on a 390-pixel screen, how far it is pulled up at first, and once it is small.
-const PLACE: Record<Pillar, [width: number, full: number, small: number]> = {
-  story: [390, 0, -90], acting: [390, -112, -190], staging: [436, -268, -318], camera: [416, -138, -245], sound: [390, 0, -92],
-};
+const FULL = 382, NAME = 408; // the least a picture has to fill, and where the name starts under the clock. app.css has the same.
+/** Per pillar: how wide the picture is on a 390-pixel screen, and how far it is pulled up. */
+const PLACE: Record<Pillar, [width: number, up: number]> = { story: [390, 0], acting: [390, -112], staging: [436, -268], camera: [416, -138], sound: [390, 0] };
 const SOLID: Pillar[] = ['staging', 'camera'];
 type Draw = Parameters<typeof Picture>[0]['draw'];
 const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet' };
 
 /**
- * A pillar's or a theme's page: its picture, and its name as wide as the screen. The picture shrinks into a banner as the page is read,
- * and grows back at the top. A picture made of lines runs on down through the name, and its `near` side is drawn again in front of it.
- * A `solid` picture sinks into the ground where the name starts. The name slides into it, and it darkens there.
+ * A pillar's or a theme's page: its picture, its name as wide as the screen, and what it says in one line. They move up with the page like
+ * everything else on it, until the name is under the way back. There they stay, and the rest is read below them. The page itself does this,
+ * so scrolling never moves a line. A picture made of lines runs down through the name, and what is `near` is drawn again in front of it.
+ * A `solid` picture sinks into the ground where the name starts.
  */
-function Unfolding({ name, place: [wide, full, tucked], draw, near, solid = false, children }: { name: string; place: [number, number, number]; draw: Draw; near: Draw; solid?: boolean; children: ComponentChildren }) {
-  const banner = useRef<HTMLDivElement>(null), sheet = useRef<HTMLDivElement>(null), fade = useRef<HTMLDivElement>(null), soft = useRef<HTMLDivElement>(null), room = useRef<HTMLDivElement>(null);
-  const title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null), front = useRef<HTMLDivElement>(null), frontSheet = useRef<HTMLDivElement>(null);
+function Unfolding({ name, idea, place: [wide, up], draw, near, solid = false, children }: { name: string; idea?: string; place: [number, number]; draw: Draw; near: Draw; solid?: boolean; children: ComponentChildren }) {
+  const view = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null);
   const [place, setPlace] = useState<CSSProperties>({});
   useOpenTop();
 
   useLayoutEffect(() => {
     const fit = () => {
-      const h = letters.current;
-      if (!h) return;
-      h.style.fontSize = '100px';
-      h.style.fontSize = `${Math.min(150, (100 * (h.parentElement!.clientWidth - 40)) / h.offsetWidth)}px`;
+      const h = letters.current, box = view.current;
+      if (!h || !box) return;
+      // Twice, because the letters change a little in shape as they grow.
+      for (let size = 100, n = 0; n < 2; n++) {
+        h.style.fontSize = `${size}px`;
+        size = Math.min(150, (size * (h.parentElement!.clientWidth - 40)) / h.offsetWidth);
+        h.style.fontSize = `${size}px`;
+      }
+      const width = box.clientWidth, inset = title.current!.offsetTop - NAME, scale = Math.max(width / 390, (FULL + inset) / FULL), sheet = wide * scale;
+      setPlace({ width: `${sheet}px`, height: `${(sheet * (solid ? SHEET.height : LONG)) / SHEET.width}px`, left: `${(width - sheet) / 2}px`, top: `${up * scale}px` });
     };
     fit();
     void document.fonts.ready.then(fit);
-  }, [name]);
-
-  useLayoutEffect(() => {
-    const box = banner.current!;
-    let next = 0, fit = () => {};
-    const measure = () => {
-      const width = box.clientWidth, inset = room.current!.offsetTop - NAME, tall = title.current!.offsetHeight;
-      const high = NAME + (solid ? 14 : tall + 10), scale = Math.max(width / 390, (FULL + inset) / FULL);
-      const sheetWidth = wide * scale;
-      setPlace({ width: `${sheetWidth}px`, height: `${(sheetWidth * (solid ? SHEET.height : LONG)) / SHEET.width}px`, left: `${(width - sheetWidth) / 2}px` });
-      box.style.height = front.current!.style.height = soft.current!.style.top = `${inset + high}px`;
-      // Once small, the part that shows is centred under the bar.
-      const least = PINNED + tall + 6;
-      room.current!.style.height = `${tall}px`;
-      const middle = (least + BAR) / 2, end = inset + middle - (middle - tucked) * scale;
-      fit = () => {
-        next = 0;
-        const gone = Math.max(0, scrollY), left = Math.max(least, high - gone), part = (high - left) / (high - least);
-        box.style.clipPath = `inset(0 0 ${high - left}px 0)`;
-        const slide = `translate3d(0, ${full * scale + (end - full * scale) * part}px, 0)`;
-        sheet.current!.style.transform = frontSheet.current!.style.transform = slide;
-        sheet.current!.style.opacity = String(solid ? 1 - 0.6 * part : 1);
-        title.current!.style.transform = `translate3d(0, ${Math.max(inset + PINNED, room.current!.offsetTop - gone)}px, 0)`;
-        front.current!.style.setProperty('--end', `${inset + left}px`);
-        fade.current!.style.transform = soft.current!.style.transform = `translate3d(0, ${left - high}px, 0)`;
-      };
-      fit();
-    };
-    const scroll = () => { next ||= requestAnimationFrame(() => fit()); };
-    const sized = new ResizeObserver(measure);
-    sized.observe(title.current!); // as wide as the page
-    addEventListener('scroll', scroll, { passive: true });
-    return () => { sized.disconnect(); removeEventListener('scroll', scroll); cancelAnimationFrame(next); };
+    addEventListener('resize', fit);
+    return () => removeEventListener('resize', fit);
   }, [name]);
 
   const whole = (paint: Draw): Draw => (g, w, h, t) => { g.scale(w / SHEET.width, w / SHEET.width); paint(g, w, h, t); };
   return (
-    <>
-      <div class="banner" ref={banner}>
-        <div class="sheet" ref={sheet} style={place}><Picture draw={whole(draw)} /></div>
-        <div class={solid ? 'fade deep' : 'fade'} ref={fade} />
+    <article class="pillar">
+      <div class="banner">
+        <div class="view" ref={view}>
+          <div class="sheet" style={place}><Picture draw={whole(draw)} /></div>
+          <div class={solid ? 'fade deep' : 'fade'} />
+          <h1 class="woven" ref={title}><span ref={letters} data-here>{name}</span></h1>
+          {!solid && <div class="front"><div class="sheet" style={place}><Picture draw={whole(near)} /></div></div>}
+        </div>
+        {idea && <h2 class="idea">{idea}</h2>}
       </div>
-      <div class="under-banner" ref={soft} />
-      <h1 class="woven" ref={title}><span ref={letters} data-here>{name}</span></h1>
-      <div class="front" ref={front}><div class="sheet" ref={frontSheet} style={place}><Picture draw={whole(near)} /></div></div>
-      <article class="pillar"><div ref={room} />{children}</article>
-    </>
+      {children}
+    </article>
   );
 }
 
@@ -162,8 +136,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
   const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
   return (
     <>
-      <Unfolding name={pillarName(pillar)} place={PLACE[pillar]} solid={SOLID.includes(pillar)} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
-        <h2 class="idea">{title}</h2>
+      <Unfolding name={pillarName(pillar)} idea={title} place={PLACE[pillar]} solid={SOLID.includes(pillar)} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
         {sound.length > 0 && <p class="caption hot">{new Intl.ListFormat('en-GB').format(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
         {notes.map((n, i) => <Said key={i} pack={pack} note={n} />)}
         {after && (watched
@@ -184,7 +157,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
   const twist = twistOf(film.title, theme.name, index);
   return (
     <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
-      <Unfolding name={theme.name} place={[390, -104, -120]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
+      <Unfolding name={theme.name} place={[390, -104]} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
         <div class="links">
           {links.map((l) => watched || l.spoiler !== 'full'
             ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading">{l.text}</p><By pack={pack} item={l} /></div>

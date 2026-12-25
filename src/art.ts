@@ -194,6 +194,23 @@ function grain(g: Pen, W: number, H: number, t: number) {
   g.restore();
 }
 
+let specks: HTMLCanvasElement | undefined;
+/** The wear on a printed line. It lies still on the picture, so nothing flickers. */
+function wear(g: Pen) {
+  if (!specks) {
+    specks = document.createElement('canvas');
+    specks.width = specks.height = 256;
+    const pen = specks.getContext('2d')!, image = pen.createImageData(256, 256), roll = dice(7);
+    for (let i = 3; i < image.data.length; i += 4) image.data[i] = roll() < 0.36 ? roll() * 120 : 0;
+    pen.putImageData(image, 0, 0);
+    for (let k = 0; k < 90; k++) { pen.fillStyle = `rgba(13, 9, 10, ${0.2 + roll() * 0.4})`; pen.fillRect(roll() * 256, roll() * 256, 1 + roll() * 9, 1); }
+  }
+  g.save();
+  g.globalCompositeOperation = 'source-atop';
+  for (let x = 0; x < SHEET.width; x += 80) for (let y = 0; y < LONG; y += 80) g.drawImage(specks, x, y, 80, 80);
+  g.restore();
+}
+
 /** Continues a path along one layer of hills: steps for flowing films, peaks for sharp ones, waves for bouncy ones. */
 function ridge(g: Pen, s: Scene, row: number[], x0: number, width: number, y: (v: number) => number) {
   row.forEach((v, i) => {
@@ -232,40 +249,54 @@ export const SHEET = { width: 240, height: 380 };
 /** Lines run on below the sheet, down through the page's name. */
 export const LONG = 500;
 
-/** One line that winds through depth, from -1 at the back to 1 at the front. The part in front passes over the part behind, and over the
-    name when `near`, with a gap of the ground beside it as in the weave. It sinks away softly where it turns back. */
-function cord(g: Pen, points: number[][], width: number, colour: string, back: number, near: boolean) {
-  const run = (front: boolean, gap: number) => {
-    for (let i = 1; i < points.length; i++) {
-      const [x, y, depth] = points[i - 1], [x2, y2] = points[i];
-      if (depth > 0 !== front) continue;
-      const long = Math.hypot(x2 - x, y2 - y) || 1, over = 0.4 / long;
-      g.beginPath(); g.moveTo(x - (x2 - x) * over, y - (y2 - y) * over); g.lineTo(x2 + (x2 - x) * over, y2 + (y2 - y) * over);
-      g.globalAlpha = gap ? min(1, max(0, depth - 0.12) * 4) : near ? min(1, depth * 5) : 1;
-      if (gap && !near) g.globalCompositeOperation = 'destination-out';
-      g.strokeStyle = gap ? GROUND : mix(colour, GROUND, back + (1 - back) * min(1, max(0, 0.5 + depth))); g.lineWidth = width * (1 + 0.22 * depth) + gap; g.stroke();
-      g.globalCompositeOperation = 'source-over';
-    }
-  };
-  if (!near) run(false, 0);
-  run(true, 4); run(true, 0);
-  g.globalAlpha = 1;
+/** A heavy line. Each point is x, y and how near it is, from -1 to 1. `front` lines pass in front of the page's name, the others behind it. */
+interface Cord { points: number[][]; width: number; front: boolean; colour: (i: number) => string }
+
+/** One pass along a line, piece by piece: it swells and brightens as it turns towards us, and thins and darkens as it turns away. */
+function run(g: Pen, { points, width, front, colour }: Cord, half: -1 | 0 | 1, gap: 'none' | 'cut' | 'ground') {
+  const [low, high] = front ? [0.5, 1] : [0.26, 0.66];
+  g.lineCap = gap === 'none' ? 'round' : 'butt';
+  if (gap === 'cut') g.globalCompositeOperation = 'destination-out';
+  for (let i = 1; i < points.length; i++) {
+    const [x, y, depth] = points[i - 1], [x2, y2] = points[i];
+    if (half && depth > 0 !== half > 0) continue;
+    // Where a line changes halves the gap beside it fades away, or it would cut into itself.
+    g.globalAlpha = gap !== 'none' && half ? min(1, max(0, depth - 0.15) * 3) : 1;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2);
+    g.strokeStyle = gap === 'none' ? mix(colour(i), GROUND, low + (high - low) * min(1, max(0, 0.5 + depth * 0.62))) : GROUND;
+    g.lineWidth = width * (1 + 0.24 * depth) + (gap === 'none' ? 0 : 4); g.stroke();
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+
+/** `near` draws the lines in front of the name, whole. Otherwise every line is drawn, and where they `wind` each passes over the others and then under. */
+function cords(g: Pen, lines: Cord[], near: boolean, wind: boolean) {
+  if (near) { for (const line of lines) if (line.front) { run(g, line, 0, 'ground'); run(g, line, 0, 'none'); } return; }
+  if (wind) {
+    for (const line of lines) run(g, line, -1, 'none');
+    for (const line of lines) { run(g, line, 1, 'cut'); run(g, line, 1, 'none'); }
+    return;
+  }
+  for (const line of lines) if (!line.front) run(g, line, 0, 'none');
+  for (const line of lines) if (line.front) { run(g, line, 0, 'cut'); run(g, line, 0, 'none'); }
 }
 
 const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => void> = {
   story(g, s, t, near) {
-    const [sharp, flow, bounce] = s.line, folds = s.runtime / 10, last = 640, points: number[][] = [];
-    for (let i = 0; i <= last; i++) {
-      const u = i / last, a = u * folds * Math.PI + 0.4 + t * 0.06, reach = 101 + 9 * sin(u * 5 + s.runtime);
-      points.push([120 + (flow + bounce) * sin(a) * reach + sharp * zig(a) * reach + sin(t * 0.5 + u * 6) * 4, u * (LONG + 60) - 30 + (flow * 7 + bounce * 26) * cos(a), cos(a)]);
-    }
-    const k = floor((t * 34) % (last + 170)), from = max(0, min(last, k - 170)), to = min(last, k);
-    if (from) cord(g, points.slice(0, from + 1), 6.4, s.dim, 0.4, near);
-    if (to < last) cord(g, points.slice(to), 6.4, s.dim, 0.4, near);
-    if (to > from) cord(g, points.slice(from, to + 1), 7.6, s.colours[0], 0.5, near);
+    const [sharp, flow, bounce] = s.line, folds = s.runtime / 10, last = 640, lit = ((t * 34) % (last + 170)) - 170;
+    // Two lines, each the other's mirror: one behind the name, and one in front with a lit stretch running down it.
+    cords(g, [false, true].map((front) => {
+      const points: number[][] = [], side = front ? 1 : -1;
+      for (let i = 0; i <= last; i++) {
+        const u = i / last, a = u * folds * Math.PI + 0.4 + t * 0.06, reach = side * (101 + 9 * sin(u * 5 + s.runtime)), depth = side * cos(a);
+        points.push([120 + (flow + bounce) * sin(a) * reach + sharp * zig(a) * reach + sin(t * 0.5 + u * 6) * 4, u * (LONG + 60) - 30 + (flow * 7 + bounce * 26) * depth, depth]);
+      }
+      const bright = (i: number) => min(1, max(0, (i - lit) / 35)) * min(1, max(0, (lit + 170 - i) / 35));
+      return { points, width: 6.8, front, colour: (i) => (front && bright(i) ? mix(s.colours[0], s.dim, bright(i)) : s.dim) };
+    }), near, true);
   },
   acting(g, s, t, near) {
-    const [sharp, flow, bounce] = s.line;
+    const [sharp, flow, bounce] = s.line, heavy: Cord[] = [];
     for (let k = 0; k < 29; k++) {
       const bold = k % 4 === 0;
       if (near && !bold) continue;
@@ -273,14 +304,15 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
       for (let i = 0; i <= 240; i++) {
         const a = (i / 240) * TAU, turn = t * 0.35 + k * 0.12;
         const q = r * (1 + flow * (0.14 * sin(a * 2 + turn) + 0.08 * sin(a * 3 - turn * 1.3)) + sharp * 0.3 * zig(a * 7 + sin(turn) * 0.6) + bounce * 0.24 * (sin(a * 2.5 + turn * 0.5) ** 2 - 0.4));
-        points.push([120 + cos(a) * q * 0.95, 190 + sin(a) * q * 1.2, (k % 8 ? -1 : 1) * cos(a + 0.25 * sin(t * 0.2 + k))]); // each passes in front on the other side from the last
+        points.push([120 + cos(a) * q * 0.95, 190 + sin(a) * q * 1.2, (k % 8 ? -1 : 1) * cos(a + 0.25 * sin(t * 0.2 + k))]); // each is bright on the other side from the last
       }
-      if (bold) { cord(g, points, k ? 4 : 3, s.colours[0], 0.5, near); continue; }
+      if (bold) { heavy.push({ points, width: k ? 4.2 : 3, front: k % 8 === 0, colour: () => s.colours[0] }); continue; } // every other one in front
       g.beginPath();
       for (const [x, y] of points) g.lineTo(x, y);
       g.closePath();
       g.strokeStyle = mix(s.colours[1], GROUND, 0.62); g.lineWidth = 1.2; g.stroke();
     }
+    cords(g, heavy, near, false); // rings never cross
   },
   staging(g, s, t, near) {
     if (near) return; // its hills are solid, and would hide the name
@@ -312,9 +344,9 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
     }
   },
   sound(g, s, t, near) {
-    const [sharp, flow, bounce] = s.line, count = 44, told = s.sound.size > 0;
+    const [sharp, flow, bounce] = s.line, count = 44, told = s.sound.size > 0, heavy: Cord[] = [];
     const level = s.sound.has('build') ? 0.45 + 0.55 * (0.5 - 0.5 * cos((t * TAU) / 16)) : 0.85 + 0.15 * sin(t * 0.5);
-    for (let i = 0; i < count; i++) {
+    for (let i = -4; i < count; i++) { // from above the top of the screen
       const bold = i % 7 === 5;
       if (near && !bold) continue;
       const on = bold || s.music === null || (i * 7) % 30 < 30 * s.music, a = i * 0.45 + t * 0.9, points: number[][] = [];
@@ -326,15 +358,16 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
           if (s.sound.has('quiet')) d *= 0.45;
           if (s.sound.has('buzz')) d += sin(p * 110 + i * 2.1 + t * 3) * 2.2 * (0.6 + 0.4 * sin(p * 7 - t * 0.4 + i * 0.3));
         } else if (on) d = flow * sin(p * 13 + a) * 8 + sharp * zig(p * 22 + a) * 7 - bounce * sin(p * 11 + a * 0.6) ** 2 * 9;
-        // The bold ones swing right over the name and under it, in front on the way down and behind on the way up.
+        // The bold ones swing wide enough to cross the name and each other.
         const turn = p * 15 + t * 0.45 + i;
-        points.push([x, 30 + i * 11 + d * sin(p * Math.PI) * level * (bold ? 0.5 : 1) + (bold ? sin(turn) * 37 : 0), cos(turn)]);
+        points.push([x, 30 + i * 11 + d * sin(p * Math.PI) * level * (bold ? 0.5 : 1) + (bold ? sin(turn) * 45 : 0), cos(turn)]);
       }
-      if (bold) { cord(g, points, 4.2, s.colours[0], 0.5, near); continue; }
+      if (bold) { heavy.push({ points, width: 4.2, front: i % 14 === 5, colour: () => s.colours[0] }); continue; }
       g.beginPath();
       for (const [x, y] of points) g.lineTo(x, y);
       g.strokeStyle = on ? mix(s.colours[0], GROUND, 0.55) : mix(s.dim, GROUND, 0.4); g.lineWidth = on ? 1.4 : 1; g.stroke();
     }
+    cords(g, heavy, near, true);
   },
 };
 
@@ -343,7 +376,7 @@ export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number, near = f
   g.lineJoin = s.line[0] > 0.5 ? 'miter' : 'round';
   g.lineCap = s.line[0] > 0.5 ? 'butt' : 'round';
   DRAWINGS[pillar](g, s, t, near);
-  if (!near) grain(g, SHEET.width, LONG, t);
+  if (pillar === 'staging' || pillar === 'camera') { if (!near) grain(g, SHEET.width, LONG, t); } else wear(g);
 }
 
 export type Bead = 'none' | 'open' | 'waiting';

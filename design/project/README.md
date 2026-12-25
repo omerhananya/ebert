@@ -31,7 +31,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 
 - Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
 - A pillar's picture runs behind the top bar, with a shade that keeps the text readable, and fades out at its lower edge. It should never look cut.
-- On a pillar page the picture shrinks to a banner as you read and grows back at the top. The title joins it once the large one has gone.
+- On a pillar page the picture, the name and the line under it scroll up with the page and stop at the top. Scrolling never moves the lines of a picture. A page ends where its text does.
 
 ## Motion
 

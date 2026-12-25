@@ -151,23 +151,25 @@ canvas { display: block; width: 100%; height: 100%; }
 .cells { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-4); }
 .cells a { display: flex; align-items: center; min-height: 60px; border-top: 1px solid var(--line); }
 
-/* A pillar or a theme. The picture shrinks as the page scrolls, and the name slides into it; see Unfolding. */
-.banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); background: var(--ground); overflow: hidden; pointer-events: none; will-change: clip-path; }
-.sheet { position: absolute; top: 0; will-change: transform, opacity; }
+/* A pillar or a theme. The picture, the name and the line under it scroll with the page until the name is just under the way back, and stay there; see Unfolding. */
+.pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 0 var(--space-4); }
+.banner { position: sticky; z-index: 1; top: -340px; margin: 0 calc(-1 * var(--space-4)); background: var(--ground); pointer-events: none; }
+/* Text fades out as it slides under it, instead of being cut. */
+.banner::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); }
+.view { position: relative; padding: calc(var(--top) + 408px) 0 10px; overflow: hidden; }
+.sheet { position: absolute; }
 .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to top, var(--ground), transparent); }
-.fade.deep { height: 130px; background: linear-gradient(to top, var(--ground) 12%, transparent); }
-/* Text fades out as it slides under the picture, instead of being cut. */
-.under-banner { position: fixed; z-index: 1; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); pointer-events: none; will-change: transform; }
-.pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: calc(100dvh + 180px); align-content: start; padding: calc(var(--top) + 408px) var(--space-4) 0; }
+.fade.deep { bottom: auto; top: calc(var(--top) + 292px); height: 130px; background: linear-gradient(to top, var(--ground) 12%, transparent); box-shadow: 0 200px 0 200px var(--ground); clip-path: inset(0 0 -400px); }
+.banner .idea { padding: 14px var(--space-4) 6px; font-size: min(2.125rem, 9.4vw); line-height: 1.1; text-wrap: balance; }
+@media (max-height: 700px) { .banner .idea { font-size: min(1.625rem, 7vw); } }
 .late { display: grid; gap: 10px; padding-top: 16px; border-top: 2px solid var(--accent); }
 .later { padding-top: 16px; border-top: 1px solid var(--line); }
 
 /* A theme unfolds like a pillar, on its own colour. A bead marks each part of the film it runs through. */
 .theme { min-height: 100dvh; margin-bottom: calc(-1 * (var(--foot) + var(--space-4))); padding-bottom: calc(var(--foot) + var(--space-4)); }
-.woven, .front { position: fixed; z-index: 3; top: 0; left: 50%; width: min(100vw, 560px); margin-left: calc(min(100vw, 560px) / -2); pointer-events: none; will-change: transform; }
-.woven { padding: 0 var(--space-4); font: 400 100px/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; }
-/* The near threads, only from under the way back down to where the picture ends. */
-.front { overflow: hidden; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 56px), transparent var(--end)); mask-image: linear-gradient(transparent calc(var(--top) + 62px), #000 calc(var(--top) + 88px) calc(var(--end) - 56px), transparent var(--end)); }
+.woven { position: relative; padding: 0 var(--space-4); font: 400 100px/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; }
+/* The lines in front, only from the name down. Above it the picture behind has them all already. */
+.front { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 378px), #000 calc(var(--top) + 408px) calc(100% - 56px), transparent); mask-image: linear-gradient(transparent calc(var(--top) + 378px), #000 calc(var(--top) + 408px) calc(100% - 56px), transparent); }
 .links { position: relative; display: grid; gap: 34px; padding: 6px 0 10px 46px; }
 .links::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 10px; background: linear-gradient(transparent, var(--strand) 26px calc(100% - 60px), transparent); }
 .links .said { position: relative; }
