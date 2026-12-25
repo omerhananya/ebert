@@ -238,9 +238,19 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-Nothing at the moment. When something is decided from a board of "Ebert navigation" in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
+When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 
-Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film.
+**The Guide is a book** (25 December 2026, boards 119 to 122 and 127 to 130 of "Ebert guide"). Not built yet.
+
+- It is a tab of its own, in the middle of the bar, for learning how films work. It stands apart from the films, and is tied to them by its terms and by what is said in the packs.
+- It is the only light tab: ink on paper, with the bar below as dark as everywhere else. Its pictures sink softly into the paper.
+- It has six chapters. Each opens with a question and a moving scene the reader can change. Nothing they do there is scored.
+- Every idea says what it is, then what it does to the person watching, then where it is in one of their films. Each part names who said it, and where people disagree the page says so.
+- Ideas come from Film Art and other well regarded books, and each is checked against the book itself before it goes in the app.
+- **Names are the plain words people already use.** "Long takes", not "Letting time run". The chapters are now called Suspense, Faces, Focus, Framing, Sound, and Editing, which is still to be confirmed.
+- Sound plays only after a touch, and stops by itself.
+
+Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film. For the Guide: a dictionary sorted by pillar, and a dark stage with one idea on each screen.
 
 ## Before a page is done
 
