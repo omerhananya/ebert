@@ -85,3 +85,19 @@ export function voices(pack: Pack, ids: string[]): number {
   }
   return count;
 }
+
+export type Term = Pack['terms'][number];
+/**
+ * Cuts a paragraph where it uses a craft term the pack explains, each term once, where it comes first. Capitals do not matter, a hyphen counts
+ * as a space, and a plural counts too. A term inside a longer one is left to the longer one.
+ */
+export function withTerms(text: string, terms: Term[]): (string | { said: string; term: Term })[] {
+  for (const term of [...terms].sort((a, b) => b.term.length - a.term.length)) {
+    const words = term.term.trim().split(/[\s-]+/).map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const found = new RegExp(`(^|[^\\p{L}\\p{N}])(${words.join('[\\s-]+')}(?:e?s)?)(?![\\p{L}\\p{N}])`, 'iu').exec(text);
+    if (!found) continue;
+    const at = found.index + found[1].length, rest = terms.filter((t) => t !== term);
+    return [...withTerms(text.slice(0, at), rest), { said: found[2], term }, ...withTerms(text.slice(at + found[2].length), rest)].filter((part) => part !== '');
+  }
+  return [text];
+}

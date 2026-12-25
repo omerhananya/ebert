@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkPack, checkQuestions } from '../scripts/check-pack.ts';
-import { sourcesFor, voices } from '../src/pack.ts';
+import { sourcesFor, voices, withTerms } from '../src/pack.ts';
 
 const fixture = () => JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 const broken = (name: string, change: (pack: any) => void, expected: RegExp) =>
@@ -79,3 +79,14 @@ test('a maker of the film may be named in the text', () => {
   assert.ok(!checkPack(pack, 'fixture-film').some((p) => p.includes('names')));
 });
 broken('a note that opens with who said it', (p) => { p.pillars.story.notes[0].text = 'One critic finds it moving.'; }, /story, note 1: open with what was said/);
+
+broken('a term nothing uses', (p) => { p.terms[0].term = 'Dolly zoom'; }, /"Dolly zoom" is not used/);
+
+test('terms: found once in a paragraph, in any capitals, with a hyphen or a space, and in the plural', () => {
+  const term = (name: string) => ({ term: name, definition: '', sources: [] }), read = (text: string, ...names: string[]) => withTerms(text, names.map(term)).map((p) => (typeof p === 'string' ? p : [p.said, p.term.term]));
+  assert.deepEqual(read('Extreme close ups, then a close-up.', 'Close-up'), ['Extreme ', ['close ups', 'Close-up'], ', then a close-up.']);
+  assert.deepEqual(read('two of them with long zoom lenses. Fielder', 'Zoom lens'), ['two of them with long ', ['zoom lenses', 'Zoom lens'], '. Fielder']);
+  assert.deepEqual(read('Long take', 'Take', 'Long take'), [['Long take', 'Long take']]);
+  assert.deepEqual(read('A mistake was undercut by a panther.', 'Take', 'Cut', 'Pan'), ['A mistake was undercut by a panther.']);
+  assert.deepEqual(read('A (pan) and a cut', 'Cut', 'Pan', 'C++'), ['A (', ['pan', 'Pan'], ') and a ', ['cut', 'Cut']]);
+});

@@ -106,6 +106,14 @@ The films before and after a film. Chosen on 25 December 2026 from board 54.
 - **The names lead on.** The director and the crew in the headings open their own pages.
 - **Lines come in once.** Until it is known how many films there are, none are drawn, so that no line has to jump aside.
 
+## A term
+
+A craft term is explained where it is used. Chosen on 25 December 2026 from boards 62 and 75.
+
+- The word has a line under it in the film's first colour, worn like any other. On a wave in Debate, and in watch mode, the line has the colour of the words.
+- A touch brings up a paper card from below, over the page it belongs to. The two cards behind it take the film's two main colours, as in Anecdotes. A touch anywhere, or a flick down, sends it away.
+- In watch mode nothing is bright and nothing moves, so there the card is `watch-ground` with `watch-red` words, and simply appears.
+
 ## People
 
 Every name in a credit leads to that person's page: who they are on this film, and their films in order.
@@ -197,7 +205,6 @@ The app and this design system change together, in the same pull request.
 
 Each was chosen on 25 December 2026 from a board of "Ebert navigation" in Claude Design. When one is built, it moves to its own place above.
 
-- **A term, boards 62 and 75:** explained on a paper card. The cards behind it and the line under the word have the film's own colours.
 - **A double feature, board 64:** two posters that flow into each other, with when each starts and ends.
 
 Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film.
