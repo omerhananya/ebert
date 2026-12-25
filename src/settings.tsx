@@ -8,6 +8,7 @@ import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
 import { Confirm, day, Outside, ribbonsOf, Switch, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
+import { send } from './send.ts';
 import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
@@ -176,21 +177,10 @@ function Keep() {
   const save = async () => {
     const now = new Date().toISOString();
     const text = JSON.stringify(makeBackup({ ...state.library, lastBackup: now }, now));
-    const file = new File([text], `ebert-backup-${today()}.json`, { type: 'application/json' });
     try {
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
-      else {
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(file);
-        link.download = file.name;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
-      }
-      await edit((l) => { l.lastBackup = now; });
+      if (await send(text, `ebert-backup-${today()}.json`, 'application/json')) await edit((l) => { l.lastBackup = now; });
       setSaid('');
-    } catch (error) {
-      setSaid((error as Error).name === 'AbortError' ? '' : 'The backup could not be shared. Nothing was changed.');
-    }
+    } catch { setSaid('The backup could not be shared. Nothing was changed.'); }
   };
   const choose = async (file: File) => {
     setBackup(null);

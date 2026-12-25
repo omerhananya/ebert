@@ -64,6 +64,7 @@ Up to three films from the watchlist, picked in this order:
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
 - **Notebook:** the same words for every film. The film written about last comes first, and under it all its words, newest first. The search finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
+- **Notebook as text:** one Markdown file with everything in it, in the same order: a heading for each film, and one with the kind and the date for each note.
 - **Kept safe:** notes stay on the phone and are in the backup.
 
 ## Pictures

@@ -255,3 +255,10 @@ test('his words: newest first, with reviews from Letterboxd, and the ones shown 
   assert.equal(lib.lastTime(lib.wordsOf(library, 'b'))?.text, 'other');
   assert.equal(lib.lastTime([]), undefined);
 });
+
+test('the notebook as text: a chapter for each film, newest first', () => {
+  const library = lib.emptyLibrary(), film = (title: string, year: number | null) => lib.addFilm(library.films, { title, year }).id, [a, b] = [film('Heat', 1995), film('Ran', null)];
+  const note = (filmId: string, text: string, createdAt: string) => library.notes.push({ id: text, filmId, text, createdAt, updatedAt: createdAt });
+  note(a, 'one', '2026-01-01T00:00:00Z'); note(b, 'two\n', '2026-01-02T00:00:00Z'); note(a, 'three', '2026-01-03T00:00:00Z');
+  assert.equal(lib.markdownOf(library, (d) => d.slice(0, 10)), '# Notebook\n\n## Heat (1995)\n\n### Note, 2026-01-03\n\nthree\n\n### Note, 2026-01-01\n\none\n\n## Ran\n\n### Note, 2026-01-02\n\ntwo\n');
+});

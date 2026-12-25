@@ -2,11 +2,12 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { drawNotes, drawWords, lengthsOf, mix, GROUND } from './art.ts';
-import { isWatched, lastTime, plain, wordsOf, type Film, type Note, type Words } from './library.ts';
+import { isWatched, lastTime, markdownOf, plain, wordsOf, type Film, type Note, type Words } from './library.ts';
 import type { Pack } from './pack.ts';
 import { Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { Picture } from './picture.tsx';
 import { Unfolding } from './pages.tsx';
+import { send } from './send.ts';
 import { edit, useStore } from './store.ts';
 import { AGAIN, go } from './way.ts';
 
@@ -129,7 +130,8 @@ function Chapter({ film, words }: { film: Film; words: Words[] }) {
 let kept = ''; // the search, while the app is open
 export function Notebook() {
   const { library } = useStore();
-  const [query, setQuery] = useState(kept);
+  const [query, setQuery] = useState(kept), [said, setSaid] = useState('');
+  const save = () => send(markdownOf(library, day), `ebert-notebook-${today()}.md`, 'text/markdown').then(() => setSaid(''), () => setSaid('The file could not be shared.'));
   const find = (text: string) => { kept = text; setQuery(text); };
   useEffect(() => { const leave = () => find(''); addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
   const all = wordsOf(library), wanted = plain(query), films = new Map(library.films.map((f) => [f.id, f]));
@@ -145,6 +147,7 @@ export function Notebook() {
       )}
       {[...new Set(found.map((w) => w.filmId))].map((id) => <Chapter key={id} film={films.get(id)!} words={found.filter((w) => w.filmId === id)} />)}
       {!found.length && <p class="body soft" role="status">{all.length ? 'Nothing you wrote has these words.' : 'What you write about a film is kept here. Notes is at the end of its page once you have seen it.'}</p>}
+      {all.length > 0 && !wanted && <div><button class="btn label" onClick={save}>Save it all as text</button><p class="caption soft" role="status">{said}</p></div>}
     </div>
   );
 }

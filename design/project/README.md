@@ -113,7 +113,7 @@ Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and 
 - They are as large as anyone's, in the same face, and dated. On the film's page they come first.
 - Their picture is made of written lines: one slab for each word, as long as the word is. Bare ruled lines mean nothing has been written yet. The lines never spell anything out.
 - Each film has its page of Notes, and the Notebook has them all, film by film, with the newest first.
-- They stay on the phone. A review goes to Letterboxd only when he copies it and pastes it there himself.
+- They stay on the phone, unless he saves the Notebook as text himself. A review goes to Letterboxd only when he copies it and pastes it there himself.
 - Never count them, rate them or ask for more.
 
 ## Behaves like an app
