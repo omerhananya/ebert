@@ -1,19 +1,16 @@
-<!-- @dsCard group="Pages" height=760 width=1210 subtitle="A chapter with a choice, one with a slide, and the first page. Try them" -->
+<!-- @dsCard group="Pages" height=760 width=1210 subtitle="Two chapters and the first page. Each picture plays by itself" -->
 <link rel="stylesheet" href="../app.css">
 <script src="../bundle.js"></script>
-<style>main{display:grid;grid-template-columns:repeat(3,390px);gap:20px;--top:0px;--foot:0px}main .manual{min-height:0;margin:0;height:760px;overflow:hidden}main .pinned{position:relative;top:0}</style>
+<style>main a{color:inherit;text-decoration:none}main{display:grid;grid-template-columns:repeat(3,390px);gap:20px;--top:0px}main .manual{--page:390px;position:relative;height:760px;overflow:hidden}main .pinned{position:relative;top:0}main .pinned h1{font-size:122px}main .manual :is(h1,h2,p){margin:0}main .manual .idea{font-size:33px}main .manual .tells{margin:12px 0}main .manual h2{font-size:42px}</style>
 <main>
-<div class="manual"><header class="pinned"><canvas data-scene="suspense"></canvas><h1><span>Suspense</span></h1></header><div class="lesson"><p class="idea">What changes when you know about the bomb?</p><div class="picks"><button aria-pressed="false">You don&rsquo;t know</button><button aria-pressed="true">You know</button></div><section><h2>What it is</h2><p class="tells">What a book says, in plain words.</p><p class="caption by">Its writer (the book)</p></section></div></div>
-<div class="manual"><header class="pinned"><canvas data-scene="focus"></canvas><h1><span>Focus</span></h1></header><div class="lesson"><p class="idea">Where do you look first?</p><div class="slides" style="--at:.8"><div class="rail-of"><span class="ribbon-of"></span><span class="bead-of"></span></div><input type="range" min="0" max="100" value="80" aria-label="How much is sharp" style="pointer-events:auto"><div class="ends-of caption"><span>All of it is sharp</span><span>Only one is</span></div></div><section><h2>What it does to you</h2><p class="tells">What a book says about the person watching.</p><p class="caption by">Its writer (the book)</p></section></div></div>
-<div class="manual"><header class="pinned"><canvas data-scene="guide"></canvas><h1><span>Guide</span></h1></header><p class="leads">How films work, and what that does to you.</p><a class="opens" href="#"><canvas data-scene="faces"></canvas><span class="named-so"><span>Faces</span></span><span class="asks">What is this person feeling?</span></a></div>
+<div class="manual"><header class="pinned"><canvas data-scene="suspense"></canvas><h1 style="font-size:92px"><span>Suspense</span></h1><canvas class="nearer" data-scene="suspense" data-near></canvas></header><p class="idea">What changes when you know about the bomb?</p><div class="waves"><section class="voice-of" style="color:#fff3e6"><canvas class="swell" data-wave="0"></canvas><h2>What it is</h2><p class="tells">What a book says, in plain words.</p><p class="caption by">Its writer (the book)</p></section></div></div>
+<div class="manual"><header class="pinned"><canvas data-scene="focus"></canvas><h1><span>Focus</span></h1><canvas class="nearer" data-scene="focus" data-near></canvas></header><p class="idea">Where do you look first?</p><div class="waves"><section class="voice-of" style="color:#1d0f08"><canvas class="swell" data-wave="1"></canvas><h2>What it does to you</h2><p class="tells">What a book says about the person watching.</p><p class="caption by">Its writer (the book)</p></section></div></div>
+<div class="manual"><header class="pinned"><canvas data-scene="guide"></canvas><h1><span>Guide</span></h1><canvas class="nearer" data-scene="guide" data-near></canvas></header><p class="idea">How films work, and what that does to you.</p><a class="opens" href="#"><canvas data-scene="close-up" data-up="20"></canvas><span class="named-so"><span>Close-up</span></span><span class="asks">What is this person feeling?</span></a></div>
 </main>
 <script>
 document.querySelectorAll('[data-scene]').forEach((canvas) => {
-  const page = canvas.closest('.manual'), stand = { much: 0, pick: 0, since: 20 }, slide = page.querySelector('input'), picks = [...page.querySelectorAll('.picks button')];
-  const goal = () => (slide ? slide.value / 100 : picks.length ? picks.findIndex((b) => b.getAttribute('aria-pressed') === 'true') : 0);
-  stand.much = goal();
-  if (slide) slide.oninput = () => slide.parentElement.style.setProperty('--at', slide.value / 100);
-  picks.forEach((b) => { b.onclick = () => picks.forEach((o) => { o.setAttribute('aria-pressed', String(o === b)); }); });
-  Ebert.play(canvas, (g, w, h, t) => { stand.much += (goal() - stand.much) * 0.14; Ebert.drawScene(canvas.dataset.scene, g, w, h, t, stand); });
+  const { scene, near, up = 0 } = canvas.dataset;
+  Ebert.play(canvas, (g, w, h, t) => { g.scale(w / 390, w / 390); g.translate(0, -up); Ebert.drawScene(scene, g, t, near !== undefined); });
 });
+document.querySelectorAll('[data-wave]').forEach((canvas) => { const i = Number(canvas.dataset.wave); Ebert.play(canvas, (g, w, h, t) => Ebert.drawVoice(g, w, h, t, Ebert.WAVES[i], i, 40)); });
 </script>

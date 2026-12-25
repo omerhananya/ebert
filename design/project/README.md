@@ -34,8 +34,8 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - The card being read in Anecdotes is `print` on `paper`, for every film. The cards behind it take the film's colours.
 - On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
 - What someone writes, they write in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
-- `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme: the Guide is light because it is a book.
-- `rust` and `print-soft` belong to the Guide, on `paper`.
+- `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme.
+- `guide-orange`, `guide-sand` and `guide-blue` belong to the Guide, which belongs to no film. The way back from it to a film keeps that film's colours.
 
 ## Type
 
@@ -114,17 +114,17 @@ The films before and after a film. Chosen on 25 December 2026 from board 54.
 
 ## The Guide
 
-A book for learning how films work. Chosen on 25 December 2026 from boards 119 to 122 and 127 to 130 of "Ebert guide".
+For learning how films work, and what that does to someone watching. Chosen on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide", and drawn on 153 to 162.
 
-- **It stands by itself,** in the middle of the bar. It is tied to the films by its terms, and by what the packs say about the same things.
-- **It is the only light place in the app:** `print` on `paper`, with `rust` for headings, ribbons, and what is chosen. The bar below stays as dark as everywhere else. Page and ground change colour softly, never at once.
-- **Every page keeps its picture at the top,** with the name under it. So the phone's clock always has the picture behind it, never bare paper.
-- **One small world of cut paper** is behind all of it, in the Guide's own three colours, since it belongs to no film. The pictures sink softly into the paper.
-- **Six chapters:** Suspense, Faces, Focus, Framing, Sound, and Editing. Each opens with a question and a scene the reader can change. Nothing they do there is scored.
-- **What it is, then what it does to you,** then where people disagree, then what is said in one or two of their own films, then the terms. A part with no checked text is left out.
-- **Names are the plain words people already use.** "Long takes", not "Letting time run".
-- For now every idea comes from one book, Film Art (decided on 25 December 2026). Others may follow later. Each is checked against the book itself before it goes in.
-- Sound plays only after a touch, and stops by itself.
+- **It stands by itself,** in the middle of the bar, and looks like the rest of the app: dark, with a picture and a large name at the top that stay while the text scrolls under them.
+- **Its pictures play by themselves.** Nothing on them answers a touch, and nothing makes a sound. Choices, sliders and a music box were all tried, and turned down as distracting (25 December 2026).
+- **Each picture goes from one way of showing a thing to the other,** and rests at both: a weight that drops unseen, then one that hangs in full view; soup, then a coffin, in an eye that never changes; every light sharp, then only one string; the room from far, then from close; small quick notes, then heavy slow ones; a cut before the words are over, then one after a pause.
+- **It is abstract:** lines and simple shapes, without people. Every chapter has a picture of its own, and none may look like that of a pillar, a theme, a person, or another page.
+- **Its colours are its own:** `guide-orange`, `guide-sand` and `guide-blue`.
+- **What it is, then what it does to you,** each on a wave like the voices in Debate, the first blue and the second orange. Then what is said in one or two of the reader's own films, then the terms. A part with no checked text is left out. Paper is only for the card of a term.
+- **Six chapters:** Suspense, Close-up, Focus, Framing, Score, and Cut. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words. What the book does not say is not shown.
+- **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
 
 ## A term
 
@@ -132,6 +132,7 @@ A craft term is explained where it is used. Chosen on 25 December 2026 from boar
 
 - The word has a line under it in the film's first colour, worn like any other. On a wave in Debate, and in watch mode, the line has the colour of the words.
 - A touch brings up a paper card from below, over the page it belongs to. The two cards behind it take the film's two main colours, as in Anecdotes. A touch anywhere, or a flick down, sends it away.
+- When a chapter of the Guide is about the term, the card leads on to it: `Read more`. Not in watch mode.
 - In watch mode nothing is bright and nothing moves, so there the card is `watch-ground` with `watch-red` words, and simply appears.
 
 ## People
@@ -253,19 +254,11 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-**The Guide in lines** (decided on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide", and drawn on 153 to 162). It takes the place of the light paper pages described above, which were too far from the rest of the app.
-
-- It is dark like every other page. What the books say lies on waves, like the voices in Debate. Paper is only for the card of a term.
-- **It is abstract.** The ideas are drawn in lines and simple shapes, without the paper people: an eye that sees two things, a weight on threads, strings of lights, an empty room, a stave, two discs that talk. The people were tried again on boards 143 to 152 and turned down.
-- **Its colours are its own,** on the dark ground: orange `#e1985b`, sand `#d5bc9f`, and blue `#3c80b6`. A film's page keeps its own colours, and so does the way back to it.
-- **The way in:** a term on a film's page brings up its card, and the card leads on to the chapter. **The way back:** the film's poster beside the arrow.
-- **Every chapter has a picture of its own.** None of them may look like that of a pillar, a theme, a person, or another page.
-- **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words, and what the book does not say is not shown.
-- **No chapter has the name of a pillar.** A chapter takes the more exact technical word: Score, not Sound.
+Nothing at the moment.
 
 When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 
-Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film. For the Guide: a dictionary sorted by pillar, and a dark stage with one idea on each screen.
+Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film. For the Guide: a dictionary sorted by pillar, a dark stage with one idea on each screen, light paper pages, people cut from paper, a film's colours, choices, sliders, and sound.
 
 ## Before a page is done
 

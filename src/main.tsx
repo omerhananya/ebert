@@ -49,8 +49,8 @@ function App() {
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
-    // A tab, or a film's page seen from one of its own pages, is found again where it was left.
-    const inside = !!film && !mode && last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current);
+    // A tab, or a film's page seen from one of its own pages or from the Guide, is found again where it was left.
+    const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current));
     last.current = path;
     scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
@@ -67,7 +67,7 @@ function App() {
     <>
     <main class="screen" ref={main} tabIndex={-1}>
       {problem && <p class="body" role="alert">{problem}</p>}
-      {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} /> : page === 'notebook' ? <Notebook /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
+      {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={path.split('/').slice(2).join('/')} /> : page === 'notebook' ? <Notebook /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
     <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}

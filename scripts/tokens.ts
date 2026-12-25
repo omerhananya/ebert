@@ -26,4 +26,4 @@ const art = plain('art.ts')
   .replace(/^export ((?:const|function) (\w+))/gm, (_, what: string, name: string) => { names.push(name); return what; }).replace(/^export /gm, '');
 const parts = new URL(`${dir}components/`, import.meta.url);
 writeFileSync(new URL('app.css', parts), `/* Generated from src/app.css */\n${source('app.css')}`);
-writeFileSync(new URL('bundle.js', parts), `/* Generated from src/art.ts, src/scene.ts and scripts/preview.js */\nwindow.Ebert = (() => {\n${art}\nconst drawScene = (() => {\n${plain('scene.ts').replace(/^export /gm, '')}\nreturn drawScene;\n})();\n${readFileSync(new URL('preview.js', import.meta.url), 'utf8')}\nreturn { ${names.join(', ')}, scene, drawScene, play, page };\n})();\n`);
+writeFileSync(new URL('bundle.js', parts), `/* Generated from src/art.ts, src/scene.ts and scripts/preview.js */\nwindow.Ebert = (() => {\n${art}\nconst { drawScene, WAVES } = (() => {\n${plain('scene.ts').replace(/^export /gm, '')}\nreturn { drawScene, WAVES };\n})();\n${readFileSync(new URL('preview.js', import.meta.url), 'utf8')}\nreturn { ${names.join(', ')}, scene, drawScene, WAVES, play, page };\n})();\n`);

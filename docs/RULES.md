@@ -95,9 +95,9 @@ Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 - **In your films:** what the packs say under a pillar that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first.
 - **Spoilers:** a passage with any spoiler is shown only once that film has been watched.
 - **Terms:** those of the Guide, which are all in the glossary of *Film Art*, 12th edition, and told in plain words, and any others the packs explain, by name.
-- **The scenes:** drawn in three colours of their own, because the Guide belongs to no film. On its first page each one plays by itself. In a chapter it answers what is chosen or slid.
-- **Faces:** the shot of the face is the same every time. It takes turns with what was chosen, each for 3.2 seconds.
-- **The sounds:** a music box and a low note, made by the phone and not recorded. They start from a touch, and stop after 13 seconds, when another is chosen, or when the page or the app is left.
+- **The scenes:** drawn in three colours of their own, because the Guide belongs to no film. Each plays by itself, over and over, and nothing the reader does changes it. There is no sound.
+- **Their time:** Suspense comes round every 18 seconds and Cut every 22, once with early cuts and once with late ones. The others go from one state to the other and back in about 16.5 seconds. With animations off they stand still.
+- **The way in:** a term on a film's page leads to the chapter that lists it, if there is one. The way back from there, and from any chapter opened after it, goes to that film's page.
 
 ## Pictures
 

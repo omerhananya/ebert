@@ -12,6 +12,9 @@ export interface Guide { sources: Book[]; chapters: Chapter[]; terms: Meaning[] 
 
 export const { sources: BOOKS, chapters: CHAPTERS, terms: TERMS } = guide as Guide;
 
+/** The chapter that a term belongs to, if there is one. */
+export const chapterOf = (term: string) => CHAPTERS.find((c) => c.terms.some((t) => t.toLowerCase() === term.toLowerCase()));
+
 const uses = (text: string, word: string) => withTerms(text, [{ term: word, definition: '', sources: [] }]).some((part) => typeof part !== 'string');
 
 export interface Passage { film: Film; pack: Pack; pillar: Pillar; note: PackNote }

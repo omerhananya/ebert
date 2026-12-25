@@ -1,3 +1,3 @@
-A chapter of the Guide, on paper. The picture and the name stay at the top while the text scrolls under them.
+The Guide's first page and a chapter. The picture and the name stay at the top while the text scrolls under them.
 
-The scene is drawn by `src/scene.ts` and always answers what is chosen or slid below it. `What it is` and `What it does to you` each name the book they come from. Everything here is `print` and `rust` on `paper`, and nowhere else in the app is.
+Each scene is drawn by `src/scene.ts`, in lines and simple shapes, in `guide-orange`, `guide-sand` and `guide-blue`. It plays by itself, from one way of showing a thing to the other, and nothing on it answers a touch. `What it is` lies on the blue wave and `What it does to you` on the orange one. Each names the book it comes from.

@@ -302,7 +302,7 @@ export function drawSoften(g: Pen, W: number) {
 }
 
 /** The wear on everything drawn, as on old print. It lies still, so nothing flickers. `tile` is how large its pattern is, and `ground` what shows through. */
-function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
+export function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
   const specks = specksOf(ground);
   g.save();
   g.globalCompositeOperation = 'source-atop';
@@ -362,7 +362,7 @@ export const LONG = 500;
 export const FEET = 308;
 
 /** A heavy line. Each point is x, y and how near it is, from -1 to 1. `front` lines pass in front of the page's name, the others behind it. */
-interface Cord { points: number[][]; width: number; front: boolean; colour: (i: number) => string }
+export interface Cord { points: number[][]; width: number; front: boolean; colour: (i: number) => string }
 
 /** One pass along a line, piece by piece: it swells and brightens as it turns towards us, and thins and darkens as it turns away. */
 function run(g: Pen, { points, width, front, colour }: Cord, half: -1 | 0 | 1, gap: 'none' | 'cut' | 'ground') {
@@ -385,7 +385,7 @@ function run(g: Pen, { points, width, front, colour }: Cord, half: -1 | 0 | 1, g
 }
 
 /** `near` draws the lines in front of the name, whole. Otherwise every line is drawn, and where they `wind` each passes over the others and then under. */
-function cords(g: Pen, lines: Cord[], near: boolean, wind: boolean) {
+export function cords(g: Pen, lines: Cord[], near: boolean, wind: boolean) {
   if (near) { for (const line of lines) if (line.front) { run(g, line, 0, 'ground'); run(g, line, 0, 'none'); } return; }
   if (wind) {
     for (const line of lines) run(g, line, -1, 'none');

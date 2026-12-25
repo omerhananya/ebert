@@ -34,8 +34,8 @@
       }
     },
     {
-      "id": "faces",
-      "name": "Faces",
+      "id": "close-up",
+      "name": "Close-up",
       "ask": "What is this person feeling?",
       "words": [
         "face",
@@ -111,8 +111,8 @@
       }
     },
     {
-      "id": "sound",
-      "name": "Sound",
+      "id": "score",
+      "name": "Score",
       "ask": "How much does the music change?",
       "words": [
         "music",
@@ -136,8 +136,8 @@
       }
     },
     {
-      "id": "editing",
-      "name": "Editing",
+      "id": "cut",
+      "name": "Cut",
       "ask": "When would you cut?",
       "words": [
         "cut",
@@ -147,7 +147,8 @@
       "terms": [
         "Cut",
         "Shot/reverse shot",
-        "Dialogue overlap"
+        "Dialogue overlap",
+        "Long take"
       ],
       "is": {
         "text": "A cut goes from one shot to another in an instant. It is the most common way to join two shots.",
