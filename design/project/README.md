@@ -10,6 +10,8 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 ## Voice
 
 - The app says little, in sentence case and plain words: "No pack yet", "Watch it tonight".
+- A page has a one-word name: Story, Debate, Reading.
+- Three or more in a list take a comma before the "and". When a list of names needs a second line, it breaks before the "and", never inside the last name.
 - People do the talking. The text names those who made the film. Critics and scholars are "one critic" or "a scholar" there, and are credited underneath.
 - Never praise, nudge or count. No streaks, totals, exclamation marks or emoji.
 
@@ -27,15 +29,31 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - Figtree is for the app: buttons, labels, dates and source details.
 - Nothing is smaller than `caption`. Text styles are in rem so that they follow the iPhone's text size setting.
 
+## How a page is built
+
+Every page inside a film is built the same way, so that a new one can be drawn from this list. Settle these before adding a page.
+
+- **A picture at the top.** It is as wide as the screen, runs up behind the clock, and is drawn from facts about this film. It moves slowly from the moment the page opens.
+- **The name inside the picture.** One word where possible, as wide as the screen. Part of the picture is behind it and part is in front, so it stands in the picture and not on it. What is in front covers the feet of the letters or crosses them as a line. Every letter must still be readable.
+- **One line under the name.** It says what this film's page is about. On Debate it is the question being answered.
+- **Both stay.** Picture, name and line move up with the page and stop at the top, at the size they had. The text slides under them. Scrolling never moves, shrinks or speeds up a picture.
+- **The picture goes on in the text.** What the top shows returns beside or behind the words: a theme's ribbon with its beads, a wave under each voice, the line that swings beside the reading.
+- **It ends where the text does.** No empty space to scroll into. At the end is the way on to the next page.
+- **Nothing else moves the reader.** One way back at the top left, and beside each other's pages along the ribbon at the bottom.
+
+Two pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
+
 ## Pictures
 
 - Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
-- A pillar's picture runs behind the top bar, with a shade that keeps the text readable, and fades out at its lower edge. It should never look cut.
-- On a pillar page the picture, the name and the line under it scroll up with the page and stop at the top. Scrolling never moves the lines of a picture. A page ends where its text does.
+- A picture fades out at its lower edge. It should never look cut.
+- Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. Controls are clean: the bar at the bottom, buttons and the way back.
+- A ribbon ends at something: a name, a bead or the next page. One that has nowhere to go fades out, and never stops short.
 
 ## Motion
 
 - Slow, smooth and within the same limits for every film. Never harsh, never a flash.
+- A touch is answered at once by something small, and the large change follows calmly. Touching quickly never makes a screen flicker.
 - The Animations switch stops everything. Pictures stay, and ease to a stop. Watch mode never moves.
 
 ## Space and shape
@@ -50,4 +68,4 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - Words slide under the top bar at a clean edge. They are never faded or fogged. On a film's page the ribbons run on over that edge, behind the way back, to the top of the screen.
 - A poster never comes up alone. Its fade and the film's name arrive with it, and move with it from page to page.
 - Nothing covers a poster but the end of its own fade. Tonight and every film's page show it across the top, with the text below.
-- On Tonight the other films stand on the line of the bottom bar as whole posters, edge to edge and flat. The one picked grows out of its place, and the large one takes that place, so no poster is seen twice and no place is ever empty.
+- On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen.

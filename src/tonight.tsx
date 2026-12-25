@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { evening, swap, type Film } from './library.ts';
+import { evening, type Film } from './library.ts';
 import { directorOf, Facts, filmPath, Poster, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
@@ -15,8 +15,8 @@ function useStart(): Date {
   return new Date(at);
 }
 
-const RISE = 620; // how long a film takes to fill the screen, in ms
-const PACE = 300; // and how long before the next may start
+const RISE = 760; // how long a film takes to fill the screen, in ms
+const PACE = 600; // and how long before the next may start
 const ease = (x: number) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
 
 /** What was shown stays under what is shown now, until that has arrived. */
@@ -48,24 +48,10 @@ function Sheet({ film, from }: { film: Film; from: [left: number, right: number]
   return <div class={look.fade ? 'cover pale' : 'cover'} ref={box} style={tint(look)}><Poster film={film} size={780} /></div>;
 }
 
-/** One place on the shelf. The film taken from it leaves upwards, and the one put back follows. */
-function Place({ film, pick }: { film: Film; pick: () => void }) {
+/** One place on the shelf. It never moves or changes: the film that is shown only stands taller. */
+function Place({ film, here, pick }: { film: Film; here: boolean; pick: () => void }) {
   useLook(film); // so its colours are ready when it is picked
-  const stack = useStack(film), box = useRef<HTMLButtonElement>(null);
-  const now = stack.at(-1)!.key;
-  useLayoutEffect(() => {
-    if (!now || !moving()) return;
-    const timing = { duration: RISE * 0.7, easing: 'cubic-bezier(.22, .8, .25, 1)', fill: 'both' } as const;
-    [...box.current!.children].forEach((poster, i, all) => {
-      const last = i === all.length - 1;
-      poster.animate({ transform: last ? ['translateY(102%)', 'none'] : ['none', 'translateY(-102%)'] }, timing);
-    });
-  }, [now]);
-  return (
-    <button ref={box} aria-label={film.title} onClick={(e) => { if (e.detail === 0) pick(); }}>
-      {stack.map(({ key, film }) => <Poster key={key} film={film} />)}
-    </button>
-  );
+  return <button aria-label={film.title} aria-current={here ? 'true' : undefined} onClick={(e) => { if (e.detail === 0) pick(); }}><Poster film={film} /></button>;
 }
 
 // The film left on screen is found there again, until another is chosen for tonight.
@@ -75,13 +61,12 @@ export function Tonight() {
   const { library, packs, passed } = useStore();
   const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed);
   // The order is settled once. Details that arrive later never move a film under his finger.
-  const [order, setOrder] = useState<string[]>(() => {
-    const ids = films.map((f) => f.id), at = left && left.pinned === library.pinned ? ids.indexOf(left.film) : -1;
-    return at > 0 ? swap(ids, at) : ids;
-  });
+  const [order] = useState<string[]>(() => films.map((f) => f.id));
+  const [shown, setShown] = useState<string | null>(() => (left && left.pinned === library.pinned ? left.film : null));
   const known = order.filter((id) => films.some((f) => f.id === id));
-  const shown = [...known, ...films.map((f) => f.id).filter((id) => !known.includes(id))].map((id) => films.find((f) => f.id === id)!);
-  return shown.length ? <Evening films={shown} show={(next) => { left = { film: next[0].id, pinned: library.pinned }; setOrder(next.map((f) => f.id)); }} /> : <Nothing />;
+  const shelf = [...known, ...films.map((f) => f.id).filter((id) => !known.includes(id))].map((id) => films.find((f) => f.id === id)!);
+  const at = Math.max(0, shelf.findIndex((f) => f.id === shown));
+  return shelf.length ? <Evening films={shelf} at={at} show={(film) => { left = { film: film.id, pinned: library.pinned }; setShown(film.id); }} /> : <Nothing />;
 }
 
 function Nothing() {
@@ -93,57 +78,59 @@ function Nothing() {
   );
 }
 
-function Evening({ films, show }: { films: Film[]; show: (films: Film[]) => void }) {
+function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: Film) => void }) {
   const { library, packs } = useStore();
-  const film = films[0], shelf = films.slice(1), many = shelf.length;
+  const film = films[at], many = films.length;
   const look = useLook(film), start = useStart(), minutes = runtimeOf(film), stack = useStack(film);
   useOpenTop();
   const row = useRef<HTMLDivElement>(null), from = useRef<[number, number] | null>(null);
-  const turned = useRef(0); // the place last picked, from which a swipe goes on
-  const touch = useRef<{ films: Film[]; place: number } | null>(null), began = useRef<{ x: number; y: number } | null>(null);
+  const touched = useRef(-1), began = useRef<{ x: number; y: number } | null>(null);
 
-  // The first touch is answered at once. Until that film is well on its way, the same place again does nothing, and of any others the last one waits.
-  const latest = useRef(films), last = useRef({ at: 0, place: 0, wait: 0 });
-  latest.current = films;
+  // The shelf answers a touch at once. The large poster follows, one film at a time: while one is arriving, only the last touch waits.
+  const [mark, setMark] = useState<string | null>(null), last = useRef({ at: 0, wait: 0 });
+  const latest = useRef({ films, film });
+  latest.current = { films, film };
   useEffect(() => () => clearTimeout(last.current.wait), []);
-  const pick = (place: number, among?: Film[]) => {
-    const now = last.current, early = moving() ? now.at + PACE - performance.now() : 0;
-    clearTimeout(now.wait);
-    if (early <= 0) { last.current = { at: performance.now(), place, wait: 0 }; rise(place, among ?? latest.current); }
-    else if (among || place !== now.place) now.wait = window.setTimeout(() => pick(place, among), early);
+  const marked = films.some((f) => f.id === mark) ? films.findIndex((f) => f.id === mark) : at;
+  const pick = (place: number) => {
+    const { id } = films[place], early = moving() ? last.current.at + PACE - performance.now() : 0;
+    clearTimeout(last.current.wait);
+    setMark(id);
+    if (early > 0) last.current.wait = window.setTimeout(() => rise(id), early);
+    else rise(id);
   };
-  const rise = (place: number, among: Film[]) => {
-    const all = row.current!.getBoundingClientRect(), one = row.current!.children[place - 1].getBoundingClientRect();
-    from.current = [one.left - all.left, all.right - one.right];
-    turned.current = place;
-    show(swap(among, place));
+  const rise = (id: string) => {
+    const place = latest.current.films.findIndex((f) => f.id === id);
+    if (place >= 0 && id !== latest.current.film.id) {
+      const one = row.current!.children[place] as HTMLElement;
+      from.current = [one.offsetLeft, row.current!.clientWidth - one.offsetLeft - one.offsetWidth];
+      last.current.at = performance.now();
+      show(latest.current.films[place]);
+    }
+    setMark(null);
   };
   // A finger on the shelf shows the film under it, and goes on to the next as it slides.
   const over = (e: PointerEvent) => {
-    if (!touch.current) return;
-    const place = [...row.current!.children].findIndex((c) => { const r = c.getBoundingClientRect(); return e.clientX >= r.left - 2 && e.clientX < r.right + 2; }) + 1;
-    if (!place || place === touch.current.place) return;
-    touch.current.place = place;
-    pick(place, touch.current.films);
+    const x = e.clientX - row.current!.getBoundingClientRect().left;
+    const place = ([...row.current!.children] as HTMLElement[]).findIndex((c) => x >= c.offsetLeft - 2 && x < c.offsetLeft + c.offsetWidth + 2);
+    if (place < 0 || place === touched.current) return;
+    touched.current = place;
+    pick(place);
   };
   const swipe = (e: PointerEvent) => {
-    const at = began.current;
+    const start = began.current;
     began.current = null;
-    if (!at) return;
-    const x = e.clientX - at.x, y = e.clientY - at.y;
+    if (!start) return;
+    const x = e.clientX - start.x, y = e.clientY - start.y;
     if (Math.hypot(x, y) < 10) return go(filmPath(film));
-    if (!many || Math.abs(x) < 30 || Math.abs(x) < Math.abs(y)) return;
-    const before = turned.current;
-    if (performance.now() - last.current.at < PACE) return;
-    if (x < 0) return pick((before % many) + 1);
-    pick(before || many); // puts back what the last swipe took
-    turned.current = before ? before - 1 : many - 1;
+    if (many < 2 || Math.abs(x) < 30 || Math.abs(x) < Math.abs(y)) return;
+    pick((marked + (x < 0 ? 1 : -1) + many) % many);
   };
 
   const chosen = library.pinned === film.id, ready = packs.has(film.id);
   const line = [directorOf(film), minutes && `ends at ${time(new Date(start.getTime() + minutes * 60_000))}`].filter(Boolean).join(', ');
   return (
-    <div class={many ? 'tonight' : 'tonight alone'} style={tint(look)}>
+    <div class={many > 1 ? 'tonight' : 'tonight alone'} style={tint(look)}>
       <div class="large" onPointerDown={(e) => { began.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={swipe} onPointerCancel={() => { began.current = null; }}>
         {stack.map(({ key, film }) => <Sheet key={key} film={film} from={key ? from.current : null} />)}
       </div>
@@ -154,11 +141,11 @@ function Evening({ films, show }: { films: Film[]; show: (films: Film[]) => void
           ? <a class="btn primary label" href={filmPath(film, ready ? 'watch' : '')}>{ready ? 'Start watching' : 'Open film'}</a>
           : <button class="btn primary label" onClick={() => { left = null; void edit((l) => { l.pinned = film.id; }); }}>Watch it tonight</button>}
       </section>
-      {many > 0 && (
-        <div class="shelf" role="group" aria-label="Other films for tonight" ref={row}
-          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); touch.current = { films, place: 0 }; over(e); }}
-          onPointerMove={over} onPointerUp={() => { touch.current = null; }} onPointerCancel={() => { touch.current = null; }}>
-          {shelf.map((f, i) => <Place key={i} film={f} pick={() => pick(i + 1)} />)}
+      {many > 1 && (
+        <div class="shelf" role="group" aria-label="Films for tonight" ref={row}
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); touched.current = -1; over(e); }}
+          onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) over(e); }}>
+          {films.map((f, i) => <Place key={f.id} film={f} here={i === marked} pick={() => pick(i)} />)}
         </div>
       )}
     </div>

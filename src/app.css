@@ -98,7 +98,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .poster img { grid-area: 1 / 1; min-height: 0; }
 
 /* A film's page. It opens like a title card, the same for every film, and the ribbons come in under it. */
-.opening { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
+.opening { position: relative; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
 .over { position: absolute; inset: 0 0 auto; }
 /* The poster waits until it and its colours are both there, so that it and its fade come up as one. */
 .over .poster { transition: opacity .35s; }
@@ -123,6 +123,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .part .caption { font-size: min(.8125rem, 17px); line-height: 1.35; }
 .part { position: absolute; left: var(--space-4); right: 112px; display: grid; gap: 2px; }
 .word { font: 400 60px/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
+/* A list of names that needs a second line breaks before its last name, never inside it. */
+.last { display: inline-block; }
 /* The themes. The ribbons run on over them, and each ends at its own name. */
 .bands-of { display: grid; }
 .bands-of a { display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
@@ -132,19 +134,15 @@ canvas { display: block; width: 100%; height: 100%; }
 .lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
 /* What is true of this film for him: beads on a ribbon of its own */
 .own-beads { position: relative; display: grid; justify-items: start; }
-.own-bead { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 72px; padding: 0 1px 0 0; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
+.own-bead { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 72px; padding: 0 60px 0 0; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
 .own-bead[aria-pressed=true] { color: var(--ink); }
 .own-bead:disabled { opacity: 1; }
 .own-bead > span:first-child > span { display: block; }
 .big { font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
-.own-bead::before { content: ""; position: absolute; top: 0; bottom: 0; right: 7px; width: 6.6px; background: var(--accent); }
-.own-bead:first-child::before { background: linear-gradient(transparent, var(--accent) 60%); }
-/* Without a pack the outermost ribbon runs straight on into this one. */
-.loose ~ .under .own-bead:first-child::before { top: -27px; background: var(--accent); }
-.own-bead:nth-last-child(2)::before { background: linear-gradient(var(--accent) 40%, transparent); }
-.bead { position: relative; flex: none; width: 22px; height: 22px; border: 3px solid var(--accent); border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
-.bead::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform .3s; }
-[aria-pressed=true] > .bead::after { transform: none; }
+/* The ribbons that end at them, drawn over the whole of what they run through. */
+.own-ribbons { position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; }
+.hung { position: relative; }
+.own-beads > .own-ribbons { top: -26px; left: calc(-1 * var(--space-4)); width: calc(100% + 2 * var(--space-4)); height: calc(100% + 26px); }
 .sites { display: flex; gap: 14px; margin: 10px 0 0 -8.5px; } /* the marks start where the letters above them do */
 .sites a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--ink-soft); }
 .sites svg { width: 28px; height: 28px; }
@@ -159,9 +157,10 @@ canvas { display: block; width: 100%; height: 100%; }
 .view { position: relative; padding: calc(var(--top) + 408px) 0 10px; overflow: hidden; }
 .sheet { position: absolute; }
 .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to top, var(--ground), transparent); }
-.fade.deep { bottom: auto; top: calc(var(--top) + 292px); height: 130px; background: linear-gradient(to top, var(--ground) 12%, transparent); box-shadow: 0 200px 0 200px var(--ground); clip-path: inset(0 0 -400px); }
-.banner .idea { padding: 14px var(--space-4) 6px; font-size: min(2.125rem, 9.4vw); line-height: 1.1; text-wrap: balance; }
-@media (max-height: 700px) { .banner .idea { font-size: min(1.625rem, 7vw); } }
+/* A solid picture needs a little ground of its own under the letters. */
+.view.solid { padding-bottom: 32px; }
+.pillar .idea { padding: 14px var(--space-4) 6px; font-size: min(2.125rem, 9.4vw); line-height: 1.1; text-wrap: balance; }
+@media (max-height: 700px) { .pillar .idea { font-size: min(1.625rem, 7vw); } }
 .late { display: grid; gap: 10px; padding-top: 16px; border-top: 2px solid var(--accent); }
 .later { padding-top: 16px; border-top: 1px solid var(--line); }
 
@@ -178,12 +177,17 @@ canvas { display: block; width: 100%; height: 100%; }
 .theme .by, .theme .caption { color: var(--ink); }
 .theme .hot { color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
 
-/* Where they split */
-.bands { display: grid; margin: 0 calc(-1 * var(--space-4)); }
-.bands h2 { padding: 0 var(--space-4) var(--space-3); }
-.band { display: grid; gap: var(--space-3); padding: 20px var(--space-4) 18px; }
-.band blockquote { font-family: var(--font-voice); line-height: .95; letter-spacing: -.035em; }
-.band .by { color: inherit; }
+/* Debate. A question stays under the page's name until the next one takes its place. Each voice is a wave over the one before. */
+.asked { margin: 0 calc(-1 * var(--space-4)); }
+.asked .idea { position: sticky; z-index: 1; top: calc(var(--pin) - 1px); margin-bottom: 50px; background: var(--ground); }
+.asked .idea::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); }
+.voice-of { position: relative; display: grid; gap: var(--space-3); padding: 34px var(--space-4) 62px; }
+.voice-of > * { position: relative; }
+.voice-of .by { color: inherit; }
+.voice-of blockquote { font-family: var(--font-voice); line-height: .93; letter-spacing: -.035em; }
+.said-alone { font: 400 2.125rem/1.1 var(--font-voice); letter-spacing: -.025em; }
+.swell { position: absolute !important; left: 0; top: -40px; height: calc(100% + 70px); pointer-events: none; }
+.ebb { position: relative; height: 24px; }
 
 /* Stories */
 .stack-of { position: relative; display: grid; margin: 8px 14px 14px; touch-action: pan-y; cursor: pointer; }
@@ -198,15 +202,19 @@ canvas { display: block; width: 100%; height: 100%; }
 .story { font: 400 2.375rem/1.08 var(--font-voice); letter-spacing: -.02em; }
 .story.long { font-size: 1.75rem; line-height: 1.16; }
 
-.read { display: grid; gap: 5px; padding: 14px 0 18px; border-top: 1px solid var(--line); }
-.read > :first-child { display: flex; justify-content: space-between; color: var(--ink-soft); }
+/* Reading. The line beside the pieces swings once for every minute. */
+.to-read { position: relative; display: grid; gap: 50px; padding: 4px 0 10px; }
+.minutes { position: absolute; right: -10px; top: 0; width: 76px; pointer-events: none; }
+.read { display: grid; gap: 7px; padding-right: 82px; }
+.piece { font: 400 min(2.0625rem, 9vw)/1.06 var(--font-voice); letter-spacing: -.025em; text-wrap: balance; }
+
 .own:first-child { border-top: 0; padding-top: 0; }
 .words { white-space: pre-wrap; }
 
 /* Tonight: one large poster, and the others standing on the line of the bar below. */
 /* It fills the screen exactly. It scrolls only if very large text leaves no other way to reach the button. */
-.tonight { --shelf: calc((min(100vw, 560px) - 15px) / 4); position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
-.large { position: absolute; inset: 0 0 calc(var(--shelf) + 9.2rem); touch-action: pan-y; }
+.tonight { --shelf: calc((min(100vw, 560px) - 18px) * 1.5 / 7); position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
+.large { position: absolute; inset: 0 0 calc(var(--shelf) * 1.22 + 9.2rem); touch-action: pan-y; }
 .tonight.alone { --shelf: 0px; }
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 150vw, 840px); overflow: hidden; background: var(--ground); isolation: isolate; pointer-events: none; }
 .cover .poster { border-radius: 0; }
@@ -215,13 +223,17 @@ canvas { display: block; width: 100%; height: 100%; }
 .cover::before { content: none; }
 .cover.pale::before { content: ""; height: min(275px, 70%); background: linear-gradient(to top, var(--ground) 18%, color-mix(in srgb, var(--fade) 45%, var(--ground)) 40%, var(--fade) 62%, #fff); mix-blend-mode: multiply; }
 .cover.pale::after { height: min(170px, 45%); background: linear-gradient(to top, var(--ground) 34%, transparent); }
-.tonight section { position: relative; display: grid; gap: 8px; margin-top: auto; padding: 0 var(--space-4) 12px; pointer-events: none; }
+.tonight section { position: relative; display: grid; gap: 8px; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
 .tonight section a, .tonight section button { pointer-events: auto; }
 .tonight h1 { font: 400 clamp(2.1rem, min(16vw, 300vw / var(--letters)), 5rem)/.94 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
 .shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 3px; height: var(--shelf); touch-action: none; }
-.shelf button { position: relative; flex: none; width: calc((100% - 15px) / 6); padding: 0; border: 0; background: none; overflow: hidden; cursor: pointer; }
+.shelf button { position: relative; flex: none; width: calc((100% - 18px) / 7); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.22, .8, .25, 1); }
+/* The one that is shown stays in its place and only stands taller. The outermost lean in, to stay on the screen. */
+.shelf [aria-current] { z-index: 1; transform: scale(1.22); }
+.shelf [aria-current]:first-child { transform-origin: 0 100%; }
+.shelf [aria-current]:last-child { transform-origin: 100% 100%; }
 .shelf .poster { position: absolute; inset: 0; border-radius: 0; }
-.shelf .poster .voice { padding: 5px; overflow-wrap: anywhere; font-size: .6875rem; line-height: 1.1; }
+.shelf .poster .voice { padding: 4px 3px; overflow-wrap: anywhere; font-size: .625rem; line-height: 1.1; }
 .gear { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 -11px 0 0; color: var(--ink-soft); }
 .head { display: flex; justify-content: space-between; align-items: center; }
 

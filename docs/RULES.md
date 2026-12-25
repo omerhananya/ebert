@@ -15,10 +15,10 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Tonight and Films
 
-- **Tonight:** seven films at most: the film he chose, then the suggestions below, then the top of the watchlist. The first is large and the others stand on the shelf. A film taken off tonight goes last until the app is reopened.
-- **The shelf:** a film picked from it changes places with the large one, and nothing else moves. A finger can slide along it. A swipe on the large poster takes the next place on the shelf, or puts the last one back, and a tap opens the film's page.
-- **Quick touches on the shelf:** the first is answered at once. For the next 0.3 seconds the same place does nothing, and of any others only the last one counts.
-- **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the large one, unless another was chosen for tonight since.
+- **Tonight:** seven films at most: the film he chose, then the suggestions below, then the top of the watchlist. They all stand on the shelf, and one of them is shown large. A film taken off tonight goes last until the app is reopened.
+- **The shelf:** it never moves. The film that is shown stays in its place and stands a little taller. A finger can slide along it. A swipe on the large poster goes to the next film on the shelf or the one before, and a tap opens the film's page.
+- **Quick touches on the shelf:** the film touched stands up at once. The large poster takes 0.76 seconds to arrive and changes at most once every 0.6 seconds. Of the touches in between, only the last one counts.
+- **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the one shown, unless another was chosen for tonight since.
 - **Watchlist order:** unless another order is chosen, films with packs come first, then the rest, each newest added first.
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
 - **Choosing an order:** a finger can slide over the choices, or straight from the button into them, and lifting it chooses.
@@ -45,13 +45,15 @@ Up to three films from the watchlist, picked in this order:
 ## Film page
 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
-- **Order:** the five pillars, every theme, where they split, anecdotes, then reading. Before the film, where they split and the anecdotes are left out.
+- **Order:** the five pillars, every theme, debate, anecdotes, then reading. Before the film, debate and anecdotes are left out.
 - **Opening:** the same for every film: poster, title, director, year and minutes. After the film it adds the day, the rating and the note written right after it, or otherwise the newest note.
-- **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer, or else the art director or set decorator; the cinematographer; the composer, or else the sound designer, sound editor or sound mixer. A missing one is left out.
-- **Without a pack:** the same page. The ribbons hang loose, with no beads, and the pillars do not open.
+- **Credits:** under each pillar, from TMDB: the writers, or the director if none are listed; the three billed first, in documentaries too; the production designer, or else the art director or set decorator; the cinematographer; the composer, or else the sound designer, sound editor or sound mixer. A missing one is left out. Lists of names take a comma before the last "and" when there are three or more, and one that needs a second line breaks before that "and".
+- **Without a pack:** the same page. The pillars do not open, and have no beads.
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom, and each page opens as the finger reaches it.
-- **Pillars and themes:** both open with their picture and their name as wide as the screen. The picture, the name and the one line under it move up with the page and stop at the top, and the rest is read below them. Scrolling never moves the lines of a picture, and a page ends where its text does.
+- **How a page opens:** pillars, themes, debate and reading all open the same way, with a picture, the page's name as wide as the screen and one line under it. They move up with the page and stop at the top, and the rest is read below them. Scrolling never moves a picture, and a page ends where its text does. A theme has no line under its name.
+- **Debate:** opens after the film. The line under the name is the question being answered, and the next question pushes it out. Each answer lies on a wave of its own, in the order the pack gives them.
+- **Reading:** the line under the name says which kinds there are. Beside the pieces runs a line that swings once for every minute of the one it passes, coloured by kind.
 - **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes. A long story is set smaller, so every card has one height and the page does not scroll.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
@@ -66,16 +68,19 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Which poster:** the film's own at TMDB stays unless something is wrong with it: a row of lettering above the fade, almost nothing to see there, or nearly all white where the title begins. Then the first of up to eight that TMDB marks as having no lettering, in TMDB's order, with none of these faults. If there is none, the film's own stays. A few chosen by hand, listed in `src/pick.ts`, come before this rule. Lettering is found by its shape, four or more alike in a row, so some titles are missed, and then the poster stays. Tested in `test/pick.test.ts`.
 - **Fade:** a poster that is dark in its lower part fades straight into the page. A light one sinks through one colour, taken from the most common colour of that part: the film's own colour if the two are within 30 degrees of hue, and otherwise a deeper shade of the paper.
 - **Colours:** the three strongest colours in the poster, lightened until they can be read on the background. A poster with fewer is filled up with its palest tone, and one with none that are strong uses its faint ones. No poster means the app's own colours.
-- **Below the weave:** Tonight, Watchlist and Watched sit on a ribbon in the colour of the outermost one above. Without a pack it is that same ribbon, running on.
+- **Below the weave:** Tonight, Watchlist and Watched sit on a ribbon in the colour of the outermost one above. Without a pack each of them has a ribbon of its own, which comes in under the title, runs past the pillars and ends at its bead. When one ends, the next moves over into its place. If a film has only two of them, the third ribbon fades away.
+- **Wear:** everything drawn is worn like old print, all equally, and the wear lies still. Controls are not worn: the bar at the bottom, buttons and the way back.
 - **Under the name:** who, when and how long take one line, set smaller when the names are long.
 - **Weave:** one ribbon for each theme, wider when more people raise it. A bead means someone ties the theme to that pillar, and an open bead waits for the film.
 - **Theme:** one thread for each person who raises it, from 3 to 9. The film's title and the theme's name are the seed for how they run: a rope, a plait, a warp or two sheaves, with its own turn, direction and lean. The same theme always gets the same weave, and themes next to each other never get the same kind. Genres shape the turn, as in Story. The far threads pass behind the theme's name and the near ones in front.
-- **Around the name:** in story, acting and sound, each heavy line is either behind the page's name or in front of it for its whole length. Story has one of each; in acting and sound they take turns. Above the name, the lines of story and sound pass over and under each other. A line is worn like old print, and swells and brightens as it turns towards you. The threads of a theme wind: behind the letters on one side of each turn, in front on the other.
-- **Story:** one turn for every 10 minutes of the film.
+- **Around the name:** in story, acting and sound, each heavy line is either behind the page's name or in front of it for its whole length. Story has one of each; in acting and sound they take turns. Above the name, the lines of story and sound pass over and under each other. A line swells and brightens as it turns towards you. The threads of a theme wind: behind the letters on one side of each turn, in front on the other.
+- **Story:** one full turn for every 20 minutes of the film.
 - **Acting:** the film's genres shape the line, averaged when there are several. With none known, it flows.
-- **Staging:** five layers traced from the light and dark parts of the poster.
-- **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides.
+- **Staging:** five layers traced from the light and dark parts of the poster, darkened where the name stands. Two of them come back in front of the letters' feet.
+- **Camera:** the published frame shape, or 1.85 to 1 when none is known. The strip moves on at the published average shot length. With none, it glides. The name stands in a frame of its own, and the nearest layer of that shot is in front of it.
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
+- **Debate, the picture:** one wave for each answer, in the colour it has further down. The first is in front of the name.
+- **Reading, the picture:** one coil for each piece, with one swing for every minute it takes. The shortest is in front of the name.
 - **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.
 - **Zoom:** the page only scrolls. Pinch, double tap and stretching past an edge are off, and touching a text box does not zoom in.

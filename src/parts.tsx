@@ -87,6 +87,12 @@ export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 
   );
 }
 
+/** A list of names. One that is too long for its line breaks before the "and". */
+export function Names({ text }: { text: string }) {
+  const at = text.lastIndexOf(' and ');
+  return at < 0 ? <>{text}</> : <>{text.slice(0, at)} <span class="last">{text.slice(at + 1)}</span></>;
+}
+
 /** The one line under a film's name. */
 export const Facts = ({ text }: { text: string }) => <p class="body facts" style={{ '--letters': text.length } as CSSProperties}>{text}</p>;
 

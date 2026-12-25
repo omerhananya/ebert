@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, drawPillar, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, drawDebate, drawMinutes, drawOwn, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -65,7 +65,13 @@ test('every picture draws with and without facts, at any moment, using real numb
   });
   Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => new Proxy(pen, { get: (own, name: string) => (name === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : own[name]) }) }) } });
   for (const facts of [pack.facts, {}]) for (const pillar of PILLARS) for (const t of [0, 0.5, 13, 4000]) {
-    drawPillar(pillar, pen as never, sceneOf({ ...pack, facts }, PLAIN, ['Drama']), t);
+    for (const near of [false, true]) drawPillar(pillar, pen as never, sceneOf({ ...pack, facts }, PLAIN, ['Drama']), t, near);
+  }
+  const scene = sceneOf(pack, PLAIN, ['Drama']), piece = (minutes: number) => ({ minutes, colour: '#ff8040' });
+  for (const t of [0, 13, 4000]) for (const near of [false, true]) {
+    for (const voices of [0, 1, 2, 7]) drawDebate(pen as never, scene, voices, t, near);
+    for (const pieces of [[], [piece(1)], [piece(5), piece(40), piece(300)]]) { drawReading(pen as never, pieces, t, near); drawMinutes(pen as never, 76, 900, t, pieces, pieces.map((_, i) => [i * 200, 150])); }
+    for (const beads of [0, 1, 2, 3]) for (const colours of [['#ff8040'], ['#ff8040', '#80ff40', '#4080ff']]) drawOwn(pen as never, 390, 1000, t, colours, Array.from({ length: beads }, (_, i) => ({ y: 780 + i * 72, full: 0.5 })));
   }
 });
 
@@ -76,6 +82,15 @@ test('ribbons never bend sharply where they pass a pillar', () => {
   for (const line of lines) for (let i = 1; i < line.length; i++) {
     const [x, y] = line[i], [px, py] = line[i - 1];
     if (y > py && WEAVE_ROWS.slice(0, 4).some((row) => Math.abs((y + py) / 2 - row) < 3)) assert.ok(Math.abs((x - px) / (y - py)) < 0.15, `bends at ${y}`);
+  }
+});
+
+test('without a pack every ribbon ends at a bead of its own', () => {
+  for (const many of [2, 3]) for (const t of [0, 3, 9]) {
+    const ends: number[][] = [], beads: number[][] = []; let last: number[] = [];
+    const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? ((...a: number[]) => { if (key === 'lineTo') last = a; if (key === 'stroke' && own.strokeStyle !== GROUND) ends.push(last); if (key === 'arc') beads.push(a); return { addColorStop() {} }; }) });
+    drawOwn(pen, 390, 1000, t, ['#ff8040', '#80ff40', '#4080ff'], Array.from({ length: many }, (_, i) => ({ y: 780 + i * 72, full: 0 })));
+    for (const [x, y] of beads) assert.ok(ends.some((end) => Math.hypot(end[0] - x, end[1] - y) < 1), `no ribbon ends at ${x}, ${y}`);
   }
 });
 
