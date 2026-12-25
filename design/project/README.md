@@ -204,9 +204,9 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
   - **Its own lettering** is left out where it can be. Where it cannot, it is shown whole, and the picture has faded before any that lies under our name.
   - **A printed frame** or strip at the sides is trimmed away.
 - **The order before anyone sorts:** each film leads to the next through someone who worked on both. Chosen from board 107.
-  - A small line under the name says who, in plain words: "2015, also with Josh Brolin".
-  - It opens on the newest film with a pack. Nobody links two films in a row, so no one person fills the list.
-  - Colour decides between equal links, and picks the next film when nobody is shared. Then no line is written.
+  - A small line under the name says who, in plain words: "2015, also with Josh Brolin". **Two neighbours who share someone always say so,** in every order and on Watched, even when it is the same person again.
+  - It opens on the newest film with a pack, and avoids being led by one person twice in a row, so no one fills the list.
+  - Colour decides between equal links, and picks the next film when nobody is shared.
   - The order changes only when the list does. Every other order stays a tap away, and Watched opens on the latest.
 - **A long name** gets smaller, then more lines, and the band grows with it. It is never cut short.
 - **A film without a poster** gets a low, plain band with its name.
