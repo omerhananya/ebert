@@ -1,0 +1,19 @@
+<!-- @dsCard group="Pages" height=760 width=1210 subtitle="A chapter with a choice, one with a slide, and the first page. Try them" -->
+<link rel="stylesheet" href="../app.css">
+<script src="../bundle.js"></script>
+<style>main{display:grid;grid-template-columns:repeat(3,390px);gap:20px;--top:0px;--foot:0px}main .manual{min-height:0;margin:0;height:760px;overflow:hidden}main .pinned{position:relative;top:0}</style>
+<main>
+<div class="manual"><header class="pinned"><canvas data-scene="suspense"></canvas><h1><span>Suspense</span></h1></header><div class="lesson"><p class="idea">What changes when you know about the bomb?</p><div class="picks"><button aria-pressed="false">You don&rsquo;t know</button><button aria-pressed="true">You know</button></div><section><h2>What it is</h2><p class="tells">What a book says, in plain words.</p><p class="caption by">Its writer (the book)</p></section></div></div>
+<div class="manual"><header class="pinned"><canvas data-scene="focus"></canvas><h1><span>Focus</span></h1></header><div class="lesson"><p class="idea">Where do you look first?</p><div class="slides" style="--at:.8"><div class="rail-of"><span class="ribbon-of"></span><span class="bead-of"></span></div><input type="range" min="0" max="100" value="80" aria-label="How much is sharp" style="pointer-events:auto"><div class="ends-of caption"><span>All of it is sharp</span><span>Only one is</span></div></div><section><h2>What it does to you</h2><p class="tells">What a book says about the person watching.</p><p class="caption by">Its writer (the book)</p></section></div></div>
+<div class="manual"><header class="pinned"><canvas data-scene="guide"></canvas><h1><span>Guide</span></h1></header><p class="leads">How films work, and what that does to you.</p><a class="opens" href="#"><canvas data-scene="faces"></canvas><span class="named-so"><span>Faces</span></span><span class="asks">What is this person feeling?</span></a></div>
+</main>
+<script>
+document.querySelectorAll('[data-scene]').forEach((canvas) => {
+  const page = canvas.closest('.manual'), stand = { much: 0, pick: 0, since: 20 }, slide = page.querySelector('input'), picks = [...page.querySelectorAll('.picks button')];
+  const goal = () => (slide ? slide.value / 100 : picks.length ? picks.findIndex((b) => b.getAttribute('aria-pressed') === 'true') : 0);
+  stand.much = goal();
+  if (slide) slide.oninput = () => slide.parentElement.style.setProperty('--at', slide.value / 100);
+  picks.forEach((b) => { b.onclick = () => picks.forEach((o) => { o.setAttribute('aria-pressed', String(o === b)); }); });
+  Ebert.play(canvas, (g, w, h, t) => { stand.much += (goal() - stand.much) * 0.14; Ebert.drawScene(canvas.dataset.scene, g, w, h, t, stand); });
+});
+</script>

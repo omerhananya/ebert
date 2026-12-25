@@ -22,6 +22,8 @@ function shared(showing: string, other: string): { kind: 'poster' | 'name'; el: 
     if (!part === !otherPart) return;
     return as('name', find(part ? '[data-here]' : `[data-part="${CSS.escape(otherPart)}"]`));
   }
+  // A chapter's name in the Guide grows into its page. From one chapter to the next nothing is shared.
+  if (page === 'guide' && otherPage === 'guide') return !id === !otherId ? undefined : as('name', find(id ? '[data-here]' : `[data-part="${CSS.escape(otherId)}"]`));
   if (page === 'film' && !part) return as('poster', document.querySelector('.top.on') ? find('.top.on .tile') : find('.over .poster'));
   if (otherPage === 'film' && !otherPart) return as('poster', find(page ? `[data-film="${CSS.escape(otherId)}"] .poster` : '.cover:last-child .poster'));
 }
@@ -145,9 +147,10 @@ export function travel(from: string, to: string, change: () => void) {
     Object.assign(flying.style, { position: 'fixed', zIndex: '6', left: `${now.left}px`, top: `${now.top}px`, width: 'max-content', margin: '0', pointerEvents: 'none', transformOrigin: '0 0', font: own.font, letterSpacing: own.letterSpacing, color: own.color, whiteSpace: 'nowrap' });
     document.body.append(flying);
     copy = flying;
-    play(here.el, { opacity: [0, 0, 1] }, { duration: FLIGHT.duration });
+    // They change over only once the copy has all but landed, the page's own first, so the name is never seen twice and never pales.
+    play(here.el, { opacity: [0, 0, 1, 1], offset: [0, 0.84, 0.93, 1] }, { duration: FLIGHT.duration });
     const flight = play(flying, { transform: [`translate(${was.left - now.left}px, ${was.top - now.top}px) scale(${size! / parseFloat(own.fontSize)})`, 'none'] }, FLIGHT);
-    play(flying, { opacity: [1, 1, 0], offset: [0, 0.7, 1] }, { duration: FLIGHT.duration });
+    play(flying, { opacity: [1, 1, 0], offset: [0, 0.93, 1] }, { duration: FLIGHT.duration });
     flight.finished.then(() => flying.remove(), () => {});
   });
 }

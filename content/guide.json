@@ -1,0 +1,449 @@
+{
+  "sources": [
+    {
+      "id": "film-art",
+      "person": "David Bordwell and Kristin Thompson",
+      "title": "Film Art: An Introduction, 7th ed.",
+      "year": 2004,
+      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "suspense",
+      "name": "Suspense",
+      "ask": "What changes when you know about the bomb?",
+      "words": [
+        "suspense",
+        "surprise",
+        "tension"
+      ],
+      "terms": [
+        "Scene",
+        "Narrative form",
+        "Diegesis"
+      ]
+    },
+    {
+      "id": "faces",
+      "name": "Faces",
+      "ask": "What is this person feeling?",
+      "words": [
+        "face",
+        "close-up"
+      ],
+      "terms": [
+        "Close-up",
+        "Montage",
+        "Eyeline match"
+      ]
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "ask": "Where do you look first?",
+      "words": [
+        "deep focus",
+        "shallow focus",
+        "depth of field",
+        "viewers looked"
+      ],
+      "terms": [
+        "Racking focus",
+        "Depth of field",
+        "Deep space"
+      ],
+      "is": {
+        "text": "In deep focus, what is close and what is far away are both sharp. In shallow focus, only one plane is.",
+        "source": "film-art",
+        "at": "glossary"
+      }
+    },
+    {
+      "id": "framing",
+      "name": "Framing",
+      "ask": "How do you make a room feel smaller?",
+      "words": [
+        "framing",
+        "frame",
+        "wide shot",
+        "low angle",
+        "high angle"
+      ],
+      "terms": [
+        "Angle of framing",
+        "Aspect ratio",
+        "Canted framing"
+      ],
+      "is": {
+        "text": "The height of framing is how far the camera is above the ground, whatever its angle.",
+        "source": "film-art",
+        "at": "glossary"
+      }
+    },
+    {
+      "id": "sound",
+      "name": "Sound",
+      "ask": "How much does the music change?",
+      "words": [
+        "music",
+        "score",
+        "silence"
+      ],
+      "terms": [
+        "Diegetic sound"
+      ],
+      "is": {
+        "text": "Sound from outside the space of the story, such as mood music, is called nondiegetic sound.",
+        "source": "film-art",
+        "at": "glossary"
+      }
+    },
+    {
+      "id": "editing",
+      "name": "Editing",
+      "ask": "When would you cut?",
+      "words": [
+        "cut",
+        "editing",
+        "long take"
+      ],
+      "terms": [
+        "Shot/reverse shot",
+        "Long take",
+        "Jump cut"
+      ],
+      "is": {
+        "text": "A cut is a change from one framing to another in an instant.",
+        "source": "film-art",
+        "at": "glossary"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "term": "Angle of framing",
+      "text": "Where the frame is in relation to what it shows: above it, looking down, on the same level, or below it, looking up.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Aspect ratio",
+      "text": "The width of the frame in relation to its height.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Backlighting",
+      "text": "Light from the side opposite the camera. It usually draws a thin bright line round the figures.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Canted framing",
+      "text": "A view that is not level. One side is lower than the other, so that everything seems to slant.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Cinematography",
+      "text": "All that is done to the film by the camera while shooting, and by the laboratory afterwards.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Close-up",
+      "text": "A framing that shows something relatively large, most often a person’s head from the neck up.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Contrast",
+      "text": "The difference between the brightest and the darkest parts of the frame.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Crane shot",
+      "text": "The camera is above the ground, and moves through the air in any direction.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Crosscutting",
+      "text": "Editing that goes back and forth between things that happen in different places, usually at the same time.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Cut",
+      "text": "A change from one framing to another in an instant.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Cut-in",
+      "text": "A sudden shift from a distant framing to a closer view of some part of the same space.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Deep focus",
+      "text": "A use of the lens and the light that keeps both what is close and what is far away sharp.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Deep space",
+      "text": "What is in the picture is arranged so that the nearest plane and the farthest are a long way apart.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Depth of field",
+      "text": "The nearest and farthest planes in front of the lens between which everything is sharp.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Diegesis",
+      "text": "The world of the film’s story, with the events and places in it that are never shown.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Diegetic sound",
+      "text": "Any voice, music, or noise that comes from something in the world of the film.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Dissolve",
+      "text": "One picture slowly disappears while the next one appears. For a moment they are both there.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Editing",
+      "text": "Choosing and joining the shots. In the finished film, how the shots relate to each other.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Establishing shot",
+      "text": "A shot, usually from far off, that shows how the people, the things, and the setting of a scene lie in the space.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Eyeline match",
+      "text": "The first shot shows someone looking off to one side. The second shows what they see.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Fade",
+      "text": "A dark screen brightens until a shot appears, or a shot disappears as the screen darkens.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Following shot",
+      "text": "The framing shifts to keep someone who moves on screen.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Frame",
+      "text": "A single picture on the strip of film. Many in quick succession seem to move.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Framing",
+      "text": "Using the edges of the frame to choose and arrange what will be seen.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Genre",
+      "text": "A type of film that people recognise by its familiar way of telling, such as musicals, gangster films, and Westerns.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Graphic match",
+      "text": "Two shots in a row joined so that their shapes or colours are strongly alike.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Hard lighting",
+      "text": "Light that makes shadows with sharp edges.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Height of framing",
+      "text": "How far the camera is above the ground, whatever its angle.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Iris",
+      "text": "A round mask that closes to end a scene or to pick out a detail, or opens to begin a scene.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Jump cut",
+      "text": "A cut that seems to interrupt a single shot. The people change in an instant and the background does not, or the other way round.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Long shot",
+      "text": "A framing that shows things small. Someone standing would be nearly as tall as the screen.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Long take",
+      "text": "A shot that goes on for an unusually long time before the next one.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Mask",
+      "text": "A screen in the camera or the printer that blocks part of the frame and changes the shape of the picture.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Medium close-up",
+      "text": "A framing where someone seen from the chest up would fill most of the screen.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Medium long shot",
+      "text": "A framing at a distance where something about four or five feet high fills most of the screen, top to bottom.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Medium shot",
+      "text": "A framing where someone seen from the waist up would fill most of the screen.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Mise-en-scène",
+      "text": "All that is placed in front of the camera to be filmed: the settings and props, the lighting, the costumes and makeup, and how the figures behave.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Montage",
+      "text": "Another word for editing. Also an approach of Soviet filmmakers in the 1920s, which sets pictures against each other to make ideas that neither has alone.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Montage sequence",
+      "text": "A part of a film that sums up a subject, or a stretch of time, in a few short pictures.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Narrative form",
+      "text": "A film whose parts are a series of events that cause one another, in time and in space.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Nondiegetic sound",
+      "text": "Sound from outside the space of the story, such as mood music or a narrator.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Pan",
+      "text": "The camera turns to the right or the left, and the frame scans the space from side to side.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Point-of-view shot",
+      "text": "A shot from about where someone’s eyes would be, showing what they would see.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Racking focus",
+      "text": "The sharp part shifts from one plane to another during a shot.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Rate",
+      "text": "How many frames are shot, or shown, in a second. When the two differ, the action looks slow or fast.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Scene",
+      "text": "A part of a story film that takes place in one time and space, or that goes back and forth between things that happen at once.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Shallow focus",
+      "text": "A small depth of field, which keeps only one plane sharp. It is the opposite of deep focus.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Shallow space",
+      "text": "The action is staged in few planes of depth. It is the opposite of deep space.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Shot/reverse shot",
+      "text": "Shots that go back and forth between people, most often while they talk.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Superimposition",
+      "text": "More than one picture on the same strip of film.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Tilt",
+      "text": "The camera swivels up or down on a support that stays where it is.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Tracking shot",
+      "text": "The frame travels through space: forward, backward, or to the side.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Wipe",
+      "text": "A line passes across the screen, and the next shot takes the place of the last as it goes.",
+      "source": "film-art",
+      "at": "glossary"
+    },
+    {
+      "term": "Zoom lens",
+      "text": "A lens that can be changed during a shot. One way it enlarges the picture and flattens it, and the other way it does the opposite.",
+      "source": "film-art",
+      "at": "glossary"
+    }
+  ]
+}

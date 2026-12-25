@@ -2,7 +2,7 @@
 // With --check it only checks. With --fixture it adds the test fixture, for local development.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { checkPack, checkQuestions } from './check-pack.ts';
+import { checkGuide, checkPack, checkQuestions } from './check-pack.ts';
 
 const root = new URL('../', import.meta.url);
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
@@ -17,6 +17,7 @@ const check = (file: string, run: (data: any) => string[]) => {
 };
 
 check('content/questions.json', checkQuestions);
+check('content/guide.json', checkGuide);
 const packs = readdirSync(new URL('packs/', root)).filter((f) => f.endsWith('.json')).sort().map((f) => {
   const slug = f.slice(0, -5);
   return { slug, pack: check(`packs/${f}`, (data) => checkPack(data, slug)) };

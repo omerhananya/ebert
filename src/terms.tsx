@@ -1,4 +1,5 @@
 // A craft term, explained on a card where it is used.
+import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { sourcesFor, withTerms, type Pack, type Term } from './pack.ts';
 import { By } from './parts.tsx';
@@ -6,19 +7,24 @@ import { moving } from './picture.tsx';
 
 /** Text from a pack, with a line under each term it explains. `dark` is for watch mode, where nothing is bright and nothing moves. */
 export function Told({ pack, text, dark }: { pack: Pack; text: string; dark?: boolean }) {
+  return <Marked text={text} terms={pack.terms.filter((t) => sourcesFor(pack, t).length)} by={(t) => <By pack={pack} item={t} />} dark={dark} />;
+}
+
+/** Text with a line under each of the terms in it. `by` says where the meaning of a term comes from. */
+export function Marked({ text, terms, by, dark }: { text: string; terms: Term[]; by: (term: Term) => ComponentChildren; dark?: boolean }) {
   const [open, setOpen] = useState<Term | null>(null);
-  const parts = withTerms(text, pack.terms.filter((t) => sourcesFor(pack, t).length));
+  const parts = withTerms(text, terms);
   return (
     <>
       {parts.map((part, i) => (typeof part === 'string' ? part : <button key={i} class="term" aria-haspopup="dialog" onClick={() => setOpen(part.term)}>{part.said}</button>))}
-      {open && <Card pack={pack} term={open} dark={dark} onClose={() => setOpen(null)} />}
+      {open && <Card term={open} by={by(open)} dark={dark} onClose={() => setOpen(null)} />}
     </>
   );
 }
 
 const AWAY = 340; // ms. app.css has the same.
 /** It comes up from below. A tap anywhere, a flick down or Escape sends it away. */
-function Card({ pack, term, dark, onClose }: { pack: Pack; term: Term; dark?: boolean; onClose: () => void }) {
+export function Card({ term, by, dark, onClose }: { term: Term; by: ComponentChildren; dark?: boolean; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null), card = useRef<HTMLDivElement>(null), start = useRef<number | null>(null), leaving = useRef(0), pulled = useRef(false);
   const still = dark || !moving();
   useLayoutEffect(() => {
@@ -47,7 +53,7 @@ function Card({ pack, term, dark, onClose }: { pack: Pack; term: Term; dark?: bo
         <div class="paper">
           <h2>{term.term}</h2>
           <p class="means">{term.definition}</p>
-          <By pack={pack} item={term} />
+          {by}
         </div>
       </div>
     </dialog>

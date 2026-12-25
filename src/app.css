@@ -50,6 +50,9 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 .tabs { --accent: var(--bar-colour); z-index: 5; padding-bottom: var(--base); }
 .tabs a { min-height: var(--bar); }
+/* Always icons. The one he is on is bolder, lighter and a little filled in. */
+.tabs path { transition: stroke-width .2s, fill .2s; }
+.tabs a[aria-current] path { stroke-width: 2.7; fill: color-mix(in srgb, currentColor 26%, transparent); }
 .tabs:not(:has(.rail)) { padding-left: 16px; padding-right: 16px; }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
 .rail { position: relative; width: 100%; max-width: 560px; height: var(--bar); }
@@ -507,3 +510,61 @@ canvas { display: block; width: 100%; height: 100%; }
 [data-flies] { isolation: isolate; }
 .flying .opening { overflow: visible; }
 .flying .opening header::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); opacity: 0; }
+
+/* The Guide: a book, on paper. The only light pages in the app. */
+:root { --night: var(--ground); }
+body { transition: background-color .3s; }
+.on-paper body { background: var(--paper); }
+.manual { --ground: var(--paper); --ink: var(--print); --ink-soft: var(--print-soft); --accent: var(--rust); --own: var(--rust); min-height: 100dvh; margin-bottom: calc(-1 * (var(--foot) + var(--space-4))); padding-bottom: calc(var(--foot) + 26px); background: var(--ground); color: var(--ink); font-family: var(--font-voice); }
+.manual + .top::before { content: none; }
+.manual .term-card { --ground: var(--night); }
+.manual .card::before { background: #3c80b6; }
+.manual .card::after { background: #e1985b; }
+.pinned { position: sticky; z-index: 2; top: -222px; height: calc(var(--top) + 372px); background: var(--ground); pointer-events: none; }
+.pinned::before, .opens::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 168px; background: linear-gradient(to top, var(--ground) 12%, color-mix(in srgb, var(--ground) 82%, transparent) 34%, color-mix(in srgb, var(--ground) 36%, transparent) 64%, transparent); }
+.pinned::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; background: linear-gradient(var(--ground), transparent); }
+.pinned h1 { position: absolute; left: 18px; bottom: 14px; font: 400 min(84px, 21.5vw)/.84 var(--font-voice); letter-spacing: -.048em; white-space: nowrap; }
+.pinned h1.long { font-size: min(72px, 18.4vw); }
+.pinned h1 span, .named-so span { display: inline-block; }
+.leads { padding: 14px var(--space-4) 34px; font-size: min(1.875rem, 8vw); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.opens { position: relative; display: block; padding-bottom: 44px; }
+.opens canvas { height: 230px; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+.opens::before { z-index: 1; bottom: auto; top: 92px; height: 140px; }
+.named-so { position: relative; z-index: 1; transition: opacity .2s; display: block; margin-top: -52px; padding: 0 var(--space-4); font-size: min(74px, 19vw); line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
+.asks { display: block; padding: 8px var(--space-4) 0; color: var(--ink-soft); font-size: min(1.375rem, 6.4vw); line-height: 1.2; text-wrap: balance; }
+.right > :is(.named-so, .asks) { text-align: right; padding-left: 70px; }
+.onto { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 60px; padding: 0 var(--space-4); border: 0; background: none; color: var(--ink); font: 400 min(2.375rem, 10vw)/1.1 var(--font-voice); letter-spacing: -.035em; text-align: left; cursor: pointer; }
+.lesson + .onto, .opens + .onto { margin-top: 26px; }
+.lesson { padding: 14px var(--space-4) 0; }
+.lesson > .idea { font-size: min(1.9375rem, 8.4vw); text-wrap: balance; }
+.lesson > .onto { margin-top: 8px; padding: 0; }
+.lesson section { margin-top: 42px; }
+.lesson h2 { margin-bottom: 8px; color: var(--accent); font-size: min(2.125rem, 9.2vw); font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
+.plainly h2 { color: var(--ink); }
+.tells { font-size: 1.4375rem; line-height: 1.34; letter-spacing: -.008em; }
+.manual .by { margin-top: 9px; }
+.picks { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; }
+.picks button, .some-words button, .every-word button { position: relative; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(1.4375rem, 6.4vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; }
+.picks [aria-pressed=true] { color: var(--ink); }
+.picks button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 6px; background: var(--accent); -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s cubic-bezier(.22, .8, .25, 1); }
+.picks [aria-pressed=true]::after { transform: none; }
+/* The bead starts clear of the edge, where a finger would begin the swipe back. */
+.slides { position: relative; margin: 14px 0 0; }
+.rail-of { position: relative; height: 48px; margin: 0 -6px 0 8px; touch-action: pan-y; cursor: pointer; }
+.ribbon-of { position: absolute; left: -28px; right: 6px; top: 20.5px; height: 7px; background: var(--accent); -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
+.bead-of { position: absolute; top: 11px; left: calc(1px + var(--at) * (100% - 28px)); width: 26px; height: 26px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--ground); }
+.slides input { position: absolute; inset: 0 0 auto; width: 100%; height: 48px; opacity: 0; pointer-events: none; }
+.slides:focus-within .bead-of { outline: 2px solid var(--ink); outline-offset: 5px; }
+.slides:not(:has(:focus-visible)) .bead-of { outline: 0; }
+.ends-of { display: flex; justify-content: space-between; gap: 20px; color: var(--ink-soft); }
+.shown-in { display: flex; gap: 16px; margin-top: 16px; }
+.shown-in + .shown-in { margin-top: 30px; }
+.shown-in > a { flex: none; }
+.shown-in .poster { width: 76px; border-radius: 3px; }
+.shown-in h3 { font-size: 1.3125rem; font-weight: 400; line-height: 1.1; }
+.shown-text { margin-top: 6px; font-size: 1.1875rem; line-height: 1.32; letter-spacing: -.005em; }
+.some-words { display: flex; flex-wrap: wrap; gap: 2px 24px; }
+.some-words button { color: var(--ink); font-size: 1.5625rem; }
+.some-words span { background: linear-gradient(var(--accent), var(--accent)) 0 96% / 100% 3px no-repeat; }
+.every-word { display: grid; justify-items: start; padding: 10px var(--space-4) 0; }
+.every-word button { width: 100%; color: var(--ink); font-size: 1.6875rem; }
