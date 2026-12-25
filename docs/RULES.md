@@ -55,6 +55,7 @@ Up to three films from the watchlist, picked in this order:
 - **Debate:** opens after the film. The line under the name is the question being answered, and the next question pushes it out. Each answer lies on a wave of its own, in the order the pack gives them.
 - **Reading:** the line under the name says which kinds there are. Each piece names its kind in the colour of its leaves in the book.
 - **Marking a reading:** the bead beside a piece is empty at first. One touch half fills it, for later, the next fills it, for read, and a third empties it. A mark belongs to the piece's link, so it holds wherever that piece is listed. The marks are never added up.
+- **A kept line comes back:** on every other film that shares someone or a theme with the film it was kept from. Someone is shared when the same person did the same work on both, looked for in this order: director, writer, cinematographer, composer, production designer, and the three billed first. A theme is shared when it has the same name in both packs, and is looked for only if no one is shared. The label names the film and what is shared. All such lines are shown side by side, the film with the newest line first.
 - **A line to keep:** offered once a piece is marked as read. It is saved with the piece's title, author, outlet and link, and without the quotation marks around it. It is shown under its piece, in Notes and in the Notebook, never as the reader's own words from last time, and it is not part of the Notes picture.
 - **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes. A long story is set smaller, so every card has one height and the page does not scroll.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
@@ -63,10 +64,13 @@ Up to three films from the watchlist, picked in this order:
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
 - **Last time:** once the film is watched, the newest words written right after it are shown under the opening, or otherwise the newest of all. They say Today on the day they were written.
 - **Notes:** every note, review draft and Letterboxd review of the film, newest first by the day it was written. A Letterboxd review cannot be changed here.
+- **What a note is about:** one pillar, or the whole film when none is chosen. It is set already when the writing starts from a pillar's page or on a cue in watch mode. Reviews and kept lines have none.
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
-- **Notebook:** the same words for every film. The film written about last comes first, and under it all its words, newest first. The search finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
-- **Notebook as text:** one Markdown file with everything in it, in the same order: a heading for each film, and one with the kind and the date for each note.
+- **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
+- **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
+- **Notebook search:** finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
+- **Notebook as text:** one Markdown file with everything in it, in the same order: a heading for each film, and one with the kind, the pillar and the date for each note.
 - **Kept safe:** notes and marks stay on the phone and are in the backup.
 
 ## Pictures

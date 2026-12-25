@@ -89,7 +89,7 @@ Everything drawn is one of two kinds.
 
 How they go together:
 
-- One picture on a page, at the top. Below it, one motif carries on in the picture's colours. A page has no second picture, and no more than two motifs in view at once.
+- One picture on a page, at the top. Below it, one motif carries on in the picture's colours. A page has no second picture, and no more than two motifs in view at once. The Notebook is the one exception: the pillars' pictures meet there, a part of each, because it gathers what was written on their pages.
 - The picture is what moves most. A motif only sways.
 - A motif becomes a picture only where the page is about the thing it stands for: written lines on Notes, ribbons on a theme.
 - A new page first looks for a motif that already says it. A new picture is drawn only for a new kind of subject.
@@ -136,7 +136,8 @@ How they go together:
 
 - They are as large as anyone's, in the same face, and dated. On the film's page they come first.
 - Their picture is made of written lines: one slab for each word, as long as the word is. Bare ruled lines mean nothing has been written yet. The lines never spell anything out.
-- Each film has its page of Notes, and the Notebook has them all, film by film, with the newest first.
+- Each film has its page of Notes. The Notebook gathers them all, two ways round: one film with its poster and a part of each pillar's picture over the notes on it, or one pillar with its films. The colours are always those of the film the words are about.
+- A line kept from one film comes back on another that shares someone or a theme with it, and says which. Several lie side by side under one written line. They come after their own words, never before.
 - A line kept from something they read is someone else's. It stands in quotation marks with its writer, and is never shown as their own.
 - They stay on the phone, unless they save the Notebook as text themselves. A review goes to Letterboxd only when they copy it and paste it there themselves.
 - Never count them, rate them or ask for more.

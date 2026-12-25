@@ -1,32 +1,33 @@
 // His own words: on a film's pages, while writing, and all together in the Notebook.
-import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
-import { drawNotes, drawWords, lengthsOf, mix, GROUND } from './art.ts';
-import { bare, isWatched, lastTime, markdownOf, plain, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
-import type { Pack } from './pack.ts';
-import { Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useScene } from './parts.tsx';
-import { Picture } from './picture.tsx';
+import type { ComponentChildren, CSSProperties } from 'preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { drawNotes, drawPillar, drawRun, drawStops, drawWords, FEET, GROUND, lengthsOf, mix, SHEET } from './art.ts';
+import { bare, isWatched, lastTime, markdownOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
+import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
+import { moving, Picture } from './picture.tsx';
 import { Unfolding } from './pages.tsx';
 import { send } from './send.ts';
 import { edit, useStore } from './store.ts';
 import { AGAIN, go } from './way.ts';
 
-export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from }: Pick<Note, 'moment' | 'review' | 'from'> = {}) {
+export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillar }: Pick<Note, 'moment' | 'review' | 'from' | 'pillar'> = {}) {
   const now = new Date().toISOString();
-  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now, ...(moment && { moment }), ...(review && { review }), ...(from && { from }) });
+  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now, ...(moment && { moment }), ...(review && { review }), ...(from && { from }), ...(pillar && { pillar }) });
 }
 
+const ABOUT = ' about'; // what a draft is about is kept beside it
 /** Words being written, kept safe under `key` before they are saved. */
 export function useDraft(key: string, before = '') {
   const { library } = useStore();
   return {
     text: library.unsaved[key] ?? before,
     write: (value: string) => { void edit((l) => { if (value !== before) l.unsaved[key] = value; else delete l.unsaved[key]; }); },
-    save: (change: (notes: Note[]) => void) => edit((l) => { change(l.notes); delete l.unsaved[key]; }),
+    save: (change: (notes: Note[]) => void) => edit((l) => { change(l.notes); delete l.unsaved[key]; delete l.unsaved[key + ABOUT]; }),
   };
 }
 
-const about = (w: Words) => [w.kind, w.date && day(w.date)].filter(Boolean).join(', ');
+const about = (w: Words, pillar: Pillar | null | undefined = w.pillar) => [w.kind, pillar && pillarName(pillar), w.date && day(w.date)].filter(Boolean).join(', ');
 /** The words themselves. A line he kept stands in quotation marks, over who wrote it. */
 const Said = ({ words: { text, from } }: { words: Words }) => <><span class={size(text)}>{from ? `“${text}”` : text}</span>{from && <span class="caption soft">{from.author} ({from.outlet})</span>}</>;
 const size = (text: string) => (text.length > 260 ? 'wrote long' : 'wrote');
@@ -43,6 +44,29 @@ export function LastTime({ film }: { film: Film }) {
       <p class="caption soft">{date === day(today()) ? 'Today' : ['Last time', date].filter(Boolean).join(', ')}</p>
       <p class="wrote">{words.text}</p>
     </a>
+  );
+}
+
+/** The lines he kept from other films that share someone or a theme with this one, side by side under one written line. */
+export function Returning({ film }: { film: Film }) {
+  const { library, meta, packs } = useStore();
+  const back = returning(library, film.id, meta, packs);
+  if (!back.length) return null;
+  const alone = back.length === 1 && back[0].lines.length === 1;
+  return <section class={alone ? 'run alone' : 'run'} {...(!alone && { tabIndex: 0 })} aria-label="Lines you kept from other films">{back.map((b) => <From key={b.film.id} {...b} />)}</section>;
+}
+function From({ film, why, lines }: ReturnType<typeof returning>[number]) {
+  const { colours } = useLook(film), pieces = [...new Set(lines.map((w) => w.from!.url))];
+  return (
+    <div>
+      <p class="caption soft">Kept from {film.title}, {why}</p>
+      <div class="lines-of">
+        {lines.map((w) => {
+          const lengths = lengthsOf(w.text), colour = colours[pieces.indexOf(w.from!.url) % colours.length];
+          return <a key={w.id} href={filmPath(film, 'notes')}><Picture draw={(g, wide, h, t) => drawRun(g, wide, h, t, lengths, colour)} /><Said words={w} /></a>;
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -83,13 +107,14 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
 }
 
 /** Writing, on paper. `under` is what else can be done here. */
-export function Paper({ film, name, idea, text, write, empty = !text.trim(), onSave, under }: { film: Film; name: string; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
+export function Paper({ film, name, idea, text, write, empty = !text.trim(), onSave, about, under }: { film: Film; name: string; about?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
   return (
     <main class="writing" style={tint(useLook(film))}>
       <Top back={film.title} film={film} />
       <h1>{name}</h1>
       {idea && <p class="body soft">{idea}</p>}
       <div class="sheet-of"><textarea class="words" aria-label={name} placeholder="Write here" value={text} onInput={(e) => write(e.currentTarget.value)} /></div>
+      {about}
       <button class="btn primary label" disabled={empty} onClick={onSave}>Save</button>
       {under && <div class="row">{under}</div>}
     </main>
@@ -97,61 +122,179 @@ export function Paper({ film, name, idea, text, write, empty = !text.trim(), onS
 }
 
 /** The pages of a film that are for writing: a note, a review, a line from something in the pack, or one of them again. */
-export const WRITES = /^(write|review|line-\d+|edit-.+)$/;
+export const WRITES = /^(write(-(story|acting|staging|camera|sound))?|review|line-\d+|edit-.+)$/;
 export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: string }) {
   const { library } = useStore();
   const note = page.startsWith('edit-') ? library.notes.find((n) => n.id === page.slice(5)) : undefined;
   const review = note ? !!note.review : page === 'review';
   const piece = page.startsWith('line-') ? pack?.reading[Number(page.slice(5))] : undefined;
   const from: Source | undefined = note?.from ?? (piece && { title: piece.title, author: piece.author, outlet: piece.outlet, url: piece.url });
-  const { text, write, save } = useDraft(note?.id ?? (from ? `${film.id} ${from.url}` : review ? `${film.id} review` : film.id), note?.text);
+  const key = note?.id ?? (from ? `${film.id} ${from.url}` : page === 'write' ? film.id : `${film.id} ${page}`), { text, write, save } = useDraft(key, note?.text);
+  const pillar = PILLARS.find((p) => p === (library.unsaved[key + ABOUT] ?? note?.pillar ?? page.slice(6)));
   const back = () => go(filmPath(film, piece ? 'reading' : 'notes')), words = from ? bare(text) : text.trim();
   const keep = async (change: (notes: Note[]) => void) => { if (await save(change)) back(); };
   return (
     <Paper film={film} name={from ? 'A line to keep' : review ? 'Your review' : 'Your note'} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : review ? 'It stays on this phone. You can copy it to Letterboxd from your notes.' : undefined} text={text} write={write} empty={!words}
       onSave={() => keep((notes) => {
         const old = note && notes.find((n) => n.id === note.id);
-        if (old) { old.text = words; old.updatedAt = new Date().toISOString(); } else addNote(notes, film.id, words, { review, from });
+        if (old) { old.text = words; old.updatedAt = new Date().toISOString(); if (pillar) old.pillar = pillar; else delete old.pillar; } else addNote(notes, film.id, words, { review, from, pillar });
       })}
+      about={!review && !from && (
+        <div class="about">
+          <p class="caption soft">What is it about? Leave it for the whole film.</p>
+          <Stops on={pillar} film={film} pick={(p) => { void edit((l) => { l.unsaved[key + ABOUT] = p === pillar ? '' : p; }); }} />
+        </div>
+      )}
       under={note && <Confirm ask="Delete" sure="Delete it for good" onYes={() => keep((notes) => { notes.splice(notes.findIndex((n) => n.id === note.id), 1); })} />} />
   );
 }
 
-/** One film in the Notebook, and everything he wrote about it. */
+/** The five pillars as beads on a ribbon in the film's colour. The full one is chosen. */
+function Stops({ film, on, pick }: { film: Film; on?: Pillar; pick: (pillar: Pillar) => void }) {
+  const colour = useLook(film).colours[0], full = useRef<number[]>([]);
+  return (
+    <div class="stops">
+      <Picture draw={(g, w, h, t) => {
+        full.current = PILLARS.map((p, i) => { const goal = p === on ? 1 : 0, now = full.current[i] ?? goal; return moving() ? now + (goal - now) * 0.16 : goal; });
+        drawStops(g, w, h, t, colour, full.current);
+      }} />
+      {PILLARS.map((p) => <button key={p} aria-pressed={p === on} onClick={() => pick(p)}>{pillarName(p)}</button>)}
+    </div>
+  );
+}
+
+/** Some words in the Notebook. Touching them opens them for a change, or the film's notes where they cannot be changed here. */
+const Entry = ({ film, words: w }: { film: Film; words: Words }) => <a class="words-of" href={filmPath(film, w.id ? `edit-${w.id}` : 'notes')}><Said words={w} /><span class="caption soft">{w.from ? w.date && day(w.date) : about(w, null)}</span></a>;
+
+/** Part of a pillar's picture, drawn for one film, with the pillar's name standing in it. */
+function Strip({ pillar, film, tall }: { pillar: Pillar; film: Film; tall?: boolean }) {
+  const { packs } = useStore(), scene = useScene(film, packs.get(film.id));
+  const paint = (near: boolean) => (g: CanvasRenderingContext2D, w: number, h: number, t: number) => {
+    const scale = w / SHEET.width;
+    g.translate(0, h - 26 - FEET * scale); g.scale(scale, scale);
+    drawPillar(pillar, g, scene, t, near);
+  };
+  const Name = tall ? 'h1' : 'h2';
+  return <div class={tall ? 'strip tall' : 'strip'}><Picture draw={paint(false)} /><Name>{pillarName(pillar)}</Name><Picture class="nearer" draw={paint(true)} /></div>;
+}
+
+/** Words that belong to no pillar, under a written line of their own. */
+function Rest({ name, film, words }: { name: string; film: Film; words: Words[] }) {
+  const colour = useLook(film).colours[0], lengths = lengthsOf(words[0]?.text ?? '');
+  if (!words.length) return null;
+  return (
+    <section class="rest">
+      <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[14, colour], [31, mix(colour, GROUND, 0.6)]], 11)} />
+      <h2>{name}</h2>
+      {words.map((w, i) => <Entry key={w.id ?? i} film={film} words={w} />)}
+    </section>
+  );
+}
+
+/** One film and some of his words about it, under its poster. */
 function Chapter({ film, words }: { film: Film; words: Words[] }) {
   const colour = useLook(film).colours[0], lengths = lengthsOf((words.find((w) => !w.from) ?? words[0]).text);
   return (
     <section class="chapter">
       <a class="chapter-of" href={filmPath(film, 'notes')}>
-        <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[19, colour], [36, mix(colour, GROUND, 0.6)]], 11)} />
-        <Poster film={film} /><h2 class={film.title.length > 24 ? 'heading soft-long' : 'heading'}>{film.title}</h2>
+        <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[14, colour], [31, mix(colour, GROUND, 0.6)]], 11)} />
+        <Poster film={film} /><h2 class={film.title.length > 24 ? 'soft-long' : ''}>{film.title}</h2>
       </a>
-      {words.map((w, i) => <a class="words-of" key={w.id ?? i} href={filmPath(film, w.id ? `edit-${w.id}` : 'notes')}><span class="caption soft">{about(w)}</span><Said words={w} /></a>)}
+      {words.map((w, i) => <Entry key={w.id ?? i} film={film} words={w} />)}
     </section>
   );
 }
 
-let kept = ''; // the search, while the app is open
+// How the Notebook was left, while the app is open.
+let left: { way: 'film' | 'pillar'; film?: string; pillar?: Pillar; query: string | null } = { way: 'film', query: null };
+
 export function Notebook() {
   const { library } = useStore();
-  const [query, setQuery] = useState(kept), [said, setSaid] = useState('');
-  const save = () => send(markdownOf(library, day), `ebert-notebook-${today()}.md`, 'text/markdown').then(() => setSaid(''), () => setSaid('The file could not be shared.'));
-  const find = (text: string) => { kept = text; setQuery(text); };
-  useEffect(() => { const leave = () => find(''); addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
-  const all = wordsOf(library), wanted = plain(query), films = new Map(library.films.map((f) => [f.id, f]));
+  const [now, setNow] = useState(left), turn = (to: Partial<typeof left>) => { left = { ...left, ...to }; setNow(left); };
+  useEffect(() => { const leave = () => turn({ query: null }); addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
+  const all = wordsOf(library);
+  if (!all.length) return <div class="plain films"><h1 class="display">Notebook</h1><p class="body soft" role="status">What you write about a film is kept here. Notes is at the end of its page once you have seen it.</p></div>;
+  return now.query === null ? <Book all={all} now={now} turn={turn} /> : <Find all={all} query={now.query} turn={turn} />;
+}
+interface Open { all: Words[]; turn: (to: Partial<typeof left>) => void }
+
+function Find({ all, query, turn }: Open & { query: string }) {
+  const { library } = useStore();
+  const field = useRef<HTMLInputElement>(null), wanted = plain(query), films = new Map(library.films.map((f) => [f.id, f]));
+  useLayoutEffect(() => { scrollTo(0, 0); field.current?.focus(); }, []);
   const found = all.filter((w) => plain(`${w.text} ${w.from ? `${w.from.author} ${w.from.title}` : ''}`).includes(wanted) || plain(films.get(w.filmId)!.title).includes(wanted));
   return (
     <div class="plain films">
-      <div class="head"><h1 class="display">Notebook</h1></div>
-      {all.length > 0 && (
-        <div class="search">
-          <input class="field body" type="search" placeholder="Find in your notes" aria-label="Find in your notes" autocomplete="off" value={query} onInput={(e) => find(e.currentTarget.value)} />
-          {query && <button aria-label="Clear the search" onClick={() => find('')}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>}
-        </div>
-      )}
+      <div class="search">
+        <input ref={field} class="field body" type="search" placeholder="Find in your notes" aria-label="Find in your notes" autocomplete="off" value={query} onInput={(e) => turn({ query: e.currentTarget.value })} />
+        <button aria-label="Leave the search" onClick={() => turn({ query: null })}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
+      </div>
       {[...new Set(found.map((w) => w.filmId))].map((id) => <Chapter key={id} film={films.get(id)!} words={found.filter((w) => w.filmId === id)} />)}
-      {!found.length && <p class="body soft" role="status">{all.length ? 'Nothing you wrote has these words.' : 'What you write about a film is kept here. Notes is at the end of its page once you have seen it.'}</p>}
-      {all.length > 0 && !wanted && <div><button class="btn label" onClick={save}>Save it all as text</button><p class="caption soft" role="status">{said}</p></div>}
+      {!found.length && <p class="body soft" role="status">Nothing you wrote has these words.</p>}
     </div>
+  );
+}
+
+/** Two ways round the same words: one film and its pillars, or one pillar and its films. */
+function Book({ all, now, turn }: Open & { now: typeof left }) {
+  const { library } = useStore();
+  const [said, setSaid] = useState('');
+  const box = useRef<HTMLDivElement>(null), shade = useRef<HTMLDivElement>(null);
+  const films = [...new Set(all.map((w) => w.filmId))].map((id) => library.films.find((f) => f.id === id)!);
+  const film = films.find((f) => f.id === now.film) ?? films[0], pillar = now.pillar ?? all.find((w) => w.pillar)?.pillar ?? PILLARS[0];
+  useOpenTop();
+  // The two words at the top get a ground of their own once the large name has gone up behind them.
+  useLayoutEffect(() => {
+    const follow = () => {
+      const name = box.current?.querySelector('h1'), sheet = shade.current;
+      if (!name || !sheet) return;
+      sheet.classList.toggle('still', !moving());
+      sheet.classList.toggle('on', name.getBoundingClientRect().top < sheet.offsetHeight);
+    };
+    follow();
+    addEventListener('scroll', follow, { passive: true });
+    return () => removeEventListener('scroll', follow);
+  }, [now.way, film.id]);
+  const save = () => send(markdownOf(library, day), `ebert-notebook-${today()}.md`, 'text/markdown').then(() => setSaid(''), () => setSaid('The file could not be shared.'));
+  return (
+    <div class="book" ref={box}>
+      <div class="shade" ref={shade} />
+      <div class="turns">
+        {(['film', 'pillar'] as const).map((way) => <button key={way} aria-pressed={now.way === way} onClick={() => { turn({ way }); scrollTo(0, 0); }}>By {way}</button>)}
+        <button class="find" aria-label="Find in your notes" onClick={() => turn({ query: '' })}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg></button>
+      </div>
+      {now.way === 'film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
+      <div class="save"><button class="btn label" onClick={save}>Save it all as text</button><p class="caption soft" role="status">{said}</p></div>
+    </div>
+  );
+}
+
+function ByFilm({ films, film, words, turn }: { films: Film[]; film: Film; words: Words[]; turn: Open['turn'] }) {
+  const look = useLook(film), row = useRef<HTMLDivElement>(null);
+  // A film further along the row than the screen is wide is in view when the Notebook opens.
+  useLayoutEffect(() => { const here = row.current!.querySelector<HTMLElement>('[aria-pressed=true]')!; row.current!.scrollLeft = here.offsetLeft + here.offsetWidth / 2 - row.current!.clientWidth / 2; }, []);
+  return (
+    <div style={tint(look)}>
+      <div class={look.fade ? 'opening pale' : 'opening'}>
+        <Backdrop key={film.id} film={film} />
+        <header><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film, 'notes')}>{film.title}</a></h1></header>
+      </div>
+      <div class="row-of" ref={row}>{films.map((f) => <button key={f.id} aria-label={f.title} aria-pressed={f.id === film.id} onClick={() => turn({ film: f.id })}><Poster film={f} /></button>)}</div>
+      {PILLARS.map((p) => { const mine = words.filter((w) => w.pillar === p); return mine.length > 0 && <section key={p}><Strip pillar={p} film={film} />{mine.map((w) => <Entry key={w.id} film={film} words={w} />)}</section>; })}
+      <Rest name="The whole film" film={film} words={words.filter((w) => !w.pillar && !w.from)} />
+      <Rest name="Lines you kept" film={film} words={words.filter((w) => w.from)} />
+    </div>
+  );
+}
+
+function ByPillar({ films, pillar, words, turn }: { films: Film[]; pillar: Pillar; words: Words[]; turn: Open['turn'] }) {
+  const mine = films.filter((f) => words.some((w) => w.filmId === f.id)), first = mine[0] ?? films[0];
+  return (
+    <>
+      <Strip pillar={pillar} film={first} tall />
+      <Stops film={first} on={pillar} pick={(p) => turn({ pillar: p })} />
+      {mine.map((f) => <Chapter key={f.id} film={f} words={words.filter((w) => w.filmId === f.id)} />)}
+      {!mine.length && <p class="body soft">Nothing here yet. Under the paper you can choose which pillar a note is about.</p>}
+    </>
   );
 }

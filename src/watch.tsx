@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { addNote, Paper, useDraft } from './notes.tsx';
 import type { Film } from './library.ts';
-import { pillarName, sourcesFor, type Pack } from './pack.ts';
+import { pillarName, sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { By, filmPath, today, tint, useLook } from './parts.tsx';
 import { edit } from './store.ts';
 import { go } from './way.ts';
@@ -27,11 +27,14 @@ function useAwake() {
 
 export function Watch({ film, pack }: { film: Film; pack: Pack }) {
   useAwake();
+  const row = useRef<HTMLDivElement>(null), cues = pack.during.filter((cue) => sourcesFor(pack, cue).length);
+  /** The pillar of the cue on the screen. */
+  const about = () => cues[Math.round(row.current!.scrollLeft / row.current!.clientWidth)]?.pillar;
   return (
     <main class="watch-mode watch">
       <a class="close label" href={filmPath(film, 'finished')}>Close</a>
-      <div class="cues" tabIndex={0} aria-label="Things to notice. Swipe to move between them.">
-        {pack.during.filter((cue) => sourcesFor(pack, cue).length).map((cue, i) => (
+      <div class="cues" ref={row} tabIndex={0} aria-label="Things to notice. Swipe to move between them.">
+        {cues.map((cue, i) => (
           <section class="cue-text" key={i}>
             <p class="label">{pillarName(cue.pillar)}{cue.timestamp && `, around ${cue.timestamp.at}`}</p>
             <h2 class="cue">{cue.trigger}</h2>
@@ -40,7 +43,7 @@ export function Watch({ film, pack }: { film: Film; pack: Pack }) {
           </section>
         ))}
       </div>
-      <Jot film={film} />
+      <Jot film={film} about={about} />
     </main>
   );
 }
@@ -70,22 +73,24 @@ export function Stayed({ film }: { film: Film }) {
   return <Paper film={film} name="What stayed with you?" idea="Before you read what anyone else thought." text={text} write={write} onSave={done} under={<a class="btn quiet label" href={home}>Skip</a>} />;
 }
 
-function Jot({ film }: { film: Film }) {
+/** A note from the dark. It is about the pillar of the cue it was started on, and says so. */
+function Jot({ film, about }: { film: Film; about: () => Pillar | undefined }) {
+  const [pillar, setPillar] = useState<Pillar>();
   const [text, setText] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => { if (text !== null) field.current?.focus(); }, [text === null]);
 
-  if (text === null) return <button class="btn label" onClick={() => { setSaved(false); setText(''); }} aria-live="polite">{saved ? 'Saved. Jot another' : 'Jot a note'}</button>;
+  if (text === null) return <button class="btn label" onClick={() => { setSaved(false); setPillar(about()); setText(''); }} aria-live="polite">{saved ? 'Saved. Jot another' : 'Jot a note'}</button>;
   const submit = async (e: Event) => {
     e.preventDefault();
-    if (text.trim() && !(await edit((l) => addNote(l.notes, film.id, text, { moment: 'during' })))) return;
+    if (text.trim() && !(await edit((l) => addNote(l.notes, film.id, text, { moment: 'during', pillar })))) return;
     setSaved(!!text.trim());
     setText(null);
   };
   return (
     <form class="jot" onSubmit={submit}>
-      <input ref={field} class="field reading" aria-label="Note" enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => setText(e.currentTarget.value)} />
+      <input ref={field} class="field reading" aria-label={pillar ? `Note on ${pillar}` : 'Note'} placeholder={pillar && `On ${pillar}`} enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => setText(e.currentTarget.value)} />
       <button class="btn label">{text.trim() ? 'Save' : 'Cancel'}</button>
     </form>
   );

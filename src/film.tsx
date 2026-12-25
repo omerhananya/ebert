@@ -8,7 +8,7 @@ import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Names, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
-import { LastTime, NotesPage } from './notes.tsx';
+import { LastTime, NotesPage, Returning } from './notes.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -80,6 +80,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         </header>
       </div>
       <LastTime film={film} />
+      <Returning film={film} />
       <div class={pack ? undefined : 'hung'}>
       {!pack && <Picture class="own-ribbons" draw={own.draw} />}
       <div class="weave">
