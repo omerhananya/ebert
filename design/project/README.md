@@ -47,6 +47,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - The bar at the bottom is always `accent-soft`, whatever film is on screen. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view. A dark poster fades into the page; a pale one sinks through a colour that is already in it: the film's own where the paper has that hue, and otherwise a deeper shade of the paper. Never dye a poster with a colour it does not have there.
-- Words slide under the top bar at a clean edge. They are never faded or fogged.
+- Words slide under the top bar at a clean edge. They are never faded or fogged. On a film's page the ribbons run on over that edge, behind the way back, to the top of the screen.
+- A poster never comes up alone. Its fade and the film's name arrive with it, and move with it from page to page.
 - Nothing covers a poster but the end of its own fade. Tonight and every film's page show it across the top, with the text below.
 - On Tonight the other films stand on the line of the bottom bar as whole posters, edge to edge and flat. The one picked grows out of its place, and the large one takes that place, so no poster is seen twice and no place is ever empty.

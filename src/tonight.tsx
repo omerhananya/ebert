@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { evening, swap, type Film } from './library.ts';
-import { directorOf, filmPath, Poster, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
+import { directorOf, Facts, filmPath, Poster, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
 import { go } from './way.ts';
@@ -149,7 +149,7 @@ function Evening({ films, show }: { films: Film[]; show: (films: Film[]) => void
       </div>
       <section>
         <h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1>
-        {line && <p class="body soft">{line[0].toUpperCase() + line.slice(1)}</p>}
+        {line && <Facts text={line[0].toUpperCase() + line.slice(1)} />}
         {chosen
           ? <a class="btn primary label" href={filmPath(film, ready ? 'watch' : '')}>{ready ? 'Start watching' : 'Open film'}</a>
           : <button class="btn primary label" onClick={() => { left = null; void edit((l) => { l.pinned = film.id; }); }}>Watch it tonight</button>}

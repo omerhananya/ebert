@@ -7,7 +7,7 @@ import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import { PillarPage, Reading, Split, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, day, directorOf, filmPath, openTop, Outside, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Backdrop, day, directorOf, filmPath, Facts, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -78,7 +78,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         <Backdrop film={film} />
         <header>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
-          <p class="body soft">{[directorOf(film), film.year, runtime && `${runtime} minutes`].filter(Boolean).join(', ')}</p>
+          <Facts text={[directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ')} />
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
           {words && <p class="stayed">{words.text}</p>}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => { l.pinned = film.id; }); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
@@ -113,7 +113,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
             <a href={filmPath(film, 'reading')}>Reading</a>
           </nav>
         )}
-        <Actions film={film} />
+        <Actions film={film} colour={ribbons.at(-1)!.colour} />
       </div>
     </>
   );
@@ -121,22 +121,23 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
 
 /** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
 function Leave({ film }: { film: Film }) {
-  const bar = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null), shade = useRef<HTMLDivElement>(null);
+  useOpenTop();
   useLayoutEffect(() => {
     const follow = () => {
       const large = document.querySelector('.opening h1'), here = bar.current;
       if (!large || !here) return; // on the way to another page
-      here.classList.toggle('still', !moving());
+      const sheets = [here, shade.current!];
+      sheets.forEach((el) => el.classList.toggle('still', !moving()));
       const on = large.getBoundingClientRect().top < here.offsetHeight;
-      here.classList.toggle('on', on);
-      openTop(!on);
+      sheets.forEach((el) => el.classList.toggle('on', on));
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
     addEventListener('resize', follow);
-    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); openTop(false); };
+    return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
   }, [film.id]);
-  return <Top back={wayUp() ? 'Films' : 'Tonight'} film={film} name={film.title} bar={bar} />;
+  return <><div class="shade" ref={shade} /><Top back={wayUp() ? 'Films' : 'Tonight'} film={film} name={film.title} bar={bar} /></>;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {
@@ -154,7 +155,8 @@ function sites(film: Film, meta: Meta | undefined): [name: string, href: string,
   ];
 }
 
-function Actions({ film }: { film: Film }) {
+/** `colour` is that of the outermost ribbon above, which this one carries on. */
+function Actions({ film, colour }: { film: Film; colour: string }) {
   const { library, meta } = useStore();
   const watched = isWatched(library, film), rating = ratingOf(library, film), listed = listedAs(library, film);
   const seen = viewingsOf(library, film.id), lastSeen = seen[0]?.date ?? film.markedWatched;
@@ -162,7 +164,7 @@ function Actions({ film }: { film: Film }) {
   // Watched here can be undone here. A viewing from Letterboxd cannot.
   const fixed = watched && (!film.markedWatched || seen.length > 0);
   return (
-    <section class="own-beads">
+    <section class="own-beads" style={{ '--accent': colour } as CSSProperties}>
       <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => { l.pinned = film.id; }))}>Tonight</Toggle>
       {/* A film watched today would leave the list at once. */}
       {(listed || (lastSeen ?? '') < today()) && (

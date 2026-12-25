@@ -65,7 +65,12 @@ canvas { display: block; width: 100%; height: 100%; }
 /* A clean edge, never a haze: words slide under it whole. Over the picture of a pillar or a theme it needs nothing. */
 .top::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 70px); background: var(--ground); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); }
 .top.on::before, .plain .top::before { transform: none; }
-.pillar + .top::before { content: none; }
+.pillar + .top::before, .shade + .top::before { content: none; }
+/* On a film's own page the ground is a sheet of its own: words slide under it, and the ribbons run on over it to the top of the screen. */
+.shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 70px); background: var(--ground); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
+.shade.on { transform: none; }
+.shade.still { transition: none; }
+.shade + .top .called { padding-right: 108px; } /* room for the ribbons */
 .back { position: relative; z-index: 0; display: flex; align-items: center; gap: 10px; min-width: 60px; height: 54px; padding-right: 4px; color: var(--ink); pointer-events: auto; }
 .back::before { content: ""; width: 18px; height: 6px; background: var(--accent); }
 .back svg { position: relative; flex: none; }
@@ -78,7 +83,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .called { position: relative; display: flex; align-items: center; height: 54px; min-width: 0; padding-right: var(--space-4); font: 400 min(1.75rem, 34px, 7vw)/1.1 var(--font-voice); letter-spacing: -.015em; opacity: 0; transition: opacity .3s; }
 .called span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .called.long { font-size: min(1.25rem, 24px); }
-.called.long span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-wrap: balance; }
+.called.longest { font-size: min(1rem, 18px); }
+.called.long span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; text-wrap: balance; }
 .top.on .called { opacity: 1; }
 .top.still .called { transition: none; }
 .plain.films { padding-top: calc(var(--top) + 26px); }
@@ -94,6 +100,9 @@ canvas { display: block; width: 100%; height: 100%; }
 /* A film's page. It opens like a title card, the same for every film, and the ribbons come in under it. */
 .opening { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
 .over { position: absolute; inset: 0 0 auto; }
+/* The poster waits until it and its colours are both there, so that it and its fade come up as one. */
+.over .poster { transition: opacity .35s; }
+.over.waiting .poster { opacity: 0; }
 .over .poster { border-radius: 0; }
 .opening header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 4px var(--space-4) 14px; background: var(--ground); }
 .opening { isolation: isolate; }
@@ -104,11 +113,12 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening.pale header::after { content: ""; height: 70px; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(2.1rem, min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
+/* Who, when and how long: always one line, set smaller when the names are long. */
+.facts { width: 100%; color: var(--ink-soft); font-size: min(1rem, 20px, (min(100vw, 560px) - 40px) / (var(--letters) * .495)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .opening .stack { width: 100%; }
 .opening .btn { margin-top: 6px; }
 .stayed { font: 400 1.6875rem/1.2 var(--font-voice); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .weave { position: relative; height: 706px; }
-.weave.loose { -webkit-mask-image: linear-gradient(to top, transparent, #000 40px); mask-image: linear-gradient(to top, transparent, #000 40px); }
 .threads { position: absolute; top: 0; left: 0; }
 .part .caption { font-size: min(.8125rem, 17px); line-height: 1.35; }
 .part { position: absolute; left: var(--space-4); right: 112px; display: grid; gap: 2px; }
@@ -116,7 +126,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* The themes. The ribbons run on over them, and each ends at its own name. */
 .bands-of { display: grid; }
 .bands-of a { display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
-.weave .threads { z-index: 1; pointer-events: none; }
+.weave .threads { z-index: 2; pointer-events: none; }
 .under { display: grid; gap: 30px; padding: 26px var(--space-4) 0; }
 .lines { display: grid; }
 .lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
@@ -127,8 +137,10 @@ canvas { display: block; width: 100%; height: 100%; }
 .own-bead:disabled { opacity: 1; }
 .own-bead > span:first-child > span { display: block; }
 .big { font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
-.own-bead::before { content: ""; position: absolute; top: 0; bottom: 0; right: 8px; width: 7px; background: var(--accent); }
+.own-bead::before { content: ""; position: absolute; top: 0; bottom: 0; right: 7px; width: 6.6px; background: var(--accent); }
 .own-bead:first-child::before { background: linear-gradient(transparent, var(--accent) 60%); }
+/* Without a pack the outermost ribbon runs straight on into this one. */
+.loose ~ .under .own-bead:first-child::before { top: -27px; background: var(--accent); }
 .own-bead:nth-last-child(2)::before { background: linear-gradient(var(--accent) 40%, transparent); }
 .bead { position: relative; flex: none; width: 22px; height: 22px; border: 3px solid var(--accent); border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
 .bead::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform .3s; }
@@ -177,12 +189,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .stack-of { --paper: #f4f0e8; --print: #1f1c1a; }
 .stack-of::before { background: var(--second); transform: rotate(3.5deg); }
 .stack-of::after { background: var(--accent); transform: rotate(-2.5deg); }
-/* Every card shares one place, so the tallest sets the height and turning never moves the page. */
-.stack-of article { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 430px; padding: 28px 26px; border-radius: var(--radius-poster); background: var(--paper); color: var(--print); box-shadow: inset 0 0 44px #8a7d641f; }
+/* Every card shares one place and one height, which leaves the page nothing to scroll. A long story is set smaller to fit; see Stories. */
+.stack-of article { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; box-sizing: border-box; height: min(460px, 100dvh - var(--top) - var(--foot) - 214px); padding: 28px 26px; overflow: hidden; border-radius: var(--radius-poster); background: var(--paper); color: var(--print); box-shadow: inset 0 0 44px #8a7d641f; }
 .stack-of .by { color: inherit; }
-.flicks { display: flex; justify-content: space-between; padding: 0 14px; }
-.flicks .btn { min-width: 64px; color: var(--accent); }
-.flicks .btn + .btn { justify-content: flex-end; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .story { font: 400 2.375rem/1.08 var(--font-voice); letter-spacing: -.02em; }
 .story.long { font-size: 1.75rem; line-height: 1.16; }
@@ -271,12 +280,13 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* Going from page to page, what both pages share moves from its old place to its new one. */
 .tabs { view-transition-name: tabs; }
-.over .poster, .cover:last-child .poster, .top.on .tile { view-transition-name: poster; }
-.tinted:has(.top.on) .over .poster { view-transition-name: none; } /* the small one stands for it */
+.opening, .cover:last-child, .top.on .tile { view-transition-name: poster; } /* with its fade and its title, never the bare poster */
+.tonight section { view-transition-name: words; }
+.tinted:has(.top.on) .opening { view-transition-name: none; } /* the small one stands for it */
 ::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
 ::view-transition-old(tabs) { display: none; }
 ::view-transition-new(tabs) { animation: none; }
 ::view-transition-group(poster) { overflow: hidden; }
-::view-transition-old(poster), ::view-transition-new(poster) { height: 100%; object-fit: cover; }
+::view-transition-old(poster), ::view-transition-new(poster) { width: 100%; height: auto; } /* as wide as each other, so the two posters lie exactly on one another */
 ::view-transition-old(name), ::view-transition-new(name) { height: 100%; width: auto; }

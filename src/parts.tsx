@@ -58,7 +58,7 @@ export function useScene(film: Film, pack: Pack): Scene {
   return sceneOf(pack, look, meta[film.id]?.genres ?? []);
 }
 
-export function Poster({ film, size = 342 }: { film: Film; size?: 342 | 780 }) {
+export function Poster({ film, size = 342, onSeen }: { film: Film; size?: 342 | 780; onSeen?: () => void }) {
   const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(0); // the last size that would not load
@@ -79,18 +79,25 @@ export function Poster({ film, size = 342 }: { film: Film; size?: 342 | 780 }) {
   return (
     <div class="poster" ref={box}>
       {/* The small copy is often there already, and stands in until the large one is. */}
-      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" />}
+      {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" onLoad={onSeen} />}
       {path && use
-        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onError={() => setFailed(use)} />
+        ? <img src={posterUrl(path, use)} alt="" crossOrigin="anonymous" loading="lazy" onLoad={onSeen} onError={() => setFailed(use)} />
         : <span class="voice" aria-hidden="true">{film.title}</span>}
     </div>
   );
 }
 
+/** The one line under a film's name. */
+export const Facts = ({ text }: { text: string }) => <p class="body facts" style={{ '--letters': text.length } as CSSProperties}>{text}</p>;
+
 /** The poster across the top of a film's page, fading into it. */
 export function Backdrop({ film }: { film: Film }) {
-  const { meta } = useStore();
-  return meta[film.id]?.poster ? <div class="over"><Poster film={film} size={780} /></div> : <div class="no-poster" />;
+  const { meta, looks } = useStore();
+  const poster = meta[film.id]?.poster, read = looks[film.id]?.poster === poster;
+  const [seen, setSeen] = useState(false), [late, setLate] = useState(false);
+  // Its colours can fail to be read, and then it is shown without them.
+  useEffect(() => { const wait = setTimeout(() => setLate(true), 2500); return () => clearTimeout(wait); }, [poster]);
+  return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
 }
 
 export function SettingsLink() {
@@ -152,12 +159,12 @@ export function Top({ back, film, name, bar }: { back: string; film?: Film; name
   const { meta } = useStore();
   const poster = film && meta[film.id]?.poster;
   return (
-    <div class={`top${film ? ' on' : ''}`} ref={bar}>
+    <div class={film && !bar ? 'top on' : 'top'} ref={bar}>
       <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${back}`}>
         <svg viewBox="0 0 11 18" width="11" height="18" aria-hidden="true"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         {poster && <span class="tile"><img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" /></span>}
       </a>
-      {name && <span class={name.length > 20 ? 'called long' : 'called'} aria-hidden="true"><span>{name}</span></span>}
+      {name && <span class={name.length > 34 ? 'called long longest' : name.length > 13 ? 'called long' : 'called'} aria-hidden="true"><span>{name}</span></span>}
     </div>
   );
 }

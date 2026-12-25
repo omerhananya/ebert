@@ -392,6 +392,12 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
     strand(k, i, ys[i], ys[i + 1], width + 6, GROUND);
     strand(k, i, max(ys[0], ys[i] - 1), min(H, ys[i + 1] + 1), width, colour);
   }
+  // Without a pack they sink away at the foot, all but the outermost, which runs on into the ribbon below.
+  if (loose) {
+    const fade = g.createLinearGradient(0, H - 60, 0, H);
+    fade.addColorStop(0, '#0000'); fade.addColorStop(1, '#000');
+    g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(0, H - 60, W - exits.at(-1)! - 12, 60); g.globalCompositeOperation = 'source-over';
+  }
   // Below the weave each ribbon runs on through the bands, and ends at its own theme.
   if (H > WEAVE_END) ribbons.forEach(({ colour, people }, k) => {
     const end = WEAVE_END + BAND * (k + 0.5), x = lanes[k][6];
