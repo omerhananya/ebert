@@ -1,12 +1,12 @@
 // The pages of a pack, in the order they are read.
-import type { ComponentChildren, CSSProperties } from 'preact';
+import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawDebate, drawPillar, drawReading, drawTheme, drawVoice, FEET, GROUND, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
-import { isWatched, listed, wordsOf, type Film } from './library.ts';
+import { contrast, drawDebate, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
-import { moving, Picture } from './picture.tsx';
-import { useStore } from './store.ts';
+import { moving, Picture, useBeads } from './picture.tsx';
+import { edit, useStore } from './store.ts';
 import { glide } from './travel.ts';
 import { go } from './way.ts';
 
@@ -331,24 +331,47 @@ export function piecesOf(pack: Pack, scene: Scene) {
   return items.map((r) => ({ ...r, leaves: Math.max(1, Math.round(r.minutes)), colour: tones[kinds.indexOf(r.kind) % tones.length] }));
 }
 
+const MARKS = { later: 'Later', read: 'Read' };
 export function Reading({ film, pack, scene }: PageProps) {
+  const { library } = useStore();
   const items = piecesOf(pack, scene), pieces = items.map(({ leaves, colour }) => ({ minutes: leaves, colour }));
+  const { box, beads } = useBeads(), kept = wordsOf(library, film.id).filter((w) => w.from);
   return (
     <>
       <Unfolding name="Reading" idea={kindsOf(items.map((r) => r.kind))} draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
-        <div class="to-read">
-          {items.map((r) => (
-            <Outside class="read" href={r.url} key={r.url}>
-              <span class="caption"><span style={{ color: r.colour }}>{r.kind[0].toUpperCase() + r.kind.slice(1)}</span> <span class="soft">{[`${r.minutes} min`, r.spoiler !== 'none' && `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}</span></span>
-              <span class="piece">{r.title}</span>
-              <span class="reading">{r.covers}</span>
-              <span class="caption soft">{r.author}, {r.outlet}, {r.year}</span>
-            </Outside>
-          ))}
+        <div class="to-read" ref={box as Ref<HTMLDivElement>}>
+          {items.map((r) => {
+            const mark = library.marks[r.url], lines = kept.filter((w) => w.from!.url === r.url);
+            return (
+              <article class="read" key={r.url}>
+                <Outside class="read-of" href={r.url}>
+                  <span class="caption kind"><span style={{ color: r.colour }}>{r.kind[0].toUpperCase() + r.kind.slice(1)}</span> <span class="soft">{[`${r.minutes} min`, r.spoiler !== 'none' && `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}</span>{mark && <span class="mark">{MARKS[mark]}</span>}</span>
+                  <span class="piece">{r.title}</span>
+                  <span class="reading">{r.covers}</span>
+                  <span class="caption soft">{r.author}, {r.outlet}, {r.year}</span>
+                </Outside>
+                <button class="bead" data-full={mark === 'read' ? 1 : mark ? 0.5 : 0} aria-label={`${r.title}: ${mark ? MARKS[mark] : 'Not marked'}`} onClick={() => edit((l) => markNext(l, r.url))} />
+                {lines.map((w) => <Kept key={w.id} film={film} words={w} colour={r.colour} />)}
+                {(mark === 'read' || lines.length > 0) && <a class="btn quiet label" href={filmPath(film, `line-${pack.reading.findIndex((p) => p.url === r.url)}`)}>{lines.length ? 'Keep another line' : 'Keep a line'}</a>}
+              </article>
+            );
+          })}
+          <Picture class="marks" draw={(g, w, h, t) => drawMarks(g, w, h, t, scene.colours[0], beads(g).map((bead, i) => ({ ...bead, colour: items[i]?.colour ?? scene.colours[0] })))} />
         </div>
         <Onward film={film} pack={pack} page="reading" />
       </Unfolding>
       <Top back={film.title} film={film} />
     </>
+  );
+}
+
+/** A line he kept, under the piece it is from. Touching it opens it for a change. */
+function Kept({ film, words, colour }: { film: Film; words: Words; colour: string }) {
+  const lengths = lengthsOf(words.text);
+  return (
+    <a class="kept" href={filmPath(film, `edit-${words.id}`)}>
+      <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[3, colour]], 9)} />
+      <span class="caption soft">{words.kind}</span><span class="wrote">“{words.text}”</span>
+    </a>
   );
 }

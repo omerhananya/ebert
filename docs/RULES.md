@@ -15,7 +15,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## Tonight and Films
 
-- **Tonight:** seven films at most: the film he chose, then the suggestions below, then the top of the watchlist. They all stand on the shelf, and one of them is shown large. A film taken off tonight goes last until the app is reopened.
+- **Tonight:** seven films at most: the film chosen for it, then the suggestions below, then the top of the watchlist. They all stand on the shelf, and one of them is shown large. A film taken off tonight goes last until the app is reopened.
 - **The shelf:** it never moves. The film that is shown stays in its place and stands a little taller. A finger can slide along it. A swipe on the large poster goes to the next film on the shelf or the one before, and a tap opens the film's page.
 - **Quick touches on the shelf:** the film touched stands up at once. The large poster takes 0.76 seconds to arrive and changes at most once every 0.6 seconds. Of the touches in between, only the last one counts.
 - **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the one shown, unless another was chosen for tonight since.
@@ -54,6 +54,8 @@ Up to three films from the watchlist, picked in this order:
 - **How a page opens:** pillars, themes, debate, reading and notes all open the same way, with a picture, the page's name as wide as the screen and one line under it. They move up with the page and stop at the top, and the rest is read below them. Scrolling never moves a picture, and a page ends where its text does. A theme has no line under its name.
 - **Debate:** opens after the film. The line under the name is the question being answered, and the next question pushes it out. Each answer lies on a wave of its own, in the order the pack gives them.
 - **Reading:** the line under the name says which kinds there are. Each piece names its kind in the colour of its leaves in the book.
+- **Marking a reading:** the bead beside a piece is empty at first. One touch half fills it, for later, the next fills it, for read, and a third empties it. A mark belongs to the piece's link, so it holds wherever that piece is listed. The marks are never added up.
+- **A line to keep:** offered once a piece is marked as read. It is saved with the piece's title, author, outlet and link, and without the quotation marks around it. It is shown under its piece, in Notes and in the Notebook, never as the reader's own words from last time, and it is not part of the Notes picture.
 - **Anecdotes:** cards. The one being read is always soft black on paper white, and the two behind it take the film's two main colours. A flick left turns to the next story, a flick right to the one before, and a tap turns to the next. With animations off the story simply changes. A long story is set smaller, so every card has one height and the page does not scroll.
 - **Other sites:** the film's own page on Letterboxd, Rotten Tomatoes and IMDb, or that site's search when its page is not known.
 - **Matching TMDB:** the same title and year. A year either side also counts when ten times as many people have rated that film, because Letterboxd goes by the premiere and TMDB often by the release.
@@ -64,7 +66,8 @@ Up to three films from the watchlist, picked in this order:
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
 - **Notebook:** the same words for every film. The film written about last comes first, and under it all its words, newest first. The search finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
-- **Kept safe:** notes stay on the phone and are in the backup.
+- **Notebook as text:** one Markdown file with everything in it, in the same order: a heading for each film, and one with the kind and the date for each note.
+- **Kept safe:** notes and marks stay on the phone and are in the backup.
 
 ## Pictures
 
@@ -86,6 +89,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Sound:** a word shapes the lines when at least two quoted people use it or one close to it. With none, the genre does. If the minutes of music are known, that share of the lines moves.
 - **Debate, the picture:** one wave for each answer, in the colour it has further down. The first is in front of the name.
 - **Reading, the picture:** an open book. It has one leaf for every minute there is to read, and one block of leaves for each piece, coloured by kind. The leaves sway a little, and none turns. In front of the name lies the near edge of the same blocks.
+- **Beside the reading list:** a ribbon in the film's first colour, ending at the last bead. Each bead has the colour of its kind of piece.
 - **Notes, the picture:** written lines, one slab for each word and as long as the word, up to 300 words from each note. The notes take turns, line by line, and repeat until the picture is full. With no notes the lines are bare rules. One line is in front of the name's feet.
 - **Swipes:** swiping back works. Swiping forward is turned off on iPhone: after going back, a touch that starts at the very right edge does nothing.
 - **Long press:** does nothing, except in a text field, where words can still be selected, copied and pasted.

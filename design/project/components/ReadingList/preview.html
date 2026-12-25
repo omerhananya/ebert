@@ -1,0 +1,14 @@
+<!-- @dsCard group="Pages" height=760 width=390 subtitle="Read, for later, and not marked" -->
+<link rel="stylesheet" href="../app.css">
+<main style="padding:30px 20px"><div class="to-read">
+<article class="read"><a class="read-of" href="#"><span class="caption kind"><span class="hot">Interview</span> <span class="soft">15 min</span><span class="mark"></span></span><span class="piece">The title of a piece</span><span class="reading">What it covers, in one line.</span><span class="caption soft">Its author, where it is, and the year</span></a><button class="bead" aria-label="The title of a piece"></button><a class="kept" href="#"><canvas class="slabs"></canvas><span class="caption soft">A line you kept</span><span class="wrote">“the words copied out of it”</span></a><a class="btn quiet label" href="#">Keep another line</a></article>
+<article class="read"><a class="read-of" href="#"><span class="caption kind"><span style="color:var(--second)">Essay</span> <span class="soft">11 min</span><span class="mark"></span></span><span class="piece">One to read later</span><span class="reading">What it covers.</span><span class="caption soft">Its author, where it is, and the year</span></a><button class="bead" aria-label="One to read later"></button></article>
+<article class="read"><a class="read-of" href="#"><span class="caption kind"><span style="color:var(--dim)">Review</span> <span class="soft">4 min</span><span class="mark"></span></span><span class="piece">Not marked yet</span><span class="reading">What it covers.</span><span class="caption soft">Its author, where it is, and the year</span></a><button class="bead" aria-label="Not marked yet"></button></article>
+<canvas class="marks"></canvas></div></main>
+<script>
+const E = Ebert, all = [...document.querySelectorAll('.bead')], state = [2, 1, 0], full = [1, 0.5, 0], list = document.querySelector('.to-read');
+const say = () => all.forEach((b, i) => { b.parentElement.querySelector('.mark').textContent = ['', 'Later', 'Read'][state[i]]; });
+all.forEach((b, i) => { b.onclick = () => { state[i] = (state[i] + 1) % 3; say(); }; }); say();
+E.play(document.querySelector('.slabs'), (g, w, h, t) => E.drawWords(g, w, h, t, E.lengthsOf('the words copied out of it'), [[3, E.PLAIN.colours[0]]], 9));
+E.play(document.querySelector('.marks'), (g, w, h, t) => { const { top } = list.getBoundingClientRect(); E.drawMarks(g, w, h, t, E.PLAIN.colours[0], all.map((b, i) => { full[i] += (state[i] / 2 - full[i]) * 0.16; return { y: b.getBoundingClientRect().top - top + 24 + 36, full: full[i], colour: E.PLAIN.colours[i] }; })); });
+</script>

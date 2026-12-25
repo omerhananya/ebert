@@ -62,3 +62,17 @@ export function Picture({ draw, class: name, style }: { draw: (g: CanvasRenderin
 
   return <canvas ref={canvas} aria-hidden="true" class={name} style={style} />;
 }
+
+/** The beads that stand in `box`, for a picture to draw them: how far down it each one is, and how full. They fill and empty softly, towards their `data-full`. */
+export function useBeads() {
+  const box = useRef<HTMLElement>(null), full = useRef<number[]>([]);
+  const beads = (g: CanvasRenderingContext2D) => {
+    const { top } = g.canvas.getBoundingClientRect();
+    return [...box.current?.querySelectorAll<HTMLElement>('[data-full]') ?? []].map((bead, i) => {
+      const at = bead.getBoundingClientRect(), goal = Number(bead.dataset.full), now = full.current[i] ?? goal;
+      full.current[i] = moving() ? now + (goal - now) * 0.16 : goal;
+      return { y: at.top + at.height / 2 - top, full: full.current[i] };
+    });
+  };
+  return { box, beads };
+}

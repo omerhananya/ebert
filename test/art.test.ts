@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawNotes, drawOwn, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawMarks, drawNotes, drawOwn, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -72,6 +72,7 @@ test('every picture draws with and without facts, at any moment, using real numb
     for (const voices of [0, 1, 2, 7]) drawDebate(pen as never, scene, voices, t, near);
     for (const pieces of [[], [piece(1)], [piece(5), piece(40), piece(300)]]) { drawReading(pen as never, pieces, t, near); }
     for (const notes of [[], [[]], [[3]], [[1, 7, 4], [90], [2, 2]]]) { drawNotes(pen as never, scene, notes, t, near); drawWords(pen as never, 390, 80, t, notes[0] ?? [], [[4, '#ff8040']], 9); }
+    for (const beads of [[], [0], [0.5, 1, 0]]) drawMarks(pen as never, 390, 900, t, '#ff8040', beads.map((full, i) => ({ y: 60 + i * 200, full, colour: '#80ff40' })));
     for (const beads of [0, 1, 2, 3]) for (const colours of [['#ff8040'], ['#ff8040', '#80ff40', '#4080ff']]) drawOwn(pen as never, 390, 1000, t, colours, Array.from({ length: beads }, (_, i) => ({ y: 780 + i * 72, full: 0.5 })));
   }
 });

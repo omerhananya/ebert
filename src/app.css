@@ -199,8 +199,17 @@ canvas { display: block; width: 100%; height: 100%; }
 .story { font: 400 2.375rem/1.08 var(--font-voice); letter-spacing: -.02em; }
 .story.long { font-size: 1.75rem; line-height: 1.16; }
 
-.to-read { display: grid; gap: 50px; padding: 4px 0 10px; }
-.read { display: grid; gap: 7px; }
+/* Beside each piece there is a bead on a ribbon, drawn over the whole list. */
+.to-read { position: relative; display: grid; gap: 50px; padding: 4px 0 10px; }
+.read { position: relative; }
+.read-of { display: grid; gap: 7px; padding-right: 72px; }
+.kind { display: flex; gap: 8px; }
+.kind > * { flex: none; }
+.kind > .soft { flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mark { margin-left: auto; }
+.bead { position: absolute; top: -4px; right: calc(-1 * var(--space-4)); width: 80px; height: 72px; padding: 0; border: 0; background: none; cursor: pointer; }
+.to-read > .marks { position: absolute; top: -24px; left: calc(-1 * var(--space-4)); width: calc(100% + 2 * var(--space-4)); height: calc(100% + 24px); pointer-events: none; }
+.kept { position: relative; display: grid; gap: 8px; margin: 20px calc(-1 * var(--space-4)) 0; padding: 30px 92px 6px var(--space-4); }
 .piece { font: 400 min(2.0625rem, 9vw)/1.06 var(--font-voice); letter-spacing: -.025em; text-wrap: balance; }
 
 .words { white-space: pre-wrap; }
