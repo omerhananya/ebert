@@ -123,7 +123,7 @@ A book for learning how films work. Chosen on 25 December 2026 from boards 119 t
 - **Six chapters:** Suspense, Faces, Focus, Framing, Sound, and Editing. Each opens with a question and a scene the reader can change. Nothing they do there is scored.
 - **What it is, then what it does to you,** then where people disagree, then what is said in one or two of their own films, then the terms. A part with no checked text is left out.
 - **Names are the plain words people already use.** "Long takes", not "Letting time run".
-- Ideas come from Film Art and other well regarded books. Each is checked against the book itself before it goes in.
+- For now every idea comes from one book, Film Art (decided on 25 December 2026). Others may follow later. Each is checked against the book itself before it goes in.
 - Sound plays only after a touch, and stops by itself.
 
 ## A term
