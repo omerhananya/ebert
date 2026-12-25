@@ -1,7 +1,7 @@
-import type { CSSProperties } from 'preact';
+import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { choose, evening, type Film } from './library.ts';
-import { directorOf, Facts, filmPath, Poster, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
+import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
 import { go } from './way.ts';
@@ -15,38 +15,61 @@ export function useStart(): Date {
   return new Date(at);
 }
 
-const RISE = 760; // how long a film takes to fill the screen, in ms
+const RISE = 700; // how long one film takes to dissolve into the next, in ms
 const PACE = 600; // and how long before the next may start
 const STAYS = 25_000; // how long one is shown before the next takes its place by itself
-const ease = (x: number) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
+const SOFT = 'cubic-bezier(.4, 0, .2, 1)';
+const NEARER = 0.05; // how much larger a film is when it begins to appear
 
-/** What was shown stays under what is shown now, until that has arrived. */
-function useStack(film: Film): { key: number; film: Film }[] {
-  const stack = useRef([{ key: 0, film }]);
+type Layer = { key: number; film: Film; peek: boolean };
+/** What was shown stays under what is shown now, until that has arrived. `peek` is a film that a finger is bringing in, over both. */
+function useStack(film: Film, peek: Film | null): Layer[] {
+  const stack = useRef<Layer[]>([{ key: 0, film, peek: false }]), keys = useRef(0);
   const [, redraw] = useState(0);
-  const top = stack.current.at(-1)!;
-  if (top.film.id !== film.id) stack.current = [...(moving() ? stack.current : []), { key: top.key + 1, film }];
-  else top.film = film;
+  let layers = stack.current.filter((l) => !l.peek || l.film.id === peek?.id || l.film.id === film.id);
+  const brought = layers.find((l) => l.peek && l.film.id === film.id);
+  if (brought) brought.peek = false;
+  const top = layers.filter((l) => !l.peek).at(-1)!;
+  if (top.film.id === film.id) top.film = film;
+  else layers = [...(moving() ? layers.filter((l) => !l.peek) : []), { key: ++keys.current, film, peek: false }];
+  if (peek && peek.id !== film.id && !layers.some((l) => l.peek)) layers.push({ key: ++keys.current, film: peek, peek: true });
+  stack.current = layers;
   useEffect(() => {
     if (stack.current.length === 1) return;
-    const timer = setTimeout(() => { stack.current = stack.current.slice(-1); redraw((n) => n + 1); }, RISE + 60);
+    const timer = setTimeout(() => { stack.current = stack.current.filter((l, i, all) => l.peek || i === all.findLastIndex((o) => !o.peek)); redraw((n) => n + 1); }, RISE + 60);
     return () => clearTimeout(timer);
   }, [film.id]);
-  return stack.current;
+  return layers;
 }
 
-/** The large poster. It grows out of the place on the shelf that the film was taken from: up first, then to both sides. */
-function Sheet({ film, from }: { film: Film; from: [left: number, right: number] | null }) {
+/** How a film that is `far` along, from 0 to 1, looks on its way in. */
+const partly = (far: number) => ({ opacity: String(far), transform: `scale(${1 + NEARER * (1 - far)})` });
+
+/** The large poster. It dissolves in over the last one, and settles towards the place on the shelf that the film stands in. */
+function Sheet({ film, from, peek, first }: { film: Film; from: number; peek: boolean; first: boolean }) {
   const look = useLook(film), box = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    if (!from || !moving()) return;
-    const steps = Array.from({ length: 32 }, (_, i) => {
-      const up = 1 - ease(i / 31 / 0.6), aside = 1 - ease((i / 31 - 0.22) / 0.78);
-      return { clipPath: `inset(${up * 100}% ${aside * from[1]}px 0 ${aside * from[0]}px)` };
-    });
-    box.current!.animate(steps, { duration: RISE });
-  }, []);
-  return <div class="cover" ref={box} style={tint(look)}><Poster film={film} size={780} fade={look.fade ?? null} /></div>;
+    const el = box.current!;
+    if (peek) { Object.assign(el.style, partly(0)); return; }
+    if (first || !moving()) return;
+    // One that a finger brought in goes on from where it was let go.
+    const begun = partly(el.style.opacity ? Number(el.style.opacity) : 0);
+    Object.assign(el.style, { opacity: '', transform: '' });
+    el.animate([begun, partly(1)], { duration: RISE, easing: SOFT });
+  }, [peek]);
+  return <div class="cover" data-peek={peek ? '' : undefined} ref={box} style={{ ...tint(look), transformOrigin: `${from}px 100%` }}><Poster film={film} size={780} fade={look.fade ?? null} /></div>;
+}
+
+/** A film's name and what is said about it. The last film's words are gone before these are there, so that no two are read at once. */
+function Words({ film, leaves, first, children }: { film: Film; leaves: boolean; first: boolean; children: ComponentChildren }) {
+  const look = useLook(film), box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!moving() || (first && !leaves)) return;
+    const el = box.current!, was = getComputedStyle(el).opacity;
+    if (leaves) { for (const a of el.getAnimations()) a.cancel(); el.animate({ opacity: [was, 0] }, { duration: 200, easing: 'ease-in-out', fill: 'forwards' }); }
+    else el.animate({ opacity: [0, 1] }, { duration: 380, delay: 170, easing: 'ease-out', fill: 'backwards' });
+  }, [leaves]);
+  return <div class="words-of" ref={box} style={tint(look)} aria-hidden={leaves ? 'true' : undefined} inert={leaves}>{children}</div>;
 }
 
 /** One place on the shelf. It never moves or changes: the film that is shown only stands taller. */
@@ -80,11 +103,12 @@ function Nothing() {
 }
 
 function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: Film) => void }) {
-  const { library, packs } = useStore();
+  const { library, packs, meta } = useStore();
+  const [peek, setPeek] = useState<string | null>(null);
   const film = films[at], many = films.length;
-  const look = useLook(film), start = useStart(), minutes = runtimeOf(film), stack = useStack(film);
+  const start = useStart(), stack = useStack(film, films.find((f) => f.id === peek) ?? null);
   useOpenTop();
-  const row = useRef<HTMLDivElement>(null), from = useRef<[number, number] | null>(null);
+  const row = useRef<HTMLDivElement>(null), from = useRef(0), large = useRef<HTMLDivElement>(null);
   const touched = useRef(-1), began = useRef<{ x: number; y: number } | null>(null);
 
   // The shelf answers a touch at once. The large poster follows, one film at a time: while one is arriving, only the last touch waits.
@@ -100,11 +124,11 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
     if (early > 0) last.current.wait = window.setTimeout(() => rise(id), early);
     else rise(id);
   };
+  const stands = (place: number) => { const one = row.current!.children[place] as HTMLElement; from.current = one.offsetLeft + one.offsetWidth / 2; };
   const rise = (id: string) => {
     const place = latest.current.films.findIndex((f) => f.id === id);
     if (place >= 0 && id !== latest.current.film.id) {
-      const one = row.current!.children[place] as HTMLElement;
-      from.current = [one.offsetLeft, row.current!.clientWidth - one.offsetLeft - one.offsetWidth];
+      stands(place);
       last.current.at = performance.now();
       show(latest.current.films[place]);
     }
@@ -132,34 +156,73 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
     touched.current = place;
     if (!opens.current) pick(place);
   };
+  // A film beside this one dissolves in as far as the finger has gone, and goes back when the finger does.
+  const drag = useRef<{ id: string; most: number } | null>(null);
+  const bring = () => large.current?.querySelector<HTMLElement>('[data-peek]');
+  const slide = (e: PointerEvent) => {
+    const start = began.current;
+    if (!start || many < 2 || !moving()) return;
+    const x = e.clientX - start.x, y = e.clientY - start.y;
+    if (!drag.current && (Math.abs(x) < 10 || Math.abs(x) < Math.abs(y) || marked !== at || performance.now() - last.current.at < PACE)) return;
+    const place = (at + (x < 0 ? 1 : -1) + many) % many, { id } = films[place];
+    if (drag.current?.id !== id) { stands(place); drag.current = { id, most: 0 }; setPeek(id); }
+    drag.current!.most = Math.max(drag.current!.most, Math.abs(x));
+    const far = Math.min(1, Math.max(0, Math.abs(x) - 10) / (large.current!.clientWidth * 0.7));
+    requestAnimationFrame(() => { const el = bring(); if (el && drag.current?.id === id) Object.assign(el.style, partly(far)); });
+  };
+  const letGo = (x: number) => {
+    const { id, most } = drag.current!, el = bring();
+    drag.current = null;
+    if (Math.abs(x) >= 30 && Math.abs(x) > most * 0.7) { setPeek(null); rise(id); return; }
+    const gone = () => { if (!drag.current) setPeek(null); };
+    if (!el) return gone();
+    el.animate([{ opacity: el.style.opacity, transform: el.style.transform }, partly(0)], { duration: 260, easing: SOFT, fill: 'forwards' }).finished.then(gone, gone);
+  };
   const swipe = (e: PointerEvent) => {
     const start = began.current;
     began.current = null;
     if (!start) return;
     const x = e.clientX - start.x, y = e.clientY - start.y;
+    if (drag.current) return letGo(x);
     if (Math.hypot(x, y) < 10) return go(filmPath(film));
     if (many < 2 || Math.abs(x) < 30 || Math.abs(x) < Math.abs(y)) return;
     pick((marked + (x < 0 ? 1 : -1) + many) % many);
   };
 
-  const chosen = library.pinned === film.id, ready = packs.has(film.id);
+  // The large posters beside this one are fetched while it is looked at, so that they are sharp from the start.
+  const beside = many > 1 ? [films[(at + 1) % many], films[(at - 1 + many) % many]].map((f) => meta[f.id]?.poster).filter(Boolean).join() : '';
+  useEffect(() => {
+    if (!beside) return;
+    const timer = setTimeout(() => { for (const path of beside.split(',')) readyLarge(path); }, 900);
+    return () => clearTimeout(timer);
+  }, [beside]);
+
   // Of two in a row, the first says what comes after it, and the second when it can begin.
-  const second = library.films.find((f) => f.id === library.then), first = library.films.find((f) => f.id === library.pinned), before = second === film && first ? runtimeOf(first) : 0;
+  const second = library.films.find((f) => f.id === library.then), first = library.films.find((f) => f.id === library.pinned);
   const clock = (after: number) => time(new Date(start.getTime() + after * 60_000));
-  const line = (second === film && first
-    ? before ? [`starts at ${clock(before)}`, minutes && `ends at ${clock(before + minutes)}`] : [`after ${first.title}`]
-    : [!(chosen && second) && directorOf(film), minutes && `ends at ${clock(minutes)}`, chosen && second && `then ${second.title}`]).filter(Boolean).join(', ');
-  return (
-    <div class={many > 1 ? 'tonight' : 'tonight alone'} style={tint(look)} onPointerDown={() => setTouches((n) => n + 1)}>
-      <div class="large" onPointerDown={(e) => { began.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={swipe} onPointerCancel={() => { began.current = null; }}>
-        {stack.map(({ key, film }) => <Sheet key={key} film={film} from={key ? from.current : null} />)}
-      </div>
-      <section>
+  const words = (film: Film) => {
+    const chosen = library.pinned === film.id, ready = packs.has(film.id), minutes = runtimeOf(film), before = second === film && first ? runtimeOf(first) : 0;
+    const line = (second === film && first
+      ? before ? [`starts at ${clock(before)}`, minutes && `ends at ${clock(before + minutes)}`] : [`after ${first.title}`]
+      : [!(chosen && second) && directorOf(film), minutes && `ends at ${clock(minutes)}`, chosen && second && `then ${second.title}`]).filter(Boolean).join(', ');
+    return (
+      <>
         <h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1>
         {line && <Facts text={line[0].toUpperCase() + line.slice(1)} />}
         {chosen
           ? <a class="btn primary label" href={filmPath(film, ready ? 'watch' : '')}>{ready ? 'Start watching' : 'Open film'}</a>
           : <button class="btn primary label" onClick={() => { left = null; void edit((l) => choose(l, film.id)); }}>Watch it tonight</button>}
+      </>
+    );
+  };
+  const shown = stack.filter((l) => !l.peek), now = shown.at(-1);
+  return (
+    <div class={many > 1 ? 'tonight' : 'tonight alone'} onPointerDown={() => setTouches((n) => n + 1)}>
+      <div class="large" ref={large} onPointerDown={(e) => { began.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={slide} onPointerUp={swipe} onPointerCancel={() => { began.current = null; if (drag.current) letGo(0); }}>
+        {stack.map(({ key, film, peek }) => <Sheet key={key} film={film} from={from.current} peek={peek} first={!key} />)}
+      </div>
+      <section>
+        {shown.map((l) => <Words key={l.key} film={l.film} leaves={l !== now} first={!l.key}>{words(l.film)}</Words>)}
       </section>
       {many > 1 && (
         <div class="shelf" role="group" aria-label="Films for tonight" ref={row}

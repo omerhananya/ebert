@@ -4,7 +4,7 @@ import { keepFace } from './faces.ts';
 import { moving } from './picture.tsx';
 
 const FLIGHT = { duration: 380, easing: 'cubic-bezier(.22, .8, .25, 1)' };
-const RISE = { duration: 260, easing: 'ease-out', fill: 'backwards' } as const;
+const SOFTLY = { duration: 260, easing: 'ease-out', fill: 'backwards' } as const;
 
 const parts = (route: string) => route.split('/').map(decodeURIComponent);
 const inView = (el: Element) => { const box = el.getBoundingClientRect(); return box.width > 0 && box.bottom > 0 && box.top < innerHeight; };
@@ -36,12 +36,14 @@ function sinkOf(poster: HTMLElement): HTMLCanvasElement | undefined {
   return copy;
 }
 
-let playing: Animation[] = [], copy: HTMLElement | undefined, carried: HTMLElement | undefined, lifted: HTMLElement | undefined;
+let playing: Animation[] = [], copy: HTMLElement | undefined, leaving: HTMLElement | undefined, carried: HTMLElement | undefined, lifted: HTMLElement | undefined;
 function land() {
   for (const a of playing) a.cancel();
   playing = [];
   copy?.remove();
   copy = undefined;
+  leaving?.remove();
+  leaving = undefined;
   carried?.remove();
   carried = undefined;
   lifted?.remove();
@@ -52,6 +54,7 @@ const play = (el: Element, frames: PropertyIndexedKeyframes, how: KeyframeAnimat
 
 /** Everything on the page but `still` comes up softly. With `faded`, the poster was already fading into the page before. */
 function comeUp(still?: Element, faded = false) {
+  const RISE = { ...SOFTLY, delay: leaving ? 110 : 0 }; // after the words that are clearing away
   const main = document.querySelector('main');
   if (!main) return;
   still ??= main.querySelector('.person .picture') ?? undefined; // someone's photo is simply there
@@ -89,10 +92,23 @@ export function travel(from: string, to: string, change: () => void) {
   const left = shared(from, to), was = left?.el.getBoundingClientRect(), size = left && parseFloat(getComputedStyle(left.el).fontSize), face = left && picture(left.el), drawn = left?.kind === 'poster' ? [...left.el.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth).at(-1) : undefined;
   const sink = left?.kind === 'poster' ? sinkOf(left.el) : undefined;
   if (drawn) keepFace(drawn);
+  const evening = document.querySelector('.tonight'), words = evening && [...evening.querySelectorAll(':scope > section, :scope > .shelf')], tall = evening?.clientHeight;
   land();
   change();
   // The new page is drawn before the next frame, so nothing of it is seen until it has been set going.
   void Promise.resolve().then(() => {}).then(() => {
+    // The words and the shelf of Tonight clear away over the page that comes, instead of being gone at once.
+    if (evening && words && !evening.isConnected) {
+      leaving = evening.cloneNode() as HTMLElement;
+      leaving.classList.add('clears');
+      leaving.setAttribute('aria-hidden', 'true');
+      Object.assign(leaving.style, { bottom: 'auto', height: `${tall}px` });
+      leaving.inert = true;
+      leaving.append(...words);
+      document.body.append(leaving);
+      const gone = leaving;
+      play(gone, { opacity: [1, 0] }, { duration: 120, easing: 'ease-out', fill: 'forwards' }).finished.then(() => gone.remove(), () => {});
+    }
     const here = shared(to, from);
     if (!left || !here || !was || left.kind !== here.kind || (here.kind === 'poster' && picture(here.el) !== face)) { comeUp(); return; }
     const now = here.el.getBoundingClientRect();
@@ -108,10 +124,10 @@ export function travel(from: string, to: string, change: () => void) {
       const words = large?.parentElement?.querySelector(':scope > header');
       if (words && Math.abs(was.top - now.top) > 2) play(words, { opacity: [0, 1, 1, 0] }, { duration: FLIGHT.duration, pseudoElement: '::before' });
       const own = here.el.querySelector('.sink-of');
-      if (own) play(own, { opacity: [0, 1] }, { ...RISE, duration: 120 });
-      // The new fade is there in full before the old one leaves, so the poster is never bare between them.
+      if (own) play(own, { opacity: large && sink ? [0, 1, 1] : [0, 1] }, large && sink ? { duration: FLIGHT.duration, easing: 'linear' } : { ...SOFTLY, duration: 120 });
+      // The new fade comes in over the old one, which leaves only when it is wholly covered. So the poster is never bare, and no edge of either is seen.
       if (sink) {
-        here.el.append(sink);
+        if (own && large) own.before(sink); else here.el.append(sink);
         lifted = sink;
         play(sink, { opacity: large ? [1, 1, 0] : [1, 0] }, { duration: FLIGHT.duration, easing: large ? 'linear' : FLIGHT.easing, fill: 'forwards' });
       }

@@ -164,6 +164,8 @@ Every name in a credit leads to that person's page: who they are on this film, a
 
 - Slow, smooth and within the same limits for every film. Never harsh, never a flash. A picture sways or drifts, and nothing in it performs: no turning pages, nothing flying in.
 - Nothing else moves when one thing does. Choosing a film leaves the shelf alone.
+- **One film becomes another in a dissolve.** The two posters are seen together for a moment, each whole and with its own fade. Never a wipe, a hard edge, or a change from one frame to the next. Under a finger it goes as far as the finger does, and back with it.
+- **Words clear before others come.** Old ones are gone before new ones appear in the same place, so no two are read at once. Nothing on a page vanishes in one frame.
 - A touch is answered at once by something small, and the large change follows calmly. Touching quickly never makes a screen flicker.
 - The Animations switch stops everything. Pictures stay, and ease to a stop. Watch mode never moves.
 
@@ -179,7 +181,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
 - **Nothing lies behind the film's name at the top of its page.** Only words go: they fade out over a short way just under it, and are never blurred. What is drawn or coloured, the poster, the ribbons and the bands of the themes, runs on behind the name to the top of the screen. On pages of plain words the same short fade is used.
-- On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster grows from there to fill the screen. Touching it again opens its page. Left alone, the next film takes its place after 25 seconds.
+- On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster dissolves in over the last one, settling towards that place. Touching it again opens its page. Left alone, the next film takes its place after 25 seconds.
 
 ## Their own words
 
