@@ -15,6 +15,7 @@ function still(): Still | undefined {
   const box = document.createElement('div'), copy = main.cloneNode(true) as HTMLElement, rows: Still['rows'] = [];
   box.className = 'standing';
   box.inert = true;
+  for (const card of copy.querySelectorAll('dialog')) card.remove(); // it is not there on the way back
   copy.style.marginTop = `${-scrollY}px`;
   const each = <T extends HTMLElement>(what: string, run: (own: T, made: T) => void) => {
     const made = copy.querySelectorAll<T>(what);

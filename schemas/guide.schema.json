@@ -1,0 +1,198 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The Guide",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sources",
+    "chapters",
+    "terms"
+  ],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "person",
+          "title",
+          "year"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "person": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1800,
+            "maximum": 2200
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "ask",
+          "words",
+          "terms"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "ask": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "is": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "source",
+              "at"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "at": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "does": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "source",
+              "at"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "at": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "but": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "source",
+              "at"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "at": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term",
+          "text",
+          "source",
+          "at"
+        ],
+        "properties": {
+          "term": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "at": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -35,6 +35,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
 - What someone writes, they write in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
 - `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme.
+- `guide-orange`, `guide-sand` and `guide-blue` belong to the Guide, which belongs to no film. The way back from it to a film keeps that film's colours.
 
 ## Type
 
@@ -111,12 +112,27 @@ The films before and after a film. Chosen on 25 December 2026 from board 54.
 - **The names lead on.** The director and the crew in the headings open their own pages.
 - **Lines come in once.** Until it is known how many films there are, none are drawn, so that no line has to jump aside.
 
+## The Guide
+
+For learning how films work, and what that does to someone watching. Chosen on 25 December 2026 from boards 134 to 137 and 140 to 142 of "Ebert guide", and drawn on 153 to 162.
+
+- **It stands by itself,** in the middle of the bar, and looks like the rest of the app: dark, with a picture and a large name at the top that stay while the text scrolls under them.
+- **Its pictures play by themselves.** Nothing on them answers a touch, and nothing makes a sound. Choices, sliders and a music box were all tried, and turned down as distracting (25 December 2026).
+- **Each picture goes from one way of showing a thing to the other,** and rests at both: a weight that drops unseen, then one that hangs in full view; soup, then a coffin, in an eye that never changes; every light sharp, then only one string; the room from far, then from close; small quick notes, then heavy slow ones; a cut before the words are over, then one after a pause.
+- **It is abstract:** lines and simple shapes, without people. Every chapter has a picture of its own, and none may look like that of a pillar, a theme, a person, or another page.
+- **Its colours are its own:** `guide-orange`, `guide-sand` and `guide-blue`.
+- **What it is, then what it does to you,** each on a wave like the voices in Debate, the first blue and the second orange. Then what is said in one or two of the reader's own films, then the terms. A part with no checked text is left out. Paper is only for the card of a term.
+- **Six chapters:** Suspense, Close-up, Focus, Framing, Score, and Cut. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words. What the book does not say is not shown.
+- **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
+
 ## A term
 
 A craft term is explained where it is used. Chosen on 25 December 2026 from boards 62 and 75.
 
 - The word has a line under it in the film's first colour, worn like any other. On a wave in Debate, and in watch mode, the line has the colour of the words.
 - A touch brings up a paper card from below, over the page it belongs to. The two cards behind it take the film's two main colours, as in Anecdotes. A touch anywhere, or a flick down, sends it away.
+- When a chapter of the Guide is about the term, the card leads on to it: `Read more`. Not in watch mode.
 - In watch mode nothing is bright and nothing moves, so there the card is `watch-ground` with `watch-red` words, and simply appears.
 
 ## People
@@ -174,10 +190,10 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - Use `space-4` for the screen gutter.
 - Every edge at the side lines up: the words, the marks of other sites and the ends of lines.
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
-- Every target is at least 44px. The four tabs, Tonight, Films, Notebook, and Settings, stay in place.
-- Use words instead of icons, except for the sites a film links to, the way back, and the tabs that are not open.
+- Every target is at least 44px. The five tabs, Tonight, Films, Guide, Notebook, and Settings, stay in place.
+- Use words instead of icons, except for the sites a film links to, the way back, and the tabs.
 - No name is cut short to fit a small place. Set it smaller, or leave it out.
-- The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The open tab's name is in `ink`. On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one. Under a sliding finger the name opens and closes without steps, and the page follows when the finger rests or lifts.
+- The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The tabs are always icons. The open one is bolder, in `ink`, and a little filled in (decided on 25 December 2026). On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one. Under a sliding finger the name opens and closes without steps, and the page follows when the finger rests or lifts.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
 - **Nothing lies behind the film's name at the top of its page.** Only words go: they fade out over a short way just under it, and are never blurred. What is drawn or coloured, the poster, the ribbons and the bands of the themes, runs on behind the name to the top of the screen. On pages of plain words the same short fade is used.
@@ -238,9 +254,11 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-Nothing at the moment. When something is decided from a board of "Ebert navigation" in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
+Nothing at the moment.
 
-Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film.
+When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
+
+Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film. For the Guide: a dictionary sorted by pillar, a dark stage with one idea on each screen, light paper pages, people cut from paper, a film's colours, choices, sliders, and sound.
 
 ## Before a page is done
 

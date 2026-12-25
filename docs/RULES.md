@@ -1,6 +1,6 @@
 # Rules
 
-Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/feed.test.ts` and `test/tmdb.test.ts`.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/feed.test.ts`, `test/guide.test.ts` and `test/tmdb.test.ts`.
 
 ## Films
 
@@ -86,6 +86,18 @@ Up to three films from the watchlist, picked in this order:
 - **Notebook search:** finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
 - **Notebook as text:** one Markdown file with everything in it, in the same order: a heading for each film, and one with the kind, the pillar and the date for each note.
 - **Kept safe:** notes and marks stay on the phone and are in the backup.
+
+## The Guide
+
+Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
+
+- **What is in it:** only what has been checked against a published book. Each text names the book and the place in it, and `npm run validate` turns down one that does not. A part with no checked text is left out of the page.
+- **In your films:** what the packs say under a pillar that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first.
+- **Spoilers:** a passage with any spoiler is shown only once that film has been watched.
+- **Terms:** those of the Guide, which are all in the glossary of *Film Art*, 12th edition, and told in plain words, and any others the packs explain, by name.
+- **The scenes:** drawn in three colours of their own, because the Guide belongs to no film. Each plays by itself, over and over, and nothing the reader does changes it. There is no sound.
+- **Their time:** Suspense comes round every 18 seconds and Cut every 22, once with early cuts and once with late ones. The others go from one state to the other and back in about 16.5 seconds. With animations off they stand still.
+- **The way in:** a term on a film's page leads to the chapter that lists it, if there is one. The way back from there, and from any chapter opened after it, goes to that film's page.
 
 ## Pictures
 

@@ -65,5 +65,15 @@ const questions = {
     source: { ...object({ author: text, title: text, year }, { page: text, url: https }), anyOf: [{ required: ['page'] }, { required: ['url'] }] },
   })),
 };
-for (const [name, schema] of Object.entries({ pack, questions }))
+const said = object({ text, source: id, at: text });
+const guide = {
+  $schema: 'http://json-schema.org/draft-07/schema#',
+  title: 'The Guide',
+  ...object({
+    sources: list(object({ id, person: text, title: text, year }, { url: https }), 1),
+    chapters: list(object({ id, name: text, ask: text, words: { ...list(text, 1), uniqueItems: true }, terms: { ...list(text, 1), uniqueItems: true } }, { is: said, does: said, but: said }), 1),
+    terms: list(object({ term: text, text, source: id, at: text }), 1),
+  }),
+};
+for (const [name, schema] of Object.entries({ pack, questions, guide }))
   writeFileSync(new URL(`../schemas/${name}.schema.json`, import.meta.url), JSON.stringify(schema, null, 2) + '\n');

@@ -19,10 +19,11 @@ const styles = tokens.type.groups.flatMap((g: any) => g.styles.map((s: any) =>
 writeFileSync(new URL('../src/tokens.css', import.meta.url),
   ['/* Generated from design/project/tokens.json */', `:root {\n  ${vars.join('\n  ')}\n}`, ...fonts, ...styles].join('\n') + '\n');
 
+const plain = (file: string) => stripTypeScriptTypes(source(file)).replace(/^import .*$/gm, '');
 const source = (file: string) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8');
 const names: string[] = [];
-const art = stripTypeScriptTypes(source('art.ts')).replace(/^import .*$/gm, '')
+const art = plain('art.ts')
   .replace(/^export ((?:const|function) (\w+))/gm, (_, what: string, name: string) => { names.push(name); return what; }).replace(/^export /gm, '');
 const parts = new URL(`${dir}components/`, import.meta.url);
 writeFileSync(new URL('app.css', parts), `/* Generated from src/app.css */\n${source('app.css')}`);
-writeFileSync(new URL('bundle.js', parts), `/* Generated from src/art.ts and scripts/preview.js */\nwindow.Ebert = (() => {\n${art}\n${readFileSync(new URL('preview.js', import.meta.url), 'utf8')}\nreturn { ${names.join(', ')}, scene, play, page };\n})();\n`);
+writeFileSync(new URL('bundle.js', parts), `/* Generated from src/art.ts, src/scene.ts and scripts/preview.js */\nwindow.Ebert = (() => {\n${art}\nconst { drawScene, WAVES } = (() => {\n${plain('scene.ts').replace(/^export /gm, '')}\nreturn { drawScene, WAVES };\n})();\n${readFileSync(new URL('preview.js', import.meta.url), 'utf8')}\nreturn { ${names.join(', ')}, scene, drawScene, WAVES, play, page };\n})();\n`);

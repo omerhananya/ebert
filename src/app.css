@@ -50,6 +50,9 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 .tabs { --accent: var(--bar-colour); z-index: 5; padding-bottom: var(--base); }
 .tabs a { min-height: var(--bar); }
+/* Always icons. The one he is on is bolder, lighter and a little filled in. */
+.tabs path { transition: stroke-width .2s, fill .2s; }
+.tabs a[aria-current] path { stroke-width: 2.7; fill: color-mix(in srgb, currentColor 26%, transparent); }
 .tabs:not(:has(.rail)) { padding-left: 16px; padding-right: 16px; }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
 .rail { position: relative; width: 100%; max-width: 560px; height: var(--bar); }
@@ -97,7 +100,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .top .back::before { -webkit-mask: var(--wear) -40px -72px / 256px, var(--wear) -20px -37px / 128px; mask: var(--wear) -40px -72px / 256px, var(--wear) -20px -37px / 128px; -webkit-mask-composite: source-in; mask-composite: intersect; }
 .back svg { position: relative; flex: none; }
 /* Over a poster, which may be white, or a picture in solid colours, the arrow brings its own dark ground. */
-.top:not(.on) .back::after, .pillar:has(.solid) + .top .back::after, .person + .top .back::after, .pair + .top .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
+.top:not(.on) .back::after, .manual-top .back::after, .pillar:has(.solid) + .top .back::after, .person + .top .back::after, .pair + .top .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
 .tile { width: 0; height: 54px; overflow: hidden; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); opacity: 0; transform: translateY(-34px); transition: width .42s cubic-bezier(.22, .8, .25, 1), transform .42s cubic-bezier(.22, .8, .25, 1), opacity .3s; }
 .tile img { display: block; width: 36px; height: 54px; object-fit: cover; }
 .top.on .tile { width: 36px; opacity: 1; transform: none; }
@@ -507,3 +510,42 @@ canvas { display: block; width: 100%; height: 100%; }
 [data-flies] { isolation: isolate; }
 .flying .opening { overflow: visible; }
 .flying .opening header::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 130px; background: linear-gradient(to top, var(--ground), transparent); opacity: 0; }
+
+/* The Guide. It belongs to no film, so its colours are its own, all but the way back to a film. */
+.manual, .manual-top { --accent: var(--guide-orange); --second: var(--guide-blue); --dim: var(--guide-blue); --own: var(--accent); --page: min(100vw, 560px); }
+.manual-top .top::before { content: none; }
+.pinned { --tall: calc(var(--page) * 424 / 390); position: sticky; z-index: 2; top: calc(var(--top) + 66px + var(--page) * .375 - var(--tall)); height: var(--tall); background: var(--ground); pointer-events: none; }
+.pinned::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 15%; background: linear-gradient(to top, var(--ground), transparent); }
+.pinned::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; background: linear-gradient(var(--ground), transparent); }
+.pinned canvas { position: absolute; inset: 0; }
+.pinned .nearer { z-index: 2; -webkit-mask-image: linear-gradient(transparent 69%, #000 75% 92%, transparent); mask-image: linear-gradient(transparent 69%, #000 75% 92%, transparent); }
+.pinned h1 { position: absolute; z-index: 1; left: 17px; bottom: 16px; font: 400 31.3vw/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; }
+.pinned h1 span, .named-so span { display: inline-block; }
+.manual .idea { padding: 18px var(--space-4) 0; font: 400 min(2.0625rem, 8.5vw)/1.1 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
+.opens { position: relative; display: block; margin-top: 26px; }
+.opens + .opens { margin-top: 0; }
+.opens canvas { height: auto; aspect-ratio: 390 / 300; -webkit-mask-image: linear-gradient(transparent, #000 20% 62%, #0004 88%, transparent); mask-image: linear-gradient(transparent, #000 20% 62%, #0004 88%, transparent); }
+.opens::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 44%; background: linear-gradient(to top, var(--ground) 8%, color-mix(in srgb, var(--ground) 82%, transparent) 36%, transparent); }
+.named-so { position: relative; z-index: 1; display: block; margin-top: calc(var(--page) * -.285); padding: 0 17px; font: 400 calc(var(--page) * .19)/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; transition: opacity .2s; }
+.asks { position: relative; z-index: 1; display: block; padding: 7px var(--space-4) 18px; font: 400 .9375rem/1.3 var(--font-app); text-wrap: balance; }
+.onto { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 60px; padding: 0 var(--space-4); color: inherit; font: 400 min(2.5rem, 10.3vw)/1.1 var(--font-voice); letter-spacing: -.035em; }
+.manual > .onto, .opens + .onto { margin-top: 34px; }
+.paper .onto { --own: var(--dim); box-sizing: border-box; margin-top: 10px; padding: 0; font-size: 2rem; }
+.waves { margin-top: 66px; }
+.manual .voice-of { gap: 0; padding: 44px var(--space-4) 66px; }
+.manual h2 { font: 400 min(2.625rem, 10.8vw)/1 var(--font-voice); letter-spacing: -.035em; }
+.tells { margin: 12px 0; font: 400 1.4375rem/1.24 var(--font-voice); letter-spacing: -.012em; }
+.lesson { position: relative; padding: 26px var(--space-4) 0; }
+.lesson section + section { margin-top: 44px; }
+.shown-in { display: flex; gap: 16px; margin-top: 18px; }
+.shown-in + .shown-in { margin-top: 30px; }
+.shown-in > a { flex: none; }
+.shown-in .poster { width: 92px; }
+.shown-in .poster .voice { padding: 8px 6px; font-size: .875rem; line-height: 1.1; }
+.shown-in h3 { font: 400 1.5rem/1.05 var(--font-voice); letter-spacing: -.02em; }
+.shown-text { margin: 7px 0; font: 400 1.1875rem/1.3 var(--font-voice); letter-spacing: -.005em; }
+.some-words { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 6px; }
+.some-words button, .every-word button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 1.5625rem/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; }
+.some-words span { background: linear-gradient(var(--accent), var(--accent)) 0 96% / 100% 3px no-repeat; }
+.every-word { display: grid; justify-items: start; padding: 10px var(--space-4) 0; }
+.every-word button { width: 100%; font-size: 1.6875rem; }

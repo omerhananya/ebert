@@ -10,3 +10,5 @@ public/packs/
 letterboxd-*/
 ebert-backup*.json
 .pack/
+# Text for the Guide that has not been checked against its book yet
+drafts/

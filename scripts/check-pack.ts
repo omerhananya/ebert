@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { Ajv } from 'ajv';
+import type { Guide } from '../src/lessons.ts';
 import { PILLARS, voices, type Pack, type PackNote, withTerms } from '../src/pack.ts';
 
 const ajv = new Ajv({ allErrors: true });
 const load = (name: string) => ajv.compile(JSON.parse(readFileSync(new URL(`../schemas/${name}.schema.json`, import.meta.url), 'utf8')));
 const packSchema = load('pack');
 const questionsSchema = load('questions');
+const guideSchema = load('guide');
 
 const schemaErrors = (check: typeof packSchema) => (check.errors ?? []).map((e) => `${e.instancePath || '/'} ${e.message}${e.params.allowedValues ? `: ${e.params.allowedValues.join(', ')}` : ''}`);
 const words = (text: string) => text.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
@@ -109,4 +111,20 @@ export function checkPack(pack: Pack, slug: string): string[] {
 export function checkQuestions(bank: { id: string }[]): string[] {
   if (!questionsSchema(bank)) return schemaErrors(questionsSchema);
   return repeated(bank.map((q) => q.id)).map((id) => `"${id}" is used twice`);
+}
+
+/** The Guide: every text names a book it has listed and the place in it, and every term a chapter offers has a meaning. */
+export function checkGuide(guide: Guide): string[] {
+  if (!guideSchema(guide)) return schemaErrors(guideSchema);
+  const problems: string[] = [], books = new Set(guide.sources.map((s) => s.id)), terms = new Set(guide.terms.map((t) => t.term));
+  const said = [...guide.terms.map((t) => [t.term, t] as const), ...guide.chapters.flatMap((c) => (['is', 'does', 'but'] as const).flatMap((part) => (c[part] ? [[`${c.id}, ${part}`, c[part]] as const] : [])))];
+  for (const [where, { source, at, text }] of said) {
+    if (!books.has(source)) problems.push(`${where}: "${source}" is not one of the books`);
+    if (/check/i.test(at)) problems.push(`${where}: not checked against the book yet`);
+    if (VOICELESS.test(text)) problems.push(`${where}: says that the guide or the app says it`);
+  }
+  for (const s of guide.sources) if (NOBODY.test(s.person)) problems.push(`${s.id}: names no one`);
+  for (const c of guide.chapters) for (const t of c.terms) if (!terms.has(t)) problems.push(`${c.id}: "${t}" has no meaning in terms`);
+  for (const [what, all] of [['term', guide.terms.map((t) => t.term)], ['chapter', guide.chapters.map((c) => c.id)], ['book', guide.sources.map((s) => s.id)]] as const) for (const twice of repeated(all)) problems.push(`the ${what} "${twice}" is there twice`);
+  return problems;
 }
