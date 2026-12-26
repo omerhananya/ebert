@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { apart, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { apart, bandOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -200,6 +200,14 @@ test('a theme: words are easy to read on its ground, whatever its colour, and th
   for (const colour of ['#ffffff', '#e6dcc8', '#e9b32f', '#ef3036', '#3c80b6', '#bd6848', '#7a7a7a', '#1c2f6b', '#9ef0ff']) {
     assert.ok(contrast(groundOf(colour), '#e9dccb') >= 11.9, colour);
     assert.ok(contrast(groundOf(colour), GROUND) > 1.02, colour); // not simply the page's black
+  }
+});
+
+test('the bands on a film’s page differ as their ribbons do, and a name on them can be read', () => {
+  for (const ribbons of [['#bf6849', '#ebdfc9', '#b4aa99'], ['#2d88b8', '#f5f8f7', '#bbbcbc'], ['#de6241', '#f1f6f4', '#b8bbba'], ['#ef3036', '#edb82f', '#ac7f10'], ['#eb7b2f', '#f4be88', '#fefcf9']]) {
+    const bands = ribbons.map(bandOf);
+    for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) assert.ok(apart(bands[a], bands[b]) > 0.05, bands.join(' '));
+    for (const band of bands) assert.ok(contrast(band, '#e9dccb') >= 4.5, band);
   }
 });
 

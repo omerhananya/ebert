@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, clockOf, isWatched, lastTime, listed, momentsOf, pillarsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { bare, clockOf, isWatched, listed, momentsOf, pillarsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -36,21 +36,6 @@ const about = (w: Words, pillars = named(w.pillars)) => [w.kind, w.at !== undefi
 /** The words themselves, under the question they answer. A line he kept stands in quotation marks, over who wrote it. */
 const Said = ({ words: { text, from, question } }: { words: Words }) => <>{question && <span class="caption soft">{question}</span>}<span class={size(text)}>{from ? `“${text}”` : text}</span>{from && <span class="caption soft">{from.author} ({from.outlet})</span>}</>;
 const size = (text: string) => (text.length > 260 ? 'wrote long' : 'wrote');
-
-/** What he wrote about the film before, right under its title. It opens his notes. */
-export function LastTime({ film }: { film: Film }) {
-  const { library } = useStore();
-  const { colours } = useLook(film), words = isWatched(library, film) && lastTime(wordsOf(library, film.id));
-  if (!words) return null;
-  const lengths = lengthsOf(words.text), date = words.date && day(words.date);
-  return (
-    <a class="last-time" href={filmPath(film, 'notes')}>
-      <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[3, colours[0]]], 9)} />
-      <p class="caption soft">{date === day(today()) ? 'Today' : ['Last time', date].filter(Boolean).join(', ')}</p>
-      <p class="wrote">{words.text}</p>
-    </a>
-  );
-}
 
 /** The lines he kept from other films that share someone or a theme with this one, side by side under one written line. */
 export function Returning({ film }: { film: Film }) {

@@ -422,6 +422,9 @@ test('a note is still there after the app is closed, and so are words not saved 
     assert.equal(await page.locator('.choices').count(), 0); // it closes, for there is no order to turn around
     assert.equal(await page.locator('.turns .sort > button').getAttribute('aria-label'), `Sort by: ${way}`);
   }
+  await visit(page, `film/${FILM}`); // the note is behind its icon, never on the film's own page
+  await page.locator('.marks-of a[aria-label=Notes]').waitFor();
+  assert.equal(await page.getByText('Oil, and milk.').count(), 0);
   await visit(page, 'film/heat-1995/write');
   await page.locator('textarea').fill('Half a thou');
   await page.waitForTimeout(300);

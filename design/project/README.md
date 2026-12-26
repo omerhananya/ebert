@@ -30,7 +30,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - `accent` is for the main action, the way onward and what is chosen in a list.
 - `bar-colour` is for the bar at the bottom and nothing else. It is neutral, and the same for every film.
 - Inside a film, `accent`, `second` and `dim` take the three strongest colours of its poster. `src/art.ts` lightens them until they can be read on `ground`. Shades of grey are used only when the poster has no colour.
-- A theme's page is the one page with a ground of its own: a deep shade of that theme's colour. It is as deep as it must be for `ink` on it to have a contrast of 12, so a pale colour gives a darker ground than a strong one. Where the lines pass the page's name, pale ones are darker too, so that every letter stands out. The band of the theme on the film's page has the same ground (26 December 2026).
+- A theme's page is the one page with a ground of its own: a deep shade of that theme's colour. It is as deep as it must be for `ink` on it to have a contrast of 12, so a pale colour gives a darker ground than a strong one. Where the lines pass the page's name, pale ones are darker too, so that every letter stands out. The band of the theme on the film's page is lighter, because only one large word stands on it: always 34% of its ribbon's colour over the ground, so that two bands never look alike where their ribbons do not (Omer's note, 27 December 2026).
 - The card being read in Anecdotes is `print` on `paper`, for every film. The cards behind it take the film's colours.
 - On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
 - What someone writes, they write in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
@@ -53,7 +53,7 @@ The same for every film, with or without a pack, before it and after. **The whol
 
 1. The poster, running up behind the clock and fading into the page.
 2. The film's name, then one line: who, when and how long. Never two lines.
-3. The main action. After the film, their own words from last time, under a written line. They come before anyone else's.
+3. The main action. What the reader wrote is not shown here (Omer's note, 27 December 2026): the icon of Notes at the foot leads to it.
 4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
 5. The themes, each a band in its colour, where its ribbon ends.
 6. Debate, Anecdotes, Lineage, Reading, and Notes, as five icons down the left side, without words. Each says its name to a screen reader.
@@ -247,7 +247,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - **Before anything is written,** the Notebook is written lines, its name, and one sentence (board 189, changed on 26 December 2026). It belongs to no film yet, so it has the colours of the Guide. Its page of the tour has the same picture. Turned down: ruled lines, in grey or in the colours of the film seen last.
 - Each film has its page of Notes. The Notebook gathers them all, evening after evening, and two more ways round: one film with its poster and a part of each pillar's picture over the notes on it, or one pillar with its films. The colours are always those of the film the words are about.
 - **A question stands over the paper** where "Your note" was (decided on 26 December 2026, board 195). It comes from *Film Art*, 12th edition, in plain words with the page it is on. The beads under the paper decide what it is about. `Another` brings the next, and `Skip` leaves the paper without one. It never changes over words already written. The answer is kept under its question, in small type. Before the film nothing is asked. A note can be about several pillars (Omer's note, 27 December 2026): every bead touched is full, a second touch opens it again, and with none full the note is about the whole film. In the Notebook it stands under each of its pillars, with the others named in small type.
-- A line kept from one film comes back on another that shares someone or a theme with it, and says which. Several lie side by side under one written line. They come after their own words, never before.
+- A line kept from one film comes back on another that shares someone or a theme with it, and says which. Several lie side by side under one written line. They stand under the film's name.
 - A line kept from something they read is someone else's. It stands in quotation marks with its writer, and is never shown as their own.
 - **The last evening is large** (board 259, decided on 26 December 2026). Its poster fills the top of the Notebook, and its day, its name, and what was written stand under it in larger type. The ribbon begins at its name and goes down to the evenings before, each with a poster beside its words. Turned down: a picture for every evening (260), and the words as the largest thing with the ribbon winding between posters (261).
 - They stay on the phone, and are in the backup that Settings saves. The Notebook has no button to save it as text (removed on 26 December 2026). A review goes to Letterboxd only when they copy it and paste it there themselves.

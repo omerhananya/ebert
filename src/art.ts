@@ -39,6 +39,8 @@ export function groundOf(colour: string): string {
   while (contrast(mix(colour, GROUND, part), LETTERS) < 12 && part > 0.08) part -= 0.01;
   return mix(colour, GROUND, part);
 }
+/** The band of a theme on its film's page: always the same part of its ribbon's colour, so that bands differ as their ribbons do. It has one large word on it, so it can be lighter than a ground for reading. */
+export const bandOf = (colour: string) => mix(colour, GROUND, 0.34);
 /** `part` of one colour over another. */
 export const mix = (over: string, under: string, part: number) => hex(rgb(over).map((v, i) => v * part + rgb(under)[i] * (1 - part)));
 

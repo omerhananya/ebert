@@ -1,6 +1,6 @@
 import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { BAND, drawFoot, drawWeave, GROUND, groundOf, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
+import { BAND, bandOf, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
 import { addToWatchlist, choose, isWatched, listedAs, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
@@ -11,7 +11,7 @@ import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
-import { LastTime, NotesPage, Returning } from './notes.tsx';
+import { NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
 import { Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
@@ -110,7 +110,6 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         </header>
       </div>
       <div class="earlier">
-        <LastTime film={film} />
         <Returning film={film} />
         <Hush />
       </div>
@@ -137,7 +136,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       {pack && (
         <nav class="bands-of" aria-label="Themes">
           {pack.themes.map((theme, i) => (
-            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(36px, 9.2vw, ${116 / theme.name.length}vw)`, '--ground': groundOf(ribbons[i].colour) } as CSSProperties}>
+            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(36px, 9.2vw, ${116 / theme.name.length}vw)`, '--ground': bandOf(ribbons[i].colour) } as CSSProperties}>
               <span data-part={`theme-${i + 1}`}>{theme.name}</span>
               <Hush />
             </a>
