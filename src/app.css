@@ -369,10 +369,10 @@ canvas { display: block; width: 100%; height: 100%; }
 /* The Notebook */
 .book > .shade { z-index: 2; }
 .turns { position: fixed; z-index: 3; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; gap: min(20px, 4.4vw); padding: calc(var(--top) + 10px) var(--space-4) 0; }
-.turns button, .stops button { padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(1.5rem, 8vw)/1 var(--font-voice); cursor: pointer; }
-.turns button { min-height: 48px; font-size: min(1.3125rem, 5.3vw); white-space: nowrap; }
-.turns [aria-pressed=true], .stops [aria-pressed=true] { color: var(--ink); }
-.turns .find { flex: none; display: grid; place-items: center; width: 48px; margin: 0 -11px 0 auto; color: var(--ink); }
+.stops button { padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(1.5rem, 8vw)/1 var(--font-voice); cursor: pointer; }
+.turns p { color: var(--ink); font: 400 min(1.625rem, 6.6vw)/48px var(--font-voice); letter-spacing: -.02em; }
+.stops [aria-pressed=true] { color: var(--ink); }
+.turns .find { flex: none; display: grid; place-items: center; width: 48px; margin: 0 -11px 0 0; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .book { display: grid; grid-template-columns: minmax(0, 1fr); }
 /* The poster comes up from under the two words at the top, so lettering of its own never runs through them. */
 .book .over { top: calc(var(--top) + 40px); }
@@ -518,6 +518,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .unfolds { animation: unfold .24s cubic-bezier(.2, .8, .2, 1); }
 .sort .choices button { padding: 0 min(22px, 4.4vw); color: var(--ink); font: 400 min(1.4375rem, 6.4vw)/1.15 var(--font-voice); letter-spacing: -.01em; text-align: right; }
 .sort .choices button { display: flex; align-items: center; justify-content: flex-end; gap: min(10px, 2.4vw); min-width: min(17.5rem, 78vw); }
+.turns .sort .choices button { min-width: 10rem; }
 .choices small { margin-right: auto; color: var(--ink-soft); font: 400 .875rem/1.2 var(--font-app); letter-spacing: 0; white-space: nowrap; }
 .choices path { transform-origin: 50% 50%; transition: transform .25s; }
 .choices .upward { transform: rotate(180deg); }

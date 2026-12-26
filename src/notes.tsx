@@ -8,6 +8,7 @@ import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
+import { Sort } from './sort.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
 import { send } from './send.ts';
@@ -231,7 +232,9 @@ function Chapter({ film, words }: { film: Film; words: Words[] }) {
 }
 
 // How the Notebook was left, while the app is open.
-let left: { way: 'evening' | 'film' | 'pillar'; film?: string; pillar?: Pillar; query: string | null } = { way: 'evening', query: null };
+type Way = 'Evening' | 'Film' | 'Pillar';
+const WAYS: Record<Way, null> = { Evening: null, Film: null, Pillar: null };
+let left: { way: Way; film?: string; pillar?: Pillar; query: string | null } = { way: 'Evening', query: null };
 
 export function Notebook() {
   const { library } = useStore();
@@ -272,7 +275,7 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
   const films = [...new Set(all.map((w) => w.filmId))].map((id) => library.films.find((f) => f.id === id)!);
   const film = films.find((f) => f.id === now.film) ?? films[0], pillar = now.pillar ?? all.find((w) => w.pillar)?.pillar ?? PILLARS[0];
   useOpenTop();
-  // The two words at the top get a ground of their own once the large name has gone up behind them.
+  // The name and the icons at the top get a ground of their own once the large name has gone up behind them.
   useLayoutEffect(() => {
     const follow = () => {
       const name = box.current?.querySelector('h1'), sheet = shade.current;
@@ -289,10 +292,11 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
     <div class="book" ref={box}>
       <div class="shade" ref={shade} />
       <div class="turns">
-        {(['evening', 'film', 'pillar'] as const).map((way) => <button key={way} aria-pressed={now.way === way} onClick={() => { turn({ way }); scrollTo(0, 0); }}>By {way}</button>)}
+        <p>Notebook</p>
+        <Sort sorts={WAYS} order={{ by: now.way, back: false }} sorted={now.way !== 'Evening'} choose={(way) => { turn({ way: way as Way }); scrollTo(0, 0); }} />
         <button class="find" aria-label="Find in your notes" onClick={() => atOnce(() => turn({ query: '' }))}><Glass /></button>
       </div>
-      {now.way === 'evening' ? <ByEvening /> : now.way === 'film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
+      {now.way === 'Evening' ? <ByEvening /> : now.way === 'Film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
       <div class="save"><button class="btn label" onClick={save}>Save it all as text</button><p class="caption soft" role="status">{said}</p></div>
     </div>
   );

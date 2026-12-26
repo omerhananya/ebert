@@ -316,7 +316,14 @@ test('a note is still there after the app is closed, and so are words not saved 
   await visit(page, 'notebook');
   await page.getByText('Oil, and milk.').first().waitFor();
   assert.equal(await page.locator('.evening').count(), 1); // it opens by evening
-  for (const way of ['By film', 'By pillar', 'By evening']) { await page.getByRole('button', { name: way }).tap(); await page.locator(`.turns [aria-pressed=true]:text-is("${way}")`).waitFor(); }
+  const seen: Record<string, string> = { Film: '.row-of', Pillar: '.stops', Evening: '.evening' };
+  for (const way of Object.keys(seen)) {
+    await page.locator('.turns .sort > button').tap();
+    await page.locator('.choices button', { hasText: way }).tap();
+    await page.locator(seen[way]).first().waitFor();
+    assert.equal(await page.locator('.choices').count(), 0); // it closes, for there is no order to turn around
+    assert.equal(await page.locator('.turns .sort > button').getAttribute('aria-label'), `Sort by: ${way}`);
+  }
   await visit(page, 'film/heat-1995/write');
   await page.locator('textarea').fill('Half a thou');
   await page.waitForTimeout(300);

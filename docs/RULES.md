@@ -121,6 +121,7 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 - **Which evening something belongs to:** the last day its film had been seen by then. A moment goes with the evening it was kept on, also when the film ended after midnight. Something written before the film was ever seen has its own day, and what has no date comes last.
 - **On an evening:** the moments in the order of the film, then the rest as it was written. A note of more than 220 letters is only begun there. Its day is said when it is not the evening's.
 - **Between two evenings:** the first chapter of the Guide that names both films, or else what "A kept line comes back" says two films share. With neither, nothing.
+- **Notebook, its three ways:** Evening, Film, and Pillar, in the same menu as the orders in Films. It closes once one is chosen, because none of them can be turned around.
 - **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
 - **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
 - **Notebook search:** finds notes with the text in them, in the question they answer, or in the film's title, ignoring case, accents and punctuation.
