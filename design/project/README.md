@@ -250,7 +250,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - A line kept from one film comes back on another that shares someone or a theme with it, and says which. Several lie side by side under one written line. They come after their own words, never before.
 - A line kept from something they read is someone else's. It stands in quotation marks with its writer, and is never shown as their own.
 - **The last evening is large** (board 259, decided on 26 December 2026). Its poster fills the top of the Notebook, and its day, its name, and what was written stand under it in larger type. The ribbon begins at its name and goes down to the evenings before, each with a poster beside its words. Turned down: a picture for every evening (260), and the words as the largest thing with the ribbon winding between posters (261).
-- They stay on the phone, unless they save the Notebook as text themselves. A review goes to Letterboxd only when they copy it and paste it there themselves.
+- They stay on the phone, and are in the backup that Settings saves. The Notebook has no button to save it as text (removed on 26 December 2026). A review goes to Letterboxd only when they copy it and paste it there themselves.
 - Never count them, rate them or ask for more.
 
 ## The Films page

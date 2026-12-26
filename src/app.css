@@ -418,7 +418,6 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .rest .slabs, .chapter-of .slabs { height: 48px; }
 .book .chapter { margin-top: 26px; }
 .book > .body { padding: 26px var(--space-4) 30px; }
-.save { padding: 3px var(--space-4) 0; }
 .plain .chapter { display: grid; gap: 30px; }
 .plain .chapter-of { margin: 0 calc(-1 * var(--space-4)); }
 .chapter-of { position: relative; display: flex; align-items: flex-end; gap: 20px; margin-bottom: 20px; padding: 0 var(--space-4); }

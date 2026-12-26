@@ -272,7 +272,6 @@ test('an evening: moments keep their time into the film, and the film that is ov
   assert.equal(lib.canBeOver(library, 158, at(140)), true);
   assert.equal(lib.canBeOver(library, null, at(140)), false);
   library.notes[0].text = 'The wind';
-  assert.match(lib.markdownOf(library, (d) => d), /### During, 0:04/);
   const back = lib.readBackup(JSON.stringify(lib.makeBackup(library, '2026-12-24'))).library;
   assert.deepEqual([back.sitting, back.notes], [library.sitting, library.notes]);
   lib.finish(library, a, '2026-12-24');
@@ -339,13 +338,6 @@ test('his words: newest first, with reviews from Letterboxd, and the ones shown 
   assert.equal(lib.lastTime([]), undefined);
 });
 
-test('the notebook as text: a chapter for each film, newest first', () => {
-  const library = lib.emptyLibrary(), film = (title: string, year: number | null) => lib.addFilm(library.films, { title, year }).id, [a, b] = [film('Heat', 1995), film('Ran', null)];
-  const note = (filmId: string, text: string, createdAt: string) => library.notes.push({ id: text, filmId, text, createdAt, updatedAt: createdAt });
-  note(a, 'one', '2026-01-01T00:00:00Z'); note(b, 'two\n', '2026-01-02T00:00:00Z'); note(a, 'three', '2026-01-03T00:00:00Z');
-  assert.equal(lib.markdownOf(library, (d) => d.slice(0, 10)), '# Notebook\n\n## Heat (1995)\n\n### Note, 2026-01-03\n\nthree\n\n### Note, 2026-01-01\n\none\n\n## Ran\n\n### Note, 2026-01-02\n\ntwo\n');
-});
-
 test('marking something to read: later, then read, then nothing', () => {
   const library = lib.emptyLibrary(), seen = [0, 1, 2].map(() => { lib.markNext(library, 'https://a.example'); return library.marks['https://a.example']; });
   assert.deepEqual(seen, ['later', 'read', undefined]);
@@ -353,20 +345,18 @@ test('marking something to read: later, then read, then nothing', () => {
   assert.deepEqual(lib.readBackup(JSON.stringify(older)).library.marks, {});
 });
 
-test('a kept line: without its own quotation marks, never shown as his words, and with its source as text', () => {
+test('a kept line: without its own quotation marks, and never shown as his words', () => {
   assert.equal(lib.bare(' “It’s a line.” '), 'It’s a line.');
   const library = lib.emptyLibrary(), { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995 });
   library.notes.push({ id: 'k', filmId: id, text: 'a line', createdAt: '2026-01-02T00:00:00Z', updatedAt: '', from: { title: 'A piece', author: 'A. Writer', outlet: 'Paper', url: 'https://a.example' } });
   assert.equal(lib.wordsOf(library, id)[0].kind, 'A line you kept');
   assert.equal(lib.lastTime(lib.wordsOf(library, id)), undefined);
-  assert.match(lib.markdownOf(library, () => 'today'), /> a line\n\nA\. Writer, \[A piece\]\(https:\/\/a\.example\), Paper/);
 });
 
-test('a note about a pillar says so, in the words and as text', () => {
+test('a note about a pillar says so', () => {
   const library = lib.emptyLibrary(), { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995 });
   library.notes.push({ id: 'n', filmId: id, text: 'far away', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', pillar: 'camera' }, { id: 'odd', filmId: id, text: 'odd', createdAt: '2025-01-01T00:00:00Z', updatedAt: '', pillar: 'plot' as never });
   assert.deepEqual(lib.wordsOf(library).map((w) => w.pillar), ['camera', undefined]);
-  assert.match(lib.markdownOf(library, () => 'today'), /### Note, Camera, today/);
 });
 
 test('a kept line comes back on films that share a person in the same work, or else a theme', () => {

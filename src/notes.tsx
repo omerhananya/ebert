@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, clockOf, isWatched, lastTime, markdownOf, momentsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { bare, clockOf, isWatched, lastTime, momentsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -11,7 +11,6 @@ import { moving, Picture, useBeads } from './picture.tsx';
 import { Sort } from './sort.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
-import { send } from './send.ts';
 import { draft, edit, useStore, wantLook } from './store.ts';
 import { AGAIN, go } from './way.ts';
 
@@ -270,7 +269,6 @@ function Find({ all, query, turn }: Open & { query: string }) {
 /** Three ways round the same words: evening after evening, one film and its pillars, or one pillar and its films. */
 function Book({ all, now, turn }: Open & { now: typeof left }) {
   const { library } = useStore();
-  const [said, setSaid] = useState('');
   const box = useRef<HTMLDivElement>(null), shade = useRef<HTMLDivElement>(null);
   const films = [...new Set(all.map((w) => w.filmId))].map((id) => library.films.find((f) => f.id === id)!);
   const film = films.find((f) => f.id === now.film) ?? films[0], pillar = now.pillar ?? all.find((w) => w.pillar)?.pillar ?? PILLARS[0];
@@ -287,7 +285,6 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
     addEventListener('scroll', follow, { passive: true });
     return () => removeEventListener('scroll', follow);
   }, [now.way, film.id]);
-  const save = () => send(markdownOf(library, day), `ebert-notebook-${today()}.md`, 'text/markdown').then(() => setSaid(''), () => setSaid('The file could not be shared.'));
   return (
     <div class="book" ref={box}>
       <div class="shade" ref={shade} />
@@ -297,7 +294,6 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
         <button class="find" aria-label="Find in your notes" onClick={() => atOnce(() => turn({ query: '' }))}><Glass /></button>
       </div>
       {now.way === 'Evening' ? <ByEvening /> : now.way === 'Film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
-      <div class="save"><button class="btn label" onClick={save}>Save it all as text</button><p class="caption soft" role="status">{said}</p></div>
     </div>
   );
 }
