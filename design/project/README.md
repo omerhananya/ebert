@@ -221,6 +221,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
   - A theme's ribbon goes on past its last pillar and ends at up to three other films whose packs share the theme, each hanging from a bead. Only the posters and the names are there, and nothing of what is said about them (boards 253 and 254). A film opens the same theme on its own pages, so the ribbon leads there and back. They come from the packs alone. A theme's name is one word, and films meet only on the same word: truth and honesty are two themes. First comes the film in which most people raise the theme.
 - **Settings** has a picture and few words (decided on 26 December 2026, board 178). Its picture is the icon of the tab, grown large, and the page has the colours of the Guide, since neither belongs to a film. So have all the examples under Pictures: their shapes come from a film, their colours do not. What is on or off is a word with a ribbon and a bead. The rest are large words, each with its state in one short line, and each opens a page of its own: Pictures, Letterboxd, and Backup. Text there is kept to the least: one line at the top of a page, and nothing that the control already says. The Letterboxd page follows a diary by its username (decided on 26 December 2026). The Letterboxd page fits the screen and does not scroll; on a short screen its picture stands higher.
 - Never explain a button that says what it does. A film without a pack has only `Request a pack`.
+- **A button that asks for something answers in its own line** (decided on 26 December 2026). `Request a pack` ends in an open bead, its ribbon fills while it is sent, and it then says `Pack requested` with a full bead. Nothing appears under it and nothing moves. Only a failure has words of its own.
 - A style name in `app.css` belongs to one thing and is defined once. A test checks it.
 - Use words instead of icons, except for the sites a film links to and where to watch it, the way back, and the tabs.
 - No name is cut short to fit a small place. Set it smaller, or leave it out.
@@ -254,7 +255,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 
 Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Bands in the components, and the exact rules are in `docs/RULES.md`.
 
-- **Under a curtain.** Its folds take the colours of the films on the page, and it is drawn up while the reader searches. The name of the page and the row under it stay at the top.
+- **Under a curtain.** Its folds take the colours of the films on the page, and it is drawn up while the reader searches. The name of the page and the row under it stay at the top. The search there is the same magnifying glass as in the Notebook, not a word (decided on 26 December 2026): the words beside it are lists, and it is not one.
 - **Every film is a band as wide as the screen.** There are no lines and no hard edges between them: each poster runs softly into the next along a slow curve.
 - **The poster is the art, so the poster decides.** It is the same poster as everywhere else in the app, by the rules under Posters. They are shown with real posters on board 109.
   - **Where it starts:** at the top of the poster, just under its lettering, or where there is only background. Never through a head or a word.

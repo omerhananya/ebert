@@ -20,6 +20,11 @@ export function today(): string {
 
 export const filmPath = (film: Film, page = '') => `#/film/${encodeURIComponent(film.id)}${page && `/${page}`}`;
 
+/** The mark of a search, on every page that has one. */
+export const Glass = () => (
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+);
+
 export function Outside({ href, class: name, children }: { href: string; class?: string; children: ComponentChildren }) {
   return <a href={href} class={name} target="_blank" rel="noopener noreferrer">{children}</a>;
 }

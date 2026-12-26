@@ -9,7 +9,7 @@ import tmdbMark from './assets/tmdb-mark.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
+import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
 import { LastTime, NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
@@ -226,22 +226,25 @@ function Toggle({ on, fixed, onFlip, children }: { on: boolean; fixed?: boolean;
   );
 }
 
+/** One line that never moves: its ribbon fills while the request is sent, and its bead is full once it has been. Only a failure needs words of its own. */
 function NoPack({ film }: { film: Film }) {
-  const { member, requested } = useStore();
-  const [said, setSaid] = useState('');
-  const link = filmPage(film);
-  if (requested[film.id]) return <p class="body soft" role="status">Pack requested. <Outside href={requested[film.id]}>See the request</Outside></p>;
-  if (!link || !film.year) return <p class="body soft">No pack yet.</p>;
+  const { member, requested } = useStore(), [sending, setSending] = useState(false), [failed, setFailed] = useState('');
+  const link = filmPage(film), done = !!requested[film.id];
+  if (!done && (!link || !film.year)) return <p class="body soft">No pack yet.</p>;
   const send = async () => {
-    setSaid('Sending');
+    if (sending || done || !link) return;
+    setSending(true); setFailed('');
     try { await requestPack(film, link, member || null); } catch (error) {
-      setSaid(error instanceof TypeError ? 'The request could not be sent. Try again when you are online.' : (error as Error).message);
+      setFailed(error instanceof TypeError ? 'The request could not be sent. Try again when you are online.' : (error as Error).message);
     }
+    setSending(false);
   };
   return (
-    <div class="stack">
-      <button class="btn primary label wide" disabled={said === 'Sending'} onClick={send}>Request a pack</button>
-      <p class="body soft" role="status">{said}</p>
+    <div class="requesting">
+      <button class={moving() ? 'btn label request' : 'btn label request at-once'} data-sent={done ? 'yes' : sending ? 'going' : 'no'} aria-disabled={sending || done} onClick={send}>
+        <span><span aria-hidden={done}>Request a pack</span><span aria-hidden={!done}>Pack requested</span></span><i />
+      </button>
+      <p class="body soft" role="alert">{failed}</p>
     </div>
   );
 }
