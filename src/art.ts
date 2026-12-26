@@ -37,7 +37,7 @@ function fromHsv(h: number, s: number, v: number): RGB {
   return [5, 3, 1].map((n) => { const k = (n + h * 6) % 6; return 255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))); });
 }
 
-export const READ = 3;
+export const READ = 4;
 /** What a poster gives the pictures. */
 export interface Look {
   /** Raised when posters are read differently, and every one is read again. */

@@ -42,7 +42,7 @@ export function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar | '
     staging: line('Designed by', by('Production Design', 'Production Designer')) || line('Art direction by', by('Art Direction')) || line('Sets by', by('Set Decoration')),
     camera: line('Shot by', by('Director of Photography')),
     editing: line('Edited by', by('Editor')),
-    sound: line('Music by', by('Original Music Composer')) || line('Sound design by', by('Sound Designer')) || line('Sound edited by', by('Supervising Sound Editor')) || line('Sound mixed by', by('Sound Re-Recording Mixer', 'Production Sound Mixer')),
+    sound: line('Scored by', by('Original Music Composer')) || line('Sound design by', by('Sound Designer')) || line('Sound edited by', by('Supervising Sound Editor')) || line('Sound mixed by', by('Sound Re-Recording Mixer', 'Production Sound Mixer')),
   };
 }
 

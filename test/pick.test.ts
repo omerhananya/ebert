@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { alike, hasLetters, isPoor, lettering, pickPoster, placeOf, type Pixels } from '../src/pick.ts';
+import { alike, beginsAt, hasLetters, isPoor, lettering, pickPoster, placeOf, type Pixels } from '../src/pick.ts';
 
 const paint = (width: number, height: number, tone: (x: number, y: number) => number): Pixels => {
   const data = new Uint8ClampedArray(width * height * 4);
@@ -61,4 +61,14 @@ test('bands: one starts under the lettering and never leaves the poster', async 
 test('bands: a printed frame is trimmed on both sides alike', async () => {
   const framed = both((x, y) => (x < 0.06 || x > 0.94 || y < 0.04 || y > 0.96 ? 235 : 30 + hillsOf(2)(x, y) * 0.5)), { left, right } = await placeOf(framed.small, framed.large, true);
   assert.ok(left > 0.05 && left < 0.1 && left === right, `${left} and ${right}`);
+});
+
+test('bands: a long empty stretch above the picture is mostly left out, and something faint in it is not', async () => {
+  const sky = (x: number, y: number) => 150 + 30 * Math.sin(x * 9 + y * 20), thing = (x: number, y: number) => x > 0.25 && x < 0.75 && y > 0.5;
+  const plain = both((x, y) => (thing(x, y) ? busy(x * 60, y * 90) : sky(x, y)));
+  assert.ok(Math.abs(beginsAt(plain.small, 0) - 45) <= 2, String(beginsAt(plain.small, 0)));
+  const { from, rows } = await placeOf(plain.small, plain.large, true);
+  assert.ok(from >= 30 && from < 45 && from + rows <= 90, `${from} and ${rows}`);
+  const full = both((x, y) => busy(x * 60, y * 90));
+  assert.equal(beginsAt(full.small, 0), 0);
 });

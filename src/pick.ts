@@ -201,6 +201,27 @@ export interface Place {
   stop: number | null;
 }
 const LEAST = 34, MOST = 80;
+const ROOM = 10, EMPTY = 10; // rows left free above what a poster is of, and how many have to be there beyond that before any is left out
+const ALIKE = 0.23, HUES = 0.55; // how far apart two places in one row of a background can be, in light and in colour
+const FAINT = 0.7; // how much may stand out in what is left out, beside what is shown
+/**
+ * The row where what a poster is of begins, when there is only sky, a wall or the like above it, from `from` on. Such a background can have clouds or a grain,
+ * but every row of it is much the same from one side to the other, and a head breaks that. Dark places count as much as light ones. `small` is 60 by 90.
+ */
+export function beginsAt({ data }: Pixels, from: number): number {
+  const WIDE = 4, TALL = 2;
+  let row = from;
+  for (; row + TALL <= 90; row += TALL) {
+    const across = Array.from({ length: 60 / WIDE }, (_, i) => {
+      let light = 0, warm = 0;
+      for (let y = 0; y < TALL; y++) for (let x = 0; x < WIDE; x++) { const k = ((row + y) * 60 + i * WIDE + x) * 4; light += bright(data, k); warm += data[k] - data[k + 2]; }
+      return [Math.sqrt(light / WIDE / TALL / 255), warm / WIDE / TALL / 255];
+    });
+    const [light, warm] = [0, 1].map((c) => across.map((p) => p[c]).sort((p, q) => p - q)[across.length >> 1]);
+    if (across.some((p) => Math.abs(p[0] - light) > ALIKE || Math.abs(p[1] - warm) > HUES)) break;
+  }
+  return row;
+}
 /** Where a band begins and ends. `small` is 60 by 90 and `large` 240 by 360. `clean` when the poster is said to have no lettering. */
 export async function placeOf(small: Pixels, large: Pixels, clean: boolean, rest: Rest = none): Promise<Place> {
   const W = 60, H = 90, d = small.data, at = (x: number, y: number) => bright(d, (y * W + x) * 4) / 255;
@@ -269,6 +290,9 @@ export async function placeOf(small: Pixels, large: Pixels, clean: boolean, rest
     best = { from, rows: from ? H - from : 48, score: 0 };
   }
   let { from, rows } = best;
+  // Of a long empty stretch above what it shows, only a little is kept. What stands out there, however faint, is not empty, and a title that was not found may be there.
+  const less = Math.min(beginsAt(small, from) - ROOM - from, rows - LEAST), share = (a: number, b: number) => stands.slice(a, b).reduce((p, q) => p + q, 0) / (b - a);
+  if (less >= EMPTY && (clean || blocks.length) && share(from, from + less) < FAINT * share(from + less, from + rows)) { from += less; rows -= less; }
 
   // A printed frame or a strip at the side: even columns that end in one hard edge down most of the band.
   const row = (y: number) => Math.min(359, Math.round(y * 4)), light = (x: number, y: number) => bright(large.data, (y * 240 + x) * 4);

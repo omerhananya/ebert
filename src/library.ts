@@ -376,7 +376,7 @@ export function markdownOf(library: Library, day: (date: string) => string): str
 export const lastTime = (words: Words[]): Words | undefined => words.find((w) => w.kind === 'After') ?? words.find((w) => !w.from);
 
 const ROLES: [says: string, who: (meta: Meta) => string[]][] = [
-  ...([['by', 'Director'], ['written by', 'Screenplay', 'Writer'], ['shot by', 'Director of Photography'], ['with music by', 'Original Music Composer'], ['designed by', 'Production Design', 'Production Designer']])
+  ...([['by', 'Director'], ['written by', 'Screenplay', 'Writer'], ['shot by', 'Director of Photography'], ['scored by', 'Original Music Composer'], ['designed by', 'Production Design', 'Production Designer']])
     .map(([says, ...jobs]): [string, (meta: Meta) => string[]] => [says, (meta) => meta.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name)]),
   ['starring', (meta) => meta.cast ?? []],
 ];
