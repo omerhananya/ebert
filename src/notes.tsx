@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStops, drawWords, FEET, GROUND, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, isWatched, lastTime, markdownOf, plain, returning, sortWatched, WATCHED_SORTS, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { bare, clockOf, isWatched, lastTime, markdownOf, momentsOf, plain, returning, sortWatched, WATCHED_SORTS, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
@@ -30,7 +30,7 @@ export function useDraft(key: string, before = '', beside: (unsaved: Record<stri
   };
 }
 
-const about = (w: Words, pillar: Pillar | null | undefined = w.pillar) => [w.kind, pillar && pillarName(pillar), w.date && day(w.date)].filter(Boolean).join(', ');
+const about = (w: Words, pillar: Pillar | null | undefined = w.pillar) => [w.kind, w.at !== undefined && clockOf(w.at), pillar && pillarName(pillar), w.date && day(w.date)].filter(Boolean).join(', ');
 /** The words themselves, under the question they answer. A line he kept stands in quotation marks, over who wrote it. */
 const Said = ({ words: { text, from, question } }: { words: Words }) => <>{question && <span class="caption soft">{question}</span>}<span class={size(text)}>{from ? `“${text}”` : text}</span>{from && <span class="caption soft">{from.author} ({from.outlet})</span>}</>;
 const size = (text: string) => (text.length > 260 ? 'wrote long' : 'wrote');
@@ -82,13 +82,14 @@ function HandOff({ film, text }: { film: Film; text: string }) {
 
 export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
   const { library } = useStore();
-  const scene = useScene(film, pack), all = wordsOf(library, film.id), own = all.filter((w) => !w.from), lines = own.map((w) => lengthsOf(w.text));
+  const moments = momentsOf(library, film.id).length > 0, scene = useScene(film, pack), all = wordsOf(library, film.id), own = all.filter((w) => !w.from), lines = own.map((w) => lengthsOf(w.text));
   return (
     <>
       <Unfolding name="Notes" idea={all.length ? `What you wrote${own.length < all.length ? ' and kept' : ''}, newest first.` : 'Nothing written yet.'} draw={(g, _w, _h, t) => drawNotes(g, scene, lines, t)} near={(g, _w, _h, t) => drawNotes(g, scene, lines, t, true)}>
         <div>
           <a class="btn primary label" href={filmPath(film, 'write')}>Write a note</a>
           <a class="btn wide label" href={filmPath(film, 'review')}>Write a review</a>
+          {moments && <a class="btn wide label" href={filmPath(film, 'moments')}>Moments you kept</a>}
         </div>
         {all.length > 0 && (
           <div class="all-words">
@@ -130,7 +131,7 @@ export const WRITES = /^(write(-(story|acting|staging|camera|sound))?|review|lin
 export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: string }) {
   const { library } = useStore();
   const note = page.startsWith('edit-') ? library.notes.find((n) => n.id === page.slice(5)) : undefined;
-  const review = note ? !!note.review : page === 'review';
+  const moment = note?.at !== undefined, review = note ? !!note.review : page === 'review';
   const piece = page.startsWith('line-') ? pack?.reading[Number(page.slice(5))] : undefined;
   const from: Source | undefined = note?.from ?? (piece && { title: piece.title, author: piece.author, outlet: piece.outlet, url: piece.url });
   const key = note?.id ?? (from ? `${film.id} ${from.url}` : page === 'write' ? film.id : `${film.id} ${page}`), draftOf = useDraft(key, note?.text, (unsaved, value) => {
@@ -144,10 +145,10 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
   const kept = library.unsaved[key + ASKED] ?? (!note && text.trim() ? '' : undefined), asks = !review && !from && (note ? !!note.question : isWatched(library, film) && all.length > 0);
   const now = asks && !note ? QUESTIONS.find((q) => q.id === kept) ?? all[0] : undefined, question = asks && kept !== '' ? note?.question ?? now!.text : undefined;
   const ask = (id: string) => { void draft((unsaved) => { unsaved[key + ASKED] = id; }); };
-  const back = () => go(filmPath(film, piece ? 'reading' : 'notes')), words = from ? bare(text) : text.trim();
+  const back = () => go(filmPath(film, piece ? 'reading' : moment ? 'moments' : 'notes')), words = from ? bare(text) : text.trim();
   const keep = async (change: (notes: Note[]) => void) => { if (await save(change)) back(); };
   return (
-    <Paper film={film} name={from ? 'A line to keep' : review ? 'Your review' : question ?? 'Your note'} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : review ? 'It stays on this phone. You can copy it to Letterboxd from your notes.' : undefined} text={text} write={write} empty={!words}
+    <Paper film={film} name={from ? 'A line to keep' : review ? 'Your review' : question ?? (moment ? `At ${clockOf(note!.at!)}` : 'Your note')} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : review ? 'It stays on this phone. You can copy it to Letterboxd from your notes.' : undefined} text={text} write={write} empty={!words}
       asking={asks && (
         <div class="asking caption">
           <span class="soft">{question && now && placeOf(now)}</span>

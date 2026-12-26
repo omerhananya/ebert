@@ -74,6 +74,14 @@ export function sourcesFor(pack: Pack, item: { sources: string[] }): Source[] {
   return item.sources.flatMap((id) => pack.sources.find((s) => s.id === id && s.person && s.url) ?? []);
 }
 
+/** What is read before the film: for each pillar the shortest of its notes that spoil nothing. */
+export function primerOf(pack: Pack): { pillar: Pillar; note: PackNote }[] {
+  return PILLARS.flatMap((pillar) => {
+    const [note] = pack.pillars[pillar].notes.filter((n) => n.spoiler === 'none' && sourcesFor(pack, n).length).sort((a, b) => a.text.length - b.text.length);
+    return note ? [{ pillar, note }] : [];
+  });
+}
+
 /** How many different people stand behind something. The same person in two places counts once, and people interviewed together count as one voice. */
 export function voices(pack: Pack, ids: string[]): number {
   const heard: string[] = [];

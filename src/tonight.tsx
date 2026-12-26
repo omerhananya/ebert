@@ -1,6 +1,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { choose, evening, type Film } from './library.ts';
+import { choose, evening, isRunning, type Film } from './library.ts';
+import { primerOf } from './pack.ts';
 import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
@@ -203,14 +204,14 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
 
   const clock = (after: number) => time(new Date(start.getTime() + after * 60_000));
   const words = (film: Film) => {
-    const chosen = library.pinned === film.id, ready = packs.has(film.id), minutes = runtimeOf(film);
+    const chosen = library.pinned === film.id, pack = packs.get(film.id), primer = !!pack && primerOf(pack).length > 0, running = isRunning(library, film.id, new Date().toISOString()), minutes = runtimeOf(film);
     const line = [directorOf(film), minutes && `ends at ${clock(minutes)}`].filter(Boolean).join(', ');
     return (
       <>
         <h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1>
         {line && <Facts text={line[0].toUpperCase() + line.slice(1)} />}
         {chosen
-          ? <a class="btn primary label" href={filmPath(film, ready ? 'watch' : '')}>{ready ? 'Start watching' : 'Open film'}</a>
+          ? <a class="btn primary label" href={filmPath(film, running || !primer ? 'watch' : 'before')}>{running ? 'Back to the film' : 'Start watching'}</a>
           : <button class="btn primary label" onClick={() => { left = null; void edit((l) => choose(l, film.id)); }}>Watch it tonight</button>}
       </>
     );

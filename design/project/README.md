@@ -142,11 +142,10 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 
 A craft term is explained where it is used. Chosen on 25 December 2026 from boards 62 and 75.
 
-- The word has a line under it in the film's first colour, worn like any other. On a wave in Debate, and in watch mode, the line has the colour of the words.
+- The word has a line under it in the film's first colour, worn like any other. On a wave in Debate the line has the colour of the words.
 - In the Guide the words with a line need not be the term itself: `the whole room first` leads to Establishing shot. A long link breaks over lines like any other words.
 - A touch brings up a paper card from below, over the page it belongs to. The two cards behind it take the film's two main colours, as in Anecdotes. A touch anywhere, or a flick down, sends it away.
-- When a chapter of the Guide is about the term, the card leads on to it: `Read more`. Not in watch mode.
-- In watch mode nothing is bright and nothing moves, so there the card is `watch-ground` with `watch-red` words, and simply appears.
+- When a chapter of the Guide is about the term, the card leads on to it: `Read more`.
 
 ## People
 
@@ -209,7 +208,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Posters use `radius-poster`. **A line to type on is a ribbon, never a box** (decided on 26 December 2026): the words are in the reading face, large, right on the ground, with a ribbon under them that is thicker while it is typed in. Where something is sent, the ribbon runs to a bead, as a button's does, and touching the bead sends it: open while the line is empty, and filled once there is something to send. A search has no bead, because it answers while it is typed. Longer words are written on paper.
 - Every target is at least 44px. The five tabs, Tonight, Films, Guide, Notebook, and Settings, stay in place.
 - **The app's icon** (`icon.png`) is the letter E in Newsreader, in `ink`, on `ground`. One ribbon goes wholly behind it, in `guide-blue`, and one wholly in front, in `guide-orange`. It has the colours of the Guide, because the app belongs to no film, and it is worn like everything drawn. The front ribbon crosses the stem only, so the letter can still be read at 16 pixels. Chosen on 26 December 2026 from board 174.
-- **An evening with one film** (decided on 26 December 2026, still to be built). The app is something to do with a film, and not only something to read about it.
+- **An evening with one film** (decided on 26 December 2026). The app is something to do with a film, and not only something to read about it.
   - Before it, a short primer: what the pack says of each pillar that spoils nothing, one pillar at a time, swiped sideways. The same three ribbons bend from one pillar's own form into the next, and follow the finger while they do. This is the one place where the reader's hand moves a picture. Nobody is asked to choose what to watch for: whoever has read the primer watches for all of it.
   - While it runs, the reader only taps and logs (board 244): one ribbon and one ring. A touch on the ring keeps the moment, as a bead on the ribbon, with a line for a word that nobody has to fill. **Nothing from outside comes in while a film is running:** no cue, no question, no quote, nothing to look out for. The one sentence says what a touch is for, and it goes once the first moment is kept. It is the same for every film, with a pack or without.
   - After it, the reader's own moments come first. Only then comes what others noticed, with who said it (board 243). That page is the primer's twin: the same poster, ribbons, and swipe.

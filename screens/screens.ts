@@ -37,7 +37,7 @@ async function phone({ width = 393, height = 852, online = true, largeText = fal
   const film = (id: string, title: string, year: number, seen: boolean): Film => ({ id, title, year, filmLink: null, tmdbId: null, shortLink: `https://boxd.it/${id}`, seen, markedWatched: seen ? '2026-12-20' : null, rating: null });
   const mine: Library = {
     films: [film(FILM, 'There Will Be Blood', 2007, true), film('heat-1995', 'Heat', 1995, false), film('ran-1985', 'Ran', 1985, false)], viewings: [],
-    watchlist: [{ filmId: 'heat-1995', added: '2026-12-01' }, { filmId: 'ran-1985', added: '2026-11-01' }], notes: [], unsaved: {}, marks: {}, pinned: null, lastImport: null, lastBackup: null,
+    watchlist: [{ filmId: 'heat-1995', added: '2026-12-01' }, { filmId: 'ran-1985', added: '2026-11-01' }], notes: [], unsaved: {}, marks: {}, pinned: null, sitting: null, lastImport: null, lastBackup: null,
   };
   await page.evaluate((library) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'); all.objectStore('kv').put(library, 'library'); all.objectStore('kv').put('from the test', 'version'); all.oncomplete = () => { asked.result.close(); done(); }; }; }), mine);
   return { page, phone: context, errors };
@@ -51,7 +51,7 @@ async function visit(page: Page, to: string) {
 }
 const at = (page: Page) => page.evaluate(() => location.hash.replace(/^#\/?/, ''));
 
-const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
+const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes', 'before', 'watch', 'finished', 'moments'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
 for (const [name, how] of [['an iPhone', {}], ['a narrow phone', { width: 320, height: 568 }], ['very large text', { largeText: true }], ['no connection to the Worker', { online: false }]] as const)
   test(`every page opens, says its name, and is no wider than the screen: ${name}`, async () => {
     const { page, phone: own, errors } = await phone(how);
@@ -96,6 +96,47 @@ test('the Letterboxd page fits the screen, and its line sends the name', async (
   await page.getByLabel('Letterboxd username').fill('a b');
   await send.tap();
   await page.getByText('Type your username').waitFor();
+  await own.close();
+});
+
+test('an evening: the primer, two moments, and what they were', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}`);
+  await page.getByRole('button', { name: 'Tonight', exact: true }).tap();
+  await visit(page, '');
+  await page.getByRole('link', { name: 'Start watching' }).tap();
+  await page.locator('.primer .reading').first().waitFor();
+  assert.equal(await page.locator('.pages section').count(), 5);
+  for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of the primer does not fit');
+  await page.getByRole('link', { name: 'The film has started' }).tap();
+  const ring = page.getByRole('button', { name: 'Keep this moment' });
+  await page.getByText('Touch when something strikes you.').waitFor();
+  await ring.tap();
+  await page.getByText('Kept, 0:00').waitFor();
+  await page.getByLabel('A word to remember it by').fill('The wind');
+  await page.waitForTimeout(5300); // it does not go away while a word is being typed
+  await page.getByRole('button', { name: 'Save' }).tap();
+  assert.equal(await page.getByText('Touch when something strikes you.').count(), 0);
+  await ring.tap();
+  await page.getByText('Kept, 0:00').waitFor({ state: 'detached', timeout: 7000 }); // left alone, it goes by itself
+  await ring.tap();
+  await page.getByRole('button', { name: 'Undo' }).tap();
+  assert.equal(await page.locator('.so-far i').count(), 2);
+  await page.reload(); // the phone may close the app during a film
+  await page.getByRole('button', { name: 'The film is over' }).waitFor();
+  assert.equal(await page.locator('.so-far i').count(), 2);
+  await visit(page, '');
+  await page.getByRole('link', { name: 'Back to the film' }).tap();
+  await page.getByRole('button', { name: 'The film is over' }).tap();
+  await page.getByRole('button', { name: 'Yes, I watched it' }).tap();
+  await page.getByRole('heading', { name: 'What was it?' }).waitFor();
+  assert.deepEqual(await page.locator('.moments li .title').allTextContents(), ['The wind', 'Say what it was']);
+  await page.getByText('Say what it was').tap();
+  await page.locator('textarea').fill('A match, and then the well.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/moments'));
+  await page.getByText('A match, and then the well.').waitFor();
+  assert.deepEqual(errors, []);
   await own.close();
 });
 

@@ -27,7 +27,7 @@ test('another film takes the place of the one it was opened from', () => {
 });
 
 test('watching from Tonight ends on the film, one step from Tonight', () => {
-  const path = walk('', 'film/heat/watch', 'film/heat/finished', 'film/heat/stayed', 'film/heat');
+  const path = walk('', 'film/heat/before', 'film/heat/watch', 'film/heat/finished', 'film/heat/moments', 'film/heat');
   assert.deepEqual(path, ['', 'film/heat']);
 });
 
