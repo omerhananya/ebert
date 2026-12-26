@@ -356,7 +356,7 @@ const SCENES: Record<string, Drawing> = {
   'soviet-montage'(g, t, near) {
     if (near) return;
     const q = turn(t + 4, 7) / 7, back = 1 - ease((q - 0.82) / 0.18), hit = ease((q - 0.12) / 0.1) * back, bits = ease((q - 0.2) / 0.3) * back;
-    for (let i = -6; i < 22; i++) line(g, [[i * 30 - 94, 424], [i * 30 + 95, -10]], mix(COOL, GROUND, 0.4), 1.8);
+    for (let i = -6; i < 22; i++) line(g, [[i * 30 - 94, 424], [i * 30 + 123, -74]], mix(COOL, GROUND, 0.4), 1.8);
     for (const side of [-1, 1]) { g.save(); g.translate(250 + side * hit * 17, 138 + side * hit * 24); g.rotate(-0.42); shape(g, steps(41, (k) => [cos(k * PI) * 84, side * sin(k * PI) * 84]), PALE); g.restore(); }
     g.save(); g.translate(between(-70, 176, hit), 172 + (1 - hit) * 40); g.rotate(-0.42); shape(g, [[-240, -52], [84, 0], [-240, 52]], GROUND); shape(g, [[-240, -45], [74, 0], [-240, 45]], WARM); g.restore();
     for (let i = 0; i < 7; i++) { const a = i * 0.42 - 1.2, far = 104 + bits * (20 + ((i * 37) % 40)), w = 13 * bits; g.save(); g.translate(250 + cos(a) * far, 138 + sin(a) * far); g.rotate(a + bits * 2); shape(g, [[-w, -4], [w, -4], [w, 4], [-w, 4]], i % 2 ? COOL : WARM); g.restore(); }
@@ -478,25 +478,47 @@ const SCENES: Record<string, Drawing> = {
     sink(g, 230, 424);
   },
   // One ball falls against the others, and the last one flies up. Nothing in between seems to move.
+  // Weights in a row that runs away from you, each on two threads. The last one to move started with the first.
   'cause-and-effect'(g, t, near) {
-    const q = turn(t, 2.8) / 2.8 * TAU, way = sin(q), high = 26, foot = 218, heavy: Cord[] = [];
-    [0, 1, 2, 3, 4].forEach((i) => {
-      const lean = (i === 0 && way > 0 ? -way : i === 4 && way < 0 ? -way : 0) * 0.56 + 0.006 * sin(t * 9 + i), top = 195 + (i - 2) * 46, long = foot - high;
-      const x = top + sin(lean) * long, y = high + cos(lean) * long, tone = [WARM, COOL, PALE, COOL, WARM][i];
-      if (!near) for (const k of [0.28, 0.2, 0.12]) { const was = lean * (1 - k); if (abs(lean) > 0.02) line(g, [[top, high], [top + sin(was) * long, high + cos(was) * long]], mix(tone, GROUND, 0.42 - k), 2); }
-      heavy.push(cord(steps(20, (p) => [between(top, x, p), between(high, y - 20, p), 0.3]), 4.5, tone));
-      if (!near) { disc(g, x, y, 22.5, tone); disc(g, x, y, 14, GROUND, 0.22); }
+    if (near) return;
+    const turned = 0.74, high = 206, R = 27, lay = [WARM, COOL, PALE, COOL, WARM];
+    // Along the row, across it, and up from the floor, seen from a little above and to one side.
+    const at = (u: number, v: number, up: number): [x: number, y: number, k: number] => {
+      const k = 620 / (620 - u * sin(turned) - v * cos(turned));
+      return [190 + (u * cos(turned) - v * sin(turned)) * k, 60 + (240 - up + (u * sin(turned) + v * cos(turned)) * 0.3) * k, k];
+    };
+    const on = (points: [number, number, number][]) => points.map(([u, v, up]) => at(u, v, up).slice(0, 2));
+    const q = turn(t, 2.8) / 2.8 * TAU, way = sin(q), long = 128, wide = 60, end = 178;
+    // The floor, and what the last blow sends through it.
+    const since = turn(t, 1.4) / 1.4;
+    for (let i = 1; i < 8; i++) { const r = 60 + i * 44 + since * 44; line(g, on(steps(73, (p) => [cos(TAU * p) * r, sin(TAU * p) * r, 0])), mix(COOL, GROUND, 0.5 * (1 - (i + since) / 8.4)), 1.8); }
+    const post = (v: number, colour: string) => { line(g, on([[-end, v, 0], [-end, v, high], [end, v, high], [end, v, 0]]), GROUND, 15); line(g, on([[-end, v, 0], [-end, v, high], [end, v, high], [end, v, 0]]), colour, 7); };
+    post(-wide, mix(PALE, GROUND, 0.5));
+    for (const u of [-end, end]) line(g, on([[u, -wide, high], [u, wide, high]]), mix(PALE, GROUND, 0.7), 6);
+    const balls = lay.map((tone, i) => {
+      const lean = (i === 0 && way > 0 ? -way : i === 4 && way < 0 ? -way : 0) * 0.62 + 0.004 * sin(t * 9 + i), top = (i - 2) * R * 2;
+      return { tone, lean, top, u: top + sin(lean) * long, up: high - cos(lean) * long };
     });
-    if (!near) {
-      line(g, [[40, high], [350, high]], INK, 7);
-      const hit = 1 - abs(way), loud = ease((hit - 0.75) * 4);
-      for (let i = 1; i < 6; i++) { const r = i * 17 + 40 * (1 - loud); line(g, steps(61, (p) => [195 + cos(TAU * p) * (84 + r), 272 + sin(TAU * p) * (5 + r * 0.24)]), mix(COOL, GROUND, 0.6 - i * 0.08), 1.8); }
+    for (const { u, up } of balls) shape(g, on(steps(33, (p) => [u + cos(TAU * p) * R * 0.9, sin(TAU * p) * R * 0.9, 0])), mix(WARM, GROUND, 0.26 - (up - 78) * 0.0012));
+    for (const { tone, lean, top, u, up } of balls) {
+      const [x, y, k] = at(u, 0, up), r = R * k * 0.98, thread = mix(tone, GROUND, 0.8);
+      // Where a swinging one has just been.
+      if (abs(lean) > 0.03) for (const back of [0.3, 0.2, 0.1]) { const was = lean * (1 - back), [a, b, c] = at(top + sin(was) * long, 0, high - cos(was) * long); line(g, steps(41, (p) => [a + cos(TAU * p) * R * c, b + sin(TAU * p) * R * c]), mix(tone, GROUND, 0.4 - back), 1.8); }
+      line(g, on([[top, -wide, high], [u, 0, up + R * 0.9]]), mix(tone, GROUND, 0.5), 2);
+      disc(g, x, y, r + 3.5, GROUND); disc(g, x, y, r, mix(tone, GROUND, 0.34));
+      // Lines round it, closer together towards the side that is turned away.
+      g.save(); g.beginPath(); g.arc(x, y, r - 1, 0, TAU); g.clip();
+      for (let j = -4; j <= 5; j++) { const bend = j / 5; line(g, steps(25, (p) => { const a = (p - 0.5) * PI; return [x + (sin(bend * 1.45 + 0.35) * cos(a) * 1.02 + sin(a) * 0.18) * r, y + (sin(a) - sin(bend * 1.45) * cos(a) * 0.16) * r]; }), mix(tone, GROUND, 0.95 - (j + 4) * 0.055), 2.6 * k); }
+      g.restore();
+      line(g, steps(49, (p) => [x + cos(TAU * p) * r, y + sin(TAU * p) * r]), tone, 4 * k);
+      line(g, on([[u, 0, up + R * 0.9], [top, wide, high]]), thread, 2.8);
     }
-    cords(g, heavy, near, false);
+    post(wide, INK);
+    sink(g, 258, 368);
   },
   // Sand that runs down, and then back up again.
   time(g, t, near) {
-    const X = 195, top = 18, neck = 158, foot = 298, down = 0.5 - 0.5 * cos(t * 0.42), wide = (y: number) => 6 + 86 * ease(abs(y - neck) / 118) ** 0.8, falls = sin(t * 0.42) > 0 ? 1 : -1;
+    const X = 195, top = 18, neck = 142, foot = 266, down = 0.5 - 0.5 * cos(t * 0.42), wide = (y: number) => 6 + 86 * ease(abs(y - neck) / 124) ** 0.8, falls = sin(t * 0.42) > 0 ? 1 : -1;
     const glass = [-1, 1].map((side) => cord(steps(71, (q) => { const y = between(top, foot, q); return [X + side * (wide(y) + 7), y, 0.35]; }), 6.5, side < 0 ? PALE : WARM));
     if (!near) {
       for (let i = 0; i < 11; i++) line(g, steps(61, (q) => { const a = q * TAU, r = 118 + i * 21 + sin(a * 3 + t * 0.4 + i * 0.6) * 5; return [X + cos(a) * r, neck + sin(a) * r]; }), mix(COOL, GROUND, 0.5 - i * 0.038), 1.7);
@@ -506,7 +528,7 @@ const SCENES: Record<string, Drawing> = {
         const heap = y > neck ? min(wide(y), max(0, y - below + 8) * 1.9) : wide(y);
         if ((y < neck && y > above) || (y > neck && y > below)) line(g, steps(25, (q) => [X + (q * 2 - 1) * (heap - 3), y + (y < neck && y < above + 7 ? -sin(q * PI) * -5 : 0)]), mix(WARM, GROUND, 0.7 + 0.3 * sin(y * 1.7) ** 2), 3.6);
       }
-      if (abs(sin(t * 0.42)) > 0.05) for (let i = 0; i < 16; i++) { const y = neck - 6 + turn(i * 9 + falls * t * 62, 144); if (y < below - 4) disc(g, X + sin(i * 7) * 2.4, y, 2.5, WARM); }
+      if (abs(sin(t * 0.42)) > 0.05) for (let i = 0; i < 16; i++) { const y = neck - 6 + turn(i * 9 + falls * t * 62, 128); if (y < below - 4) disc(g, X + sin(i * 7) * 2.4, y, 2.5, WARM); }
       for (const y of [top, foot]) line(g, [[X - 108, y], [X + 108, y]], INK, 8);
     }
     cords(g, glass, near, false);
@@ -621,16 +643,25 @@ const SCENES: Record<string, Drawing> = {
     line(g, [[L, T], [L + W, T], [L + W, T + H], [L, T + H], [L, T]], INK, 7);
   },
   // Doorway after doorway, and we go through them.
+  // Along rails that bend, through one doorway after another. The nearest is always straight ahead.
   'moving-camera'(g, t, near) {
     if (near) return;
-    const go = t * 0.55, all = 11, eye = (z: number): Point => [195 + sin(go * 0.5 + z * 0.24) * z * 9, 150 + sin(go * 0.37 + z * 0.2) * z * 4];
+    const go = t * 0.5, all = 13, bend = (s: number) => 46 * sin(s * 0.42) + 20 * sin(s * 0.23 + 1), rise = (s: number) => 9 * sin(s * 0.31);
+    const lead = bend(go + 0.5) - bend(go - 0.5), climb = rise(go + 0.5) - rise(go - 0.5);
+    /** A place on the way: so far ahead, so far to the side, and so far down from the eye. */
+    const at = (z: number, side: number, down: number): Point => { const k = 1.5 / z; return [195 + (bend(go + z) - bend(go) - lead * z + side) * k, 166 + (rise(go + z) - rise(go) - climb * z + down) * k]; };
+    const far = (z: number) => min(1, max(0, (all - z) / 6)), floor0 = 112;
+    // The floor and its two rails, on sleepers.
+    for (let i = all * 3; i >= 0; i--) { const z = (i + 1 - turn(go * 3, 1)) / 3 + 0.16; line(g, [at(z, -44, floor0), at(z, 44, floor0)], mix(COOL, GROUND, far(z) * 0.62), min(11, 0.8 + 3.4 / z)); }
+    for (const side of [-30, 30]) for (let i = 47; i >= 0; i--) { const a = 0.42 + (i / 48) ** 1.7 * all, b = 0.42 + ((i + 1) / 48) ** 1.7 * all; line(g, [at(a, side, floor0), at(b, side, floor0)], mix(PALE, GROUND, far(a) * 0.95), min(9, 1 + 4 / a)); }
     for (let i = all; i >= 0; i--) {
-      const z = i + 1 - turn(go, 1) + 0.12, k = 1.5 / z, [x, y] = eye(z), w = 118 * k, h = 128 * k, n = i + floor(go), tone = [WARM, PALE, COOL][turn(n, 3)], a = 0.05 * sin(n * 1.7), far = min(1, (all + 1 - z) / 5) * min(1, z * 1.6);
-      const p = [[-w, h], [-w, -h * 0.72], [-w * 0.62, -h], [w * 0.62, -h], [w, -h * 0.72], [w, h]].map(([u, v]) => [x + u * cos(a) - v * sin(a), y + u * sin(a) + v * cos(a)]);
-      line(g, p, mix(tone, GROUND, far * (0.25 + 0.75 / (1 + z * 0.22))), min(17, 1.6 + 8.5 * k));
-      const [u, v] = eye(z + 0.5), m = 1.5 / (z + 0.5); for (const s of [-1, 0, 1]) line(g, [[u + s * 84 * m, v + 128 * m], [u + s * 96 * m * 1.12, v + 128 * m * 1.15]], mix(PALE, GROUND, far * 0.5), min(8, 1 + 3 * m));
+      const z = i + 1 - turn(go, 1) + 0.1, n = i + floor(go), tone = [WARM, PALE, COOL][turn(n, 3)], shown = far(z) * (0.34 + 0.66 / (1 + z * 0.16));
+      const frame = [at(z, -106, floor0), at(z, -106, -100), at(z, 106, -100), at(z, 106, floor0)];
+      line(g, frame, mix(tone, GROUND, shown), min(18, 1.4 + 11 / z));
+      // Its other edge, a little further on, gives the wall its thickness.
+      const deep = z + 0.16; line(g, [at(deep, -98, floor0), at(deep, -98, -92), at(deep, 98, -92), at(deep, 98, floor0)], mix(tone, GROUND, shown * 0.45), min(5, 0.6 + 2.4 / z));
     }
-    sink(g, 262, 424);
+    sink(g, 300, 424);
   },
   // One line through every room, without a break.
   'long-takes'(g, t, near) {
@@ -857,8 +888,15 @@ const PACE: Record<string, number> = {
 const STILL = 20;
 
 /** One of the pictures, on a sheet 390 wide. */
+/** How far down a picture goes when a smaller name leaves room above itself. */
+const DOWN: Record<string, number> = {
+  'italian-neorealism': 54, 'early-cinema': 76, 'studio-years': 74, 'soviet-montage': 52, surrealism: 28, 'off-screen': 62, 'long-takes': 32, continuity: 30, 'jump-cuts': 26,
+  'sound-off-screen': 30, 'experimental-film': 26, animation: 24, narrators: 14, 'hong-kong': 18,
+};
 export function drawScene(name: string, g: Pen, t: number, near = false) {
   g.lineJoin = g.lineCap = 'round';
+  g.translate(0, DOWN[name] ?? 0);
   SCENES[name](g, STILL + (t - STILL) * PACE[name], near);
+  g.translate(0, -(DOWN[name] ?? 0));
   wear(g, FRAME.width, FRAME.height, 130);
 }

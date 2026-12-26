@@ -1,4 +1,3 @@
-import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
@@ -9,6 +8,7 @@ import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
 import { Confirm, day, Outside, ribbonsOf, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
+import { COOL, PALE, WARM } from './scene.ts';
 import { send } from './send.ts';
 import { TOUR } from './tour.tsx';
 import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
@@ -30,22 +30,22 @@ function FilePick({ label, full, accept, onFile }: { label: string; full?: boole
 
 const Said = ({ text }: { text: string }) => <p class="caption soft" role="status">{text}</p>;
 
-/** The page of settings, or one of the pages under it. They have the colours of tonight's film. */
+/** The page of settings, or one of the pages under it. Like the Guide they belong to no film, and have the Guide's colours. */
 export function SettingsPage({ page }: { page: string }) {
   useOpenTop();
-  const { library } = useStore(), pictured = usePictured(), look = useLook(tonight(library) ?? pictured), name = NAMES[page] ?? 'Settings', inside = page in NAMES;
+  const name = NAMES[page] ?? 'Settings', inside = page in NAMES;
   const word = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
     <>
-      <div class="manual" style={tint(look)}>
+      <div class="manual">
         <header class="pinned">
-          <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, look.colours); }} />
+          <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, [WARM, PALE, COOL]); }} />
           <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>
         </header>
         {page === 'pictures' ? <Pictures /> : page === 'letterboxd' ? <Letterboxd /> : page === 'backup' ? <Keep /> : <Settings />}
       </div>
-      {inside && <div class="manual-top" style={tint(look)}><Top back="Settings" /></div>}
+      {inside && <div class="manual-top"><Top back="Settings" /></div>}
     </>
   );
 }

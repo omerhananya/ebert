@@ -159,6 +159,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .under { display: grid; gap: 26px; padding: 26px var(--space-4) 0; }
 .lines { display: grid; }
 .lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
+.lines a:last-child { border: 0; } /* a line only goes between two things */
 .under .lines a { min-height: 84px; border: 0; font-size: 3.1rem; }
 /* What is true of this film for the person: words, and a ribbon that ends at each */
 .own-beads { position: relative; display: grid; justify-items: start; }
@@ -171,8 +172,8 @@ canvas { display: block; width: 100%; height: 100%; }
 /* The ribbons that turn and end at them, drawn over the whole of what they run through. */
 .own-ribbons { position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; }
 .hung { position: relative; }
-.sites { display: flex; gap: 14px; margin: 10px 0 0 -8.5px; } /* the marks start where the letters above them do */
-.sites a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--ink-soft); }
+.sites { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-self: stretch; margin: 14px calc(-1 * var(--space-4)) 0; padding: 0 16px; } /* across the whole page, over the tabs */
+.sites a { display: grid; place-items: center; height: 48px; color: var(--ink-soft); }
 .sites svg { width: 28px; height: 28px; }
 
 /* Someone who made the film. The picture and their photo go up with the page, and the name stays; see Head in person.tsx. */
@@ -602,8 +603,8 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .manual > .onward { margin: 20px var(--space-4) 0; justify-content: end; }
 
 /* The tour: each part of the app with its picture, its name, and one line. */
-.tour { position: relative; height: calc(100dvh - var(--foot)); overflow: hidden; }
-.tour > canvas, .tour > .picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tour { position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); overflow: hidden; touch-action: none; }
+.tour > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tour .nearer { z-index: 2; pointer-events: none; }
 .tour .skip, .titles .btn { z-index: 3; }
 .titles { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 17px 10px; }
