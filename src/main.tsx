@@ -31,6 +31,11 @@ const TABS: [to: string, name: string, icon: string][] = [
 const scrolls: Record<string, number> = {}; // where each tab was left
 let moved = false; // whether he has gone anywhere yet
 
+// Safari puts its frame round whatever a closed card gives the focus back to, after a touch as well. It is only of use with a keyboard.
+const by = (touch: boolean) => () => document.documentElement.classList.toggle('touched', touch);
+addEventListener('pointerdown', by(true), true);
+addEventListener('keydown', by(false), true);
+
 function App() {
   const { ready, library, packs, problem } = useStore();
   const [path, setPath] = useState(route);
