@@ -1,0 +1,888 @@
+{
+  "film": {
+    "title": "Tenet",
+    "year": 2020,
+    "director": "Christopher Nolan",
+    "runtime": 150,
+    "letterboxd": "https://letterboxd.com/film/tenet/",
+    "tmdbId": 577922
+  },
+  "sources": [
+    {
+      "id": "nolan-npr",
+      "person": "Christopher Nolan",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "NPR, All Things Considered",
+      "year": 2020,
+      "url": "https://www.npr.org/2020/12/15/946802776/christopher-nolan-on-tenet-and-time-the-most-cinematic-of-subjects",
+      "access": "first-hand"
+    },
+    {
+      "id": "nolan-notes",
+      "person": "Christopher Nolan",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Warner Bros. production notes, published by in70mm.com",
+      "year": 2020,
+      "url": "https://www.in70mm.com/presents/1970_imax/2021_tenet/press/index.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "hoytema-notes",
+      "person": "Hoyte van Hoytema",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Warner Bros. production notes, published by in70mm.com",
+      "year": 2020,
+      "url": "https://www.in70mm.com/presents/1970_imax/2021_tenet/press/index.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "washington-notes",
+      "person": "John David Washington",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Warner Bros. production notes, published by in70mm.com",
+      "year": 2020,
+      "url": "https://www.in70mm.com/presents/1970_imax/2021_tenet/press/index.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "washington-blink",
+      "person": "John David Washington",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "ComicBook.com",
+      "year": 2020,
+      "url": "https://comicbook.com/movies/news/tenet-john-david-washington-backwards-moving-blinking/",
+      "access": "first-hand"
+    },
+    {
+      "id": "washington-fight",
+      "person": "John David Washington",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "CinemaBlend",
+      "year": 2021,
+      "url": "https://cinemablend.com/news/2562558/why-filming-that-tenet-backwards-fight-scene-for-christopher-nolan-was-crazy-according-to-john-david-washington",
+      "access": "first-hand"
+    },
+    {
+      "id": "pattinson-notes",
+      "person": "Robert Pattinson",
+      "role": "filmmaker",
+      "job": "Actor",
+      "outlet": "Warner Bros. production notes, published by in70mm.com",
+      "year": 2020,
+      "url": "https://www.in70mm.com/presents/1970_imax/2021_tenet/press/index.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "debicki-notes",
+      "person": "Elizabeth Debicki",
+      "role": "filmmaker",
+      "job": "Actor",
+      "outlet": "Warner Bros. production notes, published by in70mm.com",
+      "year": 2020,
+      "url": "https://www.in70mm.com/presents/1970_imax/2021_tenet/press/index.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "thomas-notes",
+      "person": "Emma Thomas",
+      "role": "filmmaker",
+      "job": "Producer",
+      "outlet": "Warner Bros. production notes, published by in70mm.com",
+      "year": 2020,
+      "url": "https://www.in70mm.com/presents/1970_imax/2021_tenet/press/index.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "crowley-notes",
+      "person": "Nathan Crowley",
+      "role": "filmmaker",
+      "job": "Production designer",
+      "outlet": "Warner Bros. production notes, published by in70mm.com",
+      "year": 2020,
+      "url": "https://www.in70mm.com/presents/1970_imax/2021_tenet/press/index.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "crowley-variety",
+      "person": "Nathan Crowley",
+      "role": "filmmaker",
+      "job": "Production designer",
+      "outlet": "Variety",
+      "year": 2021,
+      "url": "https://variety.com/video/tenet-christopher-nolan-production-design/",
+      "access": "first-hand"
+    },
+    {
+      "id": "crowley-iw",
+      "person": "Nathan Crowley",
+      "role": "filmmaker",
+      "job": "Production designer",
+      "outlet": "Collider",
+      "year": 2020,
+      "url": "https://www.indiewire.com/features/general/tenet-practical-time-inversion-stunts-changed-set-1234577672/",
+      "access": "second-hand",
+      "quotedBy": "IndieWire"
+    },
+    {
+      "id": "kurland",
+      "person": "Jeffrey Kurland",
+      "role": "filmmaker",
+      "job": "Costume designer",
+      "outlet": "Variety",
+      "year": 2020,
+      "url": "https://variety.com/2020/artisans/production/tenet-costumes-jeffrey-kurland-1234766361/",
+      "access": "first-hand"
+    },
+    {
+      "id": "lame",
+      "person": "Jennifer Lame",
+      "role": "filmmaker",
+      "job": "Editor",
+      "outlet": "ICG Magazine",
+      "year": 2020,
+      "url": "https://gizmodo.com/tenets-editor-on-she-got-over-being-intimidated-by-the-1844684624",
+      "access": "second-hand",
+      "quotedBy": "Gizmodo"
+    },
+    {
+      "id": "goransson",
+      "person": "Ludwig Göransson",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Variety, republished by Yahoo",
+      "year": 2021,
+      "url": "https://www.yahoo.com/entertainment/tenet-composer-ludwig-goransson-created-174521702.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "king",
+      "person": "Richard King",
+      "role": "filmmaker",
+      "job": "Supervising sound editor",
+      "outlet": "A Sound Effect",
+      "year": 2021,
+      "url": "https://www.asoundeffect.com/tenet-sound/",
+      "access": "first-hand"
+    },
+    {
+      "id": "kemp",
+      "person": "Philip Kemp",
+      "role": "critic",
+      "outlet": "Sight and Sound",
+      "year": 2020,
+      "url": "https://www.bfi.org.uk/sight-and-sound/reviews/tenet-christopher-nolan-time-loop-spectacle",
+      "access": "first-hand"
+    },
+    {
+      "id": "dong",
+      "person": "Kelley Dong",
+      "role": "critic",
+      "outlet": "MUBI Notebook",
+      "year": 2020,
+      "url": "https://mubi.com/notebook/posts/review-child-s-play-christopher-nolan-s-tenet",
+      "access": "first-hand"
+    },
+    {
+      "id": "nussbaum",
+      "person": "Abigail Nussbaum",
+      "role": "critic",
+      "outlet": "Asking the Wrong Questions",
+      "year": 2020,
+      "url": "https://wrongquestions.blogspot.com/2020/12/tenet.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "mondello",
+      "person": "Bob Mondello",
+      "role": "critic",
+      "outlet": "NPR, All Things Considered",
+      "year": 2020,
+      "url": "https://www.npr.org/2020/09/03/909312844/christopher-nolans-time-bending-thriller-tenet-reviewed",
+      "access": "first-hand"
+    },
+    {
+      "id": "mooney",
+      "person": "Darren Mooney",
+      "role": "critic",
+      "outlet": "The Escapist",
+      "year": 2020,
+      "url": "https://www.escapistmagazine.com/?p=108287",
+      "access": "first-hand"
+    },
+    {
+      "id": "mccracken",
+      "person": "Brett McCracken",
+      "role": "critic",
+      "outlet": "The Gospel Coalition",
+      "year": 2020,
+      "url": "https://www.thegospelcoalition.org/article/tenet-film-review/",
+      "access": "first-hand"
+    },
+    {
+      "id": "hutchinson",
+      "person": "Pamela Hutchinson",
+      "role": "critic",
+      "job": "Critic and writer on silent film",
+      "outlet": "Silent London",
+      "year": 2020,
+      "url": "https://silentlondon.co.uk/2020/08/28/tenet-2020-the-oldest-special-effect-in-the-world/",
+      "access": "first-hand"
+    },
+    {
+      "id": "decristofaro",
+      "person": "Diletta De Cristofaro",
+      "role": "scholar",
+      "job": "Research fellow in the humanities",
+      "outlet": "RTÉ Brainstorm",
+      "year": 2021,
+      "url": "https://www.rte.ie/brainstorm/2021/0128/1193629-tenet-climate-change-christopher-nolan",
+      "access": "first-hand"
+    },
+    {
+      "id": "singh",
+      "person": "Amar Singh",
+      "role": "scholar",
+      "outlet": "Humanities",
+      "year": 2023,
+      "url": "https://www.mdpi.com/2076-0787/12/2/22",
+      "access": "first-hand"
+    },
+    {
+      "id": "houamdi",
+      "person": "Djamila Houamdi",
+      "role": "scholar",
+      "job": "Senior lecturer in English",
+      "outlet": "University of Bucharest Review",
+      "year": 2024,
+      "url": "https://ubr.rev.unibuc.ro/wp-content/uploads/2025/02/UBR2_Houamdi.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "line": {
+    "text": "Time is the most cinematic of subjects",
+    "person": "Christopher Nolan",
+    "source": "nolan-npr"
+  },
+  "pillars": {
+    "story": {
+      "title": "Spies, and time that runs backwards.",
+      "notes": [
+        {
+          "text": "Nolan had an image of a bullet sucked out of a wall and back into the gun. He put it in Memento as a symbol, and always wanted a story whose characters would have to deal with it as a physical reality.",
+          "spoiler": "none",
+          "sources": [
+            "nolan-npr"
+          ]
+        },
+        {
+          "text": "Nolan grew up loving spy movies, and wanted to bring something fresh to them. For much of its length, one critic writes, this is an “007 romp” force-fed a course in physics. To another it is an old-fashioned spy flick with a new-fashioned gimmick.",
+          "quote": {
+            "text": "007 romp",
+            "source": "kemp"
+          },
+          "spoiler": "none",
+          "sources": [
+            "nolan-notes",
+            "kemp",
+            "mondello"
+          ]
+        },
+        {
+          "text": "In a thriller you are not meant to understand every single aspect, says Nolan. The film teaches you how to watch it as you go, says one critic. Another finds that the plot turns ever more incomprehensible.",
+          "spoiler": "none",
+          "sources": [
+            "nolan-npr",
+            "nussbaum",
+            "kemp"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Sator says the future attacks because its oceans rose and its rivers ran dry. A film shaped by climate change that fails to confront it, says one scholar. Another sees an allegory about the trauma of a dying Earth. A critic says it does absolutely nothing with the revelation.",
+        "spoiler": "full",
+        "sources": [
+          "decristofaro",
+          "singh",
+          "nussbaum"
+        ]
+      }
+    },
+    "acting": {
+      "title": "Actors who learned to move backwards.",
+      "notes": [
+        {
+          "text": "The actors had to learn to walk and talk backwards, says Nolan. Kenneth Branagh had to do the talking with a Russian accent. For John David Washington, the hardest thing to do backwards might have been blinking.",
+          "spoiler": "none",
+          "sources": [
+            "nolan-npr",
+            "washington-blink"
+          ]
+        },
+        {
+          "text": "Washington’s character is known only as the Protagonist, and he worked on him from the outside in. A nearly personality-free everyman, says one critic, and never less than appealing. Another says his blankness gives him a kind of camouflage.",
+          "spoiler": "none",
+          "sources": [
+            "washington-notes",
+            "nussbaum",
+            "dong"
+          ]
+        },
+        {
+          "text": "Is there a spark between Washington and Elizabeth Debicki’s Kat? One critic finds little chemistry, and a warmer relationship between him and Robert Pattinson’s Neil. Another sees a very thin thread of it, more like that between coworkers.",
+          "spoiler": "light",
+          "sources": [
+            "kemp",
+            "dong"
+          ]
+        }
+      ]
+    },
+    "staging": {
+      "title": "As much as possible done for real.",
+      "notes": [
+        {
+          "text": "They filmed in seven countries. Nathan Crowley, the production designer, says they lose the energy on a sound stage. Debicki says feeling something shake around you feeds the truth of a performance. As ever, one critic writes, Nolan shuns green-screen fakery.",
+          "spoiler": "none",
+          "sources": [
+            "crowley-variety",
+            "debicki-notes",
+            "kemp"
+          ]
+        },
+        {
+          "text": "The opening was filmed at Linnahall in Tallinn, built for the 1980 Moscow Olympics. Crowley calls its architecture a mixture of brutalism and a Mayan temple. He kept the brutalist feel in later sets, one of them industrial, strong and concrete.",
+          "spoiler": "none",
+          "sources": [
+            "crowley-notes"
+          ]
+        },
+        {
+          "text": "Washington’s suit is perfectly tailored, and Pattinson’s fits loosely. Jeffrey Kurland, the costume designer, meant them to look different side by side. The Protagonist’s suits are well cut but unflashy, one critic notes.",
+          "spoiler": "none",
+          "sources": [
+            "kurland",
+            "nussbaum"
+          ]
+        }
+      ],
+      "after": {
+        "text": "For the ruined city of the last battle, Crowley’s team mixed full-size buildings with large models and forced perspective, which deceives the eye. It can make something look as if it goes on forever, he says. A scholar finds it confusing who is fighting whom there.",
+        "spoiler": "full",
+        "sources": [
+          "crowley-notes",
+          "singh"
+        ]
+      }
+    },
+    "camera": {
+      "title": "IMAX cameras that can run backwards.",
+      "notes": [
+        {
+          "text": "Hoyte van Hoytema, the cinematographer, wanted the big IMAX camera to run in reverse. It was not built for that, so parts of it were rebuilt. One critic is reminded of the Lumière brothers, whose film of 1896 made a fallen wall whole again.",
+          "spoiler": "none",
+          "sources": [
+            "hoytema-notes",
+            "hutchinson"
+          ]
+        },
+        {
+          "text": "Most of the action was shot with IMAX cameras. They are not light, says Washington, and van Hoytema was always right there in the midst of it. They are also noisy, so for some intimate dialogue they went back to a 65mm camera.",
+          "spoiler": "none",
+          "sources": [
+            "washington-notes",
+            "hoytema-notes"
+          ]
+        },
+        {
+          "text": "Jennifer Lame, the editor, was perhaps slightly intimidated by the action, and began to think of it as driving the story forward. Joining reverse motion with crosscutting has all been done before, one critic objects.",
+          "spoiler": "none",
+          "sources": [
+            "lame",
+            "dong"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The car chase comes back from other timelines, a scholar notes. Van Hoytema says they had to unravel it like a puzzle. In the last battle a tower explodes, reforms and is shattered again. To one critic it looks strangely like the Lumières’ wall.",
+        "spoiler": "full",
+        "sources": [
+          "houamdi",
+          "hoytema-notes",
+          "hutchinson"
+        ]
+      }
+    },
+    "sound": {
+      "title": "Words you may not always catch.",
+      "notes": [
+        {
+          "text": "At a first viewing, one critic could make out only one in every three or four utterances. Another hears people drowned out by explosions or the seat-rocking score. A third calls it Nolan’s choice not to put dialogue first.",
+          "spoiler": "none",
+          "sources": [
+            "nussbaum",
+            "mondello",
+            "mooney"
+          ]
+        },
+        {
+          "text": "Ludwig Göransson, the composer, wanted music that would play the same forward and backward. Percussionists copied their own rhythm in reverse, and he reversed that once more. He wanted it very jarring to the ear. One critic hears Wagner meeting electronica.",
+          "spoiler": "none",
+          "sources": [
+            "goransson",
+            "kemp"
+          ]
+        },
+        {
+          "text": "Richard King, the sound editor, tried simply reversing sounds. Some were like a cheap trick, and “a backward gunshot has no impact”. So he used forward sounds, and changed them until they seemed reversed.",
+          "quote": {
+            "text": "a backward gunshot has no impact",
+            "source": "king"
+          },
+          "spoiler": "none",
+          "sources": [
+            "king"
+          ]
+        }
+      ]
+    }
+  },
+  "themes": [
+    {
+      "name": "Time",
+      "words": [
+        "backward",
+        "inversion",
+        "inverted"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Nolan has dealt with time in his films for years. He loves it, says one critic, the way certain chefs love cream.",
+          "spoiler": "none",
+          "sources": [
+            "nolan-npr",
+            "kemp"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "In a fight run backwards, says Washington, the defensive moves became the attack moves, and the attack moves became defensive.",
+          "spoiler": "none",
+          "sources": [
+            "washington-blink"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Going forward and backward changes the whole way a set has to work, says Crowley.",
+          "spoiler": "none",
+          "sources": [
+            "crowley-iw"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Before the movie camera, says Nolan, nobody could see time backwards. Film always plays forwards, a critic writes, but can be recorded backwards.",
+          "spoiler": "none",
+          "sources": [
+            "nolan-npr",
+            "hutchinson"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "Göransson looked for music that plays the same both ways. King says there is a variation on the score for the inverted scenes.",
+          "spoiler": "none",
+          "sources": [
+            "goransson",
+            "king"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Understanding",
+      "words": [
+        "understand",
+        "comprehend"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "You understand what you need for the scene you are in, says Nolan. A scholar describes how the viewer’s grasp is challenged.",
+          "spoiler": "none",
+          "sources": [
+            "nolan-npr",
+            "houamdi"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "The Protagonist is the audience in a lot of ways, says Washington. A critic sees a stand-in for it, learning the rules.",
+          "spoiler": "none",
+          "sources": [
+            "washington-notes",
+            "nussbaum"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "The crew had to unravel the car chase like a puzzle, says van Hoytema. Nolan recalls a joke: their first assumption would always be wrong.",
+          "spoiler": "light",
+          "sources": [
+            "hoytema-notes",
+            "nolan-notes"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "In the last battle, says King, there are lots of sonic hints about which direction we are meant to be following.",
+          "spoiler": "full",
+          "sources": [
+            "king"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Faith",
+      "words": [
+        "faith"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "It repeatedly comes back to the importance of belief, says one critic. Another sees a faith that folds back in on itself.",
+          "spoiler": "light",
+          "sources": [
+            "mooney",
+            "mccracken"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "Pattinson says of Neil that you have to rely on something greater than yourself, and take a leap of faith.",
+          "spoiler": "none",
+          "sources": [
+            "pattinson-notes"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "A tension between the rational and religious awe is reflected in Nolan’s craft, says one critic: he prefers film, which he can hold.",
+          "spoiler": "none",
+          "sources": [
+            "mooney"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Whenever something moves backwards",
+      "notice": "The odd angles of the limbs, and the surprising forms in which things break apart.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "hutchinson"
+      ]
+    },
+    {
+      "trigger": "Someone walking or fighting backwards",
+      "notice": "The actors’ own movements. They had to learn how to walk and throw a punch backwards.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "nolan-npr"
+      ]
+    },
+    {
+      "trigger": "Washington and Pattinson standing next to each other",
+      "notice": "How perfectly one suit is tailored, and how loosely the other fits.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "kurland"
+      ]
+    },
+    {
+      "trigger": "A gunshot or a car that goes backwards",
+      "notice": "The sound is really a forward one, changed so that it seems reversed.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "king"
+      ]
+    },
+    {
+      "trigger": "Whenever the talk is hard to hear",
+      "notice": "What drowns it out: an explosion, or the score.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "mondello"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Can you follow it?",
+      "views": [
+        {
+          "text": "It is good at gradually easing us into a highly unintuitive idea.",
+          "quote": {
+            "text": "teaches you how to watch it as you watch it",
+            "source": "nussbaum"
+          },
+          "spoiler": "none",
+          "sources": [
+            "nussbaum"
+          ]
+        },
+        {
+          "text": "The plot mechanics are straightforward, and what drives the characters is clear from scene to scene. The details only become fuzzy if you step back.",
+          "quote": {
+            "text": "It is meant to unnerve the audience.",
+            "source": "mooney"
+          },
+          "spoiler": "none",
+          "sources": [
+            "mooney"
+          ]
+        },
+        {
+          "text": "The plot turns ever more incomprehensible, but the gaps hardly matter in the face of all there is to see and hear.",
+          "spoiler": "none",
+          "sources": [
+            "kemp"
+          ]
+        },
+        {
+          "text": "Even when it does not make a huge amount of sense, it is frenetically entertaining.",
+          "quote": {
+            "text": "solving a Rubik's Cube and a physics paradox while doing gymnastics",
+            "source": "mondello"
+          },
+          "spoiler": "none",
+          "sources": [
+            "mondello"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Does it make you care about its people?",
+      "views": [
+        {
+          "text": "No. Nolan has shielded his characters, and his audience, from any attachment, and his war for destiny appears as a simple plaything.",
+          "quote": {
+            "text": "Don't try to feel it, understand it.",
+            "source": "dong"
+          },
+          "spoiler": "light",
+          "sources": [
+            "dong"
+          ]
+        },
+        {
+          "text": "It is difficult to become emotionally engaged, and the lack of chemistry between the hero and Kat leaves a crucial gap.",
+          "spoiler": "light",
+          "sources": [
+            "kemp"
+          ]
+        },
+        {
+          "text": "Yes. The characters are there to move the plot along, and still have enough humanity to make us care for them.",
+          "spoiler": "none",
+          "sources": [
+            "nussbaum"
+          ]
+        },
+        {
+          "text": "The viewer, like the Protagonist, is moved to tears on learning that the unknown soldier who saved his life is Neil.",
+          "spoiler": "full",
+          "sources": [
+            "houamdi"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Göransson wanted something nasty and uncomfortable to represent Sator, the villain, and recorded his own breaths. They were not raspy enough, so they recorded Nolan’s.",
+      "spoiler": "none",
+      "sources": [
+        "goransson"
+      ]
+    },
+    {
+      "text": "Washington ended up kicking van Hoytema while filming a fight. He said sorry, kept going, and was told to keep going.",
+      "spoiler": "none",
+      "sources": [
+        "washington-fight"
+      ]
+    },
+    {
+      "text": "Nolan first meant to crash a plane using miniatures. Emma Thomas, the producer, says they ran the numbers, and it was more cost effective to buy a retired one. It was a 747.",
+      "spoiler": "light",
+      "sources": [
+        "thomas-notes"
+      ]
+    },
+    {
+      "text": "Crowley used the secret doors from the magic cabinets in The Prestige again here, “so you can run in and you can both come out”.",
+      "quote": {
+        "text": "so you can run in and you can both come out",
+        "source": "crowley-variety"
+      },
+      "spoiler": "light",
+      "sources": [
+        "crowley-variety"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.2,
+      "url": "https://www.cinemark.com/movie-news/articles/08-21-imax-interview-tenet"
+    },
+    "sound": []
+  },
+  "reading": [
+    {
+      "title": "Christopher Nolan On ‘Tenet’ And Time, ‘The Most Cinematic Of Subjects’",
+      "author": "Ari Shapiro and Fatma Tanis",
+      "outlet": "NPR",
+      "year": 2020,
+      "kind": "interview",
+      "minutes": 4,
+      "spoiler": "light",
+      "url": "https://www.npr.org/2020/12/15/946802776/christopher-nolan-on-tenet-and-time-the-most-cinematic-of-subjects",
+      "covers": "Nolan on where the idea came from, training the actors, and not understanding everything.",
+      "sources": [
+        "nolan-npr"
+      ]
+    },
+    {
+      "title": "Richard King on Inventing Inverted Sounds for ‘Tenet’",
+      "author": "Jennifer Walden",
+      "outlet": "A Sound Effect",
+      "year": 2021,
+      "kind": "interview",
+      "minutes": 12,
+      "spoiler": "full",
+      "url": "https://www.asoundeffect.com/tenet-sound/",
+      "covers": "The sound editor on gunshots, cars and places, forwards and backwards.",
+      "sources": [
+        "king"
+      ]
+    },
+    {
+      "title": "Tenet (2020): the oldest special effect in the world",
+      "author": "Pamela Hutchinson",
+      "outlet": "Silent London",
+      "year": 2020,
+      "kind": "essay",
+      "minutes": 4,
+      "spoiler": "full",
+      "url": "https://silentlondon.co.uk/2020/08/28/tenet-2020-the-oldest-special-effect-in-the-world/",
+      "covers": "Reverse motion in film, from 1896 to Tenet.",
+      "sources": [
+        "hutchinson"
+      ]
+    },
+    {
+      "title": "Tenet",
+      "author": "Abigail Nussbaum",
+      "outlet": "Asking the Wrong Questions",
+      "year": 2020,
+      "kind": "review",
+      "minutes": 12,
+      "spoiler": "full",
+      "url": "https://wrongquestions.blogspot.com/2020/12/tenet.html",
+      "covers": "An admiring review that objects to the sound mix and to how little the film has to say.",
+      "sources": [
+        "nussbaum"
+      ]
+    },
+    {
+      "title": "Child’s Play: Christopher Nolan’s Tenet",
+      "author": "Kelley Dong",
+      "outlet": "MUBI Notebook",
+      "year": 2020,
+      "kind": "review",
+      "minutes": 7,
+      "spoiler": "full",
+      "url": "https://mubi.com/notebook/posts/review-child-s-play-christopher-nolan-s-tenet",
+      "covers": "A review that misses human feeling in the film.",
+      "sources": [
+        "dong"
+      ]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Crosscutting",
+      "definition": "Editing that goes back and forth between things that happen in different places, usually at the same time.",
+      "sources": [
+        "film-art"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Reviews in The Guardian, RogerEbert.com and The Independent and Forbes (both through inkl), and Hoyte van Hoytema in The Playlist",
+      "why": "Their sites refused automated requests (403). Worth reading by hand."
+    },
+    {
+      "what": "Ludwig Göransson in Soho House’s House Notes",
+      "why": "The site refused automated requests (403). His Variety interview covers the same method."
+    },
+    {
+      "what": "Jennifer Lame and Nolan in ICG Magazine",
+      "why": "The link tried for the original returned 404, so Lame’s words are second-hand, through Gizmodo."
+    },
+    {
+      "what": "Gerard-Jan Claes and Anton Jäger, Horror vacui, in Sabzian",
+      "why": "Only the Dutch text was read in full, so it is not cited in English."
+    },
+    {
+      "what": "Boston.com’s round-up of reviews",
+      "why": "It only excerpts other critics, whose reviews were not opened."
+    },
+    {
+      "what": "Radhika Khanna and co-authors on time in Nolan’s films, in Avanca Cinema",
+      "why": "Not read in full, so not cited."
+    },
+    {
+      "what": "Minutes of music",
+      "why": "Variety says only a little more than two hours, and a figure would be an estimate."
+    },
+    {
+      "what": "Average shot length",
+      "why": "No source stating it was found."
+    },
+    {
+      "what": "Films that influenced it",
+      "why": "Nolan speaks of spy movies in general. The makers name no particular film in what was read."
+    }
+  ]
+}
