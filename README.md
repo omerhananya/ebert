@@ -34,7 +34,7 @@ A film's pack is one file in `packs/`. See `docs/PACKS.md`. Merging a pack redep
 
 ## Back up and restore
 
-In the app, open Settings, then **Back up and restore**. Press **Back up** to save one file through the share sheet, or **Choose backup** to restore from one. Restoring replaces what is on the phone. Personal data stays on the phone and never belongs in this repository.
+In the app, open Settings, then **Backup**. Press **Back up** to save one file through the share sheet, or **Restore** to restore from one. Restoring replaces what is on the phone. Personal data stays on the phone and never belongs in this repository.
 
 ## Design
 

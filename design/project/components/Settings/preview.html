@@ -1,0 +1,10 @@
+<!-- @dsCard group="Controls" height=760 width=390 subtitle="The picture, what is on or off, and ways to other pages" -->
+<link rel="stylesheet" href="../app.css">
+<main class="manual" style="--page:390px;width:390px"><header class="pinned" style="position:relative;top:0"><canvas></canvas><h1 style="font-size:104px">Settings</h1></header>
+<div class="setting"><button class="btn primary label wide" role="switch" aria-checked="true">Animations</button></div>
+<nav class="ways-on"><a href="#"><span class="big">Pictures</span><span class="caption soft">What each of them means</span></a><a href="#"><span class="big">Letterboxd</span><span class="caption soft">Bring in your films</span></a><a href="#"><span class="big">Backup</span><span class="caption soft">Not done yet</span></a></nav></main>
+<script>
+Ebert.play(document.querySelector('canvas'), (g, w, h, t) => { g.scale(w / 390, w / 390); Ebert.drawSliders(g, t, Ebert.PLAIN.colours); });
+const flip = document.querySelector('[role=switch]');
+flip.onclick = () => { const on = flip.ariaChecked !== 'true'; flip.setAttribute('aria-checked', String(on)); flip.classList.toggle('primary', on); };
+</script>

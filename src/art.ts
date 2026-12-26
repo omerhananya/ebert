@@ -559,6 +559,20 @@ function leaf(a: number): number[][] {
   for (let i = 0; i <= steps; i++) { points.push([x, y]); const lean = a * 1.42 * (0.3 + (0.95 * i) / steps); x += sin(lean) * long; y -= cos(lean) * long; }
   return points;
 }
+/** Settings: three ribbons right across, each with a bead that rests somewhere along it and now and then moves on. It is as wide as the pictures of the Guide. */
+export function drawSliders(g: Pen, t: number, colours: string[]) {
+  const soft = (v: number) => { const p = max(0, min(1, v)); return p * p * (3 - 2 * p); };
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  ([[84, 0.28, 0.7], [160, 0.72, 0.3], [236, 0.44, 0.8]] as const).forEach(([y, rest, next], i) => {
+    const u = (t + i * 4.3) % 13, there = soft((u - 2) / 2.4) - soft((u - 8.5) / 2.4), x = 390 * (rest + (next - rest) * there), colour = colours[i % colours.length];
+    const at = (q: number) => y + sin(q * 0.012 + t * 0.5 + i * 2) * 7, points: number[][] = [];
+    for (let q = -10; q <= 400; q += 5) points.push([q, at(q)]);
+    stroke(g, points, 14, colour);
+    for (const [size, tone] of [[34, GROUND], [26, colour]] as const) { g.beginPath(); g.arc(x, at(x), size, 0, TAU); g.fillStyle = tone; g.fill(); }
+  });
+  wear(g, 390, 424, 128);
+}
+
 /**
  * An open book: one leaf for every minute there is to read, and one block of leaves for each piece, in the order of the page and the colour of its
  * kind. The leaves sway a little. In front of the name's feet lies the near edge of the same blocks.

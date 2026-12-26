@@ -28,11 +28,11 @@ export function GuidePage({ page, from }: { page: string; from: string }) {
   );
 }
 
-const onSheet = (g: CanvasRenderingContext2D, w: number, up = 0) => { g.scale(w / FRAME.width, w / FRAME.width); g.translate(0, -up); };
+export const onSheet = (g: CanvasRenderingContext2D, w: number, up = 0) => { g.scale(w / FRAME.width, w / FRAME.width); g.translate(0, -up); };
 const READING = 0.5, READS = 90; // how fast the picture at the top of a chapter goes while the text is read, and how far down, in pixels, that begins
 
 /** Keeps names on one line and as large as they can be: `most` of the page's width, or less for a long one. */
-function fitted(names: () => HTMLElement[], most: number) {
+export function fitted(names: () => HTMLElement[], most: number) {
   const fit = () => {
     for (const name of names()) {
       const line = name.parentElement!, wide = line.closest<HTMLElement>('.manual')!.clientWidth;

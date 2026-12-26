@@ -187,10 +187,6 @@ export function Confirm({ ask, sure, onYes }: { ask: string; sure: string; onYes
   );
 }
 
-export function Switch({ label, on, onFlip }: { label: string; on: boolean; onFlip: () => void }) {
-  return <button class="switch heading" role="switch" aria-checked={on} onClick={onFlip}>{label}<span class="track"><span /></span></button>;
-}
-
 /**
  * The way back, at the top of every page under a tab. A ribbon runs in from the edge to an arrow, and to the film's poster once `film` is given
  * and shows, with `name` beside it. It goes up one level, never merely to the last page seen.

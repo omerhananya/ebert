@@ -104,7 +104,7 @@ Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 
 ## Pictures
 
-Tested in `test/art.test.ts`. The same rules are explained in the app under How to read the pictures.
+Tested in `test/art.test.ts`. The same rules are explained in the app, in Settings under Pictures.
 
 - **Which poster:** the film's own picture, in a copy without its words when TMDB has one among the up to twenty it marks as having no lettering. Two posters are the same picture when at least three fifths of their pieces match, compared at several sizes and places, and neither is a black and white copy of the other. A copy that still has lettering is passed over. When the film's own poster has a fault (a row of lettering above the fade, almost nothing to see there, or nearly all white where the title begins) the copy must be free of the last two. Failing that, a poster with a fault gives way to the first of up to eight others without one, then to the copy after all, and otherwise stays. Nothing is chosen by hand. Tested in `test/pick.test.ts`.
 - **A film opened from a list:** its page opens at once with the poster it had there. Who made it follows, and whether another poster suits it better is found out meanwhile. A better one is kept, and takes its place once the app is put away, never while the page is open.
@@ -138,6 +138,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app under How 
 - **Made ready:** once a page that names people has settled, their details and small photos are fetched, one person after another, so their pages open at once. This does not happen when the phone is set to save data.
 - **Between pages:** posters and names travel to their new place. The page itself moves, never a picture of it, and a touch always gets through. Turning animations off stops this too.
 - **Behind the clock:** posters and pictures run up to the top of the screen, where an iPhone adds a blur of its own. Pages with words at the top keep that strip plain. On a film's own page only words are hidden there, by a strip in each part's own colour under everything drawn.
+- **Settings:** has the colours of tonight's film. Under each name is its state: when Letterboxd was last brought in, and when a backup was last made.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 
 ## Contacting others
