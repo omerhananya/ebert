@@ -361,3 +361,27 @@ test('a poster is read beside the page, and on it where that cannot be done, wit
   assert.equal(here.workers, 0);
   assert.deepEqual(beside.look, here.look);
 });
+
+test('on Tonight the button stays from film to film, and its colour goes over', async () => {
+  const { page, phone: own } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, '');
+  await page.locator('.shelf button').nth(1).waitFor();
+  const seen = await page.evaluate(async () => {
+    const act = document.querySelector<HTMLElement>('.act')!, button = act.querySelector('.btn')!, { top, left } = button.getBoundingClientRect(), wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+    const colours = () => [getComputedStyle(button, '::after').backgroundColor, getComputedStyle(button.querySelector('i')!).backgroundColor].join(' ');
+    act.style.setProperty('--accent', '#ff0000'); await wait(900);
+    const before = colours(), name = document.querySelector('.tonight h1')!.textContent;
+    act.style.setProperty('--accent', '#0000ff'); await wait(200);
+    const between = colours(); await wait(900);
+    const after = colours();
+    document.querySelectorAll<HTMLElement>('.shelf button')[1].click();
+    let least = 1, moved = 0;
+    for (let i = 0; i < 20; i++) { await wait(50); least = Math.min(least, Number(getComputedStyle(button).opacity)); const now = button.getBoundingClientRect(); moved = Math.max(moved, Math.abs(now.top - top), Math.abs(now.left - left)); }
+    return { before, between, after, name, now: [...document.querySelectorAll('.tonight h1')].at(-1)!.textContent, same: document.querySelector('.act .btn') === button, buttons: document.querySelectorAll('.tonight section .btn').length, least, moved };
+  });
+  assert.notEqual(seen.now, seen.name);
+  assert.ok(seen.same && seen.buttons === 1 && seen.least === 1 && seen.moved < 1, JSON.stringify(seen));
+  assert.ok(seen.between !== seen.before && seen.between !== seen.after, JSON.stringify(seen)); // on its way
+  await own.close();
+});
