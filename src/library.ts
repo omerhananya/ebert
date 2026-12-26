@@ -478,16 +478,6 @@ export function wordsOf(library: Library, filmId?: string): Words[] {
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 
-/** The whole Notebook as Markdown, in the order it is shown in. `day` writes a date. */
-export function markdownOf(library: Library, day: (date: string) => string): string {
-  const all = wordsOf(library);
-  const chapters = [...new Set(all.map((w) => w.filmId))].map((id) => {
-    const { title, year } = library.films.find((f) => f.id === id)!;
-    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.at === undefined ? '' : `, ${clockOf(w.at)}`}${w.pillar ? `, ${pillarName(w.pillar)}` : ''}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.question ? `*${w.question}*\n\n` : ''}${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
-  });
-  return ['# Notebook', ...chapters].join('\n\n') + '\n';
-}
-
 /** The words shown under a film's title: the newest written right after it, or else the newest of all. A line he kept is not his own, so it never counts. */
 export const lastTime = (words: Words[]): Words | undefined => words.find((w) => w.kind === 'After') ?? words.find((w) => !w.from);
 

@@ -127,7 +127,6 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 - **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
 - **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
 - **Notebook search:** finds notes with the text in them, in the question they answer, or in the film's title, ignoring case, accents and punctuation.
-- **Notebook as text:** one Markdown file with everything in it, in the same order: a heading for each film, and one with the kind, the pillar and the date for each note.
 - **Kept safe:** notes and marks stay on the phone and are in the backup.
 
 ## The Guide

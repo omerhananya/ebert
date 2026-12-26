@@ -22,9 +22,8 @@ test('questions: another goes through all of them and round again', () => {
   assert.deepEqual(seen, [...all, all[0]]);
 });
 
-test('questions: an answer keeps its question, in the Notebook and as text', () => {
+test('questions: an answer keeps its question, in the Notebook', () => {
   const library = lib.emptyLibrary(), { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995 });
   library.notes.push({ id: 'n', filmId: id, text: 'The bank.', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', question: 'What do you hear?' });
   assert.equal(lib.wordsOf(library)[0].question, 'What do you hear?');
-  assert.match(lib.markdownOf(library, () => 'today'), /today\n\n\*What do you hear\?\*\n\nThe bank\./);
 });
