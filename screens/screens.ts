@@ -341,6 +341,27 @@ test('back goes up one level, by the ribbon and by the phone', async () => {
   await own.close();
 });
 
+test('on the way back up a name comes back with the page, and a picture does not jump', async () => {
+  const { page, phone: own } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, `film/${FILM}`);
+  await page.locator('.weave .threads').waitFor();
+  const seen = await page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame), name = document.querySelectorAll<HTMLElement>('.part')[2], ribbons = document.querySelector<HTMLCanvasElement>('.threads')!;
+    document.body.style.paddingBottom = '2000px';
+    const top = name.getBoundingClientRect().top + scrollY, foot = ribbons.getBoundingClientRect().bottom + scrollY, end = document.querySelector<HTMLElement>('.top')!.offsetHeight - 24, strength: number[] = [];
+    // Every step is looked at in the very next frame, so nothing that needs time can have finished.
+    for (const above of [-10, 12, 24, 36, 60]) { scrollTo(0, top - end - above); await frame(); await frame(); strength.push(Number(getComputedStyle(name).opacity)); }
+    const pen = ribbons.getContext('2d')!, look = () => pen.getImageData(0, 0, ribbons.width, ribbons.height).data.join();
+    scrollTo(0, foot + 200); await new Promise((done) => setTimeout(done, 400));
+    const was = look(); await new Promise((done) => setTimeout(done, 400));
+    return { strength, goesOn: look() !== was };
+  });
+  assert.deepEqual(seen.strength.map((part) => Math.round(part * 4) / 4), [0, 0.25, 0.5, 0.75, 1]);
+  assert.ok(seen.goesOn); // it is still off the screen, and up to date when it comes back
+  await own.close();
+});
+
 test('on Tonight the button stays from film to film, and its colour goes over', async () => {
   const { page, phone: own } = await phone();
   await page.emulateMedia({ reducedMotion: 'no-preference' });

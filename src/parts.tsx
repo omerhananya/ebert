@@ -230,6 +230,13 @@ export function Backdrop({ film }: { film: Film }) {
   return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} fade={looks[film.id]?.fade ?? null} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
 }
 
+const GOES = 48; // px
+/** Large words go before they would reach `end`, and come back the same way: how strong each one is follows from where it is, never from a clock. So none is left standing half hidden, and none appears all at once. */
+export function clear(words: Iterable<HTMLElement>, end: number) {
+  const all = [...words], left = all.map((word) => Math.max(0, Math.min(1, (word.getBoundingClientRect().top - end) / GOES)));
+  all.forEach((word, i) => { word.style.opacity = left[i] < 1 ? left[i].toFixed(3) : ''; });
+}
+
 /** Nothing is ever shown without who said it and where. */
 export function By({ pack, item }: { pack: Pack; item: { sources: string[] } }) {
   return (

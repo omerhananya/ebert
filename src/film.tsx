@@ -9,7 +9,7 @@ import tmdbMark from './assets/tmdb-mark.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
+import { Backdrop, clear, day, directorOf, filmPath, Facts, letterboxd, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
 import { NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
@@ -173,20 +173,13 @@ function Leave({ film }: { film: Film }) {
       if (!large || !here) return; // on the way to another page
       here.classList.toggle('still', !moving());
       here.classList.toggle('on', large.getBoundingClientRect().top < here.offsetHeight);
+      clear(document.querySelectorAll<HTMLElement>('.part, .bands-of a > span, .marks-of a'), here.offsetHeight - 24);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
   }, [film.id]);
-  // A large word goes as a whole just before it would reach the film's name, so none is ever left standing half hidden.
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
-    const height = bar.current!.offsetHeight - 24;
-    const watcher = new IntersectionObserver((words) => { for (const { target, boundingClientRect } of words) target.classList.toggle('gone', boundingClientRect.top < height); }, { rootMargin: `${-height}px 0px 0px`, threshold: [0, 1] });
-    for (const word of document.querySelectorAll('.part, .bands-of a > span, .marks-of a')) watcher.observe(word);
-    return () => watcher.disconnect();
-  });
   return <Top back={{ films: 'Films', notebook: 'Notebook', guide: 'Guide' }[wayUp()] ?? chapterAt(wayUp())?.name ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 

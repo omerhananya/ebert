@@ -285,7 +285,7 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
 - A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
 - Tapping the open tab goes to its top and leaves a search.
 - A large poster never loses its fade on the way from one page to another. The fade is drawn into the poster itself, never blended over it by the page. It keeps it between two large posters, and going back to a small one the fade goes along and clears.
-- No large word is left standing half hidden behind the film's name at the top. It goes as a whole just before it gets there.
+- No large word is left standing half hidden behind the film's name at the top. It fades as a whole over the last 48px before it gets there, and comes back the same way: its strength follows from where it is, never from a clock, so nothing appears all at once on the way back up (Omer's note, 27 December 2026). A moving picture goes on for 320px beyond the screen, for the same reason.
 - Everything already seen works without a connection, and nothing waits on the network to appear.
 
 ## Staying in step
