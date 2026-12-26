@@ -1,4 +1,4 @@
-// Keeps every picture moving on one shared clock, and only while it can be seen.
+// Keeps every picture moving on one shared clock, and only while it can be seen, or is about to be.
 import type { CSSProperties } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { state, useStore } from './store.ts';
@@ -6,6 +6,7 @@ import { state, useStore } from './store.ts';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 export const moving = () => state.motion ?? !calm.matches;
 
+const NEAR = '320px 0px'; // a picture goes on a little beyond the screen, so that it never comes back with an old frame and then jumps to the present
 const seen = new Set<() => void>();
 let clock = 20, speed = moving() ? 1 : 0, last = 0, next = 0;
 
@@ -57,7 +58,7 @@ export function Picture({ draw, class: name, style }: { draw: (g: CanvasRenderin
     const own = () => paint.current();
     const watched = new IntersectionObserver((entries) => {
       if (entries.at(-1)!.isIntersecting) { seen.add(own); wake(); } else seen.delete(own);
-    });
+    }, { rootMargin: NEAR });
     sized.observe(c); watched.observe(c);
     return () => { sized.disconnect(); watched.disconnect(); seen.delete(own); };
   }, []);

@@ -48,7 +48,8 @@ test('where next: it begins with a moment only when that is about what the chapt
   lib.keepMoment(library, film.id, 'one', '2026-12-26T18:41:00.000Z');
   Object.assign(library.notes[0], { text: 'The phone downstairs', pillar: 'camera' });
   assert.equal(whereNext(library, film, {}, new Map()).moment, undefined);
-  library.notes[0].pillar = 'sound';
+  delete library.notes[0].pillar;
+  library.notes[0].pillars = ['camera', 'sound'];
   assert.equal(whereNext(library, film, {}, new Map()).moment?.id, 'one');
   library.notes[0].text = '';
   assert.equal(whereNext(library, film, {}, new Map()).moment, undefined);

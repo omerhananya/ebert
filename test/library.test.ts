@@ -326,16 +326,13 @@ test('lists: a comma before the last of three or more', () => {
   assert.equal(lib.listed(['A', 'B', 'C']), 'A, B, and C');
 });
 
-test('his words: newest first, with reviews from Letterboxd, and the ones shown under the title', () => {
+test('his words: newest first, with reviews from Letterboxd', () => {
   const library = lib.emptyLibrary(), note = (id: string, createdAt: string, more = {}) => ({ id, filmId: 'a', text: id, createdAt, updatedAt: createdAt, ...more });
   library.notes.push(note('jot', '2026-12-01T20:00:00Z', { moment: 'during' }), note('after', '2026-12-01T22:00:00Z', { moment: 'after' }), note('later', '2026-12-09T10:00:00Z'), { ...note('other', '2026-12-10T10:00:00Z'), filmId: 'b' }, note('draft', '2026-12-08T10:00:00Z', { review: true }));
   const viewing = (review: string | null, date: string | null) => ({ filmId: 'a', date, rating: null, liked: false, rewatch: false, review, feedId: null, entryLink: null, exportLink: null });
   library.viewings.push(viewing('from there', '2026-12-05'), viewing(null, '2026-12-06'), viewing('undated', null));
   assert.deepEqual(lib.wordsOf(library, 'a').map((w) => [w.text, w.kind]), [['later', 'Note'], ['draft', 'Review'], ['from there', 'On Letterboxd'], ['after', 'After'], ['jot', 'During'], ['undated', 'On Letterboxd']]);
   assert.equal(lib.wordsOf(library)[0].text, 'other');
-  assert.equal(lib.lastTime(lib.wordsOf(library, 'a'))?.text, 'after');
-  assert.equal(lib.lastTime(lib.wordsOf(library, 'b'))?.text, 'other');
-  assert.equal(lib.lastTime([]), undefined);
 });
 
 test('marking something to read: later, then read, then nothing', () => {
@@ -345,18 +342,17 @@ test('marking something to read: later, then read, then nothing', () => {
   assert.deepEqual(lib.readBackup(JSON.stringify(older)).library.marks, {});
 });
 
-test('a kept line: without its own quotation marks, and never shown as his words', () => {
+test('a kept line: without its own quotation marks, and said to be kept', () => {
   assert.equal(lib.bare(' “It’s a line.” '), 'It’s a line.');
   const library = lib.emptyLibrary(), { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995 });
   library.notes.push({ id: 'k', filmId: id, text: 'a line', createdAt: '2026-01-02T00:00:00Z', updatedAt: '', from: { title: 'A piece', author: 'A. Writer', outlet: 'Paper', url: 'https://a.example' } });
   assert.equal(lib.wordsOf(library, id)[0].kind, 'A line you kept');
-  assert.equal(lib.lastTime(lib.wordsOf(library, id)), undefined);
 });
 
-test('a note about a pillar says so', () => {
+test('a note says every pillar it is about, in their order, and one saved when there could only be one still does', () => {
   const library = lib.emptyLibrary(), { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995 });
-  library.notes.push({ id: 'n', filmId: id, text: 'far away', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', pillar: 'camera' }, { id: 'odd', filmId: id, text: 'odd', createdAt: '2025-01-01T00:00:00Z', updatedAt: '', pillar: 'plot' as never });
-  assert.deepEqual(lib.wordsOf(library).map((w) => w.pillar), ['camera', undefined]);
+  library.notes.push({ id: 'both', filmId: id, text: 'far and loud', createdAt: '2026-01-02T00:00:00Z', updatedAt: '', pillars: ['sound', 'camera'] }, { id: 'n', filmId: id, text: 'far away', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', pillar: 'camera' }, { id: 'odd', filmId: id, text: 'odd', createdAt: '2025-01-01T00:00:00Z', updatedAt: '', pillar: 'plot' as never });
+  assert.deepEqual(lib.wordsOf(library).map((w) => w.pillars), [['camera', 'sound'], ['camera'], []]);
 });
 
 test('a kept line comes back on films that share a person in the same work, or else a theme', () => {

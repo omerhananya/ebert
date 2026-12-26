@@ -341,6 +341,30 @@ test('back goes up one level, by the ribbon and by the phone', async () => {
   await own.close();
 });
 
+test('on the way back up a name comes back with the page, and a picture does not jump', async () => {
+  const { page, phone: own } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, `film/${FILM}`);
+  await page.locator('.weave .threads').waitFor();
+  const seen = await page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame), name = document.querySelectorAll<HTMLElement>('.part')[2], ribbons = document.querySelector<HTMLCanvasElement>('.threads')!;
+    document.body.style.paddingBottom = '2000px';
+    const foot = () => ribbons.getBoundingClientRect().bottom + scrollY, end = document.querySelector<HTMLElement>('.top')!.offsetHeight - 24, steps: { goal: number; is: number }[] = [];
+    // Every step is looked at in the very next frame, so nothing that needs time can have finished.
+    for (const above of [-10, 12, 24, 36, 60]) {
+      scrollBy(0, name.getBoundingClientRect().top - end - above); await frame(); await frame();
+      steps.push({ goal: Math.max(0, Math.min(1, (name.getBoundingClientRect().top - end) / 48)), is: Number(getComputedStyle(name).opacity) });
+    }
+    const pen = ribbons.getContext('2d')!, look = () => pen.getImageData(0, 0, ribbons.width, ribbons.height).data.join();
+    scrollTo(0, foot() + 200); await new Promise((done) => setTimeout(done, 400));
+    const was = look(); await new Promise((done) => setTimeout(done, 400));
+    return { steps, goesOn: look() !== was };
+  });
+  assert.ok(seen.steps.every(({ goal, is }) => Math.abs(goal - is) < 0.03) && seen.steps.some(({ is }) => is > 0.1 && is < 0.9), JSON.stringify(seen.steps));
+  assert.ok(seen.goesOn); // it is still off the screen, and up to date when it comes back
+  await own.close();
+});
+
 test('on Tonight the button stays from film to film, and its colour goes over', async () => {
   const { page, phone: own } = await phone();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -379,6 +403,32 @@ test('the last evening is large in the Notebook, with its poster at the very top
   await own.close();
 });
 
+test('a note can be about several pillars, and stands under each of them', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}/write-camera`);
+  const full = () => page.locator('.stops [aria-pressed=true]').allTextContents(), bead = (name: string) => page.locator('.stops button', { hasText: name });
+  assert.deepEqual(await full(), ['Camera']);
+  await bead('Sound').tap();
+  await bead('Story').tap();
+  await until('three are chosen', async () => (await full()).length === 3);
+  await bead('Story').tap();
+  await until('one is let go', async () => (await full()).length === 2);
+  await page.locator('textarea').fill('Far away, and loud.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  await page.getByText(/^Note, Camera and Sound, /).waitFor();
+  await visit(page, 'notebook');
+  await page.locator('.turns .sort > button').tap();
+  await page.locator('.choices button', { hasText: 'Film' }).tap();
+  await page.locator('.strip').first().waitFor();
+  assert.deepEqual(await page.locator('.strip h2').allTextContents(), ['Camera', 'Sound']);
+  assert.match((await page.locator('.book .words-of').allTextContents()).join(' '), /Note, also Sound, .*Note, also Camera, /);
+  await page.locator('.book .words-of').first().tap();
+  await until('both are still chosen', async () => (await full()).join() === 'Camera,Sound');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
 test('a note is still there after the app is closed, and so are words not saved yet', async () => {
   const { page, phone: own, errors } = await phone();
   await visit(page, `film/${FILM}/write`);
@@ -396,6 +446,9 @@ test('a note is still there after the app is closed, and so are words not saved 
     assert.equal(await page.locator('.choices').count(), 0); // it closes, for there is no order to turn around
     assert.equal(await page.locator('.turns .sort > button').getAttribute('aria-label'), `Sort by: ${way}`);
   }
+  await visit(page, `film/${FILM}`); // the note is behind its icon, never on the film's own page
+  await page.locator('.marks-of a[aria-label=Notes]').waitFor();
+  assert.equal(await page.getByText('Oil, and milk.').count(), 0);
   await visit(page, 'film/heat-1995/write');
   await page.locator('textarea').fill('Half a thou');
   await page.waitForTimeout(300);

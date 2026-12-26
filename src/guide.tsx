@@ -9,7 +9,7 @@ import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
 import { type Pillar, type Term } from './pack.ts';
 import { Beads } from './pages.tsx';
-import { By, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
+import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
 import { openNew } from './person.tsx';
 import { Picture, useBeads } from './picture.tsx';
 import { COOL, drawScene, FRAME, PALE, WARM, WAVES } from './scene.ts';
@@ -72,12 +72,12 @@ function Head({ name, scene, inside, calms }: { name: string; scene: string; ins
 /** Which part of its picture a page shows on the way to it: how much is left out at the top. */
 const FROM: Record<string, number> = { framing: 66, score: 20, 'close-up': 20, cut: 12, movements: 50, joining: 30, telling: 30, looking: 30, meaning: 10 };
 
-/** A large name goes as a whole just before it would pass under the name at the top. */
+/** A large name is gone before it would pass under the name at the top. */
 function useClears(box: RefObject<HTMLElement | null>, names: string) {
   useLayoutEffect(() => {
     const follow = () => {
       const end = box.current!.parentElement!.querySelector('.pinned')!.getBoundingClientRect().bottom;
-      for (const name of box.current!.querySelectorAll(names)) name.classList.toggle('gone', name.getBoundingClientRect().top < end - 4);
+      clear(box.current!.querySelectorAll<HTMLElement>(names), end - 4);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
