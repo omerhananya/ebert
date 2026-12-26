@@ -101,7 +101,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      # A pull request opened by a workflow does not start the Check workflow, so the same checks run here.
+      # A pack that fails these never becomes a pull request.
       - if: ${{ !steps.stopped.outputs.yes }}
         run: |
           cp out/pack.json "packs/$SLUG.json"
@@ -115,6 +115,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: write # starts the checks
       contents: write
       issues: write
       pull-requests: write
@@ -149,6 +150,9 @@ jobs:
           git push origin "$branch"
           printf '\n\nCloses #%s\n\nResearched by Claude in GitHub Actions. The validator, tests and build passed in that run.\n' "$ISSUE" >> out/pr.md
           gh pr create --base main --head "$branch" --title "Film pack: $TITLE ($YEAR)" --body-file out/pr.md
+          # A pull request opened by a workflow does not start these by itself, and it cannot be merged without them.
+          gh workflow run check.yml --ref "$branch"
+          gh workflow run security.yml --ref "$branch"
   failed:
     needs: [research, check, publish]
     if: ${{ always() && (needs.research.outputs.problem || needs.research.result == 'failure' || needs.check.result == 'failure' || needs.publish.result == 'failure' || needs.research.result == 'cancelled') }}

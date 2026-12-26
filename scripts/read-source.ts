@@ -4,12 +4,27 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const entities: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', mdash: '—', ndash: '–', hellip: '…', eacute: 'é' };
 
+const UNREAD = /^(script|style|noscript|svg|nav|footer|form)$/i, LINES = /^(p|br|div|li|h[1-6]|tr|blockquote|title|section|article)$/i;
+
+/** Without its tags. Every "<" begins a piece, and none is kept, so nothing that is taken out can leave a tag behind. */
+function untagged(html: string): string {
+  let text = '', at = 0;
+  for (let from = html.indexOf('<'); from >= 0; from = html.indexOf('<', at)) {
+    text += html.slice(at, from);
+    const name = /^\/?([a-z][a-z0-9]*)/i.exec(html.slice(from + 1, from + 20))?.[1] ?? '', closed = html.indexOf('>', from) + 1;
+    at = closed || html.length;
+    if (html.startsWith('<!--', from)) { const end = html.indexOf('-->', from); if (end > 0) at = end + 3; }
+    else if (UNREAD.test(name) && html[from + 1] !== '/') {
+      const end = new RegExp(`</${name}\\s*>`, 'gi');
+      end.lastIndex = at;
+      if (end.test(html)) { at = end.lastIndex; text += ' '; }
+    } else if (LINES.test(name)) text += '\n';
+  }
+  return text + html.slice(at);
+}
+
 export const toText = (html: string) =>
-  html
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<(script|style|noscript|svg|nav|footer|form)\b[\s\S]*?<\/\1\s*>/gi, ' ')
-    .replace(/<\/?(p|br|div|li|h[1-6]|tr|blockquote|title|section|article)\b[^>]*>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
+  untagged(html)
     .replace(/&(?:#(\d+)|#x([0-9a-f]+)|(\w+));/gi, (all, dec, hex, name) =>
       name ? entities[name] ?? all : String.fromCodePoint(Math.min(dec ? Number(dec) : parseInt(hex, 16), 0x10ffff)))
     .split('\n').map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');

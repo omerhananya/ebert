@@ -17,12 +17,15 @@ function inside(item: string, tag: string): string | null {
   return (raw ? raw[1] : decode(text)).trim() || null;
 }
 
+/** Without its tags. Every "<" begins a piece, and none is kept, so nothing that is taken out can leave a tag behind. */
+const untagged = (html: string) => html.split('<').map((piece, i) => (i ? piece.slice(piece.indexOf('>') + 1 || piece.length) : piece)).join('');
+
 /** The description holds a poster, then either "Watched on ..." or the review's paragraphs. */
 export function reviewText(html: string): string | null {
   const paragraphs = html
     .replace(/<br\s*\/?>/gi, '\n')
     .split(/<\/p>/i)
-    .map((p) => decode(p.replace(/<[^>]*>/g, '')).trim())
+    .map((p) => decode(untagged(p)).trim())
     .filter((p) => p && !/^Watched on \w+day \w+ \d{1,2}, \d{4}\.$/.test(p));
   return paragraphs.join('\n\n') || null;
 }

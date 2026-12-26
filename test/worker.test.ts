@@ -61,7 +61,7 @@ const heat = { title: 'Heat', year: 1995, link: 'https://letterboxd.com/tmdb/949
 function github(waiting: { html_url: string; body: string; created_at?: string }[]) {
   const opened: any[] = [];
   const get = async (url: any, init: any) => {
-    if (String(url).startsWith('https://api.themoviedb.org')) return String(url).includes('/movie/949') ? Response.json({ id: 949, title: 'Heat', release_date: '1995-12-15' }) : String(url).includes('/search/') ? Response.json({ results: [] }) : new Response('', { status: 404 });
+    if (new URL(String(url)).origin === 'https://api.themoviedb.org') return String(url).includes('/movie/949') ? Response.json({ id: 949, title: 'Heat', release_date: '1995-12-15' }) : String(url).includes('/search/') ? Response.json({ results: [] }) : new Response('', { status: 404 });
     const path = String(url).replace('https://api.github.com', '');
     const token = init.headers.authorization.slice(7);
     if (path.endsWith('/installation') || path.endsWith('/access_tokens')) {
@@ -128,7 +128,7 @@ test('requests: refuses other sites, floods, bad text and a full queue', async (
 });
 
 const movie = { poster_path: '/abcdefghij12.jpg', images: { posters: [{ file_path: '/plain1.jpg' }, { file_path: '/abcdefghij12.jpg' }, { file_path: '/plain2.jpg' }] }, runtime: 170, release_date: '1995-12-15', genres: [{ id: 80, name: 'Crime' }], external_ids: { imdb_id: 'tt0113277', wikidata_id: 'Q42198' }, videos: { results: [{ site: 'YouTube', type: 'Teaser', key: 'aaaaaaaaaaa', official: true }, { site: 'YouTube', type: 'Trailer', key: 'bbbbbbbbbbb', official: true, published_at: '2017-05-01' }, { site: 'YouTube', type: 'Trailer', key: 'ccccccccccc', official: false, published_at: '2008-01-01' }, { site: 'YouTube', type: 'Trailer', key: 'ddddddddddd', official: true, published_at: '2012-01-01' }, { site: 'YouTube', type: 'Trailer', key: '"><script>', official: true, published_at: '2001-01-01' }, { site: 'Vimeo', type: 'Trailer', key: 'eeeeeeeeeee', official: true, published_at: '2001-01-01' }] }, credits: { cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer', 'Jon Voight'].map((name) => ({ name })), crew: [{ id: 638, name: 'Michael Mann', job: 'Director' }, { id: 5, name: 'Someone', job: 'Driver' }] } };
-const tmdb = (url: string) => Response.json(url.includes('wikidata.org') ? { claims: { P1258: [{ mainsnak: { datavalue: { value: 'm/heat_1995' } } }] } } : url.includes('/search/person') ? { results: [{ id: 638, name: 'Michael Mann', known_for: [{ media_type: 'movie', title: 'Heat' }, { media_type: 'tv', name: 'Miami Vice' }] }, { id: 7, name: 'Michael Mann', known_for: [] }] } : url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
+const tmdb = (url: string) => Response.json(new URL(url).hostname === 'www.wikidata.org' ? { claims: { P1258: [{ mainsnak: { datavalue: { value: 'm/heat_1995' } } }] } } : url.includes('/search/person') ? { results: [{ id: 638, name: 'Michael Mann', known_for: [{ media_type: 'movie', title: 'Heat' }, { media_type: 'tv', name: 'Miami Vice' }] }, { id: 7, name: 'Michael Mann', known_for: [] }] } : url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
 
 test('worker: finds a film and its details, asks TMDB once, and never shows the key', async () => {
   const { call, asked } = setup(tmdb);
@@ -162,7 +162,7 @@ test('worker: a film of a series comes with all of them', async () => {
 
 test('worker: a film still has its details when Wikidata fails or gives an odd answer', async () => {
   for (const reply of [() => { throw new Error('down'); }, () => new Response('busy', { status: 429 }), () => Response.json({ claims: { P1258: [{ mainsnak: { datavalue: { value: '//elsewhere.example' } } }] } })]) {
-    const { call } = setup((url) => (url.includes('wikidata.org') ? reply() : tmdb(url)));
+    const { call } = setup((url) => (new URL(url).hostname === 'www.wikidata.org' ? reply() : tmdb(url)));
     const { film } = await (await call('/films?id=949')).json();
     assert.equal(film.tomatoes, null);
     assert.equal(film.imdb, 'tt0113277');

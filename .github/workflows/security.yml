@@ -1,0 +1,53 @@
+name: Security
+# Both jobs must pass before anything is merged. Once a week they look at main again, for what became known since.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # Known holes in any package, also in those that the packages themselves use.
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm audit --audit-level=high
+      - if: ${{ !cancelled() }}
+        run: npm audit --audit-level=high --prefix worker
+      - if: ${{ !cancelled() }}
+        run: npm audit --audit-level=high --prefix research
+  # Mistakes in the app, the Worker, the scripts, and these workflows.
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write # puts what it finds in the Security tab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: javascript-typescript, actions
+          build-mode: none
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        id: analyze
+      # CodeQL passes whatever it finds, so this is what stops a merge. The log is public, so it only says how many.
+      - name: Stop at anything serious
+        env:
+          FOUND: ${{ steps.analyze.outputs.sarif-output }}
+        run: node scripts/check-code.ts "$FOUND"
