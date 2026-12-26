@@ -60,7 +60,7 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
       <Unfolding name="Lineage" up={0} deep draw={paint(false)} near={paint(true)}>
         {drewOn.length > 0 && (
           <section class="kin">
-            <h2 class="big">It drew on</h2>
+            <h2 class="big">Influences</h2>
             <ol class="made">
               {drewOn.map((d, i) => (
                 <Made key={i} {...rows[i]} note={said(rows[i].known) || undefined}>
