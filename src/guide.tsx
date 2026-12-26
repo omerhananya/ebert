@@ -5,7 +5,7 @@ import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art
 import { drawIdea, IDEAS } from './ideas.ts';
 import { BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
 import { findFilm, isWatched } from './library.ts';
-import { pillarName, type Term } from './pack.ts';
+import { type Term } from './pack.ts';
 import { Beads } from './pages.tsx';
 import { By, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
 import { openNew } from './person.tsx';
@@ -227,10 +227,10 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
   );
 }
 
-const Shown = ({ film, pack, pillar, note }: Passage) => (
+const Shown = ({ film, pack, note }: Passage) => (
   <article class="shown-in">
-    <a href={filmPath(film, pillar)} aria-label={`${film.title}, ${pillarName(pillar)}`}><Poster film={film} /></a>
-    <div><h3><a href={filmPath(film, pillar)}>{film.title}</a></h3><p class="prose">{note.text}</p><By pack={pack} item={note} /></div>
+    <a href={filmPath(film)} aria-label={film.title}><Poster film={film} /></a>
+    <div><h3><a href={filmPath(film)}>{film.title}</a></h3><p class="prose">{note.text}</p><By pack={pack} item={note} /></div>
   </article>
 );
 
