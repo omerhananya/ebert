@@ -1,7 +1,7 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawDebate, drawHung, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { contrast, drawDebate, drawHung, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, groundOf, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { chaptersOn } from './lessons.ts';
 import { clockOf, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { alsoAbout, momentsAbout } from './next.ts';
@@ -291,7 +291,7 @@ function Hanging({ film, page }: { film: Film; page: string }) {
 
 export function ThemePage({ film, pack, scene, watched, index }: PageProps & { index: number }) {
   const theme = pack.themes[index];
-  const colour = [scene.dim, ...scene.rest][index], ground = mix(colour, GROUND, 0.27);
+  const colour = [scene.dim, ...scene.rest][index], ground = groundOf(colour);
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
   const people = voices(pack, theme.links.flatMap((l) => l.sources));
   const twist = twistOf(film.title, theme.name, index), { library, packs } = useStore(), others = alsoAbout(theme.name, film.id, library, packs);

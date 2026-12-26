@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { apart, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { apart, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -194,4 +194,22 @@ test('colours: a film never has the same one twice, however few its poster has',
     for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) assert.ok(apart(three[a], three[b]) >= 0.12, three.join(' ')); // three greys that can all be read have no more room than this
     for (const c of three) assert.ok(contrast(c, GROUND) >= 4.5, c);
   }
+});
+
+test('a theme: words are easy to read on its ground, whatever its colour, and the ground is still of that colour', () => {
+  for (const colour of ['#ffffff', '#e6dcc8', '#e9b32f', '#ef3036', '#3c80b6', '#bd6848', '#7a7a7a', '#1c2f6b', '#9ef0ff']) {
+    assert.ok(contrast(groundOf(colour), '#e9dccb') >= 11.9, colour);
+    assert.ok(contrast(groundOf(colour), GROUND) > 1.02, colour); // not simply the page's black
+  }
+});
+
+test('a theme: pale lines are darker where they pass the name, and strong ones are not', () => {
+  const scene = sceneOf({ ...pack, facts: {} }, PLAIN, []);
+  const nearest = (colour: string, from: number, to: number) => {
+    const all: number[] = [], pen: any = { save() {}, restore() {}, beginPath() {}, moveTo(_: number, y: number) { this.y = y; }, lineTo() {}, stroke() { if (this.y >= from && this.y <= to) all.push(contrast(this.strokeStyle, '#e9dccb')); }, drawImage() {}, fillRect() {}, createImageData: () => ({ data: [] }), putImageData() {} };
+    drawTheme(pen, scene, colour, groundOf(colour), 5, twistOf('Heat', 'Theme', 1), 2);
+    return Math.min(...all);
+  };
+  for (const pale of ['#ffffff', '#e6dcc8', '#e9b32f']) { assert.ok(nearest(pale, 312, 395) > 2.3, pale); assert.ok(nearest(pale, 0, 200) < 2, pale); }
+  assert.ok(Math.abs(nearest('#3c80b6', 312, 395) - nearest('#3c80b6', 0, 200)) < 0.2);
 });

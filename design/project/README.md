@@ -30,7 +30,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - `accent` is for the main action, the way onward and what is chosen in a list.
 - `bar-colour` is for the bar at the bottom and nothing else. It is neutral, and the same for every film.
 - Inside a film, `accent`, `second` and `dim` take the three strongest colours of its poster. `src/art.ts` lightens them until they can be read on `ground`. Shades of grey are used only when the poster has no colour.
-- A theme's page is the one page with a ground of its own: a deep shade of that theme's colour.
+- A theme's page is the one page with a ground of its own: a deep shade of that theme's colour. It is as deep as it must be for `ink` on it to have a contrast of 12, so a pale colour gives a darker ground than a strong one. Where the lines pass the page's name, pale ones are darker too, so that every letter stands out. The band of the theme on the film's page has the same ground (26 December 2026).
 - The card being read in Anecdotes is `print` on `paper`, for every film. The cards behind it take the film's colours.
 - On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
 - What someone writes, they write in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
