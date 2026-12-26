@@ -1,8 +1,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { ledTo } from './next.ts';
+import { hasPrimer, ledTo } from './next.ts';
 import { choose, evening, isRunning, type Film } from './library.ts';
-import { primerOf } from './pack.ts';
 import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { offer, edit, useStore } from './store.ts';
@@ -206,7 +205,7 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
 
   const clock = (after: number) => time(new Date(start.getTime() + after * 60_000));
   const words = (film: Film) => {
-    const chosen = library.pinned === film.id, pack = packs.get(film.id), primer = !!pack && primerOf(pack).length > 0, said = pack?.line, running = isRunning(library, film.id, new Date().toISOString()), minutes = runtimeOf(film);
+    const chosen = library.pinned === film.id, pack = packs.get(film.id), primer = hasPrimer(library, film, meta, pack), said = pack?.line, running = isRunning(library, film.id, new Date().toISOString()), minutes = runtimeOf(film);
     const line = [directorOf(film), minutes && `ends at ${clock(minutes)}`].filter(Boolean).join(', ');
     return (
       <>

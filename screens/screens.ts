@@ -79,6 +79,23 @@ test('the credits of one pillar never run into the next', async () => {
   }
 });
 
+test('a film without a pack opens on whom its reader already knows, or else on the ring', async () => {
+  const { page, phone: own } = await phone();
+  await page.route(`${API}/films**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: /Heat/.test(route.request().url()) ? { ...META, tmdbId: 949, cast: [], crew: [{ name: 'Robert Elswit', job: 'Director of Photography' }] } : /Blood|7345/.test(route.request().url()) ? META : null } }));
+  await visit(page, `film/${FILM}`);
+  await page.locator('.part .who').getByText('Kevin').waitFor();
+  await visit(page, 'film/heat-1995');
+  await page.getByText('Robert Elswit').first().waitFor();
+  await visit(page, 'film/heat-1995/before');
+  await page.getByText('Shot by Robert Elswit, who also shot There Will Be Blood.').waitFor();
+  assert.equal(await page.locator('.pages section').count(), 1);
+  await page.getByRole('link', { name: 'The film has started' }).tap();
+  await page.waitForFunction(() => location.hash === '#/film/heat-1995/watch');
+  await visit(page, 'film/ran-1985/before'); // nobody is known from it
+  assert.equal(await page.locator('.primer').count(), 0);
+  await own.close();
+});
+
 test('the bar in the Guide has a full bead for the open chapter, and names only under a finger', async () => {
   const { page, phone: own } = await phone();
   await visit(page, 'guide/crosscutting');

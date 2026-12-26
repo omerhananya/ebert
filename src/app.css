@@ -568,6 +568,9 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .pages section > div { display: grid; gap: 10px; }
 .pages h2 { font: 400 min(3.125rem, 17vw)/1 var(--font-voice); letter-spacing: -.035em; }
 .pages h2.long { font-size: min(2.125rem, 9.4vw); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.known { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 6px; }
+.known .poster { border-radius: 4px; }
+.known p { font: 400 min(1.5rem, 6.4vw)/1.28 var(--font-voice); letter-spacing: -.01em; text-wrap: pretty; }
 .pages .reading { font-size: min(1.25rem, 5.500vw); }
 .primer > .btn { position: absolute; left: var(--space-4); right: var(--space-4); bottom: calc(env(safe-area-inset-bottom) + 18px); width: auto; font-size: min(2rem, 8.400vw); white-space: nowrap; }
 

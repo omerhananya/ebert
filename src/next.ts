@@ -1,7 +1,7 @@
 // How evenings, films, and the Guide hang together: where an evening leads, and what lies between two of them. The rules are in docs/RULES.md.
 import { chaptersOn, type Chapter } from './lessons.ts';
 import { isWatched, listedAs, momentsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
-import { voices, type Pack, type Pillar } from './pack.ts';
+import { PILLARS, primerOf, voices, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
 type Moment = Note & { at: number };
@@ -79,3 +79,32 @@ export function alsoAbout(theme: string, filmId: string, library: Library, packs
     return pack && i >= 0 ? [{ film, page: `theme-${i + 1}`, people: voices(pack, pack.themes[i].links.flatMap((l) => l.sources)) }] : [];
   }).sort((a, b) => b.people - a.people || a.film.title.localeCompare(b.film.title, 'en')).slice(0, 3).map(({ film, page }) => ({ film, page }));
 }
+
+type Role = [jobs: string[], made: string, too: string];
+/** The work a pillar is known for, in the words of the credits. For the story the writers come first, and then the directors. */
+const KNOWN_FOR: Record<Pillar, Role[]> = {
+  story: [[['Screenplay', 'Writer'], 'Written', 'wrote'], [['Director'], 'Directed', 'directed']],
+  acting: [],
+  staging: [[['Production Design', 'Production Designer'], 'Designed', 'designed']],
+  camera: [[['Director of Photography'], 'Shot', 'shot']],
+  sound: [[['Original Music Composer'], 'Scored', 'scored']],
+};
+/** For a film without a primer: whom the reader knows from a film they have seen, one for each pillar. The film seen last comes first, and one that no other page has named. */
+export function knownFrom(library: Library, film: Film, meta: Record<string, Meta>): { pillar: Pillar; text: string; film: Film }[] {
+  const own = meta[film.id], seen = watchedLatest(library).map((w) => w.film).filter((f) => f.id !== film.id && meta[f.id]), named = new Set<string>();
+  if (!own) return [];
+  return PILLARS.flatMap((pillar) => {
+    const met: { text: string; film: Film }[] = [], cast = (m: Meta) => [...(m.cast ?? []), ...(m.billed ?? [])];
+    if (pillar === 'acting') for (const name of own.cast ?? []) for (const f of seen) if (cast(meta[f.id]).includes(name)) met.push({ film: f, text: `Starring ${name}, who was also in ${f.title}.` });
+    for (const [jobs, made, too] of KNOWN_FOR[pillar]) {
+      const who = (m: Meta) => [...new Set(m.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name))];
+      for (const name of who(own)) for (const f of seen) if (who(meta[f.id]).includes(name)) met.push({ film: f, text: `${made} by ${name}, who also ${too} ${f.title}.` });
+    }
+    const one = met.find((m) => !named.has(m.film.id)) ?? met[0];
+    if (!one) return [];
+    named.add(one.film.id);
+    return [{ pillar, ...one }];
+  });
+}
+/** Whether there is anything to read before a film. */
+export const hasPrimer = (library: Library, film: Film, meta: Record<string, Meta>, pack?: Pack) => (!!pack && primerOf(pack).length > 0) || knownFrom(library, film, meta).length > 0;
