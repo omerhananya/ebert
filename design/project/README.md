@@ -131,7 +131,8 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 - **Its movement can be seen without waiting for it.** Each picture has its own pace, and those with little in them move further and faster. They were slower at first, and could hardly be noticed (25 December 2026).
 - **With animations off** each picture stands at a moment that still explains what it is for.
 - **Films to look for** have their poster, their year, and one thing to look for. The first film is always large, in every chapter, and fades into the page as on its own page (26 December 2026). A poster with a border of its own does not come first, because its edge would show, and neither does one whose title would lie behind the film's name. A touch opens a film.
-- **Thirty-four chapters so far,** in five parts, all of them complete: Telling, Looking, Joining, Movements, and Meaning. Kinds of film is still to come. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **Forty-two chapters,** in six parts: Telling, Looking, Joining, Kinds of film, Movements, and Meaning. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **Turned down for the Guide:** a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
 - **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words. What the book does not say is not shown.
 - **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
 
@@ -268,16 +269,7 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-**The whole Guide** (agreed on 25 December 2026). Six chapters are too few. It grows to about 42, in six parts, all from *Film Art*, 12th edition. Drawn on boards 163 to 173 of "Ebert guide".
-
-The opening, the look of a chapter, and all of Telling, Looking, Joining, Movements, and Meaning are built. Thirty-four of the 42 are there. The eight of Kinds of film are left. Turned down on the way: a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
-
-- **Telling:** Suspense, Cause and effect, Time, Openings and endings, Through their eyes, Narrators, Motifs.
-- **Looking:** Focus, Framing, Close-up, Light, Colour, Off screen, The moving camera, Long takes.
-- **Joining:** Cut, Score, Continuity, Crosscutting, Jump cuts, Sound off screen.
-- **Kinds of film:** Genre, Thrillers, Westerns, Horror, Musicals, Documentary, Experimental film, Animation.
-- **Movements:** Early cinema, The studio years, Expressionism, Surrealism, Soviet Montage, Italian Neorealism, French New Wave, New Hollywood, Hong Kong.
-- **Meaning:** Interpretation, Good or bad, Auteurs, Taken for granted.
+Nothing at the moment.
 
 When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 

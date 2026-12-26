@@ -702,6 +702,143 @@ const SCENES: Record<string, Drawing> = {
     for (let i = 0; i < 9; i++) { const x = L + 8 + i * 15; if (abs(x - by) > 24) line(g, [[x, F + 7], [195 + (x - 195) * 1.7, F + 66]], mix(WARM, GROUND, 0.42), 4); }
     sink(g, 262, 424);
   },
+  // One line that keeps its length and changes its habit: battlements, points, hills, steps.
+  kinds(g, t, near) {
+    const kind = [(x: number) => (abs(turn(x, 78) - 39) < 21 ? -58 : 0), (x: number) => -abs(turn(x, 44) - 22) * 3.6 + 18, (x: number) => -abs(sin(x * 0.035)) * 66, (x: number) => -floor(turn(x, 124) / 31) * 21];
+    const Y = 196, at = (x: number) => { const s = (x + t * 26) / 250, i = floor(s), k = ease((s - i - 0.82) / 0.18), u = x + t * 26; return between(kind[turn(i, 4)](u), kind[turn(i + 1, 4)](u), k); }, all = (y: (x: number) => number) => steps(261, (q) => [-8 + q * 406, y(-8 + q * 406)]);
+    if (!near) for (let j = 1; j < 12; j++) line(g, all((x) => Y + j * 16 + at(x) * (1 - j * 0.085)), mix([COOL, WARM, PALE][j % 3], GROUND, 0.66 - j * 0.035), 2);
+    if (!near) for (let j = 1; j < 8; j++) line(g, all((x) => Y - j * 24 + at(x) * (1 - j * 0.12)), mix([COOL, COOL, PALE][j % 3], GROUND, 0.56 - j * 0.05), 1.8);
+    if (!near) { line(g, all((x) => Y + at(x)), GROUND, 15); line(g, all((x) => Y + at(x)), WARM, 8); sink(g, 262, 424); }
+  },
+  // Many of them, all over the place, find others like them. A few stay in between.
+  genre(g, t, near) {
+    if (near) return;
+    const k = ease(0.5 + 0.85 * sin(t * 0.42)), homes: Point[] = [[86, 92], [306, 118], [168, 226]], tones = [WARM, COOL, PALE];
+    for (let c = 0; c < 3; c++) for (let i = 1; i < 6; i++) line(g, steps(61, (q) => [homes[c][0] + cos(q * TAU) * (18 + i * 15), homes[c][1] + sin(q * TAU) * (18 + i * 15)]), mix(tones[c], GROUND, k * (0.42 - i * 0.055)), 1.8);
+    for (let i = 0; i < 57; i++) {
+      const c = i % 3, n = floor(i / 3), lost = i % 14 === 5, a = n * 2.4 + c, r = 15 * sqrt(n + 0.4), next = homes[(c + 1) % 3];
+      const x0 = turn(i * 149 + sin(t * 0.3 + i) * 16, 396) - 3, y0 = turn(i * 83, 292) + 6 + cos(t * 0.35 + i * 1.7) * 12, x1 = lost ? (homes[c][0] + next[0]) / 2 + n * 2 - 14 : homes[c][0] + cos(a + t * 0.12) * r, y1 = lost ? (homes[c][1] + next[1]) / 2 + 6 : homes[c][1] + sin(a + t * 0.12) * r;
+      const x = between(x0, x1, k), y = between(y0, y1, k), tone = lost ? mix(tones[c], tones[(c + 1) % 3], 0.5) : tones[c], s = 8.5;
+      disc(g, x, y, s + 2, GROUND);
+      if (c === 0) disc(g, x, y, s, tone); else if (c === 1) shape(g, [[x - s, y + s * 0.8], [x + s, y + s * 0.8], [x, y - s]], tone); else shape(g, [[x - s * 0.8, y - s * 0.8], [x + s * 0.8, y - s * 0.8], [x + s * 0.8, y + s * 0.8], [x - s * 0.8, y + s * 0.8]], tone);
+    }
+    sink(g, 262, 424);
+  },
+  // Two beams look for someone small, who is never quite where they are.
+  thrillers(g, t, near) {
+    if (near) return;
+    const beams = [[40, 0.9 * sin(t * 0.5) + 0.42], [350, 0.8 * sin(t * 0.41 + 2) - 0.45]] as const, wide = 0.17, F = 268;
+    const lit = (x: number, y: number) => max(...beams.map(([X, a]) => { const off = abs(Math.atan2(x - X, y + 60) - a); return 1 - ease((off - wide * 0.72) / (wide * 0.5)); }));
+    beams.forEach(([X, a], i) => shape(g, [[X, -60], [X + sin(a - wide) * 520, -60 + cos(a - wide) * 520], [X + sin(a + wide) * 520, -60 + cos(a + wide) * 520]], mix(i ? COOL : PALE, GROUND, 0.13)));
+    for (let i = 0; i < 27; i++) {
+      const x = 2 + i * 15, top = 48 + ((i * 71) % 118), n = 22;
+      for (let j = 0; j < n; j++) { const y0 = between(top, F, j / n), y1 = between(top, F, (j + 1) / n); line(g, [[x, y0], [x, y1]], mix(i % 4 ? COOL : PALE, GROUND, 0.2 + 0.8 * lit(x, (y0 + y1) / 2)), 5.5); }
+    }
+    // It keeps to the dark: of all places, the one that is furthest from both beams, and reached softly.
+    let at = 0, sum = 0; for (let i = 0; i < 53; i++) { const x = 20 + i * 6.8, w = exp(-7 * lit(x, F - 40)) * exp(-(((x - 195 - 150 * sin(t * 0.23)) / 130) ** 2)); at += x * w; sum += w; }
+    const x = at / sum, y = F + 12 - abs(sin(t * 4)) * 5;
+    line(g, across((q) => [q, F + 24]), mix(PALE, GROUND, 0.5), 3); disc(g, x, y, 17, GROUND); disc(g, x, y, 11.5, WARM);
+    sink(g, 300, 424);
+  },
+  // Out of a dark door, and there is the land, which goes on and on.
+  westerns(g, t, near) {
+    if (near) return;
+    const L = 74, R = 316, T = 26, F = 330, go = t * 13;
+    g.save(); g.beginPath(); g.rect(L, T, R - L, F - T); g.clip();
+    g.fillStyle = mix(WARM, GROUND, 0.2); g.fillRect(L, T, R - L, F - T);
+    const Y = 118 + 14 * sin(t * 0.25);
+    for (let i = 0; i < 16; i++) line(g, across((x) => [x, 34 + i * 12]), mix(WARM, GROUND, 0.3 + i * 0.018), 1.8);
+    disc(g, 226, Y, 49, mix(WARM, GROUND, 0.2)); disc(g, 226, Y, 43, WARM);
+    const mesa = (x: number, wide: number, seed: number) => { const n = floor(x / wide), q = turn(x, wide) / wide, high = 26 + turn(n * 37 + seed, 5) * 13, w = 0.24 + turn(n * 13 + seed, 3) * 0.05, d = abs(q - 0.5); return high * (1 - ease((d - w) / 0.07)) + 7 * (1 - ease((d - w - 0.05) / 0.16)); };
+    ([[204, 150, 1, 0.35, COOL, 0.5], [234, 210, 3, 0.8, COOL, 0.8], [268, 300, 5, 1.7, PALE, 0.62]] as const).forEach(([y, wide, seed, pace, tone, k], i) => {
+      const top = (x: number) => y - mesa(x + go * pace + 300, wide, seed) * (0.85 + i * 0.25), rim = steps(131, (q) => [L - 4 + q * (R - L + 8), top(L - 4 + q * (R - L + 8))]);
+      shape(g, [...rim, [R + 4, F], [L - 4, F]], mix(tone, GROUND, 0.2)); for (let j = 1; j < 6; j++) line(g, rim.map(([x, v]) => [x, max(v, y - 62 + j * 13 + i * 4)]), mix(tone, GROUND, k * 0.55), 1.6);
+      line(g, rim, mix(tone, GROUND, k), 3.6);
+    });
+    for (let i = 0; i < 6; i++) line(g, across((x) => [x, 284 + i * i * 2.6 + sin((x + go * (2 + i * 0.6)) * 0.03 + i) * 2]), mix(PALE, GROUND, 0.5), 1.8);
+    g.restore();
+    // The wall round the door, from inside.
+    for (let i = 0; i < 7; i++) { const y = 14 + i * 46; for (const [a, b] of [[-6, L - 12], [R + 12, 396]]) line(g, [[a, y + sin(i * 2) * 2], [b, y + sin(i * 2 + 1) * 2]], mix(PALE, GROUND, 0.22), 2.6); }
+    line(g, [[L, F], [L, T], [R, T], [R, F]], INK, 7); sink(g, 268, 424);
+  },
+  // Threads hang still. Something large goes along behind them, and all that can be seen is how they give way.
+  horror(g, t, near) {
+    if (near) return;
+    const q = turn(t * 0.075 + 0.96, 1), X = between(-130, 520, q), Y = 150 + 26 * sin(t * 0.5), breath = 1 + 0.09 * sin(t * 1.9);
+    for (let i = -2; i < 47; i++) {
+      const x = i * 8.6, points = steps(75, (p) => {
+        const y = -10 + p * 434, dx = x - X, dy = y - Y, far = (dx / 82) ** 2 + (dy / 118) ** 2, push = exp(-far / breath) * breath;
+        return [x + Math.sign(dx || 1) * push * 46 * (1 - exp(-abs(dx) / 16)) + sin(y * 0.02 + t * 0.6 + i) * 1.2, y];
+      });
+      const close = exp(-(((x - X) / 92) ** 2));
+      line(g, points, mix(mix(i % 5 ? COOL : PALE, WARM, close), GROUND, 0.42 + 0.58 * close), 2 + close * 2.6);
+    }
+    sink(g, 262, 424);
+  },
+  // Dancers from high above. They open, close, and turn, all of them at once.
+  musicals(g, t, near) {
+    if (near) return;
+    const X = 195, Y = 156, beat = ease(0.5 + 0.9 * sin(t * 0.9)), rows = [[8, 44, WARM, 1], [14, 88, PALE, -1], [22, 138, COOL, 1]] as const;
+    for (let i = 0; i < 9; i++) line(g, steps(91, (q) => [X + cos(q * TAU) * (190 + i * 13), Y + sin(q * TAU) * (190 + i * 13)]), mix(COOL, GROUND, 0.4 - i * 0.03), 1.8);
+    [...rows].reverse().forEach(([many, r, tone, way], j) => {
+      const open = j % 2 ? 1 - beat : beat, R = r + open * 12;
+      for (let i = 0; i < many; i++) {
+        const a = (i / many) * TAU + way * t * 0.16, lean = way * (0.2 + open * 0.75), x = X + cos(a) * R, y = Y + sin(a) * R, long = 21 + open * 13;
+        // Two arms, or the hem of a skirt, that spread and come together.
+        for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const b = a + s * (0.16 + k * 0.3) * (0.35 + open) + lean * 0.35; line(g, steps(7, (q) => [x + cos(b + lean * q * 0.5) * long * q, y + sin(b + lean * q * 0.5) * long * q]), mix(tone, GROUND, 0.86 - k * 0.2), 3.4); }
+        disc(g, x, y, 9, GROUND); disc(g, x, y, 6.4, tone);
+      }
+    });
+    disc(g, X, Y, 13 + beat * 5, INK); disc(g, X, Y, 5, GROUND); sink(g, 262, 424);
+  },
+  // A needle that writes down whatever shakes it.
+  documentary(g, t, near) {
+    if (near) return;
+    const P = 262, shake = (at: number) => { const burst = exp(-(((turn(at, 9) - 5) / 1.05) ** 2)), low = 0.13 + 0.1 * abs(sin(at * 0.7)); return (low + burst) * (sin(at * 11) * 0.62 + sin(at * 17.3 + 1) * 0.42); };
+    for (let j = 0; j < 15; j++) line(g, across((x) => [x, 12 + j * 21]), mix(COOL, GROUND, 0.2), 1.4);
+    for (let i = 0; i < 9; i++) { const x = turn(i * 46 - t * 46, 414) - 12; line(g, [[x, 0], [x, 330]], mix(COOL, GROUND, 0.2), 1.4); }
+    // What it wrote before, on the rounds of the drum above and below this one.
+    [[-108, COOL, 31], [-58, PALE, 17], [98, COOL, 47], [146, PALE, 63]].forEach(([y, tone, late]) => line(g, steps(271, (q) => { const x = -6 + q * 402; return [x, 146 + (y as number) + shake(t + (x - P) / 46 - (late as number)) * 25]; }), mix(tone as string, GROUND, 0.55), 2.2));
+    line(g, steps(361, (q) => { const x = -6 + q * (P + 6); return [x, 146 + shake(t + (x - P) / 46) * 62]; }), WARM, 4);
+    const y = 146 + shake(t) * 62;
+    line(g, [[P, y], [404, 146 + (y - 146) * 0.16]], GROUND, 13); line(g, [[P, y], [404, 146 + (y - 146) * 0.16]], INK, 6.5); disc(g, P, y, 11, GROUND); disc(g, P, y, 7, INK);
+    sink(g, 268, 424);
+  },
+  // Round, three corners, four corners, and round again, to a beat that goes through all of them.
+  'experimental-film'(g, t, near) {
+    if (near) return;
+    const form = (n: number, a: number) => { const m = turn(n, 3); if (m === 0) return 1; const c = m === 1 ? 3 : 4, w = TAU / c, b = turn(a, w) - w / 2; return (cos(w / 2) / cos(b)) * (c === 3 ? 1.42 : 1.2); };
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) {
+      const x = 27 + i * 67.2, y = 32 + j * 64, beat = t * 0.8 + 0.3 - (abs(i - 2.5) + abs(j - 1.8)) * 0.17, n = floor(beat), k = ease((beat - n) / 0.36), tone = [WARM, PALE, COOL][turn(i + j * 2, 3)], spin = PI / 2 + (j % 2 ? -1 : 1) * (n + k) * (PI / 6), pop = 1 + 0.28 * sin(k * PI);
+      const rim = (r: number) => steps(49, (q) => { const a = q * TAU, s = between(form(n, a), form(n + 1, a), k) * r * pop; return [x + cos(a + spin) * s, y + sin(a + spin) * s]; });
+      const full = turn(i * 5 + j * 3 + n, 4) === 0;
+      if (full) shape(g, rim(21), tone); else for (let m = 0; m < 3; m++) line(g, rim(21 - m * 7), mix(tone, GROUND, 0.95 - m * 0.18), 3.4);
+    }
+    sink(g, 262, 424);
+  },
+  // A bird, drawn again and again. None of the drawings moves, and the bird flies.
+  animation(g, t, near) {
+    if (near) return;
+    const many = 8, now = floor(t * 7);
+    const bird = (n: number): Point[][] => { const a = (turn(n, many) / many) * TAU, up = sin(a), tip = sin(a - 0.75), w = (s: number) => steps(15, (q): Point => [s * (12 + q * 128 * (1 - 0.12 * abs(up))), 8 - up * 60 * sin(q * PI * 0.55) - (tip - up) * 44 * q * q + 10 * q]); return [w(-1), w(1)]; };
+    const draw = (n: number, x: number, y: number, k: number, tone: string, width: number, full = false) => {
+      const wings = bird(n), lift = -sin((turn(n, many) / many) * TAU + 0.9) * 9, put = (u: number, v: number): Point => [x + u * k, y + (v - lift) * k];
+      const body = steps(33, (q) => { const c = cos(q * TAU), v = sin(q * TAU); return put(c * 11 * (v > 0 ? 1 - v * 0.55 : 1), 10 + v * 31); }), tail = [put(-4, 32), put(-15, 62), put(0, 55), put(15, 62), put(4, 32)];
+      for (const [i, wing] of wings.entries()) {
+        // Seven feathers, each of which ends in a point of its own, shorter towards the tip.
+        const s = i ? 1 : -1, edge = steps(29, (q) => { const at = (1 - q) * 14, j = min(13, floor(at)), u = between(wing[j][0], wing[j + 1][0], at - j), v = between(wing[j][1], wing[j + 1][1], at - j), long = (15 + 33 * sin((1 - q) * PI * 0.78 + 0.35)) * (0.72 + 0.28 * abs(sin((1 - q) * PI * 7))); return put(u - s * long * 0.22, v + long * (q < 0.03 ? 0.2 : 1)); });
+        const all = [...wing.map(([u, v]) => put(u, v)), ...edge]; if (full) shape(g, all, mix(tone, GROUND, 0.34)); line(g, [...all, all[0]], tone, width);
+      }
+      if (full) { shape(g, tail, tone); shape(g, body, tone); disc(g, ...put(0, -27), 9.5 * k, tone); } else { line(g, [...body, body[0]], tone, width); line(g, tail, tone, width); }
+    };
+    for (let i = 5; i > 0; i--) draw(now - i, 195, 124 + i * 3, 1, mix(i % 2 ? COOL : PALE, GROUND, 0.5 - i * 0.075), 2);
+    draw(now, 195, 124, 1, WARM, 4.5, true);
+    // The strip that all of them are on.
+    const wide = 66;
+    line(g, [[-5, 226], [395, 226]], mix(PALE, GROUND, 0.7), 3); line(g, [[-5, 290], [395, 290]], mix(PALE, GROUND, 0.7), 3);
+    for (let i = -1; i < 8; i++) { const x = i * wide + 195 - 3 * wide, n = now + i - 3; line(g, [[x - wide / 2, 226], [x - wide / 2, 290]], mix(PALE, GROUND, 0.7), 3); draw(n, x, 254, 0.19, i === 3 ? WARM : mix(PALE, GROUND, 0.6), 1.8, true); }
+    sink(g, 282, 424);
+  },
 };
 export const SHOWN = Object.keys(SCENES);
 
@@ -714,6 +851,7 @@ const PACE: Record<string, number> = {
   'cause-and-effect': 1, time: 1.3, 'openings-and-endings': 1.4, 'through-their-eyes': 1.6, narrators: 1.3, motifs: 1.5,
   light: 1.4, colour: 1.6, 'off-screen': 1.3, 'moving-camera': 1.2, 'long-takes': 1.8,
   continuity: 1.2, crosscutting: 1.3, 'jump-cuts': 1, 'sound-off-screen': 1,
+  kinds: 1.4, genre: 1.6, thrillers: 1.6, westerns: 1.5, horror: 1.4, musicals: 1.2, documentary: 1, 'experimental-film': 1, animation: 1,
 };
 /** When each stands with animations off. The pace turns on this moment, so it never changes what is seen then. */
 const STILL = 20;

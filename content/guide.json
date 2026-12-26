@@ -51,6 +51,21 @@
       ]
     },
     {
+      "id": "kinds",
+      "name": "Kinds of film",
+      "idea": "What we expect, and what we get.",
+      "chapters": [
+        "genre",
+        "thrillers",
+        "westerns",
+        "horror",
+        "musicals",
+        "documentary",
+        "experimental-film",
+        "animation"
+      ]
+    },
+    {
       "id": "movements",
       "name": "Movements",
       "idea": "How films changed, and where.",
@@ -491,6 +506,629 @@
             "With something you can see or hear. A yellow road means nothing by itself. But Dorothy wants to go home, and it is her way there, so it comes to stand for that wish. It is made of yellow brick, so it also has some of the magic of Oz.",
             "Then ask how your meaning fits the rest of the film. A film is more than a set of themes."
           ]
+        }
+      ]
+    },
+    {
+      "id": "genre",
+      "name": "Genre",
+      "ask": "What do we expect before it begins?",
+      "source": "film-art",
+      "at": "pages 328 to 338",
+      "words": [
+        "genre",
+        "genres"
+      ],
+      "is": [
+        "Genre is French for “kind.” A Western, a comedy, a musical: these names grew up among the people who make films, sell them, and watch them. No single rule says what belongs. A science fiction film is known by what it is about, a musical by its songs and dances, and a comedy by how it makes us feel.",
+        "Every kind has its habits: turns of the story, sounds, light, and things. Show a tommy gun and a Ford from the 1920s, and we know that we are among gangsters. Show a long curved sword and a kimono, and we are among samurai."
+      ],
+      "does": "We know where we are, so the film can be brief. When we meet a weak sheriff, we guess that he will not stand up to the outlaws. But we also want something new. Each film of its kind has to give us what we expect, and then not quite.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "What we expect",
+          "What we get"
+        ]
+      },
+      "more": [
+        {
+          "name": "How kinds mix",
+          "text": [
+            "*Alien* put the monster of a horror film on a spaceship. The rusty ship took the place of the old dark house. By the 2000s that mix was a habit too.",
+            "Mixing is not a late thing. *Whoopee!*, from 1930, was already a musical and a Western."
+          ]
+        },
+        {
+          "name": "How they come and go",
+          "text": [
+            "After a great success come the imitations, for a few years. That is called a cycle. But a kind of film never quite dies. The ones set in ancient times were as good as gone until *Gladiator*, in 2000."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Alien",
+          "year": 1979,
+          "tmdbId": 348,
+          "text": "The ship. It is as full of dark places as an old house."
+        },
+        {
+          "title": "2001: A Space Odyssey",
+          "year": 1968,
+          "tmdbId": 62,
+          "text": "How it begins: long before history, in a film about space."
+        },
+        {
+          "title": "Groundhog Day",
+          "year": 1993,
+          "tmdbId": 137,
+          "text": "Is it a romantic comedy, or a fantasy?"
+        },
+        {
+          "title": "Bugsy Malone",
+          "year": 1976,
+          "tmdbId": 8446,
+          "text": "A gangster film and a musical, in which children play all the adults."
+        },
+        {
+          "title": "My Sweet Pepper Land",
+          "year": 2013,
+          "tmdbId": 188765,
+          "text": "A Western in a Kurdish border town."
+        }
+      ],
+      "after": {
+        "name": "What they say about us",
+        "text": [
+          "Some think that these films show what people worry about at the time. In the 1950s it was hydrogen bombs that made monsters like Godzilla. Others warn against making it that simple. Look closely at one film, and it says more than one thing."
+        ]
+      }
+    },
+    {
+      "id": "thrillers",
+      "name": "Thrillers",
+      "ask": "Who are we afraid for?",
+      "source": "film-art",
+      "at": "pages 334 to 336",
+      "words": [
+        "thriller",
+        "thrillers"
+      ],
+      "is": [
+        "In a crime thriller a crime is planned, done, or stopped. Four sorts of people stand around it. The first thing to decide is which of them we follow."
+      ],
+      "does": "The one we follow decides what we are afraid of. With a victim or a bystander, it is that they will be hurt. With the law, it is that the innocent will not be protected. With a criminal, the film first has to win us over. Often it shows us someone worse.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "The victim",
+          "The bystander",
+          "The law",
+          "The criminal"
+        ]
+      },
+      "ways": {
+        "each": [
+          {
+            "name": "The victim",
+            "text": "Someone in danger, who cannot just wait, and has to fight back. *Panic Room* and *The Fugitive* are like that."
+          },
+          {
+            "name": "The bystander",
+            "text": "Someone who only happened to be there. In *Collateral* a taxi driver has to take a killer from one job to the next. People like him often find a courage that they did not know they had."
+          },
+          {
+            "name": "The law",
+            "text": "An investigation. In *Se7en* two policemen try to make sense of a row of murders. Stories like this often ask whether justice works at all."
+          },
+          {
+            "name": "The criminal",
+            "text": "A killer for hire, as in *Le Samouraï*, or a robbery that has been planned to the last detail, as in *Rififi*."
+          }
+        ]
+      },
+      "more": [
+        {
+          "name": "Not the same as horror",
+          "text": [
+            "Both want to startle us and keep us tense. But horror wants to disgust us as well, and has a monster. The villain of a thriller can be charming."
+          ]
+        },
+        {
+          "name": "A place to try things",
+          "text": [
+            "Because they live on suspense and surprise, thrillers may mislead us, and people accept it. That is why so many films that play with time are thrillers. *Memento* tells its investigation backwards."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Heat",
+          "year": 1995,
+          "tmdbId": 949,
+          "text": "How much the policeman and the robber have in common."
+        },
+        {
+          "title": "Fargo",
+          "year": 1996,
+          "tmdbId": 275,
+          "text": "How little these two do: a sunny, sensible policewoman, and a kidnapper who gets everything wrong."
+        },
+        {
+          "title": "Le Samouraï",
+          "year": 1967,
+          "tmdbId": 5511,
+          "text": "What it is like to follow the killer himself."
+        },
+        {
+          "title": "The Girl with the Dragon Tattoo",
+          "year": 2011,
+          "tmdbId": 65754,
+          "text": "Two people who look for a killer with no police to help them."
+        },
+        {
+          "title": "Panic Room",
+          "year": 2002,
+          "tmdbId": 4547,
+          "text": "Where the camera is. It is an unusual place for a scene that we know well."
+        }
+      ]
+    },
+    {
+      "id": "westerns",
+      "name": "Westerns",
+      "ask": "Where does the town end, and the wild begin?",
+      "source": "film-art",
+      "at": "pages 333 and 339 to 341",
+      "words": [
+        "western",
+        "westerns"
+      ],
+      "is": [
+        "The American frontier has two sides. On one are order and the East: families, schools, churches, and banks. On the other is open land, with those who live outside that order. We can see who belongs where. The covered wagon and the railroad stand against the horse and the canoe, and Sunday suits against jeans.",
+        "The hero stands in between. He is at home in the wild, but means well. William S. Hart played this “good bad man” already in the 1910s. In *Hell’s Hinges* he reads the Bible, with a bottle of whiskey at his elbow."
+      ],
+      "does": "We feel the pull of both sides, as he does. In the end he mostly helps the town to defend itself. But there is often regret in it, because he gives up his freedom.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "The town",
+          "The open land"
+        ]
+      },
+      "more": [
+        {
+          "name": "Who was left out",
+          "text": [
+            "Moving west was told as a great mission, and those who already lived there were shown as savages. The films are full of racist stereotypes. After *Broken Arrow*, in 1950, some showed more respect. *Little Big Man* turned it all round: there, the raids are done by white people."
+          ]
+        },
+        {
+          "name": "How the hero changed",
+          "text": [
+            "Later heroes could be out of control, or racist. Those of *The Wild Bunch* would once have been the villains."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Searchers",
+          "year": 1956,
+          "tmdbId": 3114,
+          "text": "The doorways. John Ford had already framed a hero in one in 1917."
+        },
+        {
+          "title": "Straight Shooting",
+          "year": 1917,
+          "tmdbId": 157903,
+          "text": "That earlier doorway. The hero stands between the farmhouse and the wild."
+        },
+        {
+          "title": "For a Few Dollars More",
+          "year": 1965,
+          "tmdbId": 938,
+          "text": "How long a moment can be. Everything small is stretched out, and made huge."
+        },
+        {
+          "title": "My Darling Clementine",
+          "year": 1946,
+          "tmdbId": 3088,
+          "text": "The gunfight. Ford said that Wyatt Earp himself had told him how it went."
+        },
+        {
+          "title": "Little Big Man",
+          "year": 1970,
+          "tmdbId": 11040,
+          "text": "Whose way of life looks civilized here."
+        }
+      ],
+      "after": {
+        "name": "Why it came when it did",
+        "text": [
+          "Books about the West were popular before there were any films. But the Western needs landscape, and only took hold after 1908, when films got longer and more of them were made outdoors."
+        ]
+      }
+    },
+    {
+      "id": "horror",
+      "name": "Horror",
+      "ask": "How do we know what to be afraid of?",
+      "source": "film-art",
+      "at": "pages 335 and 341 to 344",
+      "words": [
+        "horror",
+        "monster"
+      ],
+      "is": [
+        "Most kinds of film are known by what they are about. Horror is known by what it does to us. It wants to shock us, and to disgust us. For that it needs a monster: something that breaks the rules of nature. It may be far too large, or dead and still walking, or a person who turns into something else.",
+        "It often begins with an attack on normal life. The others have to find out what it is. Those in charge will not believe them. Then someone has to stop it."
+      ],
+      "does": "We learn it from the people in the film. When they shrink back, so do we. E.T. is as unnatural as any monster. But he is no threat, and the children do not treat him as one. So it is not a horror film.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "They are afraid of it",
+          "They are not"
+        ]
+      },
+      "more": [
+        {
+          "name": "Shown, or not shown",
+          "text": [
+            "In the 1940s Val Lewton made horror films for very little money. He kept the monster off the screen, and the rooms dark. In *Cat People* there is a shadow, a sound, and someone’s face.",
+            "*The Exorcist* went the other way in 1973. It showed disgusting things more openly than anyone had before."
+          ]
+        },
+        {
+          "name": "What we cannot know",
+          "text": [
+            "If the monster breaks the laws of nature, then we do not know everything. That is why the one who has to be convinced is so often a scientist. Sometimes a scientist made it."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Exorcist",
+          "year": 1973,
+          "tmdbId": 9552,
+          "text": "The light. One street lamp picks out the priest when he arrives at night."
+        },
+        {
+          "title": "Cat People",
+          "year": 1942,
+          "tmdbId": 25508,
+          "text": "What you never see."
+        },
+        {
+          "title": "Nosferatu",
+          "year": 1922,
+          "tmdbId": 653,
+          "text": "How the count looks like a rat, or a bat."
+        },
+        {
+          "title": "Dawn of the Dead",
+          "year": 1978,
+          "tmdbId": 923,
+          "text": "Where it takes place. Zombies in a shopping mall, and not in a graveyard."
+        },
+        {
+          "title": "Paranormal Activity",
+          "year": 2007,
+          "tmdbId": 23827,
+          "text": "The clock in the picture, while someone stands still."
+        }
+      ]
+    },
+    {
+      "id": "musicals",
+      "name": "Musicals",
+      "ask": "Why do they start to sing?",
+      "source": "film-art",
+      "at": "pages 344 to 348",
+      "words": [
+        "musical",
+        "musicals",
+        "song",
+        "dance"
+      ],
+      "is": [
+        "The musical came with sound. *The Jazz Singer*, in 1927, had hardly any recorded talk, but several songs. Many early ones were just one number after another. Later they had stories, and the stories had to give a reason to sing.",
+        "There are two sorts. In a backstage musical, singing is people’s work, and they have a show to put on. In a straight musical they sing and dance in everyday life, and nobody is surprised."
+      ],
+      "does": "The songs tell us what people fear, long for, and enjoy. Often two of them find out that they belong together because they dance so well together. In *Swing Time* she cannot stand him, until they dance.",
+      "drawing": {
+        "by": "does"
+      },
+      "more": [
+        {
+          "name": "How they are filmed",
+          "text": [
+            "In bright light, so that every step can be seen. {Cranes|Crane shot} and high angles show the pattern that the dancers make. The older ones use {long takes|Long take}, and newer ones are cut fast. The singers only move their lips, to a recording made before, so that they can move freely."
+          ]
+        },
+        {
+          "name": "Not always cheerful",
+          "text": [
+            "Most of them look on the bright side: hard work leads to a hit, and love to a duet. But *West Side Story* is about a love across ethnic lines, and *Pennies from Heaven* about the bleak 1930s."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Singin' in the Rain",
+          "year": 1952,
+          "tmdbId": 872,
+          "text": "The rain. All that Gene Kelly knew at first was that he had to be singing, and that it had to be raining."
+        },
+        {
+          "title": "Swing Time",
+          "year": 1936,
+          "tmdbId": 20325,
+          "text": "The song in the snow. We hear an orchestra, and there is none."
+        },
+        {
+          "title": "42nd Street",
+          "year": 1933,
+          "tmdbId": 3062,
+          "text": "The star breaks her leg, and someone unknown has to go on."
+        },
+        {
+          "title": "The Young Girls of Rochefort",
+          "year": 1967,
+          "tmdbId": 2433,
+          "text": "People passing by in the street. They dance too."
+        },
+        {
+          "title": "Moulin Rouge!",
+          "year": 2001,
+          "tmdbId": 824,
+          "text": "Two lovers who sing to each other on the stage, and off it."
+        }
+      ]
+    },
+    {
+      "id": "documentary",
+      "name": "Documentary",
+      "ask": "How do we know that it is true?",
+      "source": "film-art",
+      "at": "pages 352 to 358, 364, and 365",
+      "words": [
+        "documentary",
+        "documentaries"
+      ],
+      "is": [
+        "A documentary tells us that these people, places, and events are real. We mostly know it before we see it, because someone has called it that. If the children at the spelling contest in *Spellbound* were actors, we would feel cheated.",
+        "Its makers still choose. They decide where the camera stands, and how the pictures are put together. They may even stage something. Humphrey Jennings could not film during the bombing of London. For *Fires Were Started* he set fire to ruins, and filmed real firemen putting it out. They said that it was just like that."
+      ],
+      "does": "We take it as fact, even when it takes a side. It can be wrong, as a news story can, and still be a documentary. When it wants to {win us over|Rhetorical form}, it may use proof, people who know, or our feelings. It seldom tells us that others see it differently.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "What happened",
+          "What was filmed, and put together"
+        ]
+      },
+      "ways": {
+        "each": [
+          {
+            "name": "Old footage",
+            "text": "Put together from what others filmed. *The Atomic Cafe* uses newsreels and training films from the 1950s."
+          },
+          {
+            "name": "Interviews",
+            "text": "People tell what they saw or lived through, as in *Word Is Out*."
+          },
+          {
+            "name": "As it happens",
+            "text": "The camera follows, and gets in the way as little as it can. That took light equipment, which came in the 1950s and 1960s. *Primary* follows two politicians through the crowds, and *Hoop Dreams* two basketball players through their school years."
+          },
+          {
+            "name": "A portrait",
+            "text": "One person, and what is special about them, as in *Crumb*. Many films use several of these ways at once."
+          }
+        ]
+      },
+      "more": [
+        {
+          "name": "Where it blurs",
+          "text": [
+            "*This Is Spinal Tap* looks like a documentary, and the band is made up. *The Thin Blue Line* is one, but lets actors play what each witness says. It is so carefully lit that we never take it for the event itself."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Man with a Movie Camera",
+          "year": 1929,
+          "tmdbId": 26317,
+          "text": "The cameraman. He is acting for a camera too, but does only what he always does."
+        },
+        {
+          "title": "Grizzly Man",
+          "year": 2005,
+          "tmdbId": 501,
+          "text": "What he filmed of himself among the bears, and what someone else asks about it."
+        },
+        {
+          "title": "The Act of Killing",
+          "year": 2012,
+          "tmdbId": 123678,
+          "text": "Killers play out their own crimes, in the style of the Hollywood films that they love."
+        },
+        {
+          "title": "The Thin Blue Line",
+          "year": 1988,
+          "tmdbId": 14285,
+          "text": "The same crime again, as another witness tells it."
+        },
+        {
+          "title": "Hoop Dreams",
+          "year": 1994,
+          "tmdbId": 14275,
+          "text": "How long it stays with these two: through high school, and on into college."
+        }
+      ]
+    },
+    {
+      "id": "experimental-film",
+      "name": "Experimental film",
+      "ask": "What if nobody tells a story?",
+      "source": "film-art",
+      "at": "pages 371 to 382, and 390",
+      "words": [
+        "experimental",
+        "avant-garde"
+      ],
+      "is": [
+        "Some people make films on their own, far from the business, to show something private, or to find out what else a film can be. One pickled the film itself. Another taped the wings of moths to it.",
+        "Without a story, something else has to hold it together. It can be {shapes, colours, and rhythm|Abstract form}, which come back a little changed, as a tune does. Or {one picture makes us think of another|Associational form}, as in a poem."
+      ],
+      "does": "We stop asking what happens next, and start to look. All day we use shapes and colours to find our way, or to read signs. Here they need not be useful. After a film that only watches a bridge turn, we see bridges differently.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "A shape that keeps coming back, a little changed",
+          "One thing that makes us think of another"
+        ]
+      },
+      "more": [
+        {
+          "name": "How to watch one",
+          "text": [
+            "Look for what comes back. *Ballet mécanique* shows a woman on a swing, a shiny ball, a hat, and the lid of a pot. A woman climbs some stairs, and the same shot is repeated again and again. After a while, people move like machines, and things seem to dance."
+          ]
+        },
+        {
+          "name": "Out of other films",
+          "text": [
+            "*A Movie* is put together from other people’s shots: cowboys, a charging elephant, a locomotive, racing cars. All of them rush. After a while it looks as if they rush towards a disaster. Nobody says so. We make the link ourselves."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Koyaanisqatsi",
+          "year": 1982,
+          "tmdbId": 11314,
+          "text": "Deserts, then cities, and nobody to explain them. What do they say about each other?"
+        },
+        {
+          "title": "Ballet Mécanique",
+          "year": 1924,
+          "tmdbId": 107011,
+          "text": "A pair of eyes that open. Which way up is the face?"
+        },
+        {
+          "title": "A Study in Choreography for Camera",
+          "year": 1945,
+          "tmdbId": 104378,
+          "text": "A leg goes up in a forest, and comes down in a room."
+        },
+        {
+          "title": "A Movie",
+          "year": 1958,
+          "tmdbId": 128682,
+          "text": "What the elephant has to do with the locomotive."
+        },
+        {
+          "title": "Scorpio Rising",
+          "year": 1963,
+          "tmdbId": 46787,
+          "text": "The songs, and what the pictures make of them."
+        }
+      ],
+      "after": {
+        "name": "Where it went",
+        "text": [
+          "Some of these filmmakers were among the first to make music videos. Ordinary films have borrowed from them ever since."
+        ]
+      }
+    },
+    {
+      "id": "animation",
+      "name": "Animation",
+      "ask": "How do you film something that never moved?",
+      "source": "film-art",
+      "at": "pages 389 to 395",
+      "words": [
+        "animation",
+        "animated",
+        "animator",
+        "animators"
+      ],
+      "is": [
+        "In other films the camera records something that moves. Here it does not. Someone takes one picture, changes the drawing or the puppet a little, and takes the next. Shown one after the other, they move.",
+        "Anything in the world can be animated. And it is not a kind of story: Brad Bird, who made *The Incredibles*, says that it can tell any kind there is."
+      ],
+      "does": "Because every picture is made, a film can play with how it is made. In *Duck Amuck* a brush and a pencil change the scenery, the costumes, and even Daffy himself. The sound goes as well. He gets angrier and angrier, and that is the joke.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Each of them is still",
+          "One after the other, they move"
+        ]
+      },
+      "ways": {
+        "each": [
+          {
+            "name": "Drawings",
+            "text": "On {clear sheets|Cel animation}, which lie on top of a painted background. That way nobody has to draw the background again and again."
+          },
+          {
+            "name": "Clay and puppets",
+            "text": "Bent a little between one picture and the next. In *King Kong*, from 1933, the fur ripples, because someone’s fingers have been there."
+          },
+          {
+            "name": "Cut paper",
+            "text": "Flat figures with joints. Lotte Reiniger lit hers so that only their dark outlines are seen. Her film from 1926 was the first animated feature."
+          },
+          {
+            "name": "Real people",
+            "text": "{They hold still for a picture|Pixillation}, move a little, and hold still again. It looks jerky and strange."
+          },
+          {
+            "name": "Computers",
+            "text": "Someone makes the most important poses, and the software fills in what lies between them."
+          }
+        ]
+      },
+      "films": [
+        {
+          "title": "Princess Mononoke",
+          "year": 1997,
+          "tmdbId": 128,
+          "text": "The Demon God. Five parts of the picture, some drawn and some made on a computer, become one."
+        },
+        {
+          "title": "Toy Story",
+          "year": 1995,
+          "tmdbId": 862,
+          "text": "The first feature made wholly on computers. The figures look solid, as if made of clay."
+        },
+        {
+          "title": "Duck Amuck",
+          "year": 1953,
+          "tmdbId": 53210,
+          "text": "What happens at the edges of the picture."
+        },
+        {
+          "title": "The Adventures of Prince Achmed",
+          "year": 1926,
+          "tmdbId": 19354,
+          "text": "How fine the paper is cut."
+        },
+        {
+          "title": "Chicken Run",
+          "year": 2000,
+          "tmdbId": 7443,
+          "text": "Hens of clay, lit like stars in Hollywood."
+        },
+        {
+          "title": "Fantastic Mr. Fox",
+          "year": 2009,
+          "tmdbId": 10315,
+          "text": "A puppet who cannot stop stealing."
         }
       ]
     },
@@ -2132,6 +2770,12 @@
       "at": "glossary, page G-1"
     },
     {
+      "term": "Abstract form",
+      "text": "The parts of a film belong together because shapes, colours, rhythms, and movements return and change.",
+      "source": "film-art",
+      "at": "glossary, page G-1"
+    },
+    {
       "term": "Aerial perspective",
       "text": "What is far away looks less distinct than what is near, which gives the picture depth.",
       "source": "film-art",
@@ -2140,6 +2784,12 @@
     {
       "term": "Aspect ratio",
       "text": "The width of the frame in relation to its height.",
+      "source": "film-art",
+      "at": "glossary, page G-1"
+    },
+    {
+      "term": "Associational form",
+      "text": "The parts of a film are put side by side to suggest likenesses, contrasts, ideas, and feelings.",
       "source": "film-art",
       "at": "glossary, page G-1"
     },
@@ -2164,6 +2814,12 @@
     {
       "term": "Canted framing",
       "text": "A view that is not level. One side is lower than the other, so that everything seems to slant.",
+      "source": "film-art",
+      "at": "glossary, page G-1"
+    },
+    {
+      "term": "Cel animation",
+      "text": "Drawings on clear sheets, each a little different from the last, which together seem to move.",
       "source": "film-art",
       "at": "glossary, page G-1"
     },
@@ -2498,6 +3154,12 @@
       "at": "glossary, page G-3"
     },
     {
+      "term": "Pixillation",
+      "text": "Objects, and often people, are filmed one picture at a time, so that they move in jerks.",
+      "source": "film-art",
+      "at": "glossary, page G-3"
+    },
+    {
       "term": "Plot",
       "text": "Everything a film shows us directly, in the order and for the time that it shows it. The story is what we make of it in our minds.",
       "source": "film-art",
@@ -2530,6 +3192,12 @@
     {
       "term": "Reframing",
       "text": "Small turns of the camera that keep people on screen, or in the middle, as they move.",
+      "source": "film-art",
+      "at": "glossary, page G-4"
+    },
+    {
+      "term": "Rhetorical form",
+      "text": "The parts of a film make an argument, and support it.",
       "source": "film-art",
       "at": "glossary, page G-4"
     },

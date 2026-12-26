@@ -2,7 +2,7 @@
 import { GROUND, mix, wear } from './art.ts';
 import { across, between, COOL, disc, ease, INK, line, PALE, shape, steps, turn, WARM, type Pen } from './scene.ts';
 
-const { sin, cos, min, max, abs, PI } = Math, TAU = PI * 2;
+const { sin, cos, min, max, abs, floor, PI } = Math, TAU = PI * 2;
 const dim = (colour: string, much: number) => mix(colour, GROUND, much);
 
 /** How high each drawing is on a sheet 390 wide, and where the words under its parts begin: from the left and from the top. Words stand close under what they name, and far from what comes next. */
@@ -622,6 +622,122 @@ export const IDEAS: Record<string, Idea> = {
       g.restore(); line(g, [[L, T], [L + W, T], [L + W, T + H], [L, T + H], [L, T]], INK, 4.5);
     },
   },
+  // The same hop, over and over. We know what comes next, and then something else does.
+  genre: {
+    high: 262, says: [[20, 100], [20, 236]],
+    draw(g, t) {
+      const q = turn(t, 9) / 9 * 1.12, hop = (x: number) => 52 * abs(sin(((x - 20) / 350) * PI * 5)), last = 300, own = (x: number) => (x < last ? hop(x) : 78 * ease((x - last) / 70) ** 0.8);
+      ([[76, hop, COOL], [212, own, WARM]] as const).forEach(([F, high, tone], i) => {
+        line(g, [[14, F], [376, F]], dim(COOL, 0.75), 3);
+        const x = 20 + min(1, q) * 350, all = steps(141, (p) => [20 + p * 350, F - 8 - high(20 + p * 350)]);
+        if (i) line(g, all.map(([u]) => [u, F - 8 - hop(u)]).filter(([u]) => u >= last), dim(COOL, 0.8), 3);
+        line(g, all, dim(PALE, 0.32), 3); line(g, all.filter(([u]) => u <= x), tone, 5);
+        disc(g, x, F - 8 - high(x), 14, GROUND); disc(g, x, F - 8 - high(x), 10, INK);
+      });
+    },
+  },
+  // Something has happened in the middle. The light goes to one of the four after another.
+  thrillers: {
+    high: 330, says: [[20, 132], [250, 132], [20, 306], [250, 306]],
+    draw(g, t) {
+      const X = 195, Y = 154, now = turn(t / 2.6, 4), at = [[62, 74], [318, 74], [62, 246], [318, 246]], tones = [PALE, COOL, COOL, WARM];
+      const on = at.map((_, i) => { const off = abs(turn(now - i + 1.5, 4) - 2); return 1 - ease((off - 0.38) / 0.22); });
+      at.forEach(([x, y], i) => {
+        const k = on[i], a = Math.atan2(y - Y, x - X), far = Math.hypot(x - X, y - Y);
+        if (k > 0.02) shape(g, [[X, Y], [X + cos(a - 0.2) * far * 1.22, Y + sin(a - 0.2) * far * 1.22], [X + cos(a + 0.2) * far * 1.22, Y + sin(a + 0.2) * far * 1.22]], dim(tones[i], 0.22 * k));
+        line(g, steps(2, (q) => [between(X, x, 0.2 + q * 0.52), between(Y, y, 0.2 + q * 0.52)]), dim(tones[i], 0.3 + 0.5 * k), 2.6);
+        const tone = dim(tones[i], 0.42 + 0.58 * k), s = 1 + 0.12 * k;
+        disc(g, x, y - 15 * s, 10 * s, tone); shape(g, steps(21, (q) => [x + cos(PI + q * PI) * 21 * s, y + 24 * s + sin(PI + q * PI) * 24 * s]), tone);
+      });
+      const beat = 1 + 0.1 * sin(t * 3); for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU + 0.13, r = (i % 2 ? 30 : 19) * beat; line(g, [[X + cos(a) * 9, Y + sin(a) * 9], [X + cos(a) * r, Y + sin(a) * r]], WARM, 4); }
+    },
+  },
+  // On one side roofs and straight lines, on the other hills. Someone goes to and fro between them.
+  westerns: {
+    high: 246, says: [[20, 220], [250, 220]],
+    draw(g, t) {
+      const F = 186, X = 195 + 84 * sin(t * 0.55);
+      for (let i = 0; i < 6; i++) line(g, across((x) => [x, F - 22 - i * 14 - 34 * Math.exp(-(((x - 316) / (40 + i * 6)) ** 2)) - 24 * Math.exp(-(((x - 246) / 30) ** 2))]).filter(([x]) => x > 200), dim(WARM, 0.9 - i * 0.1), 2.6);
+      disc(g, 352, 34, 14, WARM);
+      const house = (x: number, w: number, h: number, roof: number) => { const p = [[x, F], [x, F - h], [x + w / 2, F - h - roof], [x + w, F - h], [x + w, F]]; shape(g, p, GROUND); for (let y = F - 9; y > F - h; y -= 9) line(g, [[x, y], [x + w, y]], dim(COOL, 0.5), 1.8); line(g, p, COOL, 4); };
+      house(16, 44, 52, 20); house(112, 42, 46, 0); house(66, 40, 68, 44); line(g, [[86, F - 112], [86, F - 132]], COOL, 3.4); line(g, [[79, F - 125], [93, F - 125]], COOL, 3.4);
+      line(g, [[14, F], [376, F]], dim(PALE, 0.8), 3.4);
+      const y = F - 5 - abs(sin(t * 3.4)) * 4 * abs(cos(t * 0.55)); shape(g, [[X - 9, y], [X - 6, y - 30], [X + 6, y - 30], [X + 9, y]], INK); disc(g, X, y - 37, 8, INK); line(g, [[X - 15, y - 42], [X + 15, y - 42]], INK, 4); shape(g, [[X - 8, y - 43], [X - 6, y - 54], [X + 6, y - 54], [X + 8, y - 43]], INK);
+    },
+  },
+  // The same thing comes twice. Above they shrink from it, and below they come closer.
+  horror: {
+    high: 306, says: [[20, 118], [20, 280]],
+    draw(g, t) {
+      const come = ease(0.5 + 0.85 * sin(t * 0.55));
+      [62, 224].forEach((Y, row) => {
+        const X = 78 + come * 34, tone = row ? PALE : WARM, rough = row ? 0 : 1;
+        const rim = steps(73, (q) => { const a = q * TAU, r = 38 + 3 * sin(a * 3 + t) + rough * (abs(turn(a * 9 / TAU, 1) - 0.5) * 2) * 9 * (0.4 + 0.6 * come); return [X + cos(a) * r, Y + sin(a) * r]; });
+        shape(g, rim, dim(tone, 0.24)); line(g, [...rim, rim[0]], tone, 4.4); disc(g, X + 13, Y - 7, 4.6, INK); disc(g, X + 28, Y - 7, 4.6, INK);
+        for (let i = 0; i < 4; i++) {
+          const x = 226 + i * 38 + (row ? -34 : 22 - i * 4) * come * (row ? 1 - i * 0.16 : 1), lean = (row ? -0.24 : 0.36) * come, high = 34 + (i % 2) * 8, F = Y + 36, jit = row ? 0 : sin(t * 21 + i * 2) * 1.5 * come, top = [x + sin(lean) * high + jit, F - cos(lean) * high];
+          line(g, [[x, F], top], dim(row ? COOL : INK, 0.9), 9); disc(g, top[0] + sin(lean) * 8, top[1] - 9, 9, row ? COOL : INK);
+          if (!row) for (const s of [-1, 1]) line(g, [[x + sin(lean) * high * 0.7, F - high * 0.68], [x + s * 13 + 4 * come, F - high * (0.68 + 0.55 * come)]], INK, 4);
+        }
+      });
+    },
+  },
+  // Each goes its own way at first. Then they find the same step.
+  musicals: {
+    high: 218,
+    draw(g, t) {
+      const q = turn(t, 11) / 11 * 1.1, X = 18 + min(1, q) * 354, same = (x: number) => ease((x - 120) / 130), Y = 112;
+      const a = (x: number) => { const k = same(x); return Y - 14 * k + (1 - k) * (-44 + 21 * sin(x * 0.11)) - k * 34 * sin(x * 0.056); }, b = (x: number) => { const k = same(x); return Y + 14 * k + (1 - k) * (46 + 13 * sin(x * 0.19 + 2)) - k * 34 * sin(x * 0.056); };
+      for (let i = 0; i < 5; i++) line(g, across((x) => [x, 34 + i * 39]), dim(PALE, 0.2), 1.8);
+      for (const [f, tone] of [[a, WARM], [b, COOL]] as const) { const all = steps(161, (p) => [18 + p * 354, f(18 + p * 354)]); line(g, all, dim(tone, 0.34), 3); line(g, all.filter(([x]) => x <= X), tone, 6.5); }
+      for (const [f, tone] of [[a, WARM], [b, COOL]] as const) { disc(g, X, f(X), 14, GROUND); disc(g, X, f(X), 10.5, mix(tone, INK, 0.35)); }
+    },
+  },
+  // Above, all of it, without a break. Below, the few pieces that were filmed, joined.
+  documentary: {
+    high: 268, says: [[20, 112], [20, 244]],
+    draw(g, t) {
+      const life = (x: number) => 30 * sin(x * 0.041 + 0.6) + 15 * sin(x * 0.117) + 7 * sin(x * 0.31), kept = [[34, 66], [142, 58], [226, 40], [300, 62]], F = 56, G = 194;
+      line(g, steps(161, (p) => [14 + p * 362, F + life(14 + p * 362) * 0.85]), dim(COOL, 0.95), 4);
+      let to = 82;
+      kept.forEach(([x, w], i) => {
+        const k = ease((turn(t, 12) - 0.6 - i * 1.5) / 1.3) * (1 - ease((turn(t, 12) - 11) / 0.9)), here = to; to += w;
+        const box = (l: number, m: number, tone: string, width: number) => line(g, [[l, m - 44], [l + w, m - 44], [l + w, m + 44], [l, m + 44], [l, m - 44]], tone, width);
+        box(x, F, dim(PALE, 0.5), 2.4); line(g, steps(31, (p) => [x + p * w, F + life(x + p * w) * 0.85]), WARM, 5);
+        const l = between(x, here, k), m = between(F, G, k);
+        if (k > 0.01) { shape(g, [[l, m - 44], [l + w, m - 44], [l + w, m + 44], [l, m + 44]], dim(WARM, 0.1)); line(g, steps(31, (p) => [l + p * w, m + life(x + p * w) * 0.85]), WARM, 5); box(l, m, INK, 3.4); }
+      });
+    },
+  },
+  // Above, a circle that changes a little each time. Below, a flower, a wheel, and the sun, which are alike.
+  'experimental-film': {
+    high: 304, says: [[20, 102], [20, 254]],
+    draw(g, t) {
+      for (let i = 0; i < 6; i++) {
+        const x = 38 + i * 63, lit = 1 - ease((abs(turn(t * 1.1 - i + 3, 6) - 3) - 0.3) / 0.5), k = i / 5, r = 21 * (1 + 0.16 * lit), tone = mix(COOL, WARM, k);
+        const rim = steps(61, (q) => { const a = q * TAU; return [x + Math.sign(cos(a)) * abs(cos(a)) ** (1 - 0.55 * k) * r, 50 + Math.sign(sin(a)) * abs(sin(a)) ** (1 - 0.55 * k) * r * (1 - 0.36 * sin(k * PI))]; });
+        if (lit > 0.02) shape(g, rim, dim(tone, lit)); line(g, [...rim, rim[0]], tone, 4);
+      }
+      const Y = 188, a = t * 0.35;
+      for (let i = 0; i < 9; i++) { const b = (i / 9) * TAU + a; line(g, steps(25, (q) => { const c = q * TAU; return [66 + cos(b) * 25 + cos(b) * cos(c) * 14 - sin(b) * sin(c) * 7, Y + sin(b) * 25 + sin(b) * cos(c) * 14 + cos(b) * sin(c) * 7]; }), PALE, 3.4); line(g, [[195, Y], [195 + cos(b) * 38, Y + sin(b) * 38]], COOL, 3.6); line(g, [[324 + cos(b) * 29, Y + sin(b) * 29], [324 + cos(b) * 42, Y + sin(b) * 42]], WARM, 4.4); }
+      disc(g, 66, Y, 9, PALE); line(g, steps(61, (q) => [195 + cos(q * TAU) * 39, Y + sin(q * TAU) * 39]), COOL, 5.5); disc(g, 195, Y, 7, COOL); disc(g, 324, Y, 21, WARM);
+      for (const x of [122, 252]) for (let i = 0; i < 3; i++) disc(g, x + i * 7, Y, 1.9, dim(INK, 0.4 + 0.6 * (floor(t * 3) % 3 === i ? 1 : 0)));
+    },
+  },
+  // Seven pictures of a ball, none of which moves. Then the same seven in one place.
+  animation: {
+    high: 296, says: [[20, 118], [20, 272]],
+    draw(g, t) {
+      const many = 7, now = floor(turn(t * 5, many)), ball = (n: number) => { const p = n / (many - 1); return [0.14 + p * 0.72, abs(cos(p * PI * 1.5))]; };
+      for (let i = 0; i < many; i++) {
+        const x = 16 + i * 51.6, w = 47, [u, v] = ball(i), on = i === now;
+        line(g, [[x, 28], [x + w, 28], [x + w, 88], [x, 88], [x, 28]], on ? INK : dim(COOL, 0.8), on ? 4 : 2.6); disc(g, x + u * w, 79 - v * 40, 6, on ? WARM : dim(WARM, 0.55));
+      }
+      const L = 105, T = 150, W = 180, H = 94, [u, v] = ball(now);
+      for (let i = 0; i < many; i++) { const [a, b] = ball(i); disc(g, L + a * W, T + H - 15 - b * 62, 3, dim(PALE, 0.5)); }
+      line(g, [[L, T], [L + W, T], [L + W, T + H], [L, T + H], [L, T]], INK, 5); disc(g, L + u * W, T + H - 15 - v * 62, 12, WARM);
+    },
+  },
 };
 
 /** How fast each one goes, as in scene.ts. */
@@ -632,6 +748,7 @@ const PACE: Record<string, number> = {
   'cause-and-effect': 1.1, time: 1, 'openings-and-endings': 1.2, 'through-their-eyes': 1.1, narrators: 1.1, motifs: 1,
   light: 1.3, colour: 1, 'off-screen': 1.4, 'moving-camera': 1, 'long-takes': 1.2,
   continuity: 1, crosscutting: 1.1, 'jump-cuts': 1, 'sound-off-screen': 1,
+  genre: 1.2, thrillers: 1.1, westerns: 1.2, horror: 1.4, musicals: 1.2, documentary: 1.2, 'experimental-film': 1.2, animation: 1,
 };
 
 /** One of them, on a sheet 390 wide. The clock stands at 20 with animations off, and there each shows its 14th second. */
