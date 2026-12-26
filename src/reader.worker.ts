@@ -10,7 +10,12 @@ const waiting = new Map<number, (pixels: Pixels | null) => void>();
 let count = 0;
 
 self.addEventListener('message', ({ data }: MessageEvent<Asked>) => {
-  if ('copy' in data) { waiting.get(data.copy)?.(data.pixels); waiting.delete(data.copy); return; }
+  if ('copy' in data) {
+    const take = waiting.get(data.copy);
+    waiting.delete(data.copy);
+    if (typeof take === 'function') take(data.pixels);
+    return;
+  }
   const { task } = data;
   const get = (poster: string, size: 'small' | 'large') => new Promise<Pixels>((done, fail) => {
     const copy = ++count;

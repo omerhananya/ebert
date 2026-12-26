@@ -38,6 +38,7 @@ test('pack request: refuses anything of the wrong shape', () => {
 
 test('sources: page text keeps words and drops scripts', () => {
   assert.equal(toText('<title>A</title><script>x()</script><p>It&#8217;s  <em>one</em> line &amp; more</p>'), 'A\nIt’s one line & more');
+  assert.equal(toText('<p>a &lt; b</p><scr<script>x</script>ipt>y'), 'a < b\nxipt>y'); // nothing that is taken out leaves a tag behind
 });
 
 test('sources: every claim must rest on a passage in the text it cites', () => {
