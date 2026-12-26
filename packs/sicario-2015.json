@@ -1,0 +1,745 @@
+{
+  "film": {
+    "title": "Sicario",
+    "year": 2015,
+    "director": "Denis Villeneuve",
+    "runtime": 121,
+    "letterboxd": "https://letterboxd.com/film/sicario-2015/",
+    "tmdbId": 273481
+  },
+  "sources": [
+    {
+      "id": "villeneuve-laist",
+      "person": "Denis Villeneuve",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "The Frame, LAist",
+      "year": 2015,
+      "url": "https://laist.com/shows/the-frame/filmmaker-denis-villeneuve-from-the-suspense-of-sicario-to-the-pressure-of-blade-runner",
+      "access": "first-hand"
+    },
+    {
+      "id": "moviemaker-1",
+      "person": "Denis Villeneuve, Benicio Del Toro, and Emily Blunt",
+      "role": "filmmaker",
+      "job": "Director and lead actors",
+      "outlet": "MovieMaker",
+      "year": 2015,
+      "url": "https://www.moviemaker.com/kings-of-the-underworld-sicario-denis-villeneuve-benicio-del-toro-emily-blunt/",
+      "access": "first-hand"
+    },
+    {
+      "id": "moviemaker-2",
+      "person": "Denis Villeneuve",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "MovieMaker, second page",
+      "year": 2015,
+      "url": "https://www.moviemaker.com/kings-of-the-underworld-sicario-denis-villeneuve-benicio-del-toro-emily-blunt/2/",
+      "access": "first-hand"
+    },
+    {
+      "id": "cast-rs",
+      "person": "Benicio Del Toro, Emily Blunt, and Denis Villeneuve",
+      "role": "filmmaker",
+      "job": "Lead actors and director",
+      "outlet": "Rolling Stone",
+      "year": 2015,
+      "url": "https://au.rollingstone.com/movies/movie-reviews/mexican-cartels-and-wet-willies-the-story-behind-sicario-817",
+      "access": "first-hand"
+    },
+    {
+      "id": "blunt-npr",
+      "person": "Emily Blunt",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "NPR, All Things Considered",
+      "year": 2015,
+      "url": "https://www.npr.org/transcripts/441458991",
+      "access": "first-hand"
+    },
+    {
+      "id": "blunt-movies",
+      "person": "Emily Blunt",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Movies.ie",
+      "year": 2015,
+      "url": "https://movies.ie/emily-blunt-interview-for-sicario",
+      "access": "first-hand"
+    },
+    {
+      "id": "sheridan",
+      "person": "Taylor Sheridan",
+      "role": "filmmaker",
+      "job": "Screenwriter",
+      "outlet": "Awards Daily",
+      "year": 2015,
+      "url": "https://awardsdaily.com/2015/11/interview-screenwriter-taylor-sheridan-talks-sicario",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-hazlitt",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Hazlitt",
+      "year": 2015,
+      "url": "https://hazlitt.net/node/10611811",
+      "access": "first-hand"
+    },
+    {
+      "id": "deakins-dog",
+      "person": "Roger Deakins",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Den of Geek",
+      "year": 2015,
+      "url": "https://www.denofgeek.com/?p=86763",
+      "access": "first-hand"
+    },
+    {
+      "id": "walker-mp",
+      "person": "Joe Walker",
+      "role": "filmmaker",
+      "job": "Editor",
+      "outlet": "The Credits",
+      "year": 2015,
+      "url": "https://www.motionpictures.org/2015/10/editor-joe-walker-on-cutting-the-brilliant-sicario/",
+      "access": "first-hand"
+    },
+    {
+      "id": "walker-yahoo",
+      "person": "Joe Walker",
+      "role": "filmmaker",
+      "job": "Editor",
+      "outlet": "Deadline, on Yahoo",
+      "year": 2015,
+      "url": "https://www.yahoo.com/movies/s/oscar-winning-sicario-editor-joe-005958955.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "vermette",
+      "person": "Patrice Vermette",
+      "role": "filmmaker",
+      "job": "Production designer",
+      "outlet": "Pushing Pixels",
+      "year": 2016,
+      "url": "https://www.pushing-pixels.org/?p=12668",
+      "access": "first-hand"
+    },
+    {
+      "id": "johannsson-moviemom",
+      "person": "Jóhann Jóhannsson",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Movie Mom",
+      "year": 2015,
+      "url": "https://moviemom.com/interview-johann-johannsson-composer-of-sicario/",
+      "access": "first-hand"
+    },
+    {
+      "id": "murray",
+      "person": "Alan Robert Murray",
+      "role": "filmmaker",
+      "job": "Sound editor",
+      "outlet": "Below the Line",
+      "year": 2016,
+      "url": "https://www.btlnews.com/awards/contender-portfolios/contender-sound-editor-alan-robert-murray-sicario/",
+      "access": "first-hand"
+    },
+    {
+      "id": "kniaz",
+      "person": "Lidia Kniaź",
+      "role": "scholar",
+      "outlet": "Crossroads. A Journal of English Studies",
+      "year": 2019,
+      "url": "https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/8798/1/Crossroads_25_2019_L_Kniaz_Sound_design_as_narrative_device.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "dangelo",
+      "person": "Mike D’Angelo",
+      "role": "critic",
+      "outlet": "Las Vegas Weekly",
+      "year": 2015,
+      "url": "https://lasvegasweekly.com/ae/film/2015/sep/30/film-review-sicario-tension-soaked-slice-war",
+      "access": "first-hand"
+    },
+    {
+      "id": "teodoro",
+      "person": "José Teodoro",
+      "role": "critic",
+      "outlet": "Film Comment",
+      "year": 2015,
+      "url": "https://filmcomment.com/article/sicario-denis-villeneuve",
+      "access": "first-hand"
+    },
+    {
+      "id": "nayman",
+      "person": "Adam Nayman",
+      "role": "critic",
+      "outlet": "Reverse Shot",
+      "year": 2015,
+      "url": "https://reverseshot.org/reviews/entry/2098/sicario",
+      "access": "first-hand"
+    },
+    {
+      "id": "grierson",
+      "person": "Tim Grierson",
+      "role": "critic",
+      "outlet": "Paste",
+      "year": 2015,
+      "url": "https://www.pastemagazine.com/movies/sicario-2015-cannes-review",
+      "access": "first-hand"
+    },
+    {
+      "id": "kaye",
+      "person": "Don Kaye",
+      "role": "critic",
+      "outlet": "Den of Geek",
+      "year": 2015,
+      "url": "https://www.denofgeek.com/?p=87404",
+      "access": "first-hand"
+    },
+    {
+      "id": "andrews",
+      "person": "Mallory Andrews",
+      "role": "critic",
+      "outlet": "cléo",
+      "year": 2016,
+      "url": "https://cleojournal.com/2016/04/18/sicario-blunt-force-trauma/",
+      "access": "first-hand"
+    },
+    {
+      "id": "baumgarten",
+      "person": "Marjorie Baumgarten",
+      "role": "critic",
+      "outlet": "The Austin Chronicle",
+      "year": 2015,
+      "url": "https://www.austinchronicle.com/events/film/2015-10-02/sicario/",
+      "access": "first-hand"
+    },
+    {
+      "id": "camia",
+      "person": "Giovanni Marchini Camia",
+      "role": "critic",
+      "outlet": "The Film Stage",
+      "year": 2015,
+      "url": "https://thefilmstage.com/reviews/cannes-review-sicario/",
+      "access": "first-hand"
+    },
+    {
+      "id": "weinkam",
+      "person": "Matt Weinkam",
+      "role": "critic",
+      "job": "Essayist",
+      "outlet": "Electric Literature",
+      "year": 2016,
+      "url": "https://electricliterature.com/tension-of-the-frame-how-point-of-view-can-heighten-drama-in-fiction-and-film/",
+      "access": "first-hand"
+    },
+    {
+      "id": "allen",
+      "person": "Richard Allen",
+      "role": "critic",
+      "job": "Music critic",
+      "outlet": "A Closer Listen",
+      "year": 2015,
+      "url": "https://acloserlisten.com/2015/09/18/johann-johannsson-sicario-ost/",
+      "access": "first-hand"
+    },
+    {
+      "id": "clemmensen",
+      "person": "Christian Clemmensen",
+      "role": "critic",
+      "job": "Film music critic",
+      "outlet": "Filmtracks",
+      "year": 2016,
+      "url": "https://www.filmtracks.com/titles/sicario.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "line": {
+    "text": "Let the silences say more.",
+    "person": "Benicio Del Toro",
+    "source": "cast-rs"
+  },
+  "pillars": {
+    "story": {
+      "title": "An agent who is kept in the dark.",
+      "notes": [
+        {
+          "text": "Kate Macer, an FBI agent, joins a special task force on the border. Sheridan, the screenwriter, keeps the audience in the dark by keeping her in the dark. To Villeneuve, the director, the film is like holding a flashlight in a dark room.",
+          "spoiler": "none",
+          "sources": ["kaye", "sheridan", "villeneuve-laist"]
+        },
+        {
+          "text": "Sheridan was fascinated by “a largely ignored calamity” so close to the border. He spent a lot of time reading, and a fair amount in Arizona. Blunt says she was fairly naive about the war on drugs before this film.",
+          "quote": { "text": "a largely ignored calamity", "source": "sheridan" },
+          "spoiler": "none",
+          "sources": ["sheridan", "blunt-npr"]
+        },
+        {
+          "text": "Does the end justify the means? Sheridan names it as one of the themes he wanted to explore. Walker, the editor, was taken with the question of how far to the dark side one can go for good reason.",
+          "spoiler": "none",
+          "sources": ["sheridan", "walker-mp"]
+        }
+      ],
+      "after": {
+        "text": "The screenplay was built to destroy Kate emotionally, says Sheridan. One critic finds the late shift to Alejandro inexplicable, almost as if the film had nowhere else to go with her. Another calls pushing her aside a more potent feminist statement than letting her kick ass.",
+        "spoiler": "full",
+        "sources": ["sheridan", "kaye", "dangelo"]
+      }
+    },
+    "acting": {
+      "title": "Del Toro asked for fewer lines.",
+      "notes": [
+        {
+          "text": "Del Toro got rid of a huge chunk of his dialogue. Nobody opens up like that, he says, to somebody they have just met: “Let the silences say more.” One critic finds that the performances often convey more by what is not said.",
+          "quote": { "text": "Let the silences say more.", "source": "cast-rs" },
+          "spoiler": "none",
+          "sources": ["cast-rs", "baumgarten"]
+        },
+        {
+          "text": "Blunt wanted to show different layers in Kate: “Nobody is just tough, and nobody is just vulnerable”. One critic sees both toughness and fragility in her. Another finds little urgency in the role or the performance.",
+          "quote": { "text": "Nobody is just tough, and nobody is just vulnerable", "source": "blunt-npr" },
+          "spoiler": "none",
+          "sources": ["blunt-npr", "kaye", "nayman"]
+        },
+        {
+          "text": "Kate is a character who doesn’t get to do much but complain and argue, says Sheridan, and Blunt had to give that soul. Blunt spoke with women in the FBI, and learned that many of them are quite shy and lonely.",
+          "spoiler": "light",
+          "sources": ["sheridan", "moviemaker-1"]
+        }
+      ],
+      "after": {
+        "text": "Blunt’s final scene with Del Toro changed from what was on the page. As they talked it over, she suddenly thought she was going to cry. When there is great tension in a performance, says Walker, holding it invites the audience in.",
+        "spoiler": "full",
+        "sources": ["blunt-movies", "walker-mp"]
+      }
+    },
+    "staging": {
+      "title": "A border built in a parking lot.",
+      "notes": [
+        {
+          "text": "There was no way to shoot at a real border, says Vermette, the production designer. His crossing was about 800 feet long, with about 250 cars on it. Deakins, the cinematographer, says it stood on a parking lot in Albuquerque.",
+          "spoiler": "none",
+          "sources": ["vermette", "deakins-dog"]
+        },
+        {
+          "text": "Villeneuve wanted to emphasize the brutality of the sun. Deakins had imagined a blander look, but it was a very active monsoon season, with amazing cloud formations. The landscape, he says, was almost a character.",
+          "spoiler": "none",
+          "sources": ["moviemaker-1", "deakins-dog"]
+        },
+        {
+          "text": "Villeneuve scouted in Juárez, but found it far too dangerous to bring a crew there. The driving shots were made in Mexico City. To one critic Juárez is mainly an exotic, dystopian backdrop here, and to another a catch-all foreign bogeyman.",
+          "spoiler": "light",
+          "sources": ["moviemaker-1", "deakins-dog", "camia", "andrews"]
+        }
+      ],
+      "after": {
+        "text": "The inside of the Arizona house was built as a set. With the explosions and the bodies in the walls, says Vermette, a real location would have been very painful. One critic finds the gap between unassuming surfaces and concealed horrors startling.",
+        "spoiler": "full",
+        "sources": ["vermette", "nayman"]
+      }
+    },
+    "camera": {
+      "title": "Tension from holding a shot.",
+      "notes": [
+        {
+          "text": "Walker is best known, he says, for holding shots longer and wringing some tension out of that. Deakins says of one shot that it builds tension just by being held, where a filmmaker would normally try to do it with a lot of cuts.",
+          "spoiler": "none",
+          "sources": ["walker-yahoo", "deakins-hazlitt"]
+        },
+        {
+          "text": "The film opens on a quiet housing development. One critic takes from it not to trust the frame, because you don’t know what is lurking just beyond its borders. Another sees a view so wide that it points toward some larger social reality.",
+          "spoiler": "none",
+          "sources": ["weinkam", "nayman"]
+        },
+        {
+          "text": "One night sequence was shot with a night vision system and a thermal imaging camera. How do you show it, asks Deakins, when the people there can’t see anything? Walker says they tried to avoid the Hollywood convention of seeing everything too clearly.",
+          "spoiler": "none",
+          "sources": ["deakins-hazlitt", "walker-mp"]
+        }
+      ],
+      "after": {
+        "text": "As the men vanish into the dark, the shot holds on with nobody in it, and one critic finds it piercingly eloquent. Kate confronts Matt in a single long shot. Villeneuve says it makes Blunt look more vulnerable, so much smaller in the landscape.",
+        "spoiler": "full",
+        "sources": ["deakins-hazlitt", "nayman", "moviemaker-2"]
+      }
+    },
+    "sound": {
+      "title": "Music to feel before you hear it.",
+      "notes": [
+        {
+          "text": "Villeneuve wanted music that the audience would feel before they hear it. He also used a phrase that Jóhannsson, the composer, liked a lot: “subtle war music”. A scholar compares the sound to a heavy heartbeat.",
+          "quote": { "text": "subtle war music", "source": "johannsson-moviemom" },
+          "spoiler": "none",
+          "sources": ["villeneuve-laist", "johannsson-moviemom", "kniaz"]
+        },
+        {
+          "text": "“The less sound I can use, the better”, says Villeneuve. Murray, the sound editor, describes a very quiet start, then low bass that makes you feel something isn’t right. It suddenly stops, to give you a second to recover, before the crescendo hits.",
+          "quote": { "text": "The less sound I can use, the better", "source": "moviemaker-1" },
+          "spoiler": "none",
+          "sources": ["moviemaker-1", "murray"]
+        },
+        {
+          "text": "Strings that lurk and attack, drums that pound and pounce: one critic admires how well the score works on its own. Another finds it surprisingly ordinary, with little purpose on an album.",
+          "spoiler": "none",
+          "sources": ["allen", "clemmensen"]
+        }
+      ],
+      "after": {
+        "text": "When Alejandro starts to take over, says Murray, they built more undertones into his scenes. At the family dinner Jóhannsson used the lowest notes of a pipe organ, recorded in a cathedral in Copenhagen, for something very minimal and very subtle.",
+        "spoiler": "full",
+        "sources": ["murray", "johannsson-moviemom"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Morality",
+      "words": ["moral", "compass"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Kate learns that her compass will not move, says Sheridan. One critic sees a slow descent into the moral ooze of an unwinnable war.",
+          "spoiler": "full",
+          "sources": ["sheridan", "dangelo"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Kate is the closest thing to a moral center, Blunt agrees. Alejandro’s moral underpinnings seem so ambiguous, says one critic.",
+          "spoiler": "light",
+          "sources": ["blunt-npr", "kaye"]
+        },
+        {
+          "pillar": "camera",
+          "text": "The uneasy frame could be read with a story about crossing legal and moral lines. Frames, lines and borders all cause conflict, says one critic.",
+          "spoiler": "light",
+          "sources": ["weinkam"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Jóhannsson and Villeneuve talked about music for the moral ambiguity that the characters are facing.",
+          "spoiler": "none",
+          "sources": ["johannsson-moviemom"]
+        }
+      ]
+    },
+    {
+      "name": "Darkness",
+      "words": ["dark"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Sheridan keeps us in the dark by keeping Kate there. Villeneuve speaks of holding a flashlight in a dark room.",
+          "spoiler": "none",
+          "sources": ["sheridan", "villeneuve-laist"]
+        },
+        {
+          "pillar": "staging",
+          "text": "The tunnels were built on a stage, with lengths of black fabric. One critic sees a descent into literal and figurative darkness.",
+          "spoiler": "light",
+          "sources": ["vermette", "nayman"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Deakins links one long-held shot to the idea of the darkness. With night vision, says one critic, Kate is in the dark quite literally.",
+          "spoiler": "light",
+          "sources": ["deakins-hazlitt", "andrews"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Villeneuve’s example was Jaws, a barbaric, powerful, dark sound. A scholar hears a dark ambient drone, unpleasant to the human ear.",
+          "spoiler": "none",
+          "sources": ["villeneuve-laist", "kniaz"]
+        }
+      ]
+    },
+    {
+      "name": "Fear",
+      "words": ["fear", "dread", "anxious"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Fear was alive in the screenplay from the start, says Villeneuve. One critic places his films near horror, which preys on fear and paranoia.",
+          "spoiler": "none",
+          "sources": ["villeneuve-laist", "teodoro"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Villeneuve felt an enormous sense of fear in Juárez. The ride through it on screen evokes impending dread, says one critic.",
+          "spoiler": "light",
+          "sources": ["moviemaker-1", "baumgarten"]
+        },
+        {
+          "pillar": "camera",
+          "text": "The opening may make you anxious about the frame, and worried about what lurks just out of sight.",
+          "spoiler": "none",
+          "sources": ["weinkam"]
+        },
+        {
+          "pillar": "sound",
+          "text": "The music had to uphold the tension and the sense of dread, says Jóhannsson. One critic hears perpetual menace.",
+          "spoiler": "none",
+          "sources": ["johannsson-moviemom", "baumgarten"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The very first shot, over the houses",
+      "notice": "How your impression changes when someone enters from the corner of the frame, without a single cut.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["weinkam"]
+    },
+    {
+      "trigger": "Dust floating in a shaft of light",
+      "notice": "The merest shadow going past. The dust is real, and it returns later.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["deakins-hazlitt"]
+    },
+    {
+      "trigger": "Whenever the music throbs",
+      "notice": "How low the drums are, and whether you feel the music before you hear it.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["johannsson-moviemom", "villeneuve-laist"]
+    },
+    {
+      "trigger": "Whenever Del Toro is on screen",
+      "notice": "The weight in the way he carries himself, his long gazes, and his pauses.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["teodoro"]
+    },
+    {
+      "trigger": "Whenever you see the sky",
+      "notice": "How bald it is early on, and how intense the skies gradually become.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["deakins-hazlitt"]
+    },
+    {
+      "trigger": "Whenever things get quiet",
+      "notice": "Whether you expect something nasty. The film sets that up at the outset.",
+      "pillar": "sound",
+      "spoiler": "light",
+      "sources": ["walker-mp"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does it have something to say about the drug war?",
+      "views": [
+        {
+          "text": "It says less about the Mexican drug war than about the American propensity to abuse power.",
+          "quote": { "text": "a necessary tonic", "source": "dangelo" },
+          "spoiler": "full",
+          "sources": ["dangelo"]
+        },
+        {
+          "text": "Every moment of it condemns the war on drugs, and its moral strength lies in resisting false resolutions.",
+          "quote": { "text": "a status quo of controlled chaos", "source": "teodoro" },
+          "spoiler": "full",
+          "sources": ["teodoro"]
+        },
+        {
+          "text": "It doesn’t tell us much that we don’t already know, but it tells it with abundant skill.",
+          "quote": { "text": "Sicario wants to salute our ability to read a newspaper.", "source": "grierson" },
+          "spoiler": "full",
+          "sources": ["grierson"]
+        },
+        {
+          "text": "Its ambivalence is fashionable, and takes no real intellectual or moral exertion.",
+          "quote": { "text": "This grimly beautiful movie is really very ugly.", "source": "nayman" },
+          "spoiler": "full",
+          "sources": ["nayman"]
+        }
+      ]
+    },
+    {
+      "question": "Is Kate too passive?",
+      "views": [
+        {
+          "text": "She is incredibly passive, and needs to feel as stunted and as stunned as we are at what she sees.",
+          "spoiler": "full",
+          "sources": ["sheridan"]
+        },
+        {
+          "text": "We need her more engaged and active, which she never really becomes, so the choices she may have to make don’t feel earned.",
+          "quote": { "text": "a mostly passive figure", "source": "kaye" },
+          "spoiler": "full",
+          "sources": ["kaye"]
+        },
+        {
+          "text": "Her story can be read as an authentic picture of a woman’s experience in a male-dominated career.",
+          "quote": { "text": "it’s really a weakness of an institution", "source": "andrews" },
+          "spoiler": "full",
+          "sources": ["andrews"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Del Toro’s lines went to Josh Brolin. Every morning, says Villeneuve, he would knock on Brolin’s trailer door and hear Brolin ask what Benicio did not want to say today.",
+      "spoiler": "none",
+      "sources": ["cast-rs"]
+    },
+    {
+      "text": "Walker cut the helicopter flight to Juárez with nothing on the track but one long helicopter sound effect. Jóhannsson sent back what Walker calls a lurching, imperial march, with a crashing, distorted drum track.",
+      "spoiler": "none",
+      "sources": ["walker-yahoo"]
+    },
+    {
+      "text": "Blunt learned to move like a SWAT team in about three days, and compares it to learning a dance routine. Most of the others doing it were real FBI agents, who gave her pointers on not shooting your partner.",
+      "spoiler": "none",
+      "sources": ["moviemaker-1"]
+    },
+    {
+      "text": "At the first meeting Sheridan took about the script, a producer kept him waiting for 25 minutes, then suggested making Kate a man. Sheridan swore at the producer, who wished him a nice day.",
+      "spoiler": "none",
+      "sources": ["sheridan"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.4,
+      "url": "https://moviemansguide.com/main/?p=11212"
+    },
+    "sound": [
+      { "word": "buzz", "sources": ["johannsson-moviemom", "allen", "kniaz"] },
+      { "word": "quiet", "sources": ["moviemaker-1", "kniaz"] }
+    ]
+  },
+  "reading": [
+    {
+      "title": "If the Camera Moves it’s Got To Be for a Reason: An Interview with Roger Deakins",
+      "author": "Calum Marsh",
+      "outlet": "Hazlitt",
+      "year": 2015,
+      "kind": "interview",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://hazlitt.net/node/10611811",
+      "covers": "The cinematographer on held shots, storm clouds, dust and night vision.",
+      "sources": ["deakins-hazlitt"]
+    },
+    {
+      "title": "Kings of the Underworld",
+      "author": "Jim Hemphill",
+      "outlet": "MovieMaker",
+      "year": 2015,
+      "kind": "interview",
+      "minutes": 12,
+      "spoiler": "full",
+      "url": "https://www.moviemaker.com/kings-of-the-underworld-sicario-denis-villeneuve-benicio-del-toro-emily-blunt/",
+      "covers": "Villeneuve, Del Toro and Blunt on research, Juárez and silence, over two pages.",
+      "sources": ["moviemaker-1"]
+    },
+    {
+      "title": "The brilliant Sicario is a tension-soaked slice of an unwinnable war",
+      "author": "Mike D’Angelo",
+      "outlet": "Las Vegas Weekly",
+      "year": 2015,
+      "kind": "review",
+      "minutes": 2,
+      "spoiler": "full",
+      "url": "https://lasvegasweekly.com/ae/film/2015/sep/30/film-review-sicario-tension-soaked-slice-war",
+      "covers": "A short, admiring review, mostly about what happens to Kate.",
+      "sources": ["dangelo"]
+    },
+    {
+      "title": "Postcards from the Edge",
+      "author": "Adam Nayman",
+      "outlet": "Reverse Shot",
+      "year": 2015,
+      "kind": "review",
+      "minutes": 9,
+      "spoiler": "full",
+      "url": "https://reverseshot.org/reviews/entry/2098/sicario",
+      "covers": "A review that praises the craft and objects to what it is used for.",
+      "sources": ["nayman"]
+    },
+    {
+      "title": "Sound design as narrative device in contemporary film: Subliminal soundscape of war and terror in Sicario (2015)",
+      "author": "Lidia Kniaź",
+      "outlet": "Crossroads. A Journal of English Studies",
+      "year": 2019,
+      "kind": "essay",
+      "minutes": 25,
+      "spoiler": "full",
+      "url": "https://repozytorium.uwb.edu.pl/jspui/bitstream/11320/8798/1/Crossroads_25_2019_L_Kniaz_Sound_design_as_narrative_device.pdf",
+      "covers": "A close study of the sound in the opening, the drive to Juárez and the tunnel.",
+      "sources": ["kniaz"]
+    }
+  ],
+  "drewOn": [
+    {
+      "title": "Seven Samurai",
+      "year": 1954,
+      "sources": ["villeneuve-laist"]
+    },
+    {
+      "title": "Jaws",
+      "year": 1975,
+      "sources": ["villeneuve-laist"]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Long shot",
+      "definition": "A framing that shows things small. Someone standing would be nearly as tall as the screen.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "American Cinematographer, October 2015, and the ASC interviews with Deakins and Villeneuve; the AFC interview with Deakins",
+      "why": "Their sites refused or failed to answer, so they could not be read. Worth reading by hand."
+    },
+    {
+      "what": "The study of borders in Sicario in Senses of Cinema; the essay on Juárez in Project MUSE; Bright Lights",
+      "why": "Senses of Cinema and Bright Lights refused, and Project MUSE delivered no article text. Worth reading by hand, since the pack has only one scholar."
+    },
+    {
+      "what": "Reviews in The Guardian, Slate, Variety, RogerEbert.com and Slant",
+      "why": "The links refused or were not found."
+    },
+    {
+      "what": "Average shot length and minutes of music",
+      "why": "No source that could be read states them."
+    },
+    {
+      "what": "The sound words build and clash",
+      "why": "Only one person uses them about the music itself. Murray’s crescendo describes whole scenes."
+    },
+    {
+      "what": "A woman’s scream hidden under the jet engines, told by Walker in a video",
+      "why": "Found only as quoted by SlashFilm, and the pack already has four anecdotes."
+    },
+    {
+      "what": "Zero Dark Thirty, Traffic, No Country for Old Men and Apocalypse Now",
+      "why": "Comparisons made by critics, not influences named by the makers."
+    },
+    {
+      "what": "Reviews in Complex, Indy Week, Spectrum Culture and The Dudek Abides, interviews in Grantland, TheWrap and Yahoo Movies, and a second piece in The Credits, read in full",
+      "why": "What they say is already covered."
+    }
+  ]
+}
