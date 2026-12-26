@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { another, placeOf, QUESTIONS, questionsFor } from '../src/ask.ts';
+import { placeOf, QUESTIONS, questionsFor } from '../src/ask.ts';
 import * as lib from '../src/library.ts';
 import { PILLARS } from '../src/pack.ts';
 
 test('questions: every pillar and the whole film have some, each with its page', () => {
-  for (const about of [...PILLARS.map((p) => [p]), []]) assert.ok(questionsFor('heat-1995', about, []).length >= 3, about.join());
+  for (const about of [...PILLARS.map((p) => [p]), []]) assert.ok(questionsFor('heat-1995', about, []).length >= 12, about.join());
   for (const q of QUESTIONS) { assert.match(q.text, /\?$/); assert.match(placeOf(q), /^Film Art, page \d+$/); }
 });
 
@@ -22,10 +22,8 @@ test('questions: a note about two pillars is asked about either of them, and not
   assert.equal(both.length, questionsFor('heat-1995', ['camera'], []).length + questionsFor('heat-1995', ['sound'], []).length);
 });
 
-test('questions: another goes through all of them and round again', () => {
-  const all = questionsFor('heat-1995', ['sound'], []), seen = [all[0]];
-  while (seen.length <= all.length) seen.push(another(all, seen.at(-1)!));
-  assert.deepEqual(seen, [...all, all[0]]);
+test('questions: none is there twice', () => {
+  assert.equal(new Set(QUESTIONS.map((q) => q.text)).size, QUESTIONS.length);
 });
 
 test('questions: an answer keeps its question, in the Notebook', () => {
