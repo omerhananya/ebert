@@ -11,6 +11,4 @@ export function questionsFor(film: string, pillars: Pillar[], answered: string[]
   const place = (q: Question) => seed(`${film}/${q.id}`), done = (q: Question) => Number(answered.includes(q.text));
   return QUESTIONS.filter((q) => (q.pillar ? pillars.includes(q.pillar) : !pillars.length)).sort((a, b) => done(a) - done(b) || place(a) - place(b) || a.id.localeCompare(b.id));
 }
-/** The one after this, and after the last the first again. */
-export const another = (all: Question[], now: Question) => all[(all.findIndex((q) => q.id === now.id) + 1) % all.length];
 export const placeOf = ({ source: { title, page } }: Question) => [title.split(':')[0], page && `page ${page}`].filter(Boolean).join(', ');

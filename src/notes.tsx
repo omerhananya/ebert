@@ -3,12 +3,13 @@ import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
 import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
-import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
+import { QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { Score } from './score.tsx';
+import { BLANK, Sheets, type Asked } from './sheets.tsx';
 import { Sort } from './sort.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
@@ -88,16 +89,15 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
   );
 }
 
-/** Writing, on paper. `asking` is what can be done about the question it is named after, and `under` is what else can be done here. Impressions are written under the film's score. */
-export function Paper({ film, name, asking, idea, text, write, empty = !text.trim(), onSave, about, under, scored }: { scored?: boolean; film: Film; name: string; about?: ComponentChildren; asking?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
+/** Writing, on paper. `sheets` is paper with a question on it, instead of the plain sheet, and `under` is what else can be done here. Impressions are written under the film's score. */
+export function Paper({ film, name, sheets, idea, text, write, empty = !text.trim(), onSave, about, under, scored }: { scored?: boolean; film: Film; name: string; about?: ComponentChildren; sheets?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
   return (
     <main class="writing" tabIndex={-1} style={tint(useLook(film))}>
       <Top back={film.title} film={film} />
-      <h1 class={asking ? 'question' : undefined} aria-live={asking ? 'polite' : undefined}>{name}</h1>
-      {asking}
+      <h1>{name}</h1>
       {idea && <p class="body soft">{idea}</p>}
       {scored && <Score film={film} />}
-      <div class="sheet-of"><textarea class="words" aria-label={name} placeholder="Write here" value={text} onInput={(e) => write(e.currentTarget.value)} /></div>
+      {sheets ?? <div class="sheet-of"><textarea class="words" aria-label={name} placeholder="Write here" value={text} onInput={(e) => write(e.currentTarget.value)} /></div>}
       {about}
       <button class="btn primary label" disabled={empty} onClick={onSave}>Save</button>
       {under && <div class="row">{under}</div>}
@@ -119,21 +119,20 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
     if (asks) unsaved[key + ASKED] ??= now!.id; else if (value) unsaved[key + ASKED] = ''; else delete unsaved[key + ASKED];
   }), { text, write, save } = draftOf;
   const chosen = library.unsaved[key + ABOUT]?.split(/\s+/) ?? (note ? pillarsOf(note) : [page.slice(6)]), pillars = PILLARS.filter((p) => chosen.includes(p));
-  // A question stands over a new note once the film has been seen, and over the note that answered it.
+  // A question stands on the paper of a new note once the film has been seen, and of the note that answered it.
   const asked = (of: Pillar[]) => questionsFor(film.id, of, library.notes.flatMap((n) => (n.filmId === film.id && n.question ? [n.question] : []))), all = asked(pillars);
   const kept = library.unsaved[key + ASKED] ?? (!note && text.trim() ? '' : undefined), asks = !review && !from && (note ? !!note.question : isWatched(library, film) && all.length > 0);
   const now = asks && !note ? QUESTIONS.find((q) => q.id === kept) ?? all[0] : undefined, question = asks && kept !== '' ? note?.question ?? now!.text : undefined;
   const ask = (id: string) => { void draft((unsaved) => { unsaved[key + ASKED] = id; }); };
+  // The sheets go round: every question about it, and a blank one after the last.
+  const last = useRef(''), sheets: Asked[] = [...all.map((q) => ({ id: q.id, text: q.text, from: q })), BLANK], at = sheets.findIndex((sheet) => sheet.id === (question === undefined ? '' : now?.id));
+  if (now && question) last.current = now.id;
+  const sheet: Asked = question === undefined ? BLANK : { id: now?.id ?? 'own', text: question, from: now ?? QUESTIONS.find((q) => q.text === question) }, beside = (by: number) => sheets[(at + by + sheets.length) % sheets.length];
   const back = () => go(cameFrom().startsWith(`film/${film.id}/`) ? cameFrom() : filmPath(film, piece ? 'reading' : 'notes')), words = from ? bare(text) : text.trim();
   const keep = async (change: (notes: Note[]) => void) => { if (await save(change)) back(); };
   return (
-    <Paper film={film} name={from ? 'A line to keep' : review ? 'Impressions' : question ?? (moment ? `At ${clockOf(note!.at!)}` : 'Your note')} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : undefined} text={text} write={write} scored={review} empty={!words && (!review || !!note || ratingOf(library, film) === null)}
-      asking={asks && (
-        <div class="asking caption">
-          <span class="soft">{question && now && placeOf(now)}</span>
-          {question === undefined ? <button onClick={() => ask(note ? 'own' : all[0].id)}>A question</button> : <><button onClick={() => ask('')}>Skip</button>{now && <button onClick={() => ask(another(all, now).id)}>Another</button>}</>}
-        </div>
-      )}
+    <Paper film={film} name={from ? 'A line to keep' : review ? 'Impressions' : moment ? `At ${clockOf(note!.at!)}` : 'Your note'} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : undefined} text={text} write={write} scored={review} empty={!words && (!review || !!note || ratingOf(library, film) === null)}
+      sheets={asks ? <Sheets now={sheet} before={beside(-1)} after={beside(1)} turn={note || text.trim() ? undefined : (to) => ask(to.id)} corner={() => ask(question !== undefined ? '' : note ? 'own' : all.find((q) => q.id === last.current)?.id ?? all[0].id)} text={text} write={write} /> : undefined}
       onSave={() => !words ? back() : keep((notes) => {
         const old = note && notes.find((n) => n.id === note.id);
         if (old) { old.text = words; old.updatedAt = new Date().toISOString(); delete old.pillar; if (pillars.length) old.pillars = pillars; else delete old.pillars; if (question) old.question = question; else delete old.question; } else addNote(notes, film.id, words, { review, from, pillars, question });

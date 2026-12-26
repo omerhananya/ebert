@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { webkit, type Browser, type BrowserContext, type Page } from 'playwright';
 import { preview, type PreviewServer } from 'vite';
+import { QUESTIONS } from '../src/ask.ts';
 import { API } from '../src/api.ts';
 import type { Film, Library } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
@@ -384,6 +385,57 @@ test('a film that has been seen is scored on its page, and the score is there on
   assert.equal(await page.getByText('Say what you thought').count(), 0);
   await tap(); await is('0');
   assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a question lies on the paper: a swipe turns to the next sheet, the cross gives a blank one, and words keep theirs', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}/write-sound`);
+  const asked = page.locator('.top-sheet .paper-question'), words = page.locator('.top-sheet textarea'), is = () => asked.innerText();
+  await asked.waitFor();
+  const first = await is(), blank = page.getByRole('button', { name: 'Write without a question' });
+  // This browser's mouse misses a phone's page, so the finger's events are sent to the paper itself.
+  const swipe = (from: number, to: number) => page.evaluate(([from, to]) => {
+    const paper = document.querySelector<HTMLElement>('.top-sheet textarea')!, { left, top, width, height } = paper.getBoundingClientRect();
+    Element.prototype.setPointerCapture = () => {};
+    const send = (kind: string, at: number) => paper.dispatchEvent(new PointerEvent(kind, { bubbles: true, isPrimary: true, pointerId: 1, pointerType: 'touch', clientX: left + width * at, clientY: top + height / 2 }));
+    send('pointerdown', from);
+    for (let i = 1; i <= 6; i++) send('pointermove', from + ((to - from) * i) / 6);
+    send('pointerup', to);
+  }, [from, to]);
+  await swipe(0.8, 0.2);
+  await page.waitForFunction((was) => { const now = document.querySelector<HTMLElement>('.top-sheet .paper-question'); return now && now.innerText !== was; }, first);
+  await page.waitForFunction(() => !document.querySelector<HTMLElement>('.top-sheet')!.style.transform);
+  await swipe(0.2, 0.8);
+  await page.waitForFunction((was) => document.querySelector<HTMLElement>('.top-sheet .paper-question')?.innerText === was, first);
+  await blank.tap(); await asked.waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Ask me a question' }).tap(); await asked.waitFor();
+  assert.equal(await is(), first, 'the same question comes back');
+  await page.getByRole('button', { name: 'Next question' }).tap();
+  await page.waitForFunction((was) => { const now = document.querySelector<HTMLElement>('.top-sheet .paper-question'); return now && now.innerText !== was; }, first);
+  const answered = await is();
+  await words.fill('The oil under the ground.');
+  await page.getByRole('button', { name: 'Next question' }).waitFor({ state: 'detached' });
+  await swipe(0.8, 0.2);
+  assert.equal(await is(), answered);
+  assert.equal(await words.inputValue(), 'The oil under the ground.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.locator('.writing').waitFor({ state: 'detached' });
+  await visit(page, `film/${FILM}/notes`);
+  await page.getByText(answered).first().waitFor();
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('every question fits on its paper, on a narrow phone too, with room to write', async () => {
+  const { page, phone: own } = await phone({ width: 320, height: 568 });
+  await visit(page, `film/${FILM}/write`);
+  await page.locator('.paper-question').first().waitFor();
+  const tight = await page.evaluate((all) => {
+    const asks = document.querySelector<HTMLElement>('.top-sheet .paper-question')!, words = document.querySelector<HTMLElement>('.top-sheet textarea')!;
+    return all.filter((text) => { asks.textContent = text; return words.clientHeight < 90 || asks.scrollWidth > asks.clientWidth; });
+  }, QUESTIONS.map((q) => q.text));
+  assert.deepEqual(tight, []);
   await own.close();
 });
 
