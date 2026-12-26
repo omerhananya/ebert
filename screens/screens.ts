@@ -134,6 +134,26 @@ test('asking for a pack answers in its own line, and nothing moves', async () =>
   await own.close();
 });
 
+test('sorting sits before the search, fits on a narrow phone, and says what is chosen', async () => {
+  const { page, phone: own } = await phone({ width: 320, height: 568 });
+  await visit(page, 'films');
+  const sort = page.getByRole('button', { name: 'Sort by: One leads to the next' }), find = page.getByRole('button', { name: 'Find a film, an actor, or a director' });
+  await sort.waitFor();
+  const [watched, a, b] = await Promise.all([page.getByRole('button', { name: 'Watched', exact: true }), sort, find].map(async (one) => (await one.boundingBox())!));
+  assert.ok(watched.x + watched.width <= a.x && a.x + a.width <= b.x && b.x + b.width <= 320, 'the row does not fit');
+  assert.ok(Math.abs(a.y + a.height / 2 - b.y - b.height / 2) <= 1, 'the icons are not on one line');
+  assert.ok(await page.evaluate(() => [...document.querySelectorAll('.two > button')].slice(0, 2).every((b) => { const line = document.createRange(); line.selectNodeContents(b); return line.getClientRects().length === 1; })), 'a list is not on one line');
+  await sort.tap();
+  assert.equal(await page.getByRole('menuitemradio', { checked: true }).textContent(), 'One leads to the next');
+  await page.waitForTimeout(350); // it unfolds
+  const menu = (await page.getByRole('menu').boundingBox())!, bar = (await page.locator('.tabs').boundingBox())!;
+  assert.ok(menu.x >= 0 && menu.x + menu.width <= 320 && menu.y + menu.height <= bar.y, 'the menu does not fit');
+  await page.getByRole('menuitemradio').nth(1).tap();
+  await page.getByRole('menu').waitFor({ state: 'detached' });
+  assert.equal(await sort.count(), 0); // it is named after another order now
+  await own.close();
+});
+
 test('the bar in the Guide has a full bead for the open chapter, and names only under a finger', async () => {
   const { page, phone: own } = await phone();
   await visit(page, 'guide/crosscutting');
