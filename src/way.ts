@@ -18,7 +18,7 @@ export function above(to: string): string[] {
   if (page === 'guide' && part) { const film = `film/${to.split('/').slice(2).join('/')}`; return [...above(film), film]; }
   // A chapter lies under its part.
   const over = page === 'guide' && partOf(id);
-  return page === 'settings' && id ? ['settings'] : over ? ['guide', `guide/${over.id}`] : page === 'guide' && id ? ['guide'] : [];
+  return page === 'settings' && id || page === 'tour' ? ['settings'] : over ? ['guide', `guide/${over.id}`] : page === 'guide' && id ? ['guide'] : [];
 }
 const level = (to: string) => above(to).length;
 

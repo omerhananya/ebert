@@ -1,0 +1,1 @@
+A page of the tour: a picture right across, a large name, and one line. The bar below it is the ribbon of beads. `Skip` lies on the picture on a small dark ground of its own. The last page has `Begin` in its place.

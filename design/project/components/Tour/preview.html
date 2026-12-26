@@ -1,0 +1,10 @@
+<!-- @dsCard group="Pages" height=720 width=800 subtitle="The first page of the tour, and Tonight before a film is known" -->
+<link rel="stylesheet" href="../app.css">
+<style>.two{position:absolute;top:0;left:0;display:flex;gap:20px}.two .tour{margin:0;padding:0;--page:390px;width:390px;height:720px}.two h1{font-size:122px}</style>
+<div class="two"><main class="manual tour"><canvas></canvas><div class="titles"><h1><span>Ebert</span></h1><p class="idea">For watching films closely.</p></div><a class="skip label" href="#">Skip</a></main>
+<main class="manual tour"><canvas></canvas><div class="titles"><h1><span style="font-size:.93em">Tonight</span></h1><p class="idea">The film for this evening.</p></div><a class="skip label" href="#">Skip</a></main></div>
+<script>
+const [a, b] = document.querySelectorAll('canvas'), C = Ebert.PLAIN.colours;
+Ebert.play(a, (g, w, h, t) => { g.scale(w / 390, w / 390); Ebert.drawTitles(g, t, C, 450); });
+Ebert.play(b, (g, w, h, t) => { g.scale(w / 390, w / 390); Ebert.drawMoon(g, t, C[0], 450); });
+</script>

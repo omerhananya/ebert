@@ -35,6 +35,9 @@ test('a page over a missing film still leads to it', () => {
   assert.equal(up(['', 'film/heat/watch']), 'film/heat');
   assert.deepEqual(above('film/heat/pair-1'), ['films', 'film/heat', 'film/heat/lineage']);
   assert.deepEqual(above('settings/pictures'), ['settings']);
+  assert.deepEqual(walk('', 'tour/ebert', 'tour/films', 'tour/guide'), ['', 'tour/guide']);
+  assert.equal(up(['', 'tour/guide']), '');
+  assert.equal(up(['settings', 'tour/guide']), 'settings');
   assert.deepEqual(above('film/heat/write-camera'), ['films', 'film/heat', 'film/heat/camera']);
   assert.equal(up(['settings', 'settings/pictures']), 'settings');
 });

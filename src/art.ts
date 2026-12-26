@@ -559,6 +559,28 @@ function leaf(a: number): number[][] {
   for (let i = 0; i <= steps; i++) { points.push([x, y]); const lean = a * 1.42 * (0.3 + (0.95 * i) / steps); x += sin(lean) * long; y -= cos(lean) * long; }
   return points;
 }
+/** The first page of the tour: the ribbons of the app with nothing yet on them. `room` is how far down they may go. */
+export function drawTitles(g: Pen, t: number, colours: string[], room: number) {
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  ([[0.3, 40, 26, 0.1, 0], [0.5, 30, 15, -0.1, 2], [0.88, 26, 20, -0.13, 1]] as const).forEach(([down, deep, wide, lean, lag], i) => {
+    const points: number[][] = [];
+    for (let x = -10; x <= 400; x += 5) points.push([x, room * down + sin(x * 0.014 + t * 0.6 + lag) * deep + x * lean]);
+    stroke(g, points, wide + 8, GROUND); stroke(g, points, wide, colours[i]);
+  });
+  wear(g, 390, room, 128);
+}
+
+/** The evening before a film is known: a moon that tilts a little. */
+export function drawMoon(g: Pen, t: number, colour: string, room: number) {
+  const R = min(105, room * 0.3), points: number[][] = [], lean = -0.5 + sin(t * 0.5) * 0.09;
+  for (let i = 0; i <= 60; i++) { const a = Math.PI / 2 + (i / 60) * Math.PI; points.push([cos(a) * R, sin(a) * R]); }
+  for (let i = 60; i >= 0; i--) { const a = Math.PI / 2 + (i / 60) * Math.PI; points.push([cos(a) * R * 0.45, sin(a) * R]); }
+  g.save(); g.translate(195 + R * 0.35, room * 0.5); g.rotate(lean);
+  g.beginPath(); for (const [x, y] of points) g.lineTo(x, y); g.closePath(); g.fillStyle = colour; g.fill();
+  g.restore();
+  wear(g, 390, room, 128);
+}
+
 /** Settings: three ribbons right across, each with a bead that rests somewhere along it and now and then moves on. It is as wide as the pictures of the Guide. */
 export function drawSliders(g: Pen, t: number, colours: string[]) {
   const soft = (v: number) => { const p = max(0, min(1, v)); return p * p * (3 - 2 * p); };

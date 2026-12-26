@@ -7,15 +7,16 @@ import { grain, wearMask } from './art.ts';
 import { FilmPage } from './film.tsx';
 import { ChapterRail, GuidePage } from './guide.tsx';
 import { Library } from './home.tsx';
+import { TOUR, TourPage, TourRail } from './tour.tsx';
 import { SettingsPage } from './settings.tsx';
 import { Rail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
-import { changeOver, refresh, start, useStore } from './store.ts';
+import { changeOver, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
 import { Tonight } from './tonight.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
-import { above, AGAIN, keepWay, route } from './way.ts';
+import { above, AGAIN, go as goTo, keepWay, route } from './way.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
@@ -50,6 +51,10 @@ function App() {
     return () => { leave(); rest(); removeEventListener('scroll', scroll); };
   }, []);
 
+  // The first visit begins with the tour, unless a link led to some other page.
+  const begins = ready && state.first && !path;
+  useEffect(() => { if (!ready) return; state.first = false; if (begins) goTo(TOUR); }, [ready]);
+
   const [page, id, mode] = path.split('/').map(decodeURIComponent);
   const film = page === 'film' ? library.films.find((f) => f.id === id) : undefined;
   const pack = film && packs.get(film.id);
@@ -65,22 +70,24 @@ function App() {
   }, [path, ready]);
 
   if (!ready) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
+  if (begins) return null;
   if (film && pack && mode === 'watch') return <Watch film={film} pack={pack} />;
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
   if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} pack={pack} page={mode} />;
-  const tab = page === 'notebook' || page === 'settings' || page === 'guide' ? page : page ? 'films' : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
+  const tour = page === 'tour', tab = page === 'notebook' || page === 'settings' || page === 'guide' ? page : page ? 'films' : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   const from = path.split('/').slice(2).join('/'), chapter = page === 'guide' && !!chapterAt(`guide/${id}`);
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>
       {problem && <p class="body" role="alert">{problem}</p>}
-      {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
+      {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
     <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}
       {chapter && <ChapterRail chapter={id} tail={library.films.some((f) => f.id === decodeURIComponent(from.split('/')[0])) ? `/${from}` : ''} />}
-      {!rail && !chapter && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
+      {tour && <TourRail page={id ?? ''} />}
+      {!tour && !rail && !chapter && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
         onClick={() => { if (to === path) { dispatchEvent(new Event(AGAIN)); scrollTo({ top: 0 }); } }}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>)}
     </nav>
     </>
