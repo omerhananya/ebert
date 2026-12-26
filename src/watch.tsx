@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawMarks, drawPrimer, legible, PRIMER } from './art.ts';
 import { begin, canBeOver, clockOf, finish, keepMoment, momentsOf, type Film } from './library.ts';
 import { addNote, Paper, useDraft } from './notes.tsx';
-import { leadsOn, whereNext } from './next.ts';
+import { knownFrom, leadsOn, whereNext } from './next.ts';
 import { pillarName, primerOf, type Pack, type Pillar } from './pack.ts';
 import { Backdrop, By, filmPath, Poster, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
@@ -17,9 +17,13 @@ import { go } from './way.ts';
 export const EVENING = /^(before|watch|finished|moments|stayed|noticed|next)$/;
 const ABOVE = 154, LOWEST = 0.57; // px of poster and ribbons left over the words, and how far down the page the words begin at most
 
-/** What the pack says of each pillar that spoils nothing, one at a time. */
-export const Primer = ({ film, pack }: { film: Film; pack: Pack }) => <Swiped film={film} pack={pack} name="Before you watch" on={['The film has started', 'watch']}
-  parts={primerOf(pack).map(({ pillar, note }) => ({ pillar, head: pillarName(pillar), text: note.text, sources: note.sources }))} />;
+/** What the pack says of each pillar that spoils nothing, one at a time. Without that, whom the reader knows from films they have seen. */
+export function Primer({ film, pack }: { film: Film; pack?: Pack }) {
+  const { library, meta } = useStore(), told = pack ? primerOf(pack) : [];
+  return <Swiped film={film} pack={pack} name="Before you watch" on={['The film has started', 'watch']}
+    parts={told.length ? told.map(({ pillar, note }) => ({ pillar, head: pillarName(pillar), text: note.text, sources: note.sources }))
+      : knownFrom(library, film, meta).map(({ pillar, text, film: from }) => ({ pillar, head: pillarName(pillar), text, sources: [], from }))} />;
+}
 
 /** Its twin, for after the film and after the reader's own moments: what other people noticed, and where. */
 export function Noticed({ film, pack }: { film: Film; pack: Pack }) {
@@ -34,10 +38,11 @@ function useAfter(film: Film): [name: string, to: string] {
   return leadsOn(whereNext(library, film, meta, packs)) ? ['Where next', filmPath(film, 'next')] : ['Go to the film', filmPath(film)];
 }
 
-interface Part { pillar: Pillar; head: string; text: string; sources: string[]; long?: boolean }
+interface Part { pillar: Pillar; head: string; text: string; sources: string[]; long?: boolean; /** The film that the words are about. */ from?: Film }
 /** Pages side by side, under the poster. The ribbons bend from one pillar into the next under the finger. */
-function Swiped({ film, pack, name, parts, on }: { film: Film; pack: Pack; name: string; parts: Part[]; on: [name: string, page: string] }) {
+function Swiped({ film, pack, name, parts, on }: { film: Film; pack?: Pack; name: string; parts: Part[]; on: [name: string, page: string] }) {
   const scene = useScene(film, pack), box = useRef<HTMLElement>(null), row = useRef<HTMLDivElement>(null), pillars = parts.map((p) => p.pillar);
+  const [, turned] = useState(0); // with the animations off, the drawing changes with the page
   // Every page of words begins at one height: where the longest of them still ends on the screen.
   useLayoutEffect(() => {
     const fit = () => {
@@ -61,9 +66,9 @@ function Swiped({ film, pack, name, parts, on }: { film: Film; pack: Pack; name:
         g.scale(scale, scale);
         drawPrimer(g, w / scale, t, scene, pillars, moving() ? at : Math.round(at));
       }} />
-      <div class="pages" ref={row} tabIndex={0} role="region" aria-label={`${name}. Swipe for the next page.`}>
+      <div class="pages" ref={row} onScroll={(e) => { if (!moving()) turned(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth)); }} tabIndex={0} role="region" aria-label={`${name}. Swipe for the next page.`}>
         {parts.map((part) => (
-          <section key={part.head}><div><h2 class={part.long ? 'long' : undefined}>{part.head}</h2><p class="reading"><Told pack={pack} text={part.text} /></p><By pack={pack} item={part} /></div></section>
+          <section key={part.head}><div><h2 class={part.long ? 'long' : undefined}>{part.head}</h2>{part.from ? <div class="known"><Poster film={part.from} /><p>{part.text}</p></div> : pack && <><p class="reading"><Told pack={pack} text={part.text} /></p><By pack={pack} item={part} /></>}</div></section>
         ))}
       </div>
       <a class="btn primary label" href={filmPath(film, on[1] || undefined)}>{on[0]}</a>

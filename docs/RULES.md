@@ -60,8 +60,10 @@ Up to three films from the watchlist, picked in this order:
 
 Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `screens/screens.ts`.
 
-- **Start watching:** on Tonight, for the film chosen for it. A film with a pack opens on the primer, any other on the ring. While a film is running, the same button is called Back to the film.
+- **Start watching:** on Tonight, for the film chosen for it. A film opens on its primer if there is anything in it, and otherwise on the ring. While a film is running, the same button is called Back to the film.
 - **The primer:** one page for each pillar, in their order. Each has the shortest of the pack's notes on that pillar that spoil nothing, with who said it and where. A pillar without such a note is left out. Nothing asks what to watch for.
+- **The primer without a pack:** whom the reader knows from other films they have seen, at most one person for each pillar, with that film's poster. For Story it is a writer, or else a director. For the others it is someone billed for the acting, the production designer, the cinematographer, and the composer. The other film is the one seen last, if possible one that no earlier page has named. They must have done the same work there, by TMDB. A pillar without anyone is left out, and with nobody at all there is no primer.
+- **A new pack:** nothing announces it. The film simply has its pages and its line from then on.
 - **Its picture:** three ribbons in the film's colours bend from one pillar's own form into the next, as far as the finger has gone. The land under Staging is read from the poster, and the frames under Camera have the film's shape. Under Sound the ribbons hold still for longer when people call the film quiet, or when less than a quarter of it has music.
 - **While it runs:** one ring, the same for every film. Nothing from a pack or from anyone else is shown.
 - **When a film begins:** when the ring is first opened. Opened again within six hours, it goes on. After that it begins again.

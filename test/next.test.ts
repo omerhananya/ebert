@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as lib from '../src/library.ts';
 import { chaptersOn, CHAPTERS } from '../src/lessons.ts';
-import { alsoAbout, between, evenings, ledTo, whereNext } from '../src/next.ts';
+import { alsoAbout, between, evenings, knownFrom, ledTo, whereNext } from '../src/next.ts';
 import { type Pack } from '../src/pack.ts';
 import type { Meta } from '../src/tmdb.ts';
 
@@ -110,4 +110,24 @@ test('the end of a theme: other films with the same word, those most people rais
   few.themes[0].links = few.themes[0].links.slice(0, 1);
   assert.deepEqual(alsoAbout('Truth', dog.id, library, packs).map((a) => [a.film.title, a.page]), [['B', 'theme-1'], ['C', 'theme-1'], ['D', 'theme-1']]);
   assert.deepEqual(alsoAbout('Honesty', dog.id, library, packs), []);
+});
+
+test('before a film without a pack: one person for each pillar, only from films that were seen, and another film for each while there is one', () => {
+  const { library, film: seen, others: [tenet, oppenheimer, batman] } = evening(['Tenet', 2020, 577922], ['Oppenheimer', 2023, 872585], ['The Batman', 2022, 414906]);
+  const crew = (...made: [string, string][]) => made.map(([job, name]) => ({ job, name })), of = (made: [string, string][], cast: string[] = [], billed: string[] = []) => ({ crew: crew(...made), cast, billed }) as unknown as Meta;
+  const known = {
+    [tenet.id]: of([['Writer', 'Christopher Nolan'], ['Director', 'Christopher Nolan'], ['Director of Photography', 'Hoyte van Hoytema'], ['Original Music Composer', 'Ludwig Göransson']], ['John David Washington', 'Robert Pattinson']),
+    [oppenheimer.id]: of([['Writer', 'Christopher Nolan'], ['Director of Photography', 'Hoyte van Hoytema']]),
+    [batman.id]: of([], ['Zoë Kravitz'], ['Robert Pattinson']),
+    [seen.id]: of([['Director', 'Christopher Nolan']]),
+  };
+  const said = () => knownFrom(library, tenet, known).map((k) => [k.pillar, k.text]);
+  assert.deepEqual(said(), [['story', 'Directed by Christopher Nolan, who also directed No Country for Old Men.']]); // the others have not been seen
+  oppenheimer.markedWatched = '2026-12-27'; batman.markedWatched = '2026-12-01';
+  assert.deepEqual(said(), [
+    ['story', 'Written by Christopher Nolan, who also wrote Oppenheimer.'],
+    ['acting', 'Starring Robert Pattinson, who was also in The Batman.'],
+    ['camera', 'Shot by Hoyte van Hoytema, who also shot Oppenheimer.'],
+  ]);
+  assert.deepEqual(knownFrom(library, tenet, {}), []);
 });

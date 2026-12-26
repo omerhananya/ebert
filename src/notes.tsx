@@ -6,7 +6,7 @@ import { bare, clockOf, isWatched, lastTime, markdownOf, momentsOf, plain, retur
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
-import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
+import { Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
@@ -290,7 +290,7 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
       <div class="shade" ref={shade} />
       <div class="turns">
         {(['evening', 'film', 'pillar'] as const).map((way) => <button key={way} aria-pressed={now.way === way} onClick={() => { turn({ way }); scrollTo(0, 0); }}>By {way}</button>)}
-        <button class="find" aria-label="Find in your notes" onClick={() => turn({ query: '' })}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg></button>
+        <button class="find" aria-label="Find in your notes" onClick={() => turn({ query: '' })}><Glass /></button>
       </div>
       {now.way === 'evening' ? <ByEvening /> : now.way === 'film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
       <div class="save"><button class="btn label" onClick={save}>Save it all as text</button><p class="caption soft" role="status">{said}</p></div>

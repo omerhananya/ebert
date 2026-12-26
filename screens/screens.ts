@@ -19,6 +19,15 @@ before(async () => {
 });
 after(async () => { await browser?.close(); await server?.close(); });
 
+/** What is saved on the phone under a name. `waitForFunction` cannot ask for it: it takes a promise for a yes. */
+const kept = (page: Page, name: string) => page.evaluate((name) => new Promise<any>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const got = asked.result.transaction('kv').objectStore('kv').get(name); got.onsuccess = () => { asked.result.close(); done(got.result); }; }; }), name);
+
+/** Asks again until there is an answer, for 8 seconds at most. */
+async function until<T>(what: string, ask: () => T | Promise<T>): Promise<NonNullable<T>> {
+  for (const end = Date.now() + 8000; Date.now() < end; await new Promise((done) => setTimeout(done, 20))) { const answer = await ask(); if (answer) return answer; }
+  throw new Error(`Waited too long until ${what}.`);
+}
+
 /** A phone of its own, with the films of someone who has used the app for a while. `online` false leaves the Worker out of reach. */
 async function phone({ width = 393, height = 852, online = true, largeText = false } = {}): Promise<{ page: Page; phone: BrowserContext; errors: string[] }> {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
@@ -33,7 +42,7 @@ async function phone({ width = 393, height = 852, online = true, largeText = fal
   });
   if (largeText) await context.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '28px'; }));
   await page.goto(home);
-  await page.waitForFunction(() => new Promise((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const got = asked.result.transaction('kv').objectStore('kv').getAllKeys(); got.onsuccess = () => { asked.result.close(); done(['packFiles', 'library'].every((key) => got.result.includes(key))); }; }; }));
+  await until('the packs are saved', async () => await kept(page, 'packFiles') && await kept(page, 'library'));
   const film = (id: string, title: string, year: number, seen: boolean): Film => ({ id, title, year, filmLink: null, tmdbId: null, shortLink: `https://boxd.it/${id}`, seen, markedWatched: seen ? '2026-12-20' : null, rating: null });
   const mine: Library = {
     films: [film(FILM, 'There Will Be Blood', 2007, true), film('heat-1995', 'Heat', 1995, false), film('ran-1985', 'Ran', 1985, false)], viewings: [],
@@ -44,11 +53,13 @@ async function phone({ width = 393, height = 852, online = true, largeText = fal
 }
 /** Opens a page of the app from nothing, as a link would. */
 async function visit(page: Page, to: string) {
+  await page.goto('about:blank'); // not a reload, which can come while the app is still laying its way back
   await page.goto(`${home}#/${to}`);
-  await page.reload();
   await page.locator('main').waitFor();
   await page.evaluate(() => document.fonts.ready);
 }
+/** Goes to another page of the app while it is open. */
+const move = (page: Page, to: string) => page.evaluate((hash) => { location.hash = hash; }, `#/${to}`);
 const at = (page: Page) => page.evaluate(() => location.hash.replace(/^#\/?/, ''));
 
 const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes', 'before', 'watch', 'finished', 'moments', 'noticed'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
@@ -77,6 +88,70 @@ test('the credits of one pillar never run into the next', async () => {
     assert.ok(gaps.every((gap) => gap >= 0), `${JSON.stringify(how)}: ${gaps.map(Math.round)}`);
     await own.close();
   }
+});
+
+test('a film without a pack opens on whom its reader already knows, or else on the ring', async () => {
+  const { page, phone: own } = await phone();
+  await page.route(`${API}/films**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: /Heat/.test(route.request().url()) ? { ...META, tmdbId: 949, cast: [], crew: [{ name: 'Robert Elswit', job: 'Director of Photography' }] } : /Blood|7345/.test(route.request().url()) ? META : null } }));
+  await visit(page, `film/${FILM}`);
+  await page.locator('.part .who').getByText('Kevin').waitFor();
+  await move(page, 'film/heat-1995');
+  await page.getByText('Robert Elswit').first().waitFor();
+  await page.getByRole('heading', { name: 'Heat' }).waitFor();
+  await move(page, 'film/heat-1995/before');
+  await page.getByText('Shot by Robert Elswit, who also shot There Will Be Blood.').waitFor();
+  assert.equal(await page.locator('.pages section').count(), 1);
+  await page.getByRole('link', { name: 'The film has started' }).tap();
+  await page.waitForFunction(() => location.hash === '#/film/heat-1995/watch');
+  await move(page, 'film/ran-1985/before'); // nobody is known from it
+  await page.getByRole('heading', { name: 'Ran' }).waitFor();
+  assert.equal(await page.locator('.primer').count(), 0);
+  await own.close();
+});
+
+test('asking for a pack answers in its own line, and nothing moves', async () => {
+  const { page, phone: own } = await phone();
+  await page.route(`${API}/films**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: { ...META, tmdbId: 949 } } }));
+  const answers = [() => ({ status: 503, json: { error: 'The queue is full. Try again tomorrow.' } }), () => ({ status: 200, json: { url: 'https://example.com/1' } })];
+  let asked = 0, free = () => {};
+  await page.route(`${API}/requests`, async (route) => { asked++; await new Promise<void>((done) => { free = done; }); await route.fulfill({ headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' }, ...answers.shift()!() }); });
+  await visit(page, 'film/heat-1995');
+  const ask = page.locator('.request'), state = (is: string) => page.locator(`.request[data-sent=${is}]`).waitFor();
+  const places = () => page.evaluate(() => JSON.stringify(['.request', '.request i', '.own-beads', '.sites'].map((name) => { const { top, left, width } = document.querySelector(name)!.getBoundingClientRect(); return [top, left, width]; })));
+  await ask.waitFor();
+  await page.getByRole('button', { name: 'Watchlist' }).waitFor();
+  const before = await places(), sent = (times: number) => until('it is sent', () => asked >= times);
+  await ask.tap(); await state('going');
+  assert.equal(await places(), before);
+  await sent(1); free(); await page.getByText('The queue is full. Try again tomorrow.').waitFor();
+  await state('no');
+  await ask.tap(); await state('going');
+  await ask.tap({ force: true }); // a second tap sends nothing
+  await sent(2); free(); await state('yes');
+  assert.equal(await places(), before);
+  assert.equal(await page.getByRole('button', { name: 'Pack requested' }).count(), 1);
+  assert.equal(asked, 2);
+  await own.close();
+});
+
+test('sorting sits before the search, fits on a narrow phone, and says what is chosen', async () => {
+  const { page, phone: own } = await phone({ width: 320, height: 568 });
+  await visit(page, 'films');
+  const sort = page.getByRole('button', { name: 'Sort by: One leads to the next' }), find = page.getByRole('button', { name: 'Find a film, an actor, or a director' });
+  await sort.waitFor();
+  const [watched, a, b] = await Promise.all([page.getByRole('button', { name: 'Watched', exact: true }), sort, find].map(async (one) => (await one.boundingBox())!));
+  assert.ok(watched.x + watched.width <= a.x && a.x + a.width <= b.x && b.x + b.width <= 320, 'the row does not fit');
+  assert.ok(Math.abs(a.y + a.height / 2 - b.y - b.height / 2) <= 1, 'the icons are not on one line');
+  assert.ok(await page.evaluate(() => [...document.querySelectorAll('.two > button')].slice(0, 2).every((b) => { const line = document.createRange(); line.selectNodeContents(b); return line.getClientRects().length === 1; })), 'a list is not on one line');
+  await sort.tap();
+  assert.equal(await page.getByRole('menuitemradio', { checked: true }).textContent(), 'One leads to the next');
+  await page.waitForTimeout(350); // it unfolds
+  const menu = (await page.getByRole('menu').boundingBox())!, bar = (await page.locator('.tabs').boundingBox())!;
+  assert.ok(menu.x >= 0 && menu.x + menu.width <= 320 && menu.y + menu.height <= bar.y, 'the menu does not fit');
+  await page.getByRole('menuitemradio').nth(1).tap();
+  await page.getByRole('menu').waitFor({ state: 'detached' });
+  assert.equal(await sort.count(), 0); // it is named after another order now
+  await own.close();
 });
 
 test('the bar in the Guide has a full bead for the open chapter, and names only under a finger', async () => {
@@ -110,9 +185,11 @@ test('the Letterboxd page fits the screen, and its line sends the name', async (
 
 test('an evening: the primer, two moments, and what they were', async () => {
   const { page, phone: own, errors } = await phone();
+  // Only this film has a pack here, whichever there are, so nothing is tied to it.
+  await page.route('**/packs/2/index.json', async (route) => { const all = await (await route.fetch()).json(); await route.fulfill({ json: all.filter(({ slug }: { slug: string }) => FILM.startsWith(slug)) }); });
   await visit(page, `film/${FILM}`);
   await page.getByRole('button', { name: 'Tonight', exact: true }).tap();
-  await visit(page, '');
+  await page.getByRole('link', { name: 'Tonight', exact: true }).tap();
   await page.getByRole('link', { name: 'Start watching' }).tap();
   await page.locator('.primer .reading').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
