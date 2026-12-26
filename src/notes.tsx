@@ -5,7 +5,7 @@ import { drawNotes, drawPillar, drawRun, drawStops, drawWords, FEET, GROUND, len
 import { bare, isWatched, lastTime, markdownOf, plain, returning, sortWatched, WATCHED_SORTS, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
-import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
+import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM } from './scene.ts';
@@ -297,14 +297,15 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
 }
 
 function ByFilm({ films, film, words, turn }: { films: Film[]; film: Film; words: Words[]; turn: Open['turn'] }) {
-  const look = useLook(film), row = useRef<HTMLDivElement>(null);
+  const look = useLook(film), row = useRef<HTMLDivElement>(null), head = useRef<HTMLElement>(null);
+  useTitleCard(head, useMissing(film));
   // A film further along the row than the screen is wide is in view when the Notebook opens.
   useLayoutEffect(() => { const here = row.current!.querySelector<HTMLElement>('[aria-pressed=true]')!; row.current!.scrollLeft = here.offsetLeft + here.offsetWidth / 2 - row.current!.clientWidth / 2; }, []);
   return (
     <div style={tint(look)}>
       <div class={look.fade ? 'opening pale' : 'opening'}>
         <Backdrop key={film.id} film={film} />
-        <header><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film, 'notes')}>{film.title}</a></h1></header>
+        <header ref={head}><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film, 'notes')}>{film.title}</a></h1></header>
       </div>
       <div class="row-of" ref={row}>{films.map((f) => <button key={f.id} aria-label={f.title} aria-pressed={f.id === film.id} onClick={() => turn({ film: f.id })}><Poster film={f} /></button>)}</div>
       {PILLARS.map((p) => { const mine = words.filter((w) => w.pillar === p); return mine.length > 0 && <section key={p}><Strip pillar={p} film={film} />{mine.map((w) => <Entry key={w.id} film={film} words={w} />)}</section>; })}

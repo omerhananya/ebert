@@ -74,6 +74,53 @@ export function useScene(film: Film, pack?: Pack): Scene {
 const small = new Set<string>();
 export const wasShown = (poster: string) => { small.add(poster); };
 
+/** Whether a large poster came, for each one that was tried. */
+const came = new Map<string, boolean>(), waiting = new Set<() => void>();
+const tell = (path: string, here: boolean) => { if (came.get(path) !== here) { came.set(path, here); for (const say of [...waiting]) say(); } };
+const PATIENCE = 4000; // ms a film's place stays dark before its name takes it
+
+/** Whether this film has no poster to show: there is none, it cannot be reached, or it is taking very long. */
+export function useMissing(film: Film): boolean {
+  const { meta, lost } = useStore(), known = meta[film.id], path = known?.poster;
+  const [late, setLate] = useState(false), [, redraw] = useState(0);
+  useEffect(() => {
+    const again = () => redraw((n) => n + 1), timer = setTimeout(() => setLate(true), PATIENCE);
+    waiting.add(again); addEventListener('online', again); addEventListener('offline', again);
+    return () => { clearTimeout(timer); waiting.delete(again); removeEventListener('online', again); removeEventListener('offline', again); };
+  }, [film.id]);
+  if (path) return came.get(path) === undefined ? late : !came.get(path);
+  return late || lost.has(film.id) || !navigator.onLine || (!!known && !isStale(known));
+}
+
+/** While there is no poster, the film's name takes its place, like a title card: as large as the room above it allows, and never smaller than usual. `box` holds the name. */
+export function useTitleCard(box: Ref<HTMLElement> & { current: HTMLElement | null }, missing: boolean) {
+  const was = useRef(missing);
+  useLayoutEffect(() => {
+    const name = box.current?.querySelector('h1'), frame = name?.closest('.tonight, .opening');
+    if (!name || !frame) return;
+    const fit = () => {
+      name.classList.remove('title-card'); name.style.fontSize = '';
+      const line = document.createRange(), wide = frame.clientWidth - 2 * (name.getBoundingClientRect().left - frame.getBoundingClientRect().left), usual = parseFloat(getComputedStyle(name).fontSize);
+      line.selectNodeContents(name);
+      const least = Math.min(usual, Math.floor((usual * wide) / line.getBoundingClientRect().width)); // one very long word is set smaller, so that it is never cut
+      let low = least, high = Math.min(200, frame.clientWidth * 0.46);
+      if (missing) name.classList.add('title-card');
+      const room = name.getBoundingClientRect().bottom - frame.getBoundingClientRect().top - parseFloat(getComputedStyle(name).scrollMarginTop);
+      const fits = (size: number) => { name.style.fontSize = `${size}px`; return name.offsetHeight <= room && line.getBoundingClientRect().width <= wide; };
+      if (!missing || high <= low || !fits(low)) { name.classList.remove('title-card'); name.style.fontSize = least < usual ? `${least}px` : ''; return; }
+      while (high - low > 1) { const size = (low + high) / 2; if (fits(size)) low = size; else high = size; }
+      name.style.fontSize = `${low}px`;
+    };
+    fit();
+    let here = true;
+    void document.fonts.ready.then(() => { if (here) fit(); });
+    addEventListener('resize', fit);
+    if (was.current !== missing && moving()) name.animate({ opacity: [0, 1] }, { duration: 420, easing: 'ease-out' });
+    was.current = missing;
+    return () => { here = false; removeEventListener('resize', fit); };
+  });
+}
+
 /** The fade over a large poster, drawn into a copy of the poster's lower part. It lies on the poster and goes wherever that goes. */
 function Sink({ path, fade, loads }: { path: string; fade: string | null; loads: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -116,14 +163,17 @@ export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 
   const { meta } = useStore();
   const box = useRef<HTMLDivElement>(null);
   const [loads, setLoads] = useState(0);
-  const loaded = (e: Event) => { if (fade === undefined) return; keepFace(e.currentTarget as HTMLImageElement); setLoads((n) => n + 1); };
-  const [came, setCame] = useState<string | null>(null); // the large copy that has arrived
+  const loaded = (e: Event) => { if (fade === undefined) return; const image = e.currentTarget as HTMLImageElement; keepFace(image); setLoads((n) => n + 1); if (path) tell(path, true); };
+  const [arrived, setArrived] = useState<string | null>(null); // the large copy that has arrived
   const [failed, setFailed] = useState(0); // the last size that would not load
   const known = meta[film.id];
   const path = known?.poster;
   // Offline, the small poster from the lists is often there when the large one is not.
   const use = failed ? (failed > 342 ? 342 : null) : size;
   const enough = !!known && !isStale(known);
+
+  // Once the phone is online again, what would not load is tried again.
+  useEffect(() => { if (!failed) return; const again = () => setFailed(0); addEventListener('online', again); return () => removeEventListener('online', again); }, [failed]);
 
   // Ask only about films he has actually scrolled to.
   useEffect(() => {
@@ -139,7 +189,7 @@ export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 
       {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" decoding="sync" onLoad={(e) => { loaded(e); small.add(path); onSeen?.(); }} />}
       {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} />}
       {path && use
-        ? <img src={posterUrl(path, use)} alt="" class={use === 780 ? (came === path || largeSeen.has(path) ? 'large-copy' : 'large-copy coming') : undefined} crossOrigin="anonymous" loading={use === 780 ? 'eager' : 'lazy'} onLoad={(e) => { loaded(e); if (use === 780) { largeSeen.add(path); setCame(path); } if (use === 342) small.add(path); onSeen?.(); }} onError={() => setFailed(use)} />
+        ? <img src={posterUrl(path, use)} alt="" class={use === 780 ? (arrived === path || largeSeen.has(path) ? 'large-copy' : 'large-copy coming') : undefined} crossOrigin="anonymous" loading={use === 780 ? 'eager' : 'lazy'} onLoad={(e) => { loaded(e); if (use === 780) { largeSeen.add(path); setArrived(path); } if (use === 342) small.add(path); onSeen?.(); }} onError={() => { setFailed(use); if (use === 342 && fade !== undefined && !came.get(path)) tell(path, false); }} />
         : <span class="voice" aria-hidden="true" style={{ '--longest': Math.max(...film.title.split(/\s+/).map((word) => word.length)) } as CSSProperties}>{film.title}</span>}
     </div>
   );

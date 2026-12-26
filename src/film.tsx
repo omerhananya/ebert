@@ -9,7 +9,7 @@ import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import watchMark from './assets/watch.svg?raw';
 import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
 import { drawnOn, Pair } from './pair.tsx';
 import { LastTime, NotesPage, Returning } from './notes.tsx';
@@ -61,7 +61,8 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   useEffect(() => { if (watched) opened.add(film.id); }, [watched]);
   const ribbons = pack ? ribbonsOf(pack, scene) : [], { box, beads } = useBeads();
   const foot = pack ? ribbons.map(({ colour, people }) => ({ colour, width: widthOf(people) })) : [scene.dim, ...scene.rest].map((colour) => ({ colour, width: 6.6 }));
-  const look = useLook(film);
+  const look = useLook(film), head = useRef<HTMLElement>(null);
+  useTitleCard(head, useMissing(film));
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
@@ -71,7 +72,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       <Leave film={film} />
       <div class="opening">
         <Backdrop film={film} />
-        <header>
+        <header ref={head}>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
           <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
           {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
