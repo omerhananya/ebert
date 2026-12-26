@@ -271,11 +271,11 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-Nothing at the moment.
+- **Questions** come only from *Film Art*, 12th edition, told in plain words with the page they are on (decided on 26 December 2026). Where they appear is still open: boards 194 to 196.
 
 When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 
-Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, and the word "company" for the people who make a film. For the Guide: a dictionary sorted by pillar, a dark stage with one idea on each screen, light paper pages, people cut from paper, a film's colours, choices, sliders, and sound.
+Turned down: a line on Tonight, one thread running down through pages, arches for everyone, photos in a film's colour, a page that turns, the word "company" for the people who make a film, a page for a critic or a scholar, and following a person. For the Guide: a dictionary sorted by pillar, a dark stage with one idea on each screen, light paper pages, people cut from paper, a film's colours, choices, sliders, and sound.
 
 ## Before a page is done
 
