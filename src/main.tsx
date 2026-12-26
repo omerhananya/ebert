@@ -19,7 +19,8 @@ import { Tonight } from './tonight.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
 import { above, AGAIN, go as goTo, keepWay, partsOf, route } from './way.ts';
-import { Finished, Stayed, Watch } from './watch.tsx';
+import { EVENING, Finished, Moments, Primer, Stayed, Watch } from './watch.tsx';
+import { primerOf } from './pack.ts';
 
 history.scrollRestoration = 'manual';
 document.documentElement.style.setProperty('--wear', wearMask());
@@ -72,12 +73,12 @@ function App() {
   const pack = film && packs.get(film.id);
   // Words that are no longer here are looked for in the film's notes, and a page the film does not have is the film's own.
   const gone = !!film && !!asked && (asked.startsWith('edit-') ? !library.notes.some((n) => n.id === asked.slice(5)) : asked.startsWith('line-') && !pack?.reading[Number(asked.slice(5))]);
-  const mode = gone ? 'notes' : asked && pack && !/^(watch|finished|stayed)$|^person-/.test(asked) && !WRITES.test(asked) && !trail(pack, isWatched(library, film), true, true).flat().some((stop) => stop.page === asked) ? undefined : asked;
+  const mode = gone ? 'notes' : asked === 'before' && !(pack && primerOf(pack).length) ? undefined : asked && pack && !EVENING.test(asked) && !/^person-/.test(asked) && !WRITES.test(asked) && !trail(pack, isWatched(library, film), true, true).flat().some((stop) => stop.page === asked) ? undefined : asked;
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
     // A tab, a part of the Guide seen from one of its chapters, a chapter seen from a film it names, or a film's page seen from one of its own pages or from the Guide, is found again where it was left.
-    const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !/\/(watch|finished|stayed)$/.test(last.current)) || page === 'guide' && !isTab && !mode && (last.current.startsWith('film/') || above(last.current).at(-1) === path);
+    const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !EVENING.test(partsOf(last.current)[2] ?? '')) || page === 'guide' && !isTab && !mode && (last.current.startsWith('film/') || above(last.current).at(-1) === path);
     last.current = path;
     scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
@@ -92,7 +93,7 @@ function App() {
   if (!ready) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
   if (begins) return null;
   const trouble = problem && <p class="trouble body" role="alert">{problem}</p>;
-  const alone = !film || !mode ? null : pack && mode === 'watch' ? <Watch film={film} pack={pack} /> : pack && mode === 'finished' ? <Finished film={film} /> : pack && mode === 'stayed' ? <Stayed film={film} /> : WRITES.test(mode) ? <Write key={mode} film={film} pack={pack} page={mode} /> : null;
+  const alone = !film || !mode ? null : pack && mode === 'before' ? <Primer film={film} pack={pack} /> : mode === 'watch' ? <Watch film={film} /> : mode === 'finished' ? <Finished film={film} /> : mode === 'moments' ? <Moments film={film} /> : mode === 'stayed' ? <Stayed film={film} /> : WRITES.test(mode) ? <Write key={mode} film={film} pack={pack} page={mode} /> : null;
   if (alone) return <>{alone}{trouble}</>;
   const tour = page === 'tour', tab = page === 'film' ? 'films' : TABS.some(([to]) => to === page) ? page : '', rail = film && mode && !/^person-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   const from = path.split('/').slice(2).join('/'), chapter = page === 'guide' && !!chapterAt(`guide/${id}`);
@@ -135,7 +136,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`);
   // A new version takes over just after opening. Never while he is watching or writing.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    const busy = /\/(watch|finished|stayed)$/.test(route()) || document.activeElement?.matches('input, textarea');
+    const busy = EVENING.test(partsOf(route())[2] ?? '') || document.activeElement?.matches('input, textarea');
     if (updating && !busy && Date.now() - opened < 10_000) location.reload();
   });
 }

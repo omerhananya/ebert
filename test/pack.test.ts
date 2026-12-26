@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkPack, checkQuestions } from '../scripts/check-pack.ts';
-import { sourcesFor, voices, withTerms } from '../src/pack.ts';
+import { PILLARS, primerOf, sourcesFor, voices, withTerms, type Pack } from '../src/pack.ts';
 
 const fixture = () => JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 const broken = (name: string, change: (pack: any) => void, expected: RegExp) =>
@@ -89,4 +89,12 @@ test('terms: found once in a paragraph, in any capitals, with a hyphen or a spac
   assert.deepEqual(read('Long take', 'Take', 'Long take'), [['Long take', 'Long take']]);
   assert.deepEqual(read('A mistake was undercut by a panther.', 'Take', 'Cut', 'Pan'), ['A mistake was undercut by a panther.']);
   assert.deepEqual(read('A (pan) and a cut', 'Cut', 'Pan', 'C++'), ['A (', ['pan', 'Pan'], ') and a ', ['cut', 'Cut']]);
+});
+
+test('the primer: every pack has something for each pillar that spoils nothing and names its sources', () => {
+  for (const file of readdirSync(new URL('../packs/', import.meta.url)).filter((f) => f.endsWith('.json'))) {
+    const pack: Pack = JSON.parse(readFileSync(new URL(`../packs/${file}`, import.meta.url), 'utf8')), parts = primerOf(pack);
+    assert.deepEqual(parts.map((p) => p.pillar), [...PILLARS], file);
+    assert.ok(parts.every(({ note }) => note.spoiler === 'none' && sourcesFor(pack, note).length), file);
+  }
 });

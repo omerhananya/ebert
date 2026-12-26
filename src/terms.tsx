@@ -17,28 +17,28 @@ export const Lead = ({ said, open }: { said: string; open: () => void }) => (
   </span>
 );
 
-/** Text from a pack, with a line under each term it explains. `dark` is for watch mode, where nothing is bright and nothing moves. */
-export function Told({ pack, text, dark }: { pack: Pack; text: string; dark?: boolean }) {
-  return <Marked text={text} terms={pack.terms.filter((t) => sourcesFor(pack, t).length)} by={(t) => <By pack={pack} item={t} />} onto={dark ? undefined : toGuide} dark={dark} />;
+/** Text from a pack, with a line under each term it explains. */
+export function Told({ pack, text }: { pack: Pack; text: string }) {
+  return <Marked text={text} terms={pack.terms.filter((t) => sourcesFor(pack, t).length)} by={(t) => <By pack={pack} item={t} />} onto={toGuide} />;
 }
 
 /** Text with a line under each of the terms in it. `by` says where the meaning of a term comes from, and `onto` where to read more. */
-export function Marked({ text, terms, by, onto, dark }: { text: string; terms: Term[]; by: (term: Term) => ComponentChildren; onto?: (term: Term) => string | undefined; dark?: boolean }) {
+export function Marked({ text, terms, by, onto }: { text: string; terms: Term[]; by: (term: Term) => ComponentChildren; onto?: (term: Term) => string | undefined }) {
   const [open, setOpen] = useState<Term | null>(null);
   const parts = withTerms(text, terms);
   return (
     <>
       {parts.map((part, i) => (typeof part === 'string' ? part : <Lead key={i} said={part.said} open={() => setOpen(part.term)} />))}
-      {open && <Card term={open} by={by(open)} onto={onto?.(open)} dark={dark} onClose={() => setOpen(null)} />}
+      {open && <Card term={open} by={by(open)} onto={onto?.(open)} onClose={() => setOpen(null)} />}
     </>
   );
 }
 
 const AWAY = 340; // ms. app.css has the same.
 /** It comes up from below. A tap anywhere, a flick down or Escape sends it away. */
-export function Card({ term, by, onto, dark, onClose }: { term: Term; by: ComponentChildren; onto?: string; dark?: boolean; onClose: () => void }) {
+export function Card({ term, by, onto, onClose }: { term: Term; by: ComponentChildren; onto?: string; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null), card = useRef<HTMLDivElement>(null), start = useRef<number | null>(null), leaving = useRef(0), pulled = useRef(false);
-  const still = dark || !moving();
+  const still = !moving();
   useLayoutEffect(() => {
     const dialog = box.current!;
     dialog.showModal();
@@ -54,7 +54,7 @@ export function Card({ term, by, onto, dark, onClose }: { term: Term; by: Compon
   };
   const pull = (y: number) => { const by = Math.max(0, y - start.current!); if (by > 6) pulled.current = true; return by; };
   return (
-    <dialog class={['term-card', dark && 'dark', still && 'still'].filter(Boolean).join(' ')} ref={box} aria-label={term.term} onWheel={(e) => { if (!(e.target as HTMLElement).closest('.paper')) e.preventDefault(); }} onCancel={(e) => { e.preventDefault(); leave(); }}
+    <dialog class={still ? 'term-card still' : 'term-card'} ref={box} aria-label={term.term} onWheel={(e) => { if (!(e.target as HTMLElement).closest('.paper')) e.preventDefault(); }} onCancel={(e) => { e.preventDefault(); leave(); }}
       onClick={(e) => { if (!pulled.current && !(e.target as HTMLElement).closest('a')) leave(); }}
       onPointerDown={(e) => { pulled.current = false; start.current = e.isPrimary && !still ? e.clientY : null; }}
       onPointerMove={(e) => { if (start.current !== null && !leaving.current && pull(e.clientY)) card.current!.style.cssText = `transform: translateY(${pull(e.clientY)}px); transition: none`; }}

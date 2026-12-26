@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { apart, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { apart, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -67,6 +67,7 @@ test('every picture draws with and without facts, at any moment, using real numb
   for (const facts of [pack.facts, {}]) for (const pillar of PILLARS) for (const t of [0, 0.5, 13, 4000]) {
     for (const near of [false, true]) drawPillar(pillar, pen as never, sceneOf({ ...pack, facts }, PLAIN, ['Drama']), t, near);
   }
+  for (const facts of [pack.facts, {}]) for (const pillars of [PILLARS, PILLARS.slice(2, 3), PILLARS.slice(0, 2)]) for (const at of [-0.3, 0, 0.5, 2.7, 4, 4.4]) for (const t of [0, 13, 4000]) drawPrimer(pen as never, 393, t, sceneOf({ ...pack, facts }, PLAIN, ['Drama']), [...pillars], at);
   const scene = sceneOf(pack, PLAIN, ['Drama']), piece = (minutes: number) => ({ minutes, colour: '#ff8040' });
   for (const t of [0, 13, 4000]) for (const near of [false, true]) {
     for (const voices of [0, 1, 2, 7]) drawDebate(pen as never, scene, voices, t, near);

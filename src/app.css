@@ -274,7 +274,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .term > span { position: relative; }
 .term > span::before { content: ""; position: absolute; inset: -10px -6px; }
 .term > span::after { content: ""; position: absolute; left: 0; right: 0; bottom: .01em; height: max(2.5px, .07em); background: var(--accent); }
-.voice-of .term > span::after, .watch .term > span::after { background: currentColor; }
+.voice-of .term > span::after { background: currentColor; }
 .term-card { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; /* nothing in it can be scrolled into view, so the card comes up from where it is */ background: none; color: var(--print); touch-action: none; cursor: pointer; }
 .term-card::backdrop { background: none; }
 .veil { position: absolute; inset: 0; outline: none; background: var(--ground); opacity: 0; transition: opacity .3s; }
@@ -290,9 +290,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .means { margin-top: 14px; font: 400 1.5rem/1.26 var(--font-voice); letter-spacing: -.015em; }
 .paper .by { margin-top: 22px; color: inherit; }
 /* In watch mode nothing is bright, so there it is no paper. */
-.dark .card::before, .dark .card::after { content: none; }
-.dark .paper { border: 1px solid var(--watch-red); background: var(--watch-ground); color: var(--watch-red); box-shadow: none; }
-.on.dark > .veil { background: var(--watch-ground); opacity: .85; }
 
 /* Stories */
 .stack-of { position: relative; display: grid; margin: 8px 14px 14px; touch-action: pan-y; cursor: pointer; }
@@ -525,15 +522,42 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .watch-mode { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: calc(env(safe-area-inset-top) + var(--space-2)) 0 calc(env(safe-area-inset-bottom) + var(--space-4)); background: var(--watch-ground); color: var(--watch-red); }
 .touched :focus-visible:not(input, textarea) { outline: none; }
 .watch :focus-visible { outline-color: var(--watch-red); }
-.watch .by { color: inherit; }
-.close { display: flex; align-items: center; align-self: flex-end; min-height: 48px; padding: 0 var(--space-4); }
-.cues { flex: 1; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; outline-offset: -4px; }
-.cues::-webkit-scrollbar { display: none; }
-.cue-text { flex: 0 0 100%; display: grid; align-content: safe center; gap: var(--space-4); overflow-y: auto; padding: var(--space-4) 28px; scroll-snap-align: start; scroll-snap-stop: always; }
-.watch .btn { align-self: flex-start; margin-left: 28px; color: inherit; text-decoration-color: currentColor; }
-.jot { --accent: var(--watch-red); width: auto; margin: 0 var(--space-4); }
-.watch .field { --accent: var(--watch-red); color: inherit; }
-.watch .field::placeholder { color: inherit; opacity: .8; }
+.corner { align-self: flex-end; min-height: 48px; padding: 0 var(--space-4); border: 0; background: none; color: inherit; cursor: pointer; }
+.ring-of { --ring: 160px; position: relative; flex: none; height: var(--ring); margin-top: clamp(24px, 40dvh - 190px, 180px); }
+.ring-of::before { content: ""; position: absolute; left: 0; right: calc(50% + var(--ring) / 2 - 4px); top: calc(50% - 4px); height: 8px; background: currentColor; -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
+.so-far { position: absolute; left: 0; right: calc(50% + var(--ring) / 2 + 27px); top: calc(50% - 17px); display: flex; flex-direction: row-reverse; gap: 8px; }
+.so-far i { flex: none; width: 22px; height: 22px; border: 6px solid var(--watch-ground); border-radius: 50%; background: currentColor content-box; box-sizing: content-box; }
+.so-far i::before { content: ""; display: block; height: 100%; border-radius: 50%; background: currentColor; }
+.hoop { position: absolute; left: calc(50% - var(--ring) / 2); top: 0; width: var(--ring); height: var(--ring); padding: 0; border: 0; border-radius: 50%; color: inherit; cursor: pointer; background: radial-gradient(circle, var(--dot, #0000) 10.5px, #0000 11px), radial-gradient(closest-side, #0000 calc(100% - 9.500px), currentColor calc(100% - 9px) calc(100% - .5px), #0000); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
+.hoop.full { --dot: currentColor; }
+.says { flex: 1; display: grid; align-content: start; gap: 26px; margin-top: clamp(20px, 6.500dvh, 56px); padding: 0 36px; text-align: center; }
+.says p { margin: 0; text-wrap: balance; }
+.says .typed { --accent: var(--watch-red); }
+.watch .field { color: inherit; font-size: 1.4375rem; font-family: var(--font-voice); }
+.watch .field::placeholder { color: inherit; opacity: .9; }
+
+/* Before the film: the ribbons under its poster, and the words that are swiped. `--words` is where those begin. */
+.primer { --top: env(safe-area-inset-top); position: fixed; inset: 0; max-width: 560px; margin: 0 auto; overflow: hidden; }
+.primer .opening { min-height: 0; height: calc(var(--words) - min(var(--above), var(--words) * .32)); }
+.primer .opening header { padding: 0; }
+.primer > canvas { position: absolute; left: 0; width: 100%; height: min(210px, var(--words) * .62); top: calc(var(--words) - min(210px, var(--words) * .62) - 12px); }
+.pages { position: absolute; inset: 0 0 calc(env(safe-area-inset-bottom) + 84px); display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; outline-offset: -4px; }
+.pages::-webkit-scrollbar, .pages section::-webkit-scrollbar { display: none; }
+.pages section { flex: none; width: 100%; overflow: hidden auto; padding: var(--words) var(--space-4) 0; scroll-snap-align: start; scroll-snap-stop: always; scrollbar-width: none; overscroll-behavior-y: contain; }
+.pages section > div { display: grid; gap: 10px; }
+.pages h2 { font: 400 min(3.125rem, 17vw)/1 var(--font-voice); letter-spacing: -.035em; }
+.pages .reading { font-size: min(1.25rem, 5.500vw); }
+.primer > .btn { position: absolute; left: var(--space-4); right: var(--space-4); bottom: calc(env(safe-area-inset-bottom) + 18px); width: auto; font-size: min(2rem, 8.400vw); white-space: nowrap; }
+
+/* After it: the moments kept, each a bead on the ribbon that comes down the page. */
+.moments { --top: env(safe-area-inset-top); position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 100dvh; max-width: 560px; margin: 0 auto; padding: calc(var(--top) + 86px) var(--space-4) calc(env(safe-area-inset-bottom) + 22px) 68px; }
+.moments > canvas { position: absolute; left: 0; top: calc(var(--top) + 86px); width: 74px; height: calc(100% - var(--top) - 86px); -webkit-mask-image: linear-gradient(transparent, #000 60px); mask-image: linear-gradient(transparent, #000 60px); }
+.moments h1 { font-size: min(3.25rem, 13vw); }
+.moments ol { display: grid; gap: 14px; margin: 20px 0 30px; padding: 0; list-style: none; }
+.moments li a { position: relative; display: grid; gap: 3px; min-height: 60px; padding: 8px 0; color: inherit; text-decoration: none; }
+.moments li i { position: absolute; left: -34px; top: 29px; width: 1px; height: 1px; }
+.moments li .title { overflow-wrap: anywhere; }
+.moments > .btn { margin: auto 0 0 -48px; width: auto; }
 .dark-step { display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh; max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 32vh) var(--space-4) calc(env(safe-area-inset-bottom) + 40px); }
 .dark-step h1:not(.display) { font: 400 min(4rem, 21vw)/.95 var(--font-voice); letter-spacing: -.035em; }
 
@@ -639,4 +663,4 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .lost-page { display: grid; align-content: center; justify-items: start; gap: 24px; min-height: 100dvh; padding: 0 var(--space-4); }
 .lost-page h1 { font: 400 2.25rem/1.05 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
 main:focus { outline: none; } /* it only gives a screen reader its place */
-:is(.writing, .watch-mode, .dark-step) ~ .trouble { bottom: calc(var(--base) + 10px); } /* these have no tabs */
+:is(.writing, .watch-mode, .dark-step, .primer, .moments) ~ .trouble { bottom: calc(var(--base) + 10px); } /* these have no tabs */

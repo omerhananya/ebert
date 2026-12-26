@@ -244,6 +244,47 @@ test('what is next: a reason each, never a watched film, and no film twice', () 
   assert.deepEqual(pick(), []);
 });
 
+test('an evening: moments keep their time into the film, and the film that is over leaves tonight', () => {
+  const library = imported(), [a, b] = library.films.map((f) => f.id), at = (minutes: number) => new Date(Date.UTC(2026, 11, 24, 20, minutes, 0, 400)).toISOString();
+  library.pinned = a;
+  library.films[0].markedWatched = '2025-01-01';
+  lib.begin(library, a, at(0));
+  assert.deepEqual(lib.momentsOf(library, a), []);
+  lib.keepMoment(library, a, 'one', at(4));
+  lib.begin(library, a, at(30)); // opened again: it goes on
+  lib.keepMoment(library, a, 'two', at(67));
+  assert.deepEqual(lib.momentsOf(library, a).map((n) => [n.id, lib.clockOf(n.at)]), [['one', '0:04'], ['two', '1:07']]);
+  assert.equal(lib.wordsOf(library, a).length, 0); // nothing has been said of them yet
+  assert.equal(lib.canBeOver(library, 158, at(67)), false);
+  assert.equal(lib.canBeOver(library, 158, at(140)), true);
+  assert.equal(lib.canBeOver(library, null, at(140)), false);
+  library.notes[0].text = 'The wind';
+  assert.match(lib.markdownOf(library, (d) => d), /### During, 0:04/);
+  const back = lib.readBackup(JSON.stringify(lib.makeBackup(library, '2026-12-24'))).library;
+  assert.deepEqual([back.sitting, back.notes], [library.sitting, library.notes]);
+  lib.finish(library, a, '2026-12-24');
+  assert.deepEqual([library.sitting, library.pinned, library.films[0].markedWatched], [null, null, '2026-12-24']);
+  assert.ok(library.viewings.some((v) => v.filmId === a && v.date === '2025-01-01'));
+  assert.equal(lib.momentsOf(library, a).length, 2);
+  // Another evening with it begins from nothing, and only its own moments are shown.
+  lib.begin(library, a, at(3000));
+  assert.deepEqual(lib.momentsOf(library, a), []);
+  lib.keepMoment(library, a, 'three', at(3010));
+  assert.deepEqual(lib.momentsOf(library, a).map((n) => n.id), ['three']);
+  // One left running is not taken up again the next day.
+  assert.equal(lib.isRunning(library, a, at(3000 + 24 * 60)), false);
+  lib.begin(library, b, at(3020));
+  assert.equal(library.sitting!.filmId, b);
+});
+
+test('a backup with a broken sitting or time is refused, and one from before there were any still opens', () => {
+  const library = imported(), text = (change: (l: any) => void) => { const l = structuredClone(library) as any; change(l); return JSON.stringify(lib.makeBackup(l, '2026-12-24')); };
+  assert.equal(lib.readBackup(text((l) => { delete l.sitting; })).library.sitting, null);
+  assert.throws(() => lib.readBackup(text((l) => { l.sitting = { filmId: 'nowhere', from: '2026-12-24T20:00:00Z' }; })), /damaged/);
+  assert.throws(() => lib.readBackup(text((l) => { l.sitting = { filmId: l.films[0].id, from: 'soon' }; })), /damaged/);
+  assert.throws(() => lib.readBackup(text((l) => { l.notes.push({ id: 'n', filmId: l.films[0].id, text: '', createdAt: '', updatedAt: '', at: 'soon' }); })), /damaged/);
+});
+
 test('a note jotted during the film survives a backup', () => {
   const library = imported();
   library.notes.push({ id: 'n', filmId: library.films[0].id, text: 'Silence', createdAt: '2026-12-24T20:00:00.000Z', updatedAt: '2026-12-24T20:00:00.000Z', moment: 'during' });

@@ -53,6 +53,21 @@ Up to three films from the watchlist, picked in this order:
 - **Waiting longest:** the film added longest ago, if at least two are left.
 - **The rest:** filled from the top of the watchlist.
 
+## An evening with one film
+
+Tested in `test/library.test.ts`, `test/pack.test.ts` and `screens/screens.ts`.
+
+- **Start watching:** on Tonight, for the film chosen for it. A film with a pack opens on the primer, any other on the ring. While a film is running, the same button is called Back to the film.
+- **The primer:** one page for each pillar, in their order. Each has the shortest of the pack's notes on that pillar that spoil nothing, with who said it and where. A pillar without such a note is left out. Nothing asks what to watch for.
+- **Its picture:** three ribbons in the film's colours bend from one pillar's own form into the next, as far as the finger has gone. The land under Staging is read from the poster, and the frames under Camera have the film's shape. Under Sound the ribbons hold still for longer when people call the film quiet, or when less than a quarter of it has music.
+- **While it runs:** one ring, the same for every film. Nothing from a pack or from anyone else is shown.
+- **When a film begins:** when the ring is first opened. Opened again within six hours, it goes on. After that it begins again.
+- **A moment:** a touch on the ring keeps it at once, with how far into the film it is. A pause in the film is not known, and counts as film.
+- **A word with it:** waited for during five seconds, or for as long as it is being typed. Undo takes the moment away again. One that was begun is kept when the page is left.
+- **The film is over:** a film whose length is known, and of which at least 85 percent has passed, is marked as watched at once. Otherwise the app asks first. The day it was seen before is kept as a viewing.
+- **Afterwards:** the moments of that evening, in the order of the film, to say what each was. If none were kept, one question: what stayed with you. The moments of the latest evening are found again on the film's Notes page.
+- **A moment without a word** is not among the notes, in the Notebook or under a film's title. It is in the backup.
+
 ## Film page
 
 - **Before and after:** what a pack keeps for after the film opens once the film is watched.
@@ -65,7 +80,7 @@ Up to three films from the watchlist, picked in this order:
 - **Lineage:** three kinds of films, in this order. Those the makers named as what they drew on, from the pack, with who said it and where. Then all of the director's, chosen like the films on a person's page, with this one among them. Then those on this phone that the cinematographer, the editor, the production designer or the composer also worked on, two people for each at most. A film named under one person of the crew is not named again under the next. "Also shot" and "also edited" are said only of those two, because TMDB's other jobs are gathered into one kind of work here.
 - **Two directors:** their films are in one list. When TMDB credits only one of them as the director of a film, it says "directed by" and the name.
 - **When there is a Lineage:** always, until its people have been looked up. After that only if there is another film to show. It is there with or without a pack, before the film and after.
-- **Terms:** a craft term the pack explains has a line under it, once in each paragraph, where it comes first: in the pillars, the themes, the answers in Debate and the cues of watch mode. Capitals do not matter, a hyphen counts as a space, and a plural counts too. A term inside a longer one belongs to the longer one. A pack with a term that none of these use does not pass. Tested in `test/pack.test.ts`.
+- **Terms:** a craft term the pack explains has a line under it, once in each paragraph, where it comes first: in the pillars, the themes, the answers in Debate and the primer. Capitals do not matter, a hyphen counts as a space, and a plural counts too. A term inside a longer one belongs to the longer one. A pack with a term that none of these use does not pass. Tested in `test/pack.test.ts`.
 - **Without a pack:** the same page. The pillars do not open, and have no beads.
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom. The name opens under the finger all the way, and the page follows when the finger rests for a tenth of a second or is lifted. A page comes in a little from the side it lies on.
@@ -84,7 +99,7 @@ Up to three films from the watchlist, picked in this order:
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
 - **Last time:** once the film is watched, the newest words written right after it are shown under the opening, or otherwise the newest of all. They say Today on the day they were written.
 - **Notes:** every note, review draft and Letterboxd review of the film, newest first by the day it was written. A Letterboxd review cannot be changed here.
-- **What a note is about:** one pillar, or the whole film when none is chosen. It is set already when the writing starts from a pillar's page or on a cue in watch mode. Reviews and kept lines have none.
+- **What a note is about:** one pillar, or the whole film when none is chosen. It is set already when the writing starts from a pillar's page. Reviews and kept lines have none.
 - **A question over a note:** once a film has been seen, a new note is asked one of the questions in *Film Art*, 12th edition, that belong to the pillar it is about, or to the whole film. Each film has its own fixed order, with those already answered on it last. Another brings the next, and Skip leaves the note without one. Choosing another pillar brings a question about that, unless something has been written already. The question is kept with the note. Tested in `test/ask.test.ts`.
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
@@ -150,7 +165,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app, in Settin
 - **Behind the clock:** posters and pictures run up to the top of the screen, where an iPhone adds a blur of its own. Pages with words at the top keep that strip plain. On a film's own page only words are hidden there, by a strip in each part's own colour under everything drawn.
 - **Tour:** opens by itself once, when nothing has been kept on the phone yet and no link led to another page. After that it is in Settings. A swipe, a touch, or the beads on the bar go on, and Skip goes back to where it was opened from. Its pictures use the films on the phone, and show a moon where there is no poster yet.
 - **Settings:** has the Guide's colours, since it belongs to no film. Under each name is its state: when Letterboxd was last brought in, and when a backup was last made.
-- **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
+- **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. The ring that is touched during a film never moves.
 
 ## Contacting others
 
@@ -159,4 +174,4 @@ Tested in `test/art.test.ts`. The same rules are explained in the app, in Settin
 - **Letterboxd:** nothing is asked of it until a person gives their username in Settings. Then their public diary is read through the Worker whenever the app is opened, and never more than once in ten minutes. There is no password, and Ebert posts nothing there. Everything else comes in from an export the person chooses.
 - **The diary:** each entry brings the day, the rating, and the review. One that is known already, from here or from an export, is brought up to date and never doubled. It holds only the latest entries, and not the watchlist. What is taken off Letterboxd later stays here.
 - **Logging the film for tonight:** once an entry for it arrives that is new and from today or yesterday, tonight moves on, as it does when the film is marked as watched here.
-- **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode, on the two questions after it, or while typing.
+- **New version:** the app reloads itself into a new version only within ten seconds of opening, and never before, during or right after a film that is being watched, or while typing.

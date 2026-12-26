@@ -322,6 +322,49 @@ export function wear(g: Pen, W: number, H: number, tile = 80, ground = GROUND) {
   g.restore();
 }
 
+/** The picture over the primer, at its own size. */
+export const PRIMER = { width: 393, height: 210 };
+/**
+ * Three ribbons that bend from one pillar's own form into the next. `at` is where the reader is among `pillars`, in parts of a page, so the
+ * ribbons follow the finger. `W` is how wide it is at that height.
+ */
+export function drawPrimer(g: Pen, W: number, t: number, s: Scene, pillars: Pillar[], at: number) {
+  const H = PRIMER.height, N = 260, mid = 108, across = (u: number) => -20 + u * (W + 40), flat = min(194, W * 0.5), tall = min(150, flat / s.frame), wide = tall * s.frame;
+  const soft = (v: number) => { const p = max(0, min(1, v)); return p * p * p * (p * (p * 6 - 15) + 10); };
+  const quiet = s.sound.has('quiet') || (s.music !== null && s.music < 0.25);
+  // Round a frame from the middle of its foot, so that a line can close into it.
+  const round = (u: number, x: number) => {
+    let d = u * 2 * (wide + tall);
+    const l = x - wide / 2, r = x + wide / 2, top = mid - tall / 2, foot = mid + tall / 2;
+    if (d < wide / 2) return [x - d, foot]; d -= wide / 2;
+    if (d < tall) return [l, foot - d]; d -= tall;
+    if (d < wide) return [l + d, top]; d -= wide;
+    if (d < tall) return [r, top + d];
+    return [r - (d - tall), foot];
+  };
+  const FORMS: Record<Pillar, (k: number, u: number) => number[]> = {
+    story: (k, u) => [across(u), mid + sin(u * TAU * 1.6 + (k * TAU) / 3 + t * 0.35) * 52],
+    acting: (k, u) => { const a = Math.PI / 2 + u * TAU, r = [28, 56, 84][k] * (1 + 0.05 * sin(a * 2 + t * 0.6 + k) + 0.03 * sin(t * 0.9 - k)); return [W / 2 + cos(a) * r * 1.12, mid + sin(a) * r]; },
+    // The land in its own poster, one ridge before the other.
+    staging: (k, u) => { const row = s.hills[k * 2], i = max(0, min(row.length - 1, u * (row.length - 1) + sin(t * 0.25) * 0.4 * (k + 1))), a = floor(i), low = min(...row), high = max(...row), v = row[a] + (row[min(row.length - 1, a + 1)] - row[a]) * soft(i - a); return [across(u), [92, 144, 196][k] - ((v - low) / max(0.12, high - low)) * 42]; },
+    camera: (k, u) => round(u, W / 2 + (k === 2 ? 0 : (k ? 1 : -1) * (wide + 16)) + sin(t * 0.3) * 5),
+    sound: (k, u) => { const c = [0.24, 0.7, 0.45][k] + sin(t * 0.22 + k * 2) * 0.09, near = Math.exp(-(((u - c) / (quiet ? 0.1 : 0.28)) ** 2)); return [across(u), mid + (k - 1) * 48 + sin(u * 150 - t * 3) * 17 * near]; },
+  };
+  const colours = [s.dim, s.rest[1], s.rest[0]], here = max(0, min(pillars.length - 1, at)), i = min(max(0, pillars.length - 2), floor(here)), from = FORMS[pillars[i]], to = FORMS[pillars[i + 1] ?? pillars[i]];
+  const lines = colours.map((_, k) => {
+    const e = soft((here - i) * 1.24 - k * 0.12);
+    return Array.from({ length: N + 1 }, (_, n) => { const [x, y] = from(k, n / N), [x2, y2] = to(k, n / N); return [x + (x2 - x) * e, y + (y2 - y) * e]; });
+  });
+  const cut = (draw: () => void) => { g.globalCompositeOperation = 'destination-out'; draw(); g.globalCompositeOperation = 'source-over'; };
+  const dot = (x: number, y: number, r: number) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = colours[2]; g.fill(); };
+  g.lineJoin = 'round'; g.lineCap = 'butt';
+  lines.forEach((points, k) => { cut(() => stroke(g, points, 15, GROUND)); stroke(g, points, 8, colours[k]); });
+  // One bead goes along the first line with the reader.
+  const [x, y] = lines[2][Math.round(N * (0.14 + (here / max(1, pillars.length - 1)) * 0.72))];
+  cut(() => dot(x, y, 18)); dot(x, y, 12);
+  wear(g, W, H, 128);
+}
+
 /** The same wear for the ribbons and beads that the stylesheet draws, as a mask for `--wear`. It is never put on text. */
 export function wearMask() {
   const mask = document.createElement('canvas');

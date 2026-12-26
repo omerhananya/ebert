@@ -40,6 +40,8 @@ export interface Note {
   updatedAt: string;
   /** When it was written, if that was during the film or right after it. */
   moment?: 'during' | 'after';
+  /** For a moment kept while the film ran: how many seconds in. It may have no words. */
+  at?: number;
   /** What it is about. Without one, it is about the whole film. */
   pillar?: Pillar;
   /** The question it answers, as it was asked. */
@@ -65,12 +67,14 @@ export interface Library {
   /** What he marked to read later or as read, by link. */
   marks: Record<string, Mark>;
   pinned: string | null;
+  /** The film that is running now, and when it began. */
+  sitting: { filmId: string; from: string } | null;
   lastImport: string | null;
   lastBackup: string | null;
 }
 
 export const emptyLibrary = (): Library => ({
-  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, marks: {}, pinned: null, lastImport: null, lastBackup: null,
+  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, marks: {}, pinned: null, sitting: null, lastImport: null, lastBackup: null,
 });
 
 export interface FilmRef {
@@ -244,6 +248,37 @@ export function moveOn(library: Library, done: string) {
 }
 export const tonight = (library: Library): Film | undefined => library.films.find((f) => f.id === library.pinned);
 
+const SAME_EVENING = 6 * 3600; // seconds
+const secondsIn = (from: string, now: string) => Math.max(0, Math.floor((Date.parse(now) - Date.parse(from)) / 1000));
+/** Whether this film is still running, so that opening it again goes on with it. */
+export const isRunning = (library: Library, filmId: string, now: string) => library.sitting?.filmId === filmId && secondsIn(library.sitting.from, now) < SAME_EVENING;
+/** The film begins, unless it is running already. Changes `library`. */
+export function begin(library: Library, filmId: string, now: string) { if (!isRunning(library, filmId, now)) library.sitting = { filmId, from: now }; }
+/** Keeps the moment something struck the reader. Changes `library`. */
+export function keepMoment(library: Library, filmId: string, id: string, now: string) {
+  begin(library, filmId, now);
+  library.notes.push({ id, filmId, text: '', createdAt: now, updatedAt: now, moment: 'during', at: secondsIn(library.sitting!.from, now) });
+}
+/** The moments kept while this film runs, or else the last time it ran, in the order of the film. */
+export function momentsOf(library: Library, filmId: string): (Note & { at: number })[] {
+  const kept = library.notes.filter((n): n is Note & { at: number } => n.filmId === filmId && n.at !== undefined);
+  const began = (n: { createdAt: string; at: number }) => Date.parse(n.createdAt) - n.at * 1000;
+  const from = library.sitting?.filmId === filmId ? Date.parse(library.sitting.from) : Math.max(...kept.map(began));
+  return kept.filter((n) => Math.abs(began(n) - from) < 1500).sort((a, b) => a.at - b.at || a.createdAt.localeCompare(b.createdAt)); // whole seconds are kept, so a beginning can be one off
+}
+/** Whether a film this long can be over by now. An unknown length says nothing. */
+export const canBeOver = (library: Library, minutes: number | null, now: string) => !!library.sitting && !!minutes && secondsIn(library.sitting.from, now) > minutes * 60 * 0.85;
+/** The film has been watched to its end. The day it was seen before is kept as a viewing. Changes `library`. */
+export function finish(library: Library, filmId: string, day: string) {
+  const film = library.films.find((f) => f.id === filmId)!, before = film.markedWatched;
+  if (before && before !== day) library.viewings.push({ filmId, date: before, rating: null, liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
+  film.markedWatched = day;
+  if (library.sitting?.filmId === filmId) library.sitting = null;
+  moveOn(library, filmId);
+}
+/** How far into a film, in hours and minutes. */
+export const clockOf = (seconds: number) => `${Math.floor(seconds / 3600)}:${String(Math.floor(seconds / 60) % 60).padStart(2, '0')}`;
+
 
 const watchedSince = (library: Library, film: Film, added: string) =>
   (film.markedWatched ?? '') >= added || library.viewings.some((v) => v.filmId === film.id && (v.date ?? '') >= added);
@@ -399,6 +434,7 @@ export function joinSame(before: Library): Library {
     library.unsaved[now] = [library.unsaved[now], text].filter(Boolean).join('\n\n');
   }
   choose(library, library.pinned && to(library.pinned));
+  if (library.sitting) library.sitting.filmId = to(library.sitting.filmId);
   return library;
 }
 
@@ -410,13 +446,13 @@ export interface Backup {
 }
 
 /** Something he wrote: a note, a review drafted here, or a review that came from Letterboxd, which has no `id` and is not changed here. */
-export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillar?: Pillar; question?: string }
+export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillar?: Pillar; question?: string; at?: number }
 
-/** Everything he wrote, or only about one film, newest first. What has no date comes last. */
+/** Everything he wrote, or only about one film, newest first. What has no date comes last. A moment without a word is not among it. */
 export function wordsOf(library: Library, filmId?: string): Words[] {
   const ours = (item: { filmId: string }) => !filmId || item.filmId === filmId;
   return [
-    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, question: n.question, pillar: PILLARS.find((p) => p === n.pillar), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
+    ...library.notes.filter((n) => ours(n) && n.text.trim()).map((n): Words => ({ id: n.id, ...(n.at !== undefined && { at: n.at }), filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, question: n.question, pillar: PILLARS.find((p) => p === n.pillar), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
     ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, kind: 'On Letterboxd' })),
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
@@ -426,7 +462,7 @@ export function markdownOf(library: Library, day: (date: string) => string): str
   const all = wordsOf(library);
   const chapters = [...new Set(all.map((w) => w.filmId))].map((id) => {
     const { title, year } = library.films.find((f) => f.id === id)!;
-    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.pillar ? `, ${pillarName(w.pillar)}` : ''}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.question ? `*${w.question}*\n\n` : ''}${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
+    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.at === undefined ? '' : `, ${clockOf(w.at)}`}${w.pillar ? `, ${pillarName(w.pillar)}` : ''}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.question ? `*${w.question}*\n\n` : ''}${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
   });
   return ['# Notebook', ...chapters].join('\n\n') + '\n';
 }
@@ -491,10 +527,10 @@ export function readBackup(text: string): Backup {
     && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number) })
     && each(all.viewings, { filmId: isText, date: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
     && each(all.watchlist, { filmId: isText, added: isText })
-    && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(from[name])) && link(from.url)) })
-    && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));
+    && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(from[name])) && link(from.url)) })
+    && maybe((s) => typeof s === 'object' && isText(s.filmId) && isText(s.from) && !Number.isNaN(Date.parse(s.from)))(all.sitting) && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));
   if (!fine) throw damaged;
   const ids = new Set(all.films.map((f: Film) => f.id));
-  if (ids.size !== all.films.length || [...all.viewings, ...all.watchlist, ...all.notes].some((item) => !ids.has(item.filmId))) throw damaged;
+  if (ids.size !== all.films.length || [...all.viewings, ...all.watchlist, ...all.notes, ...(all.sitting ? [all.sitting] : [])].some((item) => !ids.has(item.filmId))) throw damaged;
   return { ...data, library: all };
 }
