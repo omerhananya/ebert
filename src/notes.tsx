@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -60,13 +60,6 @@ function From({ film, why, lines }: ReturnType<typeof returning>[number]) {
   );
 }
 
-/** Copies the review and opens the film at Letterboxd, where he pastes it himself. */
-function HandOff({ film, text }: { film: Film; text: string }) {
-  const [said, setSaid] = useState('');
-  const copy = () => { navigator.clipboard?.writeText(text).then(() => setSaid('Copied. Paste it on Letterboxd.'), () => setSaid('It could not be copied.')) ?? setSaid('It could not be copied.'); };
-  return <div><a class="btn label" href={letterboxd(film)} target="_blank" rel="noopener noreferrer" onClick={copy}>Copy and open Letterboxd</a><p class="caption soft" role="status">{said}</p></div>;
-}
-
 export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
   const { library } = useStore();
   const scene = useScene(film, pack), all = keptOf(library, film.id), own = all.filter((w) => !w.from && w.text), lines = own.map((w) => lengthsOf(w.text));
@@ -75,7 +68,7 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
       <Unfolding name="Notes" draw={(g, _w, _h, t) => drawNotes(g, scene, lines, t)} near={(g, _w, _h, t) => drawNotes(g, scene, lines, t, true)}>
         <div>
           <a class="btn primary label" href={filmPath(film, 'write')}>Write a note</a>
-          <a class="btn wide label" href={filmPath(film, 'review')}>Write a review</a>
+          <a class="btn wide label" href={filmPath(film, 'review')}>Write impressions</a>
         </div>
         {all.length > 0 && (
           <div class="all-words">
@@ -84,7 +77,6 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
               return (
                 <article key={w.id ?? `${w.date} ${i}`}>
                   {w.id ? <a class="words-of" href={filmPath(film, `edit-${w.id}`)}>{inside}</a> : <div class="words-of">{inside}</div>}
-                  {w.kind === 'Review' && <HandOff film={film} text={w.text} />}
                 </article>
               );
             })}
@@ -112,12 +104,12 @@ export function Paper({ film, name, asking, idea, text, write, empty = !text.tri
   );
 }
 
-/** The pages of a film that are for writing: a note, a review, a line from something in the pack, or one of them again. */
+/** The pages of a film that are for writing: a note, impressions, a line from something in the pack, or one of them again. */
 export const WRITES = /^(write(-(story|acting|staging|camera|sound))?|review|line-\d+|edit-.+)$/;
 export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: string }) {
   const { library } = useStore();
   const note = page.startsWith('edit-') ? library.notes.find((n) => n.id === page.slice(5)) : undefined;
-  const moment = note?.at !== undefined, review = note ? !!note.review : page === 'review';
+  const moment = note?.at !== undefined, review = note ? isImpression(note) : page === 'review';
   const piece = page.startsWith('line-') ? pack?.reading[Number(page.slice(5))] : undefined;
   const from: Source | undefined = note?.from ?? (piece && { title: piece.title, author: piece.author, outlet: piece.outlet, url: piece.url });
   const key = note?.id ?? (from ? `${film.id} ${from.url}` : page === 'write' ? film.id : `${film.id} ${page}`), draftOf = useDraft(key, note?.text, (unsaved, value) => {
@@ -134,7 +126,7 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
   const back = () => go(cameFrom().startsWith(`film/${film.id}/`) ? cameFrom() : filmPath(film, piece ? 'reading' : 'notes')), words = from ? bare(text) : text.trim();
   const keep = async (change: (notes: Note[]) => void) => { if (await save(change)) back(); };
   return (
-    <Paper film={film} name={from ? 'A line to keep' : review ? 'Your review' : question ?? (moment ? `At ${clockOf(note!.at!)}` : 'Your note')} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : undefined} text={text} write={write} empty={!words}
+    <Paper film={film} name={from ? 'A line to keep' : review ? 'Impressions' : question ?? (moment ? `At ${clockOf(note!.at!)}` : 'Your note')} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : undefined} text={text} write={write} empty={!words}
       asking={asks && (
         <div class="asking caption">
           <span class="soft">{question && now && placeOf(now)}</span>
@@ -232,7 +224,7 @@ export function Notebook() {
 /** What the Notebook's own picture is written in: lines of words that say nothing, in the Guide's colours. The tour has the same. */
 export const BLOBS = [[2, 5, 4, 7], [3, 6, 2, 8, 4], [5, 3, 9, 2, 6], [4, 7, 3, 5], [6, 2, 4, 10, 3], [3, 8, 5, 2]], BLOB_SCENE = sceneOf(null, { ...UNKNOWN, colours: [WARM, PALE, COOL] }, []);
 /** Before anything is written. */
-const Waiting = () => <Unfolding name="Notebook" idea="What you write about a film is kept here." draw={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t)} near={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t, true)}>{null}</Unfolding>;
+const Waiting = () => <Unfolding name="Notebook" idea="Your notes go here." draw={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t)} near={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t, true)}>{null}</Unfolding>;
 interface Open { all: Words[]; turn: (to: Partial<typeof left>) => void }
 
 function Find({ all, query, turn }: Open & { query: string }) {

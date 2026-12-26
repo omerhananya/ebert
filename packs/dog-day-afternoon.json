@@ -199,7 +199,7 @@
   "line": {"text": "I don’t like actors to improvise", "person": "Sidney Lumet", "source": "lumet-commentary"},
   "pillars": {
     "story": {
-      "title": "A robbery that really happened.",
+      "title": "It really happened.",
       "notes": [
         {
           "text": "The opening titles say that what you are about to see is true, and that it happened in Brooklyn on August 22, 1972. To Lumet it was so outrageous that the film’s first obligation was to convince the audience it really happened.",
@@ -225,7 +225,7 @@
       }
     },
     "acting": {
-      "title": "Actors who used their own words.",
+      "title": "Actors in their own words.",
       "notes": [
         {
           "text": "“I don’t like actors to improvise”, Lumet said. Here he let them do it in rehearsal, recorded it, and added some of their conversations to the script. One critic in 1975 assumed that the actors had loosened up much of the dialogue.",
@@ -252,7 +252,7 @@
       }
     },
     "staging": {
-      "title": "A bank built inside a warehouse.",
+      "title": "A bank inside a warehouse.",
       "notes": [
         {
           "text": "Lumet wanted us to see that someone who enters the bank from the street is really doing that. He found a Brooklyn block with a vacant warehouse to turn into the bank. One critic adds that the set had removable walls.",
@@ -423,7 +423,7 @@
   ],
   "during": [
     {
-      "trigger": "The opening shots of New York",
+      "trigger": "The first shots of New York",
       "notice": "Everyday life in sweltering heat, which Lumet and the cinematographer, Victor J. Kemper, went out into the streets to capture.",
       "pillar": "camera",
       "spoiler": "none",
@@ -437,21 +437,21 @@
       "sources": ["lumet-score", "eggert"]
     },
     {
-      "trigger": "Whenever we are inside the bank",
+      "trigger": "Inside the bank",
       "notice": "The flat, sparsely decorated surfaces in grey and beige, which one critic says force you to focus on the actors.",
       "pillar": "staging",
       "spoiler": "none",
       "sources": ["eggert"]
     },
     {
-      "trigger": "Whenever the film moves between the bank and the street",
+      "trigger": "From the bank to the street",
       "notice": "Tight shots and close-ups inside, and many wider shots outside, a few of them from the air.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["hattaway"]
     },
     {
-      "trigger": "Whenever John Cazale is on screen",
+      "trigger": "John Cazale on screen",
       "notice": "How few words Sal has, and what Cazale makes of him.",
       "pillar": "acting",
       "spoiler": "none",
@@ -483,7 +483,7 @@
       ]
     },
     {
-      "question": "Does Sonny’s story have to do with us?",
+      "question": "Is Sonny’s story ours too?",
       "views": [
         {
           "text": "We have much more in common with these people than we like to admit.",

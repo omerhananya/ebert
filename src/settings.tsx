@@ -93,7 +93,7 @@ const MEANING: { pillar: Pillar; says: string; from: string }[] = [
 
 function Pictures() {
   const film = usePictured();
-  return film ? <Guide film={film} pack={state.packs.get(film.id)!} /> : <p class="idea">This page needs a pack. Open Ebert once while you are online.</p>;
+  return film ? <Guide film={film} pack={state.packs.get(film.id)!} /> : <p class="idea">Open Ebert once while online.</p>;
 }
 
 function Guide({ film, pack }: { film: Film; pack: Pack }) {
@@ -171,7 +171,7 @@ function Letterboxd() {
   };
   return (
     <>
-      <p class="idea">The films {member || 'you'} {member ? 'logs' : 'log'} come in here.</p>
+      <p class="idea">Your diary comes in here.</p>
       <div class="setting">
         {!member && (
           <form onSubmit={start}>
@@ -213,7 +213,8 @@ function Keep() {
   };
   return (
     <>
-      <p class="idea">{backup ? `Replace what is on this phone with the backup from ${day(backup.savedAt)}?` : 'Your notes, history, and watchlist, in one file.'}</p>
+      <p class="idea">{backup ? 'Use this backup?' : 'All you keep, in one file.'}</p>
+      {backup && <p class="caption soft">From {day(backup.savedAt)}. It replaces what is on this phone.</p>}
       {backup ? (
         <div class="setting">
           <button class="btn primary label wide" onClick={restore}>Replace</button>

@@ -69,7 +69,7 @@
           },
           "idea": {
             "type": "string",
-            "pattern": "\\S"
+            "pattern": "^\\S.{0,28}\\S$"
           },
           "chapters": {
             "type": "array",
@@ -111,7 +111,7 @@
           },
           "ask": {
             "type": "string",
-            "pattern": "\\S"
+            "pattern": "^\\S.{0,28}\\S$"
           },
           "source": {
             "type": "string",

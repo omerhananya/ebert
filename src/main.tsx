@@ -46,7 +46,7 @@ class Safe extends Component<{ children: ComponentChildren }, { broken: boolean 
   componentDidMount() { addEventListener('hashchange', () => { if (this.state.broken) this.setState({ broken: false }); }); }
   componentDidCatch(error: unknown) { console.error(error); this.setState({ broken: true }); }
   render() {
-    return this.state.broken ? <main class="screen lost-page"><h1>This page could not be opened.</h1><a class="btn primary label" href="#/">Tonight</a></main> : this.props.children;
+    return this.state.broken ? <main class="screen lost-page"><h1>It did not open.</h1><a class="btn primary label" href="#/">Tonight</a></main> : this.props.children;
   }
 }
 

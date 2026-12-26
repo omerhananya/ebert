@@ -17,7 +17,7 @@ export function Missing({ id }: { id: string }) {
   if (name) return null;
   return (
     <div style={tint(UNKNOWN)}>
-      <Unfolding name="Not here" idea="This film is not on your phone." draw={(g, _w, _h, t) => drawCurtain(g, 390, 330, t, GREY, 0)} near={nothing}>
+      <Unfolding name="Not here" idea="Not on your phone." draw={(g, _w, _h, t) => drawCurtain(g, 390, 330, t, GREY, 0)} near={nothing}>
         <div><a class="btn wide label" href="#/films" onClick={() => lookFor('')}>Find it</a></div>
       </Unfolding>
       <Top back="Films" />

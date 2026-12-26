@@ -46,7 +46,7 @@ Sort what people said into five pillars. Each has the same parts.
 
 For each one write:
 
-- `title`: the idea people raise most, in plain words, 40 characters at most. It has to fit on one line.
+- `title`: the idea people raise most, in plain words, 30 characters at most. It stands on one line of a phone.
 - `notes`: 2 or 3 short paragraphs to read before the film, one to three sentences and 50 words at most. Give away nothing that happens. Explain any craft word, or add it to `terms`.
 - `after`: one more paragraph with full spoilers, only if people said something that could not be said before. Leave it out otherwise.
 
@@ -76,8 +76,8 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 
 ## The other sections
 
-- **During:** 4 to 6 cues over at least three pillars. Each trigger can be seen or heard without knowing the story and is never a plot event. One thing to notice, in 22 words at most. Give a timestamp only if a source states it.
-- **Reactions:** 1 to 3 questions people really answer differently, each with 2 to 4 people. Give each person's position in 32 words at most, without "one critic says", since their name stands under it, with their own short words in `quote` if you have not used that source's quote yet. Include someone the film did not work for.
+- **During:** 4 to 6 cues over at least three pillars. Each trigger is a heading of 30 characters at most, such as "A hotel going quiet", that can be seen or heard without knowing the story and is never a plot event. One thing to notice, in 22 words at most. Give a timestamp only if a source states it.
+- **Reactions:** 1 to 3 questions people really answer differently, of 30 characters at most so that each stands on one line, each with 2 to 4 people. Give each person's position in 32 words at most, without "one critic says", since their name stands under it, with their own short words in `quote` if you have not used that source's quote yet. Include someone the film did not work for.
 - **Anecdotes:** 2 to 4 stories from the making of the film, 40 words at most. This is the only place for trivia. Take the ones the makers tell themselves.
 - **Facts:** what the app draws its pictures from. `frame` is the frame shape with a link to where it is published. `shotSeconds` is the average shot length and `musicMinutes` the minutes of music, each only if a source states it. Never estimate; leave a fact out instead.
 - **Facts, sound:** words from the list in `src/pack.ts` (`buzz`, `clash`, `build`, `quiet`) that at least two people use about the music or its absence. Leave it empty if they do not.

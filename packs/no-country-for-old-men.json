@@ -289,7 +289,7 @@
   },
   "pillars": {
     "story": {
-      "title": "A film that stays close to the book.",
+      "title": "Close to the book.",
       "notes": [
         {
           "text": "West Texas, 1980. Llewelyn Moss is out hunting when he finds $2 million. A killer, Anton Chigurh, is soon on his trail, and Sheriff Bell sets out to find Moss too.",
@@ -332,7 +332,7 @@
       }
     },
     "acting": {
-      "title": "A killer with no explanation.",
+      "title": "A killer left unexplained.",
       "notes": [
         {
           "text": "Joel Coen says the novel withholds the killer’s nature, and that the part needed someone who would command attention. Javier Bardem says it made no sense to ask when Chigurh was born, so he decided just to show what he represents.",
@@ -414,7 +414,7 @@
       }
     },
     "camera": {
-      "title": "Matter of fact, even about violence.",
+      "title": "Matter-of-fact violence.",
       "notes": [
         {
           "text": "Deakins says the Coens wanted the lighting and filming to be “very matter of fact”, without sensationalising the violence or playing it down. One critic finds some of the violence trite, and says one extreme close-up suggests a futile effort to shock.",
@@ -658,7 +658,7 @@
       ]
     },
     {
-      "trigger": "Whenever a car or truck engine is running",
+      "trigger": "An engine running",
       "notice": "Whether there is music hidden underneath it.",
       "pillar": "sound",
       "spoiler": "none",
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "trigger": "Whenever two characters stand side by side",
+      "trigger": "Two people side by side",
       "notice": "Who wears the beige, brown and blue of the desert, and who does not.",
       "pillar": "staging",
       "spoiler": "none",
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "trigger": "When Llewelyn and his wife talk",
+      "trigger": "Llewelyn talks with his wife",
       "notice": "How they tease each other, and how little they look at each other.",
       "pillar": "acting",
       "spoiler": "none",
@@ -687,7 +687,7 @@
       ]
     },
     {
-      "trigger": "Whenever a windmill is in view",
+      "trigger": "A windmill in view",
       "notice": "Its endless spinning, which one scholar says calls into question what the sheriff says about crime today.",
       "pillar": "camera",
       "spoiler": "none",
@@ -696,7 +696,7 @@
       ]
     },
     {
-      "trigger": "Whenever a hotel goes quiet",
+      "trigger": "A hotel going quiet",
       "notice": "The smallest sounds: footsteps, creaks, a telephone, a beep.",
       "pillar": "sound",
       "spoiler": "light",
@@ -708,7 +708,7 @@
   ],
   "reactions": [
     {
-      "question": "Is it more than a well-made thriller?",
+      "question": "More than a good thriller?",
       "views": [
         {
           "text": "In the Coens’ hands it is a literary masterpiece.",
@@ -753,7 +753,7 @@
       ]
     },
     {
-      "question": "Does the violence serve a purpose?",
+      "question": "Is the violence for a reason?",
       "views": [
         {
           "text": "Bardem doesn’t like violence in movies unless there is a reason for it. He was dubious until he read the book.",

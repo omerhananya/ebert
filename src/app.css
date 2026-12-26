@@ -252,8 +252,8 @@ canvas { display: block; width: 100%; height: 100%; }
 /* A solid picture needs a little ground of its own under the letters. */
 .view.solid { padding-bottom: 32px; }
 .view.deep { padding-bottom: 38px; }
-.pillar .idea { padding: 14px var(--space-4) 6px; font-size: min(2.125rem, 9.4vw); line-height: 1.1; text-wrap: balance; }
-@media (max-height: 700px) { .pillar .idea { font-size: min(1.625rem, 7vw); } }
+.pillar .idea { padding: 14px var(--space-4) 6px; font-size: min(1.75rem, 6.5vw); line-height: 1.1; text-wrap: balance; } /* 30 letters, the most a pack may use, stand on one line */
+@media (max-height: 700px) { .pillar .idea { font-size: min(1.625rem, 6.5vw); } }
 .late { display: grid; gap: 10px; padding-top: 16px; border-top: 2px solid var(--accent); }
 .later { padding-top: 16px; border-top: 1px solid var(--line); }
 
@@ -598,7 +598,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .pages section { flex: none; width: 100%; overflow: hidden auto; padding: var(--words) var(--space-4) 0; scroll-snap-align: start; scroll-snap-stop: always; scrollbar-width: none; overscroll-behavior-y: contain; }
 .pages section > div { display: grid; gap: 10px; }
 .pages h2 { font: 400 min(3.125rem, 17vw)/1 var(--font-voice); letter-spacing: -.035em; }
-.pages h2.long { font-size: min(2.125rem, 9.4vw); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.pages h2.long { font-size: min(1.75rem, 6.5vw); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 .known { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 6px; }
 .known .poster { border-radius: 4px; }
 .known p { font: 400 min(1.5rem, 6.4vw)/1.28 var(--font-voice); letter-spacing: -.01em; text-wrap: pretty; }
@@ -646,7 +646,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .pinned .nearer { z-index: 2; -webkit-mask-image: linear-gradient(transparent 69%, #000 75% 92%, transparent); mask-image: linear-gradient(transparent 69%, #000 75% 92%, transparent); }
 .pinned h1 { position: absolute; z-index: 1; left: 17px; bottom: 16px; font: 400 31.3vw/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; }
 .pinned h1 span, .named-so span { display: inline-block; }
-.manual .idea { padding: 18px var(--space-4) 0; font: 400 min(2.0625rem, 8.5vw)/1.1 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
+.manual .idea { padding: 18px var(--space-4) 0; font: 400 min(1.75rem, 6.5vw)/1.1 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
 .ways-in { margin-top: 26px; }
 .opens { position: relative; display: block; }
 .opens canvas { height: auto; aspect-ratio: 390 / 300; -webkit-mask-image: linear-gradient(transparent, #000 20% 62%, #0004 88%, transparent); mask-image: linear-gradient(transparent, #000 20% 62%, #0004 88%, transparent); }

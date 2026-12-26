@@ -319,7 +319,7 @@
       }
     },
     "sound": {
-      "title": "Music that won’t tell you what to feel",
+      "title": "Music that won’t guide you",
       "notes": [
         {
           "text": "Balouzian says his music “did not want to tell you what to feel”, and Oppenheim did not want it to push a story. One critic hears a score that is intentionally ambiguous, and says it lacks a convincing sense of urgency.",
@@ -436,35 +436,35 @@
   ],
   "during": [
     {
-      "trigger": "A close-up of someone who has just been asked a question",
+      "trigger": "A face just asked a question",
       "notice": "The face before the answer. Fielder says that first response is so important in trying to gauge honesty.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["directors-thr"]
     },
     {
-      "trigger": "Whenever the picture goes wide",
+      "trigger": "The picture going wide",
       "notice": "Whether a camera is in view. One critic says these shots show there are two, implying real time.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["notebook"]
     },
     {
-      "trigger": "Whenever Holmes is being questioned",
+      "trigger": "Holmes being questioned",
       "notice": "Her wide, unblinking eyes and her fixed smile.",
       "pillar": "acting",
       "spoiler": "none",
       "sources": ["mitchell", "well"]
     },
     {
-      "trigger": "When the sun gets low at the beach house",
+      "trigger": "The sun getting low",
       "notice": "The light turning warmer. Bolen felt the energy in the house change with the sun.",
       "pillar": "staging",
       "spoiler": "none",
       "sources": ["bolen-indiewire"]
     },
     {
-      "trigger": "Whenever the music comes in",
+      "trigger": "The music coming in",
       "notice": "What it makes you feel. Balouzian did not mean it to tell you, and one critic says it can make us suspicious.",
       "pillar": "sound",
       "spoiler": "none",
@@ -506,7 +506,7 @@
       ]
     },
     {
-      "question": "Should Fielder have pressed harder?",
+      "question": "Did Fielder press enough?",
       "views": [
         {
           "text": "He never asks about the whistleblowers or, at least in the final cut, about other, more concrete untruths.",

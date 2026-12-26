@@ -1,11 +1,13 @@
 // The built app in the iPhone's browser engine: what the other tests cannot see. Run with `npm run screens`, after a build.
 // Nothing is asked of the Worker: films and a drawn poster come from here.
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { webkit, type Browser, type BrowserContext, type Page } from 'playwright';
 import { preview, type PreviewServer } from 'vite';
 import { API } from '../src/api.ts';
 import type { Film, Library } from '../src/library.ts';
+import type { Pack } from '../src/pack.ts';
 
 const FILM = 'there-will-be-blood-2007';
 const POSTER = '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513"><rect width="342" height="513" fill="#10131c"/><circle cx="171" cy="180" r="110" fill="#d8622a"/><rect y="330" width="342" height="60" fill="#2f8f83"/></svg>';
@@ -78,6 +80,28 @@ for (const [name, how] of [['an iPhone', {}], ['a narrow phone', { width: 320, h
     assert.deepEqual(errors, []);
     await own.close();
   });
+
+test('every title from a pack or the Guide stands on one line', async () => {
+  const { page, phone: own } = await phone({ width: 375, height: 667 });
+  const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')), guide = read('../content/guide.json');
+  const packs: Pack[] = readdirSync(new URL('../packs/', import.meta.url)).filter((name) => name.endsWith('.json')).map((name) => read(`../packs/${name}`));
+  // Each is set in the place it stands in, one after the other.
+  for (const [to, place, lines] of [
+    [`film/${FILM}/camera`, '.idea', packs.flatMap((p) => Object.values(p.pillars).map((of) => of.title))],
+    [`film/${FILM}/debate`, '.asked .idea', packs.flatMap((p) => p.reactions.map((r) => r.question))],
+    ['guide/looking', '.idea', guide.parts.map((p: { idea: string }) => p.idea)],
+    ['guide/cut', '.idea > :last-child', guide.chapters.map((c: { ask: string }) => c.ask)],
+  ] as [string, string, string[]][]) {
+    await visit(page, to);
+    const wrapped = await page.locator(place).first().evaluate(async (e, all) => {
+      await document.fonts.ready;
+      const height = (text: string) => { e.textContent = text; return e.getBoundingClientRect().height; }, one = height('A');
+      return all.filter((text) => height(text) > one + 2);
+    }, lines);
+    assert.deepEqual(wrapped, [], to);
+  }
+  await own.close();
+});
 
 test('the credits of one pillar never run into the next', async () => {
   for (const how of [{}, { width: 320, height: 568 }, { largeText: true }]) {
@@ -324,7 +348,7 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await page.getByRole('button', { name: 'Save' }).tap();
   await page.waitForFunction(() => location.hash.endsWith('/moments'));
   await page.getByText('A match, and then the well.').waitFor();
-  await page.getByRole('link', { name: 'What others noticed' }).tap();
+  await page.getByRole('link', { name: 'Others noticed' }).tap();
   await page.locator('.pages section').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
   for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of what others noticed does not fit');

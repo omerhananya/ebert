@@ -182,7 +182,7 @@
   },
   "pillars": {
     "story": {
-      "title": "A silver miner becomes an oilman.",
+      "title": "From silver to oil.",
       "notes": [
         {
           "text": "It begins in 1898, with Daniel Plainview mining for silver. By 1911 he is an oilman, going from town to town and buying up land.",
@@ -219,7 +219,7 @@
       }
     },
     "acting": {
-      "title": "A voice that brings John Huston to mind.",
+      "title": "An echo of John Huston.",
       "notes": [
         {
           "text": "Day-Lewis sent Anderson the voice on little Dictaphone recordings. Anderson’s first impression was “This is insane!” Day-Lewis says he based it on no one in particular, though he did listen to recordings of Huston.",
@@ -264,7 +264,7 @@
       }
     },
     "staging": {
-      "title": "A whole town, built in an empty desert.",
+      "title": "A town built in the desert.",
       "notes": [
         {
           "text": "They filmed around Marfa, Texas, as a stand-in for California. From one hill you could look all the way round and not see a building, a road or a power line, so they could shoot in any direction.",
@@ -504,7 +504,7 @@
   ],
   "during": [
     {
-      "trigger": "The opening stretch, before anyone speaks",
+      "trigger": "Before anyone speaks",
       "notice": "How much the pictures tell you with no dialogue, and the score as almost the only sound.",
       "pillar": "sound",
       "spoiler": "none",
@@ -514,7 +514,7 @@
       ]
     },
     {
-      "trigger": "Whenever the score comes in",
+      "trigger": "The score coming in",
       "notice": "How close it comes to the line between music and noise.",
       "pillar": "sound",
       "spoiler": "none",
@@ -523,7 +523,7 @@
       ]
     },
     {
-      "trigger": "Any conversation played out in one long take",
+      "trigger": "A talk in one long take",
       "notice": "Faces and hands, and who turns toward the camera or away from it.",
       "pillar": "staging",
       "spoiler": "none",
@@ -533,7 +533,7 @@
       ]
     },
     {
-      "trigger": "Whenever the boy is in the scene",
+      "trigger": "The boy in the scene",
       "notice": "How the same events look from his point of view.",
       "pillar": "camera",
       "spoiler": "none",
@@ -542,7 +542,7 @@
       ]
     },
     {
-      "trigger": "Whenever Day-Lewis walks or stands",
+      "trigger": "Day-Lewis on his feet",
       "notice": "His locked elbows and stiff walk, and what they say about the man’s past.",
       "pillar": "acting",
       "spoiler": "none",

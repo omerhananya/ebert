@@ -331,7 +331,7 @@ test('his words: newest first, with reviews from Letterboxd', () => {
   library.notes.push(note('jot', '2026-12-01T20:00:00Z', { moment: 'during' }), note('after', '2026-12-01T22:00:00Z', { moment: 'after' }), note('later', '2026-12-09T10:00:00Z'), { ...note('other', '2026-12-10T10:00:00Z'), filmId: 'b' }, note('draft', '2026-12-08T10:00:00Z', { review: true }));
   const viewing = (review: string | null, date: string | null) => ({ filmId: 'a', date, rating: null, liked: false, rewatch: false, review, feedId: null, entryLink: null, exportLink: null });
   library.viewings.push(viewing('from there', '2026-12-05'), viewing(null, '2026-12-06'), viewing('undated', null));
-  assert.deepEqual(lib.wordsOf(library, 'a').map((w) => [w.text, w.kind]), [['later', 'Note'], ['draft', 'Review'], ['from there', 'On Letterboxd'], ['after', 'After'], ['jot', 'During'], ['undated', 'On Letterboxd']]);
+  assert.deepEqual(lib.wordsOf(library, 'a').map((w) => [w.text, w.kind]), [['later', 'Note'], ['draft', 'Impressions'], ['from there', 'On Letterboxd'], ['after', 'Impressions'], ['jot', 'During'], ['undated', 'On Letterboxd']]);
   assert.equal(lib.wordsOf(library)[0].text, 'other');
 });
 

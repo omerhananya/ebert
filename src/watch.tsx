@@ -28,13 +28,13 @@ export function Primer({ film, pack }: { film: Film; pack?: Pack }) {
 /** Its twin, for after the film and after the reader's own moments: what other people noticed, and where. */
 export function Noticed({ film, pack }: { film: Film; pack: Pack }) {
   const { library, meta, packs } = useStore(), more = leadsOn(whereNext(library, film, meta, packs));
-  return <Swiped film={film} pack={pack} name="What others noticed" on={more ? ['Where next', 'next'] : ['Done for tonight', '']}
+  return <Swiped film={film} pack={pack} name="Others noticed" on={more ? ['Where next', 'next'] : ['Done for tonight', '']}
     parts={pack.during.map(({ pillar, trigger, notice, sources }) => ({ pillar, head: trigger, text: notice, sources, long: true }))} />;
 }
 /** The page after the reader's own words: what others noticed, or else where the film leads, or else its own page. */
 function useAfter(film: Film): [name: string, to: string] {
   const { library, meta, packs } = useStore();
-  if (packs.get(film.id)?.during.length) return ['What others noticed', filmPath(film, 'noticed')];
+  if (packs.get(film.id)?.during.length) return ['Others noticed', filmPath(film, 'noticed')];
   return leadsOn(whereNext(library, film, meta, packs)) ? ['Where next', filmPath(film, 'next')] : ['Go to the film', filmPath(film)];
 }
 
@@ -155,7 +155,7 @@ export function Finished({ film }: { film: Film }) {
   const yes = async () => { if (await edit((l) => finish(l, film.id, today()))) go(filmPath(film, some ? 'moments' : 'stayed')); };
   return (
     <main class="dark-step" tabIndex={-1} style={tint(useLook(film))}>
-      <h1>Did you finish it?</h1>
+      <h1>Finished?</h1>
       <div class="stack">
         <button class="btn primary label wide" onClick={yes}>Yes, I watched it</button>
         <a class="btn label wide" href={filmPath(film, 'watch')}>Not yet</a>
@@ -186,11 +186,11 @@ export function Moments({ film }: { film: Film }) {
   );
 }
 
-/** When nothing was kept, one question about the whole of it. */
+/** When nothing was kept, the reader's impressions of the whole of it. */
 export function Stayed({ film }: { film: Film }) {
   const { text, write, save } = useDraft(`${film.id} stayed`), [, to] = useAfter(film);
-  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after' }))) go(to); };
-  return <Paper film={film} name="What stayed with you?" text={text} write={write} onSave={done} under={<a class="btn quiet label" href={to}>Skip</a>} />;
+  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after', review: true }))) go(to); };
+  return <Paper film={film} name="Impressions" text={text} write={write} onSave={done} under={<a class="btn quiet label" href={to}>Skip</a>} />;
 }
 
 /** Where the film leads: a chapter of the Guide that names it, and a film that is tied to it. A line runs only between things that belong together. */

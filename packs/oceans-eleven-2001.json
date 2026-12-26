@@ -39,7 +39,7 @@
   },
   "pillars": {
     "story": {
-      "title": "A team is gathered to rob three casinos.",
+      "title": "A team for three casinos.",
       "notes": [
         {
           "text": "Fresh out of prison, Danny Ocean gathers a team to rob three Las Vegas casinos. Seeing the team being put together is part of the joy in a caper, Soderbergh says. One critic points out that these thieves never raise their voices.",
@@ -64,7 +64,7 @@
       }
     },
     "acting": {
-      "title": "Movie stars who make it look easy.",
+      "title": "Stars who make it look easy.",
       "notes": [
         {
           "text": "Performing with apparent ease takes a real knack, Soderbergh says. Before they started he told everyone: “If anybody gets smug, we’re dead.” One critic thinks he gives actors the space to find their most natural rhythms.",
@@ -90,7 +90,7 @@
       }
     },
     "staging": {
-      "title": "A real casino, and sets built to match.",
+      "title": "A real casino, and sets.",
       "notes": [
         {
           "text": "The company spent nearly five weeks filming at the Bellagio in Las Vegas. Messina, the production designer, also had twenty sets built. To one critic, the sets and the real casinos bind seamlessly together.",
@@ -115,7 +115,7 @@
       }
     },
     "camera": {
-      "title": "Always show where everyone is.",
+      "title": "Always show who is where.",
       "notes": [
         {
           "text": "Soderbergh was his own cinematographer, under the name Peter Andrews. He likes people to be comfortable with where everyone is and where each is going. One critic calls the camerawork elegant, and says it takes you backstage at the Bellagio.",
@@ -140,7 +140,7 @@
       }
     },
     "sound": {
-      "title": "A retro score that should sound modern.",
+      "title": "Retro, but meant as modern.",
       "notes": [
         {
           "text": "Holmes, the composer, says he and Soderbergh agreed on no Rat Pack influences, and that even with a retro feel it should sound completely modern. One critic says his cool, jazzy score makes this film feel hipper than Sinatra’s.",
@@ -265,7 +265,7 @@
   ],
   "during": [
     {
-      "trigger": "Whenever Brad Pitt is on screen",
+      "trigger": "Brad Pitt on screen",
       "notice": "Whether he is eating. It was his own idea that he should be, all the time.",
       "pillar": "acting",
       "spoiler": "none",
@@ -279,21 +279,21 @@
       "sources": ["soderbergh-notes"]
     },
     {
-      "trigger": "When the whole group is in one room",
+      "trigger": "The whole group in one room",
       "notice": "How the shots establish where everyone is, with enough depth and geometry to be interesting to look at.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["soderbergh-ac"]
     },
     {
-      "trigger": "When the picture freezes three times",
+      "trigger": "The picture freezes",
       "notice": "The stop, the jump and the skip in the music.",
       "pillar": "sound",
       "spoiler": "none",
       "sources": ["holmes-irishtimes"]
     },
     {
-      "trigger": "A room full of machines, all in blue",
+      "trigger": "The room of blue machines",
       "notice": "The lights are in the floor. Soderbergh had turned a magazine picture upside down by accident.",
       "pillar": "staging",
       "spoiler": "none",
@@ -302,7 +302,7 @@
   ],
   "reactions": [
     {
-      "question": "Is it enough for a film to be fun?",
+      "question": "Is being fun enough?",
       "views": [
         {
           "text": "Fun is the key to it, and it radiates from the faces of the stars.",

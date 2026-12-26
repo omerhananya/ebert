@@ -196,7 +196,7 @@
   "line": {"text": "a very simple story", "person": "Christopher Nolan", "source": "nolan-filmthreat"},
   "pillars": {
     "story": {
-      "title": "A simple story, told out of order.",
+      "title": "Simple, but out of order.",
       "notes": [
         {
           "text": "Leonard Shelby cannot make new memories. He wants revenge on the man who murdered his wife, and he keeps track with notes, Polaroids and tattoos.",
@@ -222,7 +222,7 @@
       }
     },
     "acting": {
-      "title": "Playing a man with no memory.",
+      "title": "A man with no memory.",
       "notes": [
         {
           "text": "Tobolowsky, who plays Sammy Jankis, calls it the most difficult part he has ever played: motivation moves an actor through a scene, and a character who can’t remember anything has none. Pearce, as Leonard, found freedom in letting go of emotional continuity.",
@@ -248,7 +248,7 @@
       }
     },
     "staging": {
-      "title": "Motel rooms on the edge of Los Angeles.",
+      "title": "Motels on the edge of L.A.",
       "notes": [
         {
           "text": "Most of the action takes place indoors, in motel rooms, and the film keeps to the outskirts of Los Angeles. Nolan wanted ordinary, anonymous places, a scholar reports, to evoke the dead-end feeling of classic film noir, where a flawed hero seeks some justice in an unjust world.",
@@ -268,7 +268,7 @@
       }
     },
     "camera": {
-      "title": "Two ways of looking at Leonard.",
+      "title": "Two ways to see Leonard.",
       "notes": [
         {
           "text": "There are no establishing shots, Nolan says. Each scene begins inside, to share the experience of someone who doesn’t know how he got into the room. A scholar finds remarkably few such shots, and almost everything seen from Leonard’s point of view.",
@@ -293,7 +293,7 @@
       }
     },
     "sound": {
-      "title": "Leonard’s voice, almost all the time.",
+      "title": "Mostly Leonard’s voice.",
       "notes": [
         {
           "text": "Leonard narrates almost constantly, a scholar writes, repeating his thoughts and what he writes on his Polaroids and his skin. Another hears him ramble in the black-and-white scenes, uncertain and hesitant, as if he were studying his own condition.",
@@ -413,28 +413,28 @@
   ],
   "during": [
     {
-      "trigger": "The Polaroid under the opening credits",
+      "trigger": "The Polaroid at the start",
       "notice": "The photo fades instead of developing. This is the only scene that literally runs backward.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["klein", "gillard"]
     },
     {
-      "trigger": "Whenever Leonard comes into a room",
+      "trigger": "Leonard comes into a room",
       "notice": "The camera just over his shoulder, discovering the room as he does, and the close-ups of little details.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["nolan-cinephilia"]
     },
     {
-      "trigger": "Whenever Leonard is on the phone in black and white",
+      "trigger": "Phone calls in black and white",
       "notice": "You never hear the person on the other end.",
       "pillar": "sound",
       "spoiler": "none",
       "sources": ["interiors"]
     },
     {
-      "trigger": "Whenever Sammy Jankis does an everyday task",
+      "trigger": "Sammy Jankis at everyday tasks",
       "notice": "Whether he does it quickly, almost mechanically, or slowly, as if for the first time.",
       "pillar": "acting",
       "spoiler": "none",

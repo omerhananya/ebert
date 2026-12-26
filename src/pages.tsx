@@ -239,7 +239,7 @@ export function Unfolding({ name, idea, up, deep, draw, near, children }: { name
 /** Under what the makers said, on one ribbon: what the reader wrote about this pillar, the way to write more, and then the Guide's chapters on it that name the film. */
 function Yours({ film, pillar }: { film: Film; pillar: Pillar }) {
   const { library } = useStore(), { box, beads } = useBeads(), colour = useLook(film).colours[0], chapters = chaptersOn(film).filter((c) => c.pillar === pillar);
-  const words = inOrder(wordsOf(library, film.id).filter((w) => w.id && !w.from && w.kind !== 'Review' && w.pillars.includes(pillar))), tones = [...words, 0].map(() => colour).concat(chapters.map(() => WAVES[1]));
+  const words = inOrder(wordsOf(library, film.id).filter((w) => w.id && !w.from && w.kind !== 'Impressions' && w.pillars.includes(pillar))), tones = [...words, 0].map(() => colour).concat(chapters.map(() => WAVES[1]));
   return (
     <section class="yours" ref={box}>
       <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, null, beads(g).map((bead, i) => ({ ...bead, colour: tones[i] })))} />

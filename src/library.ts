@@ -468,8 +468,10 @@ export interface Backup {
   library: Library;
 }
 
-/** Something he wrote: a note, a review drafted here, or a review that came from Letterboxd, which has no `id` and is not changed here. */
-export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillars: Pillar[]; question?: string; at?: number }
+/** Impressions are of the whole film: written right after it, or later. */
+export const isImpression = (n: Note) => !!n.review || (n.moment === 'after' && !pillarsOf(n).length && !n.question);
+/** Something he wrote: a note, impressions, or a review that came from Letterboxd, which has no `id` and is not changed here. */
+export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'Impressions' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillars: Pillar[]; question?: string; at?: number }
 /** The pillars a note is about, in their own order. */
 export const pillarsOf = ({ pillars, pillar }: Pick<Note, 'pillars' | 'pillar'>): Pillar[] => PILLARS.filter((p) => (pillars ? pillars.includes(p) : p === pillar));
 
@@ -484,7 +486,7 @@ export const wordsOf = (library: Library, filmId?: string): Words[] => keptOf(li
 export function keptOf(library: Library, filmId?: string): Words[] {
   const ours = (item: { filmId: string }) => !filmId || item.filmId === filmId;
   return [
-    ...library.notes.filter((n) => ours(n) && (n.at !== undefined || n.text.trim())).map((n): Words => ({ id: n.id, ...(n.at !== undefined && { at: n.at }), filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, question: n.question, pillars: pillarsOf(n), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
+    ...library.notes.filter((n) => ours(n) && (n.at !== undefined || n.text.trim())).map((n): Words => ({ id: n.id, ...(n.at !== undefined && { at: n.at }), filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, question: n.question, pillars: pillarsOf(n), kind: n.from ? 'A line you kept' : isImpression(n) ? 'Impressions' : n.moment === 'during' ? 'During' : 'Note' })),
     ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, pillars: [], kind: 'On Letterboxd' })),
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }

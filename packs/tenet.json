@@ -280,7 +280,7 @@
   },
   "pillars": {
     "story": {
-      "title": "Spies, and time that runs backwards.",
+      "title": "Spies, and time reversed.",
       "notes": [
         {
           "text": "Nolan had an image of a bullet sucked out of a wall and back into the gun. He put it in Memento as a symbol, and always wanted a story whose characters would have to deal with it as a physical reality.",
@@ -323,7 +323,7 @@
       }
     },
     "acting": {
-      "title": "Actors who learned to move backwards.",
+      "title": "Learning to move backwards.",
       "notes": [
         {
           "text": "The actors had to learn to walk and talk backwards, says Nolan. Kenneth Branagh had to do the talking with a Russian accent. For John David Washington, the hardest thing to do backwards might have been blinking.",
@@ -353,7 +353,7 @@
       ]
     },
     "staging": {
-      "title": "As much as possible done for real.",
+      "title": "As real as possible.",
       "notes": [
         {
           "text": "They filmed in seven countries. Nathan Crowley, the production designer, says they lose the energy on a sound stage. Debicki says feeling something shake around you feeds the truth of a performance. As ever, one critic writes, Nolan shuns green-screen fakery.",
@@ -390,7 +390,7 @@
       }
     },
     "camera": {
-      "title": "IMAX cameras that can run backwards.",
+      "title": "Cameras that run backwards.",
       "notes": [
         {
           "text": "Hoyte van Hoytema, the cinematographer, wanted the big IMAX camera to run in reverse. It was not built for that, so parts of it were rebuilt. One critic is reminded of the Lumière brothers, whose film of 1896 made a fallen wall whole again.",
@@ -428,7 +428,7 @@
       }
     },
     "sound": {
-      "title": "Words you may not always catch.",
+      "title": "Words you may not catch.",
       "notes": [
         {
           "text": "At a first viewing, one critic could make out only one in every three or four utterances. Another hears people drowned out by explosions or the seat-rocking score. A third calls it Nolan’s choice not to put dialogue first.",
@@ -595,7 +595,7 @@
   ],
   "during": [
     {
-      "trigger": "Whenever something moves backwards",
+      "trigger": "Something moving backwards",
       "notice": "The odd angles of the limbs, and the surprising forms in which things break apart.",
       "pillar": "camera",
       "spoiler": "none",
@@ -604,7 +604,7 @@
       ]
     },
     {
-      "trigger": "Someone walking or fighting backwards",
+      "trigger": "Someone moving backwards",
       "notice": "The actors’ own movements. They had to learn how to walk and throw a punch backwards.",
       "pillar": "acting",
       "spoiler": "none",
@@ -613,8 +613,8 @@
       ]
     },
     {
-      "trigger": "Washington and Pattinson standing next to each other",
-      "notice": "How perfectly one suit is tailored, and how loosely the other fits.",
+      "trigger": "Two suits, side by side",
+      "notice": "How perfectly Washington’s is tailored, and how loosely Pattinson’s fits.",
       "pillar": "staging",
       "spoiler": "none",
       "sources": [
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "trigger": "A gunshot or a car that goes backwards",
+      "trigger": "A gunshot or car in reverse",
       "notice": "The sound is really a forward one, changed so that it seems reversed.",
       "pillar": "sound",
       "spoiler": "none",
@@ -631,7 +631,7 @@
       ]
     },
     {
-      "trigger": "Whenever the talk is hard to hear",
+      "trigger": "Talk that is hard to hear",
       "notice": "What drowns it out: an explosion, or the score.",
       "pillar": "sound",
       "spoiler": "none",
@@ -687,7 +687,7 @@
       ]
     },
     {
-      "question": "Does it make you care about its people?",
+      "question": "Do you care about its people?",
       "views": [
         {
           "text": "No. Nolan has shielded his characters, and his audience, from any attachment, and his war for destiny appears as a simple plaything.",
