@@ -24,7 +24,13 @@ import { wayUp } from './way.ts';
 /** The film's own page, in one of the two forms the research workflow can read. */
 const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null);
 
-export const markWatched = (film: Film, date: string | null) => edit((l) => { l.films.find((f) => f.id === film.id)!.markedWatched = date; if (date && l.then) moveOn(l, film.id); });
+/** The day a film was marked before the bead was emptied, so that a slip can be put right. */
+const before = new Map<string, string>();
+const markWatched = (film: Film, on: boolean) => edit((l) => {
+  const date = on ? before.get(film.id) ?? today() : null;
+  if (!on && film.markedWatched) before.set(film.id, film.markedWatched);
+  l.films.find((f) => f.id === film.id)!.markedWatched = date; if (date && l.then) moveOn(l, film.id);
+});
 
 export function FilmPage({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
@@ -191,7 +197,7 @@ function Actions({ film, box }: { film: Film; box: RefObject<HTMLElement | null>
       {(onList || (lastSeen ?? '') < today()) && (
         <Toggle on={!!onList} onFlip={() => edit((l) => { if (onList) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>
       )}
-      <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, watched ? null : today())}
+      <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, !watched)}
         detail={[lastSeen && day(lastSeen), rating !== null && `${rating}/5`].filter(Boolean).join(', ')}>Watched</Toggle>
       <nav class="sites" aria-label="This film elsewhere">
         {sites(film, meta[film.id]).map(([says, href, mark]) => (

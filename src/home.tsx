@@ -9,7 +9,7 @@ import { day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
 import { allOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { openNew } from './person.tsx';
-import { isRead, lost, setSort, state, strangerLook, useStore, wantAll, wantLook, wantPerson, wantStrangers } from './store.ts';
+import { isRead, setSort, state, strangerLook, useStore, wantAll, wantLook, wantPerson, wantStrangers } from './store.ts';
 import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
 import { AGAIN, go } from './way.ts';
 
@@ -84,7 +84,7 @@ interface Band {
 interface Placed extends Band { top: number; tall: number; size: number; text: number; bare: boolean }
 
 /** Null when there is none or nothing can be found out, and undefined until that is known. */
-const posterOf = ({ id }: Film) => (state.meta[id] ? state.meta[id].poster : lost.has(id) ? null : undefined);
+const posterOf = ({ id }: Film) => (state.meta[id] ? state.meta[id].poster : state.lost.has(id) ? null : undefined);
 
 /** How many lines a name takes at a size, by the average width of a letter. */
 function linesOf(title: string, size: number): number {
@@ -218,7 +218,7 @@ function useLeads(films: Film[], on: boolean): Film[] {
 let left = 0; // how far down the page was when it was left
 
 export function Library() {
-  const { library, packs, sorted, meta, looks } = useStore();
+  const { library, packs, sorted, meta, looks, lost } = useStore();
   const [{ query, list, finding }, setView] = useState(kept);
   const view = (next: Partial<typeof kept>) => { kept = { ...kept, ...next }; setView(kept); };
   const field = useRef<HTMLInputElement>(null), stays = useRef<HTMLElement>(null);
@@ -227,7 +227,9 @@ export function Library() {
   // Touching Films in the bar while already here leaves the search.
   useEffect(() => { addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
   useEffect(() => { const keep = () => { if (stays.current?.isConnected) left = scrollY; }; addEventListener('scroll', keep, { passive: true }); return () => removeEventListener('scroll', keep); }, []);
-  useEffect(() => { void wantAll([...sortWatchlist(library, packs, LEADS), ...library.films]); }, [library]);
+  const open = useRef(true);
+  useEffect(() => () => { open.current = false; }, []);
+  useEffect(() => { void wantAll([...sortWatchlist(library, packs, LEADS), ...library.films], () => open.current); }, [library]);
 
   const watched = list === 'Watched', sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS, sort = sorts.find((s) => s === sorted[list]) ?? sorts[0], leads = !watched && sort === LEADS;
   const films = useMemo(() => (watched ? [] : sortWatchlist(library, packs, sort)), [library, packs, sort, watched]), led = useLeads(films, leads);
@@ -238,11 +240,11 @@ export function Library() {
     const seen = watched ? sortWatched(library, sort) : [], listed = watched ? seen.map((s) => s.film) : leads ? led : films, notes = sharedNotes(listed, meta);
     if (watched) return seen.map(({ film, date, rating }, i) => bandOf(film, [date ? day(date) : film.year, rating !== null && `${rating}/5`, notes[i]]));
     return listed.map((film, i) => bandOf(film, [film.year, packs.has(film.id) && 'pack ready', notes[i]]));
-  }, [library, packs, meta, looks, sort, watched, films, led]);
+  }, [library, packs, meta, looks, lost, sort, watched, films, led]);
 
   const searching = finding && !!plain(query);
   const { hits, people } = useMemo(() => (searching ? lookUp(library.films, meta, query) : { hits: [], people: [] }), [library, meta, query, searching]);
-  const found = useMemo(() => hits.map(({ film, why }) => bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready'])), [hits, packs, meta, looks]);
+  const found = useMemo(() => hits.map(({ film, why }) => bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready'])), [hits, packs, meta, looks, lost]);
   const now = searching && found.length ? found : shown, dyes = now.slice(0, FOLDS).map((b) => b.look?.colours ?? UNKNOWN.colours);
 
   /** Back up to where the row with the lists has just come to stand. */

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { addNote, Paper, useDraft } from './notes.tsx';
+import { ABOUT, addNote, Paper, useDraft } from './notes.tsx';
 import { moveOn, type Film } from './library.ts';
-import { pillarName, sourcesFor, type Pack, type Pillar } from './pack.ts';
+import { PILLARS, pillarName, sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { By, filmPath, today, tint, useLook } from './parts.tsx';
-import { edit } from './store.ts';
+import { draft, edit, useStore } from './store.ts';
 import { Told } from './terms.tsx';
 import { go } from './way.ts';
 
@@ -32,7 +32,7 @@ export function Watch({ film, pack }: { film: Film; pack: Pack }) {
   /** The pillar of the cue on the screen. */
   const about = () => cues[Math.round(row.current!.scrollLeft / row.current!.clientWidth)]?.pillar;
   return (
-    <main class="watch-mode watch">
+    <main class="watch-mode watch" tabIndex={-1}>
       <a class="close label" href={filmPath(film, 'finished')}>Close</a>
       <div class="cues" ref={row} tabIndex={0} aria-label="Things to notice. Swipe to move between them.">
         {cues.map((cue, i) => (
@@ -52,13 +52,16 @@ export function Watch({ film, pack }: { film: Film; pack: Pack }) {
 export function Finished({ film }: { film: Film }) {
   const yes = async () => {
     const saved = await edit((l) => {
-      l.films.find((f) => f.id === film.id)!.markedWatched = today();
+      const seen = l.films.find((f) => f.id === film.id)!, before = seen.markedWatched;
+      // The day he saw it before is kept as a viewing.
+      if (before && before !== today()) l.viewings.push({ filmId: film.id, date: before, rating: null, liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
+      seen.markedWatched = today();
       moveOn(l, film.id);
     });
     if (saved) go(filmPath(film, 'stayed'));
   };
   return (
-    <main class="dark-step" style={tint(useLook(film))}>
+    <main class="dark-step" tabIndex={-1} style={tint(useLook(film))}>
       <h1>Did you finish it?</h1>
       <div class="stack">
         <button class="btn primary label wide" onClick={yes}>Yes, I watched it</button>
@@ -69,29 +72,34 @@ export function Finished({ film }: { film: Film }) {
 }
 
 export function Stayed({ film }: { film: Film }) {
-  const { text, write, save } = useDraft(film.id), home = filmPath(film);
+  const { text, write, save } = useDraft(`${film.id} stayed`), home = filmPath(film);
   const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after' }))) go(home); };
   return <Paper film={film} name="What stayed with you?" idea="Before you read what anyone else thought." text={text} write={write} onSave={done} under={<a class="btn quiet label" href={home}>Skip</a>} />;
 }
 
-/** A note from the dark. It is about the pillar of the cue it was started on, and says so. */
+/** A note from the dark. It is about the pillar of the cue it was started on, and says so. What is typed is kept from the first letter, also when the page is left. */
 function Jot({ film, about }: { film: Film; about: () => Pillar | undefined }) {
-  const [pillar, setPillar] = useState<Pillar>();
-  const [text, setText] = useState<string | null>(null);
+  const key = `${film.id} jot`, { text, write, save, drop } = useDraft(key), { library } = useStore(), pillar = PILLARS.find((p) => p === library.unsaved[key + ABOUT]);
+  const [open, setOpen] = useState(!!text);
   const [saved, setSaved] = useState(false);
-  const field = useRef<HTMLInputElement>(null);
-  useEffect(() => { if (text !== null) field.current?.focus(); }, [text === null]);
+  const field = useRef<HTMLInputElement>(null), busy = useRef(false);
+  useEffect(() => { if (open) field.current?.focus(); }, [open]);
 
-  if (text === null) return <button class="btn label" onClick={() => { setSaved(false); setPillar(about()); setText(''); }} aria-live="polite">{saved ? 'Saved. Jot another' : 'Jot a note'}</button>;
+  if (!open) return <button class="btn label" onClick={() => { const on = about(); setSaved(false); setOpen(true); void draft((unsaved) => { if (on) unsaved[key + ABOUT] = on; else delete unsaved[key + ABOUT]; }); }} aria-live="polite">{saved ? 'Saved. Jot another' : 'Jot a note'}</button>;
   const submit = async (e: Event) => {
     e.preventDefault();
-    if (text.trim() && !(await edit((l) => addNote(l.notes, film.id, text, { moment: 'during', pillar })))) return;
-    setSaved(!!text.trim());
-    setText(null);
+    if (busy.current) return; // two quick taps are one
+    busy.current = true;
+    const words = !!text.trim(), done = !words || await save((notes) => addNote(notes, film.id, text, { moment: 'during', pillar }));
+    busy.current = false;
+    if (!done) return;
+    if (!words) drop();
+    setSaved(words);
+    setOpen(false);
   };
   return (
     <form class="jot" onSubmit={submit}>
-      <input ref={field} class="field reading" aria-label={pillar ? `Note on ${pillar}` : 'Note'} placeholder={pillar && `On ${pillar}`} enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => setText(e.currentTarget.value)} />
+      <input ref={field} class="field reading" aria-label={pillar ? `Note on ${pillar}` : 'Note'} placeholder={pillar && `On ${pillar}`} enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => write(e.currentTarget.value)} />
       <button class="btn label">{text.trim() ? 'Save' : 'Cancel'}</button>
     </form>
   );

@@ -175,13 +175,14 @@ export function By({ pack, item }: { pack: Pack; item: { sources: string[] } }) 
   );
 }
 
-/** A second tap confirms, in place. */
+/** A second tap confirms, in place. One that comes at once was meant for the first button, and does nothing. */
 export function Confirm({ ask, sure, onYes }: { ask: string; sure: string; onYes: () => void }) {
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useState(false), since = useRef(0), first = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (asking) { since.current = performance.now(); first.current?.focus({ preventScroll: true }); } }, [asking]);
   if (!asking) return <button class="btn quiet label" onClick={() => setAsking(true)}>{ask}</button>;
   return (
     <>
-      <button class="btn label" onClick={() => { setAsking(false); onYes(); }}>{sure}</button>
+      <button class="btn label" ref={first} onClick={() => { if (performance.now() - since.current < 600) return; setAsking(false); onYes(); }}>{sure}</button>
       <button class="btn quiet label" onClick={() => setAsking(false)}>Cancel</button>
     </>
   );

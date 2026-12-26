@@ -2,12 +2,11 @@
 // The page itself is moved, never pictures of it: Safari leaves parts of such pictures empty until they have landed, and no touch gets through them.
 import { keepFace } from './faces.ts';
 import { moving } from './picture.tsx';
-import { above } from './way.ts';
+import { above, partsOf as parts } from './way.ts';
 
 const FLIGHT = { duration: 380, easing: 'cubic-bezier(.22, .8, .25, 1)' };
 const SOFTLY = { duration: 260, easing: 'ease-out', fill: 'backwards' } as const;
 
-const parts = (route: string) => route.split('/').map(decodeURIComponent);
 const inView = (el: Element) => { const box = el.getBoundingClientRect(); return box.width > 0 && box.bottom > 0 && box.top < innerHeight; };
 const find = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].find(inView);
 const picture = (el: Element | undefined) => el?.querySelector('img')?.src.split('/').at(-1);

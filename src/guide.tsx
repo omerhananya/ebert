@@ -1,4 +1,5 @@
 // The Guide: how films work, and what that does to someone watching. It has parts, and each part has chapters. Everything drawn in it explains something, and plays by itself.
+import { partsOf } from './way.ts';
 import type { ComponentChildren, Ref, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
@@ -18,7 +19,7 @@ import { posterUrl } from './tmdb.ts';
 /** `from` is the page of a film whose term led here. The way back goes there, with that film's poster and colours. */
 export function GuidePage({ page, from }: { page: string; from: string }) {
   useOpenTop();
-  const { library } = useStore(), film = library.films.find((f) => f.id === decodeURIComponent(from.split('/')[0])), look = useLook(film);
+  const { library } = useStore(), film = library.films.find((f) => f.id === partsOf(from)[0]), look = useLook(film);
   const chapter = CHAPTERS.find((c) => c.id === page), part = PARTS.find((p) => p.id === page), tail = film ? `/${from}` : '';
   return (
     <>

@@ -313,3 +313,44 @@ test('a film id gives back the name it was made from', () => {
   assert.equal(lib.nameIn(lib.addFilm([], { title: '!!', year: 1999 }).id), '');
   assert.equal(lib.nameIn(''), '');
 });
+
+test('importing again: what was put right on Letterboxd is put right here', () => {
+  const row = 'Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date\n', again = (extra: Record<string, string>, from = imported()) => lib.mergeExport(from, readExport(zip(files(extra))), '2026-12-26');
+  const put = again({ 'diary.csv': `${row}2026-12-14,Dune,2021,https://boxd.it/d1,,Yes,,2025-12-20\n`, 'reviews.csv': 'Date,Name,Year,Letterboxd URI,Rating,Rewatch,Review,Tags,Watched Date\n' });
+  const { date, rating, rewatch } = put.viewings.find((v) => v.exportLink === 'https://boxd.it/d1')!;
+  assert.deepEqual({ date, rating, rewatch }, { date: '2025-12-20', rating: null, rewatch: true });
+  assert.equal(put.viewings.length, imported().viewings.length); // nothing is taken away
+  // A new name is the same film.
+  const named = again({ 'watched.csv': 'Date,Name,Year,Letterboxd URI\n2026-08-13,Dune: Part One,2021,https://boxd.it/f1\n', 'ratings.csv': 'Date,Name,Year,Letterboxd URI,Rating\n', 'diary.csv': `${row}2026-12-26,Dune: Part One,2021,https://boxd.it/d9,4,,,2026-12-26\n`, 'reviews.csv': 'Date,Name,Year,Letterboxd URI,Rating,Rewatch,Review,Tags,Watched Date\n' });
+  const dunes = named.films.filter((f) => /Dune/.test(f.title));
+  assert.deepEqual(dunes.map((f) => [f.id, f.title]), [['dune-2021', 'Dune: Part One']]);
+  assert.ok(named.viewings.some((v) => v.exportLink === 'https://boxd.it/d9' && v.filmId === 'dune-2021'));
+});
+
+test('importing: two films with one title and one year stay two', () => {
+  const twice = { 'watched.csv': 'Date,Name,Year,Letterboxd URI\n2026-08-13,Blackout,2023,https://boxd.it/a\n2026-08-13,Blackout,2023,https://boxd.it/b\n', 'ratings.csv': 'Date,Name,Year,Letterboxd URI,Rating\n2026-08-13,Blackout,2023,https://boxd.it/a,5\n2026-08-13,Blackout,2023,https://boxd.it/b,1\n' };
+  const library = lib.mergeExport(lib.emptyLibrary(), readExport(zip(files(twice))), '2026-12-26');
+  assert.deepEqual(library.films.filter((f) => f.title === 'Blackout').map((f) => [f.id, f.rating]), [['blackout-2023', 5], ['blackout-2023-2', 1]]);
+  assert.deepEqual(lib.mergeExport(library, readExport(zip(files(twice))), '2026-12-26'), library);
+});
+
+test('a backup with anything wrong in it is refused as a whole', () => {
+  const library = imported(), read = (change: (l: any) => void) => { const own = structuredClone(library); change(own); return () => lib.readBackup(JSON.stringify(lib.makeBackup(own, 'x'))); };
+  library.notes.push({ id: 'n', filmId: library.films[0].id, text: 'mine', createdAt: '1', updatedAt: '1' });
+  for (const wrong of [
+    (l: any) => { delete l.watchlist[0].added; }, (l: any) => { l.unsaved = null; }, (l: any) => { l.marks = null; }, (l: any) => { delete l.notes[0].text; }, (l: any) => { delete l.films[0].title; },
+    (l: any) => { l.films[0].filmLink = 'javascript:alert(1)'; }, (l: any) => { l.notes[0].from = { title: 'a', author: 'b', outlet: 'c', url: 'javascript:alert(1)' }; }, (l: any) => { l.films.push(l.films[0]); }, (l: any) => { l.films[0] = null; },
+  ]) assert.throws(read(wrong), /damaged/, String(wrong));
+  // One from an older version has fewer parts, and is whole.
+  assert.deepEqual(read((l) => { delete l.marks; delete l.then; })().library, library);
+});
+
+test('what is next: one director in common is enough, however the names are joined', () => {
+  const library = imported(), made: Record<string, string> = { Dune: 'Joel Coen and Ethan Coen', 'Good Time': 'Someone Else', Eraserhead: 'Joel Coen, Ethan Coen' };
+  assert.equal(lib.picks(library, [film(library, 'Good Time'), film(library, 'Eraserhead')], (f) => ({ director: made[f.title] }))[0].title, 'Eraserhead');
+});
+
+test('a kept line loses only the marks around it', () => {
+  assert.equal(lib.bare(' “All of it.” '), 'All of it.');
+  for (const line of ['“I was wrong,” he said', 'He called it “perfect”', '“One,” he said, “two.”']) assert.equal(lib.bare(line), line);
+});

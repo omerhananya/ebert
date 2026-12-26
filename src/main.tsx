@@ -1,4 +1,4 @@
-import { render } from 'preact';
+import { Component, render, type ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import './tokens.css';
 import '../design/project/components/bundle.css';
@@ -10,14 +10,14 @@ import { Library } from './home.tsx';
 import { Missing } from './missing.tsx';
 import { TOUR, TourPage, TourRail } from './tour.tsx';
 import { SettingsPage } from './settings.tsx';
-import { Rail } from './pages.tsx';
+import { Rail, trail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
 import { changeOver, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
 import { Tonight } from './tonight.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
-import { above, AGAIN, go as goTo, keepWay, route } from './way.ts';
+import { above, AGAIN, go as goTo, keepWay, partsOf, route } from './way.ts';
 import { Finished, Stayed, Watch } from './watch.tsx';
 
 history.scrollRestoration = 'manual';
@@ -38,10 +38,20 @@ const by = (touch: boolean) => () => document.documentElement.classList.toggle('
 addEventListener('pointerdown', by(true), true);
 addEventListener('keydown', by(false), true);
 
+/** One page that cannot be drawn must not take the whole app with it. */
+class Safe extends Component<{ children: ComponentChildren }, { broken: boolean }> {
+  state = { broken: false };
+  componentDidMount() { addEventListener('hashchange', () => { if (this.state.broken) this.setState({ broken: false }); }); }
+  componentDidCatch(error: unknown) { console.error(error); this.setState({ broken: true }); }
+  render() {
+    return this.state.broken ? <main class="screen lost-page"><h1>This page could not be opened.</h1><a class="btn primary label" href="#/">Tonight</a></main> : this.props.children;
+  }
+}
+
 function App() {
   const { ready, library, packs, problem } = useStore();
   const [path, setPath] = useState(route);
-  const main = useRef<HTMLElement>(null), last = useRef('');
+  const last = useRef('');
 
   useEffect(() => {
     let at = route();
@@ -56,9 +66,12 @@ function App() {
   const begins = ready && state.first && !path;
   useEffect(() => { if (!ready) return; state.first = false; if (begins) goTo(TOUR); }, [ready]);
 
-  const [page, id, mode] = path.split('/').map(decodeURIComponent);
+  const [page, id, asked] = partsOf(path);
   const film = page === 'film' ? library.films.find((f) => f.id === id) : undefined;
   const pack = film && packs.get(film.id);
+  // Words that are no longer here are looked for in the film's notes, and a page the film does not have is the film's own.
+  const gone = !!film && !!asked && (asked.startsWith('edit-') ? !library.notes.some((n) => n.id === asked.slice(5)) : asked.startsWith('line-') && !pack?.reading[Number(asked.slice(5))]);
+  const mode = gone ? 'notes' : asked && pack && !/^(watch|finished|stayed)$|^(person|pair)-/.test(asked) && !WRITES.test(asked) && !trail(pack, true, true, true).flat().some((stop) => stop.page === asked) ? undefined : asked;
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
@@ -67,26 +80,25 @@ function App() {
     last.current = path;
     scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
-    if (moved) main.current?.focus({ preventScroll: true });
+    if (moved) document.querySelector('main')?.focus({ preventScroll: true });
   }, [path, ready]);
 
   if (!ready) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
   if (begins) return null;
-  if (film && pack && mode === 'watch') return <Watch film={film} pack={pack} />;
-  if (film && pack && mode === 'finished') return <Finished film={film} />;
-  if (film && pack && mode === 'stayed') return <Stayed film={film} />;
-  if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} pack={pack} page={mode} />;
+  const trouble = problem && <p class="trouble body" role="alert">{problem}</p>;
+  const alone = !film || !mode ? null : pack && mode === 'watch' ? <Watch film={film} pack={pack} /> : pack && mode === 'finished' ? <Finished film={film} /> : pack && mode === 'stayed' ? <Stayed film={film} /> : WRITES.test(mode) ? <Write key={mode} film={film} pack={pack} page={mode} /> : null;
+  if (alone) return <>{alone}{trouble}</>;
   const tour = page === 'tour', tab = page === 'film' ? 'films' : TABS.some(([to]) => to === page) ? page : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   const from = path.split('/').slice(2).join('/'), chapter = page === 'guide' && !!chapterAt(`guide/${id}`);
   return (
     <>
-    <main class="screen" ref={main} tabIndex={-1}>
-      {problem && <p class="body" role="alert">{problem}</p>}
+    <main class="screen" tabIndex={-1}>
+      {trouble}
       {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight />}
     </main>
     <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}
-      {chapter && <ChapterRail chapter={id} tail={library.films.some((f) => f.id === decodeURIComponent(from.split('/')[0])) ? `/${from}` : ''} />}
+      {chapter && <ChapterRail chapter={id} tail={library.films.some((f) => f.id === partsOf(from)[0]) ? `/${from}` : ''} />}
       {tour && <TourRail page={id ?? ''} />}
       {!tour && !rail && !chapter && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
         onClick={() => { if (to === path) { dispatchEvent(new Event(AGAIN)); scrollTo({ top: 0 }); } }}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>)}
@@ -101,7 +113,7 @@ for (const pinch of ['gesturestart', 'gesturechange']) addEventListener(pinch, (
 // The same for the menu that Android opens on a long press.
 addEventListener('contextmenu', (e) => { if (!(e.target as Element).closest?.('input, textarea')) e.preventDefault(); });
 
-render(<App />, document.getElementById('app')!);
+render(<Safe><App /></Safe>, document.getElementById('app')!);
 
 start().then(() => {
   void navigator.storage?.persist?.();

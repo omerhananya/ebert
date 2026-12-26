@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { load, remove, save } from './db.ts';
+import { load, remove, save, saveLibrary } from './db.ts';
 import { API } from './feed.ts';
 import { choose, emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
@@ -33,6 +33,8 @@ export const state = {
   /** Whether the pictures move. Null leaves it to the phone's own setting. */
   motion: null as boolean | null,
   passed: new Set<string>(),
+  /** Films nothing could be found out about since the app was opened. */
+  lost: new Set<string>() as ReadonlySet<string>,
   looks: {} as Record<string, Look>,
   /** People whose page has been opened, by TMDB's number. */
   people: {} as Record<number, Person>,
@@ -58,34 +60,85 @@ export function useStore() {
   return state;
 }
 
-async function keep(values: Record<string, unknown>): Promise<boolean> {
-  try {
-    await save(values);
-    return true;
-  } catch {
-    state.problem = 'This could not be saved on your phone. Copy any new writing somewhere safe, then reopen Ebert.';
-    changed();
-    return false;
-  }
+const UNSAVED = 'This could not be saved on your phone. Copy any new writing somewhere safe, then reopen Ebert.';
+/** Says on every page that something could not be saved, until something can be. */
+function told(problem: string | null) {
+  if (state.problem === problem) return;
+  state.problem = problem;
+  changed();
 }
 
-export function setLibrary(library: Library): Promise<boolean> {
-  const merged = mergePacks(library, state.packFiles.map((f) => f.pack));
+async function keep(values: Record<string, unknown>): Promise<boolean> {
+  try { await save(values); } catch { told(UNSAVED); return false; }
+  told(null);
+  return true;
+}
+
+interface Change { make: (library: Library) => Library; /** Kept here even if it cannot be saved, as words being typed are. */ stays?: boolean; saved?: boolean }
+/** The version of the library this tab knows, and that library. Every save makes a new version. */
+let seen: string | undefined, onPhone = emptyLibrary();
+/** Changes made here that are not on the phone yet, the oldest first. */
+let waiting: Change[] = [];
+let saving: Promise<void> | undefined;
+const tabs = typeof BroadcastChannel === 'undefined' ? undefined : new BroadcastChannel('ebert');
+
+/** Shows a library, together with the films only a pack knows about. */
+function take(library: Library) {
+  const merged = mergePacks({ ...emptyLibrary(), ...library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
   state.packs = merged.packs;
   changed();
-  return keep({ library: state.library });
 }
+/** What is not on the phone yet, done again on top of `library`. So nothing written in one tab is lost to another. */
+const redo = (library: Library) => take(waiting.reduce((now, { make }) => { try { return make(now); } catch { return now; /* what it changed is gone */ } }, library));
+
+async function saveNow() {
+  let count = waiting.length, put = state.library;
+  try {
+    seen = await saveLibrary<Library>(seen, redo, () => { count = waiting.length; return (put = state.library); });
+    onPhone = put;
+    for (const change of waiting.splice(0, count)) change.saved = true;
+    tabs?.postMessage(seen);
+    told(null);
+  } catch {
+    waiting.forEach((change, i) => { if (i < count) change.saved = false; });
+    waiting = waiting.filter((change, i) => i >= count || change.stays);
+    redo(onPhone); // what could not be saved is taken back, so the words are where they were written
+    told(UNSAVED);
+  }
+}
+
+/** Shows a change at once, and then saves it. Whatever is changed while one save is under way goes into the next. */
+async function apply(change: Change, whole = false): Promise<boolean> {
+  const library = change.make(state.library);
+  waiting.push(change);
+  if (whole) take(library); else { state.library = library; changed(); }
+  while (change.saved === undefined) await (saving ??= saveNow().finally(() => { saving = undefined; }));
+  return change.saved;
+}
+
+/** Puts another library in the place of this one, made from it. */
+export const setLibrary = (make: Change['make']): Promise<boolean> => apply({ make }, true);
 
 /** Applies an edit to a copy of the library, then saves it. */
-export function edit(change: (library: Library) => void): Promise<boolean> {
-  const library = structuredClone(state.library);
-  change(library);
-  return setLibrary(library);
+export const edit = (change: (library: Library) => void): Promise<boolean> => apply({ make: (library) => { const copy = structuredClone(library); change(copy); return copy; } });
+
+/** Changes only words that are still being written. It runs for every letter, so nothing else is copied. */
+export const draft = (change: (unsaved: Library['unsaved']) => void): Promise<boolean> => apply({ stays: true, make: (library) => { const unsaved = { ...library.unsaved }; change(unsaved); return { ...library, unsaved }; } });
+
+/** Takes over what another tab saved. */
+async function catchUp() {
+  if (waiting.length || saving) return; // the next save finds out by itself
+  const saved = await load(['library', 'version']).catch(() => null);
+  if (!saved?.library || saved.version === seen || waiting.length || saving) return;
+  seen = saved.version;
+  onPhone = saved.library;
+  take(saved.library);
 }
+tabs?.addEventListener('message', () => void catchUp());
 
 export async function start() {
-  const saved = await load(['library', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades', 'named']);
+  const saved = await load(['library', 'version', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades', 'named']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
   state.meta = saved.meta ?? {};
@@ -97,9 +150,9 @@ export async function start() {
   state.people = Object.fromEntries(Object.entries((saved.people ?? {}) as Record<string, Person>).filter(([, person]) => !isPast(person.at)));
   state.shades = saved.shades ?? {};
   state.named = Object.fromEntries(Object.entries((saved.named ?? {}) as Record<string, Named>).filter(([, film]) => !isPast(film.at)));
-  const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
-  state.library = merged.library;
-  state.packs = merged.packs;
+  seen = saved.version;
+  onPhone = saved.library ?? emptyLibrary();
+  take(onPhone);
   state.first = !saved.library;
   state.ready = true;
   changed();
@@ -150,19 +203,18 @@ async function refreshPacks() {
     state.packFiles.find((f) => f.slug === slug && f.hash === hash) ?? { slug, hash, pack: (await site(`packs/2/${slug}.json`)) as Pack }));
   if (files.length === state.packFiles.length && files.every((f, i) => f === state.packFiles[i])) return;
   state.packFiles = files;
-  if (await keep({ packFiles: files })) await setLibrary(state.library);
+  if (await keep({ packFiles: files })) await setLibrary((library) => library);
 }
 
 let refreshing: Promise<unknown> | undefined;
 /** Looks for new packs. Offline it simply fails, and what is saved stays. */
 export function refresh(): Promise<unknown> {
+  void catchUp();
   return (refreshing ??= refreshPacks().catch(() => {}).finally(() => { refreshing = undefined; }));
 }
 
 // Film details from TMDB: asked for once per film per session, three at a time, then kept for a few months.
 const tried = new Set<string>();
-/** Films nothing could be found out about since the app was opened. */
-export const lost = new Set<string>();
 const queue: Film[] = [];
 let working = 0;
 
@@ -203,12 +255,14 @@ export function shownAs(film: Film, poster: string | null | undefined) {
   changed();
 }
 
+const lose = (id: string) => { state.lost = new Set([...state.lost, id]); changed(); };
+
 async function work() {
   working++;
   for (let film = queue.shift(); film; film = queue.shift()) {
     try {
       const { id } = film, found = (film.tmdbId && fetched.get(film.tmdbId)) || await fetchMeta(film, state.packs.has(id));
-      if (!found) { lost.add(id); changed(); continue; }
+      if (!found) { lose(id); continue; }
       const { others = [], ...meta } = found, own = meta.poster, shown = !!own && state.meta[id]?.poster === own;
       const at = new Date().toISOString();
       // Who made it need not wait for the poster to be settled.
@@ -229,22 +283,23 @@ async function work() {
       await keepFilms();
       if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
         await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
-    } catch { tried.delete(film.id); if (!state.meta[film.id]) { lost.add(film.id); changed(); } }
+    } catch { tried.delete(film.id); if (!state.meta[film.id]) { lose(film.id); } }
   }
   working--;
 }
 
 let gathering = false;
 /** Gathers what is missing for every film on this phone, one after another with a rest between, so that they can be ordered and found by the people who made them. */
-export async function wantAll(films: Film[]): Promise<void> {
+export async function wantAll(films: Film[], wanted: () => boolean): Promise<void> {
   if (gathering || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
   gathering = true;
   for (const film of films) {
+    if (!wanted()) break;
     const known = state.meta[film.id];
     if ((known && !isStale(known)) || tried.has(film.id)) continue;
     wantMeta(film);
     // Each film needs several requests, and the Worker takes only so many a minute.
-    do await new Promise((done) => setTimeout(done, 1500)); while (working || document.hidden);
+    do await new Promise((done) => setTimeout(done, 1500)); while (wanted() && (working || document.hidden));
     if (!navigator.onLine || !tried.has(film.id)) break; // it could not be reached, and the rest wait until the page is opened again
   }
   gathering = false;

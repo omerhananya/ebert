@@ -112,3 +112,9 @@ test('people: someone has one picture, that of the work they are known for', () 
   assert.ok(writesToo(films));
   assert.ok(!writesToo(films.slice(1).concat(credit('D', '2007-01-01', 10, ['directing']))));
 });
+
+test('people: every film on this phone is shown, however many there are', () => {
+  const films = Array.from({ length: 40 }, (_, i) => credit(`Film ${i}`, `${1980 + i}-01-01`, 100 + i)), here = (f: Credit) => f.votes < 130;
+  assert.equal(filmsOf(person(films), 'camera', '2026-12-26', here).length, 30);
+  assert.equal(filmsOf(person(films), 'camera', '2026-12-26', (f) => f.votes < 110).length, 24);
+});
