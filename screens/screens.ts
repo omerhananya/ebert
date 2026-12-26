@@ -387,6 +387,12 @@ test('a film that has been seen is scored on its page, and the score is there on
   await own.close();
 });
 
+test('no page of a film ends on a Next', async () => {
+  const { page, phone: own } = await phone();
+  for (const part of ['sound', 'theme-1', 'theme-2', 'theme-3', 'debate']) { await visit(page, `film/${FILM}/${part}`); assert.equal(await page.getByText(/^Next:/).count(), 0, part); }
+  await own.close();
+});
+
 test('the end of an evening leads on, and back again', async () => {
   const { page, phone: own, errors } = await phone();
   await page.evaluate(() => new Promise<void>((done, fail) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
@@ -537,7 +543,7 @@ test('a note is still there after the app is closed, and so are words not saved 
   await visit(page, 'notebook');
   await page.getByText('Oil, and milk.').first().waitFor();
   assert.equal(await page.locator('.evening').count(), 1); // it opens by evening
-  const seen: Record<string, string> = { Film: '.row-of', Pillar: '.stops', Evening: '.evening' };
+  const seen: Record<string, string> = { Film: '.row-of', Pillar: '.stops', Date: '.evening' };
   for (const way of Object.keys(seen)) {
     await page.locator('.turns .sort > button').tap();
     await page.locator('.choices button', { hasText: way }).tap();

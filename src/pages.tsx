@@ -161,13 +161,6 @@ export function Beads({ path, stops, page, quiet }: { path: (page: string) => st
   );
 }
 
-/** At the end of a page that is last among those on the rail, the way on to the next part. */
-export function Onward({ film, pack, page }: { film: Film; pack: Pack; page: string }) {
-  const { parts, at } = useTrail(film, pack, page), next = parts[at + 1]?.[0];
-  if (!next || parts[at].at(-1)?.page !== page) return null;
-  return <a class="onward label hot" href={filmPath(film, next.page)}>Next: {next.name}</a>;
-}
-
 export interface PageProps { film: Film; pack: Pack; scene: Scene; watched: boolean }
 
 function Said({ pack, note }: { pack: Pack; note: PackNote }) {
@@ -265,27 +258,26 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
           ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} /></section>
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
         {watched && <Yours film={film} pillar={pillar} />}
-        <Onward film={film} pack={pack} page={pillar} />
       </Unfolding>
       <Top back={film.title} film={film} />
     </>
   );
 }
 
-/** Where a theme's ribbon ends: the other films that have it, each on a bead. Only their posters, and nothing of what is said there. */
-function Hung({ theme, colour, films }: { theme: string; colour: string; films: ReturnType<typeof alsoAbout> }) {
+/** Where a theme's ribbon ends: the other films that have it, each on a bead. The fewer there are, the larger. Only their posters, and nothing of what is said there. */
+function Hung({ theme, colour, ground, films }: { theme: string; colour: string; ground: string; films: ReturnType<typeof alsoAbout> }) {
   const { box, beads } = useBeads();
   return (
-    <section class="also-in" ref={box}>
-      <Picture draw={(g, w, h, t) => drawHung(g, w, h, t, colour, 14, beads(g))} />
-      <h2 class="caption">{theme} is also in</h2>
+    <section class={`also-in of-${films.length}`} ref={box} aria-label={`${theme} is also in`}>
+      <Picture draw={(g, w, h, t) => { const [words, ...ends] = beads(g); if (words) drawHung(g, w, h, t, colour, ground, words.y, ends); }} />
+      <h2><i data-full={1} />Also in</h2>
       <ol>{films.map(({ film, page }) => <Hanging key={film.id} film={film} page={page} />)}</ol>
     </section>
   );
 }
 function Hanging({ film, page }: { film: Film; page: string }) {
   const missing = useMissing(film); // a poster that is not there has the name on it
-  return <li><i data-full={1} /><a href={filmPath(film, page)} aria-label={film.title}><Poster film={film} />{!missing && <span>{film.title}</span>}</a></li>;
+  return <li style={{ '--long': Math.max(...film.title.split(' ').map((word) => word.length)) } as CSSProperties}><i data-full={1} /><a href={filmPath(film, page)} aria-label={film.title}><Poster film={film} />{!missing && <span>{film.title}</span>}</a></li>;
 }
 
 export function ThemePage({ film, pack, scene, watched, index }: PageProps & { index: number }) {
@@ -302,8 +294,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
             ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading"><Told pack={pack} text={l.text} /></p><By pack={pack} item={l} /></div>
             : <div class="said waiting" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="body">Opens after the film.</p></div>)}
         </div>
-        {others.length > 0 && <Hung theme={theme.name} colour={colour} films={others} />}
-        <Onward film={film} pack={pack} page={`theme-${index + 1}`} />
+        {others.length > 0 && <Hung theme={theme.name} colour={colour} ground={ground} films={others} />}
       </Unfolding>
       <Top back={film.title} film={film} />
     </div>
@@ -317,7 +308,6 @@ export function Plain({ title, film, pack, watched, page, children }: { title: s
       <Top back={film.title} film={film} />
       <h1 class="display">{title}</h1>
       {children}
-      <Onward film={film} pack={pack} page={page} />
     </div>
   );
 }
@@ -352,7 +342,6 @@ export function Debate({ film, pack, scene }: PageProps) {
             <div class="ebb"><Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, voice, LIFT)} /></div>
           </section>
         ))}
-        <Onward film={film} pack={pack} page="debate" />
       </Unfolding>
       <Top back={film.title} film={film} />
     </>
@@ -495,7 +484,6 @@ export function Reading({ film, pack, scene }: PageProps) {
           })}
           <Picture class="marks" draw={(g, w, h, t) => drawMarks(g, w, h, t, scene.colours[0], beads(g).map((bead, i) => ({ ...bead, colour: items[i]?.colour ?? scene.colours[0] })))} />
         </div>
-        <Onward film={film} pack={pack} page="reading" />
       </Unfolding>
       <Top back={film.title} film={film} />
     </>
