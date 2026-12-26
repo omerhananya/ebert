@@ -54,13 +54,23 @@ At least half of all these paragraphs bring two or more people together. Where t
 
 A short quote may stand inside a paragraph, in curly quotation marks, if the same words are in `quote`. At most one quote per source in the whole pack, under 15 words, exactly as printed.
 
+## The line
+
+`line` stands under the film's name on Tonight, before anyone has seen it: `text`, the `person` who said it, and its `source`. Choose it as you would an excerpt.
+
+- Someone who made the film said it, about this film or about making it. Never a critic.
+- Exactly as printed, under 15 words, without quotation marks. You may take part of a sentence, if what is left still says what the person meant.
+- It makes sense to someone who knows nothing about the film, and gives nothing away.
+- Of several, prefer a whole sentence. Never one that only praises the film or someone in it.
+- It counts as the one quote of its source. If a note already quotes that source, use the same words.
+
 ## Themes
 
 A theme runs through the whole film. It is not a pillar's idea, and it is not an opinion about the film.
 
 - 2 or 3 themes. Each is raised by at least two people and appears in at least three pillars. People interviewed together count as one voice, and so does one person in two places.
 - If more than three qualify, keep those raised by the most people, then those in the most pillars.
-- `name`: one general word or two, such as Family or Faith. Never the plot or the setting, such as The oil business, and never a conclusion, such as The failure of the American dream.
+- `name`: one general word, such as Family or Faith, in its plainest form: not The family or Families. Choose the word that says best what the sources say of this film, and never one because another pack has it: truth and honesty are two themes. Never the plot or the setting, such as The oil business, and never a conclusion, such as The failure of the American dream.
 - `links`: one line per pillar where people raise it, 25 words at most. Leave out a pillar nobody connects to it.
 - `words`: words or short phrases that show a source is talking about the theme. Every source cited under it must contain at least one. Use specific words, never ones like film or scene.
 
@@ -97,7 +107,7 @@ Do not change `content/questions.json`.
   "story, after": { "source-id": "an exact passage" },
   "theme Family, camera": { "source-id": "an exact passage" },
   "reaction 1, view 2": {}, "anecdote 1": {}, "during 1": {},
-  "drewOn 1": {}, "terms 1": {}, "facts, shotSeconds": {}, "facts, buzz": {}
+  "line": {}, "drewOn 1": {}, "terms 1": {}, "facts, shotSeconds": {}, "facts, buzz": {}
 }
 ```
 

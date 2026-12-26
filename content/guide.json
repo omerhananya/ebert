@@ -98,6 +98,7 @@
       "id": "suspense",
       "name": "Suspense",
       "ask": "What changes when you know about the bomb?",
+      "pillar": "story",
       "source": "film-art",
       "at": "pages 88 to 91",
       "words": [
@@ -144,6 +145,7 @@
       "id": "focus",
       "name": "Focus",
       "ask": "Where do you look first?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 172 to 174",
       "words": [
@@ -197,6 +199,7 @@
       "id": "framing",
       "name": "Framing",
       "ask": "What changes when you move closer?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 186 to 190, 199, and 200",
       "words": [
@@ -246,6 +249,7 @@
       "id": "close-up",
       "name": "Close-up",
       "ask": "What is this person feeling?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 123, 134, 189, 190, and 226",
       "words": [
@@ -291,6 +295,7 @@
       "id": "cut",
       "name": "Cut",
       "ask": "When would you cut?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 217, 218, 220, 224, 225, and 273",
       "words": [
@@ -341,6 +346,7 @@
       "id": "score",
       "name": "Score",
       "ask": "How much does the music change?",
+      "pillar": "sound",
       "source": "film-art",
       "at": "pages 277, 278, and 285",
       "words": [
@@ -1856,6 +1862,7 @@
       "id": "cause-and-effect",
       "name": "Cause and effect",
       "ask": "Why did that happen?",
+      "pillar": "story",
       "source": "film-art",
       "at": "pages 63 and 77 to 80",
       "words": [
@@ -1916,6 +1923,7 @@
       "id": "time",
       "name": "Time",
       "ask": "What if the end came first?",
+      "pillar": "story",
       "source": "film-art",
       "at": "pages 80 to 85",
       "words": [
@@ -1977,6 +1985,7 @@
       "id": "openings-and-endings",
       "name": "Openings and endings",
       "ask": "When does a film begin?",
+      "pillar": "story",
       "source": "film-art",
       "at": "pages 86, 87, 95, and 96",
       "words": [
@@ -2038,6 +2047,7 @@
       "id": "through-their-eyes",
       "name": "Through their eyes",
       "ask": "Are we looking, or are they?",
+      "pillar": "story",
       "source": "film-art",
       "at": "pages 91 to 94, and 290",
       "words": [
@@ -2100,6 +2110,7 @@
       "id": "narrators",
       "name": "Narrators",
       "ask": "Who is telling you this?",
+      "pillar": "story",
       "source": "film-art",
       "at": "pages 94, 97, and 98",
       "words": [
@@ -2221,6 +2232,7 @@
       "id": "light",
       "name": "Light",
       "ask": "What does the dark hide?",
+      "pillar": "staging",
       "source": "film-art",
       "at": "pages 124 to 130",
       "words": [
@@ -2285,6 +2297,7 @@
       "id": "colour",
       "name": "Colour",
       "ask": "What did you see first?",
+      "pillar": "staging",
       "source": "film-art",
       "at": "pages 118 to 121, 130, 131, 144, 147, and 150",
       "words": [
@@ -2345,6 +2358,7 @@
       "id": "off-screen",
       "name": "Off screen",
       "ask": "What is just past the edge?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 85, and 185 to 187",
       "words": [
@@ -2398,6 +2412,7 @@
       "id": "moving-camera",
       "name": "The moving camera",
       "ask": "Who is moving, you or the picture?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 194 to 199",
       "words": [
@@ -2463,6 +2478,7 @@
       "id": "long-takes",
       "name": "Long takes",
       "ask": "What if nobody cuts?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 209 to 215",
       "words": [
@@ -2525,6 +2541,7 @@
       "id": "continuity",
       "name": "Continuity",
       "ask": "Why didn’t you notice the cut?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 230 to 235, 246, 254, and 255",
       "words": [
@@ -2588,6 +2605,7 @@
       "id": "crosscutting",
       "name": "Crosscutting",
       "ask": "Will they get there in time?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 82, 244, and 245",
       "words": [
@@ -2651,6 +2669,7 @@
       "id": "jump-cuts",
       "name": "Jump cuts",
       "ask": "Did you just miss something?",
+      "pillar": "camera",
       "source": "film-art",
       "at": "pages 254 to 256",
       "words": [
@@ -2704,6 +2723,7 @@
       "id": "sound-off-screen",
       "name": "Sound off screen",
       "ask": "What did you hear, but not see?",
+      "pillar": "sound",
       "source": "film-art",
       "at": "pages 286 to 291, and 298",
       "words": [

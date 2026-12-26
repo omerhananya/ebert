@@ -16,6 +16,10 @@ test('accepts a complete pack', () => assert.deepEqual(checkPack(fixture(), 'fix
 test('rejects a file not named after its film', () => assert.match(checkPack(fixture(), 'other')[0], /named after/));
 
 broken('a note with no source', (p) => { p.pillars.story.notes[0].sources = []; }, /story\/notes\/0\/sources/); // rule 1
+broken('a line by a critic', (p) => { p.line = { text: 'a short fixture line', person: 'Fixture Speaker Two', source: 'admirer' }; }, /line: "Fixture Speaker Two" has to be someone who made the film/);
+broken('a line by someone who does not speak in its source', (p) => { p.line!.person = 'Someone Else'; }, /line: "Someone Else"/);
+broken('a line as long as a paragraph', (p) => { p.line!.text = 'word '.repeat(15).trim(); }, /line: it must be under 15 words/);
+broken('no line', (p) => { delete p.line; }, /line/);
 broken('a cue citing an unknown source', (p) => { p.during[0].sources = ['ghost']; }, /during 1: no source called "ghost"/);
 broken('an influence citing an unknown source', (p) => { p.drewOn[0].sources = ['ghost']; }, /drewOn 1/);
 broken('a term citing an unknown source', (p) => { p.terms[0].sources = ['ghost']; }, /terms 1/);
@@ -40,6 +44,7 @@ broken('too few cues', (p) => { p.during.length = 3; }, /during/);
 
 broken('a missing pillar', (p) => { delete p.pillars.acting; }, /acting/);
 broken('a title too long for the banner', (p) => { p.pillars.story.title = 'x'.repeat(41); }, /story\/title/);
+broken('a theme of two words', (p) => { p.themes[0].name = 'The truth'; }, /themes\/0\/name/);
 broken('a theme only one person raises', (p) => { for (const l of p.themes[0].links) l.sources = ['camera']; }, /only one person raises it/);
 broken('a theme in two pillars only', (p) => { p.themes[0].links.pop(); }, /themes\/0\/links/);
 broken('a theme linked twice to one pillar', (p) => { p.themes[0].links[1].pillar = 'story'; }, /story is linked twice/);

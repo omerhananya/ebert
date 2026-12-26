@@ -38,6 +38,11 @@
       "quotedBy": "Fixture Magazine"
     }
   ],
+  "line": {
+    "text": "a short fixture quote",
+    "person": "Fixture Speaker One",
+    "source": "camera"
+  },
   "pillars": {
     "story": {
       "title": "Fixture idea about story.",
@@ -178,7 +183,7 @@
   },
   "themes": [
     {
-      "name": "Fixture theme 1",
+      "name": "Fixture",
       "words": [
         "fixture"
       ],
@@ -210,7 +215,7 @@
       ]
     },
     {
-      "name": "Fixture theme 2",
+      "name": "Another",
       "words": [
         "fixture"
       ],

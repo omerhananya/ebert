@@ -51,7 +51,7 @@ async function visit(page: Page, to: string) {
 }
 const at = (page: Page) => page.evaluate(() => location.hash.replace(/^#\/?/, ''));
 
-const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes', 'before', 'watch', 'finished', 'moments'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
+const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes', 'before', 'watch', 'finished', 'moments', 'noticed'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
 for (const [name, how] of [['an iPhone', {}], ['a narrow phone', { width: 320, height: 568 }], ['very large text', { largeText: true }], ['no connection to the Worker', { online: false }]] as const)
   test(`every page opens, says its name, and is no wider than the screen: ${name}`, async () => {
     const { page, phone: own, errors } = await phone(how);
@@ -136,6 +136,39 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await page.getByRole('button', { name: 'Save' }).tap();
   await page.waitForFunction(() => location.hash.endsWith('/moments'));
   await page.getByText('A match, and then the well.').waitFor();
+  await page.getByRole('link', { name: 'What others noticed' }).tap();
+  await page.locator('.pages section').first().waitFor();
+  assert.equal(await page.locator('.pages section').count(), 5);
+  for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of what others noticed does not fit');
+  await page.locator('.primer > .btn').tap(); // nothing is tied to this film here, so the evening ends
+  await page.waitForFunction((film) => location.hash === `#/film/${film}`, FILM);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('the end of an evening leads on, and back again', async () => {
+  const { page, phone: own, errors } = await phone();
+  await page.evaluate(() => new Promise<void>((done, fail) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    const library = got.result, film = (id: string, title: string, tmdbId: number, markedWatched: string | null) => ({ id, title, year: 2007, filmLink: null, tmdbId, shortLink: null, seen: false, markedWatched, rating: null });
+    // The open page may have added the film by now.
+    library.films = library.films.filter((f: { id: string }) => f.id !== 'no-country-for-old-men-2007');
+    library.films.push(film('no-country-for-old-men-2007', 'No Country for Old Men', 6977, '2026-12-26'), film('zodiac-2007', 'Zodiac', 1949, null));
+    library.watchlist.push({ filmId: 'zodiac-2007', added: '2026-10-01' });
+    library.notes.push({ id: 'one', filmId: 'no-country-for-old-men-2007', text: 'The phone downstairs', pillar: 'sound', moment: 'during', at: 2460, createdAt: '2026-12-26T20:41:00.000Z', updatedAt: '2026-12-26T20:41:00.000Z' });
+    kv.put(library, 'library'); kv.put('from the second test', 'version');
+  }; all.oncomplete = () => { asked.result.close(); done(); }; all.onabort = () => fail(all.error); }; }));
+  await visit(page, 'film/no-country-for-old-men-2007/noticed');
+  await page.getByRole('link', { name: 'Where next' }).tap();
+  await page.getByText('The phone downstairs').waitFor();
+  await page.getByText('In the same chapter, and on your watchlist').waitFor();
+  await page.getByText('Sound off screen').tap();
+  await page.waitForFunction(() => location.hash.startsWith('#/guide/sound-off-screen'));
+  await page.locator('.top .back').first().tap();
+  await page.waitForFunction(() => location.hash.endsWith('/next'));
+  await visit(page, 'film/no-country-for-old-men-2007/sound');
+  await page.getByText('You, at 0:41').waitFor();
+  await visit(page, '');
+  assert.equal(await page.locator('.tonight h1').first().textContent(), 'Zodiac'); // it stands first tonight
   assert.deepEqual(errors, []);
   await own.close();
 });

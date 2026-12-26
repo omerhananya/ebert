@@ -25,7 +25,7 @@ export function checkSources(pack: Pack, evidence: Evidence, read: (id: string) 
     if (!passages.length || passages.some((p) => p.split(' ').length < 4)) problems.push(`${where}: no passage of any length from "${id}" to show where this comes from`);
     for (const p of passages) if (!flat(texts.get(id) ?? '').includes(p)) problems.push(`${where}: “${p}” is not in the text of "${id}"`);
   }
-  for (const [, { quote }] of notes)
+  for (const quote of [pack.line, ...notes.map(([, n]) => n.quote)])
     if (quote && !flat(texts.get(quote.source) ?? '').includes(flat(quote.text))) problems.push(`"${quote.text}" is not in the text of "${quote.source}"`);
   for (const theme of pack.themes) for (const id of theme.links.flatMap((l) => l.sources))
     if (!says(id, theme.words)) problems.push(`theme "${theme.name}": none of its words are in the text of "${id}"`);

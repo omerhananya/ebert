@@ -4,20 +4,40 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawMarks, drawPrimer, legible, PRIMER } from './art.ts';
 import { begin, canBeOver, clockOf, finish, keepMoment, momentsOf, type Film } from './library.ts';
 import { addNote, Paper, useDraft } from './notes.tsx';
-import { pillarName, primerOf, type Pack } from './pack.ts';
-import { Backdrop, By, filmPath, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { leadsOn, whereNext } from './next.ts';
+import { pillarName, primerOf, type Pack, type Pillar } from './pack.ts';
+import { Backdrop, By, filmPath, Poster, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
+import { WAVES } from './scene.ts';
 import { draft, edit, useStore } from './store.ts';
 import { Told } from './terms.tsx';
 import { go } from './way.ts';
 
 /** The pages that belong to the evening. The app is never reloaded under them. */
-export const EVENING = /^(before|watch|finished|moments|stayed)$/;
+export const EVENING = /^(before|watch|finished|moments|stayed|noticed|next)$/;
 const ABOVE = 154, LOWEST = 0.57; // px of poster and ribbons left over the words, and how far down the page the words begin at most
 
-/** What the pack says of each pillar that spoils nothing, one at a time. The ribbons bend from one pillar into the next under the finger. */
-export function Primer({ film, pack }: { film: Film; pack: Pack }) {
-  const scene = useScene(film, pack), box = useRef<HTMLElement>(null), row = useRef<HTMLDivElement>(null), parts = primerOf(pack), pillars = parts.map((p) => p.pillar);
+/** What the pack says of each pillar that spoils nothing, one at a time. */
+export const Primer = ({ film, pack }: { film: Film; pack: Pack }) => <Swiped film={film} pack={pack} name="Before you watch" on={['The film has started', 'watch']}
+  parts={primerOf(pack).map(({ pillar, note }) => ({ pillar, head: pillarName(pillar), text: note.text, sources: note.sources }))} />;
+
+/** Its twin, for after the film and after the reader's own moments: what other people noticed, and where. */
+export function Noticed({ film, pack }: { film: Film; pack: Pack }) {
+  const { library, meta, packs } = useStore(), more = leadsOn(whereNext(library, film, meta, packs));
+  return <Swiped film={film} pack={pack} name="What others noticed" on={more ? ['Where next', 'next'] : ['Done for tonight', '']}
+    parts={pack.during.map(({ pillar, trigger, notice, sources }) => ({ pillar, head: trigger, text: notice, sources, long: true }))} />;
+}
+/** The page after the reader's own words: what others noticed, or else where the film leads, or else its own page. */
+function useAfter(film: Film): [name: string, to: string] {
+  const { library, meta, packs } = useStore();
+  if (packs.get(film.id)?.during.length) return ['What others noticed', filmPath(film, 'noticed')];
+  return leadsOn(whereNext(library, film, meta, packs)) ? ['Where next', filmPath(film, 'next')] : ['Go to the film', filmPath(film)];
+}
+
+interface Part { pillar: Pillar; head: string; text: string; sources: string[]; long?: boolean }
+/** Pages side by side, under the poster. The ribbons bend from one pillar into the next under the finger. */
+function Swiped({ film, pack, name, parts, on }: { film: Film; pack: Pack; name: string; parts: Part[]; on: [name: string, page: string] }) {
+  const scene = useScene(film, pack), box = useRef<HTMLElement>(null), row = useRef<HTMLDivElement>(null), pillars = parts.map((p) => p.pillar);
   // Every page of words begins at one height: where the longest of them still ends on the screen.
   useLayoutEffect(() => {
     const fit = () => {
@@ -34,19 +54,19 @@ export function Primer({ film, pack }: { film: Film; pack: Pack }) {
   }, []);
   return (
     <main class="primer" tabIndex={-1} ref={box} style={{ ...tint(useLook(film)), '--above': `${ABOVE}px` } as CSSProperties}>
-      <h1 class="unseen">{film.title}, before you watch</h1>
+      <h1 class="unseen">{film.title}, {name.toLowerCase()}</h1>
       <div class="opening"><Backdrop film={film} /><header /></div>
       <Picture draw={(g, w, h, t) => {
         const scale = h / PRIMER.height, at = (row.current?.scrollLeft ?? 0) / (row.current?.clientWidth || 1);
         g.scale(scale, scale);
         drawPrimer(g, w / scale, t, scene, pillars, moving() ? at : Math.round(at));
       }} />
-      <div class="pages" ref={row} tabIndex={0} role="region" aria-label="Before you watch. Swipe for the next pillar.">
-        {parts.map(({ pillar, note }) => (
-          <section key={pillar}><div><h2>{pillarName(pillar)}</h2><p class="reading"><Told pack={pack} text={note.text} /></p><By pack={pack} item={note} /></div></section>
+      <div class="pages" ref={row} tabIndex={0} role="region" aria-label={`${name}. Swipe for the next page.`}>
+        {parts.map((part) => (
+          <section key={part.head}><div><h2 class={part.long ? 'long' : undefined}>{part.head}</h2><p class="reading"><Told pack={pack} text={part.text} /></p><By pack={pack} item={part} /></div></section>
         ))}
       </div>
-      <a class="btn primary label" href={filmPath(film, 'watch')}>The film has started</a>
+      <a class="btn primary label" href={filmPath(film, on[1] || undefined)}>{on[0]}</a>
       <Top back={film.title} />
     </main>
   );
@@ -141,7 +161,7 @@ export function Finished({ film }: { film: Film }) {
 
 /** The moments kept, in the order of the film. Each opens on paper, to say what it was. */
 export function Moments({ film }: { film: Film }) {
-  const { library } = useStore(), look = useLook(film), kept = momentsOf(library, film.id), { box, beads } = useBeads(), colour = look.colours[0];
+  const { library } = useStore(), look = useLook(film), kept = momentsOf(library, film.id), { box, beads } = useBeads(), colour = look.colours[0], [name, to] = useAfter(film);
   return (
     <main class="moments" tabIndex={-1} ref={box} style={tint(look)}>
       <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, colour, beads(g).map((bead) => ({ ...bead, colour })))} />
@@ -156,7 +176,7 @@ export function Moments({ film }: { film: Film }) {
           </a></li>
         ))}
       </ol>
-      <a class="btn primary label" href={filmPath(film)}>Go to the film</a>
+      <a class="btn primary label" href={to}>{name}</a>
       <Top back={film.title} />
     </main>
   );
@@ -164,7 +184,27 @@ export function Moments({ film }: { film: Film }) {
 
 /** When nothing was kept, one question about the whole of it. */
 export function Stayed({ film }: { film: Film }) {
-  const { text, write, save } = useDraft(`${film.id} stayed`), home = filmPath(film);
-  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after' }))) go(home); };
-  return <Paper film={film} name="What stayed with you?" idea="Before you read what anyone else thought." text={text} write={write} onSave={done} under={<a class="btn quiet label" href={home}>Skip</a>} />;
+  const { text, write, save } = useDraft(`${film.id} stayed`), [, to] = useAfter(film);
+  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after' }))) go(to); };
+  return <Paper film={film} name="What stayed with you?" idea="Before you read what anyone else thought." text={text} write={write} onSave={done} under={<a class="btn quiet label" href={to}>Skip</a>} />;
+}
+
+/** Where the film leads: a chapter of the Guide that names it, and a film that is tied to it. A line runs only between things that belong together. */
+export function WhereNext({ film }: { film: Film }) {
+  const { library, meta, packs } = useStore(), { moment, chapter, film: other } = whereNext(library, film, meta, packs), look = useLook(film), theirs = useLook(other?.film ?? film), { box, beads } = useBeads();
+  const tones = [look.colours[0], ...(chapter ? [WAVES[1]] : []), ...(other ? [theirs.colours[0]] : [])];
+  const why = other && (other.inChapter ? 'In the same chapter, and on your watchlist' : `${other.says[0].toUpperCase()}${other.says.slice(1)}${other.listed ? ', and on your watchlist' : ''}`);
+  return (
+    <main class="moments next" tabIndex={-1} ref={box} style={tint(look)}>
+      <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, null, beads(g).map((bead, i) => ({ ...bead, colour: tones[i] })))} />
+      <h1 class="display">Where next</h1>
+      <ol>
+        <li><div><i data-full={1} /><span class="caption" style={{ color: legible(tones[0]) }}>{moment ? clockOf(moment.at) : 'You watched'}</span><span class="title">{moment ? moment.text : film.title}</span></div></li>
+        {chapter && <li><a href={`#/guide/${chapter.id}/${film.id}/next`}><i data-full={0} /><span class="title">{chapter.name}</span><span class="caption" style={{ color: legible(WAVES[1]) }}>{chapter.ask}</span></a></li>}
+        {other && <li><a class="to-film" href={filmPath(other.film)}><i data-full={0} /><span class="small-poster"><Poster film={other.film} /></span><span><span class="title">{other.film.title}</span><span class="caption soft">{why}</span></span></a></li>}
+      </ol>
+      <a class="btn primary label" href={filmPath(film)}>Done for tonight</a>
+      <Top back={film.title} />
+    </main>
+  );
 }

@@ -27,6 +27,7 @@ export function parts(pack: Pack) {
   const links = pack.themes.flatMap((t) => t.links.map((l) => [`theme ${t.name}, ${l.pillar}`, l] as const));
   const cited: [string, string[]][] = [...notes, ...links].map(([where, n]) => [where, n.sources]);
   for (const part of ['during', 'reading', 'drewOn', 'terms'] as const) pack[part].forEach((item, i) => cited.push([`${part} ${i + 1}`, item.sources]));
+  if (pack.line) cited.push(['line', [pack.line.source]]);
   for (const key of ['shotSeconds', 'musicMinutes'] as const) if (pack.facts[key]) cited.push([`facts, ${key}`, pack.facts[key].sources]);
   for (const s of pack.facts.sound ?? []) cited.push([`facts, ${s.word}`, s.sources]);
   return { pillarNotes, views, notes, links, cited };
@@ -56,6 +57,12 @@ export function checkPack(pack: Pack, slug: string): string[] {
   for (const [where, item] of [...links, ...pack.during.map((c, i) => [`during ${i + 1}`, { text: `${c.trigger} ${c.notice}` }] as const)])
     if (/["“”]/.test(item.text)) problems.push(`${where}: quoted words belong in a note's "quote"`);
   for (const id of repeated(notes.flatMap(([, n]) => (n.quote ? [n.quote.source] : [])))) problems.push(`sources: "${id}" is quoted more than once`);
+
+  const line = pack.line!, by = pack.sources.find((s) => s.id === line.source);
+  if (words(line.text) >= 15) problems.push('line: it must be under 15 words');
+  if (/["“”]/.test(line.text)) problems.push('line: leave out the quotation marks, the app adds them');
+  if (by && (by.role !== 'filmmaker' || !by.person.includes(line.person))) problems.push(`line: "${line.person}" has to be someone who made the film, and speak in "${by.id}"`);
+  if (notes.some(([, n]) => n.quote?.source === line.source && n.quote.text !== line.text)) problems.push(`line: "${line.source}" is quoted already, so use the same words or another source`);
 
   // The film's makers are named in the text. Critics and scholars are credited underneath it.
   const said: [string, string, string[]][] = [

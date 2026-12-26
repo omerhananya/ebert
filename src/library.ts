@@ -336,13 +336,13 @@ export function picks(library: Library, left: Film[], details: Details): Film[] 
   return chosen;
 }
 
-/** The films on Tonight, the large one first: the film he chose, the suggestions, then the watchlist. A film just taken off tonight goes last. */
-export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}): Film[] {
+/** The films on Tonight, the large one first: the film he chose, the one the last evening `led` to, the suggestions, then the watchlist. A film just taken off tonight goes last. */
+export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}, led?: string): Film[] {
   const chosen = library.films.filter((f) => f.id === library.pinned), all = watchlist(library, packs, asked).filter((f) => !chosen.includes(f));
   const left = all.filter((f) => !passed.has(f.id));
   // Suggestions come from what the person put there, and only without any of that from the packs that fill it up.
   const own = left.filter((f) => f.id in asked || listedAs(library, f));
-  return [...new Set([...chosen, ...picks(library, own.length ? own : left, details), ...left, ...all])].slice(0, TONIGHT);
+  return [...new Set([...chosen, ...left.filter((f) => f.id === led), ...picks(library, own.length ? own : left, details), ...left, ...all])].slice(0, TONIGHT);
 }
 
 /** Names or words in a sentence: "A and B", or "A, B, and C". */
@@ -475,15 +475,16 @@ const ROLES: [says: string, who: (meta: Meta) => string[]][] = [
     .map(([says, ...jobs]): [string, (meta: Meta) => string[]] => [says, (meta) => meta.crew.filter((c) => jobs.includes(c.job)).map((c) => c.name)]),
   ['starring', (meta) => meta.cast ?? []],
 ];
-/** What two films share, in words: someone who did the same work on both, or else a theme of the same name. */
-export function sharedBy(a: string, b: string, meta: Record<string, Meta>, packs: Map<string, Pack>): string | null {
-  if (meta[a] && meta[b]) for (const [says, who] of ROLES) {
+/** What two films share, in words: someone who did the same work on both, or else a theme of the same name. The lower the `rank`, the sooner it was looked for. */
+export function sharing(a: string, b: string, meta: Record<string, Meta>, packs: Map<string, Pack>): { says: string; rank: number } | null {
+  if (meta[a] && meta[b]) for (const [rank, [says, who]] of ROLES.entries()) {
     const name = who(meta[a]).find((person) => who(meta[b]).includes(person));
-    if (name) return `also ${says} ${name}`;
+    if (name) return { says: `also ${says} ${name}`, rank };
   }
   const theme = packs.get(a)?.themes.find((t) => packs.get(b)?.themes.some((other) => plain(other.name) === plain(t.name)));
-  return theme ? `also about ${theme.name.toLowerCase()}` : null;
+  return theme ? { says: `also about ${theme.name.toLowerCase()}`, rank: ROLES.length } : null;
 }
+export const sharedBy = (...of: Parameters<typeof sharing>) => sharing(...of)?.says ?? null;
 /** The lines kept from other films that come back on this one, film by film, newest first. */
 export function returning(library: Library, filmId: string, meta: Record<string, Meta>, packs: Map<string, Pack>): { film: Film; why: string; lines: Words[] }[] {
   const kept = wordsOf(library).filter((w) => w.from && w.filmId !== filmId);

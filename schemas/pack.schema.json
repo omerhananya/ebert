@@ -6,6 +6,7 @@
   "required": [
     "film",
     "sources",
+    "line",
     "pillars",
     "themes",
     "during",
@@ -129,6 +130,29 @@
         }
       },
       "minItems": 1
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "person",
+        "source"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "person": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        }
+      }
     },
     "pillars": {
       "type": "object",
@@ -736,7 +760,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "pattern": "^\\S.{0,18}\\S$"
+            "pattern": "^[A-Z][A-Za-z-]{1,19}$"
           },
           "words": {
             "type": "array",

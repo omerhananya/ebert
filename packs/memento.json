@@ -193,6 +193,7 @@
       "access": "first-hand"
     }
   ],
+  "line": {"text": "a very simple story", "person": "Christopher Nolan", "source": "nolan-filmthreat"},
   "pillars": {
     "story": {
       "title": "A simple story, told out of order.",

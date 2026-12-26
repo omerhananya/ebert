@@ -21,6 +21,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 - **Tonight:** seven films at most: the film chosen for it, then the suggestions below, then the top of the watchlist. They all stand on the shelf, and one of them is shown large. A film taken off tonight goes last until the app is reopened.
 - **The shelf:** it never moves. The film that is shown stays in its place and stands a little taller. A finger can slide along it. A swipe on the large poster goes to the next film on the shelf or the one before, and a tap opens the film's page. The other film dissolves in as far as the finger has gone, and fully after 70% of the screen's width. Let go after 30 pixels it stays, and moved back again it goes.
+- **The line under a film with a pack:** the pack's own `line`: words of someone who made the film, with their name. `docs/PACK_AUTHOR.md` says how it is chosen. A film without a pack has none.
 - **Quick touches on the shelf:** the film touched stands up at once. The large poster takes 0.7 seconds to dissolve into the next and changes at most once every 0.6 seconds. Of the touches in between, only the last one counts.
 - **Left alone:** after 25 seconds the next film on the shelf is shown, and after the last the first again. Any touch starts the 25 seconds over. It stays on one film with the animations off, and while the app is out of sight.
 - **Touching the shelf:** a film that is not shown yet is shown. The one that is shown opens its page, once it has arrived.
@@ -48,6 +49,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 Up to three films from the watchlist, picked in this order:
 
+- **Where the last evening led:** the film named on Where next after the film watched last, if that viewing was marked in the app. It comes before the three.
 - **Same director:** the first film on the watchlist by the director of the film watched last. If there is none, the first from the same year.
 - **Shortest:** the shortest film left, if at least two running times are known.
 - **Waiting longest:** the film added longest ago, if at least two are left.
@@ -55,7 +57,7 @@ Up to three films from the watchlist, picked in this order:
 
 ## An evening with one film
 
-Tested in `test/library.test.ts`, `test/pack.test.ts` and `screens/screens.ts`.
+Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `screens/screens.ts`.
 
 - **Start watching:** on Tonight, for the film chosen for it. A film with a pack opens on the primer, any other on the ring. While a film is running, the same button is called Back to the film.
 - **The primer:** one page for each pillar, in their order. Each has the shortest of the pack's notes on that pillar that spoil nothing, with who said it and where. A pillar without such a note is left out. Nothing asks what to watch for.
@@ -66,6 +68,12 @@ Tested in `test/library.test.ts`, `test/pack.test.ts` and `screens/screens.ts`.
 - **A word with it:** waited for during five seconds, or for as long as it is being typed. Undo takes the moment away again. One that was begun is kept when the page is left.
 - **The film is over:** a film whose length is known, and of which at least 85 percent has passed, is marked as watched at once. Otherwise the app asks first. The day it was seen before is kept as a viewing.
 - **Afterwards:** the moments of that evening, in the order of the film, to say what each was. If none were kept, one question: what stayed with you. The moments of the latest evening are found again on the film's Notes page.
+- **What others noticed:** the page after the reader's own words, once the film has been seen: every cue of the pack, in the pack's order, with who said it and where. It is laid out like the primer.
+- **Where next:** the page after that. It names at most one chapter of the Guide and one film, and is left out when there is neither.
+- **Its chapter:** one that names this film. Of several, the first whose pillar the reader said a moment of this evening is about, or else the first in the Guide. A chapter's pillar follows from the chapter of *Film Art* that its pages are in. Whole kinds of film and movements have none.
+- **Its film:** first one on the reader's watchlist that the same chapter names. Then the one on the watchlist with the closest tie: the same person did the same work on both, looked for in the order given under "A kept line comes back", or else both packs have a theme of the same name. Of equal ties, the film higher on the watchlist. Only when none on the watchlist is tied to it, a film with a pack that has not been seen, found the same way. The page says what the tie is.
+- **How it begins:** with the moment, when the chapter is about the pillar the reader gave it. Otherwise with the film's title.
+- **On the page of a pillar:** once the film has been seen, the moments of the last evening that are about that pillar, and then the Guide's chapters on it that name the film.
 - **A moment without a word** is not among the notes, in the Notebook or under a film's title. It is in the backup.
 
 ## Film page
@@ -80,7 +88,7 @@ Tested in `test/library.test.ts`, `test/pack.test.ts` and `screens/screens.ts`.
 - **Lineage:** three kinds of films, in this order. Those the makers named as what they drew on, from the pack, with who said it and where. Then all of the director's, chosen like the films on a person's page, with this one among them. Then those on this phone that the cinematographer, the editor, the production designer or the composer also worked on, two people for each at most. A film named under one person of the crew is not named again under the next. "Also shot" and "also edited" are said only of those two, because TMDB's other jobs are gathered into one kind of work here.
 - **Two directors:** their films are in one list. When TMDB credits only one of them as the director of a film, it says "directed by" and the name.
 - **When there is a Lineage:** always, until its people have been looked up. After that only if there is another film to show. It is there with or without a pack, before the film and after.
-- **Terms:** a craft term the pack explains has a line under it, once in each paragraph, where it comes first: in the pillars, the themes, the answers in Debate and the primer. Capitals do not matter, a hyphen counts as a space, and a plural counts too. A term inside a longer one belongs to the longer one. A pack with a term that none of these use does not pass. Tested in `test/pack.test.ts`.
+- **Terms:** a craft term the pack explains has a line under it, once in each paragraph, where it comes first: in the pillars, the themes, the answers in Debate, the primer and what others noticed. Capitals do not matter, a hyphen counts as a space, and a plural counts too. A term inside a longer one belongs to the longer one. A pack with a term that none of these use does not pass. Tested in `test/pack.test.ts`.
 - **Without a pack:** the same page. The pillars do not open, and have no beads.
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom. The name opens under the finger all the way, and the page follows when the finger rests for a tenth of a second or is lifted. A page comes in a little from the side it lies on.
