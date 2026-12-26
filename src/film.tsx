@@ -53,6 +53,15 @@ function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }
 // Films whose waiting beads have already been seen filling up, until the app closes.
 const opened = new Set<string>();
 
+/** The other pages of a film: what each is called, and its sign. */
+const MARKS = {
+  debate: ['Debate', 'M4 5h11v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-4'],
+  stories: ['Anecdotes', 'M5.500 7h8A1.500 1.500 0 0 1 15 8.500v10a1.500 1.500 0 0 1-1.500 1.500h-8A1.500 1.500 0 0 1 4 18.500v-10A1.500 1.500 0 0 1 5.500 7zM8 4h10.500A1.500 1.500 0 0 1 20 5.500V17M7 11.500h5M7 15h3'],
+  lineage: ['Lineage', 'M8 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM20 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM14 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM6 7c0 5 6 4 6 10M18 7c0 5-6 4-6 10'],
+  reading: ['Reading', 'M10 14.500a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM21 14.500a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM10 14c1-1 3-1 4 0M3 14l2-8M21 14l-2-8'],
+  notes: ['Notes', 'M5 19l1-4L16.500 4.500l3 3L9 18zM14 7l3 3'],
+} as const;
+
 /** Every film's page, the same whether it has a pack or not, before the film and after. */
 function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?: Pack }) {
   const { library, meta } = useStore();
@@ -67,6 +76,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
   const notes = watched || wordsOf(library, film.id).length > 0, kin = useHasLineage(film, pack);
+  const pages = [pack && watched && 'debate', pack && watched && 'stories', kin && 'lineage', pack && 'reading', notes && 'notes'].filter((p): p is keyof typeof MARKS => !!p);
   return (
     <>
       <Leave film={film} />
@@ -98,7 +108,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         }} />}
         {PILLARS.map((p, i) => {
           return (
-            <div class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 34}px` }}>
+            <div class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 26}px` }}>
               {pack ? <a class="word" data-part={p} href={filmPath(film, p)}>{pillarName(p)}</a> : <span class="word">{pillarName(p)}</span>}
               {credits[p] && <span class="caption soft"><Credits film={film} text={credits[p]} work={workOf(p, credits[p])} /></span>}
             </div>
@@ -109,7 +119,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       {pack && (
         <nav class="bands-of" aria-label="Themes">
           {pack.themes.map((theme, i) => (
-            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(60px, 13.4vw, ${116 / theme.name.length}vw)`, '--ground': mix(ribbons[i].colour, GROUND, 0.27) } as CSSProperties}>
+            <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(36px, 9.2vw, ${116 / theme.name.length}vw)`, '--ground': mix(ribbons[i].colour, GROUND, 0.27) } as CSSProperties}>
               <span data-part={`theme-${i + 1}`}>{theme.name}</span>
               <Hush />
             </a>
@@ -117,12 +127,9 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         </nav>
       )}
       <div class="under">
-        {(pack || notes || kin) && (
-          <nav class="lines" aria-label="More on this film">
-            {pack && watched && <><a href={filmPath(film, 'debate')}><span data-part="debate">Debate</span></a><a href={filmPath(film, 'stories')}>Anecdotes</a></>}
-            {kin && <a href={filmPath(film, 'lineage')}><span data-part="lineage">Lineage</span></a>}
-            {pack && <a href={filmPath(film, 'reading')}><span data-part="reading">Reading</span></a>}
-            {notes && <a href={filmPath(film, 'notes')}><span data-part="notes">Notes</span></a>}
+        {pages.length > 0 && (
+          <nav class="marks-of" aria-label="More on this film">
+            {pages.map((page) => <a key={page} href={filmPath(film, page)} aria-label={MARKS[page][0]}><span data-part={page}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={MARKS[page][1]} /></svg></span></a>)}
           </nav>
         )}
         <Actions film={film} box={box} />
@@ -160,7 +167,7 @@ function Leave({ film }: { film: Film }) {
     if (!('IntersectionObserver' in window)) return;
     const height = bar.current!.offsetHeight - 24;
     const watcher = new IntersectionObserver((words) => { for (const { target, boundingClientRect } of words) target.classList.toggle('gone', boundingClientRect.top < height); }, { rootMargin: `${-height}px 0px 0px`, threshold: [0, 1] });
-    for (const word of document.querySelectorAll('.part, .bands-of a > span, .lines a')) watcher.observe(word);
+    for (const word of document.querySelectorAll('.part, .bands-of a > span, .marks-of a')) watcher.observe(word);
     return () => watcher.disconnect();
   });
   return <Top back={{ films: 'Films', notebook: 'Notebook', guide: 'Guide' }[wayUp()] ?? chapterAt(wayUp())?.name ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
@@ -186,12 +193,13 @@ function sites(film: Film, meta: Meta | undefined): [says: string, href: string,
 /** What is true of this film for the person using the app, and the film on other sites. */
 function Actions({ film, box }: { film: Film; box: RefObject<HTMLElement | null> }) {
   const { library, meta } = useStore();
-  const watched = isWatched(library, film), rating = ratingOf(library, film), onList = listedAs(library, film);
+  const watched = isWatched(library, film), onList = listedAs(library, film);
   const seen = viewingsOf(library, film.id), lastSeen = seen[0]?.date ?? film.markedWatched;
   const pinned = library.pinned === film.id;
   // Watched here can be undone here. A viewing from Letterboxd cannot.
   const fixed = watched && (!film.markedWatched || seen.length > 0);
   return (
+    <>
     <section class="own-beads" ref={box}>
       <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => choose(l, film.id)))}>Tonight</Toggle>
       {/* A film watched today would leave the list at once. */}
@@ -199,21 +207,22 @@ function Actions({ film, box }: { film: Film; box: RefObject<HTMLElement | null>
         <Toggle on={!!onList} onFlip={() => edit((l) => { if (onList) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>
       )}
       <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, !watched)}
-        detail={[lastSeen && day(lastSeen), rating !== null && `${rating}/5`].filter(Boolean).join(', ')}>Watched</Toggle>
-      <nav class="sites" aria-label="This film elsewhere">
-        {sites(film, meta[film.id]).map(([says, href, mark]) => (
-          <a key={says} href={href} target="_blank" rel="noopener noreferrer" aria-label={says} dangerouslySetInnerHTML={{ __html: mark }} />
-        ))}
-      </nav>
+        >Watched</Toggle>
     </section>
+    <nav class="sites" aria-label="This film elsewhere">
+      {sites(film, meta[film.id]).map(([says, href, mark]) => (
+        <a key={says} href={href} target="_blank" rel="noopener noreferrer" aria-label={says} dangerouslySetInnerHTML={{ __html: mark }} />
+      ))}
+    </nav>
+    </>
   );
 }
 
 /** A word at which a ribbon ends in a bead, filled when it is true of the film. */
-function Toggle({ on, fixed, detail, onFlip, children }: { on: boolean; fixed?: boolean; detail?: string; onFlip: () => void; children: string }) {
+function Toggle({ on, fixed, onFlip, children }: { on: boolean; fixed?: boolean; onFlip: () => void; children: string }) {
   return (
     <button class="own-bead" aria-pressed={on} disabled={fixed} onClick={onFlip}>
-      <span><span class="big" data-full={on ? 1 : 0}>{children}</span>{detail && <span class="caption soft">{detail}</span>}</span>
+      <span><span class="big" data-full={on ? 1 : 0}>{children}</span></span>
     </button>
   );
 }
