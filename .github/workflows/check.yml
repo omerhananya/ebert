@@ -1,6 +1,7 @@
 name: Check
 on:
   pull_request:
+  workflow_dispatch: # the workflow that researches a pack starts it on its own branch
 permissions:
   contents: read
 jobs:
