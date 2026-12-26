@@ -1,0 +1,639 @@
+{
+  "film": {
+    "title": "Memento",
+    "year": 2000,
+    "director": "Christopher Nolan",
+    "runtime": 113,
+    "letterboxd": "https://letterboxd.com/film/memento/",
+    "tmdbId": 77
+  },
+  "sources": [
+    {
+      "id": "nolan-filmthreat",
+      "person": "Christopher Nolan",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Film Threat",
+      "year": 2001,
+      "url": "https://filmthreat.com/uncategorized/part-3-nolan-christopher-with-interview-exclusive-an/",
+      "access": "first-hand"
+    },
+    {
+      "id": "nolan-press",
+      "person": "Christopher Nolan",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Press conference, published by The Japan Times",
+      "year": 2001,
+      "url": "https://www.japantimes.co.jp/culture/2001/10/31/films/film-reviews/backward-and-forward",
+      "access": "first-hand"
+    },
+    {
+      "id": "nolan-dga",
+      "person": "Christopher Nolan",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "DGA Quarterly",
+      "year": 2012,
+      "url": "https://www.dga.org/craft/dgaq/issues/1202-spring-2012/dga-interview-christopher-nolan",
+      "access": "first-hand"
+    },
+    {
+      "id": "nolan-cinephilia",
+      "person": "Christopher Nolan",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Total Film and other interviews, collected by Cinephilia & Beyond",
+      "year": 2020,
+      "url": "https://cinephiliabeyond.org/lived-all-our-best-times-left-with-the-worst-christopher-nolans-memento/",
+      "access": "second-hand",
+      "quotedBy": "Tim Pelan"
+    },
+    {
+      "id": "pearce-darkhorizons",
+      "person": "Guy Pearce",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Dark Horizons",
+      "year": 2001,
+      "url": "https://www.darkhorizons.com/?p=16073",
+      "access": "first-hand"
+    },
+    {
+      "id": "pearce-empire",
+      "person": "Guy Pearce",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Empire",
+      "year": 2020,
+      "url": "https://www.empireonline.com/movies/features/memento-guy-pearce-interview-working-with-christopher-nolan/",
+      "access": "first-hand"
+    },
+    {
+      "id": "tobolowsky",
+      "person": "Stephen Tobolowsky",
+      "role": "filmmaker",
+      "job": "Actor, Sammy Jankis",
+      "outlet": "Den of Geek",
+      "year": 2021,
+      "url": "https://www.denofgeek.com/movies/memento-sammy-jankis-stephen-tobolowsky/",
+      "access": "first-hand"
+    },
+    {
+      "id": "pantoliano",
+      "person": "Joe Pantoliano",
+      "role": "filmmaker",
+      "job": "Actor, Teddy",
+      "outlet": "Combustible Celluloid",
+      "year": 2001,
+      "url": "https://combustiblecelluloid.com/intjoepants.shtml",
+      "access": "first-hand"
+    },
+    {
+      "id": "dorn",
+      "person": "Dody Dorn",
+      "role": "filmmaker",
+      "job": "Editor",
+      "outlet": "MovieMaker",
+      "year": 2002,
+      "url": "https://www.moviemaker.com/the-thrill-of-living-on-the-edge-2/",
+      "access": "first-hand"
+    },
+    {
+      "id": "julyan",
+      "person": "David Julyan",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Ain't It Cool News",
+      "year": 2006,
+      "url": "https://legacy.aintitcool.com/node/31031",
+      "access": "first-hand"
+    },
+    {
+      "id": "taylor",
+      "person": "Charles Taylor",
+      "role": "critic",
+      "outlet": "Salon",
+      "year": 2001,
+      "url": "https://www.salon.com/2001/03/16/memento/",
+      "access": "first-hand"
+    },
+    {
+      "id": "klein",
+      "person": "Andy Klein",
+      "role": "critic",
+      "outlet": "Salon",
+      "year": 2001,
+      "url": "https://www.salon.com/2001/06/28/memento_analysis/",
+      "access": "first-hand"
+    },
+    {
+      "id": "tobias",
+      "person": "Scott Tobias",
+      "role": "critic",
+      "outlet": "The A.V. Club",
+      "year": 2012,
+      "url": "https://www.avclub.com/memento-s-puzzle-structure-hides-big-twists-and-bigger-1798234481",
+      "access": "first-hand"
+    },
+    {
+      "id": "fuchs",
+      "person": "Cynthia Fuchs",
+      "role": "critic",
+      "outlet": "Nitrate Online",
+      "year": 2001,
+      "url": "https://nitrateonline.com/2001/rmemento.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "interiors",
+      "person": "Mehruss Jon Ahi and Armen Karaoghlanian",
+      "role": "critic",
+      "job": "Writers on architecture and film",
+      "outlet": "Interiors",
+      "year": 2014,
+      "url": "https://www.intjournal.com/0714/memento",
+      "access": "first-hand"
+    },
+    {
+      "id": "bordwell",
+      "person": "David Bordwell",
+      "role": "scholar",
+      "job": "Film historian",
+      "outlet": "Observations on Film Art",
+      "year": 2012,
+      "url": "https://www.davidbordwell.net/blog/2012/08/19/nolan-vs-nolan/",
+      "access": "first-hand"
+    },
+    {
+      "id": "yeo",
+      "person": "Dennis Yeo",
+      "role": "scholar",
+      "outlet": "The Irish Journal of Gothic and Horror Studies",
+      "year": 2014,
+      "url": "https://irishgothicjournal.net/wp-content/uploads/2018/03/the-mindfreak.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "gillard",
+      "person": "Garry Gillard",
+      "role": "scholar",
+      "outlet": "Author's site; a later version is in Screen Education",
+      "year": 2005,
+      "url": "https://garrygillard.net/writing/memento.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell and Kristin Thompson",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 7th ed., glossary",
+      "year": 2004,
+      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf",
+      "access": "first-hand"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "A simple story, told out of order.",
+      "notes": [
+        {
+          "text": "Leonard Shelby cannot make new memories. He wants revenge on the man who murdered his wife, and he keeps track with notes, Polaroids and tattoos.",
+          "spoiler": "light",
+          "sources": ["klein", "tobias"]
+        },
+        {
+          "text": "Scenes in colour move backward, and scenes in black and white go forward between them. Nolan wanted to withhold from the audience what is withheld from Leonard. It is “a very simple story”, he says, told in an incredibly complicated way.",
+          "quote": { "text": "a very simple story", "source": "nolan-filmthreat" },
+          "spoiler": "none",
+          "sources": ["tobias", "nolan-press", "nolan-filmthreat"]
+        },
+        {
+          "text": "Nolan’s brother Jonathan had been fascinated by the disorder on a psychology course, and the film is based on his short story, Memento Mori. Nolan did not research it heavily, because he wanted to see the condition from Leonard’s point of view.",
+          "spoiler": "none",
+          "sources": ["nolan-filmthreat", "tobias"]
+        }
+      ],
+      "after": {
+        "text": "Leonard lies to himself, and to one critic that is the most telling revelation at the end. Another, after five viewings, still could not say what happened before the film begins. To a third the solution feels like a cheat, because the mystery evaporates.",
+        "spoiler": "full",
+        "sources": ["tobias", "klein", "taylor"]
+      }
+    },
+    "acting": {
+      "title": "Playing a man with no memory.",
+      "notes": [
+        {
+          "text": "Tobolowsky, who plays Sammy Jankis, calls it the most difficult part he has ever played: motivation moves an actor through a scene, and a character who can’t remember anything has none. Pearce, as Leonard, found freedom in letting go of emotional continuity.",
+          "spoiler": "none",
+          "sources": ["tobolowsky", "pearce-darkhorizons"]
+        },
+        {
+          "text": "Leonard operates “almost like a synapse”, says Pearce, responding to everything around him. One critic finds him so affectless that being a blank seems to be what he aspires to. A scholar counts Pearce among the actors who put some flesh on Nolan’s somewhat schematic situations.",
+          "quote": { "text": "almost like a synapse", "source": "pearce-darkhorizons" },
+          "spoiler": "none",
+          "sources": ["pearce-darkhorizons", "taylor", "bordwell"]
+        },
+        {
+          "text": "Pantoliano, who plays Teddy, used his own speech rhythms and some improvisation. On the page Teddy spoke good, proper English, he says, and cops don’t talk like that.",
+          "spoiler": "none",
+          "sources": ["pantoliano"]
+        }
+      ],
+      "after": {
+        "text": "See the film a second time, Nolan says, and you can come up with a very different interpretation of Natalie, which Carrie-Anne Moss played beautifully. One critic says the shocks around Natalie reduce the role to a noir cliché, the cunning femme fatale.",
+        "spoiler": "full",
+        "sources": ["nolan-filmthreat", "taylor"]
+      }
+    },
+    "staging": {
+      "title": "Motel rooms on the edge of Los Angeles.",
+      "notes": [
+        {
+          "text": "Most of the action takes place indoors, in motel rooms, and the film keeps to the outskirts of Los Angeles. Nolan wanted ordinary, anonymous places, a scholar reports, to evoke the dead-end feeling of classic film noir, where a flawed hero seeks some justice in an unjust world.",
+          "spoiler": "none",
+          "sources": ["interiors", "yeo", "klein"]
+        },
+        {
+          "text": "Room 21 is where most of the black-and-white scenes are set, and two writers on architecture call it nondescript. Nolan likens being confined there to being a rat in a box, according to a scholar.",
+          "spoiler": "none",
+          "sources": ["interiors", "yeo"]
+        }
+      ],
+      "after": {
+        "text": "Room 21 appears in colour only once, when the clerk shows Leonard into it by mistake. His shaving cream is still there, with a note reminding him to shave his left thigh. The clerk has charged him for two rooms.",
+        "spoiler": "full",
+        "sources": ["interiors"]
+      }
+    },
+    "camera": {
+      "title": "Two ways of looking at Leonard.",
+      "notes": [
+        {
+          "text": "There are no establishing shots, Nolan says. Each scene begins inside, to share the experience of someone who doesn’t know how he got into the room. A scholar finds remarkably few such shots, and almost everything seen from Leonard’s point of view.",
+          "spoiler": "none",
+          "sources": ["nolan-cinephilia", "gillard"]
+        },
+        {
+          "text": "In colour we see the world from Leonard’s eyes, and in black and white we observe him from a distance, say two writers on architecture. A scholar likens the black and white to documentary photography, shot from a high angle that distances the audience.",
+          "spoiler": "none",
+          "sources": ["interiors", "yeo"]
+        },
+        {
+          "text": "Dorn, the editor, used the script as a very literal blueprint, and made banners to show where in the film she was. The start and end of each backward segment had to be carefully shaped, a scholar notes, because they come round again.",
+          "spoiler": "none",
+          "sources": ["dorn", "bordwell"]
+        }
+      ],
+      "after": {
+        "text": "Near the end a Polaroid develops, the black and white turns into colour with it, and the two strands become one. Very few viewers notice the switch, says one critic.",
+        "spoiler": "full",
+        "sources": ["gillard", "klein"]
+      }
+    },
+    "sound": {
+      "title": "Leonard’s voice, almost all the time.",
+      "notes": [
+        {
+          "text": "Leonard narrates almost constantly, a scholar writes, repeating his thoughts and what he writes on his Polaroids and his skin. Another hears him ramble in the black-and-white scenes, uncertain and hesitant, as if he were studying his own condition.",
+          "spoiler": "none",
+          "sources": ["bordwell", "yeo"]
+        },
+        {
+          "text": "Julyan’s score is entirely electronic. He says it was a bit harder than usual to make the music progress in a way that fitted the film, but that if anything “it has a linear score”.",
+          "quote": { "text": "it has a linear score", "source": "julyan" },
+          "spoiler": "none",
+          "sources": ["julyan"]
+        },
+        {
+          "text": "Dorn had worked in sound for years, and she edits with temporary sound and music from the first day. Nolan says a bigger canvas gave him a great sound mix, and a way to immerse the audience.",
+          "spoiler": "none",
+          "sources": ["dorn", "nolan-filmthreat"]
+        }
+      ],
+      "after": {
+        "text": "David Bowie’s Something in the Air plays over the end credits. After such an abrupt ending, Nolan says, you need a very active soundtrack to release the tension and let the audience start processing the film.",
+        "spoiler": "full",
+        "sources": ["nolan-cinephilia"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Memory",
+      "words": ["memory", "memories", "amnesia"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Memory defines identity, says one critic, and yet is terribly unreliable. Nolan points to everyday arguments over what was said five minutes earlier.",
+          "spoiler": "none",
+          "sources": ["klein", "nolan-filmthreat"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Tobolowsky sorted Sammy’s actions into old habits, done almost mechanically, and newer things that take longer to understand.",
+          "spoiler": "none",
+          "sources": ["tobolowsky"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Leonard hangs a map of Polaroids on the wall. To a scholar they are like the neurons in his brain.",
+          "spoiler": "none",
+          "sources": ["yeo"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Leonard’s flashbacks are rapid and handheld, a scholar notes. Pantoliano says black and white is really grey, and so is Leonard’s memory.",
+          "spoiler": "light",
+          "sources": ["bordwell", "pantoliano"]
+        }
+      ]
+    },
+    {
+      "name": "Identity",
+      "words": ["identity", "who they are", "who is this person", "one and the same"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Leonard knows everything about himself, says Nolan, but can’t connect it with his present self. Uncertain identity becomes explicit here, a scholar writes.",
+          "spoiler": "none",
+          "sources": ["nolan-cinephilia", "bordwell"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Pearce says there was no need to invent a person: Leonard is the one doing the acting, or inventing.",
+          "spoiler": "none",
+          "sources": ["pearce-darkhorizons"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Leonard discovers his tattoos in a mirror, which a scholar reads as a reflection of identity.",
+          "spoiler": "light",
+          "sources": ["yeo"]
+        },
+        {
+          "pillar": "camera",
+          "text": "For a split second Leonard is in Sammy’s chair. To Tobolowsky, the switch cements the idea that the two are one and the same.",
+          "spoiler": "full",
+          "sources": ["klein", "tobolowsky"]
+        }
+      ]
+    },
+    {
+      "name": "Trust",
+      "words": ["trust", "paranoia", "manipulated"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Nolan wanted to reawaken some of film noir’s paranoia. The most unnerving effect, says one critic, is doubt: you can’t trust your own assumptions.",
+          "spoiler": "none",
+          "sources": ["nolan-press", "fuchs"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Pantoliano’s Teddy is suspiciously gregarious, says one critic, and Natalie’s true motives are papered over in Leonard’s notes.",
+          "spoiler": "light",
+          "sources": ["tobias"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Leonard takes whatever he has written down as gospel, says one critic, and can’t process anything he learns later that might contradict it.",
+          "spoiler": "light",
+          "sources": ["taylor"]
+        },
+        {
+          "pillar": "sound",
+          "text": "For part of the film, says one critic, the narrator is exceedingly unreliable.",
+          "spoiler": "light",
+          "sources": ["klein"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The Polaroid under the opening credits",
+      "notice": "The photo fades instead of developing. This is the only scene that literally runs backward.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["klein", "gillard"]
+    },
+    {
+      "trigger": "Whenever Leonard comes into a room",
+      "notice": "The camera just over his shoulder, discovering the room as he does, and the close-ups of little details.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["nolan-cinephilia"]
+    },
+    {
+      "trigger": "Whenever Leonard is on the phone in black and white",
+      "notice": "You never hear the person on the other end.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["interiors"]
+    },
+    {
+      "trigger": "Whenever Sammy Jankis does an everyday task",
+      "notice": "Whether he does it quickly, almost mechanically, or slowly, as if for the first time.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["tobolowsky"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does telling it backward work?",
+      "views": [
+        {
+          "text": "Probably the cleverest use yet of an essentially stupid device. Both your comprehension of the story and your interest in it shrink as it goes on.",
+          "quote": { "text": "as a way of telling a story it’s a bust", "source": "taylor" },
+          "spoiler": "full",
+          "sources": ["taylor"]
+        },
+        {
+          "text": "Calling it merely backward is a terrible insult. Its mechanics are far more sophisticated, and they give insight into how the human mind works.",
+          "quote": { "text": "a hugely entertaining movie", "source": "tobias" },
+          "spoiler": "full",
+          "sources": ["tobias"]
+        },
+        {
+          "text": "An extraordinary achievement, even if it turns out that Nolan has cheated in fashioning the story.",
+          "quote": { "text": "a philosophical tragedy", "source": "klein" },
+          "spoiler": "full",
+          "sources": ["klein"]
+        }
+      ]
+    },
+    {
+      "question": "Do you feel for Leonard?",
+      "views": [
+        {
+          "text": "The genius of the film is that it invites you to recognise and sympathise with him, though following his logic doesn’t make him any easier to like.",
+          "quote": { "text": "At once disturbing and titillating", "source": "fuchs" },
+          "spoiler": "full",
+          "sources": ["fuchs"]
+        },
+        {
+          "text": "Less and less, as the plot gets more confusing.",
+          "spoiler": "full",
+          "sources": ["taylor"]
+        },
+        {
+          "text": "People are left unsettled about how they should feel, and that was very much the idea.",
+          "spoiler": "full",
+          "sources": ["nolan-filmthreat"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Pearce called Nolan to say how much he loved the script and wanted the part, the only time he has ever done that. Nolan didn’t gush. “Okay, well good to know. Thank you.”",
+      "quote": { "text": "Okay, well good to know. Thank you.", "source": "pearce-empire" },
+      "spoiler": "none",
+      "sources": ["pearce-empire"]
+    },
+    {
+      "text": "Tobolowsky told Nolan he would be the only person wanting to play Sammy who had actually had amnesia. It came from an experimental drug he was given during surgery for a kidney stone.",
+      "spoiler": "none",
+      "sources": ["tobolowsky"]
+    },
+    {
+      "text": "The tattoos were transfers, like the ones children have. Nolan says they were meant to last about two weeks and lasted about four hours, so Pearce came in early to have them touched up.",
+      "spoiler": "none",
+      "sources": ["nolan-filmthreat"]
+    },
+    {
+      "text": "Out of time on an important scene, with the film’s financier standing right behind him, Nolan asked if Pearce felt he had got it. Pearce said no. He did another take, and that is the one used.",
+      "spoiler": "none",
+      "sources": ["nolan-dga"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.35,
+      "url": "https://www.theaterbyte.com/memento-limited-edition-blu-ray-steelbook-review"
+    }
+  },
+  "reading": [
+    {
+      "title": "Memento and the Significance of Sammy Jankis",
+      "author": "Jack Beresford",
+      "outlet": "Den of Geek",
+      "year": 2021,
+      "kind": "interview",
+      "minutes": 9,
+      "spoiler": "full",
+      "url": "https://www.denofgeek.com/movies/memento-sammy-jankis-stephen-tobolowsky/",
+      "covers": "Stephen Tobolowsky on the script, meeting Nolan and playing Sammy.",
+      "sources": ["tobolowsky"]
+    },
+    {
+      "title": "Everything you wanted to know about “Memento”",
+      "author": "Andy Klein",
+      "outlet": "Salon",
+      "year": 2001,
+      "kind": "essay",
+      "minutes": 21,
+      "spoiler": "full",
+      "url": "https://www.salon.com/2001/06/28/memento_analysis/",
+      "covers": "The whole story put in order, and the questions that remain.",
+      "sources": ["klein"]
+    },
+    {
+      "title": "Memento’s puzzle structure hides big twists and bigger profundities",
+      "author": "Scott Tobias",
+      "outlet": "The A.V. Club",
+      "year": 2012,
+      "kind": "essay",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://www.avclub.com/memento-s-puzzle-structure-hides-big-twists-and-bigger-1798234481",
+      "covers": "An admiring essay on what the film says about memory.",
+      "sources": ["tobias"]
+    },
+    {
+      "title": "Memento",
+      "author": "Charles Taylor",
+      "outlet": "Salon",
+      "year": 2001,
+      "kind": "review",
+      "minutes": 5,
+      "spoiler": "full",
+      "url": "https://www.salon.com/2001/03/16/memento/",
+      "covers": "A disappointed review that admires two of the supporting actors.",
+      "sources": ["taylor"]
+    },
+    {
+      "title": "Nolan vs. Nolan",
+      "author": "David Bordwell",
+      "outlet": "Observations on Film Art",
+      "year": 2012,
+      "kind": "essay",
+      "minutes": 25,
+      "spoiler": "full",
+      "url": "https://www.davidbordwell.net/blog/2012/08/19/nolan-vs-nolan/",
+      "covers": "A film historian on style and storytelling across Nolan’s films up to 2012.",
+      "sources": ["bordwell"]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Establishing shot",
+      "definition": "A shot, usually from a distance, that shows where the important people and things in a scene are.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Close-up",
+      "definition": "A framing in which a head, or an object of about that size, fills most of the screen.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Filmmaker Magazine, “Past Imperfect”, with Christopher and Jonathan Nolan (2001)",
+      "why": "The site refused automated requests. Worth reading by hand, above all for the films Nolan names."
+    },
+    {
+      "what": "RogerEbert.com, The New York Times, The Guardian, The Quietus, DVD Talk, High Def Digest, Home Theater Forum, AVForums and Voquent pieces",
+      "why": "Their sites refused automated requests, so they could not be read in full."
+    },
+    {
+      "what": "Articles hosted by core.ac.uk and Edinburgh University Press (Film-Philosophy)",
+      "why": "Both sites refused automated requests. Worth reading by hand for close analysis."
+    },
+    {
+      "what": "Creative Screenwriting’s interview with Christopher Nolan",
+      "why": "The page returned no readable text."
+    },
+    {
+      "what": "Wally Pfister on lenses and light",
+      "why": "The American Society of Cinematographers has it only as video, with no transcript found. Two text interviews with Pfister, read in full, cover only how he was hired for this film."
+    },
+    {
+      "what": "Julyan calling one strand broody and classical and the other oppressive and rumbly",
+      "why": "Two study guides quote it, one of them from James Mottram’s book, and they assign the sounds to opposite strands. The book could not be checked."
+    },
+    {
+      "what": "Films said to have influenced Memento, such as Performance, The Offence and Point Blank",
+      "why": "Found only in another outlet’s paraphrase of the Filmmaker interview. In DGA Quarterly Nolan names influences on his storytelling in general, not films he worked from here."
+    },
+    {
+      "what": "Average shot length and minutes of music",
+      "why": "No source read states either."
+    },
+    {
+      "what": "The tattoos lasting five days and being designed in one week",
+      "why": "Reported by Tim Pelan without a source, and the first part differs from what Nolan says himself."
+    },
+    {
+      "what": "Gizem Öksüzoğlu’s psychoanalytic article and Bordwell’s book Christopher Nolan: A Labyrinth of Linkages",
+      "why": "The article rests largely on other sources, and the parts of the book about this film repeat Bordwell’s essay."
+    },
+    {
+      "what": "Study guides, encyclopedias and disc reviews",
+      "why": "Not named voices, or not about the film itself."
+    }
+  ]
+}
