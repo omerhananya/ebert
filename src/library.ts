@@ -245,14 +245,21 @@ export function addToWatchlist(library: Library, filmId: string, today: string) 
   library.watchlist = [{ filmId, added: today, here: true }, ...library.watchlist.filter((w) => w.filmId !== filmId)];
 }
 
-export function watchlist(library: Library, packs: Packs): Film[] {
+/** The watchlist, films with a pack first. While it has fewer films than Tonight holds, films it does not have but that have a pack fill it up, after its own. */
+export function watchlist(library: Library, packs: Packs, asked: Asked = {}): Film[] {
   const listed = library.watchlist.flatMap(({ filmId, added }) => {
     const film = library.films.find((f) => f.id === filmId);
     return film && !watchedSince(library, film, added) ? [film] : [];
   });
-  const unlisted = library.films.filter((f) => packs.has(f.id) && !isWatched(library, f) && !listed.includes(f));
-  return [...listed.filter((f) => packs.has(f.id)), ...unlisted, ...listed.filter((f) => !packs.has(f.id))];
+  const others = library.films.filter((f) => packs.has(f.id) && !isWatched(library, f) && !listed.includes(f));
+  const own = [...listed, ...others.filter((f) => f.id in asked)];
+  return [...own.filter((f) => packs.has(f.id)), ...own.filter((f) => !packs.has(f.id)), ...others.filter((f) => !(f.id in asked)).slice(0, Math.max(0, TONIGHT - own.length))];
 }
+
+/** How many films Tonight holds: one large, the others on the shelf. */
+export const TONIGHT = 7;
+/** The packs asked for from this phone, by film. */
+export type Asked = Record<string, string>;
 
 type Details = (film: Film) => { director?: string; runtime?: number | null };
 
@@ -279,14 +286,13 @@ export function picks(library: Library, left: Film[], details: Details): Film[] 
   return chosen;
 }
 
-/** How many films Tonight holds: one large, the others on the shelf. */
-export const TONIGHT = 7;
-
 /** The films on Tonight, the large one first: the film he chose, the suggestions, then the watchlist. A film just taken off tonight goes last. */
-export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set()): Film[] {
-  const chosen = [library.pinned, library.then].flatMap((id) => library.films.find((f) => f.id === id) ?? []), all = watchlist(library, packs).filter((f) => !chosen.includes(f));
+export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}): Film[] {
+  const chosen = [library.pinned, library.then].flatMap((id) => library.films.find((f) => f.id === id) ?? []), all = watchlist(library, packs, asked).filter((f) => !chosen.includes(f));
   const left = all.filter((f) => !passed.has(f.id));
-  return [...new Set([...chosen, ...picks(library, left, details), ...left, ...all])].slice(0, TONIGHT);
+  // Suggestions come from what the person put there, and only without any of that from the packs that fill it up.
+  const own = left.filter((f) => f.id in asked || listedAs(library, f));
+  return [...new Set([...chosen, ...picks(library, own.length ? own : left, details), ...left, ...all])].slice(0, TONIGHT);
 }
 
 /** Names or words in a sentence: "A and B", or "A, B, and C". */
@@ -298,8 +304,8 @@ export const LEADS = 'One leads to the next';
 export const WATCHLIST_SORTS = [LEADS, 'Packs first', 'Newest added', 'Oldest added', 'Release year', 'Title'];
 export const WATCHED_SORTS = ['Latest', 'Oldest', 'Highest rated', 'Lowest rated'];
 
-export function sortWatchlist(library: Library, packs: Packs, sort: string): Film[] {
-  const films = watchlist(library, packs);
+export function sortWatchlist(library: Library, packs: Packs, sort: string, asked: Asked = {}): Film[] {
+  const films = watchlist(library, packs, asked);
   if (sort === 'Title') return films.sort(byTitle);
   if (sort === 'Release year') return films.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || byTitle(a, b));
   if (sort === 'Newest added' || sort === 'Oldest added') {
@@ -341,6 +347,45 @@ export function mergePacks(before: Library, packs: Pack[]): { library: Library; 
     byFilm.set(addFilm(library.films, { title, year, filmLink: letterboxd, tmdbId }).id, pack);
   }
   return { library, packs: byFilm };
+}
+
+/** Whether two entries are one film: TMDB has one number for both, and no link says otherwise. Two with a short link each are two films on Letterboxd. */
+export const isSame = (a: Film, b: Film, number = b.tmdbId) =>
+  !!a.tmdbId && a.tmdbId === number && !(a.shortLink && b.shortLink) && !(a.filmLink && b.filmLink && a.filmLink !== b.filmLink);
+
+/**
+ * Makes one film of two entries for it, as when Letterboxd and a pack give it another year. The one from Letterboxd stays, and everything about the
+ * other goes over to it. The same library comes back when there is nothing to join.
+ */
+export function joinSame(before: Library): Library {
+  const into = new Map<string, string>(), byNumber = new Map<number, Film[]>();
+  for (const film of before.films) if (film.tmdbId) byNumber.set(film.tmdbId, [...byNumber.get(film.tmdbId) ?? [], film]);
+  for (const films of byNumber.values()) {
+    const stays = films.find((f) => f.shortLink) ?? films[0], more = films.filter((f) => f !== stays && isSame(stays, f));
+    // With two from Letterboxd nobody can say which of them the other one is.
+    if (films.filter((f) => f.shortLink).length < 2) for (const film of more) into.set(film.id, stays.id);
+  }
+  if (!into.size) return before;
+  const library = copy(before), to = (id: string) => into.get(id) ?? id, byId = new Map(library.films.map((f) => [f.id, f]));
+  for (const [from, id] of into) {
+    const gone = byId.get(from)!, film = byId.get(id)!;
+    film.filmLink ??= gone.filmLink;
+    film.rating ??= gone.rating;
+    film.seen ||= gone.seen;
+    film.markedWatched = [film.markedWatched, gone.markedWatched].filter(Boolean).sort().at(-1) ?? null;
+  }
+  library.films = library.films.filter((f) => !into.has(f.id));
+  for (const item of [...library.viewings, ...library.notes, ...library.watchlist]) item.filmId = to(item.filmId);
+  library.watchlist = library.watchlist.filter((w, i, all) => all.findIndex((o) => o.filmId === w.filmId) === i); // the newest is first
+  // Unsaved text is kept by film, or by film and page.
+  library.unsaved = {};
+  for (const [key, text] of Object.entries(before.unsaved)) {
+    const [id, ...rest] = key.split(' '), now = [to(id), ...rest].join(' ');
+    library.unsaved[now] = [library.unsaved[now], text].filter(Boolean).join('\n\n');
+  }
+  const [first, then] = [library.pinned, library.then].map((id) => id && to(id));
+  choose(library, first, then === first ? null : then);
+  return library;
 }
 
 export interface Backup {

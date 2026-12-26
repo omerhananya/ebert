@@ -86,8 +86,8 @@ function Place({ film, here, pick }: { film: Film; here: boolean; pick: () => vo
 let left: { film: string; pinned: string | null } | null = null;
 
 export function Tonight() {
-  const { library, packs, passed } = useStore();
-  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed);
+  const { library, packs, passed, requested } = useStore();
+  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed, requested);
   // The order is settled once. Details that arrive later never move a film under his finger.
   const [order] = useState<string[]>(() => films.map((f) => f.id));
   const [shown, setShown] = useState<string | null>(() => (left && left.pinned === library.pinned ? left.film : null));

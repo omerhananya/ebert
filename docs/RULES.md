@@ -5,10 +5,12 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 ## Films
 
 - **Matching:** two records are the same film if their Letterboxd film links match, otherwise if their TMDB ids match, otherwise if title and year match and no link or id contradicts it.
+- **One film entered twice:** when Letterboxd and a pack differ on a film's year or spelling, there are two entries until TMDB gives both the same number. They are joined when the app is next opened: the one from Letterboxd stays, with every note, viewing, rating, and unsaved text of both. Two that each have a Letterboxd link of their own always stay two.
 - **Film link:** a diary link is reduced to the film's own Letterboxd link before films are compared.
 - **Export links:** the export's short links cannot be read as film links, so a film from the export is matched by title and year the first time and by its short link after that.
 - **Importing again:** the short links in the export say which film and which diary entry a row is, so a film given a new title or year there stays the same film, and a corrected date, rating, rewatch, or review is corrected here. Two films with one title and one year stay two. Nothing is taken away because it is missing from the export.
 - **Saving:** every change is made to what is on the phone at that moment, so two open tabs never undo each other. A change that cannot be saved is tried once more, then taken back, and every page says so until something can be saved. Words being typed stay.
+- **New packs:** each is fetched by itself, so one that cannot be read holds up no other, and the version already on the phone stays until it can.
 - **Restoring:** a backup is checked whole first. If anything in it is wrong, nothing is restored.
 - **Watched:** a film is watched if it has a viewing, is in the export's watched file, or was marked watched here.
 - **Rating:** the rating shown is from the latest rated viewing, otherwise from the export's ratings file.
@@ -31,7 +33,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Watchlist removal:** a film leaves the list once it has been watched on or after the day it was added.
 - **Choosing an order:** a finger can slide over the choices, or straight from the button into them, and lifting it chooses.
 - **Other watchlist orders:** packs first and then the newest added, newest or oldest added, release year with the newest first, or title.
-- **Unlisted packs:** an unwatched film with a pack is shown even if it is not on the watchlist.
+- **Unlisted packs:** a person's own films come first. Only while they have fewer than seven unwatched ones, films with a pack fill the watchlist and Tonight up to seven, after their own. A film whose pack was asked for from this phone counts as their own. Every pack is found by searching for its film.
 - **Watched:** each watched film once, latest viewing first, with undated films last by title. It can also be sorted oldest first, or by rating with unrated films last. Under each name are the day and the rating.
 - **Leaving a search:** the cross beside the text, or touching Films in the bar again.
 - **Search:** every film on the phone whose title, director or cast (the first twelve billed) has words that begin with what was typed, ignoring case, accents and punctuation. Films found by name come first, then the others, each with the reason. One wrong, missing, extra or swapped letter is forgiven in a word of four letters or more, and two from eight on, but only when nothing was typed right.
