@@ -55,9 +55,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .tabs > a:not([aria-current]) { color: color-mix(in srgb, var(--ink-soft) 66%, var(--ground)); }
 .tabs:not(:has(.rail)) { padding-left: 16px; padding-right: 16px; }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
-.rail { position: relative; width: 100%; max-width: 560px; height: var(--bar); }
+.rail { position: relative; width: 100%; max-width: 560px; height: var(--bar); touch-action: none; }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--bar) / 2 - 3px); height: 6px; background: var(--accent); }
-.rail { touch-action: none; }
 /* Where each bead is, and how far its name is open, is set in Beads in pages.tsx. */
 .tabs .rail a { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 0; width: 48px; height: var(--bar); overflow: hidden; color: var(--ink); }
 .rail a > * { grid-area: 1 / 1; }
@@ -117,24 +116,22 @@ canvas { display: block; width: 100%; height: 100%; }
 .said { display: grid; gap: 7px; }
 .by { color: var(--ink-soft); line-height: 1.85; } /* so that a finger can tell one source from the one on the line below */
 .by a { padding: 4px 0; }
-.display { margin-bottom: 4px; }
 /* Very large text. A name of one word may grow with the phone's text size only until it is as wide as the page: it is never cut or broken.
    At the usual sizes none of these limits is reached. */
-.display { font-size: min(3.25rem, 19vw); }
+.display { margin-bottom: 4px; font-size: min(3.25rem, 19vw); }
 .cue { font-size: min(2.5rem, 17vw); }
 
 /* The small copy of a large poster lies right under it. */
 .poster img { grid-area: 1 / 1; min-height: 0; }
 
 /* A film's page. It opens like a title card, the same for every film, and the ribbons come in under it. */
-.opening { position: relative; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
+.opening { isolation: isolate; background: var(--ground); position: relative; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
 .over { position: absolute; inset: 0 0 auto; }
 /* The poster waits until it and its colours are both there, so that it and its fade come up as one. */
 .over .poster { transition: opacity .35s; }
 .over.waiting .poster { opacity: 0; }
 .over .poster { border-radius: 0; background: none; }
 .opening header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 4px var(--space-4) 14px; background: var(--ground); }
-.opening { isolation: isolate; background: var(--ground); }
 /* The fade is drawn into a copy of the poster's lower part, never blended by the page: a phone drops such a blend while things move. */
 .over .poster, .cover .poster { position: relative; isolation: isolate; }
 /* The large copy lies over the small one only once all of it is there. */
@@ -153,9 +150,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening .btn { margin-top: 6px; }
 .weave { position: relative; height: 478px; }
 .threads { position: absolute; top: 0; left: 0; }
-.part .caption { font-size: min(.8125rem, 15px); line-height: 1.35; } /* two lines always fit before the next name */
+.part .caption { font-size: min(.8125rem, 14px); line-height: 1.2; } /* two lines always fit before the next name */
 .part .word::after { content: ""; position: absolute; inset: 0; }
-.part { position: absolute; left: var(--space-4); right: 112px; display: grid; gap: 2px; }
+.part { position: absolute; left: var(--space-4); right: 112px; display: grid; }
 .word { font: 400 min(38px, 10vw)/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
 /* A list of names that needs a second line breaks before its last name, never inside it. */
 .last { display: inline-block; }
@@ -250,16 +247,16 @@ canvas { display: block; width: 100%; height: 100%; }
 /* The lines in front, only from the name down. Above it the picture behind has them all already. */
 .front { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 378px), #000 calc(var(--top) + 408px) calc(100% - 56px), transparent); mask-image: linear-gradient(transparent calc(var(--top) + 378px), #000 calc(var(--top) + 408px) calc(100% - 56px), transparent); }
 .links { position: relative; display: grid; gap: 34px; padding: 6px 0 10px 46px; }
-.hung { position: relative; padding-bottom: 18px; }
-.hung > canvas { position: absolute; left: 0; top: -40px; width: 100%; height: calc(100% + 40px); pointer-events: none; }
-.hung h2 { position: relative; padding-left: 46px; }
-.hung ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 70px 0 0; padding: 0; list-style: none; }
-.hung li { position: relative; }
-.hung li:nth-child(2) { top: 12px; }
-.hung li:nth-child(3) { top: -4px; }
-.hung li i { position: absolute; left: 50%; top: -25px; width: 1px; height: 1px; }
-.hung .poster .voice { --wide: calc((min(100vw, 560px) - 40px - 36px) / 3); padding: 7px; font-size: min(1rem, (var(--wide) - 16px) / (var(--longest) * .56)); line-height: 1.1; }
-.hung a { display: grid; gap: 9px; color: var(--ink); font: 400 1.125rem/1.15 var(--font-voice); text-decoration: none; }
+.also-in { position: relative; padding-bottom: 18px; }
+.also-in > canvas { position: absolute; left: 0; top: -40px; width: 100%; height: calc(100% + 40px); pointer-events: none; }
+.also-in h2 { position: relative; padding-left: 46px; }
+.also-in ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 70px 0 0; padding: 0; list-style: none; }
+.also-in li { position: relative; }
+.also-in li:nth-child(2) { top: 12px; }
+.also-in li:nth-child(3) { top: -4px; }
+.also-in li i { position: absolute; left: 50%; top: -25px; width: 1px; height: 1px; }
+.also-in .poster .voice { --wide: calc((min(100vw, 560px) - 40px - 36px) / 3); padding: 7px; font-size: min(1rem, (var(--wide) - 16px) / (var(--longest) * .56)); line-height: 1.1; }
+.also-in a { display: grid; gap: 9px; color: var(--ink); font: 400 1.125rem/1.15 var(--font-voice); text-decoration: none; }
 .links::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 10px; background: linear-gradient(transparent, var(--strand) 26px calc(100% - 60px), transparent); }
 .links.goes-on::before { background: linear-gradient(transparent, var(--strand) 26px); }
 .links .said { position: relative; }
@@ -499,8 +496,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .sort > button { touch-action: none; display: flex; align-items: center; gap: 7px; }
 .sort [aria-expanded=true] { color: var(--ink); }
 .sort [aria-expanded=true] svg { transform: rotate(180deg); }
-.choices { position: absolute; z-index: 2; top: 48px; right: calc(-1 * var(--space-2)); display: grid; width: max-content; padding: 8px 0; border-radius: 22px; background: var(--surface-raised); box-shadow: 0 18px 50px #000a; transform-origin: top right; }
-.choices { touch-action: none; }
+.choices { position: absolute; z-index: 2; top: 48px; right: calc(-1 * var(--space-2)); display: grid; width: max-content; padding: 8px 0; border-radius: 22px; background: var(--surface-raised); box-shadow: 0 18px 50px #000a; transform-origin: top right; touch-action: none; }
 .choices .glide { position: absolute; left: 8px; right: 8px; top: 0; border-radius: 14px; background: color-mix(in srgb, var(--accent) 24%, transparent); opacity: 0; transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .15s; pointer-events: none; }
 .choices button { position: relative; min-height: 48px; border: 0; background: none; cursor: pointer; }
 .unfolds { animation: unfold .24s cubic-bezier(.2, .8, .2, 1); }
@@ -521,7 +517,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .typed:has(.btn)::after { background: linear-gradient(var(--accent), var(--accent)) 0 50%/100% var(--thick) no-repeat; }
 .end { position: absolute; z-index: 1; right: -12px; bottom: -12px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 /* A page that fits the screen. On a short one its picture stands higher, so that nothing has to scroll. */
-.whole { margin-top: clamp(-170px, 100dvh - 826px, 0px); }
+.fits { margin-top: clamp(-170px, 100dvh - 826px, 0px); }
 .setting form { width: 100%; margin-bottom: 10px; }
 .setting .caption a { text-decoration: underline 1.5px var(--accent); text-underline-offset: 4px; }
 .setting .wide { min-height: 60px; font-size: min(2.375rem, 14.5vw); letter-spacing: -.025em; }

@@ -9,7 +9,7 @@ import type { Film, Library } from '../src/library.ts';
 
 const FILM = 'there-will-be-blood-2007';
 const POSTER = '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513"><rect width="342" height="513" fill="#10131c"/><circle cx="171" cy="180" r="110" fill="#d8622a"/><rect y="330" width="342" height="60" fill="#2f8f83"/></svg>';
-const META = { tmdbId: 7345, poster: '/drawnposter.jpg', others: [], runtime: 158, genres: ['Drama'], crew: [{ name: 'Paul Thomas Anderson', job: 'Director' }, { name: 'Paul Thomas Anderson', job: 'Screenplay' }, { name: 'Robert Elswit', job: 'Director of Photography' }, { name: 'Jack Fisk', job: 'Production Design' }, { name: 'Jonny Greenwood', job: 'Original Music Composer' }], cast: ['Daniel Day-Lewis', 'Paul Dano', 'Kevin J. O’Connor'], billed: [], ids: {}, imdb: null, tomatoes: null, trailer: null };
+const META = { tmdbId: 7345, poster: '/drawnposter.jpg', others: [], runtime: 158, genres: ['Drama'], crew: [{ name: 'Paul Thomas Anderson', job: 'Director' }, { name: 'Paul Thomas Anderson', job: 'Screenplay' }, { name: 'Robert Elswit', job: 'Director of Photography' }, { name: 'Jack Fisk', job: 'Production Design' }, { name: 'Jonny Greenwood', job: 'Original Music Composer' }], cast: ['Daniel Day-Lewis', 'Paul Dano', 'Kevin J. O’Connor'], billed: [], ids: { 'Paul Thomas Anderson': 4762, 'Robert Elswit': 4, 'Jack Fisk': 5, 'Jonny Greenwood': 6, 'Daniel Day-Lewis': 11856, 'Paul Dano': 17142, 'Kevin J. O’Connor': 7 }, imdb: null, tomatoes: null, trailer: null };
 
 let server: PreviewServer, browser: Browser, home = '';
 before(async () => {
@@ -71,8 +71,8 @@ test('the credits of one pillar never run into the next', async () => {
   for (const how of [{}, { width: 320, height: 568 }, { largeText: true }]) {
     const { page, phone: own } = await phone(how);
     await visit(page, `film/${FILM}`);
-    await page.locator('.part .caption').first().waitFor();
-    const gaps = await page.evaluate(() => { const parts = [...document.querySelectorAll('.part')].map((part) => part.getBoundingClientRect()); return parts.slice(1).map((next, i) => next.top - parts[i].bottom); });
+    await page.locator('.part .who').getByText('Kevin').waitFor(); // everyone's name is there
+    const gaps = await page.evaluate(() => { const parts = [...document.querySelectorAll('.part')], foot = (part: Element) => Math.max(...[part, ...part.querySelectorAll('*')].map((e) => e.getBoundingClientRect().bottom)); return parts.slice(1).map((next, i) => next.getBoundingClientRect().top - foot(parts[i])); }); // the words, which can be taller than their part
     assert.equal(gaps.length, 4);
     assert.ok(gaps.every((gap) => gap >= 0), `${JSON.stringify(how)}: ${gaps.map(Math.round)}`);
     await own.close();

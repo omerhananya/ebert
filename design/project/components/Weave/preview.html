@@ -2,11 +2,11 @@
 <link rel="stylesheet" href="../app.css">
 <style>.side-by-side{display:flex;align-items:start;gap:40px;padding:10px 0;width:820px}.side-by-side canvas{width:390px;height:670px}</style>
 <div class="side-by-side"><canvas></canvas><canvas></canvas></div>
-<div style="width:353px"><section class="hung" style="margin-top:44px"><canvas></canvas><h2 class="caption">A theme is also in</h2><ol><li><a href="#"><div class="poster"></div><span>Film one</span></a></li><li><a href="#"><div class="poster"></div><span>Film two</span></a></li><li><a href="#"><div class="poster"></div><span>Film three</span></a></li></ol></section></div>
+<div style="width:353px"><section class="also-in" style="margin-top:44px"><canvas></canvas><h2 class="caption">A theme is also in</h2><ol><li><a href="#"><div class="poster"></div><span>Film one</span></a></li><li><a href="#"><div class="poster"></div><span>Film two</span></a></li><li><a href="#"><div class="poster"></div><span>Film three</span></a></li></ol></section></div>
 <script>
 const E = Ebert, { dim, rest } = E.scene, colours = [dim, ...rest], [a, b] = document.querySelectorAll('canvas');
 const beads = [['open', 'none', 'open', 'waiting', 'none'], ['open', 'open', 'none', 'open', 'none'], ['none', 'open', 'open', 'none', 'open']];
 E.play(a, (g, w, h, t) => E.drawWeave(g, w, h, t, colours.map((colour, k) => ({ colour, people: 3 + k, beads: beads[k] })), 0));
 E.play(b, (g, w, h, t) => E.drawFoot(g, w, h, t, colours.map((colour) => ({ colour, width: 6.6 })), [[510, 1], [574, 0], [638, 0]].map(([y, full]) => ({ x: 130, y, full })), null));
-E.play(document.querySelector('.hung canvas'), (g, w, h, t) => E.drawHung(g, w, h, t, colours[1], 14, [...document.querySelectorAll('.hung li')].map((li) => ({ x: li.offsetLeft + li.offsetWidth / 2, y: li.offsetTop + 15 }))));
+E.play(document.querySelector('.also-in canvas'), (g, w, h, t) => E.drawHung(g, w, h, t, colours[1], 14, [...document.querySelectorAll('.also-in li')].map((li) => ({ x: li.offsetLeft + li.offsetWidth / 2, y: li.offsetTop + 15 }))));
 </script>
