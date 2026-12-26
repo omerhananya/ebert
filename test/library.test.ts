@@ -455,3 +455,16 @@ test('Tonight brings other films at each visit, and what was chosen stays first'
   assert.equal(led(ids.find((id) => !seen[2].includes(id))!), true); // where the last evening led comes first, but not twice running
   assert.equal(led(seen[2][5]), false);
 });
+
+test('Tonight has only films that are out, or that were chosen for it', () => {
+  const day = '2026-12-26', film = (year: number | null) => ({ year }) as Film;
+  assert.deepEqual(['2026-12-26', '2026-12-27'].map((released) => lib.isOut(film(2026), released, day)), [true, false]);
+  assert.deepEqual([2025, 2026, null].map((year) => lib.isOut(film(year), null, day)), [true, false, false]); // only a year counts from its end
+  assert.equal(lib.isOut(film(2026), undefined, '2026-12-31'), true);
+  const library = lib.emptyLibrary(), add = (title: string) => { const { id } = lib.addFilm(library.films, { title, year: 2026, filmLink: null, tmdbId: null }); library.watchlist.push({ filmId: id, added: '2026-01-01' }); return id; };
+  add('Out'); const later = add('Later'), shelf = () => lib.evening(library, new Map(), (f) => ({ out: f.id !== later })).map((f) => f.title);
+  assert.deepEqual(shelf(), ['Out']);
+  library.pinned = later;
+  assert.deepEqual(shelf(), ['Later', 'Out']);
+  assert.equal(lib.watchlist(library, new Map()).length, 2); // it stays on the watchlist
+});

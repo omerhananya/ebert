@@ -193,6 +193,27 @@ test('Tonight never scrolls', async () => {
   await own.close();
 });
 
+test('Tonight waits with a film until it is out, and finds out by itself', async () => {
+  const { page, phone: own } = await phone();
+  const year = new Date().getFullYear() + 1; // to the end of a year that has not ended
+  await page.route(`${API}/films**`, (route) => {
+    const asked = new URL(route.request().url()).searchParams, early = asked.get('title') === 'Early' || asked.get('id') === '1', later = asked.get('title') === 'Later' || asked.get('id') === '2';
+    return route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: early || later ? { ...META, tmdbId: early ? 1 : 2, released: early ? '2020-01-01' : `${year + 1}-01-01` } : null } });
+  });
+  await page.evaluate((year) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    for (const title of ['Early', 'Later']) { const id = `${title.toLowerCase()}-${year}`; got.result.films.push({ id, title, year, filmLink: null, tmdbId: null, shortLink: null, seen: false, markedWatched: null, rating: null }); got.result.watchlist.push({ filmId: id, added: '2026-12-02' }); }
+    kv.put(got.result, 'library'); kv.put('from the test of days', 'version');
+  }; all.oncomplete = () => { asked.result.close(); done(); }; }; }), year);
+  await visit(page, '');
+  const there = () => page.evaluate(() => document.querySelector('main')!.innerHTML);
+  await until('the film that is out is there', async () => (await there()).includes('Early'));
+  await until('the day of the other is known', async () => (await kept(page, 'meta'))?.[`later-${year}`]?.released);
+  assert.ok(!(await there()).includes('Later'));
+  await visit(page, 'films');
+  await page.locator('.band-name', { hasText: 'Later' }).waitFor({ state: 'attached' }); // it stays on the watchlist
+  await own.close();
+});
+
 test('the Letterboxd page fits the screen, and its line sends the name', async () => {
   const { page, phone: own } = await phone();
   await page.setViewportSize({ width: 402, height: 714 }); // an iPhone 17 with the bars of its browser

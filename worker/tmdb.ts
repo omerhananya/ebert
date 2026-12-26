@@ -70,9 +70,16 @@ export async function named(film: FilmRef, key: string, get: typeof fetch): Prom
   return movie?.title && year ? { title: movie.title, year: film.year && Math.abs(film.year - year) === 1 ? film.year : year, tmdbId: movie.id } : null;
 }
 
+/** The day a film came out anywhere: in a cinema, at home, or on television. TMDB marks a premiere at a festival as 1, and that alone lets nobody watch it. Without such a day it is TMDB's own, and null when none is set. */
+export function released(movie: { release_date?: string; release_dates?: { results?: { release_dates?: { type?: number; release_date?: string }[] }[] } }): string | null {
+  const days = (movie.release_dates?.results ?? []).flatMap((place) => place.release_dates ?? []).filter((d) => d.type !== 1 && d.release_date).map((d) => d.release_date!.slice(0, 10)).sort();
+  const day = days[0] ?? movie.release_date?.slice(0, 10);
+  return day && /^\d{4}-\d\d-\d\d$/.test(day) ? day : null;
+}
+
 export async function details(film: FilmRef, key: string, get: typeof fetch): Promise<Meta | null> {
   const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
-  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images,videos', include_image_language: 'null' });
+  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images,videos,release_dates', include_image_language: 'null' });
   if (!movie) return null;
   const crew = (movie.credits?.crew ?? []).filter((c: any) => Object.hasOwn(JOBS, c.job));
   const [cast, billed] = [[0, 3], [3, 12]].map(([from, to]) => (movie.credits?.cast ?? []).slice(from, to)); // TMDB lists them in billing order
@@ -81,6 +88,7 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
     poster: movie.poster_path ?? null,
     others: (movie.images?.posters ?? []).map((p: any) => p.file_path).filter((path: string) => path !== movie.poster_path).slice(0, 20),
     runtime: movie.runtime || null,
+    released: released(movie),
     genres: (movie.genres ?? []).map((g: any) => g.name),
     crew: crew.map((c: any) => ({ name: c.name, job: c.job })),
     cast: cast.map((c: any) => c.name),

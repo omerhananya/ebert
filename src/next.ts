@@ -1,6 +1,6 @@
 // How evenings, films, and the Guide hang together: where an evening leads, and what lies between two of them. The rules are in docs/RULES.md.
 import { chaptersOn, type Chapter } from './lessons.ts';
-import { isWatched, listedAs, momentsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
+import { isOut, isWatched, listedAs, momentsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
 import { PILLARS, primerOf, voices, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
@@ -19,7 +19,7 @@ export interface Next {
 export function whereNext(library: Library, film: Film, meta: Record<string, Meta>, packs: Map<string, Pack>): Next {
   const about = (chapter: Chapter) => (chapter.pillar ? momentsAbout(library, film.id, chapter.pillar)[0] : undefined);
   const chapters = chaptersOn(film), chapter = chapters.find(about) ?? chapters[0], next: Next = { chapter, moment: chapter && about(chapter) };
-  const others = library.films.filter((f) => f.id !== film.id), waits = new Map(library.watchlist.map((w, i) => [w.filmId, i]));
+  const day = dayOf(new Date().toISOString()), others = library.films.filter((f) => f.id !== film.id && (packs.has(f.id) || isOut(f, meta[f.id]?.released, day))), waits = new Map(library.watchlist.map((w, i) => [w.filmId, i]));
   const listed = others.filter((f) => listedAs(library, f)).sort((a, b) => waits.get(a.id)! - waits.get(b.id)!);
   const together = chapter && listed.find((f) => chaptersOn(f).includes(chapter));
   if (together) return { ...next, film: { film: together, inChapter: true, says: '', listed: true } };

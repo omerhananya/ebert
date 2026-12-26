@@ -13,6 +13,8 @@ export interface Meta {
   /** Posters without lettering, in TMDB's order. Only in the Worker's answer: the app keeps the one it picks. */
   others?: string[];
   runtime: number | null;
+  /** The day it came out, or will. Null when TMDB has none, and left out when these details are from before it was asked for. */
+  released?: string | null;
   genres: string[];
   crew: { name: string; job: string }[];
   /** The three billed first. */
@@ -51,7 +53,7 @@ export async function searchFilms(text: string): Promise<{ films: Found[]; peopl
 }
 
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
-const SHAPE = 6;
+const SHAPE = 7;
 
 /** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
@@ -59,8 +61,8 @@ export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, s
   const guessed = !sure && !!(film.filmLink ?? film.shortLink) && film.year !== null;
   let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
   if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
-  // A Worker from before this version sends no trailer, and is asked again another day.
-  return found && { ...found, shape: found.trailer !== undefined ? SHAPE : undefined };
+  // A Worker from before this version sends no day, and is asked again another day.
+  return found && { ...found, shape: found.released !== undefined ? SHAPE : undefined };
 }
 
 export async function fetchPerson(id: number): Promise<Person | null> {
@@ -81,5 +83,7 @@ export function isPast(at: string | undefined, now = new Date()): boolean {
   return !at || new Date(at) < oldest;
 }
 export function isStale(meta: Meta, now = new Date()): boolean {
-  return meta.shape !== SHAPE || isPast(meta.at, now);
+  // The day of a film that is still to come is often moved, so it is asked for again after two weeks.
+  const waits = (meta.released ?? '9999') > now.toISOString() && now.getTime() - Date.parse(meta.at ?? '') > 14 * 24 * 3600 * 1000;
+  return meta.shape !== SHAPE || waits || isPast(meta.at, now);
 }

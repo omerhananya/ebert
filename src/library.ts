@@ -296,12 +296,12 @@ export function addToWatchlist(library: Library, filmId: string, today: string) 
 }
 
 /** The watchlist, films with a pack first. While it has fewer films than Tonight holds, films it does not have but that have a pack fill it up, after its own. */
-export function watchlist(library: Library, packs: Packs, asked: Asked = {}): Film[] {
+export function watchlist(library: Library, packs: Packs, asked: Asked = {}, wanted: (film: Film) => boolean = () => true): Film[] {
   const listed = library.watchlist.flatMap(({ filmId, added }) => {
     const film = library.films.find((f) => f.id === filmId);
-    return film && !watchedSince(library, film, added) ? [film] : [];
+    return film && !watchedSince(library, film, added) && wanted(film) ? [film] : [];
   });
-  const others = library.films.filter((f) => packs.has(f.id) && !isWatched(library, f) && !listed.includes(f));
+  const others = library.films.filter((f) => packs.has(f.id) && !isWatched(library, f) && !listed.includes(f) && wanted(f));
   const own = [...listed, ...others.filter((f) => f.id in asked)];
   return [...own.filter((f) => packs.has(f.id)), ...own.filter((f) => !packs.has(f.id)), ...others.filter((f) => !(f.id in asked)).slice(0, Math.max(0, TONIGHT - own.length))];
 }
@@ -314,7 +314,11 @@ export type Asked = Record<string, string>;
 /** The visit to the app at which a film last stood on Tonight, by film. */
 export type Turns = Record<string, number>;
 
-type Details = (film: Film) => { director?: string; runtime?: number | null };
+/** Whether a film can be watched by a day. With only a year it counts from the end of that year, and with neither not at all. */
+export const isOut = (film: Film, released: string | null | undefined, day: string) => (released ?? (film.year ? `${film.year}-12-31` : '9999')) <= day;
+
+/** `out` is false for a film that cannot be watched yet. */
+type Details = (film: Film) => { director?: string; runtime?: number | null; out?: boolean };
 
 /** Up to three films to suggest from `left`, each for one plain reason. */
 export function picks(library: Library, left: Film[], details: Details): Film[] {
@@ -340,9 +344,10 @@ export function picks(library: Library, left: Film[], details: Details): Film[] 
 }
 
 /** The films on Tonight, the large one first: the film he chose, the one the last evening `led` to, the suggestions, then the watchlist. A film just taken off tonight goes last.
+ * One that is not out yet is here only if he chose it.
  * `turns` has the visit at which a film last stood here. Those that have waited longest come first, so that each visit brings others. */
 export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}, led?: string, turns: Turns = {}): Film[] {
-  const chosen = library.films.filter((f) => f.id === library.pinned), all = watchlist(library, packs, asked).filter((f) => !chosen.includes(f));
+  const chosen = library.films.filter((f) => f.id === library.pinned), all = watchlist(library, packs, asked, (f) => details(f).out !== false).filter((f) => !chosen.includes(f));
   const turn = (f: Film) => turns[f.id] ?? 0, last = Math.max(0, ...Object.values(turns));
   const left = all.filter((f) => !passed.has(f.id)).sort((a, b) => turn(a) - turn(b));
   // Suggestions come from what the person put there, and only without any of that from the packs that fill it up.
