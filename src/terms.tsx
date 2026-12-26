@@ -10,6 +10,13 @@ import { route } from './way.ts';
 /** From a term on a film's page to its chapter in the Guide, which leads back to that page. */
 const toGuide = ({ term }: Term) => { const chapter = chapterOf(term); return chapter && `#/guide/${chapter.id}/${route().replace(/^film\//, '')}`; };
 
+/** Words that lead to a term. They break over lines like all the others, so this is no real button, which cannot, and each word has its own piece of the line. */
+export const Lead = ({ said, open }: { said: string; open: () => void }) => (
+  <span class="term" role="button" tabIndex={0} aria-haspopup="dialog" onClick={open} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }}>
+    {said.split(/(?<=\s)/).map((word, i) => <span key={i}>{word}</span>)}
+  </span>
+);
+
 /** Text from a pack, with a line under each term it explains. `dark` is for watch mode, where nothing is bright and nothing moves. */
 export function Told({ pack, text, dark }: { pack: Pack; text: string; dark?: boolean }) {
   return <Marked text={text} terms={pack.terms.filter((t) => sourcesFor(pack, t).length)} by={(t) => <By pack={pack} item={t} />} onto={dark ? undefined : toGuide} dark={dark} />;
@@ -21,7 +28,7 @@ export function Marked({ text, terms, by, onto, dark }: { text: string; terms: T
   const parts = withTerms(text, terms);
   return (
     <>
-      {parts.map((part, i) => (typeof part === 'string' ? part : <button key={i} class="term" aria-haspopup="dialog" onClick={() => setOpen(part.term)}>{part.said}</button>))}
+      {parts.map((part, i) => (typeof part === 'string' ? part : <Lead key={i} said={part.said} open={() => setOpen(part.term)} />))}
       {open && <Card term={open} by={by(open)} onto={onto?.(open)} dark={dark} onClose={() => setOpen(null)} />}
     </>
   );
@@ -53,8 +60,8 @@ export function Card({ term, by, onto, dark, onClose }: { term: Term; by: Compon
       onPointerMove={(e) => { if (start.current !== null && !leaving.current && pull(e.clientY)) card.current!.style.cssText = `transform: translateY(${pull(e.clientY)}px); transition: none`; }}
       onPointerUp={(e) => { if (start.current !== null && !leaving.current) { if (pull(e.clientY) > 50) leave(); else card.current!.style.cssText = ''; } start.current = null; }}
       onPointerCancel={() => { start.current = null; if (!leaving.current) card.current!.style.cssText = ''; }}>
-      <div class="veil" />
-      <div class="card" ref={card} tabIndex={-1} autofocus>
+      <div class="veil" tabIndex={-1} autofocus /* the card is still below the screen, and would be scrolled to */ />
+      <div class="card" ref={card}>
         <div class="paper">
           <h2>{term.term}</h2>
           <p class="means">{term.definition}</p>
