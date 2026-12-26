@@ -1,7 +1,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { choose, evening, type Film } from './library.ts';
-import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, useLook, useOpenTop } from './parts.tsx';
+import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { edit, useStore } from './store.ts';
 import { go } from './way.ts';
@@ -57,12 +57,16 @@ function Sheet({ film, from, peek, first }: { film: Film; from: number; peek: bo
     Object.assign(el.style, { opacity: '', transform: '' });
     el.animate([begun, partly(1)], { duration: RISE, easing: SOFT });
   }, [peek]);
+  // A poster that comes after its film's name has taken its place dissolves in, as one film does into the next.
+  const missing = useMissing(film), was = useRef(missing);
+  useLayoutEffect(() => { if (was.current && !missing && moving()) box.current!.animate([partly(0), partly(1)], { duration: RISE, easing: SOFT }); was.current = missing; }, [missing]);
   return <div class="cover" data-peek={peek ? '' : undefined} ref={box} style={{ ...tint(look), transformOrigin: `${from}px 100%` }}><Poster film={film} size={780} fade={look.fade ?? null} /></div>;
 }
 
 /** A film's name and what is said about it. The last film's words are gone before these are there, so that no two are read at once. */
 function Words({ film, leaves, first, children }: { film: Film; leaves: boolean; first: boolean; children: ComponentChildren }) {
   const look = useLook(film), box = useRef<HTMLDivElement>(null);
+  useTitleCard(box, useMissing(film));
   useLayoutEffect(() => {
     if (!moving() || (first && !leaves)) return;
     const el = box.current!, was = getComputedStyle(el).opacity;
