@@ -340,3 +340,20 @@ test('a poster is read beside the page, and on it where that cannot be done, wit
   assert.equal(here.workers, 0);
   assert.deepEqual(beside.look, here.look);
 });
+
+test('a touch on a search can be typed after at once, in Films and in the Notebook', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, `film/${FILM}/write`); // the Notebook has a search once something is written
+  await page.locator('textarea').fill('Oil, and milk.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  for (const to of ['films', 'notebook']) {
+    await move(page, to);
+    await page.locator('.find').waitFor();
+    // The iPhone brings its keyboard only for a box that gets the cursor while the touch is still being answered.
+    assert.equal(await page.evaluate(() => { document.querySelector<HTMLElement>('.find')!.click(); return (document.activeElement as HTMLInputElement).type; }), 'search', to);
+    await page.keyboard.type('oil');
+    assert.equal(await page.locator('input[type=search]').inputValue(), 'oil');
+  }
+  await own.close();
+});
