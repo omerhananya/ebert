@@ -1,7 +1,7 @@
 import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, bandOf, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
-import { addToWatchlist, choose, isWatched, listedAs, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
+import { addToWatchlist, choose, isWatched, listedAs, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
@@ -15,6 +15,7 @@ import { NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
 import { Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
+import { Score } from './score.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
 import { chapterAt } from './lessons.ts';
@@ -91,7 +92,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const look = useLook(film), head = useRef<HTMLElement>(null), { weave, rows, end } = useRows();
   useTitleCard(head, useMissing(film));
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
-  const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
+  const runtime = runtimeOf(film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
   const notes = watched || wordsOf(library, film.id).length > 0, kin = useHasLineage(film, pack);
   const pages = [pack && watched && 'debate', pack && watched && 'stories', kin && 'lineage', pack && 'reading', notes && 'notes'].filter((p): p is keyof typeof MARKS => !!p);
@@ -103,7 +104,8 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         <header ref={head}>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
           <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
-          {watched && <p class="label hot">{[seen ? `Watched ${day(seen)}` : 'Watched', rating !== null && `${rating}/5`].filter(Boolean).join(', ')}</p>}
+          {watched && <p class="label hot">{seen ? `Watched ${day(seen)}` : 'Watched'}</p>}
+          {watched && <Score film={film} />}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => choose(l, film.id)); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
           <Hush />

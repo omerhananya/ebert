@@ -410,6 +410,11 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .stops { position: relative; display: flex; height: 84px; }
 .stops canvas { position: absolute; left: 0; top: 0; height: 60px; }
 .stops button { position: relative; flex: 1; padding-top: 50px; font-size: min(1.0625rem, 4.6vw); }
+.score { position: relative; width: calc(100% + 2 * var(--space-4)); height: 56px; margin: 0 calc(-1 * var(--space-4)); touch-action: pan-y; cursor: pointer; }
+.all-words .score { margin-bottom: -14px; }
+.score canvas { position: absolute; left: 0; top: 0; height: 56px; }
+.score input { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; pointer-events: none; } /* for the keyboard and a screen reader; a finger is followed by the beads */
+.score:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
 .book .words-of { padding: 0 var(--space-4) 30px; }
 .rest { position: relative; padding-top: 74px; }
 .rest h2 { padding: 0 var(--space-4) 20px; font: 400 min(2.5rem, 10.5vw)/1 var(--font-voice); letter-spacing: -.03em; }

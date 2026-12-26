@@ -65,7 +65,7 @@ async function visit(page: Page, to: string) {
 const move = (page: Page, to: string) => page.evaluate((hash) => { location.hash = hash; }, `#/${to}`);
 const at = (page: Page) => page.evaluate(() => location.hash.replace(/^#\/?/, ''));
 
-const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes', 'before', 'watch', 'finished', 'moments', 'noticed'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
+const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes', 'before', 'watch', 'finished', 'moments', 'stayed', 'review', 'noticed'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
 for (const [name, how] of [['an iPhone', {}], ['a narrow phone', { width: 320, height: 568 }], ['very large text', { largeText: true }], ['no connection to the Worker', { online: false }]] as const)
   test(`every page opens, says its name, and is no wider than the screen: ${name}`, async () => {
     const { page, phone: own, errors } = await phone(how);
@@ -348,12 +348,41 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await page.getByRole('button', { name: 'Save' }).tap();
   await page.waitForFunction(() => location.hash.endsWith('/moments'));
   await page.getByText('A match, and then the well.').waitFor();
-  await page.getByRole('link', { name: 'Others noticed' }).tap();
+  await page.getByRole('link', { name: 'Impressions' }).tap();
+  await page.locator('textarea').fill('It never lets go.');
+  const beads = (await page.locator('.score').boundingBox())!;
+  await page.touchscreen.tap(beads.x + beads.width * 0.7, beads.y + 26);
+  await page.waitForFunction(() => document.querySelector<HTMLInputElement>('.score input')?.value === '4');
+  await page.getByRole('button', { name: 'Save' }).tap();
   await page.locator('.pages section').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
   for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of what others noticed does not fit');
   await page.locator('.primer > .btn').tap(); // nothing is tied to this film here, so the evening ends
   await page.waitForFunction((film) => location.hash === `#/film/${film}`, FILM);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a film that has been seen is scored on its page, and the score is there on its Notes', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'film/sicario-2015');
+  assert.equal(await page.locator('.score').count(), 0); // not before it has been seen
+  await page.locator('.own-bead', { hasText: 'Watched' }).tap();
+  await page.locator('.score').waitFor();
+  await page.evaluate(() => scrollTo(0, 0));
+  const score = page.locator('.score input'), is = (value: string) => page.waitForFunction((v) => document.querySelector<HTMLInputElement>('.score input')?.value === v, value);
+  const tap = async () => { const box = (await page.locator('.score').boundingBox())!; await page.touchscreen.tap(box.x + box.width * 0.9, box.y + 26); };
+  await tap(); await is('5');
+  await tap(); await is('4.5');
+  assert.equal(await score.getAttribute('aria-valuetext'), '4½ of 5');
+  await visit(page, 'film/sicario-2015/notes');
+  await is('4.5');
+  await page.getByRole('link', { name: 'Say what you thought' }).tap();
+  await page.locator('textarea').fill('It never lets go.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.locator('.all-words').first().getByText('It never lets go.').waitFor();
+  assert.equal(await page.getByText('Say what you thought').count(), 0);
+  await tap(); await is('0');
   assert.deepEqual(errors, []);
   await own.close();
 });

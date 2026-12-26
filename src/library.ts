@@ -17,6 +17,8 @@ export interface Film {
   markedWatched: string | null;
   /** From the export's ratings file. */
   rating: number | null;
+  /** Given here, from 0.5 to 5. It counts before any from Letterboxd. Null when it was taken away. */
+  score?: number | null;
 }
 
 export interface Viewing {
@@ -48,7 +50,7 @@ export interface Note {
   pillar?: Pillar;
   /** The question it answers, as it was asked. */
   question?: string;
-  /** A draft for Letterboxd. */
+  /** Impressions of the whole film. */
   review?: boolean;
   /** Where the words come from, when they are someone else's: a line he kept from something he read. */
   from?: Source;
@@ -237,8 +239,13 @@ export function isWatched(library: Library, film: Film): boolean {
 }
 
 export function ratingOf(library: Library, film: Film): number | null {
+  if (film.score !== undefined) return film.score;
   return viewingsOf(library, film.id).find((v) => v.rating !== null)?.rating ?? film.rating;
 }
+/** The score given here. Null takes it away, also one from Letterboxd. Changes `library`. */
+export function rate(library: Library, filmId: string, score: number | null) { library.films.find((f) => f.id === filmId)!.score = score; }
+/** A score as it is said: 4½. */
+export const stars = (rating: number) => `${Math.floor(rating) || ''}${rating % 1 ? '½' : ''}`;
 
 export type Packs = Map<string, Pack>;
 
@@ -444,6 +451,7 @@ export function joinSame(before: Library): Library {
     const gone = byId.get(from)!, film = byId.get(id)!;
     film.filmLink ??= gone.filmLink;
     film.rating ??= gone.rating;
+    if (film.score === undefined && gone.score !== undefined) film.score = gone.score;
     film.seen ||= gone.seen;
     film.markedWatched = [film.markedWatched, gone.markedWatched].filter(Boolean).sort().at(-1) ?? null;
   }
@@ -546,7 +554,7 @@ export function readBackup(text: string): Backup {
   const each = (list: unknown, parts: Record<string, (value: any) => boolean>) => Array.isArray(list) && list.every((item) => item && typeof item === 'object' && Object.entries(parts).every(([name, is]) => is(item[name])));
   const words = (of: unknown) => !!of && typeof of === 'object' && !Array.isArray(of) && Object.values(of).every(isText);
   const fine = ['films', 'viewings', 'watchlist', 'notes'].every((name) => Array.isArray(data.library[name]))
-    && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number) })
+    && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number), score: maybe((score) => number(score) && score > 0 && score <= 5) })
     && each(all.viewings, { filmId: isText, date: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
     && each(all.watchlist, { filmId: isText, added: isText })
     && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(from[name])) && link(from.url)) })

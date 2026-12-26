@@ -751,15 +751,16 @@ export function drawRun(g: Pen, W: number, H: number, t: number, lengths: number
   }
   wear(g, W, H, 128);
 }
-/** A ribbon across the page with a bead for each thing to choose from. `full` says how full each bead is. */
-export function drawStops(g: Pen, W: number, H: number, t: number, colour: string, full: number[]) {
+/** A ribbon across the page with a bead for each thing to choose from. `full` says how full each bead is: from the middle, or for a score from the `side`, so that half of it can be read. */
+export function drawStops(g: Pen, W: number, H: number, t: number, colour: string, full: number[], side = false) {
   const y = (x: number) => 26 + sin(x / 70 + t * 0.4) * 4, points: number[][] = [];
   for (let x = -10; x < W + 10; x += 5) points.push([x, y(x)]);
   g.lineCap = 'butt'; g.lineJoin = 'round';
   stroke(g, points, 8, colour);
   full.forEach((part, i) => {
     const x = ((i + 0.5) * W) / full.length;
-    for (const [size, tone] of [[17, GROUND], [12, colour], [8.5 * (1 - part), GROUND]] as const) if (size > 0.2) { g.beginPath(); g.arc(x, y(x), size, 0, TAU); g.fillStyle = tone; g.fill(); }
+    for (const [size, tone] of [[17, GROUND], [12, colour], [side ? 8.5 : 8.5 * (1 - part), GROUND]] as const) if (size > 0.2) { g.beginPath(); g.arc(x, y(x), size, 0, TAU); g.fillStyle = tone; g.fill(); }
+    if (side && part > 0.01) { g.save(); g.beginPath(); g.rect(x - 12, y(x) - 13, 24 * part, 26); g.clip(); g.beginPath(); g.arc(x, y(x), 12, 0, TAU); g.fillStyle = colour; g.fill(); g.restore(); }
   });
   wear(g, W, H, 128);
 }
