@@ -7,7 +7,7 @@ import { grain, wearMask } from './art.ts';
 import { FilmPage } from './film.tsx';
 import { ChapterRail, GuidePage } from './guide.tsx';
 import { Library } from './home.tsx';
-import { Pictures, Settings } from './settings.tsx';
+import { SettingsPage } from './settings.tsx';
 import { Rail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
 import { changeOver, refresh, start, useStore } from './store.ts';
@@ -69,13 +69,13 @@ function App() {
   if (film && pack && mode === 'finished') return <Finished film={film} />;
   if (film && pack && mode === 'stayed') return <Stayed film={film} />;
   if (film && mode && WRITES.test(mode)) return <Write key={mode} film={film} pack={pack} page={mode} />;
-  const tab = page === 'pictures' ? 'settings' : page === 'notebook' || page === 'settings' || page === 'guide' ? page : page ? 'films' : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
+  const tab = page === 'notebook' || page === 'settings' || page === 'guide' ? page : page ? 'films' : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   const from = path.split('/').slice(2).join('/'), chapter = page === 'guide' && !!chapterAt(`guide/${id}`);
   return (
     <>
     <main class="screen" ref={main} tabIndex={-1}>
       {problem && <p class="body" role="alert">{problem}</p>}
-      {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <Settings /> : page === 'pictures' ? <Pictures /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
+      {film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page ? <p class="body soft">This film is not on your phone.</p> : <Tonight />}
     </main>
     <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}
