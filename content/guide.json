@@ -112,16 +112,16 @@
       ],
       "films": [
         {
-          "title": "The Big Sleep",
-          "year": 1946,
-          "tmdbId": 910,
-          "text": "Whether we ever know something before the detective does."
-        },
-        {
           "title": "Lebanon",
           "year": 2009,
           "tmdbId": 32084,
           "text": "How little of the war can be seen from inside the tank."
+        },
+        {
+          "title": "The Big Sleep",
+          "year": 1946,
+          "tmdbId": 910,
+          "text": "Whether we ever know something before the detective does."
         }
       ]
     },
@@ -303,6 +303,12 @@
       ],
       "films": [
         {
+          "title": "Mad Max 2",
+          "year": 1981,
+          "tmdbId": 8810,
+          "text": "A blow, and a few frames of pure white."
+        },
+        {
           "title": "The Birds",
           "year": 1963,
           "tmdbId": 571,
@@ -313,12 +319,6 @@
           "year": 1954,
           "tmdbId": 346,
           "text": "The alarm in the village. Six samurai run, one after another, in shots that look alike."
-        },
-        {
-          "title": "Mad Max 2",
-          "year": 1981,
-          "tmdbId": 8810,
-          "text": "A blow, and a few frames of pure white."
         }
       ]
     },
@@ -433,7 +433,6 @@
           "text": "The land of the dead, more than sixty years later. It still leans like Caligari’s corridor."
         }
       ],
-      "leads": true,
       "after": {
         "name": "Where it went",
         "text": [
@@ -553,8 +552,7 @@
           "tmdbId": 44826,
           "text": "Méliès at work. Martin Scorsese staged some of his films again."
         }
-      ],
-      "leads": true
+      ]
     },
     {
       "id": "studio-years",
@@ -622,7 +620,6 @@
           "text": "Heavy shadows and spiky shapes, with a little humour in them."
         }
       ],
-      "leads": true,
       "after": {
         "name": "What stayed",
         "text": [
@@ -690,7 +687,6 @@
           "text": "An ear in the grass, with ants on it. David Lynch owes much to the Surrealists."
         }
       ],
-      "leads": true,
       "after": {
         "name": "How it ended",
         "text": [
@@ -762,7 +758,6 @@
           "text": "An officer’s wife and a priest, both being dressed up. Cut together, they both look a little absurd."
         }
       ],
-      "leads": true,
       "after": {
         "name": "How it ended",
         "text": [
@@ -830,7 +825,6 @@
           "text": "Iran, fifty years later. The two girls and their family play themselves."
         }
       ],
-      "leads": true,
       "after": {
         "name": "How it ended",
         "text": [
@@ -896,7 +890,6 @@
           "text": "A man in the street talks about his marriage, walks off, and is never seen again."
         }
       ],
-      "leads": true,
       "after": {
         "name": "What it left",
         "text": [
@@ -961,7 +954,6 @@
           "text": "A detective who seems to know that he is playing a detective."
         }
       ],
-      "leads": true,
       "after": {
         "name": "And then",
         "text": [
@@ -1033,7 +1025,6 @@
           "text": "The yellow tracksuit. Bruce Lee wore one like it."
         }
       ],
-      "leads": true,
       "after": {
         "name": "Where it went",
         "text": [
@@ -1114,8 +1105,7 @@
           "tmdbId": 11,
           "text": "The same journey into space, with other rules."
         }
-      ],
-      "leads": true
+      ]
     },
     {
       "id": "auteurs",
@@ -1172,8 +1162,7 @@
           "tmdbId": 910,
           "text": "And for Howard Hawks. It is one actor, used in three different ways."
         }
-      ],
-      "leads": true
+      ]
     },
     {
       "id": "taken-for-granted",
@@ -1223,8 +1212,7 @@
           "tmdbId": 216,
           "text": "It shows what people around it took for granted. A cleaning woman and a younger man from Morocco fall in love, and everyone has something to say."
         }
-      ],
-      "leads": true
+      ]
     },
     {
       "id": "cause-and-effect",
@@ -1261,6 +1249,12 @@
       ],
       "films": [
         {
+          "title": "Moonlight",
+          "year": 2016,
+          "tmdbId": 376867,
+          "text": "Three parts of one life, and what we are not told about the years between."
+        },
+        {
           "title": "My Man Godfrey",
           "year": 1936,
           "tmdbId": 13562,
@@ -1277,12 +1271,6 @@
           "year": 2011,
           "tmdbId": 39538,
           "text": "A virus starts it all. After that, watch what people do."
-        },
-        {
-          "title": "Moonlight",
-          "year": 2016,
-          "tmdbId": 376867,
-          "text": "Three parts of one life, and what we are not told about the years between."
         }
       ]
     },
@@ -1383,16 +1371,16 @@
       ],
       "films": [
         {
-          "title": "Close Encounters of the Third Kind",
-          "year": 1977,
-          "tmdbId": 840,
-          "text": "Old planes in a desert, and nobody tells us why."
-        },
-        {
           "title": "The Terminator",
           "year": 1984,
           "tmdbId": 218,
           "text": "It runs and shoots for almost forty minutes before anyone explains why."
+        },
+        {
+          "title": "Close Encounters of the Third Kind",
+          "year": 1977,
+          "tmdbId": 840,
+          "text": "Old planes in a desert, and nobody tells us why."
         },
         {
           "title": "Se7en",
@@ -1690,16 +1678,16 @@
       ],
       "films": [
         {
-          "title": "An Autumn Afternoon",
-          "year": 1962,
-          "tmdbId": 50759,
-          "text": "The red and silver of the first shot, and where we meet them again."
-        },
-        {
           "title": "L’Argent",
           "year": 1983,
           "tmdbId": 42112,
           "text": "The same blues and creams, in a rich home and in a prison."
+        },
+        {
+          "title": "An Autumn Afternoon",
+          "year": 1962,
+          "tmdbId": 50759,
+          "text": "The red and silver of the first shot, and where we meet them again."
         },
         {
           "title": "THX 1138",
@@ -1749,6 +1737,12 @@
       ],
       "films": [
         {
+          "title": "Exodus",
+          "year": 1960,
+          "tmdbId": 1941,
+          "text": "Dov Landau tells what happened to him in the camp. We only ever see his face."
+        },
+        {
           "title": "Jezebel",
           "year": 1938,
           "tmdbId": 1976,
@@ -1759,12 +1753,6 @@
           "year": 1912,
           "tmdbId": 42553,
           "text": "Smoke drifts in before we know who is smoking."
-        },
-        {
-          "title": "Exodus",
-          "year": 1960,
-          "tmdbId": 1941,
-          "text": "Dov Landau tells what happened to him in the camp. We only ever see his face."
         }
       ]
     },
@@ -1870,16 +1858,16 @@
       ],
       "films": [
         {
-          "title": "Touch of Evil",
-          "year": 1958,
-          "tmdbId": 1480,
-          "text": "The first shot, with a bomb in it."
-        },
-        {
           "title": "Hunger",
           "year": 2008,
           "tmdbId": 10360,
           "text": "Two people talk, and for almost 18 minutes the camera doesn’t move."
+        },
+        {
+          "title": "Touch of Evil",
+          "year": 1958,
+          "tmdbId": 1480,
+          "text": "The first shot, with a bomb in it."
         },
         {
           "title": "Russian Ark",
@@ -1933,10 +1921,10 @@
       ],
       "films": [
         {
-          "title": "The Maltese Falcon",
-          "year": 1941,
-          "tmdbId": 963,
-          "text": "The first scene in the office. Who looks to the left, and who to the right?"
+          "title": "Unstoppable",
+          "year": 2010,
+          "tmdbId": 44048,
+          "text": "The same rules, only faster. One talk of 28 seconds has 15 shots."
         },
         {
           "title": "Early Summer",
@@ -1945,16 +1933,16 @@
           "text": "The grandfather drinks, and the cut goes to the other side of him."
         },
         {
+          "title": "The Maltese Falcon",
+          "year": 1941,
+          "tmdbId": 963,
+          "text": "The first scene in the office. Who looks to the left, and who to the right?"
+        },
+        {
           "title": "Playtime",
           "year": 1967,
           "tmdbId": 10227,
           "text": "The same event, seen from nearly every side."
-        },
-        {
-          "title": "Unstoppable",
-          "year": 2010,
-          "tmdbId": 44048,
-          "text": "The same rules, only faster. One talk of 28 seconds has 15 shots."
         }
       ]
     },

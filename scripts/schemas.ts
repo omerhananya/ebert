@@ -73,8 +73,8 @@ const guide = {
     sources: list(object({ id, person: text, title: text, year }, { url: https }), 1),
     parts: list(object({ id, name: text, idea: text, chapters: cited }), 1),
     chapters: list(object({ id, name: text, ask: text, source: id, at: text, words: { ...list(text, 1), uniqueItems: true }, is: list(text, 1), does: text, drawing: object({ by: { enum: ['is', 'does', 'more'] } }, { says: list(text, 1) }) }, {
-      when: text, terms: { ...list(text, 1), uniqueItems: true }, ways: object({ each: list(object({ name: text, text }), 2) }, { film: object(shown) }),
-      more: list(told, 1), films: list(object({ ...shown, text }), 1), leads: { const: true }, after: told,
+      when: text, ways: object({ each: list(object({ name: text, text }), 2) }, { film: object(shown) }),
+      more: list(told, 1), films: list(object({ ...shown, text }), 1), after: told,
     }), 1),
     terms: list(object({ term: text, text, source: id, at: text }), 1),
   }),

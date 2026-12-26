@@ -7,11 +7,11 @@ import { BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, typ
 import { findFilm, isWatched } from './library.ts';
 import { pillarName, type Term } from './pack.ts';
 import { Beads } from './pages.tsx';
-import { By, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop } from './parts.tsx';
-import { openNew, useRows } from './person.tsx';
+import { By, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
+import { openNew } from './person.tsx';
 import { Picture, useBeads } from './picture.tsx';
 import { COOL, drawScene, FRAME, PALE, WARM, WAVES } from './scene.ts';
-import { namedAs, useStore, wantNamed } from './store.ts';
+import { namedAs, shownAs, useStore, wantNamed, wantStrangers } from './store.ts';
 import { Card, Lead } from './terms.tsx';
 import { posterUrl } from './tmdb.ts';
 
@@ -169,29 +169,32 @@ function Idea({ id, says = [] }: { id: string; says?: string[] }) {
   );
 }
 
-/** Films with their posters, and what to look for in them. A touch opens one. The first of them is large if it `leads`. */
-function Films({ films, leads }: { films: (Named & { text?: string })[]; leads?: boolean }) {
-  const { library, named } = useStore();
-  const rows = useRows(films.map((f) => ({ ...f, poster: named[namedAs(f)]?.poster })), (f) => findFilm(library.films, f));
-  const which = films.map(namedAs).join();
+/** Films with their posters, and what to look for in them. A touch opens one. The first of them is large. */
+function Films({ films }: { films: (Named & { text?: string })[] }) {
+  const { library, meta, named } = useStore();
+  const rows = films.map((film) => { const known = findFilm(library.films, film); return { film, known, poster: (known && meta[known.id]?.poster) || named[namedAs(film)]?.poster || null }; });
+  const which = films.map(namedAs).join(), unread = rows.filter((r) => r.poster && !(r.known && meta[r.known.id])).map((r) => r.poster!).join();
   useEffect(() => { void wantNamed(films); }, [which]);
+  // Their colours are read ahead, so that their pages open with them.
+  useEffect(() => { let here = true; if (unread) void wantStrangers(unread.split(','), () => here); return () => { here = false; }; }, [unread]);
   return (
     <>
-      {rows.map(({ credit, known, poster }, i) => {
-        const large = leads && !i, title = known?.title ?? credit.title;
+      {rows.map(({ film, known, poster }, i) => {
+        const large = !i, title = known?.title ?? film.title, open = known && { href: filmPath(known), onClick: () => shownAs(known, poster) };
+        const picture = poster && <img src={posterUrl(poster, large ? 780 : 342)} alt="" crossOrigin="anonymous" onLoad={() => wasShown(poster)} />;
         const inside = <>
-          {large ? poster && <img src={posterUrl(poster, 780)} alt="" crossOrigin="anonymous" /> : <span class="poster">{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" />}</span>}
-          <span class="said-of"><span class="film-name">{title}</span><span class="caption">{credit.year}{known && isWatched(library, known) && '. Seen'}</span>{credit.text && <span class="prose">{credit.text}</span>}</span>
+          {large ? picture : <span class="poster">{picture}</span>}
+          <span class="said-of"><span class="film-name">{title}</span><span class="caption">{film.year}{known && isWatched(library, known) && '. Seen'}</span>{film.text && <span class="prose">{film.text}</span>}</span>
         </>;
         const look = large ? (poster ? 'star' : 'star bare') : 'told-of';
-        return known ? <a key={credit.tmdbId} class={look} href={filmPath(known)}>{inside}</a> : <button key={credit.tmdbId} class={look} onClick={() => openNew(credit)}>{inside}</button>;
+        return open ? <a key={film.tmdbId} class={look} {...open}>{inside}</a> : <button key={film.tmdbId} class={look} onClick={() => openNew({ ...film, poster })}>{inside}</button>;
       })}
     </>
   );
 }
 
 function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
-  const { id, name, when, ask, is, does, drawing, ways, more = [], films, leads, after, at, source } = chapter, { library, packs } = useStore();
+  const { id, name, when, ask, is, does, drawing, ways, more = [], films, after, at, source } = chapter, { library, packs } = useStore();
   const book = BOOKS.find((b) => b.id === source)!, found = passages(chapter, library, packs), tone = WAVES[1];
   // The bar goes on within the part. After its last chapter the next part follows, or on the way from a film the first chapter there.
   const part = partOf(id)!, then = part.chapters.at(-1) === id ? PARTS[PARTS.indexOf(part) + 1] : undefined, next = then && tail ? named(then.chapters[0]) : then;
@@ -203,7 +206,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
       <Head name={name} scene={id} inside calms />
       <div class="idea">{when && <p class="caption">{when}</p>}<p>{ask}</p></div>
       <section class="lesson"><Prose text={is} tell={tell} />{idea('is')}
-        {ways && <>{ways.film && <Films films={[ways.film]} leads />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose"><Line text={w.text} tell={tell} /></dd></div>)}</dl></>}
+        {ways && <>{ways.film && <Films films={[ways.film]} />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose"><Line text={w.text} tell={tell} /></dd></div>)}</dl></>}
       </section>
       <section class="voice-of" style={{ color: contrast(tone, ON_LIGHT) > contrast(tone, ON_DEEP) ? ON_LIGHT : ON_DEEP }}>
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, tone, 1, LIFT)} />
@@ -213,7 +216,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, 2, LIFT)} />
         {idea('does')}
         {more.map((m, i) => <section key={m.name}><h2>{m.name}</h2>{!i && idea('more')}<Prose text={m.text} tell={tell} /></section>)}
-        {films && <section><h2>What to look for</h2><Films films={films} leads={leads} /></section>}
+        {films && <section><h2>What to look for</h2><Films films={films} /></section>}
         {after && <section><Section {...after} tell={tell} /></section>}
         <p class="caption all-from">All of this is from {book.title}, by {book.person}: {at.slice(0, last)}{'\u00a0'}{at.slice(last + 1)}.</p>
         {found.length > 0 && <section><h2>In your films</h2>{found.map((p) => <Shown key={p.film.id} {...p} />)}</section>}

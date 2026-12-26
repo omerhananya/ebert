@@ -3,12 +3,13 @@ import type { CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { BEGINS, drawCurtain, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, type Look } from './art.ts';
 import { lookUp } from './find.ts';
-import { addFilm, findFilm, LEADS, plain, sortWatched, sortWatchlist, WATCHED_SORTS, WATCHLIST_SORTS, type Film } from './library.ts';
+import { findFilm, LEADS, plain, sortWatched, sortWatchlist, WATCHED_SORTS, WATCHLIST_SORTS, type Film } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
 import { day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
 import { allOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
-import { edit, isRead, lost, setSort, state, strangerLook, useStore, wantAll, wantLook, wantPerson, wantStrangers } from './store.ts';
+import { openNew } from './person.tsx';
+import { isRead, lost, setSort, state, strangerLook, useStore, wantAll, wantLook, wantPerson, wantStrangers } from './store.ts';
 import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
 import { AGAIN, go } from './way.ts';
 
@@ -242,11 +243,6 @@ export function Library() {
   const found = useMemo(() => hits.map(({ film, why }) => bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready'])), [hits, packs, meta, looks]);
   const now = searching && found.length ? found : shown, dyes = now.slice(0, FOLDS).map((b) => b.look?.colours ?? UNKNOWN.colours);
 
-  const open = async (one: Found) => {
-    let film: Film | undefined;
-    await edit((l) => { film = addFilm(l.films, one); });
-    go(filmPath(film!));
-  };
   /** Back up to where the row with the lists has just come to stand. */
   const settle = () => { const down = (HEADER - STAYS) * (stays.current!.offsetWidth / WIDE); if (scrollY > down) scrollTo(0, down); };
   return (
@@ -268,10 +264,10 @@ export function Library() {
           </div>
         )}
       </header>
-      {searching ? <Results key="results" query={query.trim()} here={found} people={people} open={open} choose={(name) => view({ query: name })} /> : (
+      {searching ? <Results key="results" query={query.trim()} here={found} people={people} open={openNew} choose={(name) => view({ query: name })} /> : (
         <>
           <div class="ordered">{shown.length > 1 && <Sort key={list} sorts={sorts} sort={sort} choose={(name) => { setSort(list, name); settle(); }} />}</div>
-          <Bands key={list + sort} bands={shown} open={open} />
+          <Bands key={list + sort} bands={shown} open={openNew} />
           {!shown.length && (watched
             ? <p class="body soft">Films you finish appear here.</p>
             : <p class="body soft">Find a film to start your watchlist, or <a href="#/settings">bring yours from Letterboxd</a>.</p>)}

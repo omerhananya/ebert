@@ -10,7 +10,7 @@ import { Library } from './home.tsx';
 import { Pictures, Settings } from './settings.tsx';
 import { Rail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
-import { refresh, start, useStore } from './store.ts';
+import { changeOver, refresh, start, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
 import { Tonight } from './tonight.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
@@ -93,7 +93,7 @@ render(<App />, document.getElementById('app')!);
 start().then(() => {
   void navigator.storage?.persist?.();
   void refresh();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void refresh(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) changeOver(); else void refresh(); });
 }, () => {
   document.getElementById('app')!.textContent = 'Ebert could not open its storage on this phone. Close it and open it again.';
 });

@@ -19,8 +19,8 @@ export interface Chapter {
   drawing: { by: 'is' | 'does' | 'more'; says?: string[] };
   ways?: { film?: Named; each: { name: string; text: string }[] };
   more?: Told[];
-  /** Films, with what to look for in them. With `leads`, the first one is large. */
-  films?: (Named & { text: string })[]; leads?: true;
+  /** Films, with what to look for in them. The first one is large, so its poster has to have no border of its own. */
+  films?: (Named & { text: string })[];
   after?: Told;
   /** What finds it in the packs. */
   words: string[];

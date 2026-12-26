@@ -7,7 +7,7 @@ import { sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, rolesOf, twoLines, writesToo, type Work } from './people.ts';
 import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
-import { edit, loadPhoto, readyPhoto, useStore, wantPeople, wantPerson, wantShades } from './store.ts';
+import { edit, loadPhoto, readyPhoto, useStore, wantPeople, wantPerson, wantShades, shownAs } from './store.ts';
 import { posterUrl, type Meta } from './tmdb.ts';
 import { go } from './way.ts';
 
@@ -138,9 +138,10 @@ export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | u
 }
 
 /** Opens a film that is not on this phone yet. */
-export async function openNew({ title, year, tmdbId = null }: Ref) {
+export async function openNew({ title, year, tmdbId = null, poster }: Ref) {
   let added: Film | undefined;
   await edit((l) => { added = addFilm(l.films, { title, year, tmdbId }); });
+  shownAs(added!, poster);
   go(filmPath(added!));
 }
 /** One film in a list: a touch opens it, and its bead is full once it has been seen. `here` is the film the page is about. */
