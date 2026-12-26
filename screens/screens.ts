@@ -37,7 +37,7 @@ async function phone({ width = 393, height = 852, online = true, largeText = fal
   const film = (id: string, title: string, year: number, seen: boolean): Film => ({ id, title, year, filmLink: null, tmdbId: null, shortLink: `https://boxd.it/${id}`, seen, markedWatched: seen ? '2026-12-20' : null, rating: null });
   const mine: Library = {
     films: [film(FILM, 'There Will Be Blood', 2007, true), film('heat-1995', 'Heat', 1995, false), film('ran-1985', 'Ran', 1985, false)], viewings: [],
-    watchlist: [{ filmId: 'heat-1995', added: '2026-12-01' }, { filmId: 'ran-1985', added: '2026-11-01' }], notes: [], unsaved: {}, marks: {}, pinned: null, then: null, lastImport: null, lastBackup: null,
+    watchlist: [{ filmId: 'heat-1995', added: '2026-12-01' }, { filmId: 'ran-1985', added: '2026-11-01' }], notes: [], unsaved: {}, marks: {}, pinned: null, lastImport: null, lastBackup: null,
   };
   await page.evaluate((library) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'); all.objectStore('kv').put(library, 'library'); all.objectStore('kv').put('from the test', 'version'); all.oncomplete = () => { asked.result.close(); done(); }; }; }), mine);
   return { page, phone: context, errors };

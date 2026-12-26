@@ -77,8 +77,6 @@ Every page inside a film is built the same way, so that a new one can be drawn f
 
 Each page has a picture of its own kind: folds, rings, a set, frames, waves of sound, threads, voices, lines of films, a book, written lines. A new page never borrows one, except a person's, which takes its pillar's.
 
-A double feature, board 64, is two posters that flow into each other along one worn ribbon, with when each film starts and ends. Like Tonight it fills the screen and does not scroll.
-
 Someone who does several things has one page. Under their name is all of it, and each film says what they did there. Its picture is that of the credit the reader touched.
 
 Two more pages are exceptions. Anecdotes is a deck of cards that fits the screen and never scrolls, because its cards are the picture. Tonight never scrolls either: one large poster, and a shelf that holds still.
@@ -212,7 +210,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - Every target is at least 44px. The five tabs, Tonight, Films, Guide, Notebook, and Settings, stay in place.
 - **The app's icon** (`icon.png`) is the letter E in Newsreader, in `ink`, on `ground`. One ribbon goes wholly behind it, in `guide-blue`, and one wholly in front, in `guide-orange`. It has the colours of the Guide, because the app belongs to no film, and it is worn like everything drawn. The front ribbon crosses the stem only, so the letter can still be read at 16 pixels. Chosen on 26 December 2026 from board 174.
 - **An evening with one film** (decided on 26 December 2026, still to be built). The app is something to do with a film, and not only something to read about it.
-  - Before it, a short primer: what the pack says of each pillar that spoils nothing, one pillar at a time, swiped along the film's weave. Nobody is asked to choose what to watch for: whoever has read the primer watches for all of it.
+  - Before it, a short primer: what the pack says of each pillar that spoils nothing, one pillar at a time, swiped sideways. The same three ribbons bend from one pillar's own form into the next, and follow the finger while they do. This is the one place where the reader's hand moves a picture. Nobody is asked to choose what to watch for: whoever has read the primer watches for all of it.
   - While it runs, the screen says nothing until it is picked up. Then it shows one thing to notice, a touch anywhere keeps the moment, and another thing is one touch away (board 232). Each kept moment is a bead on the film's ribbon.
 - **Settings** has a picture and few words (decided on 26 December 2026, board 178). Its picture is the icon of the tab, grown large, and the page has the colours of the Guide, since neither belongs to a film. What is on or off is a word with a ribbon and a bead. The rest are large words, each with its state in one short line, and each opens a page of its own: Pictures, Letterboxd, and Backup. Text there is kept to the least: one line at the top of a page, and nothing that the control already says. The Letterboxd page follows a diary by its username (decided on 26 December 2026).
 - Use words instead of icons, except for the sites a film links to and where to watch it, the way back, and the tabs.

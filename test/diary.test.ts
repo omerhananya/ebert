@@ -65,13 +65,13 @@ test('diary: an entry the export brought is the same one, and keeps its link', (
 });
 
 test('diary: logging the film for tonight moves tonight on, and an old viewing does not', () => {
-  const library = lib.emptyLibrary(), [a, b] = [entries[0], { title: 'Heat', year: 1995 }].map((f) => lib.addFilm(library.films, f).id);
-  lib.choose(library, a, b);
+  const library = lib.emptyLibrary(), a = lib.addFilm(library.films, entries[0]).id;
+  lib.choose(library, a);
   lib.addToWatchlist(library, a, '2026-12-01');
   const old = lib.mergeDiary(library, [entries[0]], '2026-12-24');
-  assert.deepEqual([old.pinned, old.then], [a, b]);
+  assert.equal(old.pinned, a);
   const now = lib.mergeDiary(library, [entries[0]], '2026-12-22');
-  assert.deepEqual([now.pinned, now.then], [b, null]);
+  assert.equal(now.pinned, null);
   assert.equal(lib.listedAs(now, now.films.find((f) => f.id === a)!), null);
   // Read again, it is not new any more, so a film chosen for a second evening stays.
   lib.choose(now, a);

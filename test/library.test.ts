@@ -87,18 +87,14 @@ test('tonight: only the film he chose', () => {
   assert.equal(lib.tonight(library)?.title, 'Good Time');
 });
 
-test('tonight: of two in a row, the second takes over once the first is watched', () => {
-  const library = imported(), [a, b, c] = library.films.map((f) => f.id);
-  lib.choose(library, a, b);
-  assert.deepEqual(lib.evening(library, none, () => ({})).slice(0, 2).map((f) => f.id), [a, b]);
-  lib.moveOn(library, c);
-  assert.deepEqual([library.pinned, library.then], [a, b]);
+test('tonight: once the chosen film is watched, tonight is open again', () => {
+  const library = imported(), [a, b] = library.films.map((f) => f.id);
+  lib.choose(library, a);
+  assert.equal(lib.evening(library, none, () => ({}))[0].id, a);
+  lib.moveOn(library, b);
+  assert.equal(library.pinned, a);
   lib.moveOn(library, a);
-  assert.deepEqual([library.pinned, library.then], [b, null]);
-  lib.choose(library, a, b); lib.moveOn(library, b);
-  assert.deepEqual([library.pinned, library.then], [a, null]);
-  lib.choose(library, a, b); lib.choose(library, c);
-  assert.deepEqual([library.pinned, library.then], [c, null]);
+  assert.equal(library.pinned, null);
 });
 
 test('watchlist: packs first, then newest added, dropping films watched since', () => {
@@ -140,14 +136,14 @@ test('one film entered twice becomes one, with all that was said of it', () => {
   library.notes.push({ id: 'n', filmId: other.id, text: 'mine', createdAt: '1', updatedAt: '1' });
   lib.addToWatchlist(library, other.id, '2026-12-20');
   library.unsaved = { [dune.id]: 'one', [other.id]: 'two', [`${other.id} write-story`]: 'three', n: 'four' };
-  lib.choose(library, other.id, dune.id);
+  lib.choose(library, other.id);
   const views = lib.viewingsOf(library, dune.id).length, now = lib.joinSame(library);
   assert.equal(now.films.length, library.films.length - 1);
   assert.deepEqual(now.films.filter((f) => f.title === 'Dune').map((f) => [f.id, f.filmLink]), [[dune.id, other.filmLink]]);
   assert.equal(now.notes[0].filmId, dune.id);
   assert.equal(lib.viewingsOf(now, dune.id).length, views);
   assert.deepEqual(now.unsaved, { [dune.id]: 'one\n\ntwo', [`${dune.id} write-story`]: 'three', n: 'four' });
-  assert.deepEqual([now.pinned, now.then], [dune.id, null]);
+  assert.equal(now.pinned, dune.id);
   assert.ok(now.watchlist.every((w) => now.films.some((f) => f.id === w.filmId)));
   assert.equal(lib.joinSame(now), now);
   lib.readBackup(JSON.stringify(lib.makeBackup(now, '2026-12-26'))); // a backup of it can be restored
@@ -372,7 +368,7 @@ test('a backup with anything wrong in it is refused as a whole', () => {
     (l: any) => { l.films[0].filmLink = 'javascript:alert(1)'; }, (l: any) => { l.notes[0].from = { title: 'a', author: 'b', outlet: 'c', url: 'javascript:alert(1)' }; }, (l: any) => { l.films.push(l.films[0]); }, (l: any) => { l.films[0] = null; },
   ]) assert.throws(read(wrong), /damaged/, String(wrong));
   // One from an older version has fewer parts, and is whole.
-  assert.deepEqual(read((l) => { delete l.marks; delete l.then; })().library, library);
+  assert.deepEqual(read((l) => { delete l.marks; })().library, library);
 });
 
 test('what is next: one director in common is enough, however the names are joined', () => {
