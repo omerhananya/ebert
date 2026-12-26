@@ -96,13 +96,9 @@ test('the credits of one pillar never run into the next', async () => {
     assert.ok(names.length > 1);
     for (const { name, size, lines, height, own } of names) assert.ok(size >= 15 && lines === 1 && height >= 27 && own, `${JSON.stringify(how)}: ${name} ${size} ${lines} ${height} ${own}`);
     // The credits can change their size later, as when the font arrives. The ribbons follow them down.
-    const ends = () => page.evaluate(() => [document.querySelector<HTMLElement>('.weave')!.offsetHeight, document.querySelector<HTMLElement>('.own-ribbons')!.offsetTop - 32]);
-    const [before] = await ends();
+    const before = await page.evaluate(() => document.querySelector<HTMLElement>('.weave')!.offsetHeight);
     await page.addStyleTag({ content: '.part .caption { padding-bottom: 20px; }' });
-    await page.waitForTimeout(300);
-    const [weave, ribbons] = await ends();
-    assert.ok(weave >= before + 60);
-    assert.equal(ribbons, weave);
+    await page.waitForFunction((was) => { const end = document.querySelector<HTMLElement>('.weave')!.offsetHeight; return end >= was + 60 && document.querySelector<HTMLElement>('.own-ribbons')!.offsetTop - 32 === end; }, before);
     assert.deepEqual(errors, []);
     await own.close();
   }
