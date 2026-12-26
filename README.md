@@ -17,6 +17,10 @@ Needs Node 22.18 or later.
 
 Every push to `main` tests, builds and deploys to <https://omerhananya.github.io/ebert/>.
 
+## Checks
+
+A pull request into `main` runs four checks: `check` (packs, tests, and the build), `screens` (the built app in WebKit), `packages` (known holes in any package, with `npm audit`), and `code` (mistakes in the code and the workflows, with CodeQL). The last two stop at anything high or critical, and run again on `main` every week.
+
 ## The Worker
 
 A small Cloudflare Worker, in `worker/`, does what a web page cannot do alone.
