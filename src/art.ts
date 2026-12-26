@@ -4,6 +4,8 @@ import type { Place } from './pick.ts';
 
 // These three are also in the design system's tokens, and a test keeps them the same.
 export const GROUND = '#0d090a';
+/** The colour of words on the ground. */
+const LETTERS = '#e9dccb';
 /** Words on a light wave, and on a deeper one. */
 export const ON_LIGHT = '#1d0f08';
 export const ON_DEEP = '#fff3e6';
@@ -30,6 +32,12 @@ export function legible(colour: string): string {
   let part = 1;
   while (contrast(mix(colour, '#ffffff', part), GROUND) < 4.5 && part > 0) part -= 0.05;
   return part === 1 ? colour : mix(colour, '#ffffff', Math.max(0, part));
+}
+/** The ground of a theme: a shade of its colour, and as deep as it must be for text on it to be read easily. A pale colour gives a deeper one. */
+export function groundOf(colour: string): string {
+  let part = 0.27;
+  while (contrast(mix(colour, GROUND, part), LETTERS) < 12 && part > 0.08) part -= 0.01;
+  return mix(colour, GROUND, part);
 }
 /** `part` of one colour over another. */
 export const mix = (over: string, under: string, part: number) => hex(rgb(over).map((v, i) => v * part + rgb(under)[i] * (1 - part)));
@@ -942,6 +950,8 @@ export function twistOf(film: string, theme: string, index: number): Twist {
 }
 
 /** One thread for each person who raises the theme. The film's genres shape the turn, as in the story. `near` draws only the side facing us, to pass in front of the name. */
+/** Where the lines of a theme come to the page's name: how far down they begin to change, and where they have. */
+const NAMED = [235, 312];
 export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, people: number, twist: Twist, t: number, near = false) {
   const { width: W, height: H } = SHEET, count = max(3, min(9, people)), steps = 96, last = LONG / H;
   const [sharp, flow, bounce] = s.line, parts: { depth: number; line: number[]; thick: number }[] = [];
@@ -969,13 +979,17 @@ export function drawTheme(g: Pen, s: Scene, colour: string, ground: string, peop
     const [x, y, depth] = point(n, (i / steps) * last), [x2, y2] = point(n, ((i + 1) / steps) * last);
     parts.push({ depth, line: [x, y, x2, y2], thick: 6 + depth * 2.4 });
   }
+  // Where the lines pass the name, pale ones are darker, so that its letters stand out from them.
+  let calm = 1;
+  while (contrast(mix(colour, ground, calm), LETTERS) < 2.6 && calm > 0.3) calm -= 0.02;
+  const by = (y: number) => { const u = max(0, min(1, (y - NAMED[0]) / (NAMED[1] - NAMED[0]))); return 1 - (1 - calm) * u * u * (3 - 2 * u); };
   g.lineCap = 'round';
   for (const { depth, line: [x, y, x2, y2], thick } of parts.sort((a, b) => a.depth - b.depth)) {
     if (near && depth < 0.45) continue; // only the nearest, so the name can still be read
     g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2);
-    g.strokeStyle = mix(colour, ground, 0.42 + 0.29 * (depth + 1)); g.lineWidth = thick; g.stroke();
+    g.strokeStyle = mix(colour, ground, (0.42 + 0.29 * (depth + 1)) * by(y)); g.lineWidth = thick; g.stroke();
   }
-  wear(g, W, LONG, 80, ground);
+  wear(g, W, LONG, 128, ground);
 }
 
 /** Who a page is about by what they do: the five pillars, and two kinds of work that belong to none. The same words as `Work` in people.ts. */
