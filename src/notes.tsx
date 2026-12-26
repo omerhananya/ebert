@@ -298,26 +298,36 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
   );
 }
 
-/** One ribbon down the page: each evening in its film's colour, and between two of them what their films have in common, if anything. */
+/** The last evening is large, with its poster. From its name one ribbon runs down the page: each evening in its film's colour, and between two of them what their films have in common, if anything. */
 function ByEvening() {
   const { library, meta, packs } = useStore(), all = evenings(library);
-  return <div class="evenings"><h1 class="unseen">Notebook, evening by evening</h1>{all.map((e, i) => <Night key={`${e.film.id} ${e.day}`} evening={e} before={all[i + 1]} tie={all[i + 1] ? between(all[i + 1].film, e.film, meta, packs) : null} first={!i} />)}</div>;
+  return <div class="evenings">{all.map((e, i) => <Night key={`${e.film.id} ${e.day}`} evening={e} before={all[i + 1]} tie={all[i + 1] ? between(all[i + 1].film, e.film, meta, packs) : null} first={!i} />)}</div>;
 }
 /** A long one is only begun here. It is read in full where it is opened. */
 const begun = (text: string) => (text.length > 220 ? `${text.slice(0, text.lastIndexOf(' ', 200) > 0 ? text.lastIndexOf(' ', 200) : 200).replace(/[\s.,;:!?–—-]+$/, '')}…` : text);
-const POSTER = 49; // px from the top of an evening to the middle of its poster
+const POSTER = 66; // px from the top of an evening to the middle of its poster
 function Night({ evening: { film, day: on, words }, before, tie, first }: { evening: Evening; before?: Evening; tie: ReturnType<typeof between>; first: boolean }) {
   const look = useLook(film), older = useLook(before?.film ?? film), { box, beads } = useBeads(), colour = look.colours[0];
   // The day of a note is said only when it is another one.
   const under = (w: Words) => [w.at !== undefined ? clockOf(w.at) : w.kind, w.pillar && pillarName(w.pillar), w.date && day(w.date) !== (on && day(on)) && day(w.date)].filter(Boolean).join(', ');
+  const head = useRef<HTMLElement>(null), when = on && <p class="caption" style={{ color: legible(colour) }}>{day(on)}</p>;
+  useTitleCard(head, useMissing(film));
   return (
-    <section class="evening" ref={box} style={tint(look)}>
-      <Picture draw={(g, _w, h, t) => drawStem(g, h, t, colour, older.colours[0], beads(g).map((b) => ({ ...b, colour: tie?.chapter ? WAVES[1] : colour, open: !!tie?.chapter })), first ? POSTER : 0, before ? h : POSTER, box.current?.offsetTop ?? 0)} />
-      <a class="small-poster" href={filmPath(film)} aria-label={film.title}><Poster film={film} /></a>
-      <div>{on && <p class="caption" style={{ color: legible(colour) }}>{day(on)}</p>}<h2><a href={filmPath(film)}>{film.title}</a></h2></div>
+    <>
+    {first && (
+      <div class={look.fade ? 'opening pale' : 'opening'} style={tint(look)}>
+        <Backdrop key={film.id} film={film} />
+        <header ref={head}>{when}<h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1></header>
+      </div>
+    )}
+    <section class={first ? 'evening latest' : 'evening'} ref={box} style={tint(look)}>
+      <Picture draw={(g, _w, h, t) => drawStem(g, h, t, colour, older.colours[0], beads(g).map((b) => ({ ...b, colour: tie?.chapter ? WAVES[1] : colour, open: !!tie?.chapter })), first ? 4 : 0, before ? h : POSTER, box.current?.offsetTop ?? 0)} />
+      {!first && <a class="small-poster" href={filmPath(film)} aria-label={film.title}><Poster film={film} /></a>}
+      {!first && <div>{when}<h2><a href={filmPath(film)}>{film.title}</a></h2></div>}
       {words.map((w, i) => <a key={w.id ?? i} class="words-of" href={filmPath(film, w.id ? `edit-${w.id}` : 'notes')}><Said words={{ ...w, text: begun(w.text) }} /><span class="caption soft">{under(w)}</span></a>)}
       {tie && (tie.chapter ? <a class="tie" href={`#/guide/${tie.chapter.id}`}><i data-full={0} />{tie.says}</a> : <p class="tie caption soft"><i data-full={1} />{tie.says}</p>)}
     </section>
+    </>
   );
 }
 

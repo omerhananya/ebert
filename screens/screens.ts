@@ -352,6 +352,20 @@ test('on Tonight the button stays from film to film, and its colour goes over', 
   await own.close();
 });
 
+test('the last evening is large in the Notebook, with its poster at the very top', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, `film/${FILM}/write`);
+  await page.locator('textarea').fill('Oil, and milk.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  await visit(page, 'notebook');
+  await page.locator('.evenings .over').waitFor();
+  assert.ok(await page.evaluate(() => document.querySelector('.evenings .opening')!.getBoundingClientRect().height > innerHeight * 0.5 && document.querySelector('.evenings .over')!.getBoundingClientRect().top <= 0));
+  assert.equal(await page.locator('.evenings h1 a').getAttribute('href'), `#/film/${FILM}`);
+  assert.equal(await page.locator('.evening .small-poster').count(), 0); // only the evenings before it have a small one
+  await own.close();
+});
+
 test('a note is still there after the app is closed, and so are words not saved yet', async () => {
   const { page, phone: own, errors } = await phone();
   await visit(page, `film/${FILM}/write`);
