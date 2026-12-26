@@ -64,7 +64,7 @@ function From({ film, why, lines }: ReturnType<typeof returning>[number]) {
 /** What was written of one film: first of the whole of it, with its score, and then the notes. */
 export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
   const { library } = useStore(), watched = isWatched(library, film);
-  const scene = useScene(film, pack), all = keptOf(library, film.id), own = all.filter((w) => !w.from && w.text), lines = own.map((w) => lengthsOf(w.text));
+  const scene = useScene(film, pack), all = keptOf(library, film.id), own = all.filter((w) => !w.from && w.text), lines = own.length ? own.map((w) => lengthsOf(w.text)) : BLOBS;
   const ofWhole = (w: Words) => w.kind === 'Impressions' || w.kind === 'On Letterboxd', whole = all.filter(ofWhole), notes = all.filter((w) => !ofWhole(w));
   const list = (words: Words[]) => words.map((w, i) => {
     const inside = <><span class="caption soft">{!w.from && w.text && <i style={{ background: scene.colours[own.indexOf(w) % 3] }} />}{about(w)}</span>{w.text ? <Said words={w} /> : <span class="wrote soft">Say what it was</span>}</>;
@@ -210,9 +210,9 @@ function Chapter({ film, words, under }: { film: Film; words: Words[]; under?: P
 }
 
 // How the Notebook was left, while the app is open.
-type Way = 'Evening' | 'Film' | 'Pillar';
-const WAYS: Record<Way, null> = { Evening: null, Film: null, Pillar: null };
-let left: { way: Way; film?: string; pillar?: Pillar; query: string | null } = { way: 'Evening', query: null };
+type Way = 'Date' | 'Film' | 'Pillar';
+const WAYS: Record<Way, null> = { Date: null, Film: null, Pillar: null };
+let left: { way: Way; film?: string; pillar?: Pillar; query: string | null } = { way: 'Date', query: null };
 
 export function Notebook() {
   const { library } = useStore();
@@ -269,10 +269,10 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
       <div class="shade" ref={shade} />
       <div class="turns">
         <p>Notebook</p>
-        <Sort sorts={WAYS} order={{ by: now.way, back: false }} sorted={now.way !== 'Evening'} choose={(way) => { turn({ way: way as Way }); scrollTo(0, 0); }} />
+        <Sort sorts={WAYS} order={{ by: now.way, back: false }} sorted={now.way !== 'Date'} choose={(way) => { turn({ way: way as Way }); scrollTo(0, 0); }} />
         <button class="find" aria-label="Find in your notes" onClick={() => atOnce(() => turn({ query: '' }))}><Glass /></button>
       </div>
-      {now.way === 'Evening' ? <ByEvening /> : now.way === 'Film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillars.includes(pillar))} turn={turn} />}
+      {now.way === 'Date' ? <ByEvening /> : now.way === 'Film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillars.includes(pillar))} turn={turn} />}
     </div>
   );
 }

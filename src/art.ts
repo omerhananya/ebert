@@ -782,7 +782,7 @@ export const widthOf = (people: number) => 2.2 * max(2, min(5, people));
 export const BAND = 64;
 /** The places the ribbons leave the weave by, from the right edge. */
 const EXITS = [94, 62, 30];
-function stroke(g: Pen, points: number[][], width: number, colour: string) {
+function stroke(g: Pen, points: number[][], width: number, colour: string | CanvasGradient) {
   g.beginPath();
   for (const [x, y] of points) g.lineTo(x, y);
   g.strokeStyle = colour; g.lineWidth = width; g.stroke();
@@ -880,17 +880,22 @@ export function drawStem(g: Pen, H: number, t: number, colour: string, before: s
   wear(g, 98, H, 128);
 }
 
-/** The ribbon of a theme goes on from its last pillar, turns, and ends at the films that hang from it. It comes in at the top, `x` from the left. */
-export function drawHung(g: Pen, W: number, H: number, t: number, colour: string, x: number, beads: { x: number; y: number }[]) {
-  if (!beads.length) return;
-  const [one] = beads, points: number[][] = [], bend = (a: number[], b: number[], c: number[], d: number[]) => { for (let i = 0; i <= 24; i++) { const u = i / 24, v = 1 - u; points.push([0, 1].map((k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k])); } };
-  const drop = max(0, one.y - 56);
-  points.push([x, 0]);
-  bend([x, drop], [x, drop + 38], [x + 8, one.y], [one.x, one.y]);
-  beads.slice(1).forEach((b, i) => { const a = beads[i], half = (b.x - a.x) / 2, sway = sin(t * 0.5 + i * 2) * 3; bend([a.x, a.y], [a.x + half, a.y + sway], [b.x - half, b.y + sway], [b.x, b.y]); });
+/** The end of a theme's ribbon: down the left, behind the words `Also in` whose middle is at `words`, round at the edge of the page, and back over a bead for each film. It is darker where the words are. */
+export function drawHung(g: Pen, W: number, H: number, t: number, colour: string, ground: string, words: number, ends: { x: number; y: number }[]) {
+  if (!ends.length) return;
+  const beads = [...ends].sort((a, b) => b.x - a.x), [first] = beads, x = 34, edge = W - 10, points: number[][] = [[x, 0]];
+  const bend = (b: number[], c: number[], d: number[]) => { const a = points.at(-1)!; for (let i = 1; i <= 24; i++) { const u = i / 24, v = 1 - u; points.push([0, 1].map((k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k])); } };
+  const sway = sin(t * 0.5) * 3;
+  points.push([x, words - 41]);
+  bend([x, words + 15], [W * 0.23, words + 15], [W * 0.43, words + 9 + sway / 2]);
+  bend([W * 0.66, words + 3 + sway / 2], [edge, words - 27], [edge, words + 35]);
+  bend([edge, first.y - 6], [first.x + 0.7 * (edge - first.x), first.y], [first.x, first.y]);
+  beads.slice(1).forEach((b, i) => { const a = beads[i], half = (a.x - b.x) / 2, own = sin(t * 0.5 + i * 2) * 3; bend([a.x - half, a.y + own], [b.x + half, b.y + own], [b.x, b.y]); });
   const dot = (size: number) => { for (const b of beads) { g.beginPath(); g.arc(b.x, b.y, size, 0, TAU); g.fillStyle = colour; g.fill(); } };
+  const tone = g.createLinearGradient(0, words - 51, 0, words + 71), deep = mix(colour, ground, 0.4);
+  for (const [at, shade] of [[0, colour], [0.3, deep], [0.74, deep], [1, colour]] as const) tone.addColorStop(at, shade);
   g.lineCap = 'butt'; g.lineJoin = 'round';
-  stroke(g, points, 10, colour);
+  stroke(g, points, 10, tone);
   g.globalCompositeOperation = 'destination-out'; dot(17); g.globalCompositeOperation = 'source-over';
   dot(12);
   wear(g, W, H, 128);
