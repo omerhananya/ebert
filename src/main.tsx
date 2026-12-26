@@ -12,7 +12,7 @@ import { TOUR, TourPage, TourRail } from './tour.tsx';
 import { SettingsPage } from './settings.tsx';
 import { Rail, trail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
-import { changeOver, refresh, start, state, useStore } from './store.ts';
+import { comeBack, changeOver, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
 import { isWatched } from './library.ts';
 import { Tonight } from './tonight.tsx';
@@ -104,7 +104,7 @@ function App() {
     <>
     <main class="screen" tabIndex={-1}>
       {trouble}
-      {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight />}
+      {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight key={state.visit} />}
     </main>
     <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}
@@ -117,6 +117,8 @@ function App() {
   );
 }
 
+const AWAY = 30 * 60_000; // ms after which it is another visit
+
 // Safari on iPhone ignores the page's own request not to be zoomed, so the gesture is turned down here too.
 for (const pinch of ['gesturestart', 'gesturechange']) addEventListener(pinch, (e) => e.preventDefault(), { passive: false });
 
@@ -128,7 +130,12 @@ render(<Safe><App /></Safe>, document.getElementById('app')!);
 start().then(() => {
   void navigator.storage?.persist?.();
   void refresh();
-  document.addEventListener('visibilitychange', () => { if (document.hidden) changeOver(); else void refresh(); });
+  let since = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { since = Date.now(); changeOver(); return; }
+    if (since && Date.now() - since >= AWAY) comeBack();
+    void refresh();
+  });
 }, () => {
   document.getElementById('app')!.textContent = 'Ebert could not open its storage on this phone. Close it and open it again.';
 });

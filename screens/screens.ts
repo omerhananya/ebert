@@ -79,6 +79,15 @@ test('the credits of one pillar never run into the next', async () => {
   }
 });
 
+test('the bar in the Guide has a full bead for the open chapter, and names only under a finger', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, 'guide/crosscutting');
+  const seen = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.rail a')].filter((a) => (a.children[1] as HTMLElement).style.clipPath !== 'inset(0px 50%)').map((a) => a.ariaLabel));
+  assert.deepEqual(await seen(), []);
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.rail a')].filter((a) => (a.children[0] as HTMLElement).style.getPropertyValue('--full') === '1').map((a) => a.ariaLabel)), ['Crosscutting']);
+  await own.close();
+});
+
 test('Tonight never scrolls', async () => {
   const { page, phone: own } = await phone();
   await visit(page, '');

@@ -54,6 +54,7 @@ Up to three films from the watchlist, picked in this order:
 - **Shortest:** the shortest film left, if at least two running times are known.
 - **Waiting longest:** the film added longest ago, if at least two are left.
 - **The rest:** filled from the top of the watchlist.
+- **Other films at each visit:** a visit begins when the app is opened, or when it is looked at again after half an hour. The three then come only from the films that have waited longest for their turn on Tonight, and the rest of the shelf is filled in that order too. The film chosen for tonight always stays, and stays first. Where the last evening led comes before the three, unless it was there at the last visit. Nothing changes during a visit.
 
 ## An evening with one film
 
@@ -128,7 +129,7 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 
 - **What is in it:** only what has been checked against a published book. Each chapter names the book and its pages, and `npm run validate` turns down one that does not. What has no checked text is left out.
-- **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. In a chapter the bar at the bottom holds the chapters of its part. Only the last of them ends with a link to the next part, or, on the way from a film, to the first chapter there.
+- **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. In a chapter the bar at the bottom holds the chapters of its part, and the bead of the open one is full. Their names are there only while a finger slides along them. Only the last of them ends with a link to the next part, or, on the way from a film, to the first chapter there.
 - **Films to look for:** named by the book, with their number at TMDB, which finds the poster. A film that is on the phone opens its page, and is marked once it has been seen. Another one is added when it is opened, as in Lineage. The first in a chapter is large.
 - **Your moment:** beside a film that a chapter names, a link to the first moment the reader kept there that is about the chapter's pillar. Their words are not shown in the Guide.
 - **In your films:** what the packs say under a pillar or a theme that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first. A touch opens the film's own page, as everywhere else in the Guide.

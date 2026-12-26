@@ -61,6 +61,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .tabs .rail a { position: absolute; left: 0; top: 0; display: grid; place-items: center; min-width: 0; width: 48px; height: var(--bar); overflow: hidden; color: var(--ink); }
 .rail a > * { grid-area: 1 / 1; }
 .rail .stop { z-index: 1; }
+.rail.quiet .stop::before { box-shadow: inset 0 0 0 calc(var(--full, 0) * 10px) var(--accent); }
 .rail::before, .stop::before, .back::before, .caption > i, .reach::before, .reach::after, .term > span::after { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
 .stop::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 50%; }
 .stop { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
@@ -160,7 +161,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .bands-of { display: grid; }
 .bands-of a { position: relative; background: var(--ground); display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
 .weave .threads { z-index: 2; pointer-events: none; }
-.under { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 clamp(8px, 34vw - 95px, 38px); padding: 14px var(--space-4) 0; }
+.under { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 clamp(8px, 34vw - 95px, 38px); margin-bottom: -16px; padding: 14px var(--space-4) 0; }
 .lines { display: grid; }
 .lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 min(2.375rem, 14vw)/1.05 var(--font-voice); letter-spacing: -.025em; }
 .lines a:last-child { border: 0; } /* a line only goes between two things */
@@ -677,6 +678,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 /* The chapters of a part, on ribbons that weave down beside their names. */
 .knots { position: relative; display: grid; gap: 34px; padding: 138px 122px 60px var(--space-4); }
 .knots > .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.knots .word > span { display: block; }
 .knots a { transition: opacity .2s; display: grid; gap: 7px; color: inherit; text-decoration: none; }
 .manual > .lines { padding: 0 var(--space-4); }
 .manual > .onward { margin: 20px var(--space-4) 0; justify-content: end; }

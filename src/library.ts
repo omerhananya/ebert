@@ -311,6 +311,9 @@ export const TONIGHT = 7;
 /** The packs asked for from this phone, by film. */
 export type Asked = Record<string, string>;
 
+/** The visit to the app at which a film last stood on Tonight, by film. */
+export type Turns = Record<string, number>;
+
 type Details = (film: Film) => { director?: string; runtime?: number | null };
 
 /** Up to three films to suggest from `left`, each for one plain reason. */
@@ -336,13 +339,16 @@ export function picks(library: Library, left: Film[], details: Details): Film[] 
   return chosen;
 }
 
-/** The films on Tonight, the large one first: the film he chose, the one the last evening `led` to, the suggestions, then the watchlist. A film just taken off tonight goes last. */
-export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}, led?: string): Film[] {
+/** The films on Tonight, the large one first: the film he chose, the one the last evening `led` to, the suggestions, then the watchlist. A film just taken off tonight goes last.
+ * `turns` has the visit at which a film last stood here. Those that have waited longest come first, so that each visit brings others. */
+export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}, led?: string, turns: Turns = {}): Film[] {
   const chosen = library.films.filter((f) => f.id === library.pinned), all = watchlist(library, packs, asked).filter((f) => !chosen.includes(f));
-  const left = all.filter((f) => !passed.has(f.id));
+  const turn = (f: Film) => turns[f.id] ?? 0, last = Math.max(0, ...Object.values(turns));
+  const left = all.filter((f) => !passed.has(f.id)).sort((a, b) => turn(a) - turn(b));
   // Suggestions come from what the person put there, and only without any of that from the packs that fill it up.
   const own = left.filter((f) => f.id in asked || listedAs(library, f));
-  return [...new Set([...chosen, ...left.filter((f) => f.id === led), ...picks(library, own.length ? own : left, details), ...left, ...all])].slice(0, TONIGHT);
+  const from = own.length ? own : left, waited = from.filter((f) => turn(f) === turn(from[0]));
+  return [...new Set([...chosen, ...left.filter((f) => f.id === led && (!last || turn(f) < last)), ...picks(library, waited, details), ...left, ...all])].slice(0, TONIGHT);
 }
 
 /** Names or words in a sentence: "A and B", or "A, B, and C". */

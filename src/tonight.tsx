@@ -5,7 +5,7 @@ import { choose, evening, isRunning, type Film } from './library.ts';
 import { primerOf } from './pack.ts';
 import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
 import { moving } from './picture.tsx';
-import { edit, useStore } from './store.ts';
+import { offer, edit, useStore } from './store.ts';
 import { go } from './way.ts';
 
 const START_STEP = 5 * 60 * 1000;
@@ -85,18 +85,19 @@ function Place({ film, here, pick }: { film: Film; here: boolean; pick: () => vo
 }
 
 // The film left on screen is found there again, until another is chosen for tonight.
-let left: { film: string; pinned: string | null } | null = null;
+let left: { film: string; pinned: string | null; visit: number } | null = null;
 
 export function Tonight() {
-  const { library, packs, meta, passed, requested } = useStore(), led = ledTo(library, meta, packs);
-  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed, requested, led);
+  const { library, packs, meta, passed, requested, turns, visit } = useStore(), led = ledTo(library, meta, packs);
+  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed, requested, led, turns);
   // The order is settled once. Details that arrive later never move a film under his finger.
   const [order] = useState<string[]>(() => films.map((f) => f.id));
-  const [shown, setShown] = useState<string | null>(() => (left && left.pinned === library.pinned ? left.film : null));
+  const [shown, setShown] = useState<string | null>(() => (left && left.pinned === library.pinned && left.visit === visit ? left.film : null));
   const known = order.filter((id) => films.some((f) => f.id === id));
   const shelf = [...known, ...films.map((f) => f.id).filter((id) => !known.includes(id))].map((id) => films.find((f) => f.id === id)!);
-  const at = Math.max(0, shelf.findIndex((f) => f.id === shown));
-  return shelf.length ? <Evening films={shelf} at={at} show={(film) => { left = { film: film.id, pinned: library.pinned }; setShown(film.id); }} /> : <Nothing />;
+  const at = Math.max(0, shelf.findIndex((f) => f.id === shown)), there = shelf.map((f) => f.id).join();
+  useEffect(() => offer(shelf), [there]);
+  return shelf.length ? <Evening films={shelf} at={at} show={(film) => { left = { film: film.id, pinned: library.pinned, visit }; setShown(film.id); }} /> : <Nothing />;
 }
 
 function Nothing() {

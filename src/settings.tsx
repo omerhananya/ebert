@@ -98,13 +98,14 @@ function Pictures() {
 
 function Guide({ film, pack }: { film: Film; pack: Pack }) {
   const { library } = useStore();
-  const scene = useScene(film, pack), ribbons = ribbonsOf(pack, scene);
+  // The facts are the film's. The colours are the app's own, like those of the picture above.
+  const colours = [WARM, PALE, COOL], scene = { ...useScene(film, pack), colours, dim: PALE, rest: [WARM, COOL] }, ribbons = ribbonsOf(pack, scene);
   // Two pillars of the film's own weave, with an open bead among them if it has one.
   const from = Math.min(3, Math.max(1, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
   return (
     <>
     <p class="idea">Drawn from facts, never from an opinion.</p>
-    <div class="guide" style={tint(useLook(film))}>
+    <div class="guide">
       <section>
         <Picture class="small ends" draw={(g, w, h, t) => {
           const scale = 0.72;
