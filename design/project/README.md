@@ -126,6 +126,7 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 - **Everything there is to see explains something.** A chapter has one picture at the top, one drawing beside its main idea, and posters wherever films are listed. A list of films is never only text. Nothing is there for decoration.
 - **A chapter is there to be read.** Calm text on the ground, in short paragraphs. Only `What it does to you` lies on a wave, the orange one. The picture at the top goes at half its speed while the text is read, and never stops. The book is named once, at the end, with its pages.
 - **The order of a chapter:** the question, what it is, what it does to you, more about it, what to look for in which films, then what is said in one or two of the reader's own films. A term is a link in the text, with a line under the words that describe it, and its card gives its name and meaning (decided on 26 December 2026). There is no list of terms at the end. What does not exist is left out.
+- **A film in the Guide always opens its own page,** never one of the pages under it (26 December 2026).
 - **Words in a drawing stand close under what they name,** and far from whatever comes next, so nobody has to ask which of the two is meant.
 - **Its movement can be seen without waiting for it.** Each picture has its own pace, and those with little in them move further and faster. They were slower at first, and could hardly be noticed (25 December 2026).
 - **With animations off** each picture stands at a moment that still explains what it is for.
