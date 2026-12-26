@@ -3,10 +3,10 @@ import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawDebate, drawHung, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, groundOf, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { chaptersOn } from './lessons.ts';
-import { clockOf, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
-import { alsoAbout, momentsAbout } from './next.ts';
+import { begun, clockOf, inOrder, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
+import { alsoAbout } from './next.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
-import { By, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop } from './parts.tsx';
+import { By, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { WAVES } from './scene.ts';
@@ -236,16 +236,16 @@ export function Unfolding({ name, idea, up, deep, draw, near, children }: { name
   );
 }
 
-/** Under what the makers said: the moments the reader kept that are about this pillar, and then the Guide's chapters on it that name the film. */
+/** Under what the makers said, on one ribbon: what the reader wrote about this pillar, the way to write more, and then the Guide's chapters on it that name the film. */
 function Yours({ film, pillar }: { film: Film; pillar: Pillar }) {
-  const { library } = useStore(), { box, beads } = useBeads(), colour = useLook(film).colours[0], moments = momentsAbout(library, film.id, pillar), chapters = chaptersOn(film).filter((c) => c.pillar === pillar);
-  if (!moments.length && !chapters.length) return null;
-  const tones = [...moments.map(() => colour), ...chapters.map(() => WAVES[1])];
+  const { library } = useStore(), { box, beads } = useBeads(), colour = useLook(film).colours[0], chapters = chaptersOn(film).filter((c) => c.pillar === pillar);
+  const words = inOrder(wordsOf(library, film.id).filter((w) => w.id && !w.from && w.kind !== 'Impressions' && w.pillars.includes(pillar))), tones = [...words, 0].map(() => colour).concat(chapters.map(() => WAVES[1]));
   return (
     <section class="yours" ref={box}>
       <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, null, beads(g).map((bead, i) => ({ ...bead, colour: tones[i] })))} />
       <ol>
-        {moments.map((n) => <li key={n.id}><div><i data-full={1} /><span class="caption" style={{ color: legible(colour) }}>You, at {clockOf(n.at)}</span><span class="title">{n.text}</span></div></li>)}
+        {words.map((w) => <li key={w.id}><a href={filmPath(film, `edit-${w.id}`)}><i data-full={1} /><span class="caption" style={{ color: legible(colour) }}>You, {w.at !== undefined ? `at ${clockOf(w.at)}` : day(w.date!)}</span><span class="title">{begun(w.text)}</span></a></li>)}
+        <li><a href={filmPath(film, `write-${pillar}`)}><i data-full={0} /><span class="title">Write a note</span></a></li>
         {chapters.map((c) => <li key={c.id}><a href={`#/guide/${c.id}/${film.id}/${pillar}`}><i data-full={0} /><span class="title">{c.name}</span><span class="caption" style={{ color: legible(WAVES[1]) }}>{c.ask}</span></a></li>)}
       </ol>
     </section>
@@ -265,7 +265,6 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
           ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} /></section>
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
         {watched && <Yours film={film} pillar={pillar} />}
-        {watched && <div><a class="btn label" href={filmPath(film, `write-${pillar}`)}>Write a note</a></div>}
         <Onward film={film} pack={pack} page={pillar} />
       </Unfolding>
       <Top back={film.title} film={film} />
@@ -462,12 +461,6 @@ export function Stories({ film, pack, watched }: PageProps) {
   );
 }
 
-/** What there is to read, in one line: "Interviews, an essay and a review." */
-export function kindsOf(kinds: string[]): string {
-  const said = [...new Set(kinds)].map((kind) => (kinds.filter((k) => k === kind).length > 1 ? `${kind}s` : `${/^[aeiou]/.test(kind) ? 'an' : 'a'} ${kind}`));
-  return `${listed(said).replace(/^./, (c) => c.toUpperCase())}.`;
-}
-
 /** What there is to read, with a colour for each kind. */
 export function piecesOf(pack: Pack, scene: Scene) {
   const items = pack.reading.filter((r) => sourcesFor(pack, r).length), kinds = [...new Set(items.map((r) => r.kind))];
@@ -482,7 +475,7 @@ export function Reading({ film, pack, scene }: PageProps) {
   const { box, beads } = useBeads(), kept = wordsOf(library, film.id).filter((w) => w.from);
   return (
     <>
-      <Unfolding name="Reading" idea={kindsOf(items.map((r) => r.kind))} draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
+      <Unfolding name="Reading" draw={(g, _w, _h, t) => drawReading(g, pieces, t)} near={(g, _w, _h, t) => drawReading(g, pieces, t, true)}>
         <div class="to-read" ref={box as Ref<HTMLDivElement>}>
           {items.map((r) => {
             const mark = library.marks[r.url], lines = kept.filter((w) => w.from!.url === r.url);

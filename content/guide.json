@@ -40,7 +40,7 @@
     {
       "id": "joining",
       "name": "Joining",
-      "idea": "One shot, one sound, and the next.",
+      "idea": "One shot, and the next.",
       "chapters": [
         "cut",
         "score",
@@ -53,7 +53,7 @@
     {
       "id": "kinds",
       "name": "Kinds of film",
-      "idea": "What we expect, and what we get.",
+      "idea": "What we expect, and get.",
       "chapters": [
         "genre",
         "thrillers",
@@ -84,7 +84,7 @@
     {
       "id": "meaning",
       "name": "Meaning",
-      "idea": "What a film says, and how we know.",
+      "idea": "What a film says.",
       "chapters": [
         "interpretation",
         "good-or-bad",
@@ -97,7 +97,7 @@
     {
       "id": "suspense",
       "name": "Suspense",
-      "ask": "What changes when you know about the bomb?",
+      "ask": "What if you know of the bomb?",
       "pillar": "story",
       "source": "film-art",
       "at": "pages 88 to 91",
@@ -198,7 +198,7 @@
     {
       "id": "framing",
       "name": "Framing",
-      "ask": "What changes when you move closer?",
+      "ask": "What if you move closer?",
       "pillar": "camera",
       "source": "film-art",
       "at": "pages 186 to 190, 199, and 200",
@@ -270,7 +270,7 @@
       },
       "more": [
         {
-          "name": "What it asks of an actor",
+          "name": "What actors do",
           "text": [
             "Films today use many close-ups, and they make a face enormous. So an actor has to control every look, down to the smallest."
           ]
@@ -345,7 +345,7 @@
     {
       "id": "score",
       "name": "Score",
-      "ask": "How much does the music change?",
+      "ask": "What does the music change?",
       "pillar": "sound",
       "source": "film-art",
       "at": "pages 277, 278, and 285",
@@ -397,7 +397,7 @@
     {
       "id": "expressionism",
       "name": "Expressionism",
-      "ask": "What if the world looked the way someone feels?",
+      "ask": "What if feelings had a shape?",
       "when": "Germany, 1919 to 1926",
       "source": "film-art",
       "at": "pages 139, 164, 343, and 465 to 468",
@@ -518,7 +518,7 @@
     {
       "id": "genre",
       "name": "Genre",
-      "ask": "What do we expect before it begins?",
+      "ask": "What do we expect?",
       "source": "film-art",
       "at": "pages 328 to 338",
       "words": [
@@ -684,7 +684,7 @@
     {
       "id": "westerns",
       "name": "Westerns",
-      "ask": "Where does the town end, and the wild begin?",
+      "ask": "Where does the wild begin?",
       "source": "film-art",
       "at": "pages 333 and 339 to 341",
       "words": [
@@ -759,7 +759,7 @@
     {
       "id": "horror",
       "name": "Horror",
-      "ask": "How do we know what to be afraid of?",
+      "ask": "What should we be afraid of?",
       "source": "film-art",
       "at": "pages 335 and 341 to 344",
       "words": [
@@ -896,7 +896,7 @@
     {
       "id": "documentary",
       "name": "Documentary",
-      "ask": "How do we know that it is true?",
+      "ask": "How do we know it is true?",
       "source": "film-art",
       "at": "pages 352 to 358, 364, and 365",
       "words": [
@@ -1054,7 +1054,7 @@
     {
       "id": "animation",
       "name": "Animation",
-      "ask": "How do you film something that never moved?",
+      "ask": "How do still things move?",
       "source": "film-art",
       "at": "pages 389 to 395",
       "words": [
@@ -1141,7 +1141,7 @@
     {
       "id": "early-cinema",
       "name": "Early cinema",
-      "ask": "What do you film when nobody has made a film before?",
+      "ask": "What do you film first?",
       "when": "1893 to 1903",
       "source": "film-art",
       "at": "pages 113, 114, 177, 178, and 459 to 462",
@@ -1201,7 +1201,7 @@
     {
       "id": "studio-years",
       "name": "The studio years",
-      "ask": "How did Hollywood come to tell stories the way it does?",
+      "ask": "How did Hollywood take shape?",
       "when": "Hollywood, 1908 to 1950",
       "source": "film-art",
       "at": "pages 462 to 464 and 476 to 479",
@@ -1226,7 +1226,7 @@
       },
       "more": [
         {
-          "name": "When films began to talk",
+          "name": "Films begin to talk",
           "text": [
             "In the first years of sound, the camera stood in a closed booth so that the microphone would not hear it. It could hardly move, and the actors had to stay near the microphone. Quieter cameras and microphones on poles soon set them free again."
           ]
@@ -1274,7 +1274,7 @@
     {
       "id": "surrealism",
       "name": "Surrealism",
-      "ask": "What if a film made no more sense than a dream?",
+      "ask": "What if a film were a dream?",
       "when": "France, 1924 to 1930",
       "source": "film-art",
       "at": "pages 470 to 472",
@@ -1341,7 +1341,7 @@
     {
       "id": "soviet-montage",
       "name": "Soviet Montage",
-      "ask": "Can two shots say something that neither of them shows?",
+      "ask": "What do two shots add up to?",
       "when": "Soviet Union, 1924 to 1930",
       "source": "film-art",
       "at": "pages 226, 259 to 262, and 472 to 475",
@@ -1412,7 +1412,7 @@
     {
       "id": "italian-neorealism",
       "name": "Italian Neorealism",
-      "ask": "What if a film looked like the street outside?",
+      "ask": "What if you filmed the street?",
       "when": "Italy, 1942 to 1951",
       "source": "film-art",
       "at": "pages 479 to 481",
@@ -1479,7 +1479,7 @@
     {
       "id": "french-new-wave",
       "name": "French New Wave",
-      "ask": "What happens when critics start to make films?",
+      "ask": "What if critics made films?",
       "when": "France, 1959 to 1964",
       "source": "film-art",
       "at": "pages 420, 421, and 481 to 484",
@@ -1544,7 +1544,7 @@
     {
       "id": "new-hollywood",
       "name": "New Hollywood",
-      "ask": "What happens when film students get the studios?",
+      "ask": "What if students took over?",
       "when": "United States, 1970 to 1989",
       "source": "film-art",
       "at": "pages 484 to 488",
@@ -1608,7 +1608,7 @@
     {
       "id": "hong-kong",
       "name": "Hong Kong",
-      "ask": "How do you make a fight feel like a dance?",
+      "ask": "Can a fight be a dance?",
       "when": "1980s and 1990s",
       "source": "film-art",
       "at": "pages 230 and 490 to 494",
@@ -1679,7 +1679,7 @@
     {
       "id": "good-or-bad",
       "name": "Good or bad",
-      "ask": "Is it a good film, or do you just like it?",
+      "ask": "Is it good, or do you like it?",
       "source": "film-art",
       "at": "pages 61 and 62",
       "words": [
@@ -1724,7 +1724,7 @@
       },
       "more": [
         {
-          "name": "They pull against each other",
+          "name": "They disagree",
           "text": [
             "Ninety minutes of a black screen would be original, and not very complex. A horror film can have terrible force in a few scenes, and fall apart in between. We have to weigh one thing against another."
           ]
@@ -1811,7 +1811,7 @@
     {
       "id": "taken-for-granted",
       "name": "Taken for granted",
-      "ask": "What does a film believe without saying it?",
+      "ask": "What does a film assume?",
       "source": "film-art",
       "at": "pages 60, 340, and 443 to 449, and the glossary, page G-2",
       "words": [
@@ -2171,7 +2171,7 @@
     {
       "id": "motifs",
       "name": "Motifs",
-      "ask": "Where have you seen that before?",
+      "ask": "Have you seen that before?",
       "source": "film-art",
       "at": "pages 63 to 66, 118, and 119",
       "words": [
@@ -2411,7 +2411,7 @@
     {
       "id": "moving-camera",
       "name": "The moving camera",
-      "ask": "Who is moving, you or the picture?",
+      "ask": "Who is moving, you or it?",
       "pillar": "camera",
       "source": "film-art",
       "at": "pages 194 to 199",
@@ -2692,7 +2692,7 @@
       },
       "more": [
         {
-          "name": "Other ways to break the flow",
+          "name": "Other breaks",
           "text": [
             "A film can cut to something that is {not in the story at all|Nondiegetic insert}, as a comment on it. Or it can join two things only because {they look alike|Graphic match}. In *An Autumn Afternoon* one man begins to drink, and another one finishes the movement."
           ]
@@ -2722,7 +2722,7 @@
     {
       "id": "sound-off-screen",
       "name": "Sound off screen",
-      "ask": "What did you hear, but not see?",
+      "ask": "What do you hear but not see?",
       "pillar": "sound",
       "source": "film-art",
       "at": "pages 286 to 291, and 298",

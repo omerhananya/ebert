@@ -3,6 +3,8 @@ import { writeFileSync } from 'node:fs';
 import { PILLARS, SOUND_WORDS } from '../src/pack.ts';
 
 const text = { type: 'string', pattern: '\\S' };
+/** Stands on one line of a phone. */
+const oneLine = { type: 'string', pattern: '^\\S.{0,28}\\S$' };
 const https = { type: 'string', pattern: '^https://[^\\s]+$' };
 const id = { type: 'string', pattern: '^[a-z0-9][a-z0-9-]*$' };
 const year = { type: 'integer', minimum: 1800, maximum: 2200 };
@@ -16,7 +18,7 @@ const object = (required: Record<string, unknown>, optional: Record<string, unkn
 });
 const list = (items: unknown, minItems = 0, maxItems?: number) => ({ type: 'array', items, minItems, ...(maxItems && { maxItems }) });
 const note = (spoiler: unknown) => object({ text, spoiler, sources: cited }, { quote: object({ text, source: id }) });
-const page = object({ title: { type: 'string', pattern: '^\\S.{0,38}\\S$' }, notes: list(note(mild), 2, 3) }, { after: note(anySpoiler) });
+const page = object({ title: oneLine, notes: list(note(mild), 2, 3) }, { after: note(anySpoiler) });
 
 const pack = {
   $schema: 'http://json-schema.org/draft-07/schema#',
@@ -39,8 +41,8 @@ const pack = {
       words: { ...list(text, 1, 8), uniqueItems: true },
       links: list(object({ pillar, text, spoiler: anySpoiler, sources: cited }), 3, 5),
     }), 2, 3),
-    during: list(object({ trigger: text, notice: text, pillar, spoiler: mild, sources: cited }, { timestamp: object({ at: { type: 'string', pattern: '^\\d{1,2}:\\d{2}(:\\d{2})?$' }, source: id }) }), 4, 6),
-    reactions: list(object({ question: text, views: list(note(anySpoiler), 2, 4) }), 1, 3),
+    during: list(object({ trigger: oneLine, notice: text, pillar, spoiler: mild, sources: cited }, { timestamp: object({ at: { type: 'string', pattern: '^\\d{1,2}:\\d{2}(:\\d{2})?$' }, source: id }) }), 4, 6),
+    reactions: list(object({ question: oneLine, views: list(note(anySpoiler), 2, 4) }), 1, 3),
     anecdotes: list(note(anySpoiler), 2, 4),
     // What the pictures are drawn from. Anything not published is left out.
     facts: object({}, {
@@ -72,8 +74,8 @@ const guide = {
   title: 'The Guide',
   ...object({
     sources: list(object({ id, person: text, title: text, year }, { url: https }), 1),
-    parts: list(object({ id, name: text, idea: text, chapters: cited }), 1),
-    chapters: list(object({ id, name: text, ask: text, source: id, at: text, words: { ...list(text, 1), uniqueItems: true }, is: list(text, 1), does: text, drawing: object({ by: { enum: ['is', 'does', 'more'] } }, { says: list(text, 1) }) }, {
+    parts: list(object({ id, name: text, idea: oneLine, chapters: cited }), 1),
+    chapters: list(object({ id, name: text, ask: oneLine, source: id, at: text, words: { ...list(text, 1), uniqueItems: true }, is: list(text, 1), does: text, drawing: object({ by: { enum: ['is', 'does', 'more'] } }, { says: list(text, 1) }) }, {
       when: text, pillar, ways: object({ each: list(object({ name: text, text }), 2) }, { film: object(shown) }),
       more: list(told, 1), films: list(object({ ...shown, text }), 1), after: told,
     }), 1),

@@ -31,6 +31,7 @@ broken('a quote of 15 words', (p) => { p.pillars.story.notes[0].quote.text = Arr
 broken('two quotes from one source', (p) => { p.pillars.story.notes[1].quote = { text: 'another', source: 'admirer' }; }, /quoted more than once/);
 broken('a second quote hidden in the text', (p) => { p.pillars.story.notes[0].text += ' She said “it was dark” there.'; }, /“it was dark” is in the text but is not/);
 broken('quoted words in a cue', (p) => { p.during[0].notice = 'The “dark” parts.'; }, /during 1: quoted words belong/);
+broken('a question too long for one line', (p) => { p.reactions[0].question = 'Does it have something to say?!'; }, /question/);
 broken('a missing spoiler level', (p) => { delete p.reactions[0].views[0].spoiler; }, /spoiler/); // rule 4
 broken('full spoilers before the film', (p) => { p.pillars.story.notes[0].spoiler = 'full'; }, /story\/notes\/0\/spoiler/);
 broken('full spoilers during the film', (p) => { p.during[0].spoiler = 'full'; }, /during\/0\/spoiler/);

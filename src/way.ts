@@ -73,6 +73,8 @@ export function go(href: string) {
 }
 
 export const wayUp = () => up(path);
+/** The page this one was opened from, or nothing. */
+export const cameFrom = () => path.at(-2) ?? '';
 
 /** Starts keeping the way. `changed` is called after every move. */
 export function keepWay(changed: () => void) {

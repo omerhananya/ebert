@@ -1,11 +1,13 @@
 // The built app in the iPhone's browser engine: what the other tests cannot see. Run with `npm run screens`, after a build.
 // Nothing is asked of the Worker: films and a drawn poster come from here.
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { webkit, type Browser, type BrowserContext, type Page } from 'playwright';
 import { preview, type PreviewServer } from 'vite';
 import { API } from '../src/api.ts';
 import type { Film, Library } from '../src/library.ts';
+import type { Pack } from '../src/pack.ts';
 
 const FILM = 'there-will-be-blood-2007';
 const POSTER = '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513"><rect width="342" height="513" fill="#10131c"/><circle cx="171" cy="180" r="110" fill="#d8622a"/><rect y="330" width="342" height="60" fill="#2f8f83"/></svg>';
@@ -78,6 +80,28 @@ for (const [name, how] of [['an iPhone', {}], ['a narrow phone', { width: 320, h
     assert.deepEqual(errors, []);
     await own.close();
   });
+
+test('every title from a pack or the Guide stands on one line', async () => {
+  const { page, phone: own } = await phone({ width: 375, height: 667 });
+  const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')), guide = read('../content/guide.json');
+  const packs: Pack[] = readdirSync(new URL('../packs/', import.meta.url)).filter((name) => name.endsWith('.json')).map((name) => read(`../packs/${name}`));
+  // Each is set in the place it stands in, one after the other.
+  for (const [to, place, lines] of [
+    [`film/${FILM}/camera`, '.idea', packs.flatMap((p) => Object.values(p.pillars).map((of) => of.title))],
+    [`film/${FILM}/debate`, '.asked .idea', packs.flatMap((p) => p.reactions.map((r) => r.question))],
+    ['guide/looking', '.idea', guide.parts.map((p: { idea: string }) => p.idea)],
+    ['guide/cut', '.idea > :last-child', guide.chapters.map((c: { ask: string }) => c.ask)],
+  ] as [string, string, string[]][]) {
+    await visit(page, to);
+    const wrapped = await page.locator(place).first().evaluate(async (e, all) => {
+      await document.fonts.ready;
+      const height = (text: string) => { e.textContent = text; return e.getBoundingClientRect().height; }, one = height('A');
+      return all.filter((text) => height(text) > one + 2);
+    }, lines);
+    assert.deepEqual(wrapped, [], to);
+  }
+  await own.close();
+});
 
 test('the credits of one pillar never run into the next', async () => {
   for (const how of [{}, { width: 320, height: 568 }, { largeText: true }]) {
@@ -199,6 +223,51 @@ test('the bar in the Guide has a full bead for the open chapter, and names only 
   await own.close();
 });
 
+test('Settings fits the screen, on a small one too', async () => {
+  for (const [width, height] of [[375, 553], [402, 714]]) {
+    const { page, phone: own } = await phone({ width, height });
+    for (const to of ['settings', 'settings/letterboxd', 'settings/backup']) {
+      await visit(page, to);
+      await until(`${to} fits ${width} by ${height}`, () => page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
+    }
+    await own.close();
+  }
+});
+
+test('a pillar’s page: a note is written from a bead on its ribbon, and stands on it afterwards', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, `film/${FILM}`);
+  await page.locator('.own-bead', { hasText: 'Watched' }).tap();
+  await move(page, `film/${FILM}/sound`);
+  await page.locator('.yours a', { hasText: 'Write a note' }).tap();
+  await page.locator('textarea').fill('Oil, and strings.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/sound'));
+  assert.match((await page.locator('.yours li').first().textContent())!, /^You, .*Oil, and strings\.$/);
+  await own.close();
+});
+
+test('in Debate the question that goes passes behind the name, never over it', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, `film/${FILM}`);
+  await page.locator('.own-bead', { hasText: 'Watched' }).tap();
+  await move(page, `film/${FILM}/debate`);
+  await page.locator('.asked').nth(1).waitFor();
+  const over = await page.evaluate(async () => {
+    const banner = document.querySelector<HTMLElement>('.banner')!, question = document.querySelector<HTMLElement>('.asked .idea')!, frame = () => new Promise(requestAnimationFrame);
+    let met = 0, wrong = 0;
+    for (const part of document.querySelectorAll<HTMLElement>('.banner, .banner *')) part.style.pointerEvents = 'auto'; // so that it can be asked what lies on top
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 20) {
+      scrollTo(0, y); await frame();
+      const edge = banner.getBoundingClientRect().bottom, { top, bottom } = question.getBoundingClientRect(), at = Math.min(edge, bottom) - 6;
+      if (top < edge - 12 && bottom > 0 && at > 0) { met++; if (!banner.contains(document.elementFromPoint(innerWidth / 2, at))) wrong++; }
+    }
+    return { met, wrong };
+  });
+  assert.ok(over.met > 0 && over.wrong === 0, JSON.stringify(over));
+  await own.close();
+});
+
 test('Tonight never scrolls', async () => {
   const { page, phone: own } = await phone();
   await visit(page, '');
@@ -279,7 +348,7 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await page.getByRole('button', { name: 'Save' }).tap();
   await page.waitForFunction(() => location.hash.endsWith('/moments'));
   await page.getByText('A match, and then the well.').waitFor();
-  await page.getByRole('link', { name: 'What others noticed' }).tap();
+  await page.getByRole('link', { name: 'Others noticed' }).tap();
   await page.locator('.pages section').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
   for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of what others noticed does not fit');
@@ -415,7 +484,8 @@ test('a note can be about several pillars, and stands under each of them', async
   await until('one is let go', async () => (await full()).length === 2);
   await page.locator('textarea').fill('Far away, and loud.');
   await page.getByRole('button', { name: 'Save' }).tap();
-  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  await page.waitForFunction(() => location.hash.endsWith('/camera')); // back to where it was begun
+  await visit(page, `film/${FILM}/notes`);
   await page.getByText(/^Note, Camera and Sound, /).waitFor();
   await visit(page, 'notebook');
   await page.locator('.turns .sort > button').tap();

@@ -276,7 +276,7 @@
   },
   "pillars": {
     "story": {
-      "title": "An agent who is kept in the dark.",
+      "title": "An agent kept in the dark.",
       "notes": [
         {
           "text": "Kate Macer, an FBI agent, joins a special task force on the border. Sheridan, the screenwriter, keeps the audience in the dark by keeping her in the dark. To Villeneuve, the director, the film is like holding a flashlight in a dark room.",
@@ -302,7 +302,7 @@
       }
     },
     "acting": {
-      "title": "Del Toro asked for fewer lines.",
+      "title": "Del Toro asked to say less.",
       "notes": [
         {
           "text": "Del Toro got rid of a huge chunk of his dialogue. Nobody opens up like that, he says, to somebody they have just met: “Let the silences say more.” One critic finds that the performances often convey more by what is not said.",
@@ -329,7 +329,7 @@
       }
     },
     "staging": {
-      "title": "A border built in a parking lot.",
+      "title": "A border in a parking lot.",
       "notes": [
         {
           "text": "There was no way to shoot at a real border, says Vermette, the production designer. His crossing was about 800 feet long, with about 250 cars on it. Deakins, the cinematographer, says it stood on a parking lot in Albuquerque.",
@@ -379,7 +379,7 @@
       }
     },
     "sound": {
-      "title": "Music to feel before you hear it.",
+      "title": "Felt before it is heard.",
       "notes": [
         {
           "text": "Villeneuve wanted music that the audience would feel before they hear it. He also used a phrase that Jóhannsson, the composer, liked a lot: “subtle war music”. A scholar compares the sound to a heavy heartbeat.",
@@ -500,42 +500,42 @@
   ],
   "during": [
     {
-      "trigger": "The very first shot, over the houses",
+      "trigger": "The very first shot",
       "notice": "How your impression changes when someone enters from the corner of the frame, without a single cut.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["weinkam"]
     },
     {
-      "trigger": "Dust floating in a shaft of light",
+      "trigger": "Dust in a shaft of light",
       "notice": "The merest shadow going past. The dust is real, and it returns later.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["deakins-hazlitt"]
     },
     {
-      "trigger": "Whenever the music throbs",
+      "trigger": "The music throbs",
       "notice": "How low the drums are, and whether you feel the music before you hear it.",
       "pillar": "sound",
       "spoiler": "none",
       "sources": ["johannsson-moviemom", "villeneuve-laist"]
     },
     {
-      "trigger": "Whenever Del Toro is on screen",
+      "trigger": "Del Toro on screen",
       "notice": "The weight in the way he carries himself, his long gazes, and his pauses.",
       "pillar": "acting",
       "spoiler": "none",
       "sources": ["teodoro"]
     },
     {
-      "trigger": "Whenever you see the sky",
+      "trigger": "The sky",
       "notice": "How bald it is early on, and how intense the skies gradually become.",
       "pillar": "staging",
       "spoiler": "none",
       "sources": ["deakins-hazlitt"]
     },
     {
-      "trigger": "Whenever things get quiet",
+      "trigger": "Things getting quiet",
       "notice": "Whether you expect something nasty. The film sets that up at the outset.",
       "pillar": "sound",
       "spoiler": "light",
@@ -544,7 +544,7 @@
   ],
   "reactions": [
     {
-      "question": "Does it have something to say about the drug war?",
+      "question": "A point about the drug war?",
       "views": [
         {
           "text": "It says less about the Mexican drug war than about the American propensity to abuse power.",
