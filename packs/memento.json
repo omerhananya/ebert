@@ -185,11 +185,11 @@
     },
     {
       "id": "film-art",
-      "person": "David Bordwell and Kristin Thompson",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
       "role": "scholar",
-      "outlet": "Film Art: An Introduction, 7th ed., glossary",
-      "year": 2004,
-      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
       "access": "first-hand"
     }
   ],
@@ -581,12 +581,12 @@
   "terms": [
     {
       "term": "Establishing shot",
-      "definition": "A shot, usually from a distance, that shows where the important people and things in a scene are.",
+      "definition": "A shot, usually from far off, that shows how the people, the things, and the setting of a scene lie in the space.",
       "sources": ["film-art"]
     },
     {
       "term": "Close-up",
-      "definition": "A framing in which a head, or an object of about that size, fills most of the screen.",
+      "definition": "A framing that shows something large, most often a person’s head from the neck up, or a thing of about that size.",
       "sources": ["film-art"]
     }
   ],
