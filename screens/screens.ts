@@ -44,8 +44,8 @@ async function phone({ width = 393, height = 852, online = true, largeText = fal
 }
 /** Opens a page of the app from nothing, as a link would. */
 async function visit(page: Page, to: string) {
+  await page.goto('about:blank'); // not a reload, which can come while the app is still laying its way back
   await page.goto(`${home}#/${to}`);
-  await page.reload();
   await page.locator('main').waitFor();
   await page.evaluate(() => document.fonts.ready);
 }
@@ -127,9 +127,11 @@ test('the Letterboxd page fits the screen, and its line sends the name', async (
 
 test('an evening: the primer, two moments, and what they were', async () => {
   const { page, phone: own, errors } = await phone();
+  // Only this film has a pack here, whichever there are, so nothing is tied to it.
+  await page.route('**/packs/2/index.json', async (route) => { const all = await (await route.fetch()).json(); await route.fulfill({ json: all.filter(({ slug }: { slug: string }) => FILM.startsWith(slug)) }); });
   await visit(page, `film/${FILM}`);
   await page.getByRole('button', { name: 'Tonight', exact: true }).tap();
-  await visit(page, '');
+  await page.getByRole('link', { name: 'Tonight', exact: true }).tap();
   await page.getByRole('link', { name: 'Start watching' }).tap();
   await page.locator('.primer .reading').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
