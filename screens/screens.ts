@@ -19,8 +19,17 @@ before(async () => {
 });
 after(async () => { await browser?.close(); await server?.close(); });
 
+/** What is saved on the phone under a name. `waitForFunction` cannot ask for it: it takes a promise for a yes. */
+const kept = (page: Page, name: string) => page.evaluate((name) => new Promise<any>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const got = asked.result.transaction('kv').objectStore('kv').get(name); got.onsuccess = () => { asked.result.close(); done(got.result); }; }; }), name);
+
+/** Asks again until there is an answer, for 8 seconds at most. */
+async function until<T>(what: string, ask: () => T | Promise<T>): Promise<NonNullable<T>> {
+  for (const end = Date.now() + 8000; Date.now() < end; await new Promise((done) => setTimeout(done, 20))) { const answer = await ask(); if (answer) return answer; }
+  throw new Error(`Waited too long until ${what}.`);
+}
+
 /** A phone of its own, with the films of someone who has used the app for a while. `online` false leaves the Worker out of reach. */
-async function phone({ width = 393, height = 852, online = true, largeText = false } = {}): Promise<{ page: Page; phone: BrowserContext; errors: string[] }> {
+async function phone({ width = 393, height = 852, online = true, largeText = false, workers = true } = {}): Promise<{ page: Page; phone: BrowserContext; errors: string[] }> {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
   const page = await context.newPage(), errors: string[] = [], open = { 'access-control-allow-origin': '*' };
   page.setDefaultTimeout(8000);
@@ -31,9 +40,10 @@ async function phone({ width = 393, height = 852, online = true, largeText = fal
     if (url.pathname.startsWith('/posters/')) return route.fulfill({ headers: open, contentType: 'image/svg+xml', body: POSTER });
     return route.fulfill({ headers: open, json: url.searchParams.has('search') ? { films: [], people: [] } : { film: /Blood/.test(url.searchParams.get('title') ?? '') || url.searchParams.get('id') === '7345' ? META : null, person: null } });
   });
+  if (!workers) await context.addInitScript(() => { delete (window as { Worker?: unknown }).Worker; });
   if (largeText) await context.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '28px'; }));
   await page.goto(home);
-  await page.waitForFunction(() => new Promise((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const got = asked.result.transaction('kv').objectStore('kv').getAllKeys(); got.onsuccess = () => { asked.result.close(); done(['packFiles', 'library'].every((key) => got.result.includes(key))); }; }; }));
+  await until('the packs are saved', async () => await kept(page, 'packFiles') && await kept(page, 'library'));
   const film = (id: string, title: string, year: number, seen: boolean): Film => ({ id, title, year, filmLink: null, tmdbId: null, shortLink: `https://boxd.it/${id}`, seen, markedWatched: seen ? '2026-12-20' : null, rating: null });
   const mine: Library = {
     films: [film(FILM, 'There Will Be Blood', 2007, true), film('heat-1995', 'Heat', 1995, false), film('ran-1985', 'Ran', 1985, false)], viewings: [],
@@ -111,7 +121,7 @@ test('asking for a pack answers in its own line, and nothing moves', async () =>
   const places = () => page.evaluate(() => JSON.stringify(['.request', '.request i', '.own-beads', '.sites'].map((name) => { const { top, left, width } = document.querySelector(name)!.getBoundingClientRect(); return [top, left, width]; })));
   await ask.waitFor();
   await page.getByRole('button', { name: 'Watchlist' }).waitFor();
-  const before = await places(), sent = async (times: number) => { while (asked < times) await page.waitForTimeout(20); };
+  const before = await places(), sent = (times: number) => until('it is sent', () => asked >= times);
   await ask.tap(); await state('going');
   assert.equal(await places(), before);
   await sent(1); free(); await page.getByText('The queue is full. Try again tomorrow.').waitFor();
@@ -126,25 +136,18 @@ test('asking for a pack answers in its own line, and nothing moves', async () =>
 });
 
 test('a poster is read beside the page, and on it where that cannot be done, with the same result', async () => {
-  const read = async (beside: boolean) => {
-    const { page, phone: own } = await phone();
-    if (!beside) await page.addInitScript(() => { delete (window as { Worker?: unknown }).Worker; });
-    // What was read when the phone was set up is thrown away.
-    await page.goto('about:blank');
-    let workers = 0;
-    page.on('worker', () => workers++);
-    await page.goto(home);
-    await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'); kv.delete('looks'); kv.delete('meta'); all.oncomplete = () => { asked.result.close(); done(); }; }; }));
+  const read = async (workers: boolean) => {
+    const { page, phone: own } = await phone({ workers });
     await visit(page, `film/${FILM}`);
-    const look = await page.waitForFunction((id) => new Promise((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const got = asked.result.transaction('kv').objectStore('kv').get('looks'); got.onsuccess = () => { asked.result.close(); done(got.result?.[id] && JSON.stringify(got.result[id])); }; }; }), FILM);
-    const answer = { look: await look.jsonValue(), workers };
+    const look = await until('the poster is read', async () => (await kept(page, 'looks'))?.[FILM]);
+    const answer = { look, workers: page.workers().length };
     await own.close();
     return answer;
   };
   const beside = await read(true), here = await read(false);
   assert.ok(beside.workers > 0);
   assert.equal(here.workers, 0);
-  assert.equal(beside.look, here.look);
+  assert.deepEqual(beside.look, here.look);
 });
 
 test('the bar in the Guide has a full bead for the open chapter, and names only under a finger', async () => {
