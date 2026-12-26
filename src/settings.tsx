@@ -61,7 +61,6 @@ function Settings() {
     <>
       <div class="setting">
         <button class={on ? 'btn primary label wide' : 'btn label wide'} role="switch" aria-checked={on} onClick={() => setMotion(!moving())}>Animations</button>
-        <p class="caption soft">{on ? 'Every picture moves, softly.' : `Every picture holds still${motion === null ? ', because your phone is set to reduce motion' : ''}.`}</p>
       </div>
       <nav class="ways-on" aria-label="More settings">
         {Object.entries(NAMES).map(([id, name]) => <a key={id} href={`#/settings/${id}`}><span class="big"><span data-part={id}>{name}</span></span><span class="caption soft">{says[id]}</span></a>)}
@@ -83,10 +82,10 @@ function usePictured(): Film | undefined {
 
 const MEANING: { pillar: Pillar; says: string; from: string }[] = [
   { pillar: 'story', says: 'One fold for every 20 minutes of film.', from: 'Running time, from the pack' },
-  { pillar: 'acting', says: 'The genre shapes the line. Drama flows, crime and thrillers turn sharp, comedy bounces.', from: 'Genres, from TMDB' },
-  { pillar: 'staging', says: 'The set is traced from the light and dark parts of the poster. The name of the page stands inside it.', from: 'The poster, from TMDB' },
-  { pillar: 'camera', says: 'Each frame has the film’s real shape. The strip slides on as often as the film cuts, on average. With no published count, it glides. The name of the page stands inside one of the frames.', from: 'Published frame shapes and shot counts' },
-  { pillar: 'sound', says: 'The words people use for the music choose the movement. Buzzing trembles, clashing drifts out of step, building swells, quiet barely stirs. At least two people must agree, or the genre decides. If we know how much music there is, only that share moves.', from: 'The people quoted in the pack, or genres from TMDB' },
+  { pillar: 'acting', says: 'The genre shapes the line. Drama flows, crime turns sharp, comedy bounces.', from: 'Genres, from TMDB' },
+  { pillar: 'staging', says: 'A set, traced from the light and dark parts of the poster.', from: 'The poster, from TMDB' },
+  { pillar: 'camera', says: 'Frames in the film’s real shape. They move on as often as the film cuts, on average.', from: 'Published frame shapes and shot counts' },
+  { pillar: 'sound', says: 'The words people use for the music choose the movement: buzzing trembles, building swells, quiet barely stirs.', from: 'The people quoted in the pack, or genres from TMDB' },
 ];
 
 function Pictures() {
@@ -101,8 +100,7 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
   const from = Math.min(3, Math.max(1, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
   return (
     <>
-    <p class="idea">They are drawn from facts, never from an opinion.</p>
-    <p class="setting prose">These are for {film.title}. All of them move gently, within the same limits.</p>
+    <p class="idea">Drawn from facts, never from an opinion.</p>
     <div class="guide" style={tint(useLook(film))}>
       <section>
         <Picture class="small ends" draw={(g, w, h, t) => {
@@ -110,11 +108,11 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
           g.scale(scale, scale); g.translate(0, h / scale / 2 - (WEAVE_ROWS[from] + WEAVE_ROWS[from + 1]) / 2);
           drawWeave(g, w / scale / 2 + 62, WEAVE_END, t, ribbons, 0);
         }} />
-        <div><h2 class="title">The weave</h2><p class="body">Each ribbon is a theme. A bead means someone ties that theme to that part of the film. An open bead waits until you have seen it. A wider ribbon means more people raise it.</p><p class="caption hot">The people quoted in the pack</p></div>
+        <div><h2 class="title">The weave</h2><p class="body">Each ribbon is a theme, wider when more people raise it. A bead ties it to a part of the film. An open one waits until you have seen it.</p><p class="caption hot">The people quoted in the pack</p></div>
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawTheme(g, scene, scene.colours[0], GROUND, 4, twistOf(film.title, pack.themes[0].name, 0), t); }} />
-        <div><h2 class="title">A theme</h2><p class="body">One thread for each person who raises it, from three to nine. The theme’s own name sets how they weave, so each one runs differently and is always the same.</p><p class="caption hot">The people quoted in the pack</p></div>
+        <div><h2 class="title">A theme</h2><p class="body">One thread for each person who raises it.</p><p class="caption hot">The people quoted in the pack</p></div>
       </section>
       {MEANING.map(({ pillar, says, from }) => (
         <section key={pillar}>
@@ -128,19 +126,19 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawLineage(g, [...scene.colours, ...scene.colours].map((c, i) => mix(c, GROUND, i < 3 ? 1 : 0.6)), 1, 39, 1, t); }} />
-        <div><h2 class="title">Lineage</h2><p class="body">One line for each film around this one, oldest from the left, in the colour of its poster. The line in front is this film. These are the films its makers named, the director’s own, and those on your phone by the same crew. A bead is full once you have seen the film.</p><p class="caption hot">Credits from TMDB, and what the makers said</p></div>
+        <div><h2 class="title">Lineage</h2><p class="body">One line for each film around this one, oldest from the left, in the colour of its poster. The line in front is this film.</p><p class="caption hot">Credits from TMDB, and what the makers said</p></div>
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawReading(g, piecesOf(pack, scene).map((p) => ({ minutes: p.leaves, colour: p.colour })), t); }} />
-        <div><h2 class="title">Reading</h2><p class="body">An open book, with one leaf for every minute there is to read. Each piece is a block of leaves, and its colour is the kind of piece it is. Below it each piece has a bead: touch it once for later, and again when you have read it.</p><p class="caption hot">The reading list in the pack</p></div>
+        <div><h2 class="title">Reading</h2><p class="body">A book, with one leaf for every minute there is to read. The colour is the kind of piece.</p><p class="caption hot">The reading list in the pack</p></div>
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { g.scale(w / SHEET.width, h / SHEET.height); drawNotes(g, scene, wordsOf(library, film.id).map((n) => lengthsOf(n.text)), t); }} />
-        <div><h2 class="title">Notes</h2><p class="body">One slab for each word you wrote about the film, as long as the word is, over again until the picture is full. Bare lines wait for your first note.</p><p class="caption hot">Your own notes, which stay on this phone</p></div>
+        <div><h2 class="title">Notes</h2><p class="body">One slab for each word you wrote, as long as the word is.</p><p class="caption hot">Your own notes, which stay on this phone</p></div>
       </section>
       <section>
         <Picture class="small" draw={(g, w, h, t) => { const k = Math.max(w / PERSON.width, h / PERSON.foot); g.scale(k, k); g.translate((w / k - PERSON.width) / 2, 0); drawPerson(g, 'behind', { work: 'directing', colours: scene.colours, face: null, gone: 1, up: 0 }, t); }} />
-        <div><h2 class="title">The people</h2><p class="body">Touch a name to see their other films. The picture is that of the work TMDB says they are known for. A director has arches, in words if they also wrote at least half of the films they directed, and an editor has strips of cut film. Its colours come from up to eight of their films.</p><p class="caption hot">Credits, photos, and posters from TMDB</p></div>
+        <div><h2 class="title">The people</h2><p class="body">The work they are known for: arches for a director, strips of cut film for an editor. The colours come from their films.</p><p class="caption hot">Credits, photos, and posters from TMDB</p></div>
       </section>
       <section>
         <div class="swatches" aria-hidden="true">{scene.colours.map((c) => <span key={c} style={{ background: c }} />)}</div>
@@ -163,13 +161,12 @@ function Letterboxd() {
   };
   return (
     <>
-      <p class="idea">What you have watched, and what you want to.</p>
+      <p class="idea"><Outside href="https://letterboxd.com/settings/data/">Download your data</Outside> there, then choose the zip here.</p>
       <div class="setting">
-        <p class="prose">Letterboxd gives you both in one zip file. Download it <Outside href="https://letterboxd.com/settings/data/">from its settings</Outside>, then choose it here. It is read on this phone and sent nowhere.</p>
         <FilePick full label="Choose export" accept=".zip,application/zip" onFile={run} />
         <Said text={said || (last ? `Last done ${day(last)}` : '')} />
       </div>
-      {member && <div class="setting"><p class="prose">Your pack requests show your Letterboxd name, {member}.</p><div class="row"><Confirm ask="Stop showing it" sure="Remove my name" onYes={() => forgetMember()} /></div></div>}
+      {member && <div class="setting"><p class="prose">Your pack requests show your name, {member}.</p><div class="row"><Confirm ask="Stop showing it" sure="Remove my name" onYes={() => forgetMember()} /></div></div>}
     </>
   );
 }
@@ -197,20 +194,17 @@ function Keep() {
   };
   return (
     <>
-      <p class="idea">Everything you keep here, in one file.</p>
+      <p class="idea">{backup ? `Replace what is on this phone with the backup from ${day(backup.savedAt)}?` : 'Your notes, history, and watchlist, in one file.'}</p>
       {backup ? (
         <div class="setting">
-          <p class="prose">This replaces the notes, history, and watchlist on this phone with the backup from {day(backup.savedAt)}.</p>
           <button class="btn primary label wide" onClick={restore}>Replace</button>
           <button class="btn quiet label" onClick={() => setBackup(null)}>Cancel</button>
         </div>
       ) : (
         <div class="setting">
-          <p class="prose">Your notes, history, and watchlist are only on this phone. A backup keeps them if you lose the phone or remove the app.</p>
           <button class="btn primary label wide" onClick={save}>Back up</button>
           <p class="caption soft">{last ? `Last done ${day(last)}` : 'Not done yet'}</p>
           <FilePick label="Restore" accept=".json,application/json" onFile={choose} />
-          <p class="caption soft">Replaces what is on this phone. You are asked first.</p>
           <Said text={said} />
         </div>
       )}
