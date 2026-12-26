@@ -4,7 +4,7 @@ import type { Meta } from './tmdb.ts';
 
 const WORK: [says: string, ...jobs: string[]][] = [
   ['directed by', 'Director'], ['written by', 'Screenplay', 'Writer'], ['shot by', 'Director of Photography'],
-  ['music by', 'Original Music Composer'], ['designed by', 'Production Design', 'Production Designer'], ['edited by', 'Editor'],
+  ['scored by', 'Original Music Composer'], ['designed by', 'Production Design', 'Production Designer'], ['edited by', 'Editor'],
 ];
 const everyone = (m: Meta) => [...new Set([...m.cast ?? [], ...m.billed ?? []])];
 interface Link { name: string; says: string; weight: number }

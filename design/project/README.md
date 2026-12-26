@@ -246,11 +246,12 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
 - **The poster is the art, so the poster decides.** It is the same poster as everywhere else in the app, by the rules under Posters. They are shown with real posters on board 109.
   - **Where it starts:** at the top of the poster, just under its lettering, or where there is only background. Never through a head or a word.
   - **How tall it is:** until nothing that stands out in the picture is lost below the cut, or until its lettering begins, with room below for the name. It never stops in the middle of something. In the same way, only plain background may be left out above.
+  - **Empty space above** what a poster is of, a sky or a wall, is mostly left out, so the band is no taller than its picture needs. A little stays, so that no head touches the band above. If something faint stands there, like the cloud of Nope, it stays (Omer's note, 26 December 2026: Into the Wild and Training Day).
   - **A title that cannot be found** on a film's own poster is taken to be there all the same, low down, and the band stays above it.
   - **Its own lettering** is left out where it can be. Where it cannot, it is shown whole, and the picture has faded before any that lies under our name.
   - **A printed frame** or strip at the sides is trimmed away.
 - **The order before anyone sorts:** each film leads to the next through someone who worked on both. Chosen from board 107.
-  - A small line under the name says who, in plain words: "2015, also starring Josh Brolin". **Two neighbours who share someone always say so,** in every order and on Watched, even when it is the same person again. An actor is always "starring", never "with". The words take turns ("also starring", "starring … too", "starring … again"), so no word repeats all the way down.
+  - A small line under the name says who, in plain words: "2015, also starring Josh Brolin". **Two neighbours who share someone always say so,** in every order and on Watched, even when it is the same person again. An actor is always "starring", never "with". All other work is a verb: directed, written, shot, scored, designed, or edited by, never "music by". The same words are used on a film's pages and in the Notebook. The words take turns ("also starring", "starring … too", "starring … again"), so no word repeats all the way down.
   - It opens on the newest film with a pack, and avoids being led by one person twice in a row, so no one fills the list.
   - Colour decides between equal links, and picks the next film when nobody is shared.
   - The order changes only when the list does. Every other order stays a tap away, and Watched opens on the latest.
