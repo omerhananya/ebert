@@ -6,6 +6,8 @@ import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
+import watchMark from './assets/watch.svg?raw';
+import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
@@ -161,12 +163,14 @@ function Bare({ film, watched }: { film: Film; watched: boolean }) {
 }
 
 /** The film's own page on each site, or that site's search when its page is not known. */
-function sites(film: Film, meta: Meta | undefined): [name: string, href: string, mark: string][] {
-  const title = encodeURIComponent(film.title);
+function sites(film: Film, meta: Meta | undefined): [says: string, href: string, mark: string][] {
+  const title = encodeURIComponent(film.title), id = meta?.tmdbId || film.tmdbId;
   return [
-    ['Letterboxd', letterboxd(film), letterboxdMark],
-    ['Rotten Tomatoes', `https://www.rottentomatoes.com/${meta?.tomatoes ?? `search?search=${title}`}`, tomatoesMark],
-    ['IMDb', `https://www.imdb.com/${meta?.imdb ? `title/${meta.imdb}/` : `find/?s=tt&q=${title}`}`, imdbMark],
+    ['Open in Letterboxd', letterboxd(film), letterboxdMark],
+    ['Open in Rotten Tomatoes', `https://www.rottentomatoes.com/${meta?.tomatoes ?? `search?search=${title}`}`, tomatoesMark],
+    ['Open in IMDb', `https://www.imdb.com/${meta?.imdb ? `title/${meta.imdb}/` : `find/?s=tt&q=${title}`}`, imdbMark],
+    ['Watch the trailer on YouTube', `https://www.youtube.com/${meta?.trailer ? `watch?v=${meta.trailer}` : `results?search_query=${encodeURIComponent([film.title, film.year, 'trailer'].filter(Boolean).join(' '))}`}`, youtubeMark],
+    ['See where to watch it', `https://www.themoviedb.org/${id ? `movie/${id}/watch` : `search/movie?query=${title}`}`, watchMark],
   ];
 }
 
@@ -195,8 +199,8 @@ function Actions({ film, box, children }: { film: Film; box: RefObject<HTMLEleme
       <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, watched ? null : today())}
         detail={[lastSeen && day(lastSeen), rating !== null && `${rating}/5`].filter(Boolean).join(', ')}>Watched</Toggle>
       <nav class="sites" aria-label="This film elsewhere">
-        {sites(film, meta[film.id]).map(([name, href, mark]) => (
-          <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open in ${name}`} dangerouslySetInnerHTML={{ __html: mark }} />
+        {sites(film, meta[film.id]).map(([says, href, mark]) => (
+          <a key={says} href={href} target="_blank" rel="noopener noreferrer" aria-label={says} dangerouslySetInnerHTML={{ __html: mark }} />
         ))}
       </nav>
     </section>
