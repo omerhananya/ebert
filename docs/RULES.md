@@ -87,7 +87,7 @@ Up to three films from the watchlist, picked in this order:
 - **A question over a note:** once a film has been seen, a new note is asked one of the questions in *Film Art*, 12th edition, that belong to the pillar it is about, or to the whole film. Each film has its own fixed order, with those already answered on it last. Another brings the next, and Skip leaves the note without one. Choosing another pillar brings a question about that, unless something has been written already. The question is kept with the note. Tested in `test/ask.test.ts`.
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
-- **Notebook, before anything is written:** ruled lines in the colours of the film seen last, or in grey if none has been seen.
+- **Notebook, before anything is written:** written lines that say nothing, in the colours of the Guide, the same as on its page of the tour.
 - **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
 - **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
 - **Notebook search:** finds notes with the text in them, in the question they answer, or in the film's title, ignoring case, accents and punctuation.

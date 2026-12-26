@@ -1,11 +1,12 @@
 // Once round the app: a picture, a name, and a line for each part of it. It opens by itself on the first visit, and can be found in Settings after that.
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
-import { drawCurtain, drawKnots, drawMoon, drawNotes, drawTitles, lengthsOf, sceneOf, SHEET, UNKNOWN } from './art.ts';
+import { drawCurtain, drawKnots, drawMoon, drawNotes, drawTitles, SHEET, UNKNOWN } from './art.ts';
 import { fitted, onSheet } from './guide.tsx';
 import { tonight } from './library.ts';
 import { Beads } from './pages.tsx';
 import { Poster, tint, useLook } from './parts.tsx';
 import { Picture } from './picture.tsx';
+import { BLOB_SCENE, BLOBS } from './notes.tsx';
 import { COOL, drawScene, FRAME, PALE, WARM } from './scene.ts';
 import { useStore } from './store.ts';
 import { posterUrl } from './tmdb.ts';
@@ -21,7 +22,6 @@ const STEPS: { page: string; name: string; says: string }[] = [
   { page: 'notebook', name: 'Notebook', says: 'What you wrote, film by film.' },
 ];
 export const TOUR = `#/tour/${STEPS[0].page}`;
-const WRITTEN = STEPS.map(({ says }) => lengthsOf(says));
 const EDGE = 30, FAR = 45; // px. The phone's own swipe back begins at the edge.
 
 export function TourPage({ page }: { page: string }) {
@@ -43,7 +43,7 @@ export function TourPage({ page }: { page: string }) {
     if (step.page === 'tonight' && !poster) drawMoon(g, t, PALE, room);
     if (step.page === 'films') { g.save(); g.scale(1, room / 240); drawCurtain(g, FRAME.width, 318, t, folds, 0); g.restore(); }
     if (step.page === 'film') drawKnots(g, FRAME.width - 34, room, t, look.colours, [0, 1, 2, 3, 4].map((i) => 96 + (i * (room - 170)) / 4));
-    if (step.page === 'notebook') { g.save(); g.scale(FRAME.width / SHEET.width, FRAME.width / SHEET.width); drawNotes(g, sceneOf(null, look, []), WRITTEN, t); g.restore(); }
+    if (step.page === 'notebook') { g.save(); g.scale(FRAME.width / SHEET.width, FRAME.width / SHEET.width); drawNotes(g, BLOB_SCENE, BLOBS, t); g.restore(); }
     const fade = g.createLinearGradient(0, room - 70, 0, room);
     fade.addColorStop(0, '#0000'); fade.addColorStop(1, '#000');
     g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(0, room - 70, FRAME.width, h); g.globalCompositeOperation = 'source-over';
@@ -51,7 +51,7 @@ export function TourPage({ page }: { page: string }) {
 
   const move = (by: number) => { const to = STEPS[at + by]; if (to) glide(() => go(`#/tour/${to.page}`), by); };
   return (
-    <div class="manual tour" style={['ebert', 'guide'].includes(step.page) ? undefined : tint(look)}
+    <div class="manual tour" style={['ebert', 'guide', 'notebook'].includes(step.page) ? undefined : tint(look)}
       onTouchStart={(e) => { const { clientX: x, clientY: y } = e.touches[0]; from.current = e.touches.length === 1 && x > EDGE ? { x, y } : null; swiped.current = false; }}
       onTouchEnd={(e) => { const { clientX: x, clientY: y } = e.changedTouches[0], by = from.current && x - from.current.x; if (by && Math.abs(by) > FAR && Math.abs(by) > Math.abs(y - from.current!.y)) { swiped.current = true; move(by < 0 ? 1 : -1); } }}
       onClick={(e) => { if (!swiped.current && !(e.target as Element).closest('a')) move(1); }}>

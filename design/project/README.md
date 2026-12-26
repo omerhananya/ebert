@@ -35,13 +35,17 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 - On a wave in Debate the words are `on-light` or `on-deep`, whichever reads best.
 - What someone writes, they write in `print` on `paper`. Once saved it is `ink` on `ground`, like everyone else's words.
 - `watch-ground` and `watch-red` belong to watch mode alone. There is no light theme.
-- `guide-orange`, `guide-sand` and `guide-blue` belong to the Guide, which belongs to no film. The way back from it to a film keeps that film's colours.
+- `guide-orange`, `guide-sand` and `guide-blue` belong to the Guide, which belongs to no film. Settings and an empty Notebook belong to no film either, and use them too. The way back from it to a film keeps that film's colours.
 
 ## Type
 
 - Newsreader is for films and people: titles, pillars, paragraphs and the reader's own notes. Let it be large.
 - Figtree is for the app: buttons, labels, dates and source details.
 - Nothing is smaller than `caption`. Text styles are in rem so that they follow the iPhone's text size setting.
+- **With very large text** a large word grows only until it is as wide as the page, so it is never cut or broken. What is read, paragraphs and sources, goes on growing. The names on the ribbon at the bottom stay inside it. At the usual sizes none of these limits is reached (26 December 2026).
+- Small words in a film's colour are made light enough to read: at least 4.5 to 1 on what they lie on.
+- Lines of sources stand at least 24px apart, so a finger can tell one from the next.
+- **For a screen reader** every page says its name and its film, and whatever is done with a swipe can also be done with a button it can find.
 
 ## How a film's page is built
 
@@ -224,8 +228,8 @@ Every name in a credit leads to that person's page: who they are on this film, a
 ## Their own words
 
 - They are as large as anyone's, in the same face, and dated. On the film's page they come first.
-- Their picture is made of written lines: one slab for each word, as long as the word is. Bare ruled lines mean nothing has been written yet. The lines never spell anything out.
-- **Before anything is written,** the Notebook is ruled lines that wait, its name, and one sentence (decided on 26 December 2026, board 189). It has the colours of the film seen last, or grey.
+- Their picture is made of written lines: one slab for each word, as long as the word is. On a film's page of Notes, bare ruled lines mean nothing has been written yet. The lines never spell anything out.
+- **Before anything is written,** the Notebook is written lines, its name, and one sentence (board 189, changed on 26 December 2026). It belongs to no film yet, so it has the colours of the Guide. Its page of the tour has the same picture. Turned down: ruled lines, in grey or in the colours of the film seen last.
 - Each film has its page of Notes. The Notebook gathers them all, two ways round: one film with its poster and a part of each pillar's picture over the notes on it, or one pillar with its films. The colours are always those of the film the words are about.
 - **A question stands over the paper** where "Your note" was (decided on 26 December 2026, board 195). It comes from *Film Art*, 12th edition, in plain words with the page it is on. The bead under the paper decides what it is about, `Another` brings the next, and `Skip` leaves the paper without one. It never changes over words already written. The answer is kept under its question, in small type. Before the film nothing is asked.
 - A line kept from one film comes back on another that shares someone or a theme with it, and says which. Several lie side by side under one written line. They come after their own words, never before.

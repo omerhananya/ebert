@@ -140,7 +140,7 @@ export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 
       {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} />}
       {path && use
         ? <img src={posterUrl(path, use)} alt="" class={use === 780 ? (came === path || largeSeen.has(path) ? 'large-copy' : 'large-copy coming') : undefined} crossOrigin="anonymous" loading={use === 780 ? 'eager' : 'lazy'} onLoad={(e) => { loaded(e); if (use === 780) { largeSeen.add(path); setCame(path); } if (use === 342) small.add(path); onSeen?.(); }} onError={() => setFailed(use)} />
-        : <span class="voice" aria-hidden="true">{film.title}</span>}
+        : <span class="voice" aria-hidden="true" style={{ '--longest': Math.max(...film.title.split(/\s+/).map((word) => word.length)) } as CSSProperties}>{film.title}</span>}
     </div>
   );
 }

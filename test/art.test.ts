@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -175,4 +175,9 @@ test('pictures: a heavy line is in front of the name for its whole length, or no
     const all = pieces(pillar), starts = all.filter((piece, i) => !i || piece.split('/')[0] !== all[i - 1].split('/')[1]);
     assert.equal(starts.length, lines, pillar);
   }
+});
+
+test('a colour is made light enough for small words, and left alone when it is already', () => {
+  for (const c of ['#7a1f1f', '#2a3f8f', '#000000', GROUND]) assert.ok(contrast(legible(c), GROUND) >= 4.5, c);
+  assert.equal(legible('#e1985b'), '#e1985b');
 });
