@@ -208,7 +208,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .whole { display: block; width: fit-content; }
 .whole > span { display: block; width: fit-content; white-space: nowrap; }
 .one .whole > span, .one.whole > span { display: inline; }
-.person .idea { padding: 18px var(--space-4) 10px; font-size: min(1.75rem, 8vw); line-height: 1.1; }
 .made { margin: 0; padding: 0; list-style: none; }
 .made li > :first-child { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 90px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
 .made .poster { flex: none; width: 50px; border-radius: 3px; }
@@ -244,7 +243,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* A pillar or a theme. The picture, the name and the line under it scroll with the page until the name is just under the way back, and stay there; see Unfolding. */
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 0 var(--space-4); }
-.banner { position: sticky; z-index: 1; top: -340px; margin: 0 calc(-1 * var(--space-4)); background: var(--ground); pointer-events: none; }
+.banner { position: sticky; z-index: 2; top: -340px; margin: 0 calc(-1 * var(--space-4)); background: var(--ground); pointer-events: none; }
 /* Text fades out as it slides under it, instead of being cut. */
 .banner::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); }
 .view { position: relative; padding: calc(var(--top) + 408px) 0 10px; overflow: hidden; }
@@ -285,7 +284,7 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* Debate. A question stays under the page's name until the next one takes its place. Each voice is a wave over the one before. */
 .asked { margin: 0 calc(-1 * var(--space-4)); }
-.asked .idea { position: sticky; z-index: 1; top: calc(var(--pin) - 1px); margin-bottom: 50px; background: var(--ground); }
+.asked .idea { position: sticky; z-index: 1; top: calc(var(--pin) - 1px); margin-bottom: 50px; padding-top: 22px; background: var(--ground); } /* it goes away under the name, whose fade must not reach the one that stays */
 .asked .idea::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); }
 .voice-of { position: relative; display: grid; gap: var(--space-3); padding: 34px var(--space-4) 62px; }
 .voice-of > * { position: relative; }
@@ -547,15 +546,18 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .typed:has(.btn)::after { background: linear-gradient(var(--accent), var(--accent)) 0 50%/100% var(--thick) no-repeat; }
 .end { position: absolute; z-index: 1; right: -12px; bottom: -12px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 /* A page that fits the screen. On a short one its picture stands higher, so that nothing has to scroll. */
-.fits { margin-top: clamp(-170px, 100dvh - 826px, 0px); }
+.fits { margin-top: min(0px, 100dvh - var(--foot) - var(--page) * 424 / 390 - var(--needs)); }
 .setting form { width: 100%; margin-bottom: 10px; }
 .setting .caption a { text-decoration: underline 1.5px var(--accent); text-underline-offset: 4px; }
 .setting .wide { min-height: 60px; font-size: min(2.375rem, 14.5vw); letter-spacing: -.025em; }
 .setting .wide + .caption { margin-bottom: 8px; }
 .manual .idea a { text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
-.manual footer { gap: 10px; padding-top: 34px; }
+.ways-on .big { flex: none; white-space: nowrap; }
+.ways-on .caption { text-align: right; }
+.made-with { display: flex; align-items: center; gap: 16px; padding-top: 16px; }
+.made-with > a { flex: none; }
 .ways-on { display: grid; padding: 4px var(--space-4) 0; }
-.ways-on a { display: grid; gap: 5px; padding: 15px 0 17px; border-bottom: 1px solid var(--line); color: inherit; }
+.ways-on a { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 5px 0 9px; color: inherit; }
 .manual .guide { display: grid; gap: 22px; padding: 26px var(--space-4) 0; }
 .guide section { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--line); }
 .guide section > div:last-child { display: grid; gap: 7px; }

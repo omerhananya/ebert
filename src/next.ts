@@ -1,6 +1,6 @@
 // How evenings, films, and the Guide hang together: where an evening leads, and what lies between two of them. The rules are in docs/RULES.md.
 import { chaptersOn, type Chapter } from './lessons.ts';
-import { isOut, isWatched, listedAs, momentsOf, pillarsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
+import { inOrder, isOut, isWatched, listedAs, momentsOf, pillarsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
 import { PILLARS, primerOf, voices, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
@@ -59,8 +59,7 @@ export function evenings(library: Library): Evening[] {
     at(w.filmId, written && (late ?? days.findLast((d) => d <= written) ?? written)).words.push(w);
   }
   const last = (e: Evening) => e.words.map((w) => w.date ?? '').sort().at(-1) ?? '';
-  // Within an evening the moments come first, in the order of the film, and then the rest as it was written.
-  return [...found.values()].map((e) => ({ ...e, words: e.words.sort((a, b) => (a.at ?? Infinity) - (b.at ?? Infinity) || (a.date ?? '').localeCompare(b.date ?? '')) }))
+  return [...found.values()].map((e) => ({ ...e, words: inOrder(e.words) }))
     .sort((a, b) => (b.day ?? '').localeCompare(a.day ?? '') || last(b).localeCompare(last(a)) || a.film.title.localeCompare(b.film.title, 'en'));
 }
 /** What two films that were seen one after the other have in common: a chapter that names both, or else a person or a theme. */

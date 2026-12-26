@@ -171,7 +171,6 @@ export function Moments({ film }: { film: Film }) {
     <main class="moments" tabIndex={-1} ref={box} style={tint(look)}>
       <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, colour, beads(g).map((bead) => ({ ...bead, colour })))} />
       <h1 class="display">What was it?</h1>
-      <p class="body soft">Before you read what anyone else thought.</p>
       <ol>
         {kept.map((n) => (
           <li key={n.id}><a href={filmPath(film, `edit-${n.id}`)}>
@@ -191,7 +190,7 @@ export function Moments({ film }: { film: Film }) {
 export function Stayed({ film }: { film: Film }) {
   const { text, write, save } = useDraft(`${film.id} stayed`), [, to] = useAfter(film);
   const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after' }))) go(to); };
-  return <Paper film={film} name="What stayed with you?" idea="Before you read what anyone else thought." text={text} write={write} onSave={done} under={<a class="btn quiet label" href={to}>Skip</a>} />;
+  return <Paper film={film} name="What stayed with you?" text={text} write={write} onSave={done} under={<a class="btn quiet label" href={to}>Skip</a>} />;
 }
 
 /** Where the film leads: a chapter of the Guide that names it, and a film that is tied to it. A line runs only between things that belong together. */

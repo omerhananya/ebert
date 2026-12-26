@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
@@ -39,7 +40,7 @@ export function SettingsPage({ page }: { page: string }) {
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
     <>
-      <div class={page === 'letterboxd' ? 'manual fits' : 'manual'}>
+      <div class={page === 'pictures' ? 'manual' : 'manual fits'} style={{ '--needs': page === 'letterboxd' ? '348px' : page === 'backup' ? '300px' : '396px' } as CSSProperties}>
         <header class="pinned">
           <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, [WARM, PALE, COOL]); }} />
           <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>
@@ -55,7 +56,6 @@ const NAMES: Record<string, string> = { pictures: 'Pictures', letterboxd: 'Lette
 function Settings() {
   const { motion, library, member } = useStore(), on = motion ?? moving();
   const says: Record<string, string> = {
-    pictures: 'What each of them means',
     letterboxd: member ? `Following ${member}` : library.lastImport ? `Brought in on ${day(library.lastImport)}` : 'Bring in your films',
     backup: library.lastBackup ? `Last done ${day(library.lastBackup)}` : 'Not done yet',
   };
@@ -65,12 +65,12 @@ function Settings() {
         <button class={on ? 'btn primary label wide' : 'btn label wide'} role="switch" aria-checked={on} onClick={() => setMotion(!moving())}>Animations</button>
       </div>
       <nav class="ways-on" aria-label="More settings">
-        <a href={TOUR}><span class="big">Tour</span><span class="caption soft">Once round the app</span></a>
-        {Object.entries(NAMES).map(([id, name]) => <a key={id} href={`#/settings/${id}`}><span class="big"><span data-part={id}>{name}</span></span><span class="caption soft">{says[id]}</span></a>)}
+        <a href={TOUR}><span class="big">Tour</span></a>
+        {Object.entries(NAMES).map(([id, name]) => <a key={id} href={`#/settings/${id}`}><span class="big"><span data-part={id}>{name}</span></span>{says[id] && <span class="caption soft">{says[id]}</span>}</a>)}
       </nav>
-      <footer class="setting">
+      <footer class="setting made-with">
         <Outside href="https://www.themoviedb.org/"><img class="tmdb" src={tmdbLogo} alt="TMDB" /></Outside>
-        <p class="caption soft">Posters and film details come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        <p class="caption soft">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
       </footer>
     </>
   );
@@ -104,7 +104,6 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
   const from = Math.min(3, Math.max(1, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
   return (
     <>
-    <p class="idea">Drawn from facts, never from an opinion.</p>
     <div class="guide">
       <section>
         <Picture class="small ends" draw={(g, w, h, t) => {

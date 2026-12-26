@@ -126,7 +126,6 @@ const named = (chapter: string) => CHAPTERS.find((c) => c.id === chapter)!;
 const Front = () => (
   <>
     <Head name="Guide" scene="guide" />
-    <p class="idea">How films work, and what that does to you.</p>
     <Ways to={PARTS.map(({ id, name, chapters }) => ({ id, name, says: chapters.map((c) => named(c).name).join(', ') }))} />
     <nav class="lines"><a href="#/guide/terms"><span data-part="terms">All terms</span></a></nav>
   </>

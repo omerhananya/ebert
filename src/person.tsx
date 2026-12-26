@@ -100,7 +100,7 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
   return (
     <>
       <article class="person">
-        <Head name={name} called={roles.length ? said(roles) : onThis} work={main} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={person ? writesToo(films) : onThis.endsWith('writer')} idea={rows.length ? 'The films, in order.' : ''} />
+        <Head name={name} called={roles.length ? said(roles) : onThis} work={main} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={person ? writesToo(films) : onThis.endsWith('writer')} />
         {rows.length > 0 ? (
           <ol class="made">
             {rows.map((row) => <Made key={row.credit.tmdbId} {...row} note={roles.length > 1 ? said(roles.filter((role) => row.credit.called!.includes(role))).toLowerCase() : undefined} />)}
@@ -170,7 +170,7 @@ export function tone(n: Tones, colours: (string | null)[], first: boolean, ease:
 export const easing = (passed: number, calm: boolean) => (from: number, to: number, pace: number) => (calm || Math.abs(to - from) < 0.0005 ? to : from + (to - from) * (1 - Math.exp(-passed / pace)));
 
 /** The picture, their name and what they are called. It goes up with the page and stays under the clock, and by then the photo has left. */
-function Head({ name, called, work, colours, face, coming, wrote, idea }: { name: string; called: string; work: Work | null; colours: (string | null)[]; face: HTMLImageElement | null; coming: boolean; wrote: boolean; idea: string }) {
+function Head({ name, called, work, colours, face, coming, wrote }: { name: string; called: string; work: Work | null; colours: (string | null)[]; face: HTMLImageElement | null; coming: boolean; wrote: boolean }) {
   const banner = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null);
   const [{ scale, up }, setPlace] = useState({ scale: 1, up: 0 });
   const [, redraw] = useState(0);
@@ -226,7 +226,6 @@ function Head({ name, called, work, colours, face, coming, wrote, idea }: { name
       <div class="picture"><Picture draw={layer('behind')} /><Picture draw={layer('photo')} /><Picture draw={layer('front')} /><div class="fade" /></div>
       <h1 class="woven" ref={title} aria-label={name}><span class="whole" data-here>{lines.map((line, i) => <Fragment key={line}>{i > 0 && ' '}<span>{line}</span></Fragment>)}</span></h1>
       <p class="label">{called}</p>
-      {idea && <h2 class="idea">{idea}</h2>}
     </div>
   );
 }

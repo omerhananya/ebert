@@ -199,6 +199,51 @@ test('the bar in the Guide has a full bead for the open chapter, and names only 
   await own.close();
 });
 
+test('Settings fits the screen, on a small one too', async () => {
+  for (const [width, height] of [[375, 553], [402, 714]]) {
+    const { page, phone: own } = await phone({ width, height });
+    for (const to of ['settings', 'settings/letterboxd', 'settings/backup']) {
+      await visit(page, to);
+      await until(`${to} fits ${width} by ${height}`, () => page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
+    }
+    await own.close();
+  }
+});
+
+test('a pillar’s page: a note is written from a bead on its ribbon, and stands on it afterwards', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, `film/${FILM}`);
+  await page.locator('.own-bead', { hasText: 'Watched' }).tap();
+  await move(page, `film/${FILM}/sound`);
+  await page.locator('.yours a', { hasText: 'Write a note' }).tap();
+  await page.locator('textarea').fill('Oil, and strings.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/sound'));
+  assert.match((await page.locator('.yours li').first().textContent())!, /^You, .*Oil, and strings\.$/);
+  await own.close();
+});
+
+test('in Debate the question that goes passes behind the name, never over it', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, `film/${FILM}`);
+  await page.locator('.own-bead', { hasText: 'Watched' }).tap();
+  await move(page, `film/${FILM}/debate`);
+  await page.locator('.asked').nth(1).waitFor();
+  const over = await page.evaluate(async () => {
+    const banner = document.querySelector<HTMLElement>('.banner')!, question = document.querySelector<HTMLElement>('.asked .idea')!, frame = () => new Promise(requestAnimationFrame);
+    let met = 0, wrong = 0;
+    for (const part of document.querySelectorAll<HTMLElement>('.banner, .banner *')) part.style.pointerEvents = 'auto'; // so that it can be asked what lies on top
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 20) {
+      scrollTo(0, y); await frame();
+      const edge = banner.getBoundingClientRect().bottom, { top, bottom } = question.getBoundingClientRect(), at = Math.min(edge, bottom) - 6;
+      if (top < edge - 12 && bottom > 0 && at > 0) { met++; if (!banner.contains(document.elementFromPoint(innerWidth / 2, at))) wrong++; }
+    }
+    return { met, wrong };
+  });
+  assert.ok(over.met > 0 && over.wrong === 0, JSON.stringify(over));
+  await own.close();
+});
+
 test('Tonight never scrolls', async () => {
   const { page, phone: own } = await phone();
   await visit(page, '');
@@ -415,7 +460,8 @@ test('a note can be about several pillars, and stands under each of them', async
   await until('one is let go', async () => (await full()).length === 2);
   await page.locator('textarea').fill('Far away, and loud.');
   await page.getByRole('button', { name: 'Save' }).tap();
-  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  await page.waitForFunction(() => location.hash.endsWith('/camera')); // back to where it was begun
+  await visit(page, `film/${FILM}/notes`);
   await page.getByText(/^Note, Camera and Sound, /).waitFor();
   await visit(page, 'notebook');
   await page.locator('.turns .sort > button').tap();

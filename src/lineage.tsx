@@ -57,7 +57,7 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
   let at = drewOn.length;
   return (
     <>
-      <Unfolding name="Lineage" idea="The films before and after it." up={0} deep draw={paint(false)} near={paint(true)}>
+      <Unfolding name="Lineage" up={0} deep draw={paint(false)} near={paint(true)}>
         {drewOn.length > 0 && (
           <section class="kin">
             <h2 class="big">It drew on</h2>
