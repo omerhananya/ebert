@@ -16,9 +16,9 @@ import { edit, follow, forgetMember, setLibrary, setMotion, state, useStore } fr
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
-function FilePick({ label, full, accept, onFile }: { label: string; full?: boolean; accept: string; onFile: (file: File) => void }) {
+function FilePick({ label, accept, onFile }: { label: string; accept: string; onFile: (file: File) => void }) {
   return (
-    <label class={full ? 'btn primary label wide pick' : 'btn label wide pick'}>
+    <label class="btn label wide pick">
       {label}
       <input type="file" accept={accept} onChange={(e) => {
         const file = e.currentTarget.files?.[0];
@@ -39,7 +39,7 @@ export function SettingsPage({ page }: { page: string }) {
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
     <>
-      <div class="manual">
+      <div class={page === 'letterboxd' ? 'manual whole' : 'manual'}>
         <header class="pinned">
           <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, [WARM, PALE, COOL]); }} />
           <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>
@@ -171,25 +171,21 @@ function Letterboxd() {
   };
   return (
     <>
-      {member ? (
-        <>
-          <p class="idea">What {member} logs there comes in here.</p>
-          <div class="setting"><p class="prose">Pack requests show this name too.</p><div class="row"><Confirm ask="Stop following" sure={`Stop following ${member}`} onYes={() => forgetMember()} /></div></div>
-        </>
-      ) : (
-        <>
-          <p class="idea">Follow your diary, and the films you log there come in here.</p>
-          <form class="setting" onSubmit={start}>
-            <div class="typed"><input class="field" aria-label="Letterboxd username" placeholder="Your username" autocomplete="off" autocapitalize="none" spellcheck={false} enterkeyhint="go" value={name} onInput={(e) => setName(e.currentTarget.value)} />
-            <button class="btn label" disabled={!name.trim()}>Follow</button></div>
+      <p class="idea">The films {member || 'you'} {member ? 'logs' : 'log'} come in here.</p>
+      <div class="setting">
+        {!member && (
+          <form onSubmit={start}>
+            <div class="typed">
+              <input class="field" aria-label="Letterboxd username" placeholder="Your username" autocomplete="off" autocapitalize="none" spellcheck={false} enterkeyhint="go" value={name} onInput={(e) => setName(e.currentTarget.value)} />
+              <button class="end" aria-label="Follow" disabled={!name.trim()} />
+            </div>
             <Said text={heard} />
           </form>
-        </>
-      )}
-      <p class="idea">For everything else, <Outside href="https://letterboxd.com/settings/data/">download your data</Outside> and choose the zip here.</p>
-      <div class="setting">
-        <FilePick full label="Choose export" accept=".zip,application/zip" onFile={run} />
+        )}
+        <FilePick label="Choose export" accept=".zip,application/zip" onFile={run} />
+        <p class="caption soft">Everything from before, out of <Outside href="https://letterboxd.com/settings/data/">your Letterboxd data</Outside></p>
         <Said text={said || (last ? `Last done ${day(last)}` : '')} />
+        {member && <><Confirm wide ask="Stop following" sure="Yes, stop" onYes={() => forgetMember()} /><p class="caption soft">Pack requests show this name too</p></>}
       </div>
     </>
   );
