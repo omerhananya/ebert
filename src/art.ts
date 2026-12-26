@@ -10,7 +10,13 @@ export const ON_DEEP = '#fff3e6';
 type RGB = number[];
 
 const hex = (c: RGB) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
-const rgb = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const known = new Map<string, RGB>();
+/** Kept, because the drawings ask for the same few colours many times in every frame. */
+const rgb = (h: string): RGB => {
+  let c = known.get(h);
+  if (!c) { if (known.size > 2000) known.clear(); known.set(h, c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))); }
+  return c;
+};
 function light(c: RGB): number {
   const [r, g, b] = c.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;

@@ -29,7 +29,7 @@ async function until<T>(what: string, ask: () => T | Promise<T>): Promise<NonNul
 }
 
 /** A phone of its own, with the films of someone who has used the app for a while. `online` false leaves the Worker out of reach. */
-async function phone({ width = 393, height = 852, online = true, largeText = false } = {}): Promise<{ page: Page; phone: BrowserContext; errors: string[] }> {
+async function phone({ width = 393, height = 852, online = true, largeText = false, workers = true } = {}): Promise<{ page: Page; phone: BrowserContext; errors: string[] }> {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
   const page = await context.newPage(), errors: string[] = [], open = { 'access-control-allow-origin': '*' };
   page.setDefaultTimeout(8000);
@@ -40,6 +40,7 @@ async function phone({ width = 393, height = 852, online = true, largeText = fal
     if (url.pathname.startsWith('/posters/')) return route.fulfill({ headers: open, contentType: 'image/svg+xml', body: POSTER });
     return route.fulfill({ headers: open, json: url.searchParams.has('search') ? { films: [], people: [] } : { film: /Blood/.test(url.searchParams.get('title') ?? '') || url.searchParams.get('id') === '7345' ? META : null, person: null } });
   });
+  if (!workers) await context.addInitScript(() => { delete (window as { Worker?: unknown }).Worker; });
   if (largeText) await context.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '28px'; }));
   await page.goto(home);
   await until('the packs are saved', async () => await kept(page, 'packFiles') && await kept(page, 'library'));
@@ -301,4 +302,19 @@ test('a note is still there after the app is closed, and so are words not saved 
   assert.equal(await page.locator('textarea').inputValue(), 'Half a thou');
   assert.deepEqual(errors, []);
   await own.close();
+});
+
+test('a poster is read beside the page, and on it where that cannot be done, with the same result', async () => {
+  const read = async (workers: boolean) => {
+    const { page, phone: own } = await phone({ workers });
+    await visit(page, `film/${FILM}`);
+    const look = await until('the poster is read', async () => (await kept(page, 'looks'))?.[FILM]);
+    const answer = { look, workers: page.workers().length };
+    await own.close();
+    return answer;
+  };
+  const beside = await read(true), here = await read(false);
+  assert.ok(beside.workers > 0);
+  assert.equal(here.workers, 0);
+  assert.deepEqual(beside.look, here.look);
 });
