@@ -167,11 +167,11 @@
     },
     {
       "id": "film-art",
-      "person": "David Bordwell and Kristin Thompson",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
       "role": "scholar",
-      "outlet": "Film Art: An Introduction, 7th ed., glossary",
-      "year": 2004,
-      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
       "access": "first-hand"
     }
   ],
@@ -765,7 +765,7 @@
   "terms": [
     {
       "term": "Long take",
-      "definition": "A shot that continues for an unusually long time before the next one.",
+      "definition": "A shot that goes on for an unusually long time before the next one.",
       "sources": [
         "film-art"
       ]

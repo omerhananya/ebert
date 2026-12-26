@@ -79,7 +79,7 @@ export function voices(pack: Pack, ids: string[]): number {
   const heard: string[] = [];
   let count = 0;
   for (const id of new Set(ids)) {
-    const names = pack.sources.find((s) => s.id === id)?.person.split(/, | and /) ?? [];
+    const names = pack.sources.find((s) => s.id === id)?.person.split(/, and |, | and /) ?? [];
     if (names.length && !names.some((n) => heard.includes(n))) count += 1;
     heard.push(...names);
   }

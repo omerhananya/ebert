@@ -36,6 +36,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **People in a search:** up to four names above the films, those on this phone first and then TMDB's. Touching one looks for the whole name, and that brings all of their films.
 - **More films:** under those, TMDB's own results in TMDB's order, or all the films of the person whose whole name was typed, without the films already shown. This needs a connection.
 - **Opening one of them:** adds the film to the phone, but not to the watchlist.
+- **A link to a film that is not on this phone:** Films opens with the name from the link already in its search. If the link has no name in it, the page says the film is not here, and leads to the search.
 - **Added here:** a film put on the watchlist in Ebert is marked as added here until an import finds it on Letterboxd.
 - **Importing the watchlist:** the export's watchlist replaces the one on the phone, except for films still marked as added here, which stay.
 - **Letterboxd link:** the film's own link, otherwise the export's short link, otherwise Letterboxd's page for its TMDB id, otherwise a Letterboxd search.
@@ -83,6 +84,7 @@ Up to three films from the watchlist, picked in this order:
 - **What a note is about:** one pillar, or the whole film when none is chosen. It is set already when the writing starts from a pillar's page or on a cue in watch mode. Reviews and kept lines have none.
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
+- **Notebook, before anything is written:** ruled lines in the colours of the film seen last, or in grey if none has been seen.
 - **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
 - **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
 - **Notebook search:** finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
@@ -98,7 +100,7 @@ Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 - **Films to look for:** named by the book, with their number at TMDB, which finds the poster. A film that is on the phone opens its page, and is marked once it has been seen. Another one is added when it is opened, as in Lineage. The first in a chapter is large.
 - **In your films:** what the packs say under a pillar or a theme that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first. A touch opens the film's own page, as everywhere else in the Guide.
 - **Spoilers:** a passage with any spoiler is shown only once that film has been watched.
-- **Terms:** those of the Guide, which are all in the glossary of *Film Art*, 12th edition, and told in plain words, and any others the packs explain, by name.
+- **Terms:** those of the Guide, which are all in the glossary of *Film Art*, 12th edition, and told in plain words, and any others the packs explain, by name. A term in a pack that the Guide has too is told in the Guide's words.
 - **The scenes:** drawn in three colours of their own, because the Guide belongs to no film. Each plays by itself, over and over, and nothing the reader does changes it. There is no sound.
 - **The drawing in a chapter:** one for each, beside the idea that it shows. In Cut, the four blocks are as long as those four shots of *The Birds* last. In Hong Kong, the three are as long as those of *Yes, Madam!*, slowed down.
 - **Their time:** each picture and drawing has its own pace, in `src/scene.ts` and `src/ideas.ts`. Suspense comes round every 12 seconds and Cut every 17, once with early cuts and once with late ones. Focus, Framing, Close-up, and Score go from one state to the other and back in 7 to 10 seconds. Once a chapter has gone 90 pixels up, the picture at its top goes at half its speed. With animations off they stand still, the picture at the top at 20 seconds and the drawing at 14.

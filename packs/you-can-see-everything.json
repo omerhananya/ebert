@@ -196,11 +196,11 @@
     },
     {
       "id": "film-art",
-      "person": "David Bordwell and Kristin Thompson",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
       "role": "scholar",
-      "outlet": "Film Art: An Introduction, 7th ed., glossary",
-      "year": 2004,
-      "url": "https://core.humanities.uci.edu/archive/Student/WritersHandbook/Bordwell-Thompson-film-terms.pdf",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
       "access": "first-hand"
     }
   ],
@@ -635,12 +635,12 @@
   "terms": [
     {
       "term": "Close-up",
-      "definition": "A framing that shows something large on screen, most commonly a person’s head from the neck up.",
+      "definition": "A framing that shows something large, most often a person’s head from the neck up, or a thing of about that size.",
       "sources": ["film-art"]
     },
     {
       "term": "Zoom lens",
-      "definition": "A lens that can be changed during a shot to enlarge the image, or to do the opposite.",
+      "definition": "A lens that can be changed during a shot. One way it enlarges the picture and flattens it, and the other way it does the opposite.",
       "sources": ["film-art"]
     }
   ],

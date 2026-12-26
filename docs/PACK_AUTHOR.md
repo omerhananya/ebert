@@ -73,7 +73,13 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 - **Facts, sound:** words from the list in `src/pack.ts` (`buzz`, `clash`, `build`, `quiet`) that at least two people use about the music or its absence. Leave it empty if they do not.
 - **Reading:** 3 to 5 items, with honest times and spoiler levels and one neutral line each. Prefer free ones; mark paywalled ones.
 - **Drew on:** only films the makers themselves say they worked from. A critic's comparison is not an influence.
-- **Terms:** only craft terms that a pillar's paragraphs, a theme, a reaction or a cue uses, spelled the same way, with definitions paraphrased from a published film-study text and cited.
+- **Terms:** only craft terms that a pillar's paragraphs, a theme, a reaction or a cue uses, spelled the same way, with a definition. If `terms` in `content/guide.json` has the term, copy its `text` word for word, and cite the book with exactly this source, which needs no saved text and no evidence:
+
+  ```json
+  { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
+  ```
+
+  For any other term, paraphrase the definition from a published film-study text you can open, and cite that under another id.
 
 Always drop awards, careers, box office, praise or dismissal with no reason given, retellings of the plot, and comparisons with other films that the makers did not make themselves. The limits are ceilings, not targets.
 

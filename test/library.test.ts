@@ -302,3 +302,14 @@ test('a kept line comes back on films that share a person in the same work, or e
   assert.deepEqual(lib.returning(library, c, meta, new Map()), []);
   assert.deepEqual(lib.returning(library, a, meta, packs), []);
 });
+
+test('a film id gives back the name it was made from', () => {
+  for (const [title, year] of [['The Exorcist', 1973], ['Blade Runner 2049', 2017], ['1917', 2019], ['Amélie', null]] as const) {
+    const films: Film[] = [];
+    assert.equal(lib.nameIn(lib.addFilm(films, { title, year }).id), lib.plain(title));
+    films[0].tmdbId = 1;
+    assert.equal(lib.nameIn(lib.addFilm(films, { title, year, tmdbId: 2 }).id), lib.plain(title), 'a second one with the same name');
+  }
+  assert.equal(lib.nameIn(lib.addFilm([], { title: '!!', year: 1999 }).id), '');
+  assert.equal(lib.nameIn(''), '');
+});
