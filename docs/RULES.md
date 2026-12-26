@@ -1,6 +1,6 @@
 # Rules
 
-Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/feed.test.ts`, `test/guide.test.ts`, `test/ask.test.ts` and `test/tmdb.test.ts`.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/store.test.ts`, `test/guide.test.ts`, `test/ask.test.ts` and `test/tmdb.test.ts`.
 
 ## Films
 

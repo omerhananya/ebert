@@ -25,14 +25,14 @@ jobs:
       title: ${{ steps.request.outputs.title }}
       year: ${{ steps.request.outputs.year }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - id: request
         name: Read the request
         env:
@@ -41,7 +41,7 @@ jobs:
       - if: ${{ !steps.request.outputs.problem }}
         run: sudo apt-get install -y -qq poppler-utils
       - if: ${{ !steps.request.outputs.problem }}
-        run: npm ci --prefix research
+        run: npm ci --ignore-scripts --prefix research
       - id: research
         if: ${{ !steps.request.outputs.problem }}
         name: Research the film
@@ -69,15 +69,51 @@ jobs:
           cp "packs/$SLUG.json" out/pack.json
           cp .pack/pr.md out/pr.md
       - if: ${{ !steps.request.outputs.problem }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pack
           path: out
           retention-days: 7
-  publish:
+  # Installs packages and runs the pack through every check, so it can change nothing either.
+  check:
     needs: research
     if: ${{ !needs.research.outputs.problem }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      stopped: ${{ steps.stopped.outputs.yes }}
+    env:
+      SLUG: ${{ needs.research.outputs.slug }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pack
+          path: out
+      - id: stopped
+        run: if [ -f out/stopped.md ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+      - if: ${{ !steps.stopped.outputs.yes }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # A pull request opened by a workflow does not start the Check workflow, so the same checks run here.
+      - if: ${{ !steps.stopped.outputs.yes }}
+        run: |
+          cp out/pack.json "packs/$SLUG.json"
+          npm ci --ignore-scripts
+          npm run validate
+          npm test
+          npm run build
+  # The only job that can write to the repository. It runs nothing but git and gh.
+  publish:
+    needs: [research, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
       issues: write
@@ -89,35 +125,20 @@ jobs:
       TITLE: ${{ needs.research.outputs.title }}
       YEAR: ${{ needs.research.outputs.year }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: pack
           path: out
-      - id: stopped
+      - if: ${{ needs.check.outputs.stopped }}
         name: Say so if there were too few sources
         run: |
-          if [ -f out/stopped.md ]; then
-            gh issue comment "$ISSUE" --body-file out/stopped.md
-            gh issue edit "$ISSUE" --remove-label approved
-            echo "yes=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: ${{ !steps.stopped.outputs.yes }}
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      # A pull request opened by a workflow does not start the Check workflow, so the same checks run here.
-      - if: ${{ !steps.stopped.outputs.yes }}
-        run: |
-          cp out/pack.json "packs/$SLUG.json"
-          npm ci
-          npm run validate
-          npm test
-          npm run build
-      - if: ${{ !steps.stopped.outputs.yes }}
+          gh issue comment "$ISSUE" --body-file out/stopped.md
+          gh issue edit "$ISSUE" --remove-label approved
+      - if: ${{ !needs.check.outputs.stopped }}
         name: Open the pull request
         run: |
+          cp out/pack.json "packs/$SLUG.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # New for every attempt, so a branch left by an earlier pack cannot block this one.
@@ -129,8 +150,8 @@ jobs:
           printf '\n\nCloses #%s\n\nResearched by Claude in GitHub Actions. The validator, tests and build passed in that run.\n' "$ISSUE" >> out/pr.md
           gh pr create --base main --head "$branch" --title "Film pack: $TITLE ($YEAR)" --body-file out/pr.md
   failed:
-    needs: [research, publish]
-    if: ${{ always() && (needs.research.outputs.problem || needs.research.result == 'failure' || needs.publish.result == 'failure' || needs.research.result == 'cancelled') }}
+    needs: [research, check, publish]
+    if: ${{ always() && (needs.research.outputs.problem || needs.research.result == 'failure' || needs.check.result == 'failure' || needs.publish.result == 'failure' || needs.research.result == 'cancelled') }}
     runs-on: ubuntu-latest
     permissions:
       issues: write

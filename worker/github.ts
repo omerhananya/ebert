@@ -1,8 +1,9 @@
 // Opens pack requests as the GitHub App, which can only touch this repository's issues.
+import { plain } from '../src/library.ts';
 import { readRequest, REPO, sameFilm, writeRequest } from '../src/request.ts';
 
 const APP_ID = '6382042';
-const MOST_WAITING = 50;
+const MOST_WAITING = 50, MOST_A_DAY = 10; // for everyone together
 
 const base64url = (data: ArrayBuffer | string) =>
   btoa(typeof data === 'string' ? data : String.fromCharCode(...new Uint8Array(data))).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
@@ -19,10 +20,17 @@ async function appToken(pem: string): Promise<string> {
 
 export class BadRequest extends Error {}
 
-export async function requestPack(input: any, pem: string, get: typeof fetch): Promise<{ url: string; already: boolean }> {
-  const film = `${input?.title} (${input?.year})`;
-  const member = typeof input?.member === 'string' && /^[a-z0-9_]{2,15}$/.test(input.member) ? input.member : null;
-  const body = writeRequest(film, String(input?.link), Number(input?.tmdbId) || null, member);
+/** The film's own page when the link names the film, and otherwise the one Letterboxd keeps for its number. */
+function linkTo(film: { title: string; tmdbId: number }, link: unknown): string {
+  const slug = /^https:\/\/letterboxd\.com\/film\/([a-z0-9-]{1,120})\/?$/.exec(String(link))?.[1], name = plain(film.title).replaceAll(' ', '-');
+  return slug && (slug === name || (slug.startsWith(`${name}-`) && /^[\d-]+$/.test(slug.slice(name.length)))) ? `https://letterboxd.com/film/${slug}/` : `https://letterboxd.com/tmdb/${film.tmdbId}/`;
+}
+
+/** `input` is a film TMDB knows, with what the app sent beside it. */
+export async function requestPack(input: { title: string; year: number; tmdbId: number; link?: unknown; member?: unknown }, pem: string, get: typeof fetch): Promise<{ url: string; already: boolean }> {
+  const film = `${input.title} (${input.year})`;
+  const member = typeof input.member === 'string' && /^[a-z0-9_]{2,15}$/.test(input.member) ? input.member : null;
+  const body = writeRequest(film, linkTo(input, input.link), input.tmdbId, member);
   let wanted;
   try { wanted = readRequest(body); } catch (error) { throw new BadRequest((error as Error).message); }
 
@@ -39,10 +47,11 @@ export async function requestPack(input: any, pem: string, get: typeof fetch): P
   const { id } = await call(`/repos/${REPO}/installation`, app);
   const { token } = await call(`/app/installations/${id}/access_tokens`, app, { repositories: [REPO.split('/')[1]], permissions: { issues: 'write' } });
 
-  const waiting: { html_url: string; body: string | null }[] = await call(`/repos/${REPO}/issues?state=open&labels=pack-request&per_page=100`, token);
+  const waiting: { html_url: string; body: string | null; created_at: string }[] = await call(`/repos/${REPO}/issues?state=open&labels=pack-request&per_page=100`, token);
   const same = waiting.find((issue) => { try { return sameFilm(readRequest(issue.body ?? ''), wanted); } catch { return false; } });
   if (same) return { url: same.html_url, already: true };
   if (waiting.length >= MOST_WAITING) throw new BadRequest('Many requests are already waiting. Try again another day.');
+  if (waiting.filter((issue) => Date.now() - Date.parse(issue.created_at) < 24 * 3600 * 1000).length >= MOST_A_DAY) throw new BadRequest('Many requests came in today. Try again tomorrow.');
   const issue = await call(`/repos/${REPO}/issues`, token, { title: `Pack request: ${film}`, body, labels: ['pack-request'] });
   return { url: issue.html_url, already: false };
 }

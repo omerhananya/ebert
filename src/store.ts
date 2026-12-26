@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { load, remove, save, saveLibrary } from './db.ts';
-import { API } from './feed.ts';
+import { API } from './api.ts';
 import { choose, emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';

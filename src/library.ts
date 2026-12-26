@@ -1,5 +1,4 @@
 // Omer's film library: pure functions over plain data. Each rule is described in docs/RULES.md.
-import type { FeedEntry } from './feed.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
@@ -121,23 +120,6 @@ export function addFilm(films: Film[], ref: FilmRef): Film {
 }
 
 const copy = (library: Library): Library => structuredClone(library);
-
-export function mergeFeed(before: Library, entries: FeedEntry[]): Library {
-  const library = copy(before);
-  for (const e of entries) {
-    const film = addFilm(library.films, e);
-    const fresh: Viewing = {
-      filmId: film.id, date: e.watchedDate, rating: e.rating, liked: e.liked, rewatch: e.rewatch, review: e.review,
-      feedId: e.id, entryLink: e.link, exportLink: null,
-    };
-    const known =
-      library.viewings.find((v) => v.feedId === e.id) ??
-      library.viewings.find((v) => !v.feedId && v.filmId === film.id && v.date === e.watchedDate);
-    if (known) Object.assign(known, fresh, { exportLink: known.exportLink });
-    else library.viewings.push(fresh);
-  }
-  return library;
-}
 
 export interface ExportRow extends FilmRef {
   link: string;

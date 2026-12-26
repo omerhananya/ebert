@@ -1,11 +1,8 @@
 import assert from 'node:assert/strict';
 import { createVerify, generateKeyPairSync } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readRequest, writeRequest } from '../src/request.ts';
 import { answer } from '../worker/index.ts';
-
-const xml = readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8');
 
 const KEY = '0123456789abcdef0123456789abcdef';
 const limit = (success: boolean) => ({ limit: async () => ({ success }) });
@@ -16,45 +13,24 @@ function setup(reply: (url: string) => Response, allowed = true) {
   const cache = { match: async (key: any) => kept.get(key)?.clone(), put: async (key: any, value: Response) => { kept.set(key, value); } };
   const get = async (url: any) => { asked.push(String(url)); return reply(String(url)); };
   const call = (path: string, method = 'GET') =>
-    answer(new Request(`https://api.test${path}`, { method }), { LIMIT: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY: '', TMDB_KEY: KEY }, { waitUntil() {} }, cache, get as typeof fetch);
+    answer(new Request(`https://api.test${path}`, { method }), { REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY: '', TMDB_KEY: KEY }, { waitUntil() {} }, cache, get as typeof fetch);
   return { call, asked };
 }
 
-test('worker: returns a diary, and asks Letterboxd once', async () => {
-  const { call, asked } = setup(() => new Response(xml));
-  const first = await call('/feed/oh16');
-  assert.equal(first.status, 200);
-  assert.equal(first.headers.get('access-control-allow-origin'), 'https://omerhananya.github.io');
-  assert.equal((await first.json()).entries.length, 10);
-  assert.equal((await (await call('/feed/oh16')).json()).entries.length, 10);
-  assert.deepEqual(asked, ['https://letterboxd.com/oh16/rss/']);
-});
-
-test('worker: only ever asks for a member feed', async () => {
-  const { call, asked } = setup(() => new Response(xml));
-  for (const path of ['/', '/feed/', '/feed/a', '/feed/../film/x', '/feed/a%2Fb', '/feed/name-with-dash', '/feed/abcdefghijklmnop'])
-    assert.equal((await call(path)).status, 404, path);
-  assert.equal((await call('/feed/oh16', 'POST')).status, 405);
+test('worker: answers nothing it was not made for', async () => {
+  const { call, asked } = setup(() => new Response('x'));
+  for (const path of ['/', '/feed/oh16', '/films/', '/people', '/posters/w999/abcdefghij12.jpg', '/posters/w342/../../x.jpg']) assert.equal((await call(path)).status, 404, path);
   assert.deepEqual(asked, []);
-});
-
-test('worker: says what went wrong, and does not keep it', async () => {
-  assert.equal((await setup(() => new Response('', { status: 404 })).call('/feed/nobody')).status, 404);
-  assert.equal((await setup(() => new Response('', { status: 403 })).call('/feed/oh16')).status, 502);
-  const { call, asked } = setup(() => new Response('<html>Just a moment</html>'));
-  assert.equal((await call('/feed/oh16')).status, 502);
-  await call('/feed/oh16');
-  assert.equal(asked.length, 2);
-  assert.equal((await setup(() => new Response(xml), false).call('/feed/oh16')).status, 429);
 });
 
 const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const GITHUB_APP_KEY = privateKey.export({ type: 'pkcs8', format: 'pem' }) as string;
 const heat = { title: 'Heat', year: 1995, link: 'https://letterboxd.com/tmdb/949/', tmdbId: 949, member: 'oh16' };
 
-function github(waiting: { html_url: string; body: string }[]) {
+function github(waiting: { html_url: string; body: string; created_at?: string }[]) {
   const opened: any[] = [];
   const get = async (url: any, init: any) => {
+    if (String(url).startsWith('https://api.themoviedb.org')) return String(url).includes('/movie/949') ? Response.json({ id: 949, title: 'Heat', release_date: '1995-12-15' }) : String(url).includes('/search/') ? Response.json({ results: [] }) : new Response('', { status: 404 });
     const path = String(url).replace('https://api.github.com', '');
     const token = init.headers.authorization.slice(7);
     if (path.endsWith('/installation') || path.endsWith('/access_tokens')) {
@@ -72,7 +48,7 @@ function github(waiting: { html_url: string; body: string }[]) {
   };
   const send = (body: unknown, { origin = 'https://omerhananya.github.io', method = 'POST', allowed = true } = {}) =>
     answer(new Request('https://api.test/requests', { method, headers: { origin }, ...(method === 'POST' && { body: JSON.stringify(body) }) }),
-      { LIMIT: limit(true), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY, TMDB_KEY: KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
+      { REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY, TMDB_KEY: KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
   return { send, opened };
 }
 
@@ -91,13 +67,27 @@ test('requests: a film already asked for is not asked for twice', async () => {
   assert.equal(opened.length, 0);
 });
 
+test('requests: a stranger cannot choose the words', async () => {
+  const { send, opened } = github([]);
+  await send({ ...heat, title: 'Buy now at my shop', year: 1995, link: 'https://letterboxd.com/film/you-are-all-fools/' });
+  assert.equal(opened[0].title, 'Pack request: Heat (1995)');
+  assert.doesNotMatch(opened[0].body, /shop|fools/);
+  await send({ ...heat, link: 'https://letterboxd.com/film/heat-1995/' });
+  assert.match(opened[1].body, /film\/heat-1995\//);
+  // A day's worth for everyone together.
+  const busy = github(Array.from({ length: 10 }, () => ({ html_url: '', body: '', created_at: new Date().toISOString() })));
+  assert.equal((await busy.send(heat)).status, 400);
+  assert.equal(busy.opened.length, 0);
+});
+
 test('requests: refuses other sites, floods, bad text and a full queue', async () => {
   const { send, opened } = github([]);
   assert.equal((await send(heat, { origin: 'https://evil.example' })).status, 403);
   assert.equal((await send(heat, { allowed: false })).status, 429);
   assert.equal((await send(heat, { method: 'OPTIONS' })).status, 204);
   assert.equal((await send(null)).status, 400);
-  assert.equal((await send({ ...heat, title: 'Hi @someone' })).status, 400);
+  assert.equal((await send({ ...heat, title: 'Hi @someone', tmdbId: null })).status, 400);
+  assert.equal((await send({ ...heat, tmdbId: 5 })).status, 400);
   assert.equal((await send({ ...heat, title: 'x'.repeat(3000) })).status, 400);
   await send({ ...heat, member: '@someone' });
   assert.ok(!opened[0].body.includes('someone'));
