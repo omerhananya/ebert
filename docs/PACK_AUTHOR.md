@@ -60,7 +60,7 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 
 - 2 or 3 themes. Each is raised by at least two people and appears in at least three pillars. People interviewed together count as one voice, and so does one person in two places.
 - If more than three qualify, keep those raised by the most people, then those in the most pillars.
-- `name`: one general word or two, such as Family or Faith. Never the plot or the setting, such as The oil business, and never a conclusion, such as The failure of the American dream.
+- `name`: one general word, such as Family or Faith, in its plainest form: not The family or Families. Choose the word that says best what the sources say of this film, and never one because another pack has it: truth and honesty are two themes. Never the plot or the setting, such as The oil business, and never a conclusion, such as The failure of the American dream.
 - `links`: one line per pillar where people raise it, 25 words at most. Leave out a pillar nobody connects to it.
 - `words`: words or short phrases that show a source is talking about the theme. Every source cited under it must contain at least one. Use specific words, never ones like film or scene.
 

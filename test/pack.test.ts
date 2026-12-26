@@ -40,6 +40,7 @@ broken('too few cues', (p) => { p.during.length = 3; }, /during/);
 
 broken('a missing pillar', (p) => { delete p.pillars.acting; }, /acting/);
 broken('a title too long for the banner', (p) => { p.pillars.story.title = 'x'.repeat(41); }, /story\/title/);
+broken('a theme of two words', (p) => { p.themes[0].name = 'The truth'; }, /themes\/0\/name/);
 broken('a theme only one person raises', (p) => { for (const l of p.themes[0].links) l.sources = ['camera']; }, /only one person raises it/);
 broken('a theme in two pillars only', (p) => { p.themes[0].links.pop(); }, /themes\/0\/links/);
 broken('a theme linked twice to one pillar', (p) => { p.themes[0].links[1].pillar = 'story'; }, /story is linked twice/);

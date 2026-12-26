@@ -54,7 +54,7 @@ test('sources: every claim must rest on a passage in the text it cites', () => {
   guides.terms[0].definition = 'Something else.';
   assert.match(checkSources(guides, evidence, opened).join(), /is in the Guide/);
   const silent = checkSources(pack, evidence, () => 'word '.repeat(100));
-  for (const expected of [/"a short fixture quote" is not in the text/, /theme "Fixture theme 1": none of its words/]) assert.match(silent.join('\n'), expected);
+  for (const expected of [/"a short fixture quote" is not in the text/, /theme "Fixture": none of its words/]) assert.match(silent.join('\n'), expected);
   const vague = { ...evidence, 'facts, quiet': { admirer: 'a short fixture quote', dissenter: 'fixture a short fixture quote, near-silent' } };
   assert.deepEqual(checkSources(pack, vague, () => text), ['sound "quiet": none of its words are in the passage from "admirer"']);
   assert.equal(checkSources(pack, evidence, () => null).filter((p) => p.startsWith('sources:')).length, pack.sources.length);

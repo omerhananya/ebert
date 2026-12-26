@@ -34,7 +34,7 @@ const pack = {
     pillars: object(Object.fromEntries(PILLARS.map((p) => [p, page]))),
     // Words are what a source has to contain to count as talking about the theme.
     themes: list(object({
-      name: { type: 'string', pattern: '^\\S.{0,18}\\S$' },
+      name: { type: 'string', pattern: '^[A-Z][A-Za-z-]{1,19}$' }, // one word
       words: { ...list(text, 1, 8), uniqueItems: true },
       links: list(object({ pillar, text, spoiler: anySpoiler, sources: cited }), 3, 5),
     }), 2, 3),

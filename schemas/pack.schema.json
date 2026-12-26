@@ -736,7 +736,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "pattern": "^\\S.{0,18}\\S$"
+            "pattern": "^[A-Z][A-Za-z-]{1,19}$"
           },
           "words": {
             "type": "array",
