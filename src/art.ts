@@ -19,6 +19,12 @@ export function contrast(a: string, b: string): number {
   const [low, high] = [light(rgb(a)), light(rgb(b))].sort((x, y) => x - y);
   return (high + 0.05) / (low + 0.05);
 }
+/** The same colour, with as much white in it as small words need to be read on the ground. */
+export function legible(colour: string): string {
+  let part = 1;
+  while (contrast(mix(colour, '#ffffff', part), GROUND) < 4.5 && part > 0) part -= 0.05;
+  return part === 1 ? colour : mix(colour, '#ffffff', Math.max(0, part));
+}
 /** `part` of one colour over another. */
 export const mix = (over: string, under: string, part: number) => hex(rgb(over).map((v, i) => v * part + rgb(under)[i] * (1 - part)));
 

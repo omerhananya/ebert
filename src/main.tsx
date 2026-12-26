@@ -14,6 +14,7 @@ import { Rail, trail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
 import { changeOver, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
+import { isWatched } from './library.ts';
 import { Tonight } from './tonight.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
@@ -71,7 +72,7 @@ function App() {
   const pack = film && packs.get(film.id);
   // Words that are no longer here are looked for in the film's notes, and a page the film does not have is the film's own.
   const gone = !!film && !!asked && (asked.startsWith('edit-') ? !library.notes.some((n) => n.id === asked.slice(5)) : asked.startsWith('line-') && !pack?.reading[Number(asked.slice(5))]);
-  const mode = gone ? 'notes' : asked && pack && !/^(watch|finished|stayed)$|^(person|pair)-/.test(asked) && !WRITES.test(asked) && !trail(pack, true, true, true).flat().some((stop) => stop.page === asked) ? undefined : asked;
+  const mode = gone ? 'notes' : asked && pack && !/^(watch|finished|stayed)$|^(person|pair)-/.test(asked) && !WRITES.test(asked) && !trail(pack, isWatched(library, film), true, true).flat().some((stop) => stop.page === asked) ? undefined : asked;
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
@@ -80,7 +81,12 @@ function App() {
     last.current = path;
     scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
-    if (moved) document.querySelector('main')?.focus({ preventScroll: true });
+    // Every page says which one it is, in the browser's list and to a screen reader.
+    const main = document.querySelector('main'), head = main?.querySelector('h1'), name = TABS.find(([to]) => to === path)?.[1] ?? head?.getAttribute('aria-label') ?? head?.textContent;
+    const called = [name, film && mode && film.title !== name && film.title].filter(Boolean).join(', ');
+    document.title = called && called !== 'Ebert' ? `${called} | Ebert` : 'Ebert';
+    if (called) main?.setAttribute('aria-label', called);
+    if (moved) main?.focus({ preventScroll: true });
   }, [path, ready]);
 
   if (!ready) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;

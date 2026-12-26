@@ -8,6 +8,7 @@ import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { Unfolding } from './pages.tsx';
+import { COOL, PALE, WARM } from './scene.ts';
 import { send } from './send.ts';
 import { draft, edit, useStore, wantLook } from './store.ts';
 import { AGAIN, go } from './way.ts';
@@ -238,13 +239,10 @@ export function Notebook() {
   if (!all.length) return <Waiting />;
   return now.query === null ? <Book all={all} now={now} turn={turn} /> : <Find all={all} query={now.query} turn={turn} />;
 }
-/** Before anything is written: ruled lines, in the colours of the film seen last. They are grey until one has been seen. */
-function Waiting() {
-  const { library, looks } = useStore(), last = sortWatched(library, WATCHED_SORTS[0])[0]?.film;
-  const scene = sceneOf(null, (last && looks[last.id]) ?? UNKNOWN, []);
-  useEffect(() => { if (last) void wantLook(last); }, [last?.id]);
-  return <Unfolding name="Notebook" idea="What you write about a film is kept here." draw={(g, _w, _h, t) => drawNotes(g, scene, [], t)} near={(g, _w, _h, t) => drawNotes(g, scene, [], t, true)}>{null}</Unfolding>;
-}
+/** What the Notebook's own picture is written in: lines of words that say nothing, in the Guide's colours. The tour has the same. */
+export const BLOBS = [[2, 5, 4, 7], [3, 6, 2, 8, 4], [5, 3, 9, 2, 6], [4, 7, 3, 5], [6, 2, 4, 10, 3], [3, 8, 5, 2]], BLOB_SCENE = sceneOf(null, { ...UNKNOWN, colours: [WARM, PALE, COOL] }, []);
+/** Before anything is written. */
+const Waiting = () => <Unfolding name="Notebook" idea="What you write about a film is kept here." draw={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t)} near={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t, true)}>{null}</Unfolding>;
 interface Open { all: Words[]; turn: (to: Partial<typeof left>) => void }
 
 function Find({ all, query, turn }: Open & { query: string }) {

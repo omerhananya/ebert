@@ -1,7 +1,7 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawDebate, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { contrast, drawDebate, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
 import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
@@ -341,13 +341,17 @@ export function Stories({ film, pack, watched }: PageProps) {
   };
   useLayoutEffect(() => { show(0); return () => cancelAnimationFrame(turn.current.frame); }, [at]);
 
-  // A story too long for its card is set smaller, a little at a time, until it fits.
+  // A story too long for its card is set smaller, a little at a time, until it fits. Who said it gets smaller with it, down to the size it usually has.
   useLayoutEffect(() => {
     const fit = () => cards.current.forEach((card) => {
-      const words = card?.firstElementChild as HTMLElement | null;
-      if (!card || !words) return;
-      words.style.fontSize = '';
-      for (let size = parseFloat(getComputedStyle(words).fontSize); card.scrollHeight > card.clientHeight && size > 14; size--) words.style.fontSize = `${size}px`;
+      const words = card?.firstElementChild as HTMLElement | null, said = card?.lastElementChild as HTMLElement | null;
+      if (!card || !words || !said) return;
+      words.style.fontSize = said.style.fontSize = '';
+      const [size, small] = [words, said].map((el) => parseFloat(getComputedStyle(el).fontSize));
+      for (let k = 0.97; card.scrollHeight > card.clientHeight && size * k > 14; k -= 0.03) {
+        words.style.fontSize = `${size * k}px`;
+        said.style.fontSize = `${Math.max(Math.min(small, 13), small * k)}px`;
+      }
     });
     fit();
     void document.fonts.ready.then(fit);
@@ -409,6 +413,8 @@ export function Stories({ film, pack, watched }: PageProps) {
           </article>
         ))}
       </div>
+      {/* A screen reader keeps swipes for itself, so for it there are two buttons. */}
+      {many && <div class="unseen" role="group" aria-label="Turn the cards"><button tabIndex={-1} onClick={() => { if (!turn.current.now) settle(-1); }}>Earlier anecdote</button><button tabIndex={-1} onClick={() => { if (!turn.current.now) settle(1); }}>Next anecdote</button></div>}
       <p class="unseen" aria-live="polite">{at || turn.current.moved ? stories[at].text : ''}</p>
     </Plain>
   );
@@ -441,7 +447,7 @@ export function Reading({ film, pack, scene }: PageProps) {
             return (
               <article class="read" key={r.url}>
                 <Outside class="read-of" href={r.url}>
-                  <span class="caption kind"><span style={{ color: r.colour }}>{r.kind[0].toUpperCase() + r.kind.slice(1)}</span> <span class="soft">{[`${r.minutes} min`, r.spoiler !== 'none' && `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}</span>{mark && <span class="mark">{MARKS[mark]}</span>}</span>
+                  <span class="caption kind"><span style={{ color: legible(r.colour) }}>{r.kind[0].toUpperCase() + r.kind.slice(1)}</span> <span class="soft">{[`${r.minutes} min`, r.spoiler !== 'none' && `${r.spoiler} spoilers`, r.paywalled && 'paywalled'].filter(Boolean).join(', ')}</span>{mark && <span class="mark">{MARKS[mark]}</span>}</span>
                   <span class="piece">{r.title}</span>
                   <span class="reading">{r.covers}</span>
                   <span class="caption soft">{r.author}, {r.outlet}, {r.year}</span>

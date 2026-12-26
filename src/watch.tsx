@@ -33,6 +33,7 @@ export function Watch({ film, pack }: { film: Film; pack: Pack }) {
   const about = () => cues[Math.round(row.current!.scrollLeft / row.current!.clientWidth)]?.pillar;
   return (
     <main class="watch-mode watch" tabIndex={-1}>
+      <h1 class="unseen">{film.title}</h1>
       <a class="close label" href={filmPath(film, 'finished')}>Close</a>
       <div class="cues" ref={row} tabIndex={0} aria-label="Things to notice. Swipe to move between them.">
         {cues.map((cue, i) => (
