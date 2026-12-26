@@ -1,7 +1,7 @@
 // Asks TMDB with the owner's key, which never leaves the Worker.
 import { plain, type FilmRef } from '../src/library.ts';
 import { DEPARTMENTS, JOBS, type Credit, type Person, type Work } from '../src/people.ts';
-import type { Found, Meta, Someone } from '../src/tmdb.ts';
+import type { Found, Meta, Part, Someone } from '../src/tmdb.ts';
 
 type Result = { id: number; title: string; original_title?: string; release_date?: string; poster_path?: string | null; vote_count?: number };
 
@@ -77,6 +77,12 @@ export function released(movie: { release_date?: string; release_dates?: { resul
   return day && /^\d{4}-\d\d-\d\d$/.test(day) ? day : null;
 }
 
+/** The films of a series as TMDB keeps them. Null for one film alone. */
+async function series(id: unknown, key: string, get: typeof fetch): Promise<Part[] | null> {
+  const parts: Result[] = (Number.isInteger(id) && (await ask(`collection/${id}`, key, get))?.parts) || [];
+  return parts.length > 1 ? toFound(parts).map((film, i) => ({ ...film, released: parts[i].release_date ?? '' })) : null;
+}
+
 export async function details(film: FilmRef, key: string, get: typeof fetch): Promise<Meta | null> {
   const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
   const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images,videos,release_dates', include_image_language: 'null' });
@@ -89,6 +95,7 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
     others: (movie.images?.posters ?? []).map((p: any) => p.file_path).filter((path: string) => path !== movie.poster_path).slice(0, 20),
     runtime: movie.runtime || null,
     released: released(movie),
+    series: await series(movie.belongs_to_collection?.id, key, get),
     genres: (movie.genres ?? []).map((g: any) => g.name),
     crew: crew.map((c: any) => ({ name: c.name, job: c.job })),
     cast: cast.map((c: any) => c.name),

@@ -111,6 +111,7 @@ The films before and after a film. Chosen on 25 December 2026 from board 54.
 - **One line for each film,** in its poster's colour, oldest from the left. They come in from all over, pass the name together and leave as one. This film's line is the only one in front of the name, about twice as wide as the others and in full colour. The others are darker and stand back. It crosses the foot of the L, where there is room, so every letter stays whole.
 - **The list is the one a person's page has:** a poster, a name, and a short ribbon to a bead that is full once the film has been seen. The board had one long ribbon down the page. That was turned down later for every page, so it is not here.
 - **This film stands out in the list too:** a band in its own deep colour from side to side, like the themes on a film's page, with a larger poster and name.
+- **A series has its own section,** "The series", after what the film drew on and before the director's films. It is the same list, with this film's band in it. A film alone has none (asked for on 26 December 2026).
 - **The names lead on.** The director and the crew in the headings open their own pages.
 - **Lines come in once.** Until it is known how many films there are, none are drawn, so that no line has to jump aside.
 

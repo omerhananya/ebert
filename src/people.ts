@@ -1,6 +1,6 @@
 // The people who made a film, and their other films. Pure functions over plain data. The rules are in docs/RULES.md.
 import type { Pillar } from './pack.ts';
-import type { Found, Meta } from './tmdb.ts';
+import type { Found, Meta, Part } from './tmdb.ts';
 
 /** What someone does on a film. Each has a picture: the one of its pillar, or its own for the two that belong to none. */
 export type Work = Pillar | 'editing' | 'directing';
@@ -135,14 +135,14 @@ export function relatives(meta: Meta | undefined): { work: Work; who: { name: st
  * The films around a film. First all of the director's, this one among them, then those on this phone that someone else in the crew made too.
  * A film that has been named is not named again. People who have not been looked up yet are passed over.
  */
-export function lineageOf(meta: Meta | undefined, people: Record<number, Person>, today: string, mine: (film: Credit) => boolean, here: (film: Credit) => boolean): Kin[] {
-  const kin: Kin[] = [], named = new Set<number>();
+export function lineageOf(meta: Meta | undefined, people: Record<number, Person>, today: string, mine: (film: Credit) => boolean, here: (film: Credit) => boolean, before: number[] = []): Kin[] {
+  const kin: Kin[] = [], named = new Set(before);
   for (const { work, who } of relatives(meta)) {
     // Two who direct together have their films in one list. Two of the crew have one each.
     for (const group of work === 'directing' ? [who] : who.map((p) => [p])) {
       const found = new Map<number, { credit: Credit; by: string[] }>(), known = group.filter((p) => people[p.id]);
       for (const p of known) for (const credit of filmsOf(people[p.id], work, today, mine)) {
-        if (work !== 'directing' && (!mine(credit) || here(credit) || named.has(credit.tmdbId))) continue;
+        if (work === 'directing' ? !here(credit) && named.has(credit.tmdbId) : !mine(credit) || here(credit) || named.has(credit.tmdbId)) continue;
         const film = found.get(credit.tmdbId) ?? { credit, by: [] };
         film.by.push(p.name);
         found.set(credit.tmdbId, film);
@@ -154,6 +154,13 @@ export function lineageOf(meta: Meta | undefined, people: Record<number, Person>
     }
   }
   return kin;
+}
+
+/** The other films of its series that are out, and this one among them, oldest first. Of a long series, the `most` in a row around this film. */
+export function seriesOf(meta: Meta | undefined, today: string, here: (film: Part) => boolean, most = 12): Part[] {
+  const films = (meta?.series ?? []).filter((f) => here(f) || (f.released && f.released <= today)).sort((a, b) => (a.released || '9999').localeCompare(b.released || '9999'));
+  const own = films.findIndex(here);
+  return own < 0 || films.length < 2 ? [] : around(films, own, most);
 }
 
 /** Breaks a name into the two lines that leave the longer one shortest. A single word stays on one. */

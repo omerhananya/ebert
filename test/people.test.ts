@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { allOf, around, calledOn, filmsOf, lineageOf, linked, makers, personPage, readPersonPage, rolesOf, twoLines, type Credit, type Person, mainWork, writesToo } from '../src/people.ts';
+import { allOf, around, calledOn, filmsOf, lineageOf, seriesOf, linked, makers, personPage, readPersonPage, rolesOf, twoLines, type Credit, type Person, mainWork, writesToo } from '../src/people.ts';
 
 const credit = (title: string, released: string, votes: number, works: Credit['works'] = ['camera']): Credit => ({ title, year: Number(released.slice(0, 4)) || null, tmdbId: votes, poster: null, works, released, votes });
 const person = (films: Credit[]): Person => ({ id: 2950, name: 'Robert Elswit', photo: null, films });
@@ -73,6 +73,18 @@ test('lineage: all of the director’s films, then only those on the phone by th
   assert.deepEqual(read(lineageOf(meta, people, '2026-12-25', mine, here)), [['directing', 'Ann', [5, 7, 9]], ['camera', 'Bo', [20]]]);
   assert.deepEqual(read(lineageOf(meta, {}, '2026-12-25', mine, here)), []);
   assert.deepEqual(lineageOf(undefined, people, '2026-12-25', mine, here), []);
+});
+
+test('lineage: the series in its own place, and none of it again under the director', () => {
+  const part = (tmdbId: number, released: string) => ({ title: `Film ${tmdbId}`, year: null, tmdbId, poster: null, released }), here = (f: { tmdbId: number }) => f.tmdbId === 7;
+  const meta = { ...crew({ Ann: [1, 'Director'] }), series: [part(9, '2010-05-01'), part(7, '2007-05-01'), part(11, '2028-05-01'), part(12, '')] }, ids = (films: { tmdbId: number }[]) => films.map((f) => f.tmdbId);
+  assert.deepEqual(ids(seriesOf(meta, '2026-12-25', here)), [7, 9]); // only what is out
+  assert.deepEqual(seriesOf({ ...meta, series: meta.series.slice(1) }, '2026-12-25', here), []); // nothing beside it yet
+  assert.deepEqual(seriesOf({ ...meta, series: null }, '2026-12-25', here), []);
+  const people = { 1: by(1, 'Ann', [one(5, 2001, 'directing'), one(7, 2007, 'directing'), one(9, 2010, 'directing')]) };
+  assert.deepEqual(read(lineageOf(meta, people, '2026-12-25', () => false, here, [7, 9])), [['directing', 'Ann', [5, 7]]]);
+  const long = Array.from({ length: 25 }, (_, i) => part(i + 1, `${1970 + i}-01-01`));
+  assert.deepEqual(ids(seriesOf({ ...meta, series: long }, '2026-12-25', here)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 });
 
 test('lineage: a first film with nothing around it has none', () => {

@@ -5,7 +5,7 @@ import { ratingOf, type Film } from './library.ts';
 import { sourcesFor, type Pack } from './pack.ts';
 import { Unfolding } from './pages.tsx';
 import { By, filmPath, today, Top } from './parts.tsx';
-import { around, lineageOf, personPage, relatives, type Kin } from './people.ts';
+import { around, lineageOf, personPage, relatives, seriesOf, type Kin } from './people.ts';
 import { easing, Made, tone, useOnPhone, useRows, type Ref } from './person.tsx';
 import { moving } from './picture.tsx';
 import { namedAs, useStore, wantNamed, wantPerson } from './store.ts';
@@ -30,9 +30,11 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
     return () => { current = false; };
   }, [who, drewOn]);
 
-  const kin = useMemo(() => lineageOf(details, people, today(), (f) => !!onPhone(f), here), [details, people, onPhone]);
+  const series = useMemo(() => seriesOf(details, today(), here), [details, onPhone]);
+  // What stands in the series is not named again under the people who made it.
+  const kin = useMemo(() => lineageOf(details, people, today(), (f) => !!onPhone(f), here, series.map((f) => f.tmdbId!)), [details, people, onPhone, series]);
   // Everything on the page in one list, so that each poster is read once.
-  const refs: Ref[] = [...drewOn.map((d) => ({ title: d.title, year: d.year, tmdbId: d.tmdbId ?? named[namedAs(d)]?.tmdbId, poster: named[namedAs(d)]?.poster })), ...kin.flatMap((k) => k.films.map((f) => f.credit))];
+  const refs: Ref[] = [...drewOn.map((d) => ({ title: d.title, year: d.year, tmdbId: d.tmdbId ?? named[namedAs(d)]?.tmdbId, poster: named[namedAs(d)]?.poster })), ...series, ...kin.flatMap((k) => k.films.map((f) => f.credit))];
   const rows = useRows(refs.some(here) ? refs : [...refs, { title: film.title, year: film.year, tmdbId: film.tmdbId }], onPhone);
   const said = (known: Film | undefined) => { const rating = known ? ratingOf(library, known) : null; return rating !== null && `you gave it ${stars(rating)}`; };
 
@@ -68,6 +70,14 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
             </ol>
           </section>
         )}
+        {series.length > 0 && (
+          <section class="kin">
+            <h2 class="big">The series</h2>
+            <ol class="made">
+              {series.map((f) => { const row = rows[at++], own = row.known === film; return <Made key={f.tmdbId} {...row} here={own} note={own ? 'this film' : said(row.known) || undefined} />; })}
+            </ol>
+          </section>
+        )}
         {kin.map(({ work, who: makers, films }) => (
           <section class="kin" key={`${work}-${makers[0].id}`}>
             <h2 class="big">{makers.map((p, i) => <span key={p.id}>{i > 0 && ' and '}<a class="who" data-part={personPage(p.id, work)} href={filmPath(film, personPage(p.id, work))}>{p.name}</a></span>)}{ALSO[work]}</h2>
@@ -79,7 +89,7 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
             </ol>
           </section>
         ))}
-        {!kin.length && <p class="body soft" role="status">{reached === null ? 'Looking for the films' : reached ? 'No other films by its makers are known yet.' : 'The films will show here once you are online.'}</p>}
+        {!kin.length && !series.length && <p class="body soft" role="status">{reached === null ? 'Looking for the films' : reached ? 'No other films by its makers are known yet.' : 'The films will show here once you are online.'}</p>}
       </Unfolding>
       <Top back={film.title} film={film} />
     </>
