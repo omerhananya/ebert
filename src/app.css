@@ -376,19 +376,25 @@ canvas { display: block; width: 100%; height: 100%; }
 .book { display: grid; grid-template-columns: minmax(0, 1fr); }
 /* The poster comes up from under the two words at the top, so lettering of its own never runs through them. */
 .book .over { top: calc(var(--top) + 40px); }
-.evenings { padding: calc(var(--top) + 86px) 0 34px; }
-.evening { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; min-height: 164px; padding: 6px var(--space-4) 42px 98px; }
-.evening > canvas { position: absolute; left: 0; top: 0; width: 98px; height: 100%; pointer-events: none; }
-.evening > .small-poster { position: absolute; left: var(--space-4); top: 6px; border-radius: 4px; background: var(--ground); box-shadow: 0 0 0 7px var(--ground); }
-.evening h2 { font: 400 min(1.875rem, 8vw)/1.05 var(--font-voice); letter-spacing: -.025em; text-wrap: balance; }
+.evenings { padding-bottom: 34px; }
+.evening { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; min-height: 178px; padding: 6px var(--space-4) 46px 116px; }
+.latest { min-height: 0; padding-top: 0; }
+.evening > canvas { position: absolute; left: 11px; top: 0; width: 98px; height: 100%; pointer-events: none; }
+.evening > .small-poster { width: 80px; height: 120px; position: absolute; left: var(--space-4); top: 6px; border-radius: 4px; background: var(--ground); box-shadow: 0 0 0 7px var(--ground); }
+.evening h2 { font: 400 min(2.25rem, 9.2vw)/1.02 var(--font-voice); letter-spacing: -.025em; text-wrap: balance; }
 .evening h2 a { display: block; padding: 2px 0; color: inherit; text-decoration: none; }
 .book .evening .words-of { gap: 4px; padding: 3px 0; }
 .evening .wrote { font-size: 1.25rem; line-height: 1.3; }
+.latest .wrote { font-size: 1.5rem; line-height: 1.25; }
 .tie { position: relative; display: flex; align-items: center; min-height: 48px; margin: 14px 0 -8px; color: var(--ink); text-decoration: none; }
 a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
-.tie i { position: absolute; left: -50px; top: 50%; width: 1px; height: 1px; }
+.tie i { position: absolute; left: -56px; top: 50%; width: 1px; height: 1px; }
 .book .opening { min-height: calc(var(--top) + min(126vw, 60dvh, 540px)); }
 .book .opening::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--top) + 112px); background: linear-gradient(var(--ground) calc(var(--top) + 48px), transparent); pointer-events: none; }
+/* The last evening's poster fills the top of the screen. It is only darker behind the name and the icons there, and stays so while it moves up under them. */
+.evenings .opening { min-height: calc(var(--top) + min(140vw, 68dvh, 620px)); }
+.evenings .over { top: 0; }
+.evenings .opening::before { position: fixed; height: calc(var(--top) + 130px); background: linear-gradient(color-mix(in srgb, var(--ground) 86%, transparent), color-mix(in srgb, var(--ground) 62%, transparent) calc(var(--top) + 40px), transparent); }
 .row-of { display: flex; gap: 3px; padding: 20px var(--space-4) 0; overflow: auto hidden; overscroll-behavior-x: contain; }
 .row-of button { flex: none; width: 56px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.22, .8, .25, 1); }
 .row-of [aria-pressed=true] { position: relative; z-index: 1; transform: scale(1.2); }
