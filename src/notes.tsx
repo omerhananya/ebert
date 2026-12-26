@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, clockOf, isWatched, lastTime, markdownOf, momentsOf, plain, returning, sortWatched, WATCHED_SORTS, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { bare, clockOf, isWatched, lastTime, markdownOf, momentsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';

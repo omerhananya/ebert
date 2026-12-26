@@ -137,21 +137,43 @@ test('asking for a pack answers in its own line, and nothing moves', async () =>
 
 test('sorting sits before the search, fits on a narrow phone, and says what is chosen', async () => {
   const { page, phone: own } = await phone({ width: 320, height: 568 });
+  await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    Object.assign(got.result.films.find((f: Film) => f.id === 'ran-1985'), { markedWatched: '2026-12-21', seen: true }); // two watched films, so that they have an order
+    kv.put(got.result, 'library'); kv.put('from the sorting test', 'version');
+  }; all.oncomplete = () => { asked.result.close(); done(); }; }; }));
   await visit(page, 'films');
-  const sort = page.getByRole('button', { name: 'Sort by: One leads to the next' }), find = page.getByRole('button', { name: 'Find a film, an actor, or a director' });
+  const sort = page.locator('.sort > button'), find = page.getByRole('button', { name: 'Find a film, an actor, or a director' });
   await sort.waitFor();
   const [watched, a, b] = await Promise.all([page.getByRole('button', { name: 'Watched', exact: true }), sort, find].map(async (one) => (await one.boundingBox())!));
   assert.ok(watched.x + watched.width <= a.x && a.x + a.width <= b.x && b.x + b.width <= 320, 'the row does not fit');
   assert.ok(Math.abs(a.y + a.height / 2 - b.y - b.height / 2) <= 1, 'the icons are not on one line');
   assert.ok(await page.evaluate(() => [...document.querySelectorAll('.two > button')].slice(0, 2).every((b) => { const line = document.createRange(); line.selectNodeContents(b); return line.getClientRects().length === 1; })), 'a list is not on one line');
   await sort.tap();
-  assert.equal(await page.getByRole('menuitemradio', { checked: true }).textContent(), 'One leads to the next');
+  assert.equal(await page.getByRole('menuitemradio', { checked: true }).count(), 0); // each film leads to the next, and that is not in the menu
   await page.waitForTimeout(350); // it unfolds
   const menu = (await page.getByRole('menu').boundingBox())!, bar = (await page.locator('.tabs').boundingBox())!;
   assert.ok(menu.x >= 0 && menu.x + menu.width <= 320 && menu.y + menu.height <= bar.y, 'the menu does not fit');
-  await page.getByRole('menuitemradio').nth(1).tap();
+  const films = () => page.locator('.band-name').evaluateAll((all) => all.map((one) => one.firstChild!.textContent));
+  const title = page.locator('.choices [data-name="Title"]'), own1 = await films();
+  await title.tap(); await page.getByRole('menuitemradio', { name: 'Title, A to Z', checked: true }).waitFor();
+  const first = await films();
+  await title.tap(); await page.getByRole('menuitemradio', { name: 'Title, Z to A', checked: true }).waitFor(); // the menu stays open
+  const second = await films();
+  assert.ok(first[0]! < second[0]!, `${first[0]} comes before ${second[0]}`);
+  await title.tap(); await page.getByRole('menuitemradio', { checked: true }).waitFor({ state: 'detached' });
+  assert.deepEqual(await films(), own1);
+  await page.touchscreen.tap(8, 400); // beside the menu, on a film
   await page.getByRole('menu').waitFor({ state: 'detached' });
-  assert.equal(await sort.count(), 0); // it is named after another order now
+  assert.equal(await at(page), 'films'); // it only closed the menu
+  // No choice is cut off, in either list, with either way beside it.
+  const cut = () => page.evaluate(() => [...document.querySelectorAll('.choices button, .choices small')].filter((one) => { const { left, right } = one.getBoundingClientRect(); return left < 0 || right > innerWidth || one.scrollWidth > one.clientWidth + 1 && getComputedStyle(one).display !== 'inline'; }).map((one) => one.textContent));
+  for (const list of ['Watchlist', 'Watched']) {
+    await page.getByRole('button', { name: list, exact: true }).tap();
+    if (!await sort.count()) continue; // one film needs no order
+    await sort.tap();
+    for (const choice of await page.getByRole('menuitemradio').all()) for (let i = 0; i < 2; i++) { await choice.tap(); await page.waitForTimeout(60); assert.deepEqual(await cut(), []); }
+    await page.touchscreen.tap(8, 400);
+  }
   await own.close();
 });
 
