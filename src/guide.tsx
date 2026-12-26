@@ -228,7 +228,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
         {more.map((m, i) => <section key={m.name}><h2>{m.name}</h2>{!i && idea('more')}<Prose text={m.text} tell={tell} /></section>)}
         {films && <section><h2>What to look for</h2><Films films={films} pillar={chapter.pillar} /></section>}
         {after && <section><Section {...after} tell={tell} /></section>}
-        <p class="caption all-from">All of this is from {book.title}, by {book.person}: {at.slice(0, last)}{'\u00a0'}{at.slice(last + 1)}.</p>
+        <p class="caption all-from">{book.title}, {at.slice(0, last)}{'\u00a0'}{at.slice(last + 1)}</p>
         {found.length > 0 && <section><h2>In your films</h2>{found.map((p) => <Shown key={p.film.id} {...p} />)}</section>}
       </div>
       {told && <Card term={asTerm(told)} by={<From cited={told} />} onto={onto(told.term)} onClose={() => setTold(null)} />}
