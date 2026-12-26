@@ -1,12 +1,12 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawDebate, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { contrast, drawDebate, drawHung, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { chaptersOn } from './lessons.ts';
 import { clockOf, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
-import { momentsAbout } from './next.ts';
+import { alsoAbout, momentsAbout } from './next.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
-import { By, filmPath, Outside, Top, useLook, useOpenTop } from './parts.tsx';
+import { By, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { WAVES } from './scene.ts';
@@ -268,20 +268,37 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
   );
 }
 
+/** Where a theme's ribbon ends: the other films that have it, each on a bead. Only their posters, and nothing of what is said there. */
+function Hung({ theme, colour, films }: { theme: string; colour: string; films: ReturnType<typeof alsoAbout> }) {
+  const { box, beads } = useBeads();
+  return (
+    <section class="hung" ref={box}>
+      <Picture draw={(g, w, h, t) => drawHung(g, w, h, t, colour, 14, beads(g))} />
+      <h2 class="caption">{theme} is also in</h2>
+      <ol>{films.map(({ film, page }) => <Hanging key={film.id} film={film} page={page} />)}</ol>
+    </section>
+  );
+}
+function Hanging({ film, page }: { film: Film; page: string }) {
+  const missing = useMissing(film); // a poster that is not there has the name on it
+  return <li><i data-full={1} /><a href={filmPath(film, page)} aria-label={film.title}><Poster film={film} />{!missing && <span>{film.title}</span>}</a></li>;
+}
+
 export function ThemePage({ film, pack, scene, watched, index }: PageProps & { index: number }) {
   const theme = pack.themes[index];
   const colour = [scene.dim, ...scene.rest][index], ground = mix(colour, GROUND, 0.27);
   const links = PILLARS.flatMap((p) => theme.links.filter((l) => l.pillar === p));
   const people = voices(pack, theme.links.flatMap((l) => l.sources));
-  const twist = twistOf(film.title, theme.name, index);
+  const twist = twistOf(film.title, theme.name, index), { library, packs } = useStore(), others = alsoAbout(theme.name, film.id, library, packs);
   return (
     <div class="theme" style={{ '--strand': colour, '--ground': ground, background: ground } as CSSProperties}>
       <Unfolding name={theme.name} up={-104} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
-        <div class="links">
+        <div class={others.length ? 'links goes-on' : 'links'}>
           {links.map((l) => watched || l.spoiler !== 'full'
             ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading"><Told pack={pack} text={l.text} /></p><By pack={pack} item={l} /></div>
             : <div class="said waiting" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="body">Opens after the film.</p></div>)}
         </div>
+        {others.length > 0 && <Hung theme={theme.name} colour={colour} films={others} />}
         <Onward film={film} pack={pack} page={`theme-${index + 1}`} />
       </Unfolding>
       <Top back={film.title} film={film} />

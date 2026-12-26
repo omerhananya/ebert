@@ -93,6 +93,7 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 - **Name at the top:** it comes in beside the poster once the large title has scrolled away.
 - **Along the ribbon:** a finger can slide across the beads at the bottom. The name opens under the finger all the way, and the page follows when the finger rests for a tenth of a second or is lifted. A page comes in a little from the side it lies on.
 - **How a page opens:** pillars, themes, debate, lineage, reading and notes all open the same way, with a picture, the page's name as wide as the screen and one line under it. They move up with the page and stop at the top, and the rest is read below them. Scrolling never moves a picture, and a page ends where its text does. A theme has no line under its name.
+- **The end of a theme:** its ribbon goes on to the other films whose packs have a theme of the same name, three at most. Those in which the most people raise it come first, then by title. Each opens its own page of that theme. With no other film, the ribbon ends as before.
 - **Debate:** opens after the film. The line under the name is the question being answered, and the next question pushes it out. Each answer lies on a wave of its own, in the order the pack gives them.
 - **Reading:** the line under the name says which kinds there are. Each piece names its kind in the colour of its leaves in the book.
 - **Marking a reading:** the bead beside a piece is empty at first. One touch half fills it, for later, the next fills it, for read, and a third empties it. A mark belongs to the piece's link, so it holds wherever that piece is listed. The marks are never added up.
@@ -112,6 +113,10 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
 - **Notebook, before anything is written:** written lines that say nothing, in the colours of the Guide, the same as on its page of the tour.
+- **Notebook by evening:** how it opens. An evening is a day on which a film was seen, and there is one for each that has something written about its film or was marked as watched in the app. The newest is first. Letterboxd viewings without words are left to Films.
+- **Which evening something belongs to:** the last day its film had been seen by then. A moment goes with the evening it was kept on, also when the film ended after midnight. Something written before the film was ever seen has its own day, and what has no date comes last.
+- **On an evening:** the moments in the order of the film, then the rest as it was written. A note of more than 220 letters is only begun there. Its day is said when it is not the evening's.
+- **Between two evenings:** the first chapter of the Guide that names both films, or else what "A kept line comes back" says two films share. With neither, nothing.
 - **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
 - **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
 - **Notebook search:** finds notes with the text in them, in the question they answer, or in the film's title, ignoring case, accents and punctuation.
@@ -125,6 +130,7 @@ Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 - **What is in it:** only what has been checked against a published book. Each chapter names the book and its pages, and `npm run validate` turns down one that does not. What has no checked text is left out.
 - **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. In a chapter the bar at the bottom holds the chapters of its part. Only the last of them ends with a link to the next part, or, on the way from a film, to the first chapter there.
 - **Films to look for:** named by the book, with their number at TMDB, which finds the poster. A film that is on the phone opens its page, and is marked once it has been seen. Another one is added when it is opened, as in Lineage. The first in a chapter is large.
+- **Your moment:** beside a film that a chapter names, a link to the first moment the reader kept there that is about the chapter's pillar. Their words are not shown in the Guide.
 - **In your films:** what the packs say under a pillar or a theme that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first. A touch opens the film's own page, as everywhere else in the Guide.
 - **Spoilers:** a passage with any spoiler is shown only once that film has been watched.
 - **Terms:** those of the Guide, which are all in the glossary of *Film Art*, 12th edition, and told in plain words, and any others the packs explain, by name. A term in a pack that the Guide has too is told in the Guide's words.

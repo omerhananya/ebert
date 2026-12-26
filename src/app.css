@@ -250,7 +250,18 @@ canvas { display: block; width: 100%; height: 100%; }
 /* The lines in front, only from the name down. Above it the picture behind has them all already. */
 .front { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(transparent calc(var(--top) + 378px), #000 calc(var(--top) + 408px) calc(100% - 56px), transparent); mask-image: linear-gradient(transparent calc(var(--top) + 378px), #000 calc(var(--top) + 408px) calc(100% - 56px), transparent); }
 .links { position: relative; display: grid; gap: 34px; padding: 6px 0 10px 46px; }
+.hung { position: relative; padding-bottom: 18px; }
+.hung > canvas { position: absolute; left: 0; top: -40px; width: 100%; height: calc(100% + 40px); pointer-events: none; }
+.hung h2 { position: relative; padding-left: 46px; }
+.hung ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 70px 0 0; padding: 0; list-style: none; }
+.hung li { position: relative; }
+.hung li:nth-child(2) { top: 12px; }
+.hung li:nth-child(3) { top: -4px; }
+.hung li i { position: absolute; left: 50%; top: -25px; width: 1px; height: 1px; }
+.hung .poster .voice { --wide: calc((min(100vw, 560px) - 40px - 36px) / 3); padding: 7px; font-size: min(1rem, (var(--wide) - 16px) / (var(--longest) * .56)); line-height: 1.1; }
+.hung a { display: grid; gap: 9px; color: var(--ink); font: 400 1.125rem/1.15 var(--font-voice); text-decoration: none; }
 .links::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 10px; background: linear-gradient(transparent, var(--strand) 26px calc(100% - 60px), transparent); }
+.links.goes-on::before { background: linear-gradient(transparent, var(--strand) 26px); }
 .links .said { position: relative; }
 .links .said::before { content: ""; box-sizing: border-box; position: absolute; left: -44px; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--strand); box-shadow: 0 0 0 4px var(--ground); }
 .links .waiting::before { background: var(--ground); border: 3px solid var(--strand); }
@@ -344,14 +355,25 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* The Notebook */
 .book > .shade { z-index: 2; }
-.turns { position: fixed; z-index: 3; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; gap: 22px; padding: calc(var(--top) + 10px) var(--space-4) 0; }
+.turns { position: fixed; z-index: 3; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; gap: min(20px, 4.4vw); padding: calc(var(--top) + 10px) var(--space-4) 0; }
 .turns button, .stops button { padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(1.5rem, 8vw)/1 var(--font-voice); cursor: pointer; }
-.turns button { min-height: 48px; }
+.turns button { min-height: 48px; font-size: min(1.3125rem, 5.3vw); white-space: nowrap; }
 .turns [aria-pressed=true], .stops [aria-pressed=true] { color: var(--ink); }
 .turns .find { flex: none; display: grid; place-items: center; width: 48px; margin: 0 -11px 0 auto; color: var(--ink); }
 .book { display: grid; grid-template-columns: minmax(0, 1fr); }
 /* The poster comes up from under the two words at the top, so lettering of its own never runs through them. */
 .book .over { top: calc(var(--top) + 40px); }
+.evenings { padding: calc(var(--top) + 86px) 0 34px; }
+.evening { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; min-height: 164px; padding: 6px var(--space-4) 42px 98px; }
+.evening > canvas { position: absolute; left: 0; top: 0; width: 98px; height: 100%; pointer-events: none; }
+.evening > .small-poster { position: absolute; left: var(--space-4); top: 6px; border-radius: 4px; background: var(--ground); box-shadow: 0 0 0 7px var(--ground); }
+.evening h2 { font: 400 min(1.875rem, 8vw)/1.05 var(--font-voice); letter-spacing: -.025em; text-wrap: balance; }
+.evening h2 a { display: block; padding: 2px 0; color: inherit; text-decoration: none; }
+.book .evening .words-of { gap: 4px; padding: 3px 0; }
+.evening .wrote { font-size: 1.25rem; line-height: 1.3; }
+.tie { position: relative; display: flex; align-items: center; min-height: 48px; margin: 14px 0 -8px; color: var(--ink); text-decoration: none; }
+a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
+.tie i { position: absolute; left: -50px; top: 50%; width: 1px; height: 1px; }
 .book .opening { min-height: calc(var(--top) + min(126vw, 60dvh, 540px)); }
 .book .opening::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: calc(var(--top) + 112px); background: linear-gradient(var(--ground) calc(var(--top) + 48px), transparent); pointer-events: none; }
 .row-of { display: flex; gap: 3px; padding: 20px var(--space-4) 0; overflow: auto hidden; overscroll-behavior-x: contain; }
@@ -626,6 +648,10 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .told-of { gap: 16px; margin-top: 26px; }
 .told-of .poster, .shown-in .poster { flex: none; width: 112px; }
 .shown-in .poster .voice { padding: 8px 6px; font-size: .875rem; line-height: 1.1; }
+.your-moment { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; width: max-content; min-height: 44px; color: var(--accent); font: 400 .875rem/1.4 var(--font-app); text-decoration: none; }
+.your-moment.beside { margin: -44px 0 0 128px; }
+.told-of.with-moment .said-of { padding-bottom: 44px; }
+.your-moment i { width: 13px; height: 13px; border-radius: 50%; background: currentColor; -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
 .said-of > * { display: block; }
 .said-of .caption { margin: 3px 0 5px; color: var(--ink-soft); }
 .film-name { font: 400 1.5rem/1.05 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }

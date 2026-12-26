@@ -1,12 +1,13 @@
 // The Guide: how films work, and what that does to someone watching. It has parts, and each part has chapters. Everything drawn in it explains something, and plays by itself.
 import { partsOf } from './way.ts';
-import type { ComponentChildren, Ref, RefObject } from 'preact';
+import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
 import { drawIdea, IDEAS } from './ideas.ts';
 import { BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
-import { findFilm, isWatched } from './library.ts';
-import { type Term } from './pack.ts';
+import { clockOf, findFilm, isWatched } from './library.ts';
+import { momentsAbout } from './next.ts';
+import { type Pillar, type Term } from './pack.ts';
 import { Beads } from './pages.tsx';
 import { By, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
 import { openNew } from './person.tsx';
@@ -171,7 +172,7 @@ function Idea({ id, says = [] }: { id: string; says?: string[] }) {
 }
 
 /** Films with their posters, and what to look for in them. A touch opens one. The first of them is large. */
-function Films({ films }: { films: (Named & { text?: string })[] }) {
+function Films({ films, pillar }: { films: (Named & { text?: string })[]; pillar?: Pillar }) {
   const { library, meta, named } = useStore();
   const rows = films.map((film) => { const known = findFilm(library.films, film); return { film, known, poster: (known && meta[known.id]?.poster) || named[namedAs(film)]?.poster || null }; });
   const which = films.map(namedAs).join(), unread = rows.filter((r) => r.poster && !(r.known && meta[r.known.id])).map((r) => r.poster!).join();
@@ -188,7 +189,9 @@ function Films({ films }: { films: (Named & { text?: string })[] }) {
           <span class="said-of"><span class="film-name">{title}</span><span class="caption">{film.year}{known && isWatched(library, known) && '. Seen'}</span>{film.text && <span class="prose">{film.text}</span>}</span>
         </>;
         const look = large ? (poster ? 'star' : 'star bare') : 'told-of';
-        return open ? <a key={film.tmdbId} class={look} {...open}>{inside}</a> : <button key={film.tmdbId} class={look} onClick={() => openNew({ ...film, poster })}>{inside}</button>;
+        // What the reader kept there stays on the film's page. Here is only the way to it.
+        const kept = known && pillar && isWatched(library, known) ? momentsAbout(library, known.id, pillar)[0] : undefined;
+        return open ? <Fragment key={film.tmdbId}><a class={kept ? `${look} with-moment` : look} {...open}>{inside}</a>{kept && <a class={large ? 'your-moment' : 'your-moment beside'} href={filmPath(known!, pillar)}><i />Your moment, {clockOf(kept.at)}</a>}</Fragment> : <button key={film.tmdbId} class={look} onClick={() => openNew({ ...film, poster })}>{inside}</button>;
       })}
     </>
   );
@@ -207,7 +210,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
       <Head name={name} scene={id} inside calms />
       <div class="idea">{when && <p class="caption">{when}</p>}<p>{ask}</p></div>
       <section class="lesson"><Prose text={is} tell={tell} />{idea('is')}
-        {ways && <>{ways.film && <Films films={[ways.film]} />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose"><Line text={w.text} tell={tell} /></dd></div>)}</dl></>}
+        {ways && <>{ways.film && <Films films={[ways.film]} pillar={chapter.pillar} />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose"><Line text={w.text} tell={tell} /></dd></div>)}</dl></>}
       </section>
       <section class="voice-of" style={{ color: contrast(tone, ON_LIGHT) > contrast(tone, ON_DEEP) ? ON_LIGHT : ON_DEEP }}>
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, tone, 1, LIFT)} />
@@ -217,7 +220,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, 2, LIFT)} />
         {idea('does')}
         {more.map((m, i) => <section key={m.name}><h2>{m.name}</h2>{!i && idea('more')}<Prose text={m.text} tell={tell} /></section>)}
-        {films && <section><h2>What to look for</h2><Films films={films} /></section>}
+        {films && <section><h2>What to look for</h2><Films films={films} pillar={chapter.pillar} /></section>}
         {after && <section><Section {...after} tell={tell} /></section>}
         <p class="caption all-from">All of this is from {book.title}, by {book.person}: {at.slice(0, last)}{'\u00a0'}{at.slice(last + 1)}.</p>
         {found.length > 0 && <section><h2>In your films</h2>{found.map((p) => <Shown key={p.film.id} {...p} />)}</section>}

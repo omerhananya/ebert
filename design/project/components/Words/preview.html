@@ -1,10 +1,11 @@
-<!-- @dsCard group="Pages" height=1180 width=390 subtitle="Last time, a note on its page, lines from another film, and the Notebook" -->
+<!-- @dsCard group="Pages" height=1610 width=390 subtitle="Last time, a note on its page, lines from another film, and the Notebook, by evening too" -->
 <link rel="stylesheet" href="../app.css">
 <main style="padding:0 20px"><div style="margin:0 -20px"><a class="last-time" href="#"><canvas class="slabs"></canvas><p class="caption soft">Last time, the day it was written</p><p class="wrote">What you wrote about the film, before anyone else’s words.</p></a></div>
 <div class="words-of" style="margin:26px 0 40px"><span class="caption soft"><i style="background:var(--second)"></i>During, the day it was written</span><span class="wrote">A line from the middle of the film.</span></div>
 <section class="run" tabindex="0" style="margin:0 -20px 30px"><div><p class="caption soft">Kept from Film two, also by the same person</p><div class="lines-of"><a href="#"><canvas></canvas><span class="wrote">“A line kept from something to read.”</span><span class="caption soft">Its writer (where)</span></a><a href="#"><canvas></canvas><span class="wrote">“Another, a swipe away.”</span><span class="caption soft">Its writer (where)</span></a></div></div></section>
 <section class="chapter"><a class="chapter-of" href="#"><canvas class="slabs"></canvas><div class="poster"></div><h2>Film one</h2></a><a class="words-of" href="#"><span class="wrote">Notes on one pillar, film by film.</span><span class="caption soft">After, the day it was written</span></a></section>
-<div style="margin:30px -20px 0"><div class="strip"><canvas></canvas><h2>Sound</h2><canvas class="nearer"></canvas></div><div class="stops"><canvas></canvas><button>Story</button><button>Acting</button><button>Staging</button><button>Camera</button><button aria-pressed="true">Sound</button></div></div></main>
+<div style="margin:30px -20px 0"><div class="strip"><canvas></canvas><h2>Sound</h2><canvas class="nearer"></canvas></div><div class="stops"><canvas></canvas><button>Story</button><button>Acting</button><button>Staging</button><button>Camera</button><button aria-pressed="true">Sound</button></div></div>
+<div class="book" style="margin:30px -20px 0"><section class="evening"><canvas></canvas><a class="small-poster" href="#"><div class="poster"></div></a><div><p class="caption hot">The day it was seen</p><h2>Film one</h2></div><a class="words-of" href="#"><span class="wrote">A moment from it.</span><span class="caption soft">0:41, Sound</span></a><a class="tie" href="#">A chapter that names both</a></section><section class="evening"><canvas></canvas><a class="small-poster" href="#"><div class="poster"></div></a><div><p class="caption">The evening before</p><h2>Film two</h2></div></section></div></main>
 <script>
 const E = Ebert, one = E.PLAIN.colours[0], two = E.PLAIN.colours[1], words = (el) => E.lengthsOf(el.textContent), wrote = document.querySelectorAll('.wrote');
 const [a, b] = document.querySelectorAll('.slabs');
@@ -13,4 +14,7 @@ E.play(b, (g, w, h, t) => E.drawWords(g, w, h, t, words(wrote[4]), [[14, one], [
 document.querySelectorAll('.lines-of a').forEach((line, i) => E.play(line.querySelector('canvas'), (g, w, h, t) => E.drawRun(g, w, h, t, words(line.querySelector('.wrote')), [one, two][i])));
 document.querySelectorAll('.strip canvas').forEach((c, near) => E.play(c, (g, w, h, t) => { const s = w / E.SHEET.width; g.translate(0, h - 26 - E.FEET * s); g.scale(s, s); E.drawPillar('sound', g, E.scene, t, !!near); }));
 E.play(document.querySelector('.stops canvas'), (g, w, h, t) => E.drawStops(g, w, h, t, one, [0, 0, 0, 0, 1]));
+const [first, last] = document.querySelectorAll('.evening canvas'), tie = document.querySelector('.tie');
+E.play(first, (g, w, h, t) => E.drawStem(g, h, t, one, two, [{ x: 49, y: tie.offsetTop + tie.offsetHeight / 2, colour: '#e1985b', open: true }], 49));
+E.play(last, (g, w, h, t) => E.drawStem(g, h, t, two, two, [], 0, 49, first.clientHeight));
 </script>

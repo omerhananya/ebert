@@ -1,14 +1,15 @@
 // His own words: on a film's pages, while writing, and all together in the Notebook.
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { drawNotes, drawPillar, drawRun, drawStops, drawWords, FEET, GROUND, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
+import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
 import { bare, clockOf, isWatched, lastTime, markdownOf, momentsOf, plain, returning, sortWatched, WATCHED_SORTS, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
+import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
-import { moving, Picture } from './picture.tsx';
+import { moving, Picture, useBeads } from './picture.tsx';
 import { Unfolding } from './pages.tsx';
-import { COOL, PALE, WARM } from './scene.ts';
+import { COOL, PALE, WARM, WAVES } from './scene.ts';
 import { send } from './send.ts';
 import { draft, edit, useStore, wantLook } from './store.ts';
 import { AGAIN, go } from './way.ts';
@@ -230,7 +231,7 @@ function Chapter({ film, words }: { film: Film; words: Words[] }) {
 }
 
 // How the Notebook was left, while the app is open.
-let left: { way: 'film' | 'pillar'; film?: string; pillar?: Pillar; query: string | null } = { way: 'film', query: null };
+let left: { way: 'evening' | 'film' | 'pillar'; film?: string; pillar?: Pillar; query: string | null } = { way: 'evening', query: null };
 
 export function Notebook() {
   const { library } = useStore();
@@ -263,7 +264,7 @@ function Find({ all, query, turn }: Open & { query: string }) {
   );
 }
 
-/** Two ways round the same words: one film and its pillars, or one pillar and its films. */
+/** Three ways round the same words: evening after evening, one film and its pillars, or one pillar and its films. */
 function Book({ all, now, turn }: Open & { now: typeof left }) {
   const { library } = useStore();
   const [said, setSaid] = useState('');
@@ -288,12 +289,35 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
     <div class="book" ref={box}>
       <div class="shade" ref={shade} />
       <div class="turns">
-        {(['film', 'pillar'] as const).map((way) => <button key={way} aria-pressed={now.way === way} onClick={() => { turn({ way }); scrollTo(0, 0); }}>By {way}</button>)}
+        {(['evening', 'film', 'pillar'] as const).map((way) => <button key={way} aria-pressed={now.way === way} onClick={() => { turn({ way }); scrollTo(0, 0); }}>By {way}</button>)}
         <button class="find" aria-label="Find in your notes" onClick={() => turn({ query: '' })}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg></button>
       </div>
-      {now.way === 'film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
+      {now.way === 'evening' ? <ByEvening /> : now.way === 'film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
       <div class="save"><button class="btn label" onClick={save}>Save it all as text</button><p class="caption soft" role="status">{said}</p></div>
     </div>
+  );
+}
+
+/** One ribbon down the page: each evening in its film's colour, and between two of them what their films have in common, if anything. */
+function ByEvening() {
+  const { library, meta, packs } = useStore(), all = evenings(library);
+  return <div class="evenings"><h1 class="unseen">Notebook, evening by evening</h1>{all.map((e, i) => <Night key={`${e.film.id} ${e.day}`} evening={e} before={all[i + 1]} tie={all[i + 1] ? between(all[i + 1].film, e.film, meta, packs) : null} first={!i} />)}</div>;
+}
+/** A long one is only begun here. It is read in full where it is opened. */
+const begun = (text: string) => (text.length > 220 ? `${text.slice(0, text.lastIndexOf(' ', 200) > 0 ? text.lastIndexOf(' ', 200) : 200).replace(/[\s.,;:!?–—-]+$/, '')}…` : text);
+const POSTER = 49; // px from the top of an evening to the middle of its poster
+function Night({ evening: { film, day: on, words }, before, tie, first }: { evening: Evening; before?: Evening; tie: ReturnType<typeof between>; first: boolean }) {
+  const look = useLook(film), older = useLook(before?.film ?? film), { box, beads } = useBeads(), colour = look.colours[0];
+  // The day of a note is said only when it is another one.
+  const under = (w: Words) => [w.at !== undefined ? clockOf(w.at) : w.kind, w.pillar && pillarName(w.pillar), w.date && day(w.date) !== (on && day(on)) && day(w.date)].filter(Boolean).join(', ');
+  return (
+    <section class="evening" ref={box} style={tint(look)}>
+      <Picture draw={(g, _w, h, t) => drawStem(g, h, t, colour, older.colours[0], beads(g).map((b) => ({ ...b, colour: tie?.chapter ? WAVES[1] : colour, open: !!tie?.chapter })), first ? POSTER : 0, before ? h : POSTER, box.current?.offsetTop ?? 0)} />
+      <a class="small-poster" href={filmPath(film)} aria-label={film.title}><Poster film={film} /></a>
+      <div>{on && <p class="caption" style={{ color: legible(colour) }}>{day(on)}</p>}<h2><a href={filmPath(film)}>{film.title}</a></h2></div>
+      {words.map((w, i) => <a key={w.id ?? i} class="words-of" href={filmPath(film, w.id ? `edit-${w.id}` : 'notes')}><Said words={{ ...w, text: begun(w.text) }} /><span class="caption soft">{under(w)}</span></a>)}
+      {tie && (tie.chapter ? <a class="tie" href={`#/guide/${tie.chapter.id}`}><i data-full={0} />{tie.says}</a> : <p class="tie caption soft"><i data-full={1} />{tie.says}</p>)}
+    </section>
   );
 }
 

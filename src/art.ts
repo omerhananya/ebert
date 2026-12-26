@@ -853,6 +853,32 @@ export function drawMarks(g: Pen, W: number, H: number, t: number, colour: strin
   wear(g, W, H, 128);
 }
 
+/** One evening in the Notebook: a ribbon down behind its poster, from `start` to `end`. Below a bead it goes on in the colour of the evening before. `from` is how far down the whole ribbon it is. */
+export function drawStem(g: Pen, H: number, t: number, colour: string, before: string, beads: { x: number; y: number; colour: string; open: boolean }[], start = 0, end = H, from = 0) {
+  const x = (y: number) => 49 + sin((from + y) / 88 + t * 0.35) * 3, turn = beads[0]?.y ?? end;
+  const run = (a: number, b: number, tone: string) => { if (b <= a) return; const points: number[][] = []; for (let y = a; y < b; y += 5) points.push([x(y), y]); stroke(g, [...points, [x(b), b]], 9, tone); };
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  run(start, turn, colour); run(turn, end, before);
+  for (const { y, colour: own, open } of beads) for (const [size, tone] of open ? [[18, GROUND], [13, own], [9.6, GROUND]] as const : [[14, GROUND], [9, own]] as const) { g.beginPath(); g.arc(x(y), y, size, 0, TAU); g.fillStyle = tone; g.fill(); }
+  wear(g, 98, H, 128);
+}
+
+/** The ribbon of a theme goes on from its last pillar, turns, and ends at the films that hang from it. It comes in at the top, `x` from the left. */
+export function drawHung(g: Pen, W: number, H: number, t: number, colour: string, x: number, beads: { x: number; y: number }[]) {
+  if (!beads.length) return;
+  const [one] = beads, points: number[][] = [], bend = (a: number[], b: number[], c: number[], d: number[]) => { for (let i = 0; i <= 24; i++) { const u = i / 24, v = 1 - u; points.push([0, 1].map((k) => v * v * v * a[k] + 3 * v * v * u * b[k] + 3 * v * u * u * c[k] + u * u * u * d[k])); } };
+  const drop = max(0, one.y - 56);
+  points.push([x, 0]);
+  bend([x, drop], [x, drop + 38], [x + 8, one.y], [one.x, one.y]);
+  beads.slice(1).forEach((b, i) => { const a = beads[i], half = (b.x - a.x) / 2, sway = sin(t * 0.5 + i * 2) * 3; bend([a.x, a.y], [a.x + half, a.y + sway], [b.x - half, b.y + sway], [b.x, b.y]); });
+  const dot = (size: number) => { for (const b of beads) { g.beginPath(); g.arc(b.x, b.y, size, 0, TAU); g.fillStyle = colour; g.fill(); } };
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  stroke(g, points, 10, colour);
+  g.globalCompositeOperation = 'destination-out'; dot(17); g.globalCompositeOperation = 'source-over';
+  dot(12);
+  wear(g, W, H, 128);
+}
+
 /** `filled` runs from 0 to 1 as the beads that waited for the film open. */
 export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number) {
   const ys = [0, ...WEAVE_ROWS, WEAVE_END], exits = EXITS.slice(-ribbons.length);

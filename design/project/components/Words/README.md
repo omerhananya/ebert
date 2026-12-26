@@ -5,3 +5,5 @@ Each is dated and says when it was written: During, After, Note, Review or On Le
 A note can say which pillar it is about, with five beads on a ribbon under the paper. In the Notebook it then stands under that pillar's picture, in the colours of its film.
 
 Lines kept from another film lie side by side and are swiped. One written line runs over them all and changes colour with each piece they are from.
+
+The Notebook opens by evening. One ribbon runs down behind the posters, in the colour of each evening's film, and ends at the first of them all. A long note is only begun there.
