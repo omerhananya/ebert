@@ -179,7 +179,7 @@ function Leave({ film }: { film: Film }) {
     addEventListener('scroll', follow, { passive: true });
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
-  }, [film.id]);
+  }); // every time, because what arrives late moves the words without a scroll
   return <Top back={{ films: 'Films', notebook: 'Notebook', guide: 'Guide' }[wayUp()] ?? chapterAt(wayUp())?.name ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 
