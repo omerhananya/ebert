@@ -94,6 +94,9 @@ export function findFilm(films: Film[], ref: FilmRef): Film | undefined {
   );
 }
 
+/** The film's name in an id made below, or nothing where the id has none. */
+export const nameIn = (id: string) => { const name = plain(id.replace(/-(\d{4}|undated)(-\d{1,2})?$/, '')); return name === 'film' ? '' : name; };
+
 /** Finds the film or adds it, and fills in any link or id it lacked. Changes `films`. */
 export function addFilm(films: Film[], ref: FilmRef): Film {
   const known = findFilm(films, ref);

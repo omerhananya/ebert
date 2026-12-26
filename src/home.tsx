@@ -15,6 +15,8 @@ import { AGAIN, go } from './way.ts';
 
 // Kept while the app is open, so coming back from a film finds the same list.
 let kept = { query: '', list: 'Watchlist', finding: false };
+/** The next time Films opens, its search has this in it. */
+export const lookFor = (query: string) => { kept = { ...kept, query, finding: true }; };
 
 /** The order of the list. The other choices unfold under it, in the app's own style. */
 function Sort({ sorts, sort, choose }: { sorts: string[]; sort: string; choose: (name: string) => void }) {

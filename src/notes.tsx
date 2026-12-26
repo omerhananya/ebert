@@ -1,14 +1,14 @@
 // His own words: on a film's pages, while writing, and all together in the Notebook.
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { drawNotes, drawPillar, drawRun, drawStops, drawWords, FEET, GROUND, lengthsOf, mix, SHEET } from './art.ts';
-import { bare, isWatched, lastTime, markdownOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { drawNotes, drawPillar, drawRun, drawStops, drawWords, FEET, GROUND, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
+import { bare, isWatched, lastTime, markdownOf, plain, returning, sortWatched, WATCHED_SORTS, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { Unfolding } from './pages.tsx';
 import { send } from './send.ts';
-import { edit, useStore } from './store.ts';
+import { edit, useStore, wantLook } from './store.ts';
 import { AGAIN, go } from './way.ts';
 
 export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillar }: Pick<Note, 'moment' | 'review' | 'from' | 'pillar'> = {}) {
@@ -213,8 +213,15 @@ export function Notebook() {
   const [now, setNow] = useState(left), turn = (to: Partial<typeof left>) => { left = { ...left, ...to }; setNow(left); };
   useEffect(() => { const leave = () => turn({ query: null }); addEventListener(AGAIN, leave); return () => removeEventListener(AGAIN, leave); }, []);
   const all = wordsOf(library);
-  if (!all.length) return <div class="plain films"><h1 class="display">Notebook</h1><p class="body soft" role="status">What you write about a film is kept here. Notes is at the end of its page once you have seen it.</p></div>;
+  if (!all.length) return <Waiting />;
   return now.query === null ? <Book all={all} now={now} turn={turn} /> : <Find all={all} query={now.query} turn={turn} />;
+}
+/** Before anything is written: ruled lines, in the colours of the film seen last. They are grey until one has been seen. */
+function Waiting() {
+  const { library, looks } = useStore(), last = sortWatched(library, WATCHED_SORTS[0])[0]?.film;
+  const scene = sceneOf(null, (last && looks[last.id]) ?? UNKNOWN, []);
+  useEffect(() => { if (last) void wantLook(last); }, [last?.id]);
+  return <Unfolding name="Notebook" idea="What you write about a film is kept here." draw={(g, _w, _h, t) => drawNotes(g, scene, [], t)} near={(g, _w, _h, t) => drawNotes(g, scene, [], t, true)}>{null}</Unfolding>;
 }
 interface Open { all: Words[]; turn: (to: Partial<typeof left>) => void }
 

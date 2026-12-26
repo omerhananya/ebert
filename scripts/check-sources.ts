@@ -1,5 +1,6 @@
 // Checks a new pack against the source texts saved by read-source.ts.
 import { existsSync, readFileSync } from 'node:fs';
+import { TERMS } from '../src/lessons.ts';
 import { SOUND_WORDS, type Pack } from '../src/pack.ts';
 import { parts } from './check-pack.ts';
 
@@ -11,10 +12,14 @@ const flat = (text: string) => text.replace(/[“”]/g, '"').replace(/[‘’]/
 /** `read` gives a source's saved text, or null if it was never opened. */
 export function checkSources(pack: Pack, evidence: Evidence, read: (id: string) => string | null): string[] {
   const texts = new Map(pack.sources.map((s) => [s.id, read(s.id)]));
-  const problems = pack.sources.filter((s) => (texts.get(s.id) ?? '').split(/\s+/).length < 100)
+  const { notes, cited: all } = parts(pack), guide = new Map(TERMS.map((t) => [t.term.toLowerCase(), t.text]));
+  // A term the Guide has was checked against the book there. The book cannot be opened from here.
+  const known = pack.terms.map((t) => guide.get(t.term.toLowerCase())), cited = all.filter(([where]) => !known.some((text, i) => text && where === `terms ${i + 1}`));
+  const books = new Set(all.filter((c) => !cited.includes(c)).flatMap(([, ids]) => ids).filter((id) => !cited.some(([, ids]) => ids.includes(id))));
+  const problems = pack.sources.filter((s) => !books.has(s.id) && (texts.get(s.id) ?? '').split(/\s+/).length < 100)
     .map((s) => `sources: "${s.id}" has no saved text of any length, so it was not read`);
   const says = (id: string, words: string[]) => words.some((w) => flat(texts.get(id) ?? '').includes(w.toLowerCase()));
-  const { notes, cited } = parts(pack);
+  pack.terms.forEach((t, i) => { if (known[i] && known[i] !== t.definition) problems.push(`terms ${i + 1}: "${t.term}" is in the Guide, so its meaning has to be the one in content/guide.json`); });
   for (const [where, ids] of cited) if (!where.startsWith('reading')) for (const id of ids) {
     const passages = [evidence[where]?.[id] ?? []].flat().map(flat);
     if (!passages.length || passages.some((p) => p.split(' ').length < 4)) problems.push(`${where}: no passage of any length from "${id}" to show where this comes from`);
