@@ -114,8 +114,8 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 - **Notes from a pack:** a paragraph, cue or reading with no named source and link is not shown.
 - **Last time:** once the film is watched, the newest words written right after it are shown under the opening, or otherwise the newest of all. They say Today on the day they were written.
 - **Notes:** every note, review draft and Letterboxd review of the film, newest first by the day it was written. A Letterboxd review cannot be changed here.
-- **What a note is about:** one pillar, or the whole film when none is chosen. It is set already when the writing starts from a pillar's page. Reviews and kept lines have none.
-- **A question over a note:** once a film has been seen, a new note is asked one of the questions in *Film Art*, 12th edition, that belong to the pillar it is about, or to the whole film. Each film has its own fixed order, with those already answered on it last. Another brings the next, and Skip leaves the note without one. Choosing another pillar brings a question about that, unless something has been written already. The question is kept with the note. Tested in `test/ask.test.ts`.
+- **What a note is about:** any of the five pillars, or the whole film when none is chosen. They are always named in their own order. It is set already when the writing starts from a pillar's page. Reviews and kept lines have none.
+- **A question over a note:** once a film has been seen, a new note is asked one of the questions in *Film Art*, 12th edition, that belong to one of the pillars it is about, or to the whole film. Each film has its own fixed order, with those already answered on it last. Another brings the next, and Skip leaves the note without one. The question stays while it is about one of the chosen pillars. Once it is not, another takes its place, unless something has been written already. The question is kept with the note. Tested in `test/ask.test.ts`.
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
 - **Notebook, before anything is written:** written lines that say nothing, in the colours of the Guide, the same as on its page of the tour.
@@ -124,8 +124,8 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 - **On an evening:** the moments in the order of the film, then the rest as it was written. A note of more than 220 letters is only begun there. Its day is said when it is not the evening's.
 - **Between two evenings:** the first chapter of the Guide that names both films, or else what "A kept line comes back" says two films share. With neither, nothing.
 - **Notebook, its three ways:** Evening, Film, and Pillar, in the same menu as the orders in Films. It closes once one is chosen, because none of them can be turned around.
-- **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
-- **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
+- **Notebook by film:** opens on the film written about last. Its words stand under every pillar they are about, with the others named beneath them, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
+- **Notebook by pillar:** opens on the pillar written about last, the first of them if that note is about several. The films follow by their newest words. The picture at the top is drawn for the first of them.
 - **Notebook search:** finds notes with the text in them, in the question they answer, or in the film's title, ignoring case, accents and punctuation.
 - **Kept safe:** notes and marks stay on the phone and are in the backup.
 

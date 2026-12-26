@@ -42,7 +42,9 @@ export interface Note {
   moment?: 'during' | 'after';
   /** For a moment kept while the film ran: how many seconds in. It may have no words. */
   at?: number;
-  /** What it is about. Without one, it is about the whole film. */
+  /** What it is about. Without any, it is about the whole film. */
+  pillars?: Pillar[];
+  /** The same in notes from when there could only be one. */
   pillar?: Pillar;
   /** The question it answers, as it was asked. */
   question?: string;
@@ -467,14 +469,16 @@ export interface Backup {
 }
 
 /** Something he wrote: a note, a review drafted here, or a review that came from Letterboxd, which has no `id` and is not changed here. */
-export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillar?: Pillar; question?: string; at?: number }
+export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillars: Pillar[]; question?: string; at?: number }
+/** The pillars a note is about, in their own order. */
+export const pillarsOf = ({ pillars, pillar }: Pick<Note, 'pillars' | 'pillar'>): Pillar[] => PILLARS.filter((p) => (pillars ? pillars.includes(p) : p === pillar));
 
 /** Everything he wrote, or only about one film, newest first. What has no date comes last. A moment without a word is not among it. */
 export function wordsOf(library: Library, filmId?: string): Words[] {
   const ours = (item: { filmId: string }) => !filmId || item.filmId === filmId;
   return [
-    ...library.notes.filter((n) => ours(n) && n.text.trim()).map((n): Words => ({ id: n.id, ...(n.at !== undefined && { at: n.at }), filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, question: n.question, pillar: PILLARS.find((p) => p === n.pillar), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
-    ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, kind: 'On Letterboxd' })),
+    ...library.notes.filter((n) => ours(n) && n.text.trim()).map((n): Words => ({ id: n.id, ...(n.at !== undefined && { at: n.at }), filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, question: n.question, pillars: pillarsOf(n), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
+    ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, pillars: [], kind: 'On Letterboxd' })),
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 

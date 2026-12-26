@@ -353,10 +353,10 @@ test('a kept line: without its own quotation marks, and never shown as his words
   assert.equal(lib.lastTime(lib.wordsOf(library, id)), undefined);
 });
 
-test('a note about a pillar says so', () => {
+test('a note says every pillar it is about, in their order, and one saved when there could only be one still does', () => {
   const library = lib.emptyLibrary(), { id } = lib.addFilm(library.films, { title: 'Heat', year: 1995 });
-  library.notes.push({ id: 'n', filmId: id, text: 'far away', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', pillar: 'camera' }, { id: 'odd', filmId: id, text: 'odd', createdAt: '2025-01-01T00:00:00Z', updatedAt: '', pillar: 'plot' as never });
-  assert.deepEqual(lib.wordsOf(library).map((w) => w.pillar), ['camera', undefined]);
+  library.notes.push({ id: 'both', filmId: id, text: 'far and loud', createdAt: '2026-01-02T00:00:00Z', updatedAt: '', pillars: ['sound', 'camera'] }, { id: 'n', filmId: id, text: 'far away', createdAt: '2026-01-01T00:00:00Z', updatedAt: '', pillar: 'camera' }, { id: 'odd', filmId: id, text: 'odd', createdAt: '2025-01-01T00:00:00Z', updatedAt: '', pillar: 'plot' as never });
+  assert.deepEqual(lib.wordsOf(library).map((w) => w.pillars), [['camera', 'sound'], ['camera'], []]);
 });
 
 test('a kept line comes back on films that share a person in the same work, or else a theme', () => {

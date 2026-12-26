@@ -1,12 +1,12 @@
 // How evenings, films, and the Guide hang together: where an evening leads, and what lies between two of them. The rules are in docs/RULES.md.
 import { chaptersOn, type Chapter } from './lessons.ts';
-import { isOut, isWatched, listedAs, momentsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
+import { isOut, isWatched, listedAs, momentsOf, pillarsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
 import { PILLARS, primerOf, voices, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
 type Moment = Note & { at: number };
 /** The moments of the last evening with a film that have words, and are about a pillar. */
-export const momentsAbout = (library: Library, filmId: string, pillar: Pillar): Moment[] => momentsOf(library, filmId).filter((n) => n.text && n.pillar === pillar);
+export const momentsAbout = (library: Library, filmId: string, pillar: Pillar): Moment[] => momentsOf(library, filmId).filter((n) => n.text && pillarsOf(n).includes(pillar));
 
 export interface Next {
   /** What the reader kept that the chapter is about. */

@@ -379,6 +379,32 @@ test('the last evening is large in the Notebook, with its poster at the very top
   await own.close();
 });
 
+test('a note can be about several pillars, and stands under each of them', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}/write-camera`);
+  const full = () => page.locator('.stops [aria-pressed=true]').allTextContents(), bead = (name: string) => page.locator('.stops button', { hasText: name });
+  assert.deepEqual(await full(), ['Camera']);
+  await bead('Sound').tap();
+  await bead('Story').tap();
+  await until('three are chosen', async () => (await full()).length === 3);
+  await bead('Story').tap();
+  await until('one is let go', async () => (await full()).length === 2);
+  await page.locator('textarea').fill('Far away, and loud.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  await page.getByText(/^Note, Camera and Sound, /).waitFor();
+  await visit(page, 'notebook');
+  await page.locator('.turns .sort > button').tap();
+  await page.locator('.choices button', { hasText: 'Film' }).tap();
+  await page.locator('.strip').first().waitFor();
+  assert.deepEqual(await page.locator('.strip h2').allTextContents(), ['Camera', 'Sound']);
+  assert.match((await page.locator('.book .words-of').allTextContents()).join(' '), /Note, also Sound, .*Note, also Camera, /);
+  await page.locator('.book .words-of').first().tap();
+  await until('both are still chosen', async () => (await full()).join() === 'Camera,Sound');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
 test('a note is still there after the app is closed, and so are words not saved yet', async () => {
   const { page, phone: own, errors } = await phone();
   await visit(page, `film/${FILM}/write`);

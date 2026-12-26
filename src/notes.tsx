@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, clockOf, isWatched, lastTime, momentsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { bare, clockOf, isWatched, lastTime, listed, momentsOf, pillarsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -14,9 +14,9 @@ import { COOL, PALE, WARM, WAVES } from './scene.ts';
 import { draft, edit, useStore, wantLook } from './store.ts';
 import { AGAIN, go } from './way.ts';
 
-export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillar, question }: Pick<Note, 'moment' | 'review' | 'from' | 'pillar' | 'question'> = {}) {
+export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillars, question }: Pick<Note, 'moment' | 'review' | 'from' | 'pillars' | 'question'> = {}) {
   const now = new Date().toISOString();
-  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now, ...(moment && { moment }), ...(review && { review }), ...(from && { from }), ...(pillar && { pillar }), ...(question && { question }) });
+  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now, ...(moment && { moment }), ...(review && { review }), ...(from && { from }), ...(pillars?.length && { pillars }), ...(question && { question }) });
 }
 
 export const ABOUT = ' about', ASKED = ' asked'; // what a draft is about is kept beside it, and the question it answers: its id, or nothing once it was skipped
@@ -31,7 +31,8 @@ export function useDraft(key: string, before = '', beside: (unsaved: Record<stri
   };
 }
 
-const about = (w: Words, pillar: Pillar | null | undefined = w.pillar) => [w.kind, w.at !== undefined && clockOf(w.at), pillar && pillarName(pillar), w.date && day(w.date)].filter(Boolean).join(', ');
+const named = (pillars: Pillar[]) => listed(pillars.map(pillarName));
+const about = (w: Words, pillars = named(w.pillars)) => [w.kind, w.at !== undefined && clockOf(w.at), pillars, w.date && day(w.date)].filter(Boolean).join(', ');
 /** The words themselves, under the question they answer. A line he kept stands in quotation marks, over who wrote it. */
 const Said = ({ words: { text, from, question } }: { words: Words }) => <>{question && <span class="caption soft">{question}</span>}<span class={size(text)}>{from ? `“${text}”` : text}</span>{from && <span class="caption soft">{from.author} ({from.outlet})</span>}</>;
 const size = (text: string) => (text.length > 260 ? 'wrote long' : 'wrote');
@@ -140,9 +141,9 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
     if (note || review || from) return;
     if (asks) unsaved[key + ASKED] ??= now!.id; else if (value) unsaved[key + ASKED] = ''; else delete unsaved[key + ASKED];
   }), { text, write, save } = draftOf;
-  const pillar = PILLARS.find((p) => p === (library.unsaved[key + ABOUT] ?? note?.pillar ?? page.slice(6)));
+  const chosen = library.unsaved[key + ABOUT]?.split(/\s+/) ?? (note ? pillarsOf(note) : [page.slice(6)]), pillars = PILLARS.filter((p) => chosen.includes(p));
   // A question stands over a new note once the film has been seen, and over the note that answered it.
-  const all = questionsFor(film.id, pillar, library.notes.flatMap((n) => (n.filmId === film.id && n.question ? [n.question] : [])));
+  const asked = (of: Pillar[]) => questionsFor(film.id, of, library.notes.flatMap((n) => (n.filmId === film.id && n.question ? [n.question] : []))), all = asked(pillars);
   const kept = library.unsaved[key + ASKED] ?? (!note && text.trim() ? '' : undefined), asks = !review && !from && (note ? !!note.question : isWatched(library, film) && all.length > 0);
   const now = asks && !note ? QUESTIONS.find((q) => q.id === kept) ?? all[0] : undefined, question = asks && kept !== '' ? note?.question ?? now!.text : undefined;
   const ask = (id: string) => { void draft((unsaved) => { unsaved[key + ASKED] = id; }); };
@@ -158,15 +159,16 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
       )}
       onSave={() => keep((notes) => {
         const old = note && notes.find((n) => n.id === note.id);
-        if (old) { old.text = words; old.updatedAt = new Date().toISOString(); if (pillar) old.pillar = pillar; else delete old.pillar; if (question) old.question = question; else delete old.question; } else addNote(notes, film.id, words, { review, from, pillar, question });
+        if (old) { old.text = words; old.updatedAt = new Date().toISOString(); delete old.pillar; if (pillars.length) old.pillars = pillars; else delete old.pillars; if (question) old.question = question; else delete old.question; } else addNote(notes, film.id, words, { review, from, pillars, question });
       })}
       about={!review && !from && (
         <div class="about">
-          <p class="caption soft">What is it about? Leave it for the whole film.</p>
-          <Stops on={pillar} film={film} pick={(p) => { void draft((unsaved) => {
-            unsaved[key + ABOUT] = p === pillar ? '' : p;
-            // The question goes with the pillar, but never changes over words already written.
-            if (now && question) { if (text.trim()) unsaved[key + ASKED] = now.id; else delete unsaved[key + ASKED]; }
+          <p class="caption soft">What is it about? Choose any, or none for the whole film.</p>
+          <Stops on={pillars} film={film} pick={(p) => { void draft((unsaved) => {
+            const next = PILLARS.filter((other) => pillars.includes(other) !== (other === p));
+            unsaved[key + ABOUT] = next.join(' ');
+            // The question stays while it is about one of them, and never changes over words already written.
+            if (now && question) { if (text.trim() || asked(next).includes(now)) unsaved[key + ASKED] = now.id; else delete unsaved[key + ASKED]; }
           }); }} />
         </div>
       )}
@@ -174,22 +176,22 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
   );
 }
 
-/** The five pillars as beads on a ribbon in the film's colour. The full one is chosen. */
-function Stops({ film, on, pick }: { film: Film; on?: Pillar; pick: (pillar: Pillar) => void }) {
+/** The five pillars as beads on a ribbon in the film's colour. The full ones are chosen. */
+function Stops({ film, on, pick }: { film: Film; on: Pillar[]; pick: (pillar: Pillar) => void }) {
   const colour = useLook(film).colours[0], full = useRef<number[]>([]);
   return (
     <div class="stops">
       <Picture draw={(g, w, h, t) => {
-        full.current = PILLARS.map((p, i) => { const goal = p === on ? 1 : 0, now = full.current[i] ?? goal; return moving() ? now + (goal - now) * 0.16 : goal; });
+        full.current = PILLARS.map((p, i) => { const goal = on.includes(p) ? 1 : 0, now = full.current[i] ?? goal; return moving() ? now + (goal - now) * 0.16 : goal; });
         drawStops(g, w, h, t, colour, full.current);
       }} />
-      {PILLARS.map((p) => <button key={p} aria-pressed={p === on} onClick={() => pick(p)}>{pillarName(p)}</button>)}
+      {PILLARS.map((p) => <button key={p} aria-pressed={on.includes(p)} onClick={() => pick(p)}>{pillarName(p)}</button>)}
     </div>
   );
 }
 
-/** Some words in the Notebook. Touching them opens them for a change, or the film's notes where they cannot be changed here. */
-const Entry = ({ film, words: w }: { film: Film; words: Words }) => <a class="words-of" href={filmPath(film, w.id ? `edit-${w.id}` : 'notes')}><Said words={w} /><span class="caption soft">{w.from ? w.date && day(w.date) : about(w, null)}</span></a>;
+/** Some words in the Notebook, `under` the name of a pillar or not. Under one, the others they are about are named. Touching them opens them for a change, or the film's notes where they cannot be changed here. */
+const Entry = ({ film, words: w, under }: { film: Film; words: Words; under?: Pillar }) => <a class="words-of" href={filmPath(film, w.id ? `edit-${w.id}` : 'notes')}><Said words={w} /><span class="caption soft">{w.from ? w.date && day(w.date) : about(w, under && w.pillars.length > 1 ? `also ${named(w.pillars.filter((p) => p !== under))}` : '')}</span></a>;
 
 /** Part of a pillar's picture, drawn for one film, with the pillar's name standing in it. */
 function Strip({ pillar, film, tall }: { pillar: Pillar; film: Film; tall?: boolean }) {
@@ -217,7 +219,7 @@ function Rest({ name, film, words }: { name: string; film: Film; words: Words[] 
 }
 
 /** One film and some of his words about it, under its poster. */
-function Chapter({ film, words }: { film: Film; words: Words[] }) {
+function Chapter({ film, words, under }: { film: Film; words: Words[]; under?: Pillar }) {
   const colour = useLook(film).colours[0], lengths = lengthsOf((words.find((w) => !w.from) ?? words[0]).text);
   return (
     <section class="chapter">
@@ -225,7 +227,7 @@ function Chapter({ film, words }: { film: Film; words: Words[] }) {
         <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[14, colour], [31, mix(colour, GROUND, 0.6)]], 11)} />
         <Poster film={film} /><h2 class={film.title.length > 24 ? 'soft-long' : ''}>{film.title}</h2>
       </a>
-      {words.map((w, i) => <Entry key={w.id ?? i} film={film} words={w} />)}
+      {words.map((w, i) => <Entry key={w.id ?? i} film={film} words={w} under={under} />)}
     </section>
   );
 }
@@ -271,7 +273,7 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
   const { library } = useStore();
   const box = useRef<HTMLDivElement>(null), shade = useRef<HTMLDivElement>(null);
   const films = [...new Set(all.map((w) => w.filmId))].map((id) => library.films.find((f) => f.id === id)!);
-  const film = films.find((f) => f.id === now.film) ?? films[0], pillar = now.pillar ?? all.find((w) => w.pillar)?.pillar ?? PILLARS[0];
+  const film = films.find((f) => f.id === now.film) ?? films[0], pillar = now.pillar ?? all.find((w) => w.pillars.length)?.pillars[0] ?? PILLARS[0];
   useOpenTop();
   // The name and the icons at the top get a ground of their own once the large name has gone up behind them.
   useLayoutEffect(() => {
@@ -293,7 +295,7 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
         <Sort sorts={WAYS} order={{ by: now.way, back: false }} sorted={now.way !== 'Evening'} choose={(way) => { turn({ way: way as Way }); scrollTo(0, 0); }} />
         <button class="find" aria-label="Find in your notes" onClick={() => atOnce(() => turn({ query: '' }))}><Glass /></button>
       </div>
-      {now.way === 'Evening' ? <ByEvening /> : now.way === 'Film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillar === pillar)} turn={turn} />}
+      {now.way === 'Evening' ? <ByEvening /> : now.way === 'Film' ? <ByFilm films={films} film={film} words={all.filter((w) => w.filmId === film.id)} turn={turn} /> : <ByPillar films={films} pillar={pillar} words={all.filter((w) => w.pillars.includes(pillar))} turn={turn} />}
     </div>
   );
 }
@@ -309,7 +311,7 @@ const POSTER = 66; // px from the top of an evening to the middle of its poster
 function Night({ evening: { film, day: on, words }, before, tie, first }: { evening: Evening; before?: Evening; tie: ReturnType<typeof between>; first: boolean }) {
   const look = useLook(film), older = useLook(before?.film ?? film), { box, beads } = useBeads(), colour = look.colours[0];
   // The day of a note is said only when it is another one.
-  const under = (w: Words) => [w.at !== undefined ? clockOf(w.at) : w.kind, w.pillar && pillarName(w.pillar), w.date && day(w.date) !== (on && day(on)) && day(w.date)].filter(Boolean).join(', ');
+  const under = (w: Words) => [w.at !== undefined ? clockOf(w.at) : w.kind, named(w.pillars), w.date && day(w.date) !== (on && day(on)) && day(w.date)].filter(Boolean).join(', ');
   const head = useRef<HTMLElement>(null), when = on && <p class="caption" style={{ color: legible(colour) }}>{day(on)}</p>;
   useTitleCard(head, useMissing(film));
   return (
@@ -343,8 +345,8 @@ function ByFilm({ films, film, words, turn }: { films: Film[]; film: Film; words
         <header ref={head}><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film, 'notes')}>{film.title}</a></h1></header>
       </div>
       <div class="row-of" ref={row}>{films.map((f) => <button key={f.id} aria-label={f.title} aria-pressed={f.id === film.id} onClick={() => turn({ film: f.id })}><Poster film={f} /></button>)}</div>
-      {PILLARS.map((p) => { const mine = words.filter((w) => w.pillar === p); return mine.length > 0 && <section key={p}><Strip pillar={p} film={film} />{mine.map((w) => <Entry key={w.id} film={film} words={w} />)}</section>; })}
-      <Rest name="The whole film" film={film} words={words.filter((w) => !w.pillar && !w.from)} />
+      {PILLARS.map((p) => { const mine = words.filter((w) => w.pillars.includes(p)); return mine.length > 0 && <section key={p}><Strip pillar={p} film={film} />{mine.map((w) => <Entry key={w.id} film={film} words={w} under={p} />)}</section>; })}
+      <Rest name="The whole film" film={film} words={words.filter((w) => !w.pillars.length && !w.from)} />
       <Rest name="Lines you kept" film={film} words={words.filter((w) => w.from)} />
     </div>
   );
@@ -355,9 +357,9 @@ function ByPillar({ films, pillar, words, turn }: { films: Film[]; pillar: Pilla
   return (
     <>
       <Strip pillar={pillar} film={first} tall />
-      <Stops film={first} on={pillar} pick={(p) => turn({ pillar: p })} />
-      {mine.map((f) => <Chapter key={f.id} film={f} words={words.filter((w) => w.filmId === f.id)} />)}
-      {!mine.length && <p class="body soft">Nothing here yet. Under the paper you can choose which pillar a note is about.</p>}
+      <Stops film={first} on={[pillar]} pick={(p) => turn({ pillar: p })} />
+      {mine.map((f) => <Chapter key={f.id} film={f} words={words.filter((w) => w.filmId === f.id)} under={pillar} />)}
+      {!mine.length && <p class="body soft">Nothing here yet. Under the paper you can choose which pillars a note is about.</p>}
     </>
   );
 }
