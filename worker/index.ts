@@ -66,9 +66,11 @@ async function films(request: Request, env: Env, context: Context, cache: Pick<C
     if (poster) {
       const image = await get(`https://image.tmdb.org/t/p/${poster[1]}/${poster[2]}`);
       if (image.status === 404) return refuse(404, 'TMDB has no such poster.');
-      if (!image.ok || !image.headers.get('content-type')?.startsWith('image/')) throw new Error(`TMDB answered ${image.status} for a poster`);
+      // TMDB leaves the type of some large posters out. Then the name says it.
+      const type = image.headers.get('content-type') ?? (poster[2].endsWith('.png') ? 'image/png' : 'image/jpeg');
+      if (!image.ok || !type.startsWith('image/')) throw new Error(`TMDB answered ${image.status} for a poster`);
       // The phone reads the date to know when its own copy is too old.
-      response = new Response(image.body, { headers: { ...headers, 'content-type': image.headers.get('content-type')!, 'cache-control': `public, max-age=${POSTER_KEPT}`, date: new Date().toUTCString(), 'access-control-expose-headers': 'date' } });
+      response = new Response(image.body, { headers: { ...headers, 'content-type': type, 'cache-control': `public, max-age=${POSTER_KEPT}`, date: new Date().toUTCString(), 'access-control-expose-headers': 'date' } });
     } else {
       const answer = people ? { person: await person(Number(id), env.TMDB_KEY, get) } : text ? await search(text, env.TMDB_KEY, get) : { film: await details({ title, year: Number(year) || null, tmdbId: Number(id) || null }, env.TMDB_KEY, get) };
       response = Response.json(answer, { headers: { ...headers, 'cache-control': `public, max-age=${24 * HOUR}` } });

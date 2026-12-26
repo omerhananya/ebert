@@ -147,6 +147,15 @@ test('worker: brings posters, only from TMDB, and keeps them', async () => {
   assert.equal(asked.length, 1);
 });
 
+test('worker: a poster whose type TMDB leaves out is still brought', async () => {
+  const { call } = setup(() => new Response(new Uint8Array([255, 216]))); // bytes alone have no type
+  for (const [name, type] of [['abcdefghij12.jpg', 'image/jpeg'], ['abcdefghij12.png', 'image/png']]) {
+    const response = await call(`/posters/w780/${name}`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), type);
+  }
+});
+
 test('worker: a failure at TMDB is not kept, and the key stays out of the log', async (t) => {
   const log = t.mock.method(console, 'error', () => {});
   const { call, asked } = setup((url) => { throw new Error(`could not reach ${url}`); });
