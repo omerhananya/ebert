@@ -39,7 +39,7 @@ export function SettingsPage({ page }: { page: string }) {
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
     <>
-      <div class={page === 'letterboxd' ? 'manual whole' : 'manual'}>
+      <div class={page === 'letterboxd' ? 'manual fits' : 'manual'}>
         <header class="pinned">
           <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, [WARM, PALE, COOL]); }} />
           <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>

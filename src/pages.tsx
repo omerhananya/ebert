@@ -272,7 +272,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
 function Hung({ theme, colour, films }: { theme: string; colour: string; films: ReturnType<typeof alsoAbout> }) {
   const { box, beads } = useBeads();
   return (
-    <section class="hung" ref={box}>
+    <section class="also-in" ref={box}>
       <Picture draw={(g, w, h, t) => drawHung(g, w, h, t, colour, 14, beads(g))} />
       <h2 class="caption">{theme} is also in</h2>
       <ol>{films.map(({ film, page }) => <Hanging key={film.id} film={film} page={page} />)}</ol>
