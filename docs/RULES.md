@@ -7,7 +7,9 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Matching:** two records are the same film if their Letterboxd film links match, otherwise if their TMDB ids match, otherwise if title and year match and no link or id contradicts it.
 - **Film link:** a diary link is reduced to the film's own Letterboxd link before films are compared.
 - **Export links:** the export's short links cannot be read as film links, so a film from the export is matched by title and year the first time and by its short link after that.
-- **Viewings:** a feed entry and an export diary row are the same viewing if they are for the same film on the same day.
+- **Importing again:** the short links in the export say which film and which diary entry a row is, so a film given a new title or year there stays the same film, and a corrected date, rating, rewatch, or review is corrected here. Two films with one title and one year stay two. Nothing is taken away because it is missing from the export.
+- **Saving:** every change is made to what is on the phone at that moment, so two open tabs never undo each other. A change that cannot be saved is tried once more, then taken back, and every page says so until something can be saved. Words being typed stay.
+- **Restoring:** a backup is checked whole first. If anything in it is wrong, nothing is restored.
 - **Watched:** a film is watched if it has a viewing, is in the export's watched file, or was marked watched here.
 - **Rating:** the rating shown is from the latest rated viewing, otherwise from the export's ratings file.
 - **TMDB:** a film with no TMDB id takes the first search result with the same title and year, or none.

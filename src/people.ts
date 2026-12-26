@@ -73,7 +73,8 @@ const MOST = 24;
 export function filmsOf(person: Person, work: Work, today: string, keep: (film: Credit) => boolean): Credit[] {
   const out = person.films.filter((f) => f.works.includes(work) && f.released && f.released <= today);
   const least = Math.max(0, ...out.map((f) => f.votes)) / 100;
-  const known = out.filter((f) => keep(f) || f.votes >= least).sort((a, b) => Number(keep(b)) - Number(keep(a)) || b.votes - a.votes).slice(0, MOST);
+  const kept = out.filter(keep), rest = out.filter((f) => !keep(f) && f.votes >= least).sort((a, b) => b.votes - a.votes);
+  const known = [...kept, ...rest.slice(0, Math.max(0, MOST - kept.length))];
   return known.sort((a, b) => a.released.localeCompare(b.released) || a.title.localeCompare(b.title));
 }
 

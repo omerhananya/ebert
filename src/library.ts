@@ -99,6 +99,8 @@ export function findFilm(films: Film[], ref: FilmRef): Film | undefined {
 /** The film's name in an id made below, or nothing where the id has none. */
 export const nameIn = (id: string) => { const name = plain(id.replace(/-(\d{4}|undated)(-\d{1,2})?$/, '')); return name === 'film' ? '' : name; };
 
+const idFor = (ref: FilmRef) => `${plain(ref.title).replaceAll(' ', '-') || 'film'}-${ref.year ?? 'undated'}`;
+
 /** Finds the film or adds it, and fills in any link or id it lacked. Changes `films`. */
 export function addFilm(films: Film[], ref: FilmRef): Film {
   const known = findFilm(films, ref);
@@ -107,7 +109,7 @@ export function addFilm(films: Film[], ref: FilmRef): Film {
     known.tmdbId ??= ref.tmdbId ?? null;
     return known;
   }
-  const base = `${plain(ref.title).replaceAll(' ', '-') || 'film'}-${ref.year ?? 'undated'}`;
+  const base = idFor(ref);
   let id = base;
   for (let n = 2; films.some((f) => f.id === id); n++) id = `${base}-${n}`;
   const film: Film = {
@@ -156,14 +158,37 @@ export interface LetterboxdExport {
   reviews: ExportViewing[];
 }
 
-/** Safe to repeat: updates what it knows, adds what it does not, and never touches notes. */
+/** Safe to repeat: updates what it knows, adds what it does not, and never touches notes. What was put right on Letterboxd is put right here. */
 export function mergeExport(before: Library, data: LetterboxdExport, today: string): Library {
   const library = copy(before);
+  const byLink = new Map<string, Film>(), byName = new Map<string, Film[]>(), nameOf = (of: FilmRef) => `${plain(of.title)} ${of.year}`;
+  const note = (film: Film) => {
+    if (film.shortLink) byLink.set(film.shortLink, film);
+    const named = byName.get(nameOf(film));
+    if (!named) byName.set(nameOf(film), [film]); else if (!named.includes(film)) named.push(film);
+  };
+  library.films.forEach(note);
+  const add = (row: ExportRow): Film => {
+    let id = idFor(row);
+    for (let n = 2; ids.has(id); n++) id = `${idFor(row)}-${n}`;
+    ids.add(id);
+    const film: Film = { id, title: row.title, year: row.year, filmLink: row.filmLink ?? null, tmdbId: row.tmdbId ?? null, shortLink: null, seen: false, markedWatched: null, rating: null };
+    library.films.push(film);
+    note(film);
+    return film;
+  };
+  const ids = new Set(library.films.map((f) => f.id));
+  /** The film a row's link leads to. Two films can have one title and one year, and then only their links tell them apart. */
   const film = (row: ExportRow) => {
-    const known = library.films.find((f) => f.shortLink === row.link);
-    if (known) return known;
-    const found = addFilm(library.films, row);
-    found.shortLink ??= row.link;
+    const known = byLink.get(row.link);
+    if (known) {
+      // It can have been given another title or year there since.
+      if (known.title !== row.title || known.year !== row.year) { known.title = row.title; known.year = row.year; note(known); }
+      return known;
+    }
+    const found = byName.get(nameOf(row))?.find((f) => !f.shortLink) ?? add(row);
+    found.shortLink = row.link;
+    note(found);
     return found;
   };
 
@@ -177,17 +202,18 @@ export function mergeExport(before: Library, data: LetterboxdExport, today: stri
   for (const row of data.ratings) film(row).rating = row.rating;
   const liked = new Set(data.liked.map((row) => film(row).id));
 
-  // Diary and review links point at the viewing, not the film.
-  for (const row of [...data.diary, ...data.reviews]) {
-    const { id } = addFilm(library.films, row);
-    const known =
-      library.viewings.find((v) => v.exportLink === row.link) ??
-      library.viewings.find((v) => !v.exportLink && v.filmId === id && v.date === row.date);
-    if (known) {
-      known.exportLink = row.link;
-      known.rating = row.rating ?? known.rating;
-      known.review = row.review ?? known.review;
-    } else {
+  // Diary and review links point at the viewing, not the film. A review is written about a viewing in the diary, so the two are one row.
+  const rows = new Map<string, ExportViewing>();
+  for (const row of [...data.diary, ...data.reviews]) rows.set(row.link, { ...row, date: row.date ?? rows.get(row.link)?.date ?? null, review: row.review ?? rows.get(row.link)?.review ?? null });
+  const byId = new Map(library.films.map((f) => [f.id, f])), byEntry = new Map(library.viewings.flatMap((v) => (v.exportLink ? [[v.exportLink, v] as const] : [])));
+  const loose = library.viewings.filter((v) => !v.exportLink);
+  for (const row of rows.values()) {
+    const named = byName.get(nameOf(row)), entry = byEntry.get(row.link);
+    // The row has no link to its film. Of two with one name, the one that has been watched is meant.
+    const { id } = byId.get(entry?.filmId ?? '') ?? named?.find((f) => f.seen) ?? named?.[0] ?? add(row);
+    const known = entry ?? loose.find((v) => !v.exportLink && v.filmId === id && v.date === row.date);
+    if (known) Object.assign(known, { exportLink: row.link, date: row.date, rating: row.rating, rewatch: row.rewatch, review: row.review });
+    else {
       library.viewings.push({
         filmId: id, date: row.date, rating: row.rating, liked: liked.has(id), rewatch: row.rewatch, review: row.review,
         feedId: null, entryLink: null, exportLink: row.link,
@@ -258,8 +284,9 @@ export function picks(library: Library, left: Film[], details: Details): Film[] 
     left.splice(left.indexOf(film), 1);
   };
   const last = watchedLatest(library).find((w) => w.date)?.film;
-  const director = last && details(last).director;
-  const same = director && left.find((f) => details(f).director === director);
+  // A pack writes two directors with "and", and TMDB's are a list, so they are compared one by one.
+  const directors = (film: Film) => details(film).director?.split(/, and |, | and /) ?? [], made = last ? directors(last) : [];
+  const same = left.find((f) => directors(f).some((name) => made.includes(name)));
   if (same) take(same);
   else if (last?.year) take(left.find((f) => f.year === last.year));
   const short = left.filter((f) => details(f).runtime).sort((a, b) => details(a).runtime! - details(b).runtime!);
@@ -395,7 +422,10 @@ export function markNext(library: Library, url: string) {
   if (now === 'read') delete library.marks[url]; else library.marks[url] = now ? 'read' : 'later';
 }
 /** A copied line without the quotation marks around it, as the app sets its own. */
-export const bare = (line: string) => line.trim().replace(/^["“”«„]+|["“”»]+$/g, '').trim();
+export const bare = (line: string) => {
+  const said = line.trim(), inside = said.slice(1, -1);
+  return /^["“”«„]/.test(said) && /["“”»]$/.test(said) && !/["“”«»„]/.test(inside) ? inside.trim() : said;
+};
 
 export const makeBackup = (library: Library, savedAt: string): Backup => ({ app: 'ebert', version: 1, savedAt, library });
 
@@ -408,11 +438,22 @@ export function readBackup(text: string): Backup {
   }
   if (data?.app !== 'ebert' || !data.library) throw new Error('This file is not an Ebert backup.');
   if (data.version !== 1) throw new Error('This backup was made by a newer version of Ebert.');
-  const empty = emptyLibrary();
-  for (const key of ['films', 'viewings', 'watchlist', 'notes'] as const)
-    if (!Array.isArray(data.library[key])) throw new Error('This backup is damaged, so nothing was restored.');
-  const ids = new Set(data.library.films.map((f: Film) => f?.id));
-  const owned = [...data.library.viewings, ...data.library.watchlist, ...data.library.notes];
-  if (owned.some((item) => !ids.has(item?.filmId))) throw new Error('This backup is damaged, so nothing was restored.');
-  return { ...data, library: { ...empty, ...data.library } };
+  const damaged = new Error('This backup is damaged, so nothing was restored.');
+  const all = { ...emptyLibrary(), ...data.library };
+  const isText = (value: unknown) => typeof value === 'string', maybe = (is: (value: any) => boolean) => (value: unknown) => value == null || is(value);
+  const number = (value: unknown) => typeof value === 'number' && Number.isFinite(value);
+  // Only addresses on the web are ever opened.
+  const link = (value: unknown) => isText(value) && /^https:\/\//.test(value as string);
+  const each = (list: unknown, parts: Record<string, (value: any) => boolean>) => Array.isArray(list) && list.every((item) => item && typeof item === 'object' && Object.entries(parts).every(([name, is]) => is(item[name])));
+  const words = (of: unknown) => !!of && typeof of === 'object' && !Array.isArray(of) && Object.values(of).every(isText);
+  const fine = ['films', 'viewings', 'watchlist', 'notes'].every((name) => Array.isArray(data.library[name]))
+    && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number) })
+    && each(all.viewings, { filmId: isText, date: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
+    && each(all.watchlist, { filmId: isText, added: isText })
+    && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(from[name])) && link(from.url)) })
+    && words(all.unsaved) && words(all.marks) && [all.pinned, all.then, all.lastImport, all.lastBackup].every(maybe(isText));
+  if (!fine) throw damaged;
+  const ids = new Set(all.films.map((f: Film) => f.id));
+  if (ids.size !== all.films.length || [...all.viewings, ...all.watchlist, ...all.notes].some((item) => !ids.has(item.filmId))) throw damaged;
+  return { ...data, library: all };
 }

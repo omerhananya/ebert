@@ -25,8 +25,19 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
     .then((keys) => Promise.all(keys.filter((key) => key !== SHELL && key !== POSTERS).map((key) => caches.delete(key))))
-    .then(() => self.clients.claim()));
+    .then(() => self.clients.claim())
+    .then(() => clear()));
 });
+
+const MOST = 1500; // posters
+// Posters nobody has looked at for months would otherwise stay for ever. The oldest go first.
+async function clear() {
+  const cache = await caches.open(POSTERS), kept = [];
+  for (const request of await cache.keys()) kept.push([request, Date.parse((await cache.match(request, { ignoreVary: true }))?.headers.get('date')) || 0]);
+  kept.sort((a, b) => b[1] - a[1]);
+  await Promise.all(kept.filter(([, at], i) => i >= MOST || Date.now() - at > KEPT).map(([request]) => cache.delete(request, { ignoreVary: true })));
+}
+let cleared = 0;
 
 async function savedFirst(request) {
   const cache = await caches.open(SHELL);
@@ -48,7 +59,10 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   // The smallest copies are only compared with each other, once, and are not kept.
   if (request.url.startsWith('${API}/posters/w154/')) return;
-  if (request.url.startsWith('${API}/posters/')) return event.respondWith(poster(request));
+  if (request.url.startsWith('${API}/posters/')) {
+    if (Date.now() - cleared > 24 * 3600 * 1000) { cleared = Date.now(); event.waitUntil(clear()); }
+    return event.respondWith(poster(request));
+  }
   const { scope } = self.registration;
   if (!request.url.startsWith(scope) || /^(data|packs)\\//.test(request.url.slice(scope.length))) return;
   event.respondWith(savedFirst(request));

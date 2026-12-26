@@ -46,6 +46,7 @@ export function sharedNotes(films: Film[], meta: Record<string, Meta | undefined
   });
 }
 
+const WEIGHS = [0.6, 0.25, 0.15], REMEMBERED = 40;
 /**
  * Starts at the first film with a pack, or else at the first. Films whose details are not known yet follow at the end, as they came.
  * `films` come newest first. The same films with the same details always give the same order.
@@ -60,24 +61,45 @@ export function leadOn(films: Film[], meta: Record<string, Meta | undefined>, co
   const links = known.map(() => new Map<number, Link[]>());
   for (const at of works.values()) for (const a of at) for (const b of at) if (a !== b && !links[a].has(b)) links[a].set(b, shared(meta[known[a].id]!, meta[known[b].id]!));
   const partners = links.map((row) => [...row].flatMap(([i, l]) => (l.length ? [i] : [])).sort((a, b) => a - b));
-  const apart = known.map((_, a) => known.map((_, b) => {
-    const [p, q] = [tones[a], tones[b]];
+  // How far apart two films are in colour. In a long list there are too many pairs to keep, so it is worked out when it is asked for.
+  const apart = (a: number, b: number) => {
+    const p = tones[a], q = tones[b];
     if (!p || !q) return 0.2;
-    return [0.6, 0.25, 0.15].reduce((sum, w, i) => { const [x, y] = [p[i] ?? p[0], q[i] ?? q[0]]; return sum + w * Math.hypot((x[0] - y[0]) * 0.6, x[1] - y[1], x[2] - y[2]); }, 0);
-  }));
-  const nearest = apart.map((row, a) => row.map((_, b) => b).filter((b) => b !== a).sort((x, y) => row[x] - row[y] || x - y));
+    let sum = 0;
+    for (let i = 0; i < 3; i++) { const x = p[i] ?? p[0], y = q[i] ?? q[0], light = (x[0] - y[0]) * 0.6, green = x[1] - y[1], blue = x[2] - y[2]; sum += WEIGHS[i] * Math.sqrt(light * light + green * green + blue * blue); }
+    return sum;
+  };
+  /** The closest films to one that are still to come: `many` of them, the closest first. */
+  const closest = (a: number, many: number): number[] => {
+    const best: number[] = [], far: number[] = [];
+    for (let b = 0; b < N; b++) {
+      if (b === a || gone[b]) continue;
+      const d = apart(a, b);
+      if (best.length === many && d >= far[many - 1]) continue;
+      let at = best.length;
+      while (at && far[at - 1] > d) at--;
+      best.splice(at, 0, b); far.splice(at, 0, d);
+      if (best.length > many) { best.pop(); far.pop(); }
+    }
+    return best;
+  };
+  const near: (number[] | undefined)[] = [];
+  /** The five closest. A longer list is remembered, and looked up again only once most of it has been used. */
+  const nearest = (a: number): number[] => {
+    let left = near[a]?.filter((b) => !gone[b]);
+    if (!left || (left.length < 5 && near[a]!.length === REMEMBERED)) left = (near[a] = closest(a, REMEMBERED));
+    return left.slice(0, 5);
+  };
   const used = new Map<string, number>(), gone = new Uint8Array(N), path: number[] = [];
 
   /** The best film to go on to, looking a few films ahead so that none is left stranded. Whoever led here last does not lead on. */
   const next = (from: number, last: string | undefined, deep: number): { value: number; to: number; link?: Link } | null => {
-    const near: number[] = [];
-    for (const b of nearest[from]) { if (!gone[b]) near.push(b); if (near.length === 5) break; }
     // In a long list only the closest of many who share someone are weighed.
-    const ways = [...new Set([...partners[from].filter((b) => !gone[b]).sort((x, y) => apart[from][x] - apart[from][y]).slice(0, 12), ...near])];
+    const ways = [...new Set([...partners[from].filter((b) => !gone[b]).sort((x, y) => apart(from, x) - apart(from, y)).slice(0, 12), ...nearest(from)])];
     let best: { value: number; to: number; link?: Link } | null = null;
     for (const to of ways) {
       const link = [...links[from].get(to) ?? []].filter((l) => l.name !== last).sort((x, y) => (used.get(x.name) ?? 0) - (used.get(y.name) ?? 0) || y.weight - x.weight)[0];
-      let value = -apart[from][to] * 0.8;
+      let value = -apart(from, to) * 0.8;
       // A film with few other ways to it goes first.
       if (link) value += link.weight + 0.6 / (1 + partners[to].filter((b) => !gone[b] && b !== to).length) - (used.get(link.name) ?? 0) * 0.12;
       if (deep) { gone[to] = 1; value += 0.7 * (next(to, link?.name, deep - 1)?.value ?? 0); gone[to] = 0; }

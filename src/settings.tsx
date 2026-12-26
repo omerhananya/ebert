@@ -158,7 +158,7 @@ function Letterboxd() {
     setSaid('Reading the export');
     try {
       const data = readExport(new Uint8Array(await file.arrayBuffer()));
-      setSaid((await setLibrary(mergeExport(state.library, data, today()))) ? 'Imported.' : '');
+      setSaid((await setLibrary((library) => mergeExport(library, data, today()))) ? 'Imported.' : '');
     } catch (error) { setSaid(words(error)); }
   };
   return (
@@ -190,9 +190,8 @@ function Keep() {
     try { setBackup(readBackup(await file.text())); setSaid(''); } catch (error) { setSaid(words(error)); }
   };
   const restore = async () => {
-    const done = await setLibrary(backup!.library);
+    try { setSaid((await setLibrary(() => backup!.library)) ? 'Restored.' : ''); } catch { setSaid('This backup is damaged, so nothing was restored.'); }
     setBackup(null);
-    setSaid(done ? 'Restored.' : '');
   };
   return (
     <>

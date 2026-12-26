@@ -4,6 +4,9 @@ import { chapterAt, partOf } from './lessons.ts';
 // The browser's own history is kept to those levels, so the phone's swipe back follows them too.
 
 /** Sent when the tab he is on is touched again. */
+/** The parts of an address. One that was typed or cut wrongly is taken as it stands. */
+export const partsOf = (route: string) => route.split('/').map((part) => { try { return decodeURIComponent(part); } catch { return part; } });
+
 export const AGAIN = 'again';
 
 const HOME = 'films';

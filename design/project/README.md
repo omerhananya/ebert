@@ -213,6 +213,8 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - **Things in the Guide have depth where the idea is about depth or movement**, by perspective, overlap, and line, never by gloss: the weights of Cause and effect run away from you, and The moving camera goes along rails.
 - **A line only goes between two things.** There is none under the last one in a list.
 - **The links to other sites** at the foot of a film's page stand across the whole page, over the tabs.
+- **When something cannot be saved**, a small slip of paper says so above the tabs, on every page, and the words stay where they were written. It goes away by itself once something can be saved again.
+- **A second tap that comes at once never deletes.** It was meant for the first button.
 - **The tour** never scrolls. It is like the opening titles of a film (decided on 26 December 2026, board 182): six pages, Ebert, Tonight, Films, A film, Guide, and Notebook, each with one picture, one large name, and one line. The bar is the ribbon of beads. It opens by itself on the first visit only, `Skip` is always there, and it can be found in Settings. Nothing is explained at length.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.

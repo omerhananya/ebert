@@ -402,7 +402,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .cover .poster { border-radius: 0; }
 .cover .poster .voice { display: none; } /* its name is right below */
 .tonight section { position: relative; display: grid; align-items: end; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
-.words-of { grid-area: 1 / 1; display: grid; gap: 8px; min-width: 0; }
+.tonight .words-of { grid-area: 1 / 1; display: grid; gap: 8px; min-width: 0; }
 .tonight section a, .tonight section button { pointer-events: auto; }
 .tonight [inert] :is(a, button) { pointer-events: none; }
 .clears { z-index: 3; pointer-events: none; overflow: hidden; }
@@ -615,3 +615,10 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .titles:has(.btn) .idea { min-height: 2.5em; }
 .skip { position: absolute; right: 0; top: var(--top); display: flex; align-items: center; min-height: 54px; padding: 0 22px; color: var(--ink); isolation: isolate; }
 .skip::before { content: ""; position: absolute; z-index: -1; inset: 9px 8px; border-radius: 18px; background: var(--ground); }
+
+/* Something could not be saved. It is said on every page, over whatever is there. */
+.trouble { position: fixed; z-index: 20; bottom: calc(var(--foot, 72px) + 10px); left: var(--space-4); right: var(--space-4); margin: 0 auto; max-width: 528px; padding: 14px 16px; border-radius: var(--radius-poster); background: var(--paper, #e5ddcf); color: #1f1c1a; }
+.lost-page { display: grid; align-content: center; justify-items: start; gap: 24px; min-height: 100dvh; padding: 0 var(--space-4); }
+.lost-page h1 { font: 400 2.25rem/1.05 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
+main:focus { outline: none; } /* it only gives a screen reader its place */
+:is(.writing, .watch-mode, .dark-step) ~ .trouble { bottom: calc(var(--base) + 10px); } /* these have no tabs */
