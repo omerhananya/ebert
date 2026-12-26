@@ -112,7 +112,49 @@ test('watchlist: packs first, then newest added, dropping films watched since', 
   eraserhead.markedWatched = '2026-12-24';
   assert.deepEqual(titles(library), ['Love, Actually', 'Good Time']);
   const merged = lib.mergePacks(library, [pack]);
-  assert.equal(titles(merged.library, merged.packs)[0], 'Fixture Film');
+  assert.deepEqual(titles(merged.library, merged.packs), ['Love, Actually', 'Good Time', 'Fixture Film']);
+});
+
+test('packs fill Tonight and the watchlist only after a person\'s own films, and only up to seven', () => {
+  const packs = Array.from({ length: 30 }, (_, i) => ({ ...pack, film: { ...pack.film, title: `Pack ${i}`, tmdbId: 900 + i, letterboxd: `https://letterboxd.com/film/pack-${i}/` } }));
+  const seen = (library: lib.Library, asked?: lib.Asked) => {
+    const merged = lib.mergePacks(library, packs), names = (films: Film[]) => films.map((f) => f.title);
+    return { list: names(lib.watchlist(merged.library, merged.packs, asked)), tonight: names(lib.evening(merged.library, merged.packs, () => ({}), new Set(), asked)) };
+  };
+  assert.equal(seen(lib.emptyLibrary()).list.length, lib.TONIGHT);
+  const three = seen(imported());
+  assert.equal(three.list.length, lib.TONIGHT);
+  assert.ok(three.tonight.slice(0, 3).every((title) => !title.startsWith('Pack')), three.tonight.join());
+  const many = imported();
+  for (let i = 0; i < 8; i++) lib.addToWatchlist(many, lib.addFilm(many.films, { title: `Own ${i}`, year: 2000 }).id, '2026-12-01');
+  assert.ok(seen(many).list.every((title) => !title.startsWith('Pack')));
+  const id = lib.mergePacks(many, packs).library.films.find((f) => f.title === 'Pack 4')!.id;
+  assert.equal(seen(many, { [id]: 'https://github.com/x' }).list[0], 'Pack 4');
+});
+
+test('one film entered twice becomes one, with all that was said of it', () => {
+  const library = imported(), dune = film(library, 'Dune');
+  const other = lib.addFilm(library.films, { title: 'Dune', year: 2022, filmLink: 'https://letterboxd.com/film/dune-2021/', tmdbId: 438631 });
+  assert.equal(lib.joinSame(library), library); // nothing says yet that they are the same
+  dune.tmdbId = 438631;
+  library.notes.push({ id: 'n', filmId: other.id, text: 'mine', createdAt: '1', updatedAt: '1' });
+  lib.addToWatchlist(library, other.id, '2026-12-20');
+  library.unsaved = { [dune.id]: 'one', [other.id]: 'two', [`${other.id} write-story`]: 'three', n: 'four' };
+  lib.choose(library, other.id, dune.id);
+  const views = lib.viewingsOf(library, dune.id).length, now = lib.joinSame(library);
+  assert.equal(now.films.length, library.films.length - 1);
+  assert.deepEqual(now.films.filter((f) => f.title === 'Dune').map((f) => [f.id, f.filmLink]), [[dune.id, other.filmLink]]);
+  assert.equal(now.notes[0].filmId, dune.id);
+  assert.equal(lib.viewingsOf(now, dune.id).length, views);
+  assert.deepEqual(now.unsaved, { [dune.id]: 'one\n\ntwo', [`${dune.id} write-story`]: 'three', n: 'four' });
+  assert.deepEqual([now.pinned, now.then], [dune.id, null]);
+  assert.ok(now.watchlist.every((w) => now.films.some((f) => f.id === w.filmId)));
+  assert.equal(lib.joinSame(now), now);
+  lib.readBackup(JSON.stringify(lib.makeBackup(now, '2026-12-26'))); // a backup of it can be restored
+  // Two that Letterboxd itself tells apart stay two.
+  film(library, 'Untitled').tmdbId = 438631;
+  library.films = library.films.filter((f) => f !== other);
+  assert.equal(lib.joinSame(library), library);
 });
 
 test('watched: each film once, latest viewing first, undated last', () => {

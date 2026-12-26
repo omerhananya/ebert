@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { load, remove, save, saveLibrary } from './db.ts';
 import { API } from './api.ts';
-import { choose, emptyLibrary, mergePacks, type Film, type Library, type Packs } from './library.ts';
+import { choose, emptyLibrary, isSame, joinSame, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';
 import { choosePoster, readLook } from './look.ts';
@@ -153,6 +153,8 @@ export async function start() {
   seen = saved.version;
   onPhone = saved.library ?? emptyLibrary();
   take(onPhone);
+  // Before anything is shown, so that a film never changes while it is looked at.
+  if (joinSame(state.library) !== state.library) void setLibrary(joinSame);
   state.first = !saved.library;
   state.ready = true;
   changed();
@@ -197,10 +199,17 @@ export async function requestPack(film: Film, link: string, member: string | nul
   await keep({ requested: state.requested });
 }
 
+/** The packs in `index`, each read only if it is new. One that cannot be read holds up no other, and until it can be, its older version stays. */
+export async function gatherPacks(index: { slug: string; hash: string }[], saved: PackFile[], read: (slug: string) => Promise<Pack>): Promise<PackFile[]> {
+  const files = await Promise.all(index.map(async ({ slug, hash }) => {
+    const old = saved.find((f) => f.slug === slug);
+    return old?.hash === hash ? old : read(slug).then((pack) => ({ slug, hash, pack }), () => old);
+  }));
+  return files.filter((file) => !!file);
+}
+
 async function refreshPacks() {
-  const index: { slug: string; hash: string }[] = await site('packs/2/index.json');
-  const files = await Promise.all(index.map(async ({ slug, hash }) =>
-    state.packFiles.find((f) => f.slug === slug && f.hash === hash) ?? { slug, hash, pack: (await site(`packs/2/${slug}.json`)) as Pack }));
+  const files = await gatherPacks(await site('packs/2/index.json'), state.packFiles, (slug) => site(`packs/2/${slug}.json`));
   if (files.length === state.packFiles.length && files.every((f, i) => f === state.packFiles[i])) return;
   state.packFiles = files;
   if (await keep({ packFiles: files })) await setLibrary((library) => library);
@@ -281,7 +290,8 @@ async function work() {
         changed();
       }
       await keepFilms();
-      if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
+      // Another entry with this number is the same film, and the two are joined when the app is next opened. If it cannot be, this one stays without.
+      if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId && !state.library.films.some((other) => other.tmdbId === meta.tmdbId && !isSame(other, f, meta.tmdbId))))
         await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
     } catch { tried.delete(film.id); if (!state.meta[film.id]) { lose(film.id); } }
   }

@@ -3,7 +3,7 @@ import type { CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { BEGINS, drawCurtain, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, type Look } from './art.ts';
 import { lookUp } from './find.ts';
-import { findFilm, LEADS, plain, sortWatched, sortWatchlist, WATCHED_SORTS, WATCHLIST_SORTS, type Film } from './library.ts';
+import { findFilm, listedAs, LEADS, plain, sortWatched, sortWatchlist, WATCHED_SORTS, WATCHLIST_SORTS, type Film } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
 import { day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
 import { allOf } from './people.ts';
@@ -210,7 +210,7 @@ function useLeads(films: Film[], on: boolean): Film[] {
     const same = films.map((f) => f.id).join('\n'), known = () => films.map((f) => (state.meta[f.id] ? 1 : 0) + (state.looks[f.id] ? 1 : 0)).join('');
     const opened = fresh.current && !left;
     fresh.current = false;
-    if (!settled || settled.films !== same || (opened && settled.known !== known())) settled = { films: same, known: known(), order: leadOn(films, state.meta, (f) => state.looks[f.id]?.colours, (f) => packs.has(f.id)) };
+    if (!settled || settled.films !== same || (opened && settled.known !== known())) settled = { films: same, known: known(), order: leadOn(films, state.meta, (f) => state.looks[f.id]?.colours, (f) => packs.has(f.id) && (f.id in state.requested || !!listedAs(state.library, f))) };
     const now = new Map(films.map((f) => [f.id, f]));
     return settled.order.map((f) => now.get(f.id)!);
   }, [films, on, packs]);
@@ -218,7 +218,7 @@ function useLeads(films: Film[], on: boolean): Film[] {
 let left = 0; // how far down the page was when it was left
 
 export function Library() {
-  const { library, packs, sorted, meta, looks, lost } = useStore();
+  const { library, packs, sorted, meta, looks, lost, requested } = useStore();
   const [{ query, list, finding }, setView] = useState(kept);
   const view = (next: Partial<typeof kept>) => { kept = { ...kept, ...next }; setView(kept); };
   const field = useRef<HTMLInputElement>(null), stays = useRef<HTMLElement>(null);
@@ -229,10 +229,10 @@ export function Library() {
   useEffect(() => { const keep = () => { if (stays.current?.isConnected) left = scrollY; }; addEventListener('scroll', keep, { passive: true }); return () => removeEventListener('scroll', keep); }, []);
   const open = useRef(true);
   useEffect(() => () => { open.current = false; }, []);
-  useEffect(() => { void wantAll([...sortWatchlist(library, packs, LEADS), ...library.films], () => open.current); }, [library]);
+  useEffect(() => { void wantAll([...sortWatchlist(library, packs, LEADS, requested), ...library.films], () => open.current); }, [library]);
 
   const watched = list === 'Watched', sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS, sort = sorts.find((s) => s === sorted[list]) ?? sorts[0], leads = !watched && sort === LEADS;
-  const films = useMemo(() => (watched ? [] : sortWatchlist(library, packs, sort)), [library, packs, sort, watched]), led = useLeads(films, leads);
+  const films = useMemo(() => (watched ? [] : sortWatchlist(library, packs, sort, requested)), [library, packs, sort, watched, requested]), led = useLeads(films, leads);
   const bandOf = (film: Film, notes: (string | number | null | undefined | false)[]): Band =>
     ({ key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note: notes.filter(Boolean).join(', ') });
   const shown = useMemo(() => {

@@ -70,3 +70,20 @@ test('another tab catches up when it is looked at', async () => {
   await new Promise((done) => setTimeout(done, 20));
   assert.ok(texts(b.state.library).includes('newest'));
 });
+
+test('one pack that cannot be read holds up no other', async () => {
+  const index = (hash: string) => ['a', 'b'].map((slug) => ({ slug, hash })), read = (broken: string) => async (slug: string) => { if (slug === broken) throw new Error('500'); return {} as never; };
+  const names = (files: { slug: string; hash: string }[]) => files.map((f) => f.slug + f.hash);
+  const first = await a.gatherPacks(index('1'), [], read('b')), then = await a.gatherPacks(index('1'), first, read(''));
+  assert.deepEqual([names(first), names(then)], [['a1'], ['a1', 'b1']]);
+  assert.deepEqual(names(await a.gatherPacks(index('2'), then, read('a'))), ['a1', 'b2']); // the older version stays until the new one can be read
+});
+
+test('a film entered twice is one when the app is next opened, and is saved so', async () => {
+  await a.setLibrary((l) => ({ ...l, films: [{ ...film, shortLink: 'https://boxd.it/h', tmdbId: 949 }, { ...film, id: 'heat-1996', year: 1996, seen: false, filmLink: 'https://letterboxd.com/film/heat-1995/', tmdbId: 949 }], notes: [note('kept')].map((n) => ({ ...n, filmId: 'heat-1996' })) }));
+  const c = await tab();
+  await c.edit(() => {});
+  const now = await saved();
+  assert.deepEqual(now.films.filter((f) => f.title === 'Heat').map((f) => f.id), ['heat-1995']);
+  assert.equal(now.notes[0].filmId, 'heat-1995');
+});
