@@ -255,7 +255,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 
 Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Bands in the components, and the exact rules are in `docs/RULES.md`.
 
-- **Under a curtain.** Its folds take the colours of the films on the page, and it is drawn up while the reader searches. The name of the page and the row under it stay at the top. The search there is the same magnifying glass as in the Notebook, not a word (decided on 26 December 2026): the words beside it are lists, and it is not one.
+- **Under a curtain.** Its folds take the colours of the films on the page, and it is drawn up while the reader searches. The name of the page and the row under it stay at the top. The search there is the same magnifying glass as in the Notebook, not a word (decided on 26 December 2026): the words beside it are lists, and it is not one. Sorting is an icon right before it, so the films begin directly under that row. Its menu says which order is chosen.
 - **Every film is a band as wide as the screen.** There are no lines and no hard edges between them: each poster runs softly into the next along a slow curve.
 - **The poster is the art, so the poster decides.** It is the same poster as everywhere else in the app, by the rules under Posters. They are shown with real posters on board 109.
   - **Where it starts:** at the top of the poster, just under its lettering, or where there is only background. Never through a head or a word.
