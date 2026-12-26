@@ -140,6 +140,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app, in Settin
 - **Made ready:** once a page that names people has settled, their details and small photos are fetched, one person after another, so their pages open at once. This does not happen when the phone is set to save data.
 - **Between pages:** posters and names travel to their new place. The page itself moves, never a picture of it, and a touch always gets through. Turning animations off stops this too.
 - **Behind the clock:** posters and pictures run up to the top of the screen, where an iPhone adds a blur of its own. Pages with words at the top keep that strip plain. On a film's own page only words are hidden there, by a strip in each part's own colour under everything drawn.
+- **Tour:** opens by itself once, when nothing has been kept on the phone yet and no link led to another page. After that it is in Settings. A swipe, a touch, or the beads on the bar go on, and Skip goes back to where it was opened from. Its pictures use the films on the phone, and show a moon where there is no poster yet.
 - **Settings:** has the colours of tonight's film. Under each name is its state: when Letterboxd was last brought in, and when a backup was last made.
 - **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. Watch mode never moves.
 

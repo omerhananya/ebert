@@ -16,6 +16,8 @@ export const namedAs = (film: { title: string; year: number | null }) => `${film
 
 export const state = {
   ready: false,
+  /** Nothing has been kept on this phone yet, so this is the first visit. The tour is shown once. */
+  first: false,
   library: emptyLibrary(),
   packs: new Map() as Packs,
   packFiles: [] as PackFile[],
@@ -98,6 +100,7 @@ export async function start() {
   const merged = mergePacks({ ...emptyLibrary(), ...saved.library }, state.packFiles.map((f) => f.pack));
   state.library = merged.library;
   state.packs = merged.packs;
+  state.first = !saved.library;
   state.ready = true;
   changed();
   void remove('feedChangedAt');

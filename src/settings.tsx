@@ -10,6 +10,7 @@ import { piecesOf, voicesIn } from './pages.tsx';
 import { Confirm, day, Outside, ribbonsOf, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { send } from './send.ts';
+import { TOUR } from './tour.tsx';
 import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
@@ -63,6 +64,7 @@ function Settings() {
         <button class={on ? 'btn primary label wide' : 'btn label wide'} role="switch" aria-checked={on} onClick={() => setMotion(!moving())}>Animations</button>
       </div>
       <nav class="ways-on" aria-label="More settings">
+        <a href={TOUR}><span class="big">Tour</span><span class="caption soft">Once round the app</span></a>
         {Object.entries(NAMES).map(([id, name]) => <a key={id} href={`#/settings/${id}`}><span class="big"><span data-part={id}>{name}</span></span><span class="caption soft">{says[id]}</span></a>)}
       </nav>
       <footer class="setting">
