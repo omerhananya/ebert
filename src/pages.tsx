@@ -33,7 +33,7 @@ function useTrail(film: Film, pack: Pack | undefined, page: string) {
   return { parts, at: Math.max(0, parts.findIndex((part) => part.some((p) => p.page === page))) };
 }
 
-const BEAD = 48, REST = 110; // px a bead has to itself, and ms the finger rests before the page follows
+const BEAD = 48, CLOSE = 22, REST = 110; // px a bead has to itself, and at least where there are many, and ms the finger rests before the page follows
 const between = (a: number, b: number, k: number) => a + (b - a) * k;
 
 /**
@@ -42,24 +42,26 @@ const between = (a: number, b: number, k: number) => a + (b - a) * k;
  */
 export function Rail({ film, pack, page }: { film: Film; pack?: Pack; page: string }) {
   const { parts, at } = useTrail(film, pack, page);
-  return <Beads key={at} film={film} stops={parts[at]} page={page} />;
+  return <Beads key={at} path={(to) => filmPath(film, to)} stops={parts[at]} page={page} />;
 }
-function Beads({ film, stops, page }: { film: Film; stops: Stop[]; page: string }) {
+export function Beads({ path, stops, page }: { path: (page: string) => string; stops: Stop[]; page: string }) {
   const rail = useRef<HTMLDivElement>(null), here = Math.max(0, stops.findIndex((p) => p.page === page)), many = stops.length;
   const live = useRef({ here, at: here, goal: here, frame: 0, last: 0, wait: 0, sliding: false, names: [] as number[] });
   live.current.here = here;
+  // Where there are many, they stand closer together, so that the longest name still fits.
+  const bead = () => Math.max(CLOSE, Math.min(BEAD, (rail.current!.clientWidth - 16 - Math.max(0, ...live.current.names)) / Math.max(1, many - 1)));
 
   // Where everything lies when the name is open at `at`, which can be anywhere between two beads.
   const lay = (at: number) => {
-    const wide = rail.current!.clientWidth, most = wide - (many - 1) * BEAD - 16;
-    const open = stops.map((_, i) => Math.max(0, 1 - Math.abs(i - at))), widths = open.map((o, i) => between(BEAD, Math.max(BEAD, Math.min(most, live.current.names[i] ?? 0)), o));
+    const wide = rail.current!.clientWidth, most = wide - (many - 1) * bead() - 16;
+    const open = stops.map((_, i) => Math.max(0, 1 - Math.abs(i - at))), widths = open.map((o, i) => between(bead(), Math.max(bead(), Math.min(most, live.current.names[i] ?? 0)), o));
     let x = (wide - widths.reduce((a, b) => a + b, 0)) / 2;
     return widths.map((w, i) => { x += w; return { left: x - w, w, open: open[i] }; });
   };
   const place = () => lay(live.current.at).forEach(({ left, w, open }, i) => {
     const a = rail.current!.querySelectorAll('a')[i], [stop, name] = a.children as unknown as HTMLElement[];
     a.style.width = `${w}px`; a.style.transform = `translateX(${left}px)`;
-    stop.style.opacity = String(Math.max(0, 1 - open * 2.5)); name.style.clipPath = `inset(0 ${(1 - open) * 50}%)`; /* the ribbon parts from the middle, and the word comes up in the gap */ name.style.color = `color-mix(in srgb, var(--ink) ${Math.min(1, Math.max(0, (open - 0.4) / 0.45)) * 100}%, transparent)`; name.style.maxWidth = `${rail.current!.clientWidth - (many - 1) * BEAD - 16}px`; name.style.visibility = open ? 'visible' : 'hidden';
+    stop.style.opacity = String(Math.max(0, 1 - open * 2.5)); name.style.clipPath = `inset(0 ${(1 - open) * 50}%)`; /* the ribbon parts from the middle, and the word comes up in the gap */ name.style.color = `color-mix(in srgb, var(--ink) ${Math.min(1, Math.max(0, (open - 0.4) / 0.45)) * 100}%, transparent)`; name.style.maxWidth = `${rail.current!.clientWidth - (many - 1) * bead() - 16}px`; name.style.visibility = open ? 'visible' : 'hidden';
   });
   const follow = () => {
     const n = live.current;
@@ -78,7 +80,7 @@ function Beads({ film, stops, page }: { film: Film; stops: Stop[]; page: string 
   const open = (i: number) => {
     clearTimeout(live.current.wait);
     const from = live.current.here;
-    if (i !== from) glide(() => go(filmPath(film, stops[i].page)), i > from ? 1 : -1);
+    if (i !== from) glide(() => go(path(stops[i].page)), i > from ? 1 : -1);
   };
   /** The place between the beads that a finger is over, held a little by each bead. */
   const under = (x: number) => {
@@ -91,7 +93,16 @@ function Beads({ film, stops, page }: { film: Film; stops: Stop[]; page: string 
   };
 
   useLayoutEffect(() => {
-    const measure = () => { live.current.names = [...rail.current!.querySelectorAll<HTMLElement>('.name')].map((name) => { name.style.maxWidth = 'none'; name.style.width = 'max-content'; const wide = Math.ceil(name.getBoundingClientRect().width) + 1; name.style.maxWidth = name.style.width = ''; return wide; }); place(); };
+    const wides = () => [...rail.current!.querySelectorAll<HTMLElement>('.name')].map((name) => { name.style.maxWidth = 'none'; name.style.width = 'max-content'; const wide = Math.ceil(name.getBoundingClientRect().width) + 1; name.style.maxWidth = name.style.width = ''; return wide; });
+    // Where even close beads leave too little room for the longest name, all of them get a little smaller.
+    const measure = () => {
+      const { style, clientWidth } = rail.current!;
+      style.setProperty('--fit', '1');
+      const names = wides(), fit = (clientWidth - 16 - (many - 1) * CLOSE - 24) / (Math.max(...names) - 24); // 24 is what lies beside the word
+      if (fit < 1) style.setProperty('--fit', String(Math.max(0.62, fit)));
+      live.current.names = fit < 1 ? wides() : names;
+      place();
+    };
     measure();
     void document.fonts.ready.then(() => { if (rail.current) measure(); });
     addEventListener('resize', measure);
@@ -134,9 +145,9 @@ function Beads({ film, stops, page }: { film: Film; stops: Stop[]; page: string 
   latest.current = open;
 
   return (
-    <div class="rail" ref={rail}>
+    <div class={many > 6 ? 'rail many' : 'rail'} ref={rail}>
       {stops.map((p, i) => (
-        <a key={p.page} href={filmPath(film, p.page)} aria-label={p.name} aria-current={p.page === page ? 'page' : undefined} onClick={(e) => { e.preventDefault(); open(i); }}><span class="stop" /><span class="name">{p.name}</span></a>
+        <a key={p.page} href={path(p.page)} aria-label={p.name} aria-current={p.page === page ? 'page' : undefined} onClick={(e) => { e.preventDefault(); open(i); }}><span class="stop" /><span class="name">{p.name}</span></a>
       ))}
     </div>
   );

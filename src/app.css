@@ -65,7 +65,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .rail::before, .stop::before, .back::before, .caption > i, .reach::before, .reach::after, .term::after { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; }
 .stop::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 50%; }
 .stop { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 4px var(--ground); }
-.rail .name { width: max-content; box-sizing: border-box; padding: 0 12px; overflow: hidden; background: var(--ground); font: 400 1.5rem/1.3 var(--font-voice); white-space: nowrap; text-overflow: ellipsis; }
+.rail .name { width: max-content; box-sizing: border-box; padding: 0 12px; overflow: hidden; background: var(--ground); font: 400 calc(1.5rem * var(--fit, 1))/1.3 var(--font-voice); white-space: nowrap; text-overflow: ellipsis; }
+.rail.many .name { padding: 0 8px; font-size: calc(1.3rem * var(--fit, 1)); }
 
 /* A page standing still while the swipe back moves it; see swipe.ts. */
 .standing { position: fixed; z-index: 4; inset: 0; overflow: hidden; background: var(--ground); will-change: transform; }
@@ -528,9 +529,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .opens::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 44%; background: linear-gradient(to top, var(--ground) 8%, color-mix(in srgb, var(--ground) 82%, transparent) 36%, transparent); }
 .named-so { position: relative; z-index: 1; display: block; margin-top: calc(var(--page) * -.285); padding: 0 17px; font: 400 calc(var(--page) * .19)/.95 var(--font-voice); letter-spacing: -.045em; white-space: nowrap; transition: opacity .2s; }
 .asks { position: relative; z-index: 1; display: block; padding: 7px var(--space-4) 18px; font: 400 .9375rem/1.3 var(--font-app); text-wrap: balance; }
-.onto { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 60px; padding: 0 var(--space-4); color: inherit; font: 400 min(2.5rem, 10.3vw)/1.1 var(--font-voice); letter-spacing: -.035em; }
-.manual > .onto { margin-top: 34px; }
-.paper .onto { --own: var(--dim); box-sizing: border-box; margin-top: 10px; padding: 0; font-size: 2rem; }
+.paper .onto { --own: var(--dim); display: flex; align-items: center; gap: 16px; box-sizing: border-box; width: 100%; min-height: 60px; margin-top: 10px; color: inherit; font: 400 2rem/1.1 var(--font-voice); letter-spacing: -.035em; }
 .manual h2 { font: 400 min(2.25rem, 9.2vw)/1.02 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
 .manual .prose { font: 400 1.3125rem/1.38 var(--font-voice); letter-spacing: -.008em; text-wrap: pretty; }
 .prose + .prose { margin-top: 15px; }
@@ -584,3 +583,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .some-words span { background: linear-gradient(var(--accent), var(--accent)) 0 96% / 100% 3px no-repeat; }
 .every-word { display: grid; justify-items: start; padding: 10px var(--space-4) 0; }
 .every-word button { width: 100%; font-size: 1.6875rem; }
+/* The chapters of a part, on ribbons that weave down beside their names. */
+.knots { position: relative; display: grid; gap: 34px; padding: 138px 122px 60px var(--space-4); }
+.knots > .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.knots a { transition: opacity .2s; display: grid; gap: 7px; color: inherit; text-decoration: none; }
+.manual > .lines { padding: 0 var(--space-4); }
+.manual > .onward { margin: 20px var(--space-4) 0; justify-content: end; }

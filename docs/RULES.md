@@ -92,7 +92,7 @@ Up to three films from the watchlist, picked in this order:
 Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 
 - **What is in it:** only what has been checked against a published book. Each chapter names the book and its pages, and `npm run validate` turns down one that does not. What has no checked text is left out.
-- **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. After a chapter comes the next one of its part, and then the next part.
+- **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. In a chapter the bar at the bottom holds the chapters of its part. Only the last of them ends with a link to the next part, or, on the way from a film, to the first chapter there.
 - **Films to look for:** named by the book, with their number at TMDB, which finds the poster. A film that is on the phone opens its page, and is marked once it has been seen. Another one is added when it is opened, as in Lineage.
 - **In your films:** what the packs say under a pillar or a theme that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first.
 - **Spoilers:** a passage with any spoiler is shown only once that film has been watched.
