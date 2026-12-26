@@ -199,10 +199,13 @@ export interface Place {
   under: boolean;
   /** The row by which the picture has to be gone, because its lettering begins. */
   stop: number | null;
+  /** How many rows at the very top hold nothing but background. A large poster can leave them out too. */
+  empty: number;
 }
 const LEAST = 34, MOST = 80;
 const ROOM = 10, EMPTY = 10; // rows left free above what a poster is of, and how many have to be there beyond that before any is left out
 const ALIKE = 0.23, HUES = 0.55; // how far apart two places in one row of a background can be, in light and in colour
+const LONG = 20; // how many empty rows make a large poster move up
 const FAINT = 0.7; // how much may stand out in what is left out, beside what is shown
 /**
  * The row where what a poster is of begins, when there is only sky, a wall or the like above it, from `from` on. Such a background can have clouds or a grain,
@@ -317,7 +320,8 @@ export async function placeOf(small: Pixels, large: Pixels, clean: boolean, rest
     if (from < frame) { rows -= Math.min(6, frame - from); from = frame; }
   } else { if (left > 26 / 240) left = 0; if (right > 26 / 240) right = 0; }
   const next = blocks.find(([a]) => a >= from + rows - 3);
-  return { from, rows, left, right, under, stop: next ? next[0] - 1 : null };
+  const empty = from >= LONG && (clean || blocks.length) && !left && !right && !blocks.some(([a]) => a < from) ? from : 0;
+  return { from, rows, left, right, under, stop: next ? next[0] - 1 : null, empty };
 }
 
 /** How the rule sees a poster: 60 by 90, and 240 by 360. */
