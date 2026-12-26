@@ -1,0 +1,122 @@
+// The built app in the iPhone's browser engine: what the other tests cannot see. Run with `npm run screens`, after a build.
+// Nothing is asked of the Worker: films and a drawn poster come from here.
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { webkit, type Browser, type BrowserContext, type Page } from 'playwright';
+import { preview, type PreviewServer } from 'vite';
+import { API } from '../src/api.ts';
+import type { Film, Library } from '../src/library.ts';
+
+const FILM = 'there-will-be-blood-2007';
+const POSTER = '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513"><rect width="342" height="513" fill="#10131c"/><circle cx="171" cy="180" r="110" fill="#d8622a"/><rect y="330" width="342" height="60" fill="#2f8f83"/></svg>';
+const META = { tmdbId: 7345, poster: '/drawnposter.jpg', others: [], runtime: 158, genres: ['Drama'], crew: [{ name: 'Paul Thomas Anderson', job: 'Director' }, { name: 'Paul Thomas Anderson', job: 'Screenplay' }, { name: 'Robert Elswit', job: 'Director of Photography' }, { name: 'Jack Fisk', job: 'Production Design' }, { name: 'Jonny Greenwood', job: 'Original Music Composer' }], cast: ['Daniel Day-Lewis', 'Paul Dano', 'Kevin J. O’Connor'], billed: [], ids: {}, imdb: null, tomatoes: null, trailer: null };
+
+let server: PreviewServer, browser: Browser, home = '';
+before(async () => {
+  server = await preview({ preview: { port: 4310, strictPort: false }, logLevel: 'error' });
+  home = server.resolvedUrls!.local[0];
+  browser = await webkit.launch();
+});
+after(async () => { await browser?.close(); await server?.close(); });
+
+/** A phone of its own, with the films of someone who has used the app for a while. `online` false leaves the Worker out of reach. */
+async function phone({ width = 393, height = 852, online = true, largeText = false } = {}): Promise<{ page: Page; phone: BrowserContext; errors: string[] }> {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const page = await context.newPage(), errors: string[] = [], open = { 'access-control-allow-origin': '*' };
+  page.setDefaultTimeout(8000);
+  page.on('pageerror', (error) => errors.push(error.message));
+  await context.route(`${API}/**`, (route) => {
+    if (!online) return route.abort();
+    const url = new URL(route.request().url());
+    if (url.pathname.startsWith('/posters/')) return route.fulfill({ headers: open, contentType: 'image/svg+xml', body: POSTER });
+    return route.fulfill({ headers: open, json: url.searchParams.has('search') ? { films: [], people: [] } : { film: /Blood/.test(url.searchParams.get('title') ?? '') || url.searchParams.get('id') === '7345' ? META : null, person: null } });
+  });
+  if (largeText) await context.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '28px'; }));
+  await page.goto(home);
+  await page.waitForFunction(() => new Promise((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const got = asked.result.transaction('kv').objectStore('kv').getAllKeys(); got.onsuccess = () => { asked.result.close(); done(['packFiles', 'library'].every((key) => got.result.includes(key))); }; }; }));
+  const film = (id: string, title: string, year: number, seen: boolean): Film => ({ id, title, year, filmLink: null, tmdbId: null, shortLink: `https://boxd.it/${id}`, seen, markedWatched: seen ? '2026-12-20' : null, rating: null });
+  const mine: Library = {
+    films: [film(FILM, 'There Will Be Blood', 2007, true), film('heat-1995', 'Heat', 1995, false), film('ran-1985', 'Ran', 1985, false)], viewings: [],
+    watchlist: [{ filmId: 'heat-1995', added: '2026-12-01' }, { filmId: 'ran-1985', added: '2026-11-01' }], notes: [], unsaved: {}, marks: {}, pinned: null, then: null, lastImport: null, lastBackup: null,
+  };
+  await page.evaluate((library) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'); all.objectStore('kv').put(library, 'library'); all.objectStore('kv').put('from the test', 'version'); all.oncomplete = () => { asked.result.close(); done(); }; }; }), mine);
+  return { page, phone: context, errors };
+}
+/** Opens a page of the app from nothing, as a link would. */
+async function visit(page: Page, to: string) {
+  await page.goto(`${home}#/${to}`);
+  await page.reload();
+  await page.locator('main').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+}
+const at = (page: Page) => page.evaluate(() => location.hash.replace(/^#\/?/, ''));
+
+const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
+for (const [name, how] of [['an iPhone', {}], ['a narrow phone', { width: 320, height: 568 }], ['very large text', { largeText: true }], ['no connection to the Worker', { online: false }]] as const)
+  test(`every page opens, says its name, and is no wider than the screen: ${name}`, async () => {
+    const { page, phone: own, errors } = await phone(how);
+    for (const to of PAGES) {
+      await visit(page, to);
+      assert.equal(await page.locator('.lost-page').count(), 0, `${to} could not be drawn`);
+      assert.equal(await at(page), to);
+      assert.match(await page.title(), to ? /^.+ \| Ebert$/ : /Ebert$/, `${to} has no name`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${to} is wider than the screen`);
+      assert.ok(await page.evaluate(() => (document.querySelector('main')?.textContent ?? '').trim().length > 3), `${to} is empty`);
+    }
+    assert.deepEqual(errors, []);
+    await own.close();
+  });
+
+test('the credits of one pillar never run into the next', async () => {
+  for (const how of [{}, { width: 320, height: 568 }, { largeText: true }]) {
+    const { page, phone: own } = await phone(how);
+    await visit(page, `film/${FILM}`);
+    await page.locator('.part .caption').first().waitFor();
+    const gaps = await page.evaluate(() => { const parts = [...document.querySelectorAll('.part')].map((part) => part.getBoundingClientRect()); return parts.slice(1).map((next, i) => next.top - parts[i].bottom); });
+    assert.equal(gaps.length, 4);
+    assert.ok(gaps.every((gap) => gap >= 0), `${JSON.stringify(how)}: ${gaps.map(Math.round)}`);
+    await own.close();
+  }
+});
+
+test('Tonight never scrolls', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, '');
+  assert.ok(await page.evaluate(() => { scrollTo(0, 500); return scrollY === 0 && document.querySelector('.tonight')!.scrollHeight <= document.querySelector('.tonight')!.clientHeight + 1; }));
+  await own.close();
+});
+
+test('back goes up one level, by the ribbon and by the phone', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, 'films');
+  const go = async (to: string) => { await page.evaluate((to) => { const link = document.createElement('a'); link.href = `#/${to}`; document.body.append(link); link.click(); link.remove(); }, to); await page.waitForFunction((to) => location.hash === `#/${to}`, to); };
+  await go(`film/${FILM}`);
+  await page.locator('a[data-part="story"], a:has([data-part="story"])').first().tap();
+  await page.waitForFunction(() => location.hash.endsWith('/story'));
+  await go(`film/${FILM}/sound`); // from pillar to pillar is the same level
+  await page.locator('.top .back').first().tap();
+  await page.waitForFunction((film) => location.hash === `#/film/${film}`, FILM);
+  await go(`film/${FILM}/camera`);
+  await page.goBack();
+  await page.waitForFunction((film) => location.hash === `#/film/${film}`, FILM);
+  await page.goBack();
+  await page.waitForFunction(() => location.hash === '#/films');
+  await own.close();
+});
+
+test('a note is still there after the app is closed, and so are words not saved yet', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}/write`);
+  await page.locator('textarea').fill('Oil, and milk.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  await visit(page, 'notebook');
+  await page.getByText('Oil, and milk.').first().waitFor();
+  await visit(page, 'film/heat-1995/write');
+  await page.locator('textarea').fill('Half a thou');
+  await page.waitForTimeout(300);
+  await visit(page, 'film/heat-1995/write');
+  assert.equal(await page.locator('textarea').inputValue(), 'Half a thou');
+  assert.deepEqual(errors, []);
+  await own.close();
+});

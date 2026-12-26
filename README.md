@@ -11,6 +11,7 @@ Needs Node 22.18 or later.
     npm run validate # check packs and the question bank
     npm test
     npm run build    # static files in dist/
+    npm run screens  # the built app in WebKit; once before it: npx playwright install webkit
 
 ## Deploy
 
