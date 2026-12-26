@@ -96,6 +96,28 @@ test('a film without a pack opens on whom its reader already knows, or else on t
   await own.close();
 });
 
+test('a poster is read beside the page, and on it where that cannot be done, with the same result', async () => {
+  const read = async (beside: boolean) => {
+    const { page, phone: own } = await phone();
+    if (!beside) await page.addInitScript(() => { delete (window as { Worker?: unknown }).Worker; });
+    // What was read when the phone was set up is thrown away.
+    await page.goto('about:blank');
+    let workers = 0;
+    page.on('worker', () => workers++);
+    await page.goto(home);
+    await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'); kv.delete('looks'); kv.delete('meta'); all.oncomplete = () => { asked.result.close(); done(); }; }; }));
+    await visit(page, `film/${FILM}`);
+    const look = await page.waitForFunction((id) => new Promise((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const got = asked.result.transaction('kv').objectStore('kv').get('looks'); got.onsuccess = () => { asked.result.close(); done(got.result?.[id] && JSON.stringify(got.result[id])); }; }; }), FILM);
+    const answer = { look: await look.jsonValue(), workers };
+    await own.close();
+    return answer;
+  };
+  const beside = await read(true), here = await read(false);
+  assert.ok(beside.workers > 0);
+  assert.equal(here.workers, 0);
+  assert.equal(beside.look, here.look);
+});
+
 test('the bar in the Guide has a full bead for the open chapter, and names only under a finger', async () => {
   const { page, phone: own } = await phone();
   await visit(page, 'guide/crosscutting');
