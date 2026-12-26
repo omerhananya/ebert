@@ -443,7 +443,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 150vw, 840px); overflow: hidden; background: var(--ground); isolation: isolate; pointer-events: none; }
 .cover .poster { border-radius: 0; background: none; }
 .cover .poster .voice { display: none; } /* its name is right below */
-.tonight section { position: relative; display: grid; align-items: end; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
+.tonight section { position: relative; display: grid; gap: 8px; align-items: end; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
 .tonight .line-of { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; font: 400 1.25rem/1.25 var(--font-voice); text-wrap: balance; }
 .tonight .line-of .soft { font: 400 .875rem/1.4 var(--font-app); }
 .tonight .words-of { grid-area: 1 / 1; display: grid; gap: 8px; min-width: 0; }
@@ -451,6 +451,11 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .tonight [inert] :is(a, button) { pointer-events: none; }
 .clears { z-index: 3; pointer-events: none; overflow: hidden; }
 .clears * { pointer-events: none !important; }
+/* The ribbon and the bead of the one button on Tonight are plain grounds, cut to shape, because every browser can take those from one colour to another. */
+.act .btn { position: relative; }
+.act .btn::after { background: var(--accent); clip-path: inset(8px 12px 8px 0); -webkit-mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); -webkit-mask-composite: source-in; mask-composite: intersect; transition: background-color .5s ease-in-out; }
+.act i { position: absolute; z-index: 1; right: 0; top: calc(50% - 12px); width: 24px; height: 24px; background: var(--accent); clip-path: circle(11.5px); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; transition: background-color .45s .25s ease-in-out; }
+.act.at-once .btn::after, .act.at-once i { transition: none; }
 .tonight h1 { font: 400 clamp(min(2.1rem, 13.5vw), min(16vw, 300vw / var(--letters)), 5rem)/.94 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
 .shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 3px; height: var(--shelf); touch-action: none; }
 .shelf button { position: relative; flex: none; width: calc((100% - 18px) / 7); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.22, .8, .25, 1); }

@@ -77,6 +77,22 @@ function Words({ film, leaves, first, children }: { film: Film; leaves: boolean;
   return <div class="words-of" ref={box} style={tint(look)} aria-hidden={leaves ? 'true' : undefined} inert={leaves}>{children}</div>;
 }
 
+/** The one button. It stays where it is from film to film, and only its colour goes over into the next one's: along the ribbon first, and then into the bead. */
+function Act({ film }: { film: Film }) {
+  const { library, packs, meta } = useStore(), look = useLook(film), says = useRef<HTMLSpanElement>(null);
+  const chosen = library.pinned === film.id, running = chosen && isRunning(library, film.id, new Date().toISOString());
+  const name = running ? 'Back to the film' : chosen ? 'Start watching' : 'Watch it tonight', was = useRef(name);
+  useLayoutEffect(() => { if (was.current !== name && moving()) says.current!.animate({ opacity: [0, 1] }, { duration: 380, easing: 'ease-out' }); was.current = name; }, [name]);
+  const inside = <><span ref={says}>{name}</span><i /></>;
+  return (
+    <div class={moving() ? 'act' : 'act at-once'} style={tint(look)}>
+      {chosen
+        ? <a class="btn primary label" href={filmPath(film, running || !hasPrimer(library, film, meta, packs.get(film.id)) ? 'watch' : 'before')}>{inside}</a>
+        : <button class="btn primary label" onClick={() => { left = null; void edit((l) => choose(l, film.id)); }}>{inside}</button>}
+    </div>
+  );
+}
+
 /** One place on the shelf. It never moves or changes: the film that is shown only stands taller. */
 function Place({ film, here, pick }: { film: Film; here: boolean; pick: () => void }) {
   useLook(film); // so its colours are ready when it is picked
@@ -210,16 +226,13 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
 
   const clock = (after: number) => time(new Date(start.getTime() + after * 60_000));
   const words = (film: Film) => {
-    const chosen = library.pinned === film.id, pack = packs.get(film.id), primer = hasPrimer(library, film, meta, pack), said = pack?.line, running = isRunning(library, film.id, new Date().toISOString()), minutes = runtimeOf(film);
+    const said = packs.get(film.id)?.line, minutes = runtimeOf(film);
     const line = [directorOf(film), minutes && `ends at ${clock(minutes)}`].filter(Boolean).join(', ');
     return (
       <>
         <h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1>
         {line && <Facts text={line[0].toUpperCase() + line.slice(1)} />}
         {said && <p class="line-of"><span>“{said.text}”</span> <span class="soft">{said.person}</span></p>}
-        {chosen
-          ? <a class="btn primary label" href={filmPath(film, running || !primer ? 'watch' : 'before')}>{running ? 'Back to the film' : 'Start watching'}</a>
-          : <button class="btn primary label" onClick={() => { left = null; void edit((l) => choose(l, film.id)); }}>Watch it tonight</button>}
       </>
     );
   };
@@ -231,6 +244,7 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
       </div>
       <section>
         {shown.map((l) => <Words key={l.key} film={l.film} leaves={l !== now} first={!l.key}>{words(l.film)}</Words>)}
+        <Act film={film} />
       </section>
       {many > 1 && (
         <div class="shelf" role="group" aria-label="Films for tonight" ref={row}
