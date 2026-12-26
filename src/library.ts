@@ -1,4 +1,5 @@
 // Omer's film library: pure functions over plain data. Each rule is described in docs/RULES.md.
+import type { FeedEntry } from './feed.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
@@ -117,6 +118,23 @@ export function addFilm(films: Film[], ref: FilmRef): Film {
   };
   films.push(film);
   return film;
+}
+
+/**
+ * Brings in the latest of a Letterboxd diary. An entry that is known, from here or from the export, is brought up to date and never doubled.
+ * A film chosen for tonight is done once an entry for it is new and from `since` or later. The same library comes back when there is nothing new.
+ */
+export function mergeDiary(before: Library, entries: FeedEntry[], since: string): Library {
+  const library = copy(before);
+  for (const e of [...entries].reverse()) { // oldest first, as they happened
+    const { id: filmId } = addFilm(library.films, e);
+    const said = { filmId, date: e.watchedDate, rating: e.rating, liked: e.liked, rewatch: e.rewatch, review: e.review, feedId: e.id, entryLink: e.link };
+    const known = library.viewings.find((v) => v.feedId === e.id) ?? library.viewings.find((v) => !v.feedId && v.filmId === filmId && v.date === e.watchedDate);
+    if (known) { Object.assign(known, said); continue; }
+    library.viewings.push({ ...said, exportLink: null });
+    if ((e.watchedDate ?? '') >= since) moveOn(library, filmId);
+  }
+  return JSON.stringify(library) === JSON.stringify(before) ? before : library;
 }
 
 const copy = (library: Library): Library => structuredClone(library);

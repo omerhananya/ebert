@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { load, remove, save, saveLibrary } from './db.ts';
 import { API } from './api.ts';
-import { choose, emptyLibrary, isSame, joinSame, mergePacks, type Film, type Library, type Packs } from './library.ts';
+import { readDiary, type FeedEntry } from './feed.ts';
+import { choose, emptyLibrary, isSame, joinSame, mergeDiary, mergePacks, type Film, type Library, type Packs } from './library.ts';
 import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';
 import { choosePoster, readLook } from './look.ts';
@@ -158,7 +159,6 @@ export async function start() {
   state.first = !saved.library;
   state.ready = true;
   changed();
-  void remove('feedChangedAt');
   void remove('tmdbKey'); // Older versions asked each person for a key of their own.
 }
 
@@ -174,7 +174,31 @@ export async function setMotion(motion: boolean): Promise<void> {
   await keep({ motion });
 }
 
-/** The Letterboxd name shown on pack requests. */
+const yesterday = () => { const day = new Date(); day.setDate(day.getDate() - 1); return [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
+
+/** Takes in what is new in the diary of the member it was read from. */
+async function takeDiary(member: string, entries: FeedEntry[]): Promise<void> {
+  if (state.member !== member) return; // another name was given meanwhile
+  const make = (library: Library) => mergeDiary(library, entries, yesterday());
+  if (make(state.library) !== state.library) await setLibrary(make);
+}
+
+async function refreshDiary() {
+  const { member } = state;
+  if (member) await takeDiary(member, await readDiary(member));
+}
+
+/** Follows a member's public diary, once it could be read. */
+export async function follow(member: string): Promise<boolean> {
+  const entries = await readDiary(member);
+  state.member = member;
+  changed();
+  const kept = await keep({ member });
+  await takeDiary(member, entries);
+  return kept;
+}
+
+/** The Letterboxd name: whose diary is followed, and who a pack request is from. */
 export function forgetMember(): Promise<boolean> {
   state.member = '';
   changed();
@@ -216,10 +240,10 @@ async function refreshPacks() {
 }
 
 let refreshing: Promise<unknown> | undefined;
-/** Looks for new packs. Offline it simply fails, and what is saved stays. */
+/** Looks for new packs and new diary entries. Offline it simply fails, and what is saved stays. */
 export function refresh(): Promise<unknown> {
   void catchUp();
-  return (refreshing ??= refreshPacks().catch(() => {}).finally(() => { refreshing = undefined; }));
+  return (refreshing ??= Promise.allSettled([refreshPacks(), refreshDiary()]).finally(() => { refreshing = undefined; }));
 }
 
 // Film details from TMDB: asked for once per film per session, three at a time, then kept for a few months.

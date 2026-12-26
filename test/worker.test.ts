@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createVerify, generateKeyPairSync } from 'node:crypto';
 import { test } from 'node:test';
 import { readRequest, writeRequest } from '../src/request.ts';
@@ -13,7 +14,7 @@ function setup(reply: (url: string) => Response, allowed = true) {
   const cache = { match: async (key: any) => kept.get(key)?.clone(), put: async (key: any, value: Response) => { kept.set(key, value); } };
   const get = async (url: any) => { asked.push(String(url)); return reply(String(url)); };
   const call = (path: string, method = 'GET') =>
-    answer(new Request(`https://api.test${path}`, { method }), { REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY: '', TMDB_KEY: KEY }, { waitUntil() {} }, cache, get as typeof fetch);
+    answer(new Request(`https://api.test${path}`, { method }), { DIARIES: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY: '', TMDB_KEY: KEY }, { waitUntil() {} }, cache, get as typeof fetch);
   return { call, asked };
 }
 
@@ -21,6 +22,35 @@ test('worker: answers nothing it was not made for', async () => {
   const { call, asked } = setup(() => new Response('x'));
   for (const path of ['/', '/feed/oh16', '/films/', '/people', '/posters/w999/abcdefghij12.jpg', '/posters/w342/../../x.jpg']) assert.equal((await call(path)).status, 404, path);
   assert.deepEqual(asked, []);
+});
+
+const xml = readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8');
+
+test('diary: is returned, and Letterboxd is asked once', async () => {
+  const { call, asked } = setup(() => new Response(xml));
+  const first = await call('/diary/oh16');
+  assert.equal(first.status, 200);
+  assert.equal(first.headers.get('access-control-allow-origin'), 'https://omerhananya.github.io');
+  assert.equal((await first.json()).entries.length, 10);
+  assert.equal((await (await call('/diary/oh16')).json()).entries.length, 10);
+  assert.deepEqual(asked, ['https://letterboxd.com/oh16/rss/']);
+});
+
+test('diary: only a member name leads to Letterboxd', async () => {
+  const { call, asked } = setup(() => new Response(xml));
+  for (const path of ['/diary/', '/diary/a', '/diary/../film/x', '/diary/a%2Fb', '/diary/name-with-dash', '/diary/abcdefghijklmnop']) assert.equal((await call(path)).status, 404, path);
+  assert.equal((await call('/diary/oh16', 'POST')).status, 405);
+  assert.deepEqual(asked, []);
+});
+
+test('diary: says what went wrong, and does not keep it', async () => {
+  assert.equal((await setup(() => new Response('', { status: 404 })).call('/diary/nobody')).status, 404);
+  assert.equal((await setup(() => new Response('', { status: 403 })).call('/diary/oh16')).status, 502);
+  const { call, asked } = setup(() => new Response('<html>Just a moment</html>'));
+  assert.equal((await call('/diary/oh16')).status, 502);
+  await call('/diary/oh16');
+  assert.equal(asked.length, 2);
+  assert.equal((await setup(() => new Response(xml), false).call('/diary/oh16')).status, 429);
 });
 
 const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -48,7 +78,7 @@ function github(waiting: { html_url: string; body: string; created_at?: string }
   };
   const send = (body: unknown, { origin = 'https://omerhananya.github.io', method = 'POST', allowed = true } = {}) =>
     answer(new Request('https://api.test/requests', { method, headers: { origin }, ...(method === 'POST' && { body: JSON.stringify(body) }) }),
-      { REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY, TMDB_KEY: KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
+      { DIARIES: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY, TMDB_KEY: KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
   return { send, opened };
 }
 

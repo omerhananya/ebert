@@ -1,6 +1,6 @@
 # Rules
 
-Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/store.test.ts`, `test/guide.test.ts`, `test/ask.test.ts` and `test/tmdb.test.ts`.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/diary.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/store.test.ts`, `test/guide.test.ts`, `test/ask.test.ts` and `test/tmdb.test.ts`.
 
 ## Films
 
@@ -157,5 +157,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app, in Settin
 
 - **Packs:** checked when the app opens or comes back to the front.
 - **Rotten Tomatoes and IMDb:** never contacted. TMDB gives the IMDb page, and Wikidata gives the Rotten Tomatoes page. The Worker asks both and sends Wikidata only the film's number there.
-- **Letterboxd:** the app does not contact it. Films come in only from an export the person chooses.
+- **Letterboxd:** nothing is asked of it until a person gives their username in Settings. Then their public diary is read through the Worker whenever the app is opened, and never more than once in ten minutes. There is no password, and Ebert posts nothing there. Everything else comes in from an export the person chooses.
+- **The diary:** each entry brings the day, the rating, and the review. One that is known already, from here or from an export, is brought up to date and never doubled. It holds only the latest entries, and not the watchlist. What is taken off Letterboxd later stays here.
+- **Logging the film for tonight:** once an entry for it arrives that is new and from today or yesterday, tonight moves on, as it does when the film is marked as watched here.
 - **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode, on the two questions after it, or while typing.

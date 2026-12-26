@@ -25,7 +25,7 @@ It opens pack requests on GitHub, as a GitHub App. The app's private key is stor
 
 Posters and film details come from TMDB through the same Worker, so nobody needs a key of their own. The owner's TMDB key is the secret `TMDB_KEY`. Cloudflare keeps details for a day and posters for up to 90 days.
 
-It can also read a member's public Letterboxd diary feed. The app does not use that at the moment.
+It also reads a member's public Letterboxd diary, for those who follow theirs in Ebert, and keeps it for ten minutes.
 
 A merge to `main` that touches it deploys it, through `.github/workflows/worker.yml`. That needs one secret, `CLOUDFLARE_API_TOKEN`, in the `cloudflare` environment, which only `main` can use.
 
