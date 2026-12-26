@@ -54,7 +54,7 @@ The same for every film, with or without a pack, before it and after.
 5. The themes, each a band in its colour, where its ribbon ends.
 6. Debate, Anecdotes, Lineage, Reading, and Notes.
 7. Tonight, Watchlist and Watched, each a bead on a ribbon.
-8. The same film on other sites, as three marks.
+8. The same film on other sites, as marks: Letterboxd, Rotten Tomatoes, and IMDb, then its trailer on YouTube and where to watch it.
 
 What a film does not have is left out. It is never shown as empty.
 
@@ -203,7 +203,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - A button is a word in the reading face with a ribbon running to a bead: filled for the main action, open for the other. Small ones are underlined by a ribbon. Fields use `radius-card`, and posters use `radius-poster`.
 - Every target is at least 44px. The five tabs, Tonight, Films, Guide, Notebook, and Settings, stay in place.
 - **The app's icon** (`icon.png`) is the letter E in Newsreader, in `ink`, on `ground`. One ribbon goes wholly behind it, in `guide-blue`, and one wholly in front, in `guide-orange`. It has the colours of the Guide, because the app belongs to no film, and it is worn like everything drawn. The front ribbon crosses the stem only, so the letter can still be read at 16 pixels. Chosen on 26 December 2026 from board 174.
-- Use words instead of icons, except for the sites a film links to, the way back, and the tabs.
+- Use words instead of icons, except for the sites a film links to and where to watch it, the way back, and the tabs.
 - No name is cut short to fit a small place. Set it smaller, or leave it out.
 - The bar at the bottom is always `bar-colour`, a neutral grey, whatever film is on screen, so it never competes with a film's colours. The tabs are always icons. The open one is bolder, in `ink`, and a little filled in (decided on 25 December 2026). On a pillar, a theme or another page of a film it becomes a ribbon with a bead for each page beside that one. In a chapter of the Guide it does the same with the chapters of that part. Where there are many, the beads stand closer together, and if the longest name still does not fit, all the names there get a little smaller. Under a sliding finger the name opens and closes without steps, and the page follows when the finger rests or lifts.
 - Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.

@@ -56,9 +56,15 @@ async function tomatoes(id: unknown, get: typeof fetch): Promise<string | null> 
   } catch { return null; }
 }
 
+/** The film's trailer on YouTube: an official one before any other, and then the first that came out. */
+export function trailer(videos: { site?: string; type?: string; key?: string; official?: boolean; published_at?: string }[]): string | null {
+  const all = videos.filter((v) => v.site === 'YouTube' && v.type === 'Trailer' && /^[\w-]{11}$/.test(v.key ?? ''));
+  return all.sort((a, b) => Number(b.official ?? false) - Number(a.official ?? false) || (a.published_at ?? '').localeCompare(b.published_at ?? ''))[0]?.key ?? null;
+}
+
 export async function details(film: FilmRef, key: string, get: typeof fetch): Promise<Meta | null> {
   const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
-  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images', include_image_language: 'null' });
+  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images,videos', include_image_language: 'null' });
   if (!movie) return null;
   const crew = (movie.credits?.crew ?? []).filter((c: any) => Object.hasOwn(JOBS, c.job));
   const [cast, billed] = [[0, 3], [3, 12]].map(([from, to]) => (movie.credits?.cast ?? []).slice(from, to)); // TMDB lists them in billing order
@@ -73,6 +79,7 @@ export async function details(film: FilmRef, key: string, get: typeof fetch): Pr
     billed: billed.map((c: any) => c.name),
     ids: Object.fromEntries([...crew, ...cast].filter((c: any) => c.id).map((c: any) => [c.name, c.id])),
     imdb: /^tt\d+$/.test(movie.external_ids?.imdb_id) ? movie.external_ids.imdb_id : null,
+    trailer: trailer(movie.videos?.results ?? []),
     tomatoes: await tomatoes(movie.external_ids?.wikidata_id, get),
   };
 }

@@ -24,6 +24,8 @@ export interface Meta {
   /** The film's page on each site, or null when none is known. */
   imdb?: string | null;
   tomatoes?: string | null;
+  /** YouTube's name for its trailer. */
+  trailer?: string | null;
   /** Which version of these details this is. */
   shape?: number;
   /** The day it was asked for. */
@@ -49,7 +51,7 @@ export async function searchFilms(text: string): Promise<{ films: Found[]; peopl
 }
 
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
-const SHAPE = 5;
+const SHAPE = 6;
 
 /** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
@@ -57,8 +59,8 @@ export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, s
   const guessed = !sure && !!(film.filmLink ?? film.shortLink) && film.year !== null;
   let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
   if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
-  // A Worker from before this version sends fewer names, and is asked again another day.
-  return found && { ...found, shape: found.others && found.billed ? SHAPE : undefined };
+  // A Worker from before this version sends no trailer, and is asked again another day.
+  return found && { ...found, shape: found.trailer !== undefined ? SHAPE : undefined };
 }
 
 export async function fetchPerson(id: number): Promise<Person | null> {
