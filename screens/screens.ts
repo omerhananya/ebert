@@ -86,6 +86,19 @@ test('Tonight never scrolls', async () => {
   await own.close();
 });
 
+test('the Letterboxd page fits the screen, and its line sends the name', async () => {
+  const { page, phone: own } = await phone();
+  await page.setViewportSize({ width: 402, height: 714 }); // an iPhone 17 with the bars of its browser
+  await visit(page, 'settings/letterboxd');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight), 'it scrolls');
+  const send = page.getByRole('button', { name: 'Follow' });
+  assert.ok(await send.isDisabled());
+  await page.getByLabel('Letterboxd username').fill('a b');
+  await send.tap();
+  await page.getByText('Type your username').waitFor();
+  await own.close();
+});
+
 test('back goes up one level, by the ribbon and by the phone', async () => {
   const { page, phone: own } = await phone();
   await visit(page, 'films');

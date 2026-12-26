@@ -101,7 +101,7 @@ function Jot({ film, about }: { film: Film; about: () => Pillar | undefined }) {
   return (
     <form class="jot typed" onSubmit={submit}>
       <input ref={field} class="field" aria-label={pillar ? `Note on ${pillar}` : 'Note'} placeholder={pillar && `On ${pillar}`} enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => write(e.currentTarget.value)} />
-      <button class="btn label">{text.trim() ? 'Save' : 'Cancel'}</button>
+      {text.trim() ? <button class="end" aria-label="Save" /> : <button class="btn label">Cancel</button>}
     </form>
   );
 }
