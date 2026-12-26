@@ -1,10 +1,10 @@
-<!-- @dsCard group="Pictures" height=740 width=820 subtitle="With a pack, and without one" -->
+<!-- @dsCard group="Pictures" height=690 width=820 subtitle="With a pack, and without one" -->
 <link rel="stylesheet" href="../app.css">
-<style>.side-by-side{display:flex;align-items:start;gap:40px;padding:10px 0;width:820px}.side-by-side canvas{width:390px;height:720px}.side-by-side canvas:first-child{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}</style>
+<style>.side-by-side{display:flex;align-items:start;gap:40px;padding:10px 0;width:820px}.side-by-side canvas{width:390px;height:670px}</style>
 <div class="side-by-side"><canvas></canvas><canvas></canvas></div>
 <script>
 const E = Ebert, { dim, rest } = E.scene, colours = [dim, ...rest], [a, b] = document.querySelectorAll('canvas');
 const beads = [['open', 'none', 'open', 'waiting', 'none'], ['open', 'open', 'none', 'open', 'none'], ['none', 'open', 'open', 'none', 'open']];
 E.play(a, (g, w, h, t) => E.drawWeave(g, w, h, t, colours.map((colour, k) => ({ colour, people: 3 + k, beads: beads[k] })), 0));
-E.play(b, (g, w, h, t) => E.drawFoot(g, w, h, t, colours.map((colour) => ({ colour, width: 6.6 })), [[520, 1], [600, 0], [680, 0]].map(([y, full]) => ({ x: 130, y, full })), null));
+E.play(b, (g, w, h, t) => E.drawFoot(g, w, h, t, colours.map((colour) => ({ colour, width: 6.6 })), [[510, 1], [574, 0], [638, 0]].map(([y, full]) => ({ x: 130, y, full })), null));
 </script>

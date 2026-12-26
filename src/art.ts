@@ -724,8 +724,8 @@ export function drawStops(g: Pen, W: number, H: number, t: number, colour: strin
 export type Bead = 'none' | 'open' | 'waiting';
 export interface Ribbon { colour: string; people: number; beads: Bead[] }
 /** Where the five pillars sit, from the top of the weave, and where it ends. */
-export const WEAVE_ROWS = [150, 264, 378, 492, 606];
-export const WEAVE_END = 706;
+export const WEAVE_ROWS = [92, 174, 256, 338, 420];
+export const WEAVE_END = 478;
 // Places from the right edge at the top and at each pillar.
 const LANES: Record<number, number[][]> = {
   2: [[82, 82, 34, 82, 34, 82], [34, 34, 82, 34, 82, 34]],
@@ -735,7 +735,7 @@ const LANES: Record<number, number[][]> = {
 /** How wide a ribbon is, by how many people raise its theme. */
 export const widthOf = (people: number) => 2.2 * max(2, min(5, people));
 /** The height of a theme's band under the weave. */
-export const BAND = 132;
+export const BAND = 64;
 /** The places the ribbons leave the weave by, from the right edge. */
 const EXITS = [94, 62, 30];
 function stroke(g: Pen, points: number[][], width: number, colour: string) {

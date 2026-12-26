@@ -49,15 +49,15 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 
 ## How a film's page is built
 
-The same for every film, with or without a pack, before it and after.
+The same for every film, with or without a pack, before it and after. **The whole page is about two screens of a phone** (decided on 26 December 2026, board 212): the poster and the name take the first, and everything else the second. When something is added, something else gives way. Turned down: three screens, other kinds of weave (204 to 210), upright words (205), and a wider weave with thicker ribbons (213).
 
 1. The poster, running up behind the clock and fading into the page.
 2. The film's name, then one line: who, when and how long. Never two lines.
 3. The main action. After the film, their own words from last time, under a written line. They come before anyone else's.
 4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
 5. The themes, each a band in its colour, where its ribbon ends.
-6. Debate, Anecdotes, Lineage, Reading, and Notes.
-7. Tonight, Watchlist, and Watched, where the ribbons end. Each ribbon runs on past its theme, turns at the foot, and ends in a bead beside one word (decided on 26 December 2026, board 188). The names of the pages above have no lines between them, so nothing comes between the themes and the foot. Turned down: one ribbon for all three (186), and a band for each page (187).
+6. Debate, Anecdotes, Lineage, Reading, and Notes, as five icons down the left side, without words. Each says its name to a screen reader.
+7. Beside the icons, Tonight, Watchlist, and Watched, where the ribbons end. Each ribbon runs on past its theme, turns at the foot, and ends in a bead beside one word (decided on 26 December 2026, board 188). The day and the rating stand under the film's name and are not said again here. Turned down: one ribbon for all three (186), and a band for each page (187).
 8. The same film on other sites, as marks: Letterboxd, Rotten Tomatoes, and IMDb, then its trailer on YouTube and where to watch it.
 
 What a film does not have is left out. It is never shown as empty.

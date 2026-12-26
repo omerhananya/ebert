@@ -88,7 +88,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .hush { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
 .hush::before { content: ""; display: block; position: sticky; top: 0; height: calc(var(--top) + 90px); margin: calc(-90px - var(--top)) 0; background: var(--under); } /* the margin below lets it stay until the last of the part has gone */
 .earlier, .under { position: relative; }
-.part, .bands-of a > span, .lines a { transition: opacity .2s; }
+.part, .bands-of a > span, .marks-of a { transition: opacity .2s; }
 .gone { opacity: 0; }
 .opening .btn::before, .opening .btn::after, .opening .btn > * { z-index: 2; }
 .shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
@@ -151,35 +151,39 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening .facts { margin: -10px 0; padding: 10px 0; }
 .opening .stack { width: 100%; }
 .opening .btn { margin-top: 6px; }
-.weave { position: relative; height: 706px; }
+.weave { position: relative; height: 478px; }
 .threads { position: absolute; top: 0; left: 0; }
-.part .caption { font-size: min(.8125rem, 17px); line-height: 1.35; }
+.part .caption { font-size: min(.8125rem, 15px); line-height: 1.35; } /* two lines always fit before the next name */
 .part .word::after { content: ""; position: absolute; inset: 0; }
 .part { position: absolute; left: var(--space-4); right: 112px; display: grid; gap: 2px; }
-.word { font: 400 60px/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
+.word { font: 400 min(38px, 10vw)/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
 /* A list of names that needs a second line breaks before its last name, never inside it. */
 .last { display: inline-block; }
 /* The themes. The ribbons run on over them, and each ends at its own name. */
 .bands-of { display: grid; }
 .bands-of a { position: relative; background: var(--ground); display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
 .weave .threads { z-index: 2; pointer-events: none; }
-.under { display: grid; gap: 26px; padding: 26px var(--space-4) 0; }
+.under { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 clamp(8px, 34vw - 95px, 38px); padding: 14px var(--space-4) 0; }
 .lines { display: grid; }
 .lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 min(2.375rem, 14vw)/1.05 var(--font-voice); letter-spacing: -.025em; }
 .lines a:last-child { border: 0; } /* a line only goes between two things */
-.under .lines a { min-height: 84px; border: 0; font-size: min(3.1rem, 19vw); }
+.own-beads:first-child { grid-column: 1 / -1; }
+.marks-of { display: grid; margin-left: -8px; }
+.marks-of a { display: grid; place-items: center; width: 48px; height: 44px; }
+.marks-of span { display: grid; }
+.marks-of svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* What is true of this film for the person: words, and a ribbon that ends at each */
 .own-beads { position: relative; display: grid; justify-items: start; }
+.own-bead .big { font-size: min(2.375rem, 38px, 13.5vw - 15px); } /* a narrow screen leaves less room before the beads */
 .own-bead { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 64px; padding: 0; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
 .own-bead[aria-pressed=true] { color: var(--ink); }
 .own-bead:disabled { opacity: 1; }
-.own-bead:has(.caption) { min-height: 80px; }
 .own-bead > span:first-child > span { display: block; width: fit-content; }
 .big { font: 400 min(2.375rem, 14vw)/1.05 var(--font-voice); letter-spacing: -.025em; }
 /* The ribbons that turn and end at them, drawn over the whole of what they run through. */
 .own-ribbons { position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; }
 .hung { position: relative; }
-.sites { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-self: stretch; margin: 14px calc(-1 * var(--space-4)) 0; padding: 0 16px; } /* across the whole page, over the tabs */
+.sites { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-column: 1 / -1; margin: 14px calc(-1 * var(--space-4)) 0; padding: 0 16px; } /* across the whole page, over the tabs */
 .sites a { display: grid; place-items: center; height: 48px; color: var(--ink-soft); }
 .sites svg { width: 28px; height: 28px; }
 
