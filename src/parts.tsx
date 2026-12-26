@@ -122,7 +122,7 @@ export function useTitleCard(box: Ref<HTMLElement> & { current: HTMLElement | nu
 }
 
 /** The fade over a large poster, drawn into a copy of the poster's lower part. It lies on the poster and goes wherever that goes. */
-function Sink({ path, fade, loads }: { path: string; fade: string | null; loads: number }) {
+function Sink({ path, fade, loads, empty }: { path: string; fade: string | null; loads: number; empty: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header');
@@ -130,7 +130,11 @@ function Sink({ path, fade, loads }: { path: string; fade: string | null; loads:
     const draw = () => {
       const W = c.clientWidth, H = c.clientHeight, image = faceOf(path), scale = Math.min(2, devicePixelRatio);
       if (!W || !H || !image) return;
-      const end = cover ? cover.clientHeight : header && over ? header.offsetTop - over.offsetTop : H;
+      const page = cover ? cover.clientHeight : header && over ? header.offsetTop - over.offsetTop : H;
+      // Empty sky at its top goes up behind the edge of the screen, as far as the poster still reaches down to the dark behind the name.
+      const up = c.closest('.book') ? 0 : Math.round(Math.max(0, Math.min((empty / 90) * H, H - page * (cover ? 0.88 : 1))));
+      c.parentElement!.style.top = up ? `${-up}px` : '';
+      const end = up && cover ? Math.min(page + up, H + 50) : page + up;
       c.width = Math.round(W * scale); c.height = Math.round(H * scale);
       const g = c.getContext('2d')!;
       g.scale(scale, scale);
@@ -143,7 +147,7 @@ function Sink({ path, fade, loads }: { path: string; fade: string | null; loads:
     sized.observe(c);
     if (cover ?? header) sized.observe((cover ?? header)!);
     return () => { sized.disconnect(); cancelAnimationFrame(again); };
-  }, [path, fade, loads]);
+  }, [path, fade, loads, empty]);
   return <canvas class="sink-of" ref={canvas} aria-hidden="true" />;
 }
 
@@ -160,7 +164,7 @@ export function readyLarge(path: string) {
 
 /** `fade` is given for a large poster that sinks into its page: the colour it sinks through, or null when it is dark. */
 export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 342 | 780; onSeen?: () => void; fade?: string | null }) {
-  const { meta } = useStore();
+  const { meta, looks } = useStore();
   const box = useRef<HTMLDivElement>(null);
   const [loads, setLoads] = useState(0);
   const loaded = (e: Event) => { if (fade === undefined) return; const image = e.currentTarget as HTMLImageElement; keepFace(image); setLoads((n) => n + 1); if (path) tell(path, true); };
@@ -187,7 +191,7 @@ export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 
     <div class="poster" ref={box}>
       {/* The small copy is often there already, and stands in until the large one is. */}
       {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" decoding="sync" onLoad={(e) => { loaded(e); small.add(path); onSeen?.(); }} />}
-      {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} />}
+      {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} empty={isRead(film) ? looks[film.id].place?.empty ?? 0 : 0} />}
       {path && use
         ? <img src={posterUrl(path, use)} alt="" class={use === 780 ? (arrived === path || largeSeen.has(path) ? 'large-copy' : 'large-copy coming') : undefined} crossOrigin="anonymous" loading={use === 780 ? 'eager' : 'lazy'} onLoad={(e) => { loaded(e); if (use === 780) { largeSeen.add(path); setArrived(path); } if (use === 342) small.add(path); onSeen?.(); }} onError={() => { setFailed(use); if (use === 342 && fade !== undefined && !came.get(path)) tell(path, false); }} />
         : <span class="voice" aria-hidden="true" style={{ '--longest': Math.max(...film.title.split(/\s+/).map((word) => word.length)) } as CSSProperties}>{film.title}</span>}

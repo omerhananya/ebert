@@ -51,7 +51,7 @@ test('bands: one starts under the lettering and never leaves the poster', async 
   const titled = both(words(hillsOf(1), 0.05)), [block] = await lettering(titled.large, false);
   assert.ok(block[0] >= 3 && block[1] <= 12, String(block));
   const place = await placeOf(titled.small, titled.large, false);
-  assert.ok(place.from > block[1] && place.under);
+  assert.ok(place.from > block[1] && place.under && !place.empty);
   for (const n of [1, 2, 3, 4]) for (const clean of [true, false]) {
     const { small, large } = both(hillsOf(n)), { from, rows } = await placeOf(small, large, clean);
     assert.ok(from >= 0 && rows >= 34 && from + rows <= 90, `${n}: ${from} and ${rows}`);
@@ -67,8 +67,9 @@ test('bands: a long empty stretch above the picture is mostly left out, and some
   const sky = (x: number, y: number) => 150 + 30 * Math.sin(x * 9 + y * 20), thing = (x: number, y: number) => x > 0.25 && x < 0.75 && y > 0.5;
   const plain = both((x, y) => (thing(x, y) ? busy(x * 60, y * 90) : sky(x, y)));
   assert.ok(Math.abs(beginsAt(plain.small, 0) - 45) <= 2, String(beginsAt(plain.small, 0)));
-  const { from, rows } = await placeOf(plain.small, plain.large, true);
+  const { from, rows, empty } = await placeOf(plain.small, plain.large, true);
   assert.ok(from >= 30 && from < 45 && from + rows <= 90, `${from} and ${rows}`);
+  assert.equal(empty, from); // a large poster can leave it out too
   const full = both((x, y) => busy(x * 60, y * 90));
   assert.equal(beginsAt(full.small, 0), 0);
 });
