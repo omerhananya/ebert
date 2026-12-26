@@ -764,7 +764,7 @@ export function drawStops(g: Pen, W: number, H: number, t: number, colour: strin
 
 export type Bead = 'none' | 'open' | 'waiting';
 export interface Ribbon { colour: string; people: number; beads: Bead[] }
-/** Where the five pillars sit, from the top of the weave, and where it ends. */
+/** Where the five pillars sit, from the top of the weave, and where it ends. On a film's page they move down to make room for the credits. */
 export const WEAVE_ROWS = [92, 174, 256, 338, 420];
 export const WEAVE_END = 478;
 // Places from the right edge at the top and at each pillar.
@@ -893,9 +893,9 @@ export function drawHung(g: Pen, W: number, H: number, t: number, colour: string
   wear(g, W, H, 128);
 }
 
-/** `filled` runs from 0 to 1 as the beads that waited for the film open. */
-export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number) {
-  const ys = [0, ...WEAVE_ROWS, WEAVE_END], exits = EXITS.slice(-ribbons.length);
+/** `filled` runs from 0 to 1 as the beads that waited for the film open. `rows` is where the pillars sit, and `last` where the weave ends. */
+export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribbon[], filled: number, rows = WEAVE_ROWS, last = WEAVE_END) {
+  const ys = [0, ...rows, last], exits = EXITS.slice(-ribbons.length);
   const lanes = ribbons.map((_, k) => [...LANES[ribbons.length][k], exits[k]].map((right) => W - right));
   // Both the lane and the sway are level where two stretches meet, so a ribbon never bends sharply there.
   const at = (k: number, i: number, y: number) => {
@@ -916,10 +916,10 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
     strand(k, i, max(ys[0], ys[i] - 1), min(H, ys[i + 1] + 1), width, colour);
   }
   // Below the weave each ribbon runs on through the bands, and ends at its own theme.
-  if (H > WEAVE_END) ribbons.forEach(({ colour, people }, k) => {
-    const end = WEAVE_END + BAND * (k + 0.5), x = lanes[k][6];
+  if (H > last) ribbons.forEach(({ colour, people }, k) => {
+    const end = last + BAND * (k + 0.5), x = lanes[k][6];
     g.beginPath();
-    for (let y = WEAVE_END - 1; y <= end; y += 3) { const u = max(0, (y - WEAVE_END) / (end - WEAVE_END)); g.lineTo(x + sin(Math.PI * u) ** 2 * sin(t * 0.8 + y * 0.012 + k * 2.1) * 5, y); }
+    for (let y = last - 1; y <= end; y += 3) { const u = max(0, (y - last) / (end - last)); g.lineTo(x + sin(Math.PI * u) ** 2 * sin(t * 0.8 + y * 0.012 + k * 2.1) * 5, y); }
     g.lineTo(x, end);
     g.strokeStyle = colour; g.lineWidth = widthOf(people); g.stroke();
     g.beginPath(); g.arc(x, end, 13 + sin(t * 1.2 + k) * 1.2, 0, TAU); g.fillStyle = colour; g.fill();
