@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as lib from '../src/library.ts';
 import { chaptersOn, CHAPTERS } from '../src/lessons.ts';
-import { ledTo, whereNext } from '../src/next.ts';
+import { alsoAbout, between, evenings, ledTo, whereNext } from '../src/next.ts';
 import { type Pack } from '../src/pack.ts';
 import type { Meta } from '../src/tmdb.ts';
 
@@ -72,4 +72,42 @@ test('where next: a film is told apart from another of its name by its number, o
   assert.deepEqual(film('No Country for Old Men', 1999, null), []);
   assert.deepEqual(film('Anything', 2007, 6977), ['sound-off-screen']);
   assert.equal(CHAPTERS.find((c) => c.id === 'sound-off-screen')!.pillar, 'sound');
+});
+
+test('the Notebook by evening: words stand with the evening they belong to, also after midnight, and later ones with the last time the film was seen', () => {
+  const { library, film, others: [zodiac, heat] } = evening(['Zodiac', 2007, 1949], ['Heat', 1995, 949]), note = (id: string, filmId: string, createdAt: string, more = {}) => library.notes.push({ id, filmId, text: id, createdAt, updatedAt: createdAt, ...more });
+  const seen = (filmId: string, date: string | null, review: string | null = null) => library.viewings.push({ filmId, date, rating: null, liked: false, rewatch: false, review, feedId: null, entryLink: null, exportLink: null });
+  seen(film.id, '2026-03-01'); seen(heat.id, '2026-05-05'); seen(heat.id, null, 'undated');
+  film.markedWatched = '2026-12-27'; // it ended after midnight
+  note('late', film.id, '2026-12-26T22:30:00', { moment: 'during', at: 5400 });
+  note('early', film.id, '2026-12-26T21:30:00', { moment: 'during', at: 1800 });
+  note('days later', film.id, '2026-12-30T12:00:00');
+  note('in spring', film.id, '2026-03-04T12:00:00');
+  note('before it', zodiac.id, '2026-12-01T12:00:00');
+  assert.deepEqual(evenings(library).map((e) => [e.film.title, e.day, e.words.map((w) => w.text)]), [
+    ['No Country for Old Men', '2026-12-27', ['early', 'late', 'days later']],
+    ['Zodiac', '2026-12-01', ['before it']],
+    ['No Country for Old Men', '2026-03-01', ['in spring']],
+    ['Heat', null, ['undated']],
+  ]);
+  assert.equal(evenings(library).flatMap((e) => e.words).length, lib.wordsOf(library).length); // nothing written is left out
+});
+
+test('between two evenings: only what is true of both films, and nothing for the same one twice', () => {
+  const { film, others: [zodiac, sicario] } = evening(['Zodiac', 2007, 1949], ['Sicario', 2015, 273481]);
+  const known = { [film.id]: meta('Director of Photography', 'Roger Deakins'), [sicario.id]: meta('Director of Photography', 'Roger Deakins') };
+  assert.equal(between(film, zodiac, {}, new Map())?.chapter?.id, 'sound-off-screen');
+  assert.deepEqual(between(film, sicario, known, new Map()), { says: 'Also shot by Roger Deakins' });
+  assert.equal(between(zodiac, sicario, known, new Map()), null);
+  assert.equal(between(film, film, known, new Map()), null);
+});
+
+test('the end of a theme: other films with the same word, those most people raise it in first, and three at most', () => {
+  const library = lib.emptyLibrary(), dog = lib.addFilm(library.films, { title: 'Dog Day Afternoon', year: 1975 }), packs = new Map([[dog.id, packOf('dog-day-afternoon')]]), raised = packOf('you-can-see-everything');
+  assert.deepEqual(alsoAbout('Truth', dog.id, library, packs), []);
+  for (const title of ['D', 'C', 'B', 'A']) packs.set(lib.addFilm(library.films, { title, year: 2000 }).id, structuredClone(raised));
+  const few = packs.get(library.films.find((f) => f.title === 'A')!.id)!;
+  few.themes[0].links = few.themes[0].links.slice(0, 1);
+  assert.deepEqual(alsoAbout('Truth', dog.id, library, packs).map((a) => [a.film.title, a.page]), [['B', 'theme-1'], ['C', 'theme-1'], ['D', 'theme-1']]);
+  assert.deepEqual(alsoAbout('Honesty', dog.id, library, packs), []);
 });

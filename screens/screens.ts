@@ -167,6 +167,13 @@ test('the end of an evening leads on, and back again', async () => {
   await page.waitForFunction(() => location.hash.endsWith('/next'));
   await visit(page, 'film/no-country-for-old-men-2007/sound');
   await page.getByText('You, at 0:41').waitFor();
+  await visit(page, 'guide/sound-off-screen');
+  await page.getByText('Your moment, 0:41').tap();
+  await page.waitForFunction(() => location.hash === '#/film/no-country-for-old-men-2007/sound');
+  await visit(page, 'film/dog-day-afternoon-1975/theme-1');
+  await page.getByRole('link', { name: 'You Can See Everything' }).tap(); // the ribbon of Truth leads there, and back
+  await page.waitForFunction(() => location.hash === '#/film/you-can-see-everything-2026/theme-1');
+  await page.getByRole('link', { name: 'Dog Day Afternoon' }).waitFor();
   await visit(page, '');
   assert.equal(await page.locator('.tonight h1').first().textContent(), 'Zodiac'); // it stands first tonight
   assert.deepEqual(errors, []);
@@ -199,6 +206,8 @@ test('a note is still there after the app is closed, and so are words not saved 
   await page.waitForFunction(() => location.hash.endsWith('/notes'));
   await visit(page, 'notebook');
   await page.getByText('Oil, and milk.').first().waitFor();
+  assert.equal(await page.locator('.evening').count(), 1); // it opens by evening
+  for (const way of ['By film', 'By pillar', 'By evening']) { await page.getByRole('button', { name: way }).tap(); await page.locator(`.turns [aria-pressed=true]:text-is("${way}")`).waitFor(); }
   await visit(page, 'film/heat-1995/write');
   await page.locator('textarea').fill('Half a thou');
   await page.waitForTimeout(300);
