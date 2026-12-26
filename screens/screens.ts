@@ -49,6 +49,8 @@ async function visit(page: Page, to: string) {
   await page.locator('main').waitFor();
   await page.evaluate(() => document.fonts.ready);
 }
+/** Goes to another page of the app while it is open. */
+const move = (page: Page, to: string) => page.evaluate((hash) => { location.hash = hash; }, `#/${to}`);
 const at = (page: Page) => page.evaluate(() => location.hash.replace(/^#\/?/, ''));
 
 const PAGES = ['', 'films', 'guide', 'notebook', 'settings', 'settings/pictures', 'settings/backup', `film/${FILM}`, ...['story', 'acting', 'staging', 'camera', 'sound', 'theme-1', 'debate', 'stories', 'lineage', 'reading', 'notes', 'before', 'watch', 'finished', 'moments', 'noticed'].map((page) => `film/${FILM}/${page}`), 'film/heat-1995', 'guide/expressionism'];
@@ -84,15 +86,42 @@ test('a film without a pack opens on whom its reader already knows, or else on t
   await page.route(`${API}/films**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: /Heat/.test(route.request().url()) ? { ...META, tmdbId: 949, cast: [], crew: [{ name: 'Robert Elswit', job: 'Director of Photography' }] } : /Blood|7345/.test(route.request().url()) ? META : null } }));
   await visit(page, `film/${FILM}`);
   await page.locator('.part .who').getByText('Kevin').waitFor();
-  await visit(page, 'film/heat-1995');
+  await move(page, 'film/heat-1995');
   await page.getByText('Robert Elswit').first().waitFor();
-  await visit(page, 'film/heat-1995/before');
+  await page.getByRole('heading', { name: 'Heat' }).waitFor();
+  await move(page, 'film/heat-1995/before');
   await page.getByText('Shot by Robert Elswit, who also shot There Will Be Blood.').waitFor();
   assert.equal(await page.locator('.pages section').count(), 1);
   await page.getByRole('link', { name: 'The film has started' }).tap();
   await page.waitForFunction(() => location.hash === '#/film/heat-1995/watch');
-  await visit(page, 'film/ran-1985/before'); // nobody is known from it
+  await move(page, 'film/ran-1985/before'); // nobody is known from it
+  await page.getByRole('heading', { name: 'Ran' }).waitFor();
   assert.equal(await page.locator('.primer').count(), 0);
+  await own.close();
+});
+
+test('asking for a pack answers in its own line, and nothing moves', async () => {
+  const { page, phone: own } = await phone();
+  await page.route(`${API}/films**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: { ...META, tmdbId: 949 } } }));
+  const answers = [() => ({ status: 503, json: { error: 'The queue is full. Try again tomorrow.' } }), () => ({ status: 200, json: { url: 'https://example.com/1' } })];
+  let asked = 0, free = () => {};
+  await page.route(`${API}/requests`, async (route) => { asked++; await new Promise<void>((done) => { free = done; }); await route.fulfill({ headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' }, ...answers.shift()!() }); });
+  await visit(page, 'film/heat-1995');
+  const ask = page.locator('.request'), state = (is: string) => page.locator(`.request[data-sent=${is}]`).waitFor();
+  const places = () => page.evaluate(() => JSON.stringify(['.request', '.request i', '.own-beads', '.sites'].map((name) => { const { top, left, width } = document.querySelector(name)!.getBoundingClientRect(); return [top, left, width]; })));
+  await ask.waitFor();
+  await page.getByRole('button', { name: 'Watchlist' }).waitFor();
+  const before = await places(), sent = async (times: number) => { while (asked < times) await page.waitForTimeout(20); };
+  await ask.tap(); await state('going');
+  assert.equal(await places(), before);
+  await sent(1); free(); await page.getByText('The queue is full. Try again tomorrow.').waitFor();
+  await state('no');
+  await ask.tap(); await state('going');
+  await ask.tap({ force: true }); // a second tap sends nothing
+  await sent(2); free(); await state('yes');
+  assert.equal(await places(), before);
+  assert.equal(await page.getByRole('button', { name: 'Pack requested' }).count(), 1);
+  assert.equal(asked, 2);
   await own.close();
 });
 

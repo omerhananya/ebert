@@ -149,6 +149,21 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening .facts { margin: -10px 0; padding: 10px 0; }
 .opening .stack { width: 100%; }
 .opening .btn { margin-top: 6px; }
+/* Request a pack: an open bead, a ribbon that fills while it is sent, and a full bead. Both sayings take one place, so nothing moves. */
+.request { width: 100%; min-height: 56px; font-size: min(2rem, 11.5vw); letter-spacing: -.02em; text-decoration: none; }
+.request > span { display: grid; white-space: nowrap; }
+.request > span > span { grid-area: 1 / 1; transition: opacity .35s; }
+.request > span > [aria-hidden=true] { opacity: 0; }
+.request i { position: relative; flex: 1; min-width: 40px; height: 24px; -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
+.request i::before, .request i::after { content: ""; position: absolute; inset: 0; }
+.request i::before { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--ground) 8.5px, var(--accent) 9px 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 22px) 3px no-repeat; }
+.request i::after { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--accent) 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 12px) 8px no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .45s ease-out; }
+.request[data-sent=going] i::after { clip-path: inset(0 26px 0 0); transition: clip-path 1.6s cubic-bezier(.2, .6, .3, 1); }
+.request[data-sent=yes] i::after { clip-path: inset(0); }
+.request[data-sent=yes] { cursor: default; }
+.request.at-once *,.request.at-once i::after { transition: none; }
+.requesting { width: 100%; }
+.requesting p:empty { display: none; }
 .weave { position: relative; height: 478px; }
 .threads { position: absolute; top: 0; left: 0; }
 .part .caption { font-size: min(.8125rem, 14px); line-height: 1.2; } /* two lines always fit before the next name */
@@ -463,7 +478,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .two { position: absolute; left: var(--space-4); right: var(--space-4); bottom: 4px; display: flex; align-items: center; gap: 20px; height: 50px; }
 .two button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(26px, calc(26 * var(--u)))/1.1 var(--font-voice); letter-spacing: -.02em; cursor: pointer; }
 .two [aria-pressed=true] { color: var(--ink); }
-.two .find { margin-left: auto; }
+.two .find { display: grid; place-items: center end; width: 44px; margin: 0 -4px 0 auto; color: var(--ink); }
 .two .cross { display: grid; place-items: center end; width: 44px; }
 .two input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; border-radius: 0; background: none; color: var(--ink); font: 400 min(26px, calc(26 * var(--u)))/1.2 var(--font-voice); letter-spacing: -.02em; }
 .two input::placeholder { color: var(--ink-soft); opacity: 1; }

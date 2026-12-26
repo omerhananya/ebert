@@ -5,7 +5,7 @@ import { BEGINS, drawCurtain, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, typ
 import { lookUp } from './find.ts';
 import { findFilm, listedAs, LEADS, plain, sortWatched, sortWatchlist, WATCHED_SORTS, WATCHLIST_SORTS, type Film } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
-import { day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
+import { Glass, day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
 import { allOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { openNew } from './person.tsx';
@@ -264,7 +264,7 @@ export function Library() {
         ) : (
           <div class="two">
             {['Watchlist', 'Watched'].map((name) => <button key={name} aria-pressed={name === list} onClick={() => { view({ list: name }); settle(); }}>{name}</button>)}
-            <button class="find" onClick={() => { view({ finding: true }); scrollTo(0, 0); requestAnimationFrame(() => field.current?.focus({ preventScroll: true })); }}>Find</button>
+            <button class="find" aria-label="Find a film, an actor, or a director" onClick={() => { view({ finding: true }); scrollTo(0, 0); requestAnimationFrame(() => field.current?.focus({ preventScroll: true })); }}><Glass /></button>
           </div>
         )}
       </header>
