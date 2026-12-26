@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { load, remove, save, saveLibrary } from './db.ts';
 import { API } from './api.ts';
 import { readDiary, type FeedEntry } from './feed.ts';
-import { choose, emptyLibrary, isSame, joinSame, mergeDiary, mergePacks, type Film, type Library, type Packs } from './library.ts';
+import { choose, emptyLibrary, isSame, joinSame, mergeDiary, mergePacks, type Film, type Library, type Packs, type Turns } from './library.ts';
 import type { Pack } from './pack.ts';
 import { READ, type Look } from './art.ts';
 import { choosePoster, readLook } from './look.ts';
@@ -34,6 +34,9 @@ export const state = {
   /** Whether the pictures move. Null leaves it to the phone's own setting. */
   motion: null as boolean | null,
   passed: new Set<string>(),
+  /** What had stood on Tonight before this visit, and which visit this is since the app was opened. */
+  turns: {} as Turns,
+  visit: 0,
   /** Films nothing could be found out about since the app was opened. */
   lost: new Set<string>() as ReadonlySet<string>,
   looks: {} as Record<string, Look>,
@@ -139,7 +142,7 @@ async function catchUp() {
 tabs?.addEventListener('message', () => void catchUp());
 
 export async function start() {
-  const saved = await load(['library', 'version', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades', 'named']);
+  const saved = await load(['library', 'version', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades', 'named', 'turns']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
   state.meta = saved.meta ?? {};
@@ -151,6 +154,7 @@ export async function start() {
   state.people = Object.fromEntries(Object.entries((saved.people ?? {}) as Record<string, Person>).filter(([, person]) => !isPast(person.at)));
   state.shades = saved.shades ?? {};
   state.named = Object.fromEntries(Object.entries((saved.named ?? {}) as Record<string, Named>).filter(([, film]) => !isPast(film.at)));
+  state.turns = offered = saved.turns ?? {};
   seen = saved.version;
   onPhone = saved.library ?? emptyLibrary();
   take(onPhone);
@@ -250,6 +254,21 @@ export function refresh(): Promise<unknown> {
 const tried = new Set<string>();
 const queue: Film[] = [];
 let working = 0;
+
+/** The same with the films of this visit. It counts from the next one on, so that nothing changes under a finger. */
+let offered: Turns = {};
+export function offer(films: Film[]) {
+  const now = Math.max(0, ...Object.values(state.turns)) + 1;
+  if (films.every((f) => offered[f.id] === now)) return;
+  offered = Object.fromEntries([...Object.entries(offered).filter(([id]) => state.library.films.some((f) => f.id === id)), ...films.map((f) => [f.id, now])]);
+  void keep({ turns: offered });
+}
+/** Whoever comes back after a while finds other films on Tonight. */
+export function comeBack() {
+  state.turns = offered;
+  state.visit++;
+  changed();
+}
 
 /** Takes a film off tonight. It goes to the end of the shelf there until the app is reopened. */
 export function passOver(film: Film) {

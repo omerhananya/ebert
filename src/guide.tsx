@@ -103,14 +103,20 @@ function Ways({ to }: { to: { id: string; name: string; says: string }[] }) {
   );
 }
 
+/** A longer name on two lines, as even as they can be, so that it does not make all the others small. */
+const onLines = (name: string) => {
+  const words = name.split(' '), ways = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]), long = (lines: string[]) => Math.max(...lines.map((l) => l.length));
+  return name.length < 12 || !ways.length ? [name] : ways.reduce((best, way) => (long(way) < long(best) ? way : best));
+};
+
 /** Names on three ribbons, as the pillars are on a film's page: the chapters of a part. All are as large as the longest allows. */
 function Knots({ to }: { to: { id: string; name: string; says: string }[] }) {
-  const { box, beads } = useBeads(), longest = Math.max(...to.map((o) => o.name.length));
+  const { box, beads } = useBeads(), longest = Math.max(...to.flatMap((o) => onLines(o.name).map((l) => l.length)));
   useClears(box, 'a');
   return (
     <div class="knots" ref={box as Ref<HTMLDivElement>}>
       <Picture class="threads" draw={(g, w, h, t) => drawKnots(g, w, h, t, [WARM, PALE, COOL], beads(g).map((b) => b.y))} />
-      {to.map(({ id, name, says }) => <a key={id} href={`#/guide/${id}`}><span class="word" data-part={id} data-full="1" style={{ fontSize: `min(54px, calc((100vw - 142px) * ${2.15 / longest}))` }}>{name}</span><span class="caption soft">{says}</span></a>)}
+      {to.map(({ id, name, says }) => <a key={id} href={`#/guide/${id}`}><span class="word" data-part={id} data-full="1" style={{ fontSize: `min(54px, calc((100vw - 142px) * ${2.15 / longest}))` }}>{onLines(name).map((l, i) => <Fragment key={l}>{i > 0 && ' '}<span>{l}</span></Fragment>)}</span><span class="caption soft">{says}</span></a>)}
     </div>
   );
 }
@@ -137,7 +143,7 @@ const Chapters = ({ part }: { part: Part }) => (
 /** The chapters of a part, as beads on the bar. `tail` is the page of a film that led here, which each of them keeps. */
 export function ChapterRail({ chapter, tail }: { chapter: string; tail: string }) {
   const part = partOf(chapter)!;
-  return <Beads key={part.id} path={(to) => `#/guide/${to}${tail}`} stops={part.chapters.map((c) => ({ page: c, name: named(c).name }))} page={chapter} />;
+  return <Beads key={part.id} path={(to) => `#/guide/${to}${tail}`} stops={part.chapters.map((c) => ({ page: c, name: named(c).name }))} page={chapter} quiet />;
 }
 
 /** Who said it, and in which book. */

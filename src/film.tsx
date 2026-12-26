@@ -5,8 +5,8 @@ import { addToWatchlist, choose, isWatched, listedAs, ratingOf, viewingsOf, word
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
+import tmdbMark from './assets/tmdb-mark.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
-import watchMark from './assets/watch.svg?raw';
 import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
@@ -185,7 +185,7 @@ function sites(film: Film, meta: Meta | undefined): [says: string, href: string,
     ['Open in Rotten Tomatoes', `https://www.rottentomatoes.com/${meta?.tomatoes ?? `search?search=${title}`}`, tomatoesMark],
     ['Open in IMDb', `https://www.imdb.com/${meta?.imdb ? `title/${meta.imdb}/` : `find/?s=tt&q=${title}`}`, imdbMark],
     ['Watch the trailer on YouTube', `https://www.youtube.com/${meta?.trailer ? `watch?v=${meta.trailer}` : `results?search_query=${encodeURIComponent([film.title, film.year, 'trailer'].filter(Boolean).join(' '))}`}`, youtubeMark],
-    ['See where to watch it', `https://www.themoviedb.org/${id ? `movie/${id}/watch` : `search/movie?query=${title}`}`, watchMark],
+    ['See where to watch it, on TMDB', `https://www.themoviedb.org/${id ? `movie/${id}/watch` : `search/movie?query=${title}`}`, tmdbMark],
   ];
 }
 
@@ -240,7 +240,6 @@ function NoPack({ film }: { film: Film }) {
   };
   return (
     <div class="stack">
-      <p class="body soft">No pack yet. Requests are public{member && `, and yours will show your Letterboxd name, ${member}`}.</p>
       <button class="btn primary label wide" disabled={said === 'Sending'} onClick={send}>Request a pack</button>
       <p class="body soft" role="status">{said}</p>
     </div>

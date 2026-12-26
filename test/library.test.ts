@@ -421,3 +421,24 @@ test('a kept line loses only the marks around it', () => {
   assert.equal(lib.bare(' “All of it.” '), 'All of it.');
   for (const line of ['“I was wrong,” he said', 'He called it “perfect”', '“One,” he said, “two.”']) assert.equal(lib.bare(line), line);
 });
+
+test('Tonight brings other films at each visit, and what was chosen stays first', () => {
+  const library = lib.emptyLibrary(), none = new Map();
+  const ids = Array.from({ length: 17 }, (_, i) => { const { id } = lib.addFilm(library.films, { title: `Film ${String.fromCharCode(65 + i)}`, year: 1950 + i }); library.watchlist.push({ filmId: id, added: `2026-01-${10 + i}` }); return id; });
+  const seen: string[][] = [];
+  let turns: lib.Turns = {};
+  for (let visit = 1; visit <= 3; visit++) {
+    const shelf = lib.evening(library, none, () => ({ runtime: 100 }), new Set(), {}, undefined, turns).map((f) => f.id);
+    assert.equal(shelf.length, lib.TONIGHT);
+    seen.push(shelf);
+    turns = { ...turns, ...Object.fromEntries(shelf.map((id) => [id, visit])) };
+  }
+  assert.equal(new Set([...seen[0], ...seen[1]]).size, 14); // nobody comes back before the others have been there
+  assert.equal(new Set(seen.flat()).size, 17);
+  library.pinned = seen[2][3];
+  assert.equal(lib.evening(library, none, () => ({}), new Set(), {}, ids[0], turns)[0].id, library.pinned);
+  library.pinned = null;
+  const led = (id: string) => lib.evening(library, none, () => ({}), new Set(), {}, id, turns)[0].id === id;
+  assert.equal(led(ids.find((id) => !seen[2].includes(id))!), true); // where the last evening led comes first, but not twice running
+  assert.equal(led(seen[2][5]), false);
+});

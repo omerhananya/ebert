@@ -37,6 +37,7 @@ function useTrail(film: Film, pack: Pack | undefined, page: string) {
 }
 
 const BEAD = 48, CLOSE = 22, REST = 110; // px a bead has to itself, and at least where there are many, and ms the finger rests before the page follows
+const APART = 58; // px between beads without names
 const between = (a: number, b: number, k: number) => a + (b - a) * k;
 
 /**
@@ -47,9 +48,10 @@ export function Rail({ film, pack, page }: { film: Film; pack?: Pack; page: stri
   const { parts, at } = useTrail(film, pack, page);
   return <Beads key={at} path={(to) => filmPath(film, to)} stops={parts[at]} page={page} />;
 }
-export function Beads({ path, stops, page }: { path: (page: string) => string; stops: Stop[]; page: string }) {
+/** When `quiet`, the bead of this page is full, and names are only there while a finger slides along them. */
+export function Beads({ path, stops, page, quiet }: { path: (page: string) => string; stops: Stop[]; page: string; quiet?: boolean }) {
   const rail = useRef<HTMLDivElement>(null), here = Math.max(0, stops.findIndex((p) => p.page === page)), many = stops.length;
-  const live = useRef({ here, at: here, goal: here, frame: 0, last: 0, wait: 0, sliding: false, names: [] as number[] });
+  const live = useRef({ here, at: here, goal: here, frame: 0, last: 0, wait: 0, sliding: false, said: quiet ? 0 : 1, names: [] as number[] });
   live.current.here = here;
   // Where there are many, they stand closer together, so that the longest name still fits.
   const bead = () => Math.max(CLOSE, Math.min(BEAD, (rail.current!.clientWidth - 16 - Math.max(0, ...live.current.names)) / Math.max(1, many - 1)));
@@ -57,13 +59,14 @@ export function Beads({ path, stops, page }: { path: (page: string) => string; s
   // Where everything lies when the name is open at `at`, which can be anywhere between two beads.
   const lay = (at: number) => {
     const wide = rail.current!.clientWidth, most = wide - (many - 1) * bead() - 16;
-    const open = stops.map((_, i) => Math.max(0, 1 - Math.abs(i - at))), widths = open.map((o, i) => between(bead(), Math.max(bead(), Math.min(most, live.current.names[i] ?? 0)), o));
+    const { said } = live.current, open = stops.map((_, i) => Math.max(0, 1 - Math.abs(i - at)) * said), apart = between(Math.min(APART, (wide - 16) / many), bead(), said), widths = open.map((o, i) => between(apart, Math.max(bead(), Math.min(most, live.current.names[i] ?? 0)), o));
     let x = (wide - widths.reduce((a, b) => a + b, 0)) / 2;
     return widths.map((w, i) => { x += w; return { left: x - w, w, open: open[i] }; });
   };
   const place = () => lay(live.current.at).forEach(({ left, w, open }, i) => {
     const a = rail.current!.querySelectorAll('a')[i], [stop, name] = a.children as unknown as HTMLElement[];
     a.style.width = `${w}px`; a.style.transform = `translateX(${left}px)`;
+    if (quiet) stop.style.setProperty('--full', String(Math.max(0, 1 - Math.abs(i - live.current.at))));
     stop.style.opacity = String(Math.max(0, 1 - open * 2.5)); name.style.clipPath = `inset(0 ${(1 - open) * 50}%)`; /* the ribbon parts from the middle, and the word comes up in the gap */ name.style.color = `color-mix(in srgb, var(--ink) ${Math.min(1, Math.max(0, (open - 0.4) / 0.45)) * 100}%, transparent)`; name.style.maxWidth = `${rail.current!.clientWidth - (many - 1) * bead() - 16}px`; name.style.visibility = open ? 'visible' : 'hidden';
   });
   const follow = () => {
@@ -72,9 +75,11 @@ export function Beads({ path, stops, page }: { path: (page: string) => string; s
     n.last = performance.now();
     const step = (t: number) => {
       n.at = moving() ? between(n.at, n.goal, 1 - Math.exp(-Math.max(0, t - n.last) / 65)) : n.goal;
+      const says = !quiet || n.sliding ? 1 : 0;
+      n.said = moving() ? between(n.said, says, 1 - Math.exp(-Math.max(0, t - n.last) / 90)) : says;
       n.last = t;
-      const still = Math.abs(n.at - n.goal) < 0.002;
-      if (still) n.at = n.goal;
+      const still = Math.abs(n.at - n.goal) < 0.002 && Math.abs(n.said - says) < 0.004;
+      if (still) { n.at = n.goal; n.said = says; }
       place();
       n.frame = still ? 0 : requestAnimationFrame(step);
     };
@@ -148,7 +153,7 @@ export function Beads({ path, stops, page }: { path: (page: string) => string; s
   latest.current = open;
 
   return (
-    <div class={many > 6 ? 'rail many' : 'rail'} ref={rail}>
+    <div class={`rail${many > 6 ? ' many' : ''}${quiet ? ' quiet' : ''}`} ref={rail}>
       {stops.map((p, i) => (
         <a key={p.page} href={path(p.page)} aria-label={p.name} aria-current={p.page === page ? 'page' : undefined} onClick={(e) => { e.preventDefault(); open(i); }}><span class="stop" /><span class="name">{p.name}</span></a>
       ))}
