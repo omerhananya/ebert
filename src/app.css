@@ -483,7 +483,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .beyond { padding: 26px var(--space-4) 6px; }
 .sort > button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
 .search { position: relative; }
-.search .field { width: 100%; padding-right: 52px; }
+.search .field { --accent: var(--bar-colour); width: 100%; padding-right: 52px; }
 .search button { position: absolute; top: 0; bottom: 0; right: 0; display: grid; place-items: center; width: 50px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
 .sort { position: relative; margin-left: auto; }
 .sort > button { touch-action: none; display: flex; align-items: center; gap: 7px; }
@@ -501,8 +501,10 @@ canvas { display: block; width: 100%; height: 100%; }
 /* Settings and the guide to the pictures */
 .setting { display: grid; justify-items: start; padding: 14px var(--space-4) 0; }
 .setting .prose { margin-bottom: 12px; }
-.follow .field { width: 100%; min-height: 56px; padding: 0; border: 0; border-radius: 0; background: linear-gradient(90deg, var(--colour, var(--guide-orange)), var(--colour, var(--guide-orange)) 60%, transparent) 0 100% / 100% 5px no-repeat; font-size: 1.625rem; letter-spacing: -.02em; }
-.follow .field:focus { outline: 0; }
+.typed { display: flex; align-items: baseline; gap: 20px; width: 100%; }
+.setting .typed { margin-bottom: 10px; }
+.typed .field { flex: 1; min-width: 0; }
+.typed .btn { flex: none; margin: 0; }
 .follow .btn { margin-top: 10px; }
 .setting .wide { min-height: 60px; font-size: min(2.375rem, 14.5vw); letter-spacing: -.025em; }
 .setting .wide + .caption { margin-bottom: 8px; }
@@ -532,9 +534,9 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .cues::-webkit-scrollbar { display: none; }
 .cue-text { flex: 0 0 100%; display: grid; align-content: safe center; gap: var(--space-4); overflow-y: auto; padding: var(--space-4) 28px; scroll-snap-align: start; scroll-snap-stop: always; }
 .watch .btn { align-self: flex-start; margin-left: 28px; color: inherit; text-decoration-color: currentColor; }
-.jot { display: flex; gap: var(--space-3); padding: 0 var(--space-4); }
-.jot .btn { margin: 0; }
-.watch .field { flex: 1; background: none; border-color: var(--watch-red); color: inherit; caret-color: var(--watch-red); }
+.jot { padding: 0 var(--space-4); }
+.watch .field { --accent: var(--watch-red); color: inherit; }
+.watch .field::placeholder { color: inherit; opacity: .8; }
 .dark-step { display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh; max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 32vh) var(--space-4) calc(env(safe-area-inset-bottom) + 40px); }
 .dark-step h1:not(.display) { font: 400 min(4rem, 21vw)/.95 var(--font-voice); letter-spacing: -.035em; }
 

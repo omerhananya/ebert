@@ -179,9 +179,9 @@ function Letterboxd() {
       ) : (
         <>
           <p class="idea">Follow your diary, and the films you log there come in here.</p>
-          <form class="setting follow" onSubmit={start}>
-            <input class="field reading" aria-label="Letterboxd username" placeholder="Your username" autocomplete="off" autocapitalize="none" spellcheck={false} enterkeyhint="go" value={name} onInput={(e) => setName(e.currentTarget.value)} />
-            <button class="btn primary label wide" disabled={!name.trim()}>Follow</button>
+          <form class="setting" onSubmit={start}>
+            <div class="typed"><input class="field" aria-label="Letterboxd username" placeholder="Your username" autocomplete="off" autocapitalize="none" spellcheck={false} enterkeyhint="go" value={name} onInput={(e) => setName(e.currentTarget.value)} />
+            <button class="btn label" disabled={!name.trim()}>Follow</button></div>
             <Said text={heard} />
           </form>
         </>
