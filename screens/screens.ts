@@ -150,10 +150,12 @@ test('the end of an evening leads on, and back again', async () => {
   const { page, phone: own, errors } = await phone();
   await page.evaluate(() => new Promise<void>((done, fail) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
     const library = got.result, film = (id: string, title: string, tmdbId: number, markedWatched: string | null) => ({ id, title, year: 2007, filmLink: null, tmdbId, shortLink: null, seen: false, markedWatched, rating: null });
+    // The open page may have added the film by now.
+    library.films = library.films.filter((f: { id: string }) => f.id !== 'no-country-for-old-men-2007');
     library.films.push(film('no-country-for-old-men-2007', 'No Country for Old Men', 6977, '2026-12-26'), film('zodiac-2007', 'Zodiac', 1949, null));
     library.watchlist.push({ filmId: 'zodiac-2007', added: '2026-10-01' });
     library.notes.push({ id: 'one', filmId: 'no-country-for-old-men-2007', text: 'The phone downstairs', pillar: 'sound', moment: 'during', at: 2460, createdAt: '2026-12-26T20:41:00.000Z', updatedAt: '2026-12-26T20:41:00.000Z' });
-    kv.put(library, 'library');
+    kv.put(library, 'library'); kv.put('from the second test', 'version');
   }; all.oncomplete = () => { asked.result.close(); done(); }; all.onabort = () => fail(all.error); }; }));
   await visit(page, 'film/no-country-for-old-men-2007/noticed');
   await page.getByRole('link', { name: 'Where next' }).tap();
