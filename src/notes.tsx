@@ -2,12 +2,13 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, returning, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
+import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
 import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
+import { Score } from './score.tsx';
 import { Sort } from './sort.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
@@ -60,42 +61,42 @@ function From({ film, why, lines }: ReturnType<typeof returning>[number]) {
   );
 }
 
+/** What was written of one film: first of the whole of it, with its score, and then the notes. */
 export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
-  const { library } = useStore();
+  const { library } = useStore(), watched = isWatched(library, film);
   const scene = useScene(film, pack), all = keptOf(library, film.id), own = all.filter((w) => !w.from && w.text), lines = own.map((w) => lengthsOf(w.text));
+  const ofWhole = (w: Words) => w.kind === 'Impressions' || w.kind === 'On Letterboxd', whole = all.filter(ofWhole), notes = all.filter((w) => !ofWhole(w));
+  const list = (words: Words[]) => words.map((w, i) => {
+    const inside = <><span class="caption soft">{!w.from && w.text && <i style={{ background: scene.colours[own.indexOf(w) % 3] }} />}{about(w)}</span>{w.text ? <Said words={w} /> : <span class="wrote soft">Say what it was</span>}</>;
+    return <article key={w.id ?? `${w.date} ${i}`}>{w.id ? <a class="words-of" href={filmPath(film, `edit-${w.id}`)}>{inside}</a> : <div class="words-of">{inside}</div>}</article>;
+  });
   return (
     <>
       <Unfolding name="Notes" draw={(g, _w, _h, t) => drawNotes(g, scene, lines, t)} near={(g, _w, _h, t) => drawNotes(g, scene, lines, t, true)}>
-        <div>
-          <a class="btn primary label" href={filmPath(film, 'write')}>Write a note</a>
-          <a class="btn wide label" href={filmPath(film, 'review')}>Write impressions</a>
-        </div>
-        {all.length > 0 && (
+        {(watched || whole.length > 0) && (
           <div class="all-words">
-            {all.map((w, i) => {
-              const inside = <><span class="caption soft">{!w.from && w.text && <i style={{ background: scene.colours[own.indexOf(w) % 3] }} />}{about(w)}</span>{w.text ? <Said words={w} /> : <span class="wrote soft">Say what it was</span>}</>;
-              return (
-                <article key={w.id ?? `${w.date} ${i}`}>
-                  {w.id ? <a class="words-of" href={filmPath(film, `edit-${w.id}`)}>{inside}</a> : <div class="words-of">{inside}</div>}
-                </article>
-              );
-            })}
+            {watched && <Score film={film} />}
+            {watched && !whole.some((w) => w.id) && <article><a class="words-of" href={filmPath(film, 'review')}><span class="caption soft">Impressions</span><span class="wrote soft">Say what you thought</span></a></article>}
+            {list(whole)}
           </div>
         )}
+        <a class="btn primary label" href={filmPath(film, 'write')}>Write a note</a>
+        {notes.length > 0 && <div class="all-words">{list(notes)}</div>}
       </Unfolding>
       <Top back={film.title} film={film} />
     </>
   );
 }
 
-/** Writing, on paper. `asking` is what can be done about the question it is named after, and `under` is what else can be done here. */
-export function Paper({ film, name, asking, idea, text, write, empty = !text.trim(), onSave, about, under }: { film: Film; name: string; about?: ComponentChildren; asking?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
+/** Writing, on paper. `asking` is what can be done about the question it is named after, and `under` is what else can be done here. Impressions are written under the film's score. */
+export function Paper({ film, name, asking, idea, text, write, empty = !text.trim(), onSave, about, under, scored }: { scored?: boolean; film: Film; name: string; about?: ComponentChildren; asking?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
   return (
     <main class="writing" tabIndex={-1} style={tint(useLook(film))}>
       <Top back={film.title} film={film} />
       <h1 class={asking ? 'question' : undefined} aria-live={asking ? 'polite' : undefined}>{name}</h1>
       {asking}
       {idea && <p class="body soft">{idea}</p>}
+      {scored && <Score film={film} />}
       <div class="sheet-of"><textarea class="words" aria-label={name} placeholder="Write here" value={text} onInput={(e) => write(e.currentTarget.value)} /></div>
       {about}
       <button class="btn primary label" disabled={empty} onClick={onSave}>Save</button>
@@ -126,14 +127,14 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
   const back = () => go(cameFrom().startsWith(`film/${film.id}/`) ? cameFrom() : filmPath(film, piece ? 'reading' : 'notes')), words = from ? bare(text) : text.trim();
   const keep = async (change: (notes: Note[]) => void) => { if (await save(change)) back(); };
   return (
-    <Paper film={film} name={from ? 'A line to keep' : review ? 'Impressions' : question ?? (moment ? `At ${clockOf(note!.at!)}` : 'Your note')} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : undefined} text={text} write={write} empty={!words}
+    <Paper film={film} name={from ? 'A line to keep' : review ? 'Impressions' : question ?? (moment ? `At ${clockOf(note!.at!)}` : 'Your note')} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : undefined} text={text} write={write} scored={review} empty={!words && (!review || !!note || ratingOf(library, film) === null)}
       asking={asks && (
         <div class="asking caption">
           <span class="soft">{question && now && placeOf(now)}</span>
           {question === undefined ? <button onClick={() => ask(note ? 'own' : all[0].id)}>A question</button> : <><button onClick={() => ask('')}>Skip</button>{now && <button onClick={() => ask(another(all, now).id)}>Another</button>}</>}
         </div>
       )}
-      onSave={() => keep((notes) => {
+      onSave={() => !words ? back() : keep((notes) => {
         const old = note && notes.find((n) => n.id === note.id);
         if (old) { old.text = words; old.updatedAt = new Date().toISOString(); delete old.pillar; if (pillars.length) old.pillars = pillars; else delete old.pillars; if (question) old.question = question; else delete old.question; } else addNote(notes, film.id, words, { review, from, pillars, question });
       })}

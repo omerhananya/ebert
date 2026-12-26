@@ -2,7 +2,7 @@
 import type { CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawMarks, drawPrimer, legible, PRIMER } from './art.ts';
-import { begin, canBeOver, clockOf, finish, keepMoment, momentsOf, type Film } from './library.ts';
+import { begin, canBeOver, clockOf, finish, isImpression, keepMoment, momentsOf, ratingOf, type Film } from './library.ts';
 import { addNote, Paper, useDraft } from './notes.tsx';
 import { knownFrom, leadsOn, whereNext } from './next.ts';
 import { pillarName, primerOf, type Pack, type Pillar } from './pack.ts';
@@ -32,10 +32,10 @@ export function Noticed({ film, pack }: { film: Film; pack: Pack }) {
     parts={pack.during.map(({ pillar, trigger, notice, sources }) => ({ pillar, head: trigger, text: notice, sources, long: true }))} />;
 }
 /** The page after the reader's own words: what others noticed, or else where the film leads, or else its own page. */
-function useAfter(film: Film): [name: string, to: string] {
+function useAfter(film: Film): string {
   const { library, meta, packs } = useStore();
-  if (packs.get(film.id)?.during.length) return ['Others noticed', filmPath(film, 'noticed')];
-  return leadsOn(whereNext(library, film, meta, packs)) ? ['Where next', filmPath(film, 'next')] : ['Go to the film', filmPath(film)];
+  if (packs.get(film.id)?.during.length) return filmPath(film, 'noticed');
+  return leadsOn(whereNext(library, film, meta, packs)) ? filmPath(film, 'next') : filmPath(film);
 }
 
 interface Part { pillar: Pillar; head: string; text: string; sources: string[]; long?: boolean; /** The film that the words are about. */ from?: Film }
@@ -166,7 +166,7 @@ export function Finished({ film }: { film: Film }) {
 
 /** The moments kept, in the order of the film. Each opens on paper, to say what it was. */
 export function Moments({ film }: { film: Film }) {
-  const { library } = useStore(), look = useLook(film), kept = momentsOf(library, film.id), { box, beads } = useBeads(), colour = look.colours[0], [name, to] = useAfter(film);
+  const { library } = useStore(), look = useLook(film), kept = momentsOf(library, film.id), { box, beads } = useBeads(), colour = look.colours[0];
   return (
     <main class="moments" tabIndex={-1} ref={box} style={tint(look)}>
       <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, colour, beads(g).map((bead) => ({ ...bead, colour })))} />
@@ -180,17 +180,24 @@ export function Moments({ film }: { film: Film }) {
           </a></li>
         ))}
       </ol>
-      <a class="btn primary label" href={to}>{name}</a>
+      <a class="btn primary label" href={filmPath(film, 'stayed')}>Impressions</a>
       <Top back={film.title} />
     </main>
   );
 }
 
-/** When nothing was kept, the reader's impressions of the whole of it. */
+/** The whole of it: the score and the reader's impressions. Those written tonight are opened again. */
 export function Stayed({ film }: { film: Film }) {
-  const { text, write, save } = useDraft(`${film.id} stayed`), [, to] = useAfter(film);
-  const done = async () => { if (await save((notes) => addNote(notes, film.id, text, { moment: 'after', review: true }))) go(to); };
-  return <Paper film={film} name="Impressions" text={text} write={write} onSave={done} under={<a class="btn quiet label" href={to}>Skip</a>} />;
+  const { library } = useStore(), to = useAfter(film), scored = ratingOf(library, film) !== null;
+  const mine = library.notes.find((n) => n.filmId === film.id && isImpression(n) && Date.now() - Date.parse(n.createdAt) < 12 * 3600e3);
+  const { text, write, save } = useDraft(`${film.id} stayed`, mine?.text);
+  const done = async () => {
+    if (!text.trim() || await save((notes) => {
+      const old = mine && notes.find((n) => n.id === mine.id);
+      if (old) { old.text = text.trim(); old.updatedAt = new Date().toISOString(); } else addNote(notes, film.id, text, { moment: 'after', review: true });
+    })) go(to);
+  };
+  return <Paper film={film} name="Impressions" scored text={text} write={write} empty={!text.trim() && (!scored || !!mine)} onSave={done} under={<a class="btn quiet label" href={to}>Skip</a>} />;
 }
 
 /** Where the film leads: a chapter of the Guide that names it, and a film that is tied to it. A line runs only between things that belong together. */

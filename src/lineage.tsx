@@ -1,7 +1,7 @@
 // Lineage: the films before and after this one, by who made them and by what they said they drew on.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { drawLineage } from './art.ts';
-import { ratingOf, type Film } from './library.ts';
+import { ratingOf, stars, type Film } from './library.ts';
 import { sourcesFor, type Pack } from './pack.ts';
 import { Unfolding } from './pages.tsx';
 import { By, filmPath, today, Top } from './parts.tsx';
@@ -15,8 +15,6 @@ const LINES = 12;
 const GAP = -80;
 /** What is said after a name. Only shooting and editing are one job each at TMDB, so nothing more exact is claimed of the others. */
 const ALSO: Partial<Record<Kin['work'], string>> = { camera: ' also shot', editing: ' also edited', staging: ' also worked on', sound: ' also worked on' };
-/** A rating as it is said: 4½. */
-const stars = (rating: number) => `${Math.floor(rating) || ''}${rating % 1 ? '½' : ''}`;
 
 export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
   const { library, meta, people, named } = useStore();
