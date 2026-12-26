@@ -719,6 +719,29 @@ export function drawOwn(g: Pen, W: number, H: number, t: number, colours: string
   wear(g, W, H, 128);
 }
 
+/** Three ribbons that come in under the name and weave past a bead at each of `ys`, one for each name beside them. After the last they fade out. */
+export function drawKnots(g: Pen, W: number, H: number, t: number, colours: string[], ys: number[]) {
+  if (!ys.length) return;
+  const many = colours.length, width = [9, 7, 9], [first, end] = [ys[0], ys.at(-1)!], off = 70;
+  // At each bead the ribbons have changed places by one. The one farthest in carries the bead.
+  const lane = (k: number, row: number) => W - 30 - 32 * ((k + row) % many);
+  const across = (k: number, row: number, u: number) => lane(k, row) + (lane(k, row + 1) - lane(k, row)) * u * u * (3 - 2 * u) + sin(Math.PI * u) ** 2 * sin(t * 0.8 + row * 1.3 + k * 2.1) * 6;
+  const down = (k: number, row: number) => { const [from, to] = [ys[row], ys[row + 1]], n = Math.ceil((to - from) / 4); return Array.from({ length: n + 1 }, (_, i) => [across(k, row, i / n), from + (to - from) * (i / n)]); };
+  const lay = (k: number, line: number[][]) => { stroke(g, line, width[k] + 6, GROUND); stroke(g, line, width[k], colours[k]); };
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  for (let k = many - 1; k >= 0; k--) lay(k, [...entry(many - 1 - k, lane(k, 0), W, t).filter(([, y]) => y < first), [lane(k, 0), first + 1]]);
+  for (let row = 0; row < ys.length - 1; row++) for (let q = 0; q < many; q++) lay((q + row) % many, down((q + row) % many, row));
+  for (let k = 0; k < many; k++) lay(k, [[lane(k, ys.length - 1), end - 1], [lane(k, ys.length - 1), end + off]]);
+  const fade = g.createLinearGradient(0, end + 10, 0, end + off);
+  fade.addColorStop(0, '#0000'); fade.addColorStop(1, '#000');
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(0, end + 10, W, off + 10); g.globalCompositeOperation = 'source-over';
+  ys.forEach((y, row) => {
+    const k = colours.findIndex((_, n) => (n + row) % many === many - 1);
+    for (const [r, colour] of [[15, GROUND], [11.5 + sin(t * 1.2 + row) * 0.8, colours[k]]] as const) { g.beginPath(); g.arc(lane(k, row), y, r, 0, TAU); g.fillStyle = colour; g.fill(); }
+  });
+  wear(g, W, H, 128);
+}
+
 /** What there is to read: a ribbon down the right side, with a bead beside each piece. A bead fills from below, half for later and whole once read. */
 export function drawMarks(g: Pen, W: number, H: number, t: number, colour: string, beads: (Own & { colour: string })[]) {
   if (!beads.length) return;

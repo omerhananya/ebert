@@ -88,7 +88,7 @@ export function travel(from: string, to: string, change: () => void) {
   if (side) {
     const from = side * 40;
     land(); change();
-    if (moving()) void Promise.resolve().then(() => {}).then(() => { for (const el of document.querySelectorAll('.tinted > :not(.top, .shade)')) play(el, { opacity: [0, 1], transform: [`translateX(${from}px)`, 'none'] }, { duration: 340, easing: FLIGHT.easing }); });
+    if (moving()) void Promise.resolve().then(() => {}).then(() => { for (const el of document.querySelectorAll('.tinted > :not(.top, .shade), .manual > *')) play(el, { opacity: [0, 1], transform: [`translateX(${from}px)`, 'none'] }, { duration: 340, easing: FLIGHT.easing }); });
     return;
   }
   if (!moving() || swiped || document.hidden) { swiped = false; land(); change(); return; }

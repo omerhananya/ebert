@@ -92,7 +92,7 @@ Up to three films from the watchlist, picked in this order:
 Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 
 - **What is in it:** only what has been checked against a published book. Each chapter names the book and its pages, and `npm run validate` turns down one that does not. What has no checked text is left out.
-- **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. After a chapter comes the next one of its part, and then the next part.
+- **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. In a chapter the bar at the bottom holds the chapters of its part. Only the last of them ends with a link to the next part, or, on the way from a film, to the first chapter there.
 - **Films to look for:** named by the book, with their number at TMDB, which finds the poster. A film that is on the phone opens its page, and is marked once it has been seen. Another one is added when it is opened, as in Lineage.
 - **In your films:** what the packs say under a pillar or a theme that uses at least one of the chapter's words. Each film is shown once, by the passage with the most of them, and at most two films are, the one with the most first.
 - **Spoilers:** a passage with any spoiler is shown only once that film has been watched.
@@ -100,7 +100,7 @@ Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 - **The scenes:** drawn in three colours of their own, because the Guide belongs to no film. Each plays by itself, over and over, and nothing the reader does changes it. There is no sound.
 - **The drawing in a chapter:** one for each, beside the idea that it shows. In Cut, the four blocks are as long as those four shots of *The Birds* last. In Hong Kong, the three are as long as those of *Yes, Madam!*, slowed down.
 - **Their time:** each picture and drawing has its own pace, in `src/scene.ts` and `src/ideas.ts`. Suspense comes round every 12 seconds and Cut every 17, once with early cuts and once with late ones. Focus, Framing, Close-up, and Score go from one state to the other and back in 7 to 10 seconds. Once a chapter has gone 90 pixels up, the picture at its top goes at half its speed. With animations off they stand still, the picture at the top at 20 seconds and the drawing at 14.
-- **The way in:** a term on a film's page leads to the chapter that lists it, if there is one. If several do, it is the one that also has it among its words, or else the first. The way back from there, and from any chapter opened after it, goes to that film's page. Otherwise the way back goes from a chapter to its part, and from a part to the first page. A film opened from a chapter leads back to that chapter, where it was left.
+- **The way in:** a term on a film's page leads to the chapter whose text has it as a link, if there is one. If several do, it is the one that also has it among its words, or else the first. The way back from there, and from any chapter opened after it, goes to that film's page. Otherwise the way back goes from a chapter to its part, and from a part to the first page. A film opened from a chapter leads back to that chapter, where it was left.
 
 ## Pictures
 

@@ -170,15 +170,6 @@
             "type": "string",
             "pattern": "\\S"
           },
-          "terms": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "\\S"
-            },
-            "minItems": 1,
-            "uniqueItems": true
-          },
           "ways": {
             "type": "object",
             "additionalProperties": false,

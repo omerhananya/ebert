@@ -49,6 +49,7 @@ let tell = () => {};
 const put = (how: 'pushState' | 'replaceState', to: string[]) => {
   path = to;
   history[how]({ path }, '', `#/${to.at(-1)}`);
+  history.scrollRestoration = 'manual'; // Safari keeps this for each page of the history by itself
   if (how === 'pushState') sessionStorage.setItem(FURTHEST, String(path.length));
 };
 

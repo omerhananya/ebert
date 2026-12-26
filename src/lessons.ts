@@ -22,8 +22,8 @@ export interface Chapter {
   /** Films, with what to look for in them. With `leads`, the first one is large. */
   films?: (Named & { text: string })[]; leads?: true;
   after?: Told;
-  /** What finds it in the packs, and the terms that belong to it. */
-  words: string[]; terms?: string[];
+  /** What finds it in the packs. */
+  words: string[];
 }
 export interface Part { id: string; name: string; idea: string; chapters: string[] }
 export interface Meaning extends Cited { term: string }
@@ -36,10 +36,19 @@ export const CHAPTERS = PARTS.flatMap((part) => part.chapters.map((id) => (guide
 export const chapterAt = (to: string) => CHAPTERS.find((c) => to === `guide/${c.id}`);
 export const partOf = (chapter: string) => PARTS.find((part) => part.chapters.includes(chapter));
 
+/** Text of a chapter in pieces: *this* is the name of a film, and {what is said|Term} leads to the meaning of a term. */
+export const pieces = (text: string) => text.split(/(\*[^*]+\*|\{[^{}|]+\|[^{}|]+\})/).filter(Boolean).map((s) => {
+  const [said, term] = s.slice(1, -1).split('|');
+  return s[0] === '*' ? { film: said } : s[0] === '{' ? { said, term } : s;
+});
+/** All the text of a chapter in which terms can be marked, in the order in which it is read. */
+export const textOf = ({ is, does, ways, more = [], after }: Chapter) => [...is, ...ways?.each.map((w) => w.text) ?? [], does, ...more.flatMap((m) => m.text), ...after?.text ?? []];
+export const termsOf = (chapter: Chapter) => textOf(chapter).flatMap(pieces).flatMap((p) => (typeof p !== 'string' && p.term ? [p.term] : []));
+
 const among = (list: string[] | undefined, term: string) => !!list?.some((t) => t.toLowerCase() === term.toLowerCase());
-/** The chapter that a term belongs to, if there is one: of those that list it, the one that is about it, or else the first. */
+/** The chapter that a term belongs to, if there is one: of those that mention it, the one that is about it, or else the first. */
 export const chapterOf = (term: string) => {
-  const listed = CHAPTERS.filter((c) => among(c.terms, term));
+  const listed = CHAPTERS.filter((c) => among(termsOf(c), term));
   return listed.find((c) => among(c.words, term)) ?? listed[0];
 };
 

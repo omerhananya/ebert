@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
 import { drawIdea, IDEAS } from '../src/ideas.ts';
-import { chapterOf, CHAPTERS, PARTS, partOf, passages, TERMS, type Chapter, type Guide } from '../src/lessons.ts';
+import { chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, TERMS, type Chapter, type Guide } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
 import { COOL, drawScene, onScreen, PALE, SHOWN, WARM } from '../src/scene.ts';
@@ -19,7 +19,9 @@ test('guide: what is in the app passes, and a text without its book or not check
   assert.ok(no((g) => { g.chapters[0].at = 'to be checked'; }));
   assert.ok(no((g) => { delete (g.chapters[0] as Partial<Chapter>).at; }));
   assert.ok(no((g) => { g.chapters[0].does = 'The guide says that this is good.'; }));
-  assert.ok(no((g) => { g.chapters[0].terms = ['No such term']; }));
+  assert.ok(no((g) => { g.chapters[0].is.push('Some {words|No such term}.'); }));
+  assert.ok(no((g) => { g.chapters[0].is.push('One {cut|Cut} and another {cut|Cut}.'); }), 'a term twice');
+  assert.ok(no((g) => { g.chapters[0].ask = 'What is a {cut|Cut}?'; }), 'a term where none can be');
   assert.ok(no((g) => { g.terms.push(g.terms[0]); }));
   assert.ok(no((g) => { g.parts[0].chapters = ['no-such-chapter']; }));
   assert.ok(no((g) => { g.parts[0].chapters.push(g.parts[1].chapters[0]); }), 'a chapter in two parts');
@@ -67,6 +69,10 @@ test('guide: every chapter is in one part, and names a film no more than once in
   for (const { id, films = [] } of CHAPTERS) { assert.ok(partOf(id), id); assert.equal(new Set(films.map((f) => f.tmdbId)).size, films.length, id); }
 });
 
+test('guide: text is cut into films, terms, and the rest', () => {
+  assert.deepEqual(pieces('In *Jaws* the {key light|Key light} is low.'), ['In ', { film: 'Jaws' }, ' the ', { said: 'key light', term: 'Key light' }, ' is low.']);
+});
+
 test('guide: every film named in a chapter\'s text is marked on both sides', () => {
   for (const c of CHAPTERS) for (const text of [...c.is, c.does, ...(c.more ?? []).flatMap((m) => m.text), ...(c.after?.text ?? [])]) assert.equal(text.split('*').length % 2, 1, text);
 });
@@ -105,7 +111,7 @@ test('guide: a chapter opened from a term on a film\'s page leads back to that p
 test('guide: a term leads to the chapter that lists it, and every term of the Guide is told once', () => {
   assert.equal(chapterOf('close-up')?.id, 'close-up');
   // Several chapters list these. The one that is about it comes first.
-  for (const [term, id] of [['Long take', 'long-takes'], ['Cut', 'cut'], ['Eyeline match', 'continuity'], ['Tracking shot', 'moving-camera'], ['Point-of-view shot', 'through-their-eyes'], ['Narration', 'narrators'], ['Plot', 'time']]) assert.equal(chapterOf(term)?.id, id, term);
+  for (const [term, id] of [['Long take', 'long-takes'], ['Cut', 'cut'], ['Eyeline match', 'continuity'], ['Tracking shot', 'moving-camera'], ['Point-of-view shot', 'through-their-eyes'], ['Narration', 'narrators'], ['Plot', 'time'], ['Sound bridge', 'sound-off-screen'], ['Dialogue overlap', 'cut']]) assert.equal(chapterOf(term)?.id, id, term);
   assert.equal(chapterOf('Wipe'), undefined);
   assert.equal(new Set(TERMS.map((t) => t.term)).size, TERMS.length);
 });

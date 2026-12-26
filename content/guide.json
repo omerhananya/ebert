@@ -90,13 +90,9 @@
         "surprise",
         "tension"
       ],
-      "terms": [
-        "Narration",
-        "Point-of-view shot"
-      ],
       "is": [
-        "Every film has to decide how much to tell us, and when. We can know only what one person knows, or more than anyone in the story does. *Little Red Riding Hood* is a different story if we stay with the wolf.",
-        "In *The Big Sleep* we learn about the case as the detective does, and he is in every scene. *Lebanon* stays inside a tank, and shows us the war through its gunsight. Most films lie in between, and go from one person to another."
+        "Every film has to decide {how much to tell us|Narration}, and when. We can know only what one person knows, or more than anyone in the story does. *Little Red Riding Hood* is a different story if we stay with the wolf.",
+        "In *The Big Sleep* we learn about the case as the detective does, and he is in every scene. *Lebanon* stays inside a tank, and shows us the war {through its gunsight|Point-of-view shot}. Most films lie in between, and go from one person to another."
       ],
       "does": "Knowing as little as they do makes us curious, and easy to startle. Knowing more makes us afraid for them. Two people chat at a table, and a bomb goes off: Hitchcock called that fifteen seconds of surprise. If we have seen the bomb, and a clock, the same chat becomes fifteen minutes of suspense, because we long to warn them.",
       "drawing": {
@@ -141,14 +137,9 @@
         "depth of field",
         "viewers looked"
       ],
-      "terms": [
-        "Deep focus",
-        "Racking focus",
-        "Depth of field"
-      ],
       "is": [
-        "A lens keeps some distances sharp and lets the rest blur. Often one person is kept sharp, and everything around them goes soft. The focus can also move during a shot, from what is near to what is far.",
-        "In deep focus, near and far are both sharp. It spread through Hollywood in the 1940s, partly because of *Citizen Kane*."
+        "A lens {keeps some distances sharp|Depth of field} and lets the rest blur. Often one person is kept sharp, and everything around them goes soft. The {focus can also move|Racking focus} during a shot, from what is near to what is far.",
+        "In {deep focus|Deep focus}, near and far are both sharp. It spread through Hollywood in the 1940s, partly because of *Citizen Kane*."
       ],
       "does": "We tend to look at what is sharpest, so a single sharp thing takes us straight to it. Deep focus makes several things as clear as each other, and then it is sound, light, and where people stand that guide our eyes.",
       "drawing": {
@@ -200,15 +191,10 @@
         "low angle",
         "high angle"
       ],
-      "terms": [
-        "Framing",
-        "Canted framing",
-        "Tracking shot"
-      ],
       "is": [
-        "Framing uses the edges of the picture to choose what we see, and what we do not. The camera can look down at someone, up at them, or straight at them. It can be near or far, high or low, or tipped to one side."
+        "{Framing|Framing} uses the edges of the picture to choose what we see, and what we do not. The camera can look down at someone, up at them, or straight at them. It can be near or far, high or low, or {tipped to one side|Canted framing}."
       ],
-      "does": "As the camera moves in, more is left out, and we feel that we are coming closer. But what is left out is still there for us. A look past the edge, or a shadow that falls into the picture, is enough to make us imagine the rest.",
+      "does": "As {the camera moves in|Tracking shot}, more is left out, and we feel that we are coming closer. But what is left out is still there for us. A look past the edge, or a shadow that falls into the picture, is enough to make us imagine the rest.",
       "drawing": {
         "by": "does"
       },
@@ -251,16 +237,11 @@
         "face",
         "close-up"
       ],
-      "terms": [
-        "Close-up",
-        "Constructive editing",
-        "Eyeline match"
-      ],
       "is": [
-        "A close-up shows just a head, hands, feet, or something small. It brings out the look on a face, or the detail of a gesture.",
+        "A {close-up|Close-up} shows just a head, hands, feet, or something small. It brings out the look on a face, or the detail of a gesture.",
         "What counts is how large a thing is in the picture, not how near the camera stands. From the same place, a camera could film all of a person, or King Kong’s elbow."
       ],
-      "does": "What a face is cut together with changes what we see in it. Lev Kuleshov put the same calm shot of an actor beside a bowl of soup, and viewers reportedly said that he looked hungry. Beside a dead woman, they found him mournful. This is called the Kuleshov effect.",
+      "does": "What a face is {cut together|Constructive editing} with changes what we see in it. Lev Kuleshov put the same calm shot of an actor beside a bowl of soup, and viewers reportedly said that he looked hungry. Beside a dead woman, they found him mournful. This is called the Kuleshov effect.",
       "drawing": {
         "by": "does",
         "says": [
@@ -301,17 +282,11 @@
         "cut",
         "editing"
       ],
-      "terms": [
-        "Cut",
-        "Shot/reverse shot",
-        "Dialogue overlap",
-        "Long take"
-      ],
       "is": [
-        "A cut goes from one shot to another in an instant. It is the most common way to join two shots.",
+        "A {cut|Cut} goes from one shot to another in an instant. It is the most common way to join two shots.",
         "How long each shot lasts makes a rhythm. Shots of the same length make a steady beat, and shorter and shorter ones make it quicken. Before the birds attack in *The Birds*, four shots go like this:"
       ],
-      "does": "Quick shots leave us little time to think, and they excite us. The moment of a cut matters too. Someone says “I love you”. The film can cut at once to the one who hears it, or stay a while with the one who said it. The editor Tom Rolf says that the choice changes who we feel for.",
+      "does": "Quick shots leave us little time to think, and they excite us. The moment of a cut matters too. Someone says “I love you”. The film can cut at once to {the one who hears it|Shot/reverse shot}, or stay a while with the one who said it. Or the words {go on over the next shot|Dialogue overlap}, and we hardly notice the change. The editor Tom Rolf says that the choice changes who we feel for.",
       "drawing": {
         "by": "is",
         "says": [
@@ -322,7 +297,7 @@
         {
           "name": "Why cut at all",
           "text": [
-            "That scene in *The Birds* could have been a single shot, with the people near us and the window behind them. By cutting, Hitchcock decides when we look at Melanie, and when we see what she sees. Each cut to her makes her suddenly larger, like a small punch."
+            "That scene in *The Birds* could have been {a single shot|Long take}, with the people near us and the window behind them. By cutting, Hitchcock decides when we look at Melanie, and when we see what she sees. Each cut to her makes her suddenly larger, like a small punch."
           ]
         }
       ],
@@ -358,13 +333,8 @@
         "score",
         "silence"
       ],
-      "terms": [
-        "Nondiegetic sound",
-        "Diegetic sound",
-        "Motif"
-      ],
       "is": [
-        "Music added to a film most often comes from outside the world of its story. We hear it, and we do not expect to see an orchestra. That is nondiegetic sound.",
+        "Music added to a film most often comes from outside the world of its story. We hear it, and we do not expect to see an orchestra. That is {nondiegetic sound|Nondiegetic sound}.",
         "Some directors choose music that already exists. Others have it written, and then its rhythm, melody, volume, and instruments can each change what we feel."
       ],
       "does": "The same calm face can seem happy, excited, sad, or disturbed, depending on the music that goes with it. And once a tune belongs to someone, the tune is enough. In *Jaws*, two low notes tell us that the shark is on its way.",
@@ -378,7 +348,7 @@
         {
           "name": "Tunes that come back",
           "text": [
-            "A tune can stand for a person, a place, or an idea. In *Breakfast at Tiffany’s*, “Moon River” hints at where Holly comes from. Each time it returns it is played in another way, to suit the scene."
+            "A tune can stand for a person, a place, or an idea. In *Breakfast at Tiffany’s*, “Moon River” hints at where Holly comes from. {Each time it returns|Motif} it is played in another way, to suit the scene."
           ]
         }
       ],
@@ -482,13 +452,9 @@
         "stands for",
         "symbol"
       ],
-      "terms": [
-        "Interpretation",
-        "Meaning"
-      ],
       "is": [
-        "We keep asking what a film says beyond its story. Some of it is told to us outright. When we find something that is never said, we are interpreting.",
-        "There are four kinds of meaning, each further from the story than the one before. *The Wizard of Oz* has all of them."
+        "We keep asking what a film says beyond its story. Some of it is told to us outright. When we find something that is never said, we are {interpreting|Interpretation}.",
+        "There are four {kinds of meaning|Meaning}, each further from the story than the one before. *The Wizard of Oz* has all of them."
       ],
       "does": "We can read a film in several ways at once, and that is part of why we enjoy it. Sometimes its makers lead us to a meaning. Sometimes we find one that they never had in mind.",
       "drawing": {
@@ -744,10 +710,6 @@
         "Eisenstein",
         "Kuleshov"
       ],
-      "terms": [
-        "Typage",
-        "Montage sequence"
-      ],
       "is": [
         "After the revolution of 1917 there was little film to shoot on, so young directors studied. They took American films as their model, and Lev Kuleshov tried out what happens when shots are joined. They came to believe that a film’s power is not in its actors, but in how its shots are put together. “Montage” is the word they used for it.",
         "In *October*, soldiers crouch in a trench. Somewhere else, workers lower a heavy cannon in a factory. Sergei Eisenstein cuts back and forth between them."
@@ -770,7 +732,7 @@
         {
           "name": "A crowd as the hero",
           "text": [
-            "What moves these stories is not what one person wants, but what happens to a whole people. So a crowd can be the hero. Many of the faces belong to people who had never acted, and who were chosen for how they looked."
+            "What moves these stories is not what one person wants, but what happens to a whole people. So a crowd can be the hero. Many of the faces belong to people who had never acted, and who were {chosen for how they looked|Typage}."
           ]
         }
       ],
@@ -804,7 +766,7 @@
       "after": {
         "name": "How it ended",
         "text": [
-          "The government wanted simple films that everyone could follow, and had the style condemned. By 1933 it was over. By then Hollywood had borrowed it, for passages where weeks go by in a few seconds."
+          "The government wanted simple films that everyone could follow, and had the style condemned. By 1933 it was over. By then Hollywood had borrowed it, for passages where {weeks go by in a few seconds|Montage sequence}."
         ]
       }
     },
@@ -888,12 +850,9 @@
         "Godard",
         "Truffaut"
       ],
-      "terms": [
-        "Handheld camera"
-      ],
       "is": [
         "In the 1950s some young men wrote for a film magazine in Paris, Cahiers du cinéma. They were rude about the respected French directors of the day, and loved Hollywood. Then they borrowed money from friends, and made films of their own. Their names were Claude Chabrol, Jean-Luc Godard, Jacques Rivette, Eric Rohmer, and François Truffaut.",
-        "They filmed in real streets and small rooms, quickly and for little money. A new camera was light enough to hold in the hands. In *Breathless*, the man who filmed it sat in a wheelchair and was pushed along behind the actor."
+        "They filmed in real streets and small rooms, quickly and for little money. A new camera was light enough to {hold in the hands|Handheld camera}. In *Breathless*, the man who filmed it sat in a wheelchair and was pushed along behind the actor."
       ],
       "does": "We feel that anything could happen next, because the film itself seems to be making it up. People drift, talk, and change their minds. A joke turns up in the middle of something serious. Often we are left with a question.",
       "drawing": {
@@ -1094,9 +1053,6 @@
         "overrated",
         "underrated"
       ],
-      "terms": [
-        "Unity"
-      ],
       "is": [
         "Those are two questions. We can love a film that we know is bad, and be bored by a good one. To say that a film is good, we need something to measure it by, and it has to work for other films too.",
         "Some people ask if a film is true to life, or if it is right about what matters. That helps with some films, but many never try to be like life. These four look at how the film is made:"
@@ -1115,7 +1071,7 @@
         "each": [
           {
             "name": "Unity",
-            "text": "Its parts belong together, and answer each other."
+            "text": "Its {parts belong together|Unity}, and answer each other."
           },
           {
             "name": "Intensity",
@@ -1172,12 +1128,9 @@
         "signature",
         "trademark"
       ],
-      "terms": [
-        "Auteur"
-      ],
       "is": [
         "A book has one author. A film may have hundreds of people working on it. The producer watches over it, the writer’s script gets changed, and the person behind the camera may have a style of their own.",
-        "Still, most people who study films name the director. It is the director who decides about the acting, the light, the framing, the cuts, and the sound. In the 1950s young French critics went further. They said that even in Hollywood, where the studio gave the orders, some directors put themselves into every film. They called them auteurs, the French word for authors."
+        "Still, most people who study films name the director. It is the director who decides about the acting, the light, the framing, the cuts, and the sound. In the 1950s young French critics went further. They said that even in Hollywood, where the studio gave the orders, some directors put themselves into every film. They called them {auteurs|Auteur}, the French word for authors."
       ],
       "does": "We start to see each film as part of a larger world. A shot or a kind of story comes back, and we feel that we know who is speaking. Then even a thriller that was made to sell tickets can matter to us as much as a great book.",
       "drawing": {
@@ -1235,11 +1188,8 @@
         "racism",
         "patriarchy"
       ],
-      "terms": [
-        "Ideology"
-      ],
       "is": [
-        "Every group of people has beliefs that seem so natural that nobody mentions them. A film made among them has those beliefs in it, whether or not anyone meant to put them there. The word for it is ideology.",
+        "Every group of people has beliefs that seem so natural that nobody mentions them. A film made among them has those beliefs in it, whether or not anyone meant to put them there. The word for it is {ideology|Ideology}.",
         "*Meet Me in St. Louis* is about a family that may have to move to New York. It never says that home is best. But it is told in four seasons, and every one begins by moving in towards the house."
       ],
       "does": "We nod along, and don’t notice that we have agreed to something. If a family’s life goes round like the seasons, it seems that it could not be any other way. Once we notice, we can enjoy the film and still ask what it leaves out.",
@@ -1289,11 +1239,8 @@
         "protagonist",
         "antagonist"
       ],
-      "terms": [
-        "Narrative form"
-      ],
       "is": [
-        "A story needs something to change, and each change needs a cause. Most often the cause is a person. They want something, they do something, and more comes of it.",
+        "A story needs something to change, and {each change needs a cause|Narrative form}. Most often the cause is a person. They want something, they do something, and more comes of it.",
         "It can also be an earthquake, or a shark. But even then it is soon about people, and what they want. In *Jaws* the town tries one plan after another."
       ],
       "does": "We link things without being asked. In *My Man Godfrey* a man in rags stands in the middle of an elegant party, and we want to know how he got there. When a film keeps a cause from us, we become curious. When it keeps an effect from us, we wait and worry.",
@@ -1353,14 +1300,9 @@
         "non-linear",
         "out of order"
       ],
-      "terms": [
-        "Story",
-        "Plot",
-        "Flashforward"
-      ],
       "is": [
-        "The story is everything that happened, in the order in which it happened. The plot is what the film shows us, in the order that it chose.",
-        "A plot can go back, which is a flashback, or ahead for a moment. It can skip whole years. It can stretch a few moments into minutes, or show the same thing three times."
+        "{The story|Story} is everything that happened, in the order in which it happened. {The plot|Plot} is what the film shows us, in the order that it chose.",
+        "A plot can go back, which is a flashback, or {ahead for a moment|Flashforward}. It can skip whole years. It can stretch a few moments into minutes, or show the same thing three times."
       ],
       "does": "In *D.O.A.* a man walks into a police station to report a murder. It is his own. Then the film goes back to the days before, when nothing much was wrong. Told in order, those scenes might seem dull. But now we know, and with everyone he meets we wonder whether this is what will kill him.",
       "drawing": {
@@ -1419,12 +1361,8 @@
         "title sequence",
         "opening credits"
       ],
-      "terms": [
-        "Plot",
-        "Narration"
-      ],
       "is": [
-        "The opening tells us what kind of thing can happen here. About the first quarter of a film often goes into this. Some films begin by telling us who everyone is. Others throw us into the middle of something, and explain it later.",
+        "The opening tells us what kind of thing can happen here. About the first quarter of a film often goes into this. Some films begin by {telling us who everyone is|Narration}. Others throw us into the middle of something, and explain it later.",
         "Then things narrow. At the climax only a few outcomes are left, and often no more than two."
       ],
       "does": "At the start many things could happen, and we are curious. At the climax few still can, and we are tense. We know by then exactly what to hope for. That is why the relief of the people in a film can be ours as well.",
@@ -1439,7 +1377,7 @@
         {
           "name": "Before the first scene",
           "text": [
-            "The names at the start can already tell us something. Those of *Se7en* come with scratches, cuts, and stitches. Those of *Catch Me If You Can* are a cartoon in the style of the 1960s, with some of the plot in it."
+            "The names at the start can already tell us something. Those of *Se7en* come with scratches, cuts, and stitches. Those of *Catch Me If You Can* are a cartoon in the style of the 1960s, with {some of the plot|Plot} in it."
           ]
         }
       ],
@@ -1484,14 +1422,9 @@
         "subjectivity",
         "point-of-view shot"
       ],
-      "terms": [
-        "Point-of-view shot",
-        "Narration",
-        "Sound perspective"
-      ],
       "is": [
         "Most of the time a film watches people from outside. We see what they do, and hear what they say. It can also come closer, and let us see and hear just what they do.",
-        "And it can go into their heads, to a memory, a dream, or a wish. When someone is drunk or drugged, the picture may blur or slow down."
+        "And it can {go into their heads|Narration}, to a memory, a dream, or a wish. When someone is drunk or drugged, the picture may blur or slow down."
       ],
       "does": "Being inside someone’s head can make us feel more for them, and it tells us what they might do next. Staying outside keeps a secret. In *The Big Sleep* we are always with the detective, but we never hear what he thinks, and so he stays ahead of us.",
       "drawing": {
@@ -1506,7 +1439,7 @@
         {
           "name": "Without a warning",
           "text": [
-            "Usually we first see someone look, and so we know whose eyes these are. *Slumdog Millionaire* once leaves that out. Something terrible seems to happen, and it was only somebody’s anger."
+            "Usually we first see someone look, and so we know {whose eyes these are|Point-of-view shot}. *Slumdog Millionaire* once leaves that out. Something terrible seems to happen, and it was only somebody’s anger."
           ]
         }
       ],
@@ -1551,15 +1484,11 @@
         "voiceover",
         "narration"
       ],
-      "terms": [
-        "Narration",
-        "Nondiegetic sound"
-      ],
       "is": [
-        "Some films have someone who tells the story. It can be a person in it, such as the dying man in *D.O.A.*, who talks to the police. Or it is a voice that belongs to no one we meet, as in many documentaries.",
+        "Some films have someone who tells the story. It can be a person in it, such as the dying man in *D.O.A.*, who talks to the police. Or it is {a voice that belongs to no one we meet|Nondiegetic sound}, as in many documentaries.",
         "Someone in the story may tell us things that they never saw. And a voice from outside does not have to know everything. It may know only what one person knows."
       ],
-      "does": "A voice sets us to work. We take what it says, expect something, and build the story from it. So what we believe depends on what the teller tells us, and on what they leave out.",
+      "does": "A voice sets us to work. We take what it says, expect something, and build the story from it. So what we believe depends on {what the teller tells us|Narration}, and on what they leave out.",
       "drawing": {
         "by": "is",
         "says": [
@@ -1614,12 +1543,8 @@
         "recurring",
         "recurs"
       ],
-      "terms": [
-        "Motif",
-        "Unity"
-      ],
       "is": [
-        "A motif is something that comes back, and matters because it does. It can be a thing, a colour, a place, a sound, or a line that someone says. Even a kind of light, or a place for the camera, can be one.",
+        "A {motif|Motif} is something that comes back, and matters because it does. It can be a thing, a colour, a place, a sound, or a line that someone says. Even a kind of light, or a place for the camera, can be one.",
         "*Where Is the Friend’s House?* opens on a closed door, with the voices of children behind it. In the film a boy comes to many closed doors."
       ],
       "does": "At first we may not notice it at all. When it comes back we remember, and after that we expect it. To find it again is part of the pleasure, as with rhymes in a poem. And because we know it so well, we see at once when something about it has changed.",
@@ -1635,7 +1560,7 @@
         {
           "name": "Did they mean it?",
           "text": [
-            "Often they did. Stanley Kubrick told Nicole Kidman that a director has to repeat things, so that people can keep up. The Coens say that they only make one choice after another. If it all fits in the end, somebody will call it a style."
+            "Often they did. Stanley Kubrick told Nicole Kidman that a director has to repeat things, so that people can keep up. The Coens say that they only make one choice after another. If {it all fits|Unity} in the end, somebody will call it a style."
           ]
         }
       ],
@@ -1682,19 +1607,11 @@
         "backlit",
         "candlelight"
       ],
-      "terms": [
-        "Key light",
-        "Fill light",
-        "Backlighting",
-        "Three-point lighting",
-        "Low-key lighting",
-        "High-key lighting"
-      ],
       "is": [
         "Light tells us where to look. A bright spot draws the eye, and a shadow can keep something from it. Light can be hard, as from the sun at noon, or soft, as on a cloudy day.",
         "It also comes from somewhere. A ball that is lit from the front looks round. From the side, the same ball looks like half a circle."
       ],
-      "does": "Soft light with pale shadows suits most comedies. Take the softer lamps away, and the shadows turn deep and hard. Now the same room looks sad, dangerous, or full of secrets. Light from below bends a face out of shape, which is why horror films like it.",
+      "does": "Soft light with {pale shadows|High-key lighting} suits most comedies. Take the softer lamps away, and the shadows turn {deep and hard|Low-key lighting}. Now the same room looks sad, dangerous, or full of secrets. Light from below bends a face out of shape, which is why horror films like it.",
       "drawing": {
         "by": "is",
         "says": [
@@ -1707,7 +1624,7 @@
         {
           "name": "Three lamps",
           "text": [
-            "Hollywood lit people with at least three. The key light is the brightest. The fill light softens its shadows. The backlight comes from behind, and draws a thin bright edge around a person. For most new shots, all of them are moved."
+            "Hollywood lit people with {at least three|Three-point lighting}. The {key light|Key light} is the brightest. The {fill light|Fill light} softens its shadows. The {backlight|Backlighting} comes from behind, and draws a thin bright edge around a person. For most new shots, all of them are moved."
           ]
         }
       ],
@@ -1752,13 +1669,8 @@
         "palette",
         "monochrome"
       ],
-      "terms": [
-        "Monochromatic colour design",
-        "Mise-en-scène",
-        "Motif"
-      ],
       "is": [
-        "Someone chooses the colours of a film: those of the walls, of the clothes, and sometimes of the light. A bright dress in a pale room stands out. Clothes in the colour of the room almost vanish into it."
+        "Someone chooses the colours of a film: those {of the walls, of the clothes|Mise-en-scène}, and sometimes of the light. A bright dress in a pale room stands out. Clothes {in the colour of the room|Monochromatic colour design} almost vanish into it."
       ],
       "does": "The eye goes to what is different. Red, orange, and yellow pull it harder than green and purple do. Warm, strong colours seem to come towards us, and cool, pale ones to lie further back. So a film can tell us where to look without a word.",
       "drawing": {
@@ -1815,13 +1727,9 @@
         "off screen",
         "outside the frame"
       ],
-      "terms": [
-        "Framing",
-        "Eyeline match"
-      ],
       "is": [
-        "A camera shows a much smaller piece of the world than our eyes do. But we know that the world goes on past the edges, and a film can use that.",
-        "It takes very little. Someone looks to the side. A sound comes from behind a door. A shadow falls into the picture. We do the rest."
+        "A camera shows a much smaller piece of the world than our eyes do. But we know that the world goes on {past the edges|Framing}, and a film can use that.",
+        "It takes very little. Someone {looks to the side|Eyeline match}. A sound comes from behind a door. A shadow falls into the picture. We do the rest."
       ],
       "does": "What we can’t see, we imagine. A stranger’s shadow makes us expect the worst. And when a hand suddenly comes into the picture, we are startled, because we had forgotten that there was anything out there.",
       "drawing": {
@@ -1878,19 +1786,11 @@
         "crane shot",
         "zoom lens"
       ],
-      "terms": [
-        "Pan",
-        "Tilt",
-        "Tracking shot",
-        "Crane shot",
-        "Handheld camera",
-        "Zoom lens"
-      ],
       "is": [
-        "The camera can turn to the side, which is a pan, or up and down, which is a tilt. It can travel along the ground, which is a tracking shot. In a crane shot it moves through the air.",
-        "A zoom only looks like that. The camera stays where it is, and a part of the picture grows, as when we adjust a telescope."
+        "The camera can turn to the side, which is a {pan|Pan}, or up and down, which is a {tilt|Tilt}. It can travel along the ground, which is a {tracking shot|Tracking shot}. In a {crane shot|Crane shot} it moves through the air.",
+        "A {zoom|Zoom lens} only looks like that. The camera stays where it is, and a part of the picture grows, as when we adjust a telescope."
       ],
-      "does": "When the camera moves, we feel that we are moving. If it goes forward, we come closer to something. If it rises from the ground, we feel a little weightless. And when it shakes in someone’s hands, we grow uneasy, as if we had only just caught what we see.",
+      "does": "When the camera moves, we feel that we are moving. If it goes forward, we come closer to something. If it rises from the ground, we feel a little weightless. And when it {shakes in someone’s hands|Handheld camera}, we grow uneasy, as if we had only just caught what we see.",
       "drawing": {
         "by": "is",
         "says": [
@@ -1948,16 +1848,11 @@
         "single shot",
         "sequence shot"
       ],
-      "terms": [
-        "Long take",
-        "Cut",
-        "Elliptical editing"
-      ],
       "is": [
-        "A long take is a shot that lasts much longer than usual, sometimes for minutes. It is not a long shot, which is a view from far away.",
+        "A {long take|Long take} is a shot that lasts much longer than usual, sometimes for minutes. It is not a long shot, which is a view from far away.",
         "Some films are made of them. *Rope* has only 11 shots. *Russian Ark* has one, and it lasts almost 90 minutes."
       ],
-      "does": "No cut tells us where to look, so we look around for ourselves. We start to ask how it will go on, and when it will end. If something cruel happens, there is no cut to let us off, and we have to stay.",
+      "does": "{No cut|Cut} tells us where to look, so we look around for ourselves. We start to ask how it will go on, and when it will end. If something cruel happens, there is no cut to let us off, and we have to stay.",
       "drawing": {
         "by": "is",
         "says": [
@@ -2016,21 +1911,11 @@
         "eyeline",
         "eyeline match"
       ],
-      "terms": [
-        "Continuity editing",
-        "180° system",
-        "Axis of action",
-        "Shot/reverse shot",
-        "Eyeline match",
-        "Match on action",
-        "Establishing shot",
-        "Reestablishing shot"
-      ],
       "is": [
-        "Most films are cut so that we follow the story and don’t think about the cuts. We see the whole room first, then the people in it from closer. When someone new comes in, we see the whole room again.",
-        "The main rule is a line. Two people talk, and we imagine a line from one to the other. The camera stays on one side of it. So one of them is always on the left, and the other on the right."
+        "Most films are cut so that we follow the story and {don’t think about the cuts|Continuity editing}. We see {the whole room first|Establishing shot}, then the people in it from closer. When someone new comes in, we see {the whole room again|Reestablishing shot}.",
+        "The main rule is a line. {Two people talk|Shot/reverse shot}, and we imagine {a line from one to the other|Axis of action}. The camera {stays on one side of it|180° system}. So one of them is always on the left, and the other on the right."
       ],
-      "does": "We always know where everyone is, and so we can think about the story. When someone starts to move in one shot and goes on in the next, we follow the movement and miss the cut. But if the camera crosses the line, two people who walk towards each other can seem to walk the same way.",
+      "does": "We always know where everyone is, and so we can think about the story. Someone looks at something, and {the next shot shows us what|Eyeline match}. When someone starts to move in one shot and {goes on in the next|Match on action}, we follow the movement and miss the cut. But if the camera crosses the line, two people who walk towards each other can seem to walk the same way.",
       "drawing": {
         "by": "is",
         "says": [
@@ -2089,14 +1974,10 @@
         "intercuts",
         "intercutting"
       ],
-      "terms": [
-        "Crosscutting",
-        "Narration"
-      ],
       "is": [
-        "Crosscutting goes back and forth between two or more places, usually at the same moment. D. W. Griffith used it for rescues: the people in the cabin, the riders on their way, and the cabin again."
+        "{Crosscutting|Crosscutting} goes back and forth between two or more places, usually at the same moment. D. W. Griffith used it for rescues: the people in the cabin, the riders on their way, and the cabin again."
       ],
-      "does": "We know more than anybody in the film, because we are in both places. We see the danger come closer, and the help that is still far off, and so we grow tense. It can also show us that two people are alike, even if they don’t know it themselves.",
+      "does": "We {know more than anybody|Narration} in the film, because we are in both places. We see the danger come closer, and the help that is still far off, and so we grow tense. It can also show us that two people are alike, even if they don’t know it themselves.",
       "drawing": {
         "by": "does",
         "says": [
@@ -2152,17 +2033,11 @@
         "jump-cut",
         "jump-cuts"
       ],
-      "terms": [
-        "Jump cut",
-        "Elliptical editing",
-        "Nondiegetic insert",
-        "Graphic match"
-      ],
       "is": [
-        "A jump cut joins two shots of the same thing, taken from almost the same place. It looks as if a piece had been cut out of a single shot.",
+        "A {jump cut|Jump cut} joins two shots of the same thing, taken from almost the same place. It looks as if a piece had been cut out of a single shot.",
         "Many people who make films avoid it. They move the camera by at least 30 degrees before the next shot, and the cut looks smooth."
       ],
-      "does": "The picture jumps, and we can’t help noticing the cut. For a long time that was thought to be a mistake. Then people got used to it. Now a jump cut can stand for a shock, for violence, for a troubled mind, or for time that flies.",
+      "does": "The picture jumps, and we can’t help noticing the cut. For a long time that was thought to be a mistake. Then people got used to it. Now a jump cut can stand for a shock, for violence, for a troubled mind, or for {time that flies|Elliptical editing}.",
       "drawing": {
         "by": "is",
         "says": [
@@ -2174,7 +2049,7 @@
         {
           "name": "Other ways to break the flow",
           "text": [
-            "A film can cut to something that is not in the story at all, as a comment on it. Or it can join two things only because they look alike. In *An Autumn Afternoon* one man begins to drink, and another one finishes the movement."
+            "A film can cut to something that is {not in the story at all|Nondiegetic insert}, as a comment on it. Or it can join two things only because {they look alike|Graphic match}. In *An Autumn Afternoon* one man begins to drink, and another one finishes the movement."
           ]
         }
       ],
@@ -2204,7 +2079,7 @@
       "name": "Sound off screen",
       "ask": "What did you hear, but not see?",
       "source": "film-art",
-      "at": "pages 286 to 291",
+      "at": "pages 286 to 291, and 298",
       "words": [
         "offscreen sound",
         "off-screen sound",
@@ -2213,15 +2088,9 @@
         "sound design",
         "sound bridge"
       ],
-      "terms": [
-        "Diegetic sound",
-        "Nondiegetic sound",
-        "Sound perspective",
-        "Sound bridge"
-      ],
       "is": [
-        "We hear things that we don’t see. Two people sit side by side. We hear an engine, other people, and the creak of a cart, and we know that they are on a plane. Nobody had to build one.",
-        "A sound can also come from inside someone’s head: a thought, a memory, or a voice that nobody else hears."
+        "We hear things that we don’t see. Two people sit side by side. We hear an engine, other people, and {the creak of a cart|Diegetic sound}, and we know that they are on a plane. Nobody had to build one.",
+        "A sound can also come from inside someone’s head: a thought, a memory, or a voice that nobody else hears. Or it goes on for a moment {into the next scene|Sound bridge}."
       ],
       "does": "Sound makes a place larger than the picture of it. It also tells us that something is coming. In *Seven Samurai* we hear the horses before we see them. And when a film lets us hear only what one person hears, we listen as hard as they do.",
       "drawing": {
@@ -2235,7 +2104,7 @@
         {
           "name": "One scene, three times",
           "text": [
-            "*Jackie Brown* shows what happens in one shop three times, each time with someone else. We hear the same words and the same phone again, now near and now far, and so we know where we are."
+            "*Jackie Brown* shows what happens in one shop three times, each time with someone else. We hear the same words and the same phone again, {now near and now far|Sound perspective}, and so we know where we are."
           ]
         }
       ],

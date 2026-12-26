@@ -1,17 +1,18 @@
 // The Guide: how films work, and what that does to someone watching. It has parts, and each part has chapters. Everything drawn in it explains something, and plays by itself.
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
+import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
 import { drawIdea, IDEAS } from './ideas.ts';
-import { BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
+import { BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
 import { findFilm, isWatched } from './library.ts';
 import { pillarName, type Term } from './pack.ts';
+import { Beads } from './pages.tsx';
 import { By, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop } from './parts.tsx';
 import { openNew, useRows } from './person.tsx';
-import { Picture } from './picture.tsx';
-import { drawScene, FRAME, WAVES } from './scene.ts';
+import { Picture, useBeads } from './picture.tsx';
+import { COOL, drawScene, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { namedAs, useStore, wantNamed } from './store.ts';
-import { Card } from './terms.tsx';
+import { Card, Lead } from './terms.tsx';
 import { posterUrl } from './tmdb.ts';
 
 /** `from` is the page of a film whose term led here. The way back goes there, with that film's poster and colours. */
@@ -69,20 +70,24 @@ function Head({ name, scene, inside, calms }: { name: string; scene: string; ins
 /** Which part of its picture a page shows on the way to it: how much is left out at the top. */
 const FROM: Record<string, number> = { framing: 66, score: 20, 'close-up': 20, cut: 12, movements: 50, joining: 30, telling: 30, looking: 30, meaning: 10 };
 
-/** Ways into other pages, each with its picture, its large name, and a line about it. */
-function Ways({ to }: { to: { id: string; name: string; says: string }[] }) {
-  const box = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => fitted(() => [...box.current?.querySelectorAll<HTMLElement>('.named-so > span') ?? []], 0.19), []);
-  // A large name goes as a whole just before it would pass under the name at the top.
+/** A large name goes as a whole just before it would pass under the name at the top. */
+function useClears(box: RefObject<HTMLElement | null>, names: string) {
   useLayoutEffect(() => {
     const follow = () => {
       const end = box.current!.parentElement!.querySelector('.pinned')!.getBoundingClientRect().bottom;
-      for (const name of box.current!.querySelectorAll('.named-so')) name.classList.toggle('gone', name.getBoundingClientRect().top < end - 4);
+      for (const name of box.current!.querySelectorAll(names)) name.classList.toggle('gone', name.getBoundingClientRect().top < end - 4);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
     return () => removeEventListener('scroll', follow);
   }, []);
+}
+
+/** Ways into other pages, each with its picture, its large name, and a line about it. */
+function Ways({ to }: { to: { id: string; name: string; says: string }[] }) {
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => fitted(() => [...box.current?.querySelectorAll<HTMLElement>('.named-so > span') ?? []], 0.19), []);
+  useClears(box, '.named-so');
   return (
     <div ref={box} class="ways-in">
       {to.map(({ id, name, says }) => (
@@ -96,28 +101,42 @@ function Ways({ to }: { to: { id: string; name: string; says: string }[] }) {
   );
 }
 
+/** Names on three ribbons, as the pillars are on a film's page: the chapters of a part. All are as large as the longest allows. */
+function Knots({ to }: { to: { id: string; name: string; says: string }[] }) {
+  const { box, beads } = useBeads(), longest = Math.max(...to.map((o) => o.name.length));
+  useClears(box, 'a');
+  return (
+    <div class="knots" ref={box as Ref<HTMLDivElement>}>
+      <Picture class="threads" draw={(g, w, h, t) => drawKnots(g, w, h, t, [WARM, PALE, COOL], beads(g).map((b) => b.y))} />
+      {to.map(({ id, name, says }) => <a key={id} href={`#/guide/${id}`}><span class="word" data-part={id} data-full="1" style={{ fontSize: `min(54px, calc((100vw - 142px) * ${2.15 / longest}))` }}>{name}</span><span class="caption soft">{says}</span></a>)}
+    </div>
+  );
+}
+
+const named = (chapter: string) => CHAPTERS.find((c) => c.id === chapter)!;
+
 const Front = () => (
   <>
     <Head name="Guide" scene="guide" />
     <p class="idea">How films work, and what that does to you.</p>
-    <Ways to={PARTS.map(({ id, name, chapters }) => ({ id, name, says: chapters.map((c) => CHAPTERS.find((o) => o.id === c)!.name).join(', ') }))} />
-    <Onto to="terms" name="All terms" />
+    <Ways to={PARTS.map(({ id, name, chapters }) => ({ id, name, says: chapters.map((c) => named(c).name).join(', ') }))} />
+    <nav class="lines"><a href="#/guide/terms"><span data-part="terms">All terms</span></a></nav>
   </>
 );
 
-function Chapters({ part }: { part: Part }) {
-  const next = PARTS[PARTS.indexOf(part) + 1];
-  return (
-    <>
-      <Head name={part.name} scene={part.id} inside />
-      <p class="idea">{part.idea}</p>
-      <Ways to={part.chapters.map((id) => CHAPTERS.find((c) => c.id === id)!).map(({ id, name, when, ask }) => ({ id, name, says: when ?? ask }))} />
-      {next ? <Onto to={next.id} name={next.name} /> : <Onto to="terms" name="All terms" />}
-    </>
-  );
-}
+const Chapters = ({ part }: { part: Part }) => (
+  <>
+    <Head name={part.name} scene={part.id} inside />
+    <p class="idea">{part.idea}</p>
+    <Knots to={part.chapters.map(named).map(({ id, name, when, ask }) => ({ id, name, says: when ?? ask }))} />
+  </>
+);
 
-const Onto = ({ to, name }: { to: string; name: string }) => <a class="onto" href={`#/guide/${to}`}><span>{name}</span><span class="reach full" /></a>;
+/** The chapters of a part, as beads on the bar. `tail` is the page of a film that led here, which each of them keeps. */
+export function ChapterRail({ chapter, tail }: { chapter: string; tail: string }) {
+  const part = partOf(chapter)!;
+  return <Beads key={part.id} path={(to) => `#/guide/${to}${tail}`} stops={part.chapters.map((c) => ({ page: c, name: named(c).name }))} page={chapter} />;
+}
 
 /** Who said it, and in which book. */
 function From({ cited }: { cited: Cited }) {
@@ -130,9 +149,12 @@ type Leads = (term: string) => string | undefined;
 const meaning = (term: string) => TERMS.find((m) => m.term === term)!;
 
 const LIFT = 40; // how far a wave starts above its own place, in pixels. app.css has the same.
-/** Text by paragraph. *This* is the name of a film. */
-const Prose = ({ text }: { text: string[] }) => <>{text.map((p) => <p key={p} class="prose">{p.split('*').map((s, i) => (i % 2 ? <em key={i}>{s}</em> : s))}</p>)}</>;
-const Section = ({ name, text }: Told) => <><h2>{name}</h2><Prose text={text} /></>;
+/** Opens the card of a term. */
+type Tell = (term: string) => void;
+/** A piece of text with the names of films, and with a line under what leads to a term. */
+const Line = ({ text, tell }: { text: string; tell: Tell }) => <>{pieces(text).map((p, i) => (typeof p === 'string' ? p : p.film ? <em key={i}>{p.film}</em> : <Lead key={i} said={p.said!} open={() => tell(p.term!)} />))}</>;
+const Prose = ({ text, tell }: { text: string[]; tell: Tell }) => <>{text.map((p) => <p key={p} class="prose"><Line text={p} tell={tell} /></p>)}</>;
+const Section = ({ name, text, tell }: Told & { tell: Tell }) => <><h2>{name}</h2><Prose text={text} tell={tell} /></>;
 
 /** The drawing that shows a chapter's idea, with what its parts are. */
 function Idea({ id, says = [] }: { id: string; says?: string[] }) {
@@ -169,36 +191,35 @@ function Films({ films, leads }: { films: (Named & { text?: string })[]; leads?:
 }
 
 function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
-  const { id, name, when, ask, is, does, drawing, ways, more = [], films, leads, after, terms, at, source } = chapter, { library, packs } = useStore();
+  const { id, name, when, ask, is, does, drawing, ways, more = [], films, leads, after, at, source } = chapter, { library, packs } = useStore();
   const book = BOOKS.find((b) => b.id === source)!, found = passages(chapter, library, packs), tone = WAVES[1];
-  // The next chapter of the same part, and then the next part. On the way from a film there are only chapters.
-  const part = partOf(id)!, all = tail ? CHAPTERS.map((c) => c.id) : part.chapters, nextId = all[all.indexOf(id) + 1];
-  const next = nextId ? CHAPTERS.find((c) => c.id === nextId) : tail ? undefined : PARTS[PARTS.indexOf(part) + 1];
+  // The bar goes on within the part. After its last chapter the next part follows, or on the way from a film the first chapter there.
+  const part = partOf(id)!, then = part.chapters.at(-1) === id ? PARTS[PARTS.indexOf(part) + 1] : undefined, next = then && tail ? named(then.chapters[0]) : then;
   const onto: Leads = (term) => { const to = chapterOf(term); return to && to !== chapter ? `#/guide/${to.id}${tail}` : undefined; };
   const idea = (by: Chapter['drawing']['by']) => drawing.by === by && <Idea id={id} says={drawing.says} />;
-  const last = at.lastIndexOf(' ');
+  const last = at.lastIndexOf(' '), [told, setTold] = useState<Meaning | null>(null), tell: Tell = (term) => setTold(meaning(term));
   return (
     <>
       <Head name={name} scene={id} inside calms />
       <div class="idea">{when && <p class="caption">{when}</p>}<p>{ask}</p></div>
-      <section class="lesson"><Prose text={is} />{idea('is')}
-        {ways && <>{ways.film && <Films films={[ways.film]} leads />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose">{w.text}</dd></div>)}</dl></>}
+      <section class="lesson"><Prose text={is} tell={tell} />{idea('is')}
+        {ways && <>{ways.film && <Films films={[ways.film]} leads />}<dl>{ways.each.map((w) => <div key={w.name}><dt>{w.name}</dt><dd class="prose"><Line text={w.text} tell={tell} /></dd></div>)}</dl></>}
       </section>
       <section class="voice-of" style={{ color: contrast(tone, ON_LIGHT) > contrast(tone, ON_DEEP) ? ON_LIGHT : ON_DEEP }}>
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, tone, 1, LIFT)} />
-        <h2>What it does to you</h2><Prose text={[does]} />
+        <h2>What it does to you</h2><Prose text={[does]} tell={tell} />
       </section>
       <div class="lesson after-wave">
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, 2, LIFT)} />
         {idea('does')}
-        {more.map((m, i) => <section key={m.name}><h2>{m.name}</h2>{!i && idea('more')}<Prose text={m.text} /></section>)}
+        {more.map((m, i) => <section key={m.name}><h2>{m.name}</h2>{!i && idea('more')}<Prose text={m.text} tell={tell} /></section>)}
         {films && <section><h2>What to look for</h2><Films films={films} leads={leads} /></section>}
-        {after && <section><Section {...after} /></section>}
+        {after && <section><Section {...after} tell={tell} /></section>}
         <p class="caption all-from">All of this is from {book.title}, by {book.person}: {at.slice(0, last)}{'\u00a0'}{at.slice(last + 1)}.</p>
         {found.length > 0 && <section><h2>In your films</h2>{found.map((p) => <Shown key={p.film.id} {...p} />)}</section>}
-        {terms && <section><h2>Terms</h2><Words terms={terms.map(meaning)} onto={onto} /></section>}
       </div>
-      {next ? <Onto to={next.id + tail} name={next.name} /> : <Onto to="terms" name="All terms" />}
+      {told && <Card term={asTerm(told)} by={<From cited={told} />} onto={onto(told.term)} onClose={() => setTold(null)} />}
+      {next && <a class="onward label hot" href={`#/guide/${next.id + tail}`}>Next: {next.name}</a>}
     </>
   );
 }
@@ -210,12 +231,12 @@ const Shown = ({ film, pack, pillar, note }: Passage) => (
   </article>
 );
 
-function Words({ terms, by, all, onto }: { terms: Meaning[]; by?: (term: Meaning) => ComponentChildren; all?: boolean; onto: Leads }) {
+function Words({ terms, by, onto }: { terms: Meaning[]; by: (term: Meaning) => ComponentChildren; onto: Leads }) {
   const [open, setOpen] = useState<Meaning | null>(null);
   return (
-    <div class={all ? 'every-word' : 'some-words'}>
+    <div class="every-word">
       {terms.map((m) => <button key={m.term} aria-haspopup="dialog" onClick={() => setOpen(m)}><span>{m.term}</span></button>)}
-      {open && <Card term={asTerm(open)} by={by?.(open) ?? <From cited={open} />} onto={onto(open.term)} onClose={() => setOpen(null)} />}
+      {open && <Card term={asTerm(open)} by={by(open) ?? <From cited={open} />} onto={onto(open.term)} onClose={() => setOpen(null)} />}
     </div>
   );
 }
@@ -228,7 +249,7 @@ function Terms() {
   return (
     <>
       <Head name="All terms" scene="guide" inside />
-      <Words all terms={all} onto={(term) => { const to = chapterOf(term); return to && `#/guide/${to.id}`; }} by={(m) => { const other = others.find(({ term }) => term.term === m.term); return other && <By pack={other.pack} item={other.term} />; }} />
+      <Words terms={all} onto={(term) => { const to = chapterOf(term); return to && `#/guide/${to.id}`; }} by={(m) => { const other = others.find(({ term }) => term.term === m.term); return other && <By pack={other.pack} item={other.term} />; }} />
     </>
   );
 }
