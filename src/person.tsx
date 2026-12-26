@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { drawPerson, mix, PERSON, PRINT } from './art.ts';
 import { addFilm, findFilm, isWatched, listed, type Film } from './library.ts';
 import { sourcesFor, type Pack, type Pillar } from './pack.ts';
-import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, rolesOf, twoLines, writesToo, type Work } from './people.ts';
+import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, seriesOf, rolesOf, twoLines, writesToo, type Work } from './people.ts';
 import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { edit, loadPhoto, readyPhoto, useStore, wantPeople, wantPerson, wantShades, shownAs } from './store.ts';
@@ -38,7 +38,7 @@ export function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar | '
   const line = (words: string, names: string) => (names ? `${words} ${names}` : '');
   return {
     story: line('Written by', by('Screenplay', 'Writer')) || line('Directed by', by('Director') || (directorOf(film) ?? '')),
-    acting: meta?.cast?.length ? list(meta.cast, 3) : '',
+    acting: line('Starring', meta?.cast?.length ? list(meta.cast, 3) : ''),
     staging: line('Designed by', by('Production Design', 'Production Designer')) || line('Art direction by', by('Art Direction')) || line('Sets by', by('Set Decoration')),
     camera: line('Shot by', by('Director of Photography')),
     editing: line('Edited by', by('Editor')),
@@ -116,7 +116,7 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
 export function useHasLineage(film: Film, pack?: Pack): boolean {
   const { meta, people } = useStore(), onPhone = useOnPhone(film), details = meta[film.id];
   return useMemo(() => !!pack?.drewOn.some((d) => sourcesFor(pack, d).length) || relatives(details).some(({ who }) => who.some((p) => !people[p.id]))
-    || lineageOf(details, people, today(), (f) => !!onPhone(f), (f) => onPhone(f) === film).length > 0, [pack, details, people, onPhone]);
+    || seriesOf(details, today(), (f) => onPhone(f) === film).length > 0 || lineageOf(details, people, today(), (f) => !!onPhone(f), (f) => onPhone(f) === film).length > 0, [pack, details, people, onPhone]);
 }
 
 export interface Ref { title: string; year: number | null; tmdbId?: number | null; poster?: string | null }

@@ -134,7 +134,7 @@ test('worker: finds a film and its details, asks TMDB once, and never shows the 
   const { call, asked } = setup(tmdb);
   const response = await call('/films?title=Heat&year=1995');
   const text = await response.text();
-  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', others: ['/plain1.jpg', '/plain2.jpg'], runtime: 170, released: '1995-12-15', genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'], billed: ['Jon Voight'], ids: { 'Michael Mann': 638 }, imdb: 'tt0113277', trailer: 'ddddddddddd', tomatoes: 'm/heat_1995' });
+  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', others: ['/plain1.jpg', '/plain2.jpg'], runtime: 170, released: '1995-12-15', series: null, genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'], billed: ['Jon Voight'], ids: { 'Michael Mann': 638 }, imdb: 'tt0113277', trailer: 'ddddddddddd', tomatoes: 'm/heat_1995' });
   assert.ok(!text.includes(KEY) && ![...response.headers.values()].some((v) => v.includes(KEY)));
   await call('/films?title=Heat&year=1995&again=1');
   assert.equal(asked.length, 3);
@@ -151,6 +151,13 @@ test('worker: a film is out from its first day anywhere but at a festival', () =
   assert.equal(released(on([1, '2026-09-02'])), '2026-09-02');
   assert.equal(released({ release_date: '' }), null);
   assert.equal(released({}), null);
+});
+
+test('worker: a film of a series comes with all of them', async () => {
+  const parts = [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: null }, { id: 950, title: 'Heat 2' }];
+  const { call } = setup((url) => (url.includes('/collection/12') ? Response.json({ parts }) : url.includes('/movie/') ? Response.json({ ...movie, belongs_to_collection: { id: 12 } }) : tmdb(url)));
+  const { film } = await (await call('/films?id=949')).json();
+  assert.deepEqual(film.series, [{ title: 'Heat', year: 1995, tmdbId: 949, poster: null, released: '1995-12-15' }, { title: 'Heat 2', year: null, tmdbId: 950, poster: null, released: '' }]);
 });
 
 test('worker: a film still has its details when Wikidata fails or gives an odd answer', async () => {

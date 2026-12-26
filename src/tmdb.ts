@@ -15,6 +15,8 @@ export interface Meta {
   runtime: number | null;
   /** The day it came out, or will. Null when TMDB has none, and left out when these details are from before it was asked for. */
   released?: string | null;
+  /** Every film of the series it belongs to, itself among them. Null when it stands alone, and left out when these details are from before it was asked for. */
+  series?: Part[] | null;
   genres: string[];
   crew: { name: string; job: string }[];
   /** The three billed first. */
@@ -45,6 +47,9 @@ async function get(query: Record<string, string>): Promise<any> {
   return response.json();
 }
 
+/** One film of a series. `released` is empty while no day is known. */
+export interface Part extends Found { released: string }
+
 /** Someone TMDB finds by name, with up to two of the films they are known for. */
 export interface Someone { id: number; name: string; known: string[] }
 export async function searchFilms(text: string): Promise<{ films: Found[]; people: Someone[] }> {
@@ -53,7 +58,7 @@ export async function searchFilms(text: string): Promise<{ films: Found[]; peopl
 }
 
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
-const SHAPE = 7;
+const SHAPE = 8;
 
 /** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
@@ -61,8 +66,8 @@ export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, s
   const guessed = !sure && !!(film.filmLink ?? film.shortLink) && film.year !== null;
   let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
   if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
-  // A Worker from before this version sends no day, and is asked again another day.
-  return found && { ...found, shape: found.released !== undefined ? SHAPE : undefined };
+  // A Worker from before this version sends no series, and is asked again another day.
+  return found && { ...found, shape: found.series !== undefined ? SHAPE : undefined };
 }
 
 export async function fetchPerson(id: number): Promise<Person | null> {
