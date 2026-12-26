@@ -1,3 +1,3 @@
-A large word and a bead on a ribbon. The bead is full when it is true of the film: Tonight, Watchlist, Watched.
+A large word, and a ribbon that turns and ends in a bead beside it. The bead is full when it is true of the film: Tonight, Watchlist, Watched.
 
-The ribbon has the colour of the outermost one above it. What came from Letterboxd cannot be undone here.
+The ribbons are those of the film's themes, one for each word. What came from Letterboxd cannot be undone here.

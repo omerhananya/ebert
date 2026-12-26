@@ -53,7 +53,7 @@ The same for every film, with or without a pack, before it and after.
 4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
 5. The themes, each a band in its colour, where its ribbon ends.
 6. Debate, Anecdotes, Lineage, Reading, and Notes.
-7. Tonight, Watchlist and Watched, each a bead on a ribbon.
+7. Tonight, Watchlist, and Watched, where the ribbons end. Each ribbon runs on past its theme, turns at the foot, and ends in a bead beside one word (decided on 26 December 2026, board 188). The names of the pages above have no lines between them, so nothing comes between the themes and the foot. Turned down: one ribbon for all three (186), and a band for each page (187).
 8. The same film on other sites, as marks: Letterboxd, Rotten Tomatoes, and IMDb, then its trailer on YouTube and where to watch it.
 
 What a film does not have is left out. It is never shown as empty.
@@ -100,7 +100,7 @@ How they go together:
 - A new page first looks for a motif that already says it. A new picture is drawn only for a new kind of subject.
 - The same wear lies on both, at the same strength. That is what makes them one hand, whether the shape is new or known.
 - If a motif makes a page busy, it goes. Tonight has none but its posters.
-- Pages that belong together are joined by what they share: the same picture, the same colour, the same bead. Never by a line that runs or drips down the page from one thing to the next. A ribbon in a list is short and lies across its own row.
+- Pages that belong together are joined by what they share: the same picture, the same colour, the same bead. Never by a line that runs or drips down the page from one thing to the next. The film's own page is the exception, because its ribbons are its themes and end at what can be changed. A ribbon in a list is short and lies across its own row.
 
 ## Lineage
 

@@ -156,20 +156,21 @@ canvas { display: block; width: 100%; height: 100%; }
 .bands-of { display: grid; }
 .bands-of a { position: relative; background: var(--ground); display: flex; align-items: center; padding-left: var(--space-4); font-family: var(--font-voice); font-weight: 400; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
 .weave .threads { z-index: 2; pointer-events: none; }
-.under { display: grid; gap: 30px; padding: 26px var(--space-4) 0; }
+.under { display: grid; gap: 26px; padding: 26px var(--space-4) 0; }
 .lines { display: grid; }
 .lines a { display: flex; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
-/* What is true of this film for him: beads on a ribbon of its own */
+.under .lines a { min-height: 84px; border: 0; font-size: 3.1rem; }
+/* What is true of this film for the person: words, and a ribbon that ends at each */
 .own-beads { position: relative; display: grid; justify-items: start; }
-.own-bead { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 72px; padding: 0 60px 0 0; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
+.own-bead { position: relative; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 64px; padding: 0; border: 0; background: none; color: var(--ink-soft); text-align: left; cursor: pointer; }
 .own-bead[aria-pressed=true] { color: var(--ink); }
 .own-bead:disabled { opacity: 1; }
-.own-bead > span:first-child > span { display: block; }
+.own-bead:has(.caption) { min-height: 80px; }
+.own-bead > span:first-child > span { display: block; width: fit-content; }
 .big { font: 400 2.375rem/1.05 var(--font-voice); letter-spacing: -.025em; }
-/* The ribbons that end at them, drawn over the whole of what they run through. */
+/* The ribbons that turn and end at them, drawn over the whole of what they run through. */
 .own-ribbons { position: absolute; z-index: 2; top: 0; left: 0; pointer-events: none; }
 .hung { position: relative; }
-.own-beads > .own-ribbons { top: -26px; left: calc(-1 * var(--space-4)); width: calc(100% + 2 * var(--space-4)); height: calc(100% + 26px); }
 .sites { display: flex; gap: 14px; margin: 10px 0 0 -8.5px; } /* the marks start where the letters above them do */
 .sites a { display: grid; place-items: center; width: 48px; height: 48px; color: var(--ink-soft); }
 .sites svg { width: 28px; height: 28px; }
