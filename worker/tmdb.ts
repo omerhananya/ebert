@@ -62,6 +62,14 @@ export function trailer(videos: { site?: string; type?: string; key?: string; of
   return all.sort((a, b) => Number(b.official ?? false) - Number(a.official ?? false) || (a.published_at ?? '').localeCompare(b.published_at ?? ''))[0]?.key ?? null;
 }
 
+/** A film by its name and number as TMDB has them. Its year stays when it is one off, because Letterboxd goes by the premiere. */
+export async function named(film: FilmRef, key: string, get: typeof fetch): Promise<{ title: string; year: number; tmdbId: number } | null> {
+  const id = film.tmdbId ?? (plain(film.title) ? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film) : null);
+  const movie = id && await ask(`movie/${id}`, key, get);
+  const year = Number(movie?.release_date?.slice(0, 4));
+  return movie?.title && year ? { title: movie.title, year: film.year && Math.abs(film.year - year) === 1 ? film.year : year, tmdbId: movie.id } : null;
+}
+
 export async function details(film: FilmRef, key: string, get: typeof fetch): Promise<Meta | null> {
   const id = film.tmdbId ?? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film);
   const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'credits,external_ids,images,videos', include_image_language: 'null' });

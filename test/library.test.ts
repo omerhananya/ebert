@@ -2,12 +2,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { strToU8, zipSync } from 'fflate';
-import { parseFeed } from '../worker/parse-feed.ts';
 import { parseCsv, readExport } from '../src/export.ts';
 import * as lib from '../src/library.ts';
 import type { Film } from '../src/library.ts';
 
-const feed = parseFeed(readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8'));
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 
 // Same files and columns as a real export of 24 December 2026, with made-up links.
@@ -26,6 +24,13 @@ const data = readExport(zip(files()));
 const imported = (library = lib.emptyLibrary()) => lib.mergeExport(library, data, '2026-12-24');
 const film = (library: lib.Library, title: string) => library.films.find((f) => f.title === title)!;
 const none: lib.Packs = new Map();
+/** The import, and a few films watched since. */
+const more = () => {
+  const library = imported();
+  for (const [title, year, date, rating] of [['Heat', 1995, '2026-12-18', 4.5], ['Alien', 1979, '2026-10-02', null], ['Ran', 1985, null, 5]] as const)
+    library.viewings.push({ filmId: lib.addFilm(library.films, { title, year }).id, date, rating, liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
+  return library;
+};
 
 test('csv: commas, quotes, line breaks, CRLF and no final newline', () => {
   assert.deepEqual(parseCsv('a,b\r\n"1,2","say ""hi""\nthere"\r\n3,'), [{ a: '1,2', b: 'say "hi"\nthere' }, { a: '3', b: '' }]);
@@ -42,28 +47,11 @@ test('export: explains a wrong file', () => {
   assert.throws(() => readExport(zip({ 'a.txt': 'x' })), /does not look like a Letterboxd export/);
 });
 
-test('import and feed agree in either order, without duplicate viewings', () => {
-  const a = lib.mergeFeed(imported(), feed);
-  const b = imported(lib.mergeFeed(lib.emptyLibrary(), feed));
-  for (const library of [a, b]) {
-    const dune = library.films.filter((f) => f.title === 'Dune');
-    assert.equal(dune.length, 1);
-    assert.equal(dune[0].tmdbId, 438631);
-    assert.deepEqual(lib.viewingsOf(library, dune[0].id).map((v) => v.date), ['2026-12-20', '2026-11-06', '2024-01-01']);
-  }
-});
-
-test('repeating an import or feed changes nothing, and notes survive', () => {
-  const once = lib.mergeFeed(imported(), feed);
+test('repeating an import changes nothing, and notes survive', () => {
+  const once = imported();
   once.notes.push({ id: 'n', filmId: film(once, 'Dune').id, text: 'mine', createdAt: '1', updatedAt: '1' });
-  assert.deepEqual(lib.mergeFeed(imported(once), feed), once);
-});
-
-test('a corrected feed entry updates in place', () => {
-  const first = lib.mergeFeed(lib.emptyLibrary(), [feed[0]]);
-  const second = lib.mergeFeed(first, [{ ...feed[0], rating: 3, watchedDate: '2026-12-22' }]);
-  assert.equal(second.viewings.length, 1);
-  assert.equal(second.viewings[0].rating, 3);
+  assert.deepEqual(imported(once), once);
+  assert.deepEqual(lib.viewingsOf(once, 'dune-2021').map((v) => v.date), ['2026-11-06', '2024-01-01']);
 });
 
 test('a film with no year is kept and matched again', () => {
@@ -84,10 +72,10 @@ test('matching: link, then TMDB id, then title and year', () => {
 });
 
 test('watched and rating', () => {
-  const library = lib.mergeFeed(imported(), feed);
+  const library = more();
   assert.equal(lib.isWatched(library, film(library, 'Good Time')), false);
   assert.equal(lib.isWatched(library, film(library, 'Dune')), true);
-  assert.equal(lib.ratingOf(library, film(library, 'Dune')), 5);
+  assert.equal(lib.ratingOf(library, film(library, 'Dune')), 4);
   film(library, 'Good Time').markedWatched = '2026-12-24';
   assert.equal(lib.isWatched(library, film(library, 'Good Time')), true);
 });
@@ -128,7 +116,7 @@ test('watchlist: packs first, then newest added, dropping films watched since', 
 });
 
 test('watched: each film once, latest viewing first, undated last', () => {
-  const library = lib.mergeFeed(imported(), feed);
+  const library = more();
   const seen = lib.watchedLatest(library);
   assert.equal(new Set(seen.map((s) => s.film.id)).size, seen.length);
   assert.equal(seen.length, library.films.filter((f) => lib.isWatched(library, f)).length);
@@ -141,7 +129,7 @@ test('watched: each film once, latest viewing first, undated last', () => {
 });
 
 test('sorting: every order keeps the same films', () => {
-  const library = lib.mergeFeed(imported(), feed);
+  const library = more();
   const packs = new Map([[film(library, 'Eraserhead').id, pack]]);
   const same = (a: Film[], b: Film[], sort: string) => { assert.equal(a.length, b.length, sort); assert.deepEqual(new Set(a), new Set(b), sort); };
   const watched = (sort: string) => lib.sortWatched(library, sort).map((s) => s.film);
@@ -157,7 +145,7 @@ test('sorting: every order keeps the same films', () => {
 });
 
 test('backup restores exactly, and refuses other files', () => {
-  const library = lib.mergeFeed(imported(), feed);
+  const library = more();
   library.notes.push({ id: 'n', filmId: library.films[0].id, text: 'mine', createdAt: '1', updatedAt: '1' });
   library.unsaved = { [library.films[0].id]: 'half a thought' };
   const text = JSON.stringify(lib.makeBackup(library, '2026-12-24T00:00:00Z'));

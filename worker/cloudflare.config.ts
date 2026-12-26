@@ -8,13 +8,6 @@ export default defineConfig({
 		workersDev: true,
 		previewUrls: false,
 		env: {
-			LIMIT: bindings.rateLimit({
-				namespace: "1001",
-				simple: {
-					limit: 30,
-					period: 60,
-				},
-			}),
 			REQUESTS: bindings.rateLimit({
 				namespace: "1002",
 				simple: {

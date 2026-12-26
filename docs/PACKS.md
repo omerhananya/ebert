@@ -21,6 +21,13 @@ When the format changes in a way older versions of the app cannot read, raise th
 
 "Request a pack" on a film's page asks the Worker, which opens an issue as a GitHub App that can only touch this repository's issues. The issue form on GitHub works too. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`, and a pull request opens if the pack passes every check. If there are too few sources, it says so on the issue instead. It never merges.
 
+Who can do what:
+
+- Anyone can ask for a pack. From the app, only a film TMDB knows gets into a request, under TMDB's own name for it, with at most 10 new requests a day for everyone together, and 50 waiting.
+- Only the owner can start the research. GitHub lets nobody else add a label here, and the workflow checks again that it was the owner who added it.
+- The job that reads the web cannot write to the repository, and neither can the one that installs packages and checks the pack. The one that opens the pull request only runs git and gh.
+- Only the owner can merge.
+
 The research runs on the Claude Agent SDK, from `research/`, with its version fixed in `research/package-lock.json`. Its use is billed to the Claude Console organization, where the monthly API credits of Max, Ultra and Team plans [cover the Agent SDK](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers).
 
 No API key is stored. The run signs in to Claude with [workload identity federation](https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions). The rule in the Claude Console should match only this workflow:

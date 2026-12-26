@@ -2,7 +2,7 @@
 // The feed and packs are not cached here, because the app keeps them in its own storage.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { API } from '../src/feed.ts';
+import { API } from '../src/api.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const files = (readdirSync(dist, { recursive: true }) as string[])

@@ -1,5 +1,5 @@
 // Film details and posters from TMDB, through the Worker, which holds the key.
-import { API } from './feed.ts';
+import { API } from './api.ts';
 import type { FilmRef } from './library.ts';
 import type { Person } from './people.ts';
 
