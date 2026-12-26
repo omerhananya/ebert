@@ -49,7 +49,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 
 ## How a film's page is built
 
-The same for every film, with or without a pack, before it and after. **The whole page is about two screens of a phone** (decided on 26 December 2026, board 212): the poster and the name take the first, and everything else the second. When something is added, something else gives way. Turned down: three screens, other kinds of weave (204 to 210), upright words (205), and a wider weave with thicker ribbons (213).
+The same for every film, with or without a pack, before it and after. **The whole page is about two screens of a phone** (decided on 26 December 2026, board 212): the poster and the name take the first, and everything else the second. **Its credits are there to be read and touched** (Omer's note, 26 December 2026): 15px, never smaller, and every name whole on one line with a place of its own to touch. Each pillar takes the room its credits need, the space before the next one is always the same, and the ribbons and beads follow. When something is added, something else gives way. Turned down: three screens, other kinds of weave (204 to 210), upright words (205), and a wider weave with thicker ribbons (213).
 
 1. The poster, running up behind the clock and fading into the page.
 2. The film's name, then one line: who, when and how long. Never two lines.
