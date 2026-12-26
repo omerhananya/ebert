@@ -1,0 +1,635 @@
+{
+  "film": {
+    "title": "Dog Day Afternoon",
+    "year": 1975,
+    "director": "Sidney Lumet",
+    "runtime": 125,
+    "letterboxd": "https://letterboxd.com/film/dog-day-afternoon/",
+    "tmdbId": 968
+  },
+  "sources": [
+    {
+      "id": "lumet-freshair",
+      "person": "Sidney Lumet",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Fresh Air, NPR",
+      "year": 1988,
+      "url": "https://www.npr.org/transcripts/nx-s1-5561720",
+      "access": "first-hand"
+    },
+    {
+      "id": "lumet-pbs",
+      "person": "Sidney Lumet",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "American Masters, PBS",
+      "year": 2017,
+      "url": "https://www.pbs.org/wnet/americanmasters/sidney-lumet-dog-day-afternoon/7729",
+      "access": "first-hand"
+    },
+    {
+      "id": "lumet-dga",
+      "person": "Sidney Lumet",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "DGA Quarterly",
+      "year": 2007,
+      "url": "https://www.dga.org/news/pressreleases/2011/0414-lumet",
+      "access": "second-hand",
+      "quotedBy": "Directors Guild of America"
+    },
+    {
+      "id": "lumet-score",
+      "person": "Sidney Lumet",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "DVD commentary",
+      "year": 2006,
+      "url": "https://www.slashfilm.com/884776/sidney-lumet-sacrificed-dog-day-afternoons-score-for-the-sake-of-the-story",
+      "access": "second-hand",
+      "quotedBy": "SlashFilm"
+    },
+    {
+      "id": "lumet-commentary",
+      "person": "Sidney Lumet",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "DVD commentary",
+      "year": 2006,
+      "url": "https://www.mentalfloss.com/article/68565/13-fascinating-facts-about-dog-day-afternoon",
+      "access": "second-hand",
+      "quotedBy": "Mental Floss"
+    },
+    {
+      "id": "pacino-freshair",
+      "person": "Al Pacino",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Fresh Air, NPR",
+      "year": 2024,
+      "url": "https://www.npr.org/transcripts/nx-s1-5561720",
+      "access": "first-hand"
+    },
+    {
+      "id": "pacino-book",
+      "person": "Al Pacino",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Sonny Boy",
+      "year": 2024,
+      "url": "https://www.slashfilm.com/1695319/al-pacino-fought-dog-day-afternoon-scene-cut",
+      "access": "second-hand",
+      "quotedBy": "SlashFilm"
+    },
+    {
+      "id": "pierson",
+      "person": "Frank Pierson",
+      "role": "filmmaker",
+      "job": "Screenwriter",
+      "outlet": "Deep Focus Review",
+      "year": 2022,
+      "url": "https://www.deepfocusreview.com/definitives/dog-day-afternoon",
+      "access": "second-hand",
+      "quotedBy": "Brian Eggert"
+    },
+    {
+      "id": "eggert",
+      "person": "Brian Eggert",
+      "role": "critic",
+      "outlet": "Deep Focus Review",
+      "year": 2022,
+      "url": "https://www.deepfocusreview.com/definitives/dog-day-afternoon",
+      "access": "first-hand"
+    },
+    {
+      "id": "kauffmann",
+      "person": "Stanley Kauffmann",
+      "role": "critic",
+      "outlet": "The New Republic",
+      "year": 1975,
+      "url": "https://newrepublic.com/article/86505/tnr-film-classic-dog-day-afternoon-1975-sidney-lumet",
+      "access": "first-hand"
+    },
+    {
+      "id": "holub",
+      "person": "Kathy Holub",
+      "role": "critic",
+      "outlet": "The Harvard Crimson",
+      "year": 1975,
+      "url": "https://www.thecrimson.com/article/1975/10/18/brooklyn-bomb-gets-bronx-cheer-pbab",
+      "access": "first-hand"
+    },
+    {
+      "id": "schickel",
+      "person": "Richard Schickel",
+      "role": "critic",
+      "outlet": "Time",
+      "year": 1975,
+      "url": "https://content.time.com/time/subscriber/article/0,33009,913545,00.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "kael",
+      "person": "Pauline Kael",
+      "role": "critic",
+      "outlet": "When the Lights Go Down",
+      "year": 1980,
+      "url": "https://www.bronxbanterblog.com/?p=52475",
+      "access": "second-hand",
+      "quotedBy": "Alex Belth, Bronx Banter"
+    },
+    {
+      "id": "hattaway",
+      "person": "Mitchell Hattaway",
+      "role": "critic",
+      "outlet": "DVD Talk",
+      "year": 2007,
+      "url": "https://www.dvdtalk.com/reviews/review/27554",
+      "access": "first-hand"
+    },
+    {
+      "id": "seitz",
+      "person": "Matt Zoller Seitz",
+      "role": "critic",
+      "outlet": "Salon",
+      "year": 2010,
+      "url": "https://www.salon.com/2010/04/20/dede_allen_obituary/",
+      "access": "first-hand"
+    },
+    {
+      "id": "davis",
+      "person": "Nick Davis",
+      "role": "scholar",
+      "outlet": "Nick-Davis.com",
+      "year": 2015,
+      "url": "https://nick-davis.com/favfilmsdogday.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "jameson",
+      "person": "Fredric Jameson",
+      "role": "scholar",
+      "outlet": "Class and Allegory in Contemporary Mass Culture, in Signatures of the Visible",
+      "year": 1977,
+      "url": "https://mronline.org/wp-content/uploads/2018/08/Fredric-Jameson-Signatures-of-the-Visible-1992.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "faller",
+      "person": "Greg S. Faller",
+      "role": "scholar",
+      "job": "Professor of film studies",
+      "outlet": "The Philadelphia Inquirer",
+      "year": 2010,
+      "url": "https://www.inquirer.com/dailynews/national/20100419_Dede_Allen__pioneer_of_film_editing.html",
+      "access": "second-hand",
+      "quotedBy": "The Philadelphia Inquirer"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "A robbery that really happened.",
+      "notes": [
+        {
+          "text": "The opening titles say that what you are about to see is true, and that it happened in Brooklyn on August 22, 1972. To Lumet it was so outrageous that the film’s first obligation was to convince the audience it really happened.",
+          "spoiler": "none",
+          "sources": ["eggert", "lumet-score"]
+        },
+        {
+          "text": "Frank Pierson’s script was strapped to the story as it happened, says one critic, who finds a structural defect there. Another calls it sardonically funny and brilliantly constructed.",
+          "spoiler": "none",
+          "sources": ["kauffmann", "hattaway"]
+        },
+        {
+          "text": "Lumet said of the people in it that they are “not the freaks we think they are”. One critic writes that the director sought to humanize the two robbers, Sonny and Sal.",
+          "quote": { "text": "not the freaks we think they are", "source": "lumet-pbs" },
+          "spoiler": "light",
+          "sources": ["lumet-pbs", "eggert"]
+        }
+      ],
+      "after": {
+        "text": "Sonny is robbing the bank to pay for Leon’s operation. One scholar, who had stopped expecting it, says it was thrilling to learn that a gradual reveal was an option. One critic says Leon, on screen for only 15 minutes, elicits more sympathy for Sonny than all the antics before.",
+        "spoiler": "full",
+        "sources": ["davis", "holub"]
+      }
+    },
+    "acting": {
+      "title": "Actors who used their own words.",
+      "notes": [
+        {
+          "text": "“I don’t like actors to improvise”, Lumet said. Here he let them do it in rehearsal, recorded it, and added some of their conversations to the script. One critic in 1975 assumed that the actors had loosened up much of the dialogue.",
+          "quote": { "text": "I don’t like actors to improvise", "source": "lumet-commentary" },
+          "spoiler": "none",
+          "sources": ["lumet-commentary", "kauffmann"]
+        },
+        {
+          "text": "Pacino’s Sonny has a lunatic energy, says one critic, and a weird blend of confidence and self-deprecation. Another sees self-deceived bravado, in a man who is being played while he thinks he’s masterminding the game.",
+          "spoiler": "light",
+          "sources": ["schickel", "kauffmann"]
+        },
+        {
+          "text": "John Cazale has very little dialogue as Sal, yet one critic finds the character complex and believable. How did the actor find “that amount of soul” in so tersely written a figure, a scholar asks.",
+          "quote": { "text": "that amount of soul", "source": "davis" },
+          "spoiler": "none",
+          "sources": ["hattaway", "davis"]
+        }
+      ],
+      "after": {
+        "text": "Lumet had Pacino repeat the phone call to Sonny’s wife Angie at once, because the first take ended on the emotional peak where he wanted the scene to begin. In the call with Leon, one critic sees affection, resentment, subtle horror and farewell.",
+        "spoiler": "full",
+        "sources": ["lumet-freshair", "kauffmann"]
+      }
+    },
+    "staging": {
+      "title": "A bank built inside a warehouse.",
+      "notes": [
+        {
+          "text": "Lumet wanted us to see that someone who enters the bank from the street is really doing that. He found a Brooklyn block with a vacant warehouse to turn into the bank. One critic adds that the set had removable walls.",
+          "spoiler": "none",
+          "sources": ["lumet-commentary", "eggert"]
+        },
+        {
+          "text": "Lumet insisted that the cast wear their own clothes. The bank was lit by its fluorescent bulbs and emergency lights, and the street at night by police spotlights and street lamps. One critic finds the look naturalistic, almost documentary.",
+          "spoiler": "none",
+          "sources": ["eggert", "hattaway"]
+        },
+        {
+          "text": "Flat surfaces in grey and beige heighten the robbers’ sense of being trapped inside, says one critic. Outside, big crowds gather behind barricades, and another critic says the talks with the police become street theatre.",
+          "spoiler": "light",
+          "sources": ["eggert", "kauffmann"]
+        }
+      ],
+      "after": {
+        "text": "The film ends at the airport. A scholar describes it as an eerie and impersonal science fiction landscape, a corporate space without inhabitants, after the squalor of the bank.",
+        "spoiler": "full",
+        "sources": ["jameson"]
+      }
+    },
+    "camera": {
+      "title": "Made to feel like a newsreel.",
+      "notes": [
+        {
+          "text": "Lumet wanted you to feel you were watching a newsreel. He spoke of recording events, with no fake climaxes. A scholar says we are made secure in an illusion: that the camera is witnessing everything exactly as it happened.",
+          "spoiler": "none",
+          "sources": ["eggert", "lumet-dga", "jameson"]
+        },
+        {
+          "text": "Tight shots and close-ups are favoured indoors, and many exteriors use wide shots, a contrast one critic thinks works brilliantly. In the street scenes, says another, Dede Allen’s editing gives us both a news event and a personal drama.",
+          "spoiler": "none",
+          "sources": ["hattaway", "kauffmann"]
+        },
+        {
+          "text": "Allen creates menace by cutting sooner than you might expect, says a film scholar. One critic describes a sequence that is a blizzard of quick cuts, inside and outside the building, with some shots on screen for a second or less.",
+          "spoiler": "light",
+          "sources": ["faller", "seitz"]
+        }
+      ],
+      "after": {
+        "text": "Two gunshots, one through a bank window and one that kills Sal, are each followed by very quick cutting between chaotic reactions. As the phone call begins, Leon sits at the side of the frame, almost incidentally, says one critic, and the camera casually saunters up.",
+        "spoiler": "full",
+        "sources": ["eggert", "kauffmann"]
+      }
+    },
+    "sound": {
+      "title": "No score, only a radio.",
+      "notes": [
+        {
+          "text": "Lumet left out a score so that people would believe the story. How would it have felt, he asked, if “in the midst of a sequence you heard an orchestra”? One critic reckons that ninety per cent of the audio is dialogue.",
+          "quote": { "text": "in the midst of a sequence you heard an orchestra", "source": "lumet-score" },
+          "spoiler": "none",
+          "sources": ["lumet-score", "hattaway"]
+        },
+        {
+          "text": "Elton John’s Amoreena plays over the opening. Dede Allen, the editor, would play it over the footage, then still silent, and Lumet liked it so much he kept it. One critic says the sequence conjures an aching nostalgia, while another calls the soundtrack bopping.",
+          "spoiler": "none",
+          "sources": ["lumet-score", "seitz", "holub"]
+        }
+      ],
+      "after": {
+        "text": "Pacino was on the way out to face the crowd when the assistant director, Burtt Harris, told him to say Attica. The people outside did not know it was coming, and took it up. One critic says the word captures Sonny’s distrust of the police.",
+        "spoiler": "full",
+        "sources": ["pacino-freshair", "eggert"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Truth",
+      "words": ["really happen", "documentary", "adherence to fact"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Adherence to fact finally makes the picture unsatisfying, says one critic. Another says that covering a real news story led to disorganized, drawn-out cinema.",
+          "spoiler": "light",
+          "sources": ["kauffmann", "holub"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Pacino’s virtuoso performance keeps the film from verismo, or realism, says one scholar. Another takes the showmanship as an open signal of a creative restaging.",
+          "spoiler": "light",
+          "sources": ["jameson", "davis"]
+        },
+        {
+          "pillar": "staging",
+          "text": "The cast wore their own clothes, and one critic calls the film’s authenticity constructed.",
+          "spoiler": "none",
+          "sources": ["eggert"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Lumet’s aim was to record events, not to dramatize them.",
+          "spoiler": "none",
+          "sources": ["lumet-dga"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Lumet could not reconcile a music score with convincing an audience that this really happened.",
+          "spoiler": "none",
+          "sources": ["lumet-score"]
+        }
+      ]
+    },
+    {
+      "name": "Fame",
+      "words": ["fame", "attention", "hero of the drama"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Sonny is surprised by his own desire for fame, says one critic. Pierson describes the real robber as someone who had to keep your attention.",
+          "spoiler": "light",
+          "sources": ["holub", "pierson"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Pacino’s Sonny soon senses that he has become the hero of the drama, says one critic. Another says his audience fuels him.",
+          "spoiler": "light",
+          "sources": ["kauffmann", "eggert"]
+        },
+        {
+          "pillar": "staging",
+          "text": "The talks become street theatre, says one critic. The head teller refuses a chance to be released, and waves at the TV cameras.",
+          "spoiler": "full",
+          "sources": ["kauffmann", "holub"]
+        },
+        {
+          "pillar": "sound",
+          "text": "The crowd cheers Sonny on, and he amplifies himself to give them a show.",
+          "spoiler": "light",
+          "sources": ["eggert"]
+        }
+      ]
+    },
+    {
+      "name": "Authority",
+      "words": ["authority", "law-and-order", "establishment", "police"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Crooks and hostages are leagued against the forces of law and order, says one critic. Another sees a Vietnam vet taking on the establishment.",
+          "spoiler": "light",
+          "sources": ["schickel", "hattaway"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Charles Durning’s impotent rages set off the emotionless coolness of James Broderick’s FBI man, says a scholar. One critic calls the FBI rigid.",
+          "spoiler": "light",
+          "sources": ["jameson", "eggert"]
+        },
+        {
+          "pillar": "staging",
+          "text": "The police set up in a mom-and-pop store. In the bank, a scholar says, everyone works for an invisible multinational empire.",
+          "spoiler": "light",
+          "sources": ["jameson"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Pacino blurts out Attica at the cops, and the crowd takes it up. One critic says it captures distrust of the police.",
+          "spoiler": "full",
+          "sources": ["pacino-freshair", "eggert"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The opening shots of New York",
+      "notice": "Everyday life in sweltering heat, which Lumet and the cinematographer, Victor J. Kemper, went out into the streets to capture.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["eggert"]
+    },
+    {
+      "trigger": "The end of the opening song",
+      "notice": "Where the music is coming from.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["lumet-score", "eggert"]
+    },
+    {
+      "trigger": "Whenever we are inside the bank",
+      "notice": "The flat, sparsely decorated surfaces in grey and beige, which one critic says force you to focus on the actors.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["eggert"]
+    },
+    {
+      "trigger": "Whenever the film moves between the bank and the street",
+      "notice": "Tight shots and close-ups inside, and many wider shots outside, a few of them from the air.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["hattaway"]
+    },
+    {
+      "trigger": "Whenever John Cazale is on screen",
+      "notice": "How few words Sal has, and what Cazale makes of him.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["hattaway", "davis"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does it add up?",
+      "views": [
+        {
+          "text": "The structure loosens in the last three-quarters of an hour, and that is the part to care for.",
+          "quote": { "text": "They trust us to feel without our being told how to feel.", "source": "kael" },
+          "spoiler": "light",
+          "sources": ["kael"]
+        },
+        {
+          "text": "Most of the segments are very good, but we don’t know how we’re supposed to feel at the end.",
+          "quote": { "text": "eventually unsatisfying", "source": "kauffmann" },
+          "spoiler": "light",
+          "sources": ["kauffmann"]
+        },
+        {
+          "text": "It has charming moments, but it wanders in several directions at once, with a laugh here and a sob there.",
+          "quote": { "text": "tedious incoherence", "source": "holub" },
+          "spoiler": "light",
+          "sources": ["holub"]
+        }
+      ]
+    },
+    {
+      "question": "Does Sonny’s story have to do with us?",
+      "views": [
+        {
+          "text": "We have much more in common with these people than we like to admit.",
+          "spoiler": "light",
+          "sources": ["lumet-pbs"]
+        },
+        {
+          "text": "His audience in the film, and hopefully the one in the theatre, forms an unlikely bond with him that even the discovery of Leon does not disrupt.",
+          "spoiler": "full",
+          "sources": ["davis"]
+        },
+        {
+          "text": "The suburban audience shows sympathy, and senses that this urban crime is relevant to its own daily life.",
+          "spoiler": "light",
+          "sources": ["jameson"]
+        },
+        {
+          "text": "You try to be sympathetic, but his relations with his parents and his wife are beyond most people’s own experience.",
+          "quote": { "text": "This has nothing to do with me.", "source": "schickel" },
+          "spoiler": "full",
+          "sources": ["schickel"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Pacino grew a mustache to get into character. Lumet thought it looked terrible. After seeing the first day’s footage Pacino agreed, asked to shave it off, and they shot that day’s work again.",
+      "spoiler": "none",
+      "sources": ["lumet-commentary"]
+    },
+    {
+      "text": "About 300 extras were hired for the crowd outside the bank, but real bystanders came too. Lumet said the crowd would swell every day they filmed, especially in the late afternoons.",
+      "spoiler": "none",
+      "sources": ["lumet-commentary"]
+    },
+    {
+      "text": "When Sonny asks Sal which country he would like to go to, the answer, Wyoming, was improvised. Lumet had to cover his mouth so that a laugh would not ruin the take.",
+      "spoiler": "light",
+      "sources": ["eggert"]
+    },
+    {
+      "text": "In an early script Leon came to the bank dressed as Marilyn Monroe, for a big kiss with Sonny. Pacino objected, having found that the real couple made a phone call and did not even touch.",
+      "spoiler": "full",
+      "sources": ["pacino-book"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://www.dvdtalk.com/reviews/review/27554"
+    }
+  },
+  "reading": [
+    {
+      "title": "Marking 50 years of ‘Dog Day Afternoon’ with director Sidney Lumet and star Al Pacino",
+      "author": "Terry Gross",
+      "outlet": "Fresh Air, NPR",
+      "year": 2025,
+      "kind": "interview",
+      "minutes": 38,
+      "spoiler": "full",
+      "url": "https://www.npr.org/transcripts/nx-s1-5561720",
+      "covers": "Two archive interviews: Lumet on directing actors, Pacino on the Attica scene and other films.",
+      "sources": ["lumet-freshair", "pacino-freshair"]
+    },
+    {
+      "title": "Dog Day Afternoon",
+      "author": "Brian Eggert",
+      "outlet": "Deep Focus Review",
+      "year": 2022,
+      "kind": "essay",
+      "minutes": 19,
+      "spoiler": "full",
+      "url": "https://www.deepfocusreview.com/definitives/dog-day-afternoon",
+      "covers": "The making of the film, its naturalism and its queer characters.",
+      "sources": ["eggert"]
+    },
+    {
+      "title": "Dog Day Afternoon",
+      "author": "Stanley Kauffmann",
+      "outlet": "The New Republic",
+      "year": 1975,
+      "kind": "review",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://newrepublic.com/article/86505/tnr-film-classic-dog-day-afternoon-1975-sidney-lumet",
+      "covers": "A review from the film’s release that admires the parts more than the whole.",
+      "sources": ["kauffmann"]
+    },
+    {
+      "title": "Favorite Films: Dog Day Afternoon",
+      "author": "Nick Davis",
+      "outlet": "Nick-Davis.com",
+      "year": 2015,
+      "kind": "essay",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://nick-davis.com/favfilmsdogday.html",
+      "covers": "A film scholar on first seeing the film, and on teaching it with Fredric Jameson’s essay.",
+      "sources": ["davis"]
+    },
+    {
+      "title": "Dede Allen: The woman who turned film violence into poetry",
+      "author": "Matt Zoller Seitz",
+      "outlet": "Salon",
+      "year": 2010,
+      "kind": "essay",
+      "minutes": 4,
+      "spoiler": "full",
+      "url": "https://www.salon.com/2010/04/20/dede_allen_obituary/",
+      "covers": "The editor’s work, with a close look at the opening of this film.",
+      "sources": ["seitz"]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Close-up",
+      "definition": "A framing that shows something large, most often a person’s head from the neck up, or a thing of about that size.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "American Cinematographer (June 2006), Roger Ebert’s Great Movie review, the Guardian’s anniversary interview with Al Pacino as reprinted by inkl, Christopher R. Brown’s and Anthony Macias’s articles, Alex Simon’s interview with Lumet",
+      "why": "Their sites refused automated requests, so they could not be read. Worth reading by hand."
+    },
+    {
+      "what": "Victor J. Kemper’s ASC talk, CineMontage on Dede Allen, Cinephilia & Beyond",
+      "why": "The pages returned no readable text, or could not be opened."
+    },
+    {
+      "what": "Chris Sarandon’s 2025 Guardian interview",
+      "why": "Found only as an unofficial blog copy of a People article about it."
+    },
+    {
+      "what": "Average shot length and minutes of music",
+      "why": "No source that could be opened states them."
+    },
+    {
+      "what": "Time Out’s and MidCenturyCinema’s pieces",
+      "why": "Neither gives its author’s full name."
+    },
+    {
+      "what": "Jonathan Rosenbaum’s capsule in the Chicago Reader, read in full",
+      "why": "What it says about the structure is already covered."
+    }
+  ]
+}
