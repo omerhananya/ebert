@@ -50,9 +50,9 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 .tabs { --accent: var(--bar-colour); z-index: 5; padding-bottom: var(--base); }
 .tabs a { min-height: var(--bar); }
-/* Always icons. The one he is on is bolder, lighter and a little filled in. */
-.tabs path { transition: stroke-width .2s, fill .2s; }
-.tabs a[aria-current] path { stroke-width: 2.7; fill: color-mix(in srgb, currentColor 26%, transparent); }
+/* Always icons. The one he is on is lighter than the others, and nothing else. */
+.tabs > a { transition: color .2s; }
+.tabs > a:not([aria-current]) { color: color-mix(in srgb, var(--ink-soft) 66%, var(--ground)); }
 .tabs:not(:has(.rail)) { padding-left: 16px; padding-right: 16px; }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
 .rail { position: relative; width: 100%; max-width: 560px; height: var(--bar); }
@@ -477,8 +477,15 @@ canvas { display: block; width: 100%; height: 100%; }
 @keyframes unfold { from { opacity: 0; transform: translateY(-8px) scale(.94); } }
 
 /* Settings and the guide to the pictures */
-.settings > section { padding-bottom: 18px; border-top: 1px solid var(--line); }
-.sample { height: 52px; width: calc(100% + 2 * var(--space-4)); margin: 0 calc(-1 * var(--space-4)) 12px; }
+.setting { display: grid; justify-items: start; padding: 14px var(--space-4) 0; }
+.setting .prose { margin-bottom: 12px; }
+.setting .wide { min-height: 60px; font-size: 2.375rem; letter-spacing: -.025em; }
+.setting .wide + .caption { margin-bottom: 8px; }
+.setting .prose a { text-decoration: underline 2px var(--accent); text-underline-offset: 5px; }
+.manual footer { gap: 10px; padding-top: 34px; }
+.ways-on { display: grid; padding: 4px var(--space-4) 0; }
+.ways-on a { display: grid; gap: 5px; padding: 15px 0 17px; border-bottom: 1px solid var(--line); color: inherit; }
+.manual .guide { display: grid; gap: 22px; padding: 26px var(--space-4) 0; }
 .guide section { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: center; padding-top: 20px; border-top: 1px solid var(--line); }
 .guide section > div:last-child { display: grid; gap: 7px; }
 .small { width: 104px; height: 165px; }
@@ -487,8 +494,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .swatches span { flex: 1; height: 58px; }
 .pick { position: relative; overflow: hidden; }
 .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
-.pick:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
-.settings a:not(.line) { color: var(--accent); }
+html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tmdb { display: block; height: 14px; }
 
 /* Watching, in the dark */

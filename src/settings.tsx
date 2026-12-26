@@ -1,21 +1,22 @@
 import type { ComponentChildren } from 'preact';
-import { useState } from 'preact/hooks';
-import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
+import { fitted, onSheet } from './guide.tsx';
 import { makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
-import { Confirm, day, Outside, ribbonsOf, Switch, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Confirm, day, Outside, ribbonsOf, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { send } from './send.ts';
 import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
-function FilePick({ label, accept, onFile }: { label: string; accept: string; onFile: (file: File) => void }) {
+function FilePick({ label, full, accept, onFile }: { label: string; full?: boolean; accept: string; onFile: (file: File) => void }) {
   return (
-    <label class="btn label pick">
+    <label class={full ? 'btn primary label wide pick' : 'btn label wide pick'}>
       {label}
       <input type="file" accept={accept} onChange={(e) => {
         const file = e.currentTarget.files?.[0];
@@ -26,35 +27,50 @@ function FilePick({ label, accept, onFile }: { label: string; accept: string; on
   );
 }
 
-/** One setting. Opening one closes the others. */
-function Item({ title, children }: { title: string; children: ComponentChildren }) {
+const Said = ({ text }: { text: string }) => <p class="caption soft" role="status">{text}</p>;
+
+/** The page of settings, or one of the pages under it. They have the colours of tonight's film. */
+export function SettingsPage({ page }: { page: string }) {
+  useOpenTop();
+  const { library } = useStore(), pictured = usePictured(), look = useLook(tonight(library) ?? pictured), name = NAMES[page] ?? 'Settings', inside = page in NAMES;
+  const word = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
-    <details class="fold" name="settings">
-      <summary class="heading">{title}</summary>
-      <div class="stack loose">{children}</div>
-    </details>
+    <>
+      <div class="manual" style={tint(look)}>
+        <header class="pinned">
+          <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, look.colours); }} />
+          <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>
+        </header>
+        {page === 'pictures' ? <Pictures /> : page === 'letterboxd' ? <Letterboxd /> : page === 'backup' ? <Keep /> : <Settings />}
+      </div>
+      {inside && <div class="manual-top" style={tint(look)}><Top back="Settings" /></div>}
+    </>
   );
 }
-const Said = ({ text }: { text: string }) => <p class="body soft" role="status">{text}</p>;
+const NAMES: Record<string, string> = { pictures: 'Pictures', letterboxd: 'Letterboxd', backup: 'Backup' };
 
-export function Settings() {
-  const { motion } = useStore();
-  const film = usePictured();
+function Settings() {
+  const { motion, library } = useStore(), on = motion ?? moving();
+  const says: Record<string, string> = {
+    pictures: 'What each of them means',
+    letterboxd: library.lastImport ? `Brought in on ${day(library.lastImport)}` : 'Bring in your films',
+    backup: library.lastBackup ? `Last done ${day(library.lastBackup)}` : 'Not done yet',
+  };
   return (
-    <div class="plain films" style={tint(useLook(film))}>
-      <h1 class="display">Settings</h1>
-      <div class="settings">
-        <section>
-          <Switch label="Animations" on={motion ?? moving()} onFlip={() => setMotion(!moving())} />
-          {film && <Sample film={film} />}
-          <p class="caption soft">Off keeps every picture, holding still. It starts off if your phone is set to reduce motion.</p>
-        </section>
-        <a class="line heading" href="#/pictures">How to read the pictures</a>
-        <Letterboxd />
-        <Details />
-        <Keep />
+    <>
+      <div class="setting">
+        <button class={on ? 'btn primary label wide' : 'btn label wide'} role="switch" aria-checked={on} onClick={() => setMotion(!moving())}>Animations</button>
+        <p class="caption soft">{on ? 'Every picture moves, softly.' : `Every picture holds still${motion === null ? ', because your phone is set to reduce motion' : ''}.`}</p>
       </div>
-    </div>
+      <nav class="ways-on" aria-label="More settings">
+        {Object.entries(NAMES).map(([id, name]) => <a key={id} href={`#/settings/${id}`}><span class="big"><span data-part={id}>{name}</span></span><span class="caption soft">{says[id]}</span></a>)}
+      </nav>
+      <footer class="setting">
+        <Outside href="https://www.themoviedb.org/"><img class="tmdb" src={tmdbLogo} alt="TMDB" /></Outside>
+        <p class="caption soft">Posters and film details come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </footer>
+    </>
   );
 }
 
@@ -65,11 +81,6 @@ function usePictured(): Film | undefined {
   return film && packs.has(film.id) ? film : library.films.find((f) => packs.has(f.id));
 }
 
-function Sample({ film }: { film: Film }) {
-  const scene = useScene(film, state.packs.get(film.id)!);
-  return <Picture class="sample" draw={(g, w, _, t) => { g.scale(w / SHEET.width, w / SHEET.width); g.translate(0, -165); drawPillar('sound', g, scene, t); }} />;
-}
-
 const MEANING: { pillar: Pillar; says: string; from: string }[] = [
   { pillar: 'story', says: 'One fold for every 20 minutes of film.', from: 'Running time, from the pack' },
   { pillar: 'acting', says: 'The genre shapes the line. Drama flows, crime and thrillers turn sharp, comedy bounces.', from: 'Genres, from TMDB' },
@@ -78,9 +89,9 @@ const MEANING: { pillar: Pillar; says: string; from: string }[] = [
   { pillar: 'sound', says: 'The words people use for the music choose the movement. Buzzing trembles, clashing drifts out of step, building swells, quiet barely stirs. At least two people must agree, or the genre decides. If we know how much music there is, only that share moves.', from: 'The people quoted in the pack, or genres from TMDB' },
 ];
 
-export function Pictures() {
+function Pictures() {
   const film = usePictured();
-  return film ? <Guide film={film} pack={state.packs.get(film.id)!} /> : <p class="body soft">This page needs a pack. Open Ebert once while you are online.</p>;
+  return film ? <Guide film={film} pack={state.packs.get(film.id)!} /> : <p class="idea">This page needs a pack. Open Ebert once while you are online.</p>;
 }
 
 function Guide({ film, pack }: { film: Film; pack: Pack }) {
@@ -89,10 +100,10 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
   // Two pillars of the film's own weave, with an open bead among them if it has one.
   const from = Math.min(3, Math.max(1, PILLARS.findIndex((_, i) => ribbons.some((r) => r.beads[i] === 'waiting'))));
   return (
-    <div class="plain guide" style={tint(useLook(film))}>
-      <Top back="Settings" />
-      <h1 class="display">How to read the pictures</h1>
-      <p class="body soft">They are drawn from facts about each film, never from our opinion of it. They all move gently, within the same limits, and you can turn that off in Settings. These are for {film.title}.</p>
+    <>
+    <p class="idea">They are drawn from facts, never from an opinion.</p>
+    <p class="setting prose">These are for {film.title}. All of them move gently, within the same limits.</p>
+    <div class="guide" style={tint(useLook(film))}>
       <section>
         <Picture class="small ends" draw={(g, w, h, t) => {
           const scale = 0.72;
@@ -136,20 +147,12 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
         <div><h2 class="title">Colours</h2><p class="body">The strongest colours in the poster.</p><p class="caption hot">The poster, from TMDB</p></div>
       </section>
     </div>
+    </>
   );
 }
 
 function Letterboxd() {
-  const { library, member } = useStore();
-  return (
-    <Item title="Letterboxd">
-      <Import last={library.lastImport} />
-      {member && <div class="stack"><p class="body soft">Your pack requests show your Letterboxd name, {member}.</p><div class="row"><Confirm ask="Stop showing it" sure="Remove my name" onYes={() => forgetMember()} /></div></div>}
-    </Item>
-  );
-}
-
-function Import({ last }: { last: string | null }) {
+  const { library: { lastImport: last }, member } = useStore();
   const [said, setSaid] = useState('');
   const run = async (file: File) => {
     setSaid('Reading the export');
@@ -159,21 +162,15 @@ function Import({ last }: { last: string | null }) {
     } catch (error) { setSaid(words(error)); }
   };
   return (
-    <div class="stack">
-      <p class="body soft">Brings in your watchlist and what you have watched.{last && ` Last done ${day(last)}.`} Download the zip from <Outside href="https://letterboxd.com/settings/data/">Letterboxd</Outside>, then choose it here.</p>
-      <div class="row"><FilePick label="Choose export" accept=".zip,application/zip" onFile={run} /></div>
-      <Said text={said} />
-    </div>
-  );
-}
-
-function Details() {
-  return (
-    <Item title="Posters and film details">
-      <p class="body soft">These come from TMDB. Your phone keeps a copy of each one it has shown, so they work offline.</p>
-      <Outside href="https://www.themoviedb.org/"><img class="tmdb" src={tmdbLogo} alt="TMDB" /></Outside>
-      <p class="caption soft">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-    </Item>
+    <>
+      <p class="idea">What you have watched, and what you want to.</p>
+      <div class="setting">
+        <p class="prose">Letterboxd gives you both in one zip file. Download it <Outside href="https://letterboxd.com/settings/data/">from its settings</Outside>, then choose it here. It is read on this phone and sent nowhere.</p>
+        <FilePick full label="Choose export" accept=".zip,application/zip" onFile={run} />
+        <Said text={said || (last ? `Last done ${day(last)}` : '')} />
+      </div>
+      {member && <div class="setting"><p class="prose">Your pack requests show your Letterboxd name, {member}.</p><div class="row"><Confirm ask="Stop showing it" sure="Remove my name" onYes={() => forgetMember()} /></div></div>}
+    </>
   );
 }
 
@@ -199,19 +196,24 @@ function Keep() {
     setSaid(done ? 'Restored.' : '');
   };
   return (
-    <Item title="Back up and restore">
+    <>
+      <p class="idea">Everything you keep here, in one file.</p>
       {backup ? (
-        <>
-          <p class="body">This replaces the notes, history and watchlist on this phone with the backup from {day(backup.savedAt)}.</p>
-          <div class="row"><button class="btn label" onClick={restore}>Replace</button><button class="btn quiet label" onClick={() => setBackup(null)}>Cancel</button></div>
-        </>
+        <div class="setting">
+          <p class="prose">This replaces the notes, history, and watchlist on this phone with the backup from {day(backup.savedAt)}.</p>
+          <button class="btn primary label wide" onClick={restore}>Replace</button>
+          <button class="btn quiet label" onClick={() => setBackup(null)}>Cancel</button>
+        </div>
       ) : (
-        <>
-          <p class="body soft">Saves your notes, history and watchlist as one file.{last && ` Last done ${day(last)}.`}</p>
-          <div class="row"><button class="btn label" onClick={save}>Back up</button><FilePick label="Restore" accept=".json,application/json" onFile={choose} /></div>
-        </>
+        <div class="setting">
+          <p class="prose">Your notes, history, and watchlist are only on this phone. A backup keeps them if you lose the phone or remove the app.</p>
+          <button class="btn primary label wide" onClick={save}>Back up</button>
+          <p class="caption soft">{last ? `Last done ${day(last)}` : 'Not done yet'}</p>
+          <FilePick label="Restore" accept=".json,application/json" onFile={choose} />
+          <p class="caption soft">Replaces what is on this phone. You are asked first.</p>
+          <Said text={said} />
+        </div>
       )}
-      <Said text={said} />
-    </Item>
+    </>
   );
 }
