@@ -284,9 +284,6 @@
             },
             "minItems": 1
           },
-          "leads": {
-            "const": true
-          },
           "after": {
             "type": "object",
             "additionalProperties": false,

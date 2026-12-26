@@ -179,22 +179,51 @@ export function wantMeta(film: Film) {
 /** Which poster its colours come from, and whether it has lettering. Another picture than the film's own gives its own colours. */
 const readAs = (meta: Meta) => ({ own: meta.twin ? meta.own : undefined, clean: !!meta.own });
 
+/** What TMDB has on films that were shown by their posters somewhere, since the app was opened. */
+const fetched = new Map<number, Meta>();
+/** A poster chosen while the film was already shown with another one. It is saved at once, but takes its place only while nobody is looking. */
+const later: { meta: Record<string, Meta>; looks: Record<string, Look> } = { meta: {}, looks: {} };
+const keepFilms = () => keep({ meta: { ...state.meta, ...later.meta }, looks: { ...state.looks, ...later.looks } });
+export function changeOver() {
+  if (!Object.keys(later.meta).length) return;
+  state.meta = { ...state.meta, ...later.meta }; state.looks = { ...state.looks, ...later.looks };
+  later.meta = {}; later.looks = {};
+  changed();
+}
+
+/** A film opened from a list keeps the poster it had there, and its colours if they are known, so its page never starts out empty. */
+export function shownAs(film: Film, poster: string | null | undefined) {
+  if (!poster || state.meta[film.id]) return;
+  const { others: _, ...known } = (film.tmdbId ? fetched.get(film.tmdbId) : undefined) ?? { tmdbId: film.tmdbId ?? 0, runtime: null, genres: [], crew: [] }, look = strangers.get(poster);
+  state.meta = { ...state.meta, [film.id]: { ...known, poster, shape: undefined } }; // without a shape it is asked for as if nothing were known
+  if (look) state.looks = { ...state.looks, [film.id]: look };
+  changed();
+}
+
 async function work() {
   working++;
   for (let film = queue.shift(); film; film = queue.shift()) {
     try {
-      const found = await fetchMeta(film, state.packs.has(film.id));
-      if (!found) { lost.add(film.id); changed(); continue; }
-      const { others = [], ...meta } = found;
+      const { id } = film, found = (film.tmdbId && fetched.get(film.tmdbId)) || await fetchMeta(film, state.packs.has(id));
+      if (!found) { lost.add(id); changed(); continue; }
+      const { others = [], ...meta } = found, own = meta.poster, shown = !!own && state.meta[id]?.poster === own;
+      const at = new Date().toISOString();
+      // Who made it need not wait for the poster to be settled.
+      if (shown) { state.meta = { ...state.meta, [id]: { ...meta, shape: undefined, at } }; changed(); }
       // The poster is settled before it is shown, so it never changes in front of him. If it cannot be read now, that is tried again another day.
-      if (meta.poster) await choosePoster(meta.poster, others).then(({ poster, twin, settled }) => { if (poster !== meta.poster) Object.assign(meta, { own: meta.poster, twin, poster }); if (!settled) meta.shape = undefined; }, () => { meta.shape = undefined; });
+      if (own) await choosePoster(own, others).then(({ poster, twin, settled }) => { if (poster !== own) Object.assign(meta, { own, twin, poster }); if (!settled) meta.shape = undefined; }, () => { meta.shape = undefined; });
       // Its colours are read before it is shown, so the two arrive together.
       const look = meta.poster ? await readLook(meta.poster, readAs(meta)).catch(() => null) : null;
-      state.meta = { ...state.meta, [film.id]: { ...meta, at: new Date().toISOString() } };
-      if (look) { state.looks = { ...state.looks, [film.id]: look }; readAt.set(film.id, performance.now()); void keep({ looks: state.looks }); }
-      changed();
-      await keep({ meta: state.meta });
-      const { id } = film;
+      if (shown && meta.poster !== own) {
+        later.meta[id] = { ...meta, at };
+        if (look) later.looks[id] = look;
+        if (document.hidden) changeOver();
+      } else {
+        state.meta = { ...state.meta, [id]: { ...meta, at } };
+        if (look) { if (!isRead(film)) readAt.set(id, performance.now()); state.looks = { ...state.looks, [id]: look }; }
+        changed();
+      }
+      await keepFilms();
       if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId) && !state.library.films.some((f) => f.tmdbId === meta.tmdbId))
         await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
     } catch { tried.delete(film.id); if (!state.meta[film.id]) { lost.add(film.id); changed(); } }
@@ -248,7 +277,7 @@ export async function wantLook(film: Film): Promise<void> {
     state.looks = { ...state.looks, [film.id]: look };
     readAt.set(film.id, performance.now());
     changed();
-    await keep({ looks: state.looks });
+    await keepFilms();
   } catch {
     // The app's own colours stand in until the poster can be read. What an older reading left may be wrong.
     if (state.looks[film.id] && state.looks[film.id].read !== READ) { const { [film.id]: _, ...looks } = state.looks; state.looks = looks; changed(); }
@@ -305,6 +334,7 @@ export async function wantNamed(films: { title: string; year: number; tmdbId?: n
   if (!unknown.length) return;
   await Promise.all(unknown.map(async (film) => {
     const found = await fetchMeta({ title: film.title, year: film.year, tmdbId: film.tmdbId ?? null }, true).catch(() => null);
+    if (found) fetched.set(found.tmdbId, found);
     if (found) state.named = { ...state.named, [namedAs(film)]: { tmdbId: found.tmdbId, poster: found.poster, at: new Date().toISOString() } };
   }));
   changed();

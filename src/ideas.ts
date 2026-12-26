@@ -5,7 +5,7 @@ import { across, between, COOL, disc, ease, INK, line, PALE, shape, steps, turn,
 const { sin, cos, min, max, abs, PI } = Math, TAU = PI * 2;
 const dim = (colour: string, much: number) => mix(colour, GROUND, much);
 
-/** How high each drawing is on a sheet 390 wide, and where the words under its parts begin: from the left and from the top. */
+/** How high each drawing is on a sheet 390 wide, and where the words under its parts begin: from the left and from the top. Words stand close under what they name, and far from what comes next. */
 interface Idea { high: number; says?: [x: number, y: number][]; draw(g: Pen, t: number): void }
 /** With animations off each is seen as it is at 14 seconds, so there it has to show what it is for. */
 export const IDEAS: Record<string, Idea> = {
@@ -29,7 +29,7 @@ export const IDEAS: Record<string, Idea> = {
   },
   // Three trees, near and far. Above, the lens chooses one after the other. Below, all of them are sharp.
   focus: {
-    high: 388, says: [[20, 172], [20, 362]],
+    high: 424, says: [[20, 172], [20, 398]],
     draw(g, t) {
       const which = turn(t / 4.5, 3), near = (i: number) => { const off = abs(turn(which - i + 1.5, 3) - 1.5); return 1 - ease((off - 0.41) / 0.18); };
       const tree = (x: number, foot: number, size: number, sharp: number, tone: string) => {
@@ -41,7 +41,7 @@ export const IDEAS: Record<string, Idea> = {
         for (let k = 0; k < copies; k++) { const a = (k / 8) * TAU, r = k < 8 && copies > 1 ? spread : 0; for (const [points, width] of lines) line(g, points.map(([px, py]) => [px + cos(a) * r, py + sin(a) * r]), tone, width + soft * 5); }
         g.globalAlpha = 1;
       };
-      [0, 190].forEach((y, row) => {
+      [0, 226].forEach((y, row) => {
         for (let i = 0; i < 5; i++) line(g, across((x) => [x, y + 100 + i * i * 3.4 + i * 3 + sin(x * 0.012 + i) * 3]), dim(COOL, 0.6 - i * 0.05), 1.8);
         ([[318, 106, 0.62, COOL], [208, 124, 1.02, PALE], [82, 152, 1.62, WARM]] as const).forEach(([x, foot, size, tone], i) => tree(x, y + foot, size, row ? 1 : near(i), tone));
       });
@@ -391,15 +391,15 @@ export const IDEAS: Record<string, Idea> = {
   },
   // Above, rings on the water, and nothing that made them. Below, a stone, and water that is still flat.
   'cause-and-effect': {
-    high: 268, says: [[20, 98], [20, 246]],
+    high: 296, says: [[20, 96], [20, 272]],
     draw(g, t) {
       const rings = (y: number, age: (i: number) => number) => { for (let i = 0; i < 4; i++) { const a = age(i); if (a > 0 && a < 1) line(g, steps(61, (q) => [195 + cos(q * TAU) * a * 172, y + sin(q * TAU) * a * 27]), dim(COOL, 1 - a * 0.85), 4 - a * 2); } };
       rings(62, (i) => turn(t * 0.22 + i / 4, 1));
-      for (const y of [62, 200]) for (let i = 0; i < 4; i++) line(g, across((x) => [x, y - 22 + i * 15 + sin(x * 0.03 + i * 2 + t * 0.5) * 1.6]), dim(COOL, 0.22), 1.6);
-      const y = 165 + 7 * sin(t * 1.3);
+      for (const y of [62, 230]) for (let i = 0; i < 4; i++) line(g, across((x) => [x, y - 22 + i * 15 + sin(x * 0.03 + i * 2 + t * 0.5) * 1.6]), dim(COOL, 0.22), 1.6);
+      const y = 195 + 7 * sin(t * 1.3);
       shape(g, steps(25, (q) => { const a = q * TAU, r = 19 + 3 * sin(a * 3 + 1); return [195 + cos(a) * r * 1.2, y + sin(a) * r * 0.86]; }), WARM);
       for (const x of [-17, 0, 17]) line(g, [[195 + x, y - 27], [195 + x, y - 40 - abs(x) * -0.4]], dim(WARM, 0.55), 2.6);
-      line(g, steps(41, (q) => [195 + cos(q * TAU) * 24, 207 + sin(q * TAU) * 5]), dim(COOL, 0.85), 3);
+      line(g, steps(41, (q) => [195 + cos(q * TAU) * 24, 237 + sin(q * TAU) * 5]), dim(COOL, 0.85), 3);
     },
   },
   // Four beads in the order in which they happened, and the same four in the order of the film.
@@ -552,13 +552,13 @@ export const IDEAS: Record<string, Idea> = {
   },
   // As much time, twice: cut into pieces, and whole.
   'long-takes': {
-    high: 206, says: [[20, 78], [20, 184]],
+    high: 228, says: [[20, 74], [20, 206]],
     draw(g, t) {
       const at = 20 + turn(t, 11) / 10.4 * 350; let x = 20;
       for (let i = 0; i < 13; i++) { const w = [20, 34, 15, 26, 40, 12, 18, 31, 22, 14, 37, 19, 26][i], tone = [WARM, PALE, COOL][i % 3]; for (const [on, y] of [[false, 0], [true, 0]] as const) { const e = on ? min(w, at - x) : w; if (e > 0) shape(g, [[x, 14 + y], [x + e, 14 + y], [x + e, 60 + y], [x, 60 + y]], dim(tone, on ? 0.95 : 0.3)); } x += w + 3; }
-      const wave = (q: number) => sin(q * 0.026 + t * 0.5) * 8, band = (to: number, tone: string) => { if (to > 21) shape(g, [...steps(60, (q) => { const u = 20 + q * (to - 20); return [u, 120 + wave(u)]; }), ...steps(60, (q) => { const u = to - q * (to - 20); return [u, 158 + wave(u)]; })], tone); };
+      const wave = (q: number) => sin(q * 0.026 + t * 0.5) * 8, band = (to: number, tone: string) => { if (to > 21) shape(g, [...steps(60, (q) => { const u = 20 + q * (to - 20); return [u, 144 + wave(u)]; }), ...steps(60, (q) => { const u = to - q * (to - 20); return [u, 182 + wave(u)]; })], tone); };
       band(370, dim(WARM, 0.3)); band(min(370, at), WARM);
-      if (at < 371) for (const [a, b] of [[4, 70], [106 + wave(at), 172 + wave(at)]]) { line(g, [[at, a], [at, b]], GROUND, 11); line(g, [[at, a], [at, b]], INK, 4.5); }
+      if (at < 371) for (const [a, b] of [[4, 70], [134 + wave(at), 192 + wave(at)]]) { line(g, [[at, a], [at, b]], GROUND, 11); line(g, [[at, a], [at, b]], INK, 4.5); }
     },
   },
   // The two and the line, seen from above, with the camera going round. Below is what it sees.
@@ -579,17 +579,17 @@ export const IDEAS: Record<string, Idea> = {
   },
   // The cabin, and the riders. Below, the film, which takes a piece of one and then a piece of the other.
   crosscutting: {
-    high: 300, says: [[20, 82], [20, 176], [20, 278]],
+    high: 332, says: [[20, 70], [20, 188], [20, 306]],
     draw(g, t) {
       const at = turn(t + 6, 13) / 12.4, X = 20 + at * 350, cuts = [0, 0.2, 0.36, 0.52, 0.65, 0.76, 0.85, 0.92, 0.97, 1.01], which = max(0, cuts.findIndex((c, i) => at >= c && at < (cuts[i + 1] ?? 2)));
       const row = (y: number, tone: string, lit: boolean) => { shape(g, [[20, y], [370, y], [370, y + 52], [20, y + 52]], dim(tone, lit ? 0.3 : 0.12)); };
-      row(10, WARM, which % 2 === 0); row(104, COOL, which % 2 === 1);
+      row(10, WARM, which % 2 === 0); row(128, COOL, which % 2 === 1);
       const on = (k: number) => (which % 2 === k ? 1 : 0.45), house = 330; shape(g, [[house - 20, 62], [house - 20, 38], [house, 20], [house + 20, 38], [house + 20, 62]], dim(WARM, on(0))); shape(g, [[house - 6, 62], [house - 6, 46], [house + 6, 46], [house + 6, 62]], GROUND);
       for (let i = 0; i < 11; i++) { const r = between(270, 34, min(1, at) * 0.96), u = house - 26 - r - i * 15 + sin(t * 3 + i) * 3, v = 24 + ((i * 17) % 25); if (u > 34) line(g, [[u - 9, v - 6], [u, v], [u - 9, v + 6]], dim(COOL, on(0)), 4); }
-      for (let i = 0; i < 5; i++) { const u = min(1, at) * 270 + 26 - i * 19, v = 146 - abs(sin(t * 7 + i * 1.3)) * 11; if (u > 40) { disc(g, u, v, 7, dim(PALE, on(1))); line(g, [[u - 8, v + 3], [u - 18, v + 5]], dim(PALE, on(1) * 0.6), 2.6); } }
-      line(g, [[house, 154], [house, 112]], dim(PALE, on(1) * 0.7), 3); shape(g, [[house, 112], [house + 22, 119], [house, 127]], dim(WARM, on(1)));
-      cuts.slice(0, -1).forEach((c, i) => { const a = 20 + c * 350, b = min(370, 20 + cuts[i + 1] * 350) - 3, tone = i % 2 ? COOL : WARM; shape(g, [[a, 206], [b, 206], [b, 254], [a, 254]], dim(tone, 0.3)); const e = min(b, X); if (e > a) shape(g, [[a, 206], [e, 206], [e, 254], [a, 254]], tone); });
-      if (at < 1.005) { line(g, [[X, 196], [X, 264]], GROUND, 11); line(g, [[X, 196], [X, 264]], INK, 4.5); }
+      for (let i = 0; i < 5; i++) { const u = min(1, at) * 270 + 26 - i * 19, v = 170 - abs(sin(t * 7 + i * 1.3)) * 11; if (u > 40) { disc(g, u, v, 7, dim(PALE, on(1))); line(g, [[u - 8, v + 3], [u - 18, v + 5]], dim(PALE, on(1) * 0.6), 2.6); } }
+      line(g, [[house, 178], [house, 136]], dim(PALE, on(1) * 0.7), 3); shape(g, [[house, 136], [house + 22, 143], [house, 151]], dim(WARM, on(1)));
+      cuts.slice(0, -1).forEach((c, i) => { const a = 20 + c * 350, b = min(370, 20 + cuts[i + 1] * 350) - 3, tone = i % 2 ? COOL : WARM; shape(g, [[a, 246], [b, 246], [b, 294], [a, 294]], dim(tone, 0.3)); const e = min(b, X); if (e > a) shape(g, [[a, 246], [e, 246], [e, 294], [a, 294]], tone); });
+      if (at < 1.005) { line(g, [[X, 236], [X, 304]], GROUND, 11); line(g, [[X, 236], [X, 304]], INK, 4.5); }
     },
   },
   // A ball that bounces along. Below, some of its way is gone.

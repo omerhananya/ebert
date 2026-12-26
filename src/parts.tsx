@@ -72,6 +72,7 @@ export function useScene(film: Film, pack?: Pack): Scene {
 
 /** Posters whose small copy has been on screen. On a film's page they are shown at once, and nothing is waited for. */
 const small = new Set<string>();
+export const wasShown = (poster: string) => { small.add(poster); };
 
 /** The fade over a large poster, drawn into a copy of the poster's lower part. It lies on the poster and goes wherever that goes. */
 function Sink({ path, fade, loads }: { path: string; fade: string | null; loads: number }) {
