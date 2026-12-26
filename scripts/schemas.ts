@@ -61,9 +61,9 @@ const questions = {
   $schema: 'http://json-schema.org/draft-07/schema#',
   title: 'Question bank',
   ...list(object({
-    id, text, pillar, phase: { enum: ['before', 'after', 'rewatch'] },
+    id, text, phase: { enum: ['before', 'after', 'rewatch'] },
     source: { ...object({ author: text, title: text, year }, { page: text, url: https }), anyOf: [{ required: ['page'] }, { required: ['url'] }] },
-  })),
+  }, { pillar })), // without a pillar it is about the whole film
 };
 const told = object({ name: text, text: list(text, 1) }), shown = { title: text, year, tmdbId: { type: 'integer', minimum: 1 } };
 const guide = {

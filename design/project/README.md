@@ -221,6 +221,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - Their picture is made of written lines: one slab for each word, as long as the word is. Bare ruled lines mean nothing has been written yet. The lines never spell anything out.
 - **Before anything is written,** the Notebook is ruled lines that wait, its name, and one sentence (decided on 26 December 2026, board 189). It has the colours of the film seen last, or grey.
 - Each film has its page of Notes. The Notebook gathers them all, two ways round: one film with its poster and a part of each pillar's picture over the notes on it, or one pillar with its films. The colours are always those of the film the words are about.
+- **A question stands over the paper** where "Your note" was (decided on 26 December 2026, board 195). It comes from *Film Art*, 12th edition, in plain words with the page it is on. The bead under the paper decides what it is about, `Another` brings the next, and `Skip` leaves the paper without one. It never changes over words already written. The answer is kept under its question, in small type. Before the film nothing is asked.
 - A line kept from one film comes back on another that shares someone or a theme with it, and says which. Several lie side by side under one written line. They come after their own words, never before.
 - A line kept from something they read is someone else's. It stands in quotation marks with its writer, and is never shown as their own.
 - They stay on the phone, unless they save the Notebook as text themselves. A review goes to Letterboxd only when they copy it and paste it there themselves.
@@ -271,7 +272,7 @@ The app and this design system change together, in the same pull request.
 
 ## Decided, not built yet
 
-- **Questions** come only from *Film Art*, 12th edition, told in plain words with the page they are on (decided on 26 December 2026). Where they appear is still open: boards 194 to 196.
+Nothing at the moment.
 
 When something is decided from a board in Claude Design, it is written down here the same day, and moves to its own place above once it is built.
 

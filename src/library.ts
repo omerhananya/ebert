@@ -42,6 +42,8 @@ export interface Note {
   moment?: 'during' | 'after';
   /** What it is about. Without one, it is about the whole film. */
   pillar?: Pillar;
+  /** The question it answers, as it was asked. */
+  question?: string;
   /** A draft for Letterboxd. */
   review?: boolean;
   /** Where the words come from, when they are someone else's: a line he kept from something he read. */
@@ -340,13 +342,13 @@ export interface Backup {
 }
 
 /** Something he wrote: a note, a review drafted here, or a review that came from Letterboxd, which has no `id` and is not changed here. */
-export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillar?: Pillar }
+export interface Words { id?: string; filmId: string; text: string; date: string | null; kind: 'Note' | 'During' | 'After' | 'Review' | 'On Letterboxd' | 'A line you kept'; from?: Source; pillar?: Pillar; question?: string }
 
 /** Everything he wrote, or only about one film, newest first. What has no date comes last. */
 export function wordsOf(library: Library, filmId?: string): Words[] {
   const ours = (item: { filmId: string }) => !filmId || item.filmId === filmId;
   return [
-    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, pillar: PILLARS.find((p) => p === n.pillar), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
+    ...library.notes.filter(ours).map((n): Words => ({ id: n.id, filmId: n.filmId, text: n.text, date: n.createdAt, from: n.from, question: n.question, pillar: PILLARS.find((p) => p === n.pillar), kind: n.from ? 'A line you kept' : n.review ? 'Review' : n.moment === 'during' ? 'During' : n.moment === 'after' ? 'After' : 'Note' })),
     ...library.viewings.filter((v) => v.review?.trim() && ours(v)).map((v): Words => ({ filmId: v.filmId, text: v.review!, date: v.date, kind: 'On Letterboxd' })),
   ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
@@ -356,7 +358,7 @@ export function markdownOf(library: Library, day: (date: string) => string): str
   const all = wordsOf(library);
   const chapters = [...new Set(all.map((w) => w.filmId))].map((id) => {
     const { title, year } = library.films.find((f) => f.id === id)!;
-    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.pillar ? `, ${pillarName(w.pillar)}` : ''}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
+    return [`## ${title}${year ? ` (${year})` : ''}`, ...all.filter((w) => w.filmId === id).map((w) => `### ${w.kind}${w.pillar ? `, ${pillarName(w.pillar)}` : ''}${w.date ? `, ${day(w.date)}` : ''}\n\n${w.question ? `*${w.question}*\n\n` : ''}${w.from ? `${w.text.trim().replace(/^/gm, '> ')}\n\n${w.from.author}, [${w.from.title}](${w.from.url}), ${w.from.outlet}` : w.text.trim()}`)].join('\n\n');
   });
   return ['# Notebook', ...chapters].join('\n\n') + '\n';
 }
