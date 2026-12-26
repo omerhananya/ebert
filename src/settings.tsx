@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
+import { memberName } from './feed.ts';
 import { fitted, onSheet } from './guide.tsx';
 import { makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -11,7 +12,7 @@ import { moving, Picture } from './picture.tsx';
 import { COOL, PALE, WARM } from './scene.ts';
 import { send } from './send.ts';
 import { TOUR } from './tour.tsx';
-import { edit, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
+import { edit, follow, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
@@ -52,10 +53,10 @@ export function SettingsPage({ page }: { page: string }) {
 const NAMES: Record<string, string> = { pictures: 'Pictures', letterboxd: 'Letterboxd', backup: 'Backup' };
 
 function Settings() {
-  const { motion, library } = useStore(), on = motion ?? moving();
+  const { motion, library, member } = useStore(), on = motion ?? moving();
   const says: Record<string, string> = {
     pictures: 'What each of them means',
-    letterboxd: library.lastImport ? `Brought in on ${day(library.lastImport)}` : 'Bring in your films',
+    letterboxd: member ? `Following ${member}` : library.lastImport ? `Brought in on ${day(library.lastImport)}` : 'Bring in your films',
     backup: library.lastBackup ? `Last done ${day(library.lastBackup)}` : 'Not done yet',
   };
   return (
@@ -153,7 +154,14 @@ function Guide({ film, pack }: { film: Film; pack: Pack }) {
 
 function Letterboxd() {
   const { library: { lastImport: last }, member } = useStore();
-  const [said, setSaid] = useState('');
+  const [said, setSaid] = useState(''), [name, setName] = useState(''), [heard, setHeard] = useState('');
+  const start = async (e: Event) => {
+    e.preventDefault();
+    const member = memberName(name);
+    if (!member) return setHeard('Type your username, as it is on your Letterboxd profile.');
+    setHeard('Reading your diary');
+    try { await follow(member); setHeard(''); setName(''); } catch (error) { setHeard(error instanceof TypeError ? 'Your diary could not be reached. Try again when you are online.' : words(error)); }
+  };
   const run = async (file: File) => {
     setSaid('Reading the export');
     try {
@@ -163,12 +171,26 @@ function Letterboxd() {
   };
   return (
     <>
-      <p class="idea"><Outside href="https://letterboxd.com/settings/data/">Download your data</Outside> there, then choose the zip here.</p>
+      {member ? (
+        <>
+          <p class="idea">What {member} logs there comes in here.</p>
+          <div class="setting"><p class="prose">Pack requests show this name too.</p><div class="row"><Confirm ask="Stop following" sure={`Stop following ${member}`} onYes={() => forgetMember()} /></div></div>
+        </>
+      ) : (
+        <>
+          <p class="idea">Follow your diary, and the films you log there come in here.</p>
+          <form class="setting" onSubmit={start}>
+            <div class="typed"><input class="field" aria-label="Letterboxd username" placeholder="Your username" autocomplete="off" autocapitalize="none" spellcheck={false} enterkeyhint="go" value={name} onInput={(e) => setName(e.currentTarget.value)} />
+            <button class="btn label" disabled={!name.trim()}>Follow</button></div>
+            <Said text={heard} />
+          </form>
+        </>
+      )}
+      <p class="idea">For everything else, <Outside href="https://letterboxd.com/settings/data/">download your data</Outside> and choose the zip here.</p>
       <div class="setting">
         <FilePick full label="Choose export" accept=".zip,application/zip" onFile={run} />
         <Said text={said || (last ? `Last done ${day(last)}` : '')} />
       </div>
-      {member && <div class="setting"><p class="prose">Your pack requests show your name, {member}.</p><div class="row"><Confirm ask="Stop showing it" sure="Remove my name" onYes={() => forgetMember()} /></div></div>}
     </>
   );
 }

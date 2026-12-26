@@ -99,8 +99,8 @@ function Jot({ film, about }: { film: Film; about: () => Pillar | undefined }) {
     setOpen(false);
   };
   return (
-    <form class="jot" onSubmit={submit}>
-      <input ref={field} class="field reading" aria-label={pillar ? `Note on ${pillar}` : 'Note'} placeholder={pillar && `On ${pillar}`} enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => write(e.currentTarget.value)} />
+    <form class="jot typed" onSubmit={submit}>
+      <input ref={field} class="field" aria-label={pillar ? `Note on ${pillar}` : 'Note'} placeholder={pillar && `On ${pillar}`} enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => write(e.currentTarget.value)} />
       <button class="btn label">{text.trim() ? 'Save' : 'Cancel'}</button>
     </form>
   );

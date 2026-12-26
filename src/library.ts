@@ -1,4 +1,5 @@
 // Omer's film library: pure functions over plain data. Each rule is described in docs/RULES.md.
+import type { FeedEntry } from './feed.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
@@ -64,14 +65,12 @@ export interface Library {
   /** What he marked to read later or as read, by link. */
   marks: Record<string, Mark>;
   pinned: string | null;
-  /** The second film of a double feature, for when the pinned one is done. */
-  then: string | null;
   lastImport: string | null;
   lastBackup: string | null;
 }
 
 export const emptyLibrary = (): Library => ({
-  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, marks: {}, pinned: null, then: null, lastImport: null, lastBackup: null,
+  films: [], viewings: [], watchlist: [], notes: [], unsaved: {}, marks: {}, pinned: null, lastImport: null, lastBackup: null,
 });
 
 export interface FilmRef {
@@ -117,6 +116,23 @@ export function addFilm(films: Film[], ref: FilmRef): Film {
   };
   films.push(film);
   return film;
+}
+
+/**
+ * Brings in the latest of a Letterboxd diary. An entry that is known, from here or from the export, is brought up to date and never doubled.
+ * A film chosen for tonight is done once an entry for it is new and from `since` or later. The same library comes back when there is nothing new.
+ */
+export function mergeDiary(before: Library, entries: FeedEntry[], since: string): Library {
+  const library = copy(before);
+  for (const e of [...entries].reverse()) { // oldest first, as they happened
+    const { id: filmId } = addFilm(library.films, e);
+    const said = { filmId, date: e.watchedDate, rating: e.rating, liked: e.liked, rewatch: e.rewatch, review: e.review, feedId: e.id, entryLink: e.link };
+    const known = library.viewings.find((v) => v.feedId === e.id) ?? library.viewings.find((v) => !v.feedId && v.filmId === filmId && v.date === e.watchedDate);
+    if (known) { Object.assign(known, said); continue; }
+    library.viewings.push({ ...said, exportLink: null });
+    if ((e.watchedDate ?? '') >= since) moveOn(library, filmId);
+  }
+  return JSON.stringify(library) === JSON.stringify(before) ? before : library;
 }
 
 const copy = (library: Library): Library => structuredClone(library);
@@ -220,12 +236,11 @@ export function ratingOf(library: Library, film: Film): number | null {
 
 export type Packs = Map<string, Pack>;
 
-/** Chooses a film for tonight, or two in a row. Changes `library`. */
-export function choose(library: Library, first: string | null, then: string | null = null) { library.pinned = first; library.then = first && then; }
-/** Once a film has been watched, tonight moves on to the second one, if there is one. Changes `library`. */
+/** Chooses a film for tonight, or none. Changes `library`. */
+export function choose(library: Library, film: string | null) { library.pinned = film; }
+/** Once the film for tonight has been watched, tonight is open again. Changes `library`. */
 export function moveOn(library: Library, done: string) {
-  if (library.pinned === done) choose(library, library.then);
-  else if (library.then === done) library.then = null;
+  if (library.pinned === done) choose(library, null);
 }
 export const tonight = (library: Library): Film | undefined => library.films.find((f) => f.id === library.pinned);
 
@@ -288,7 +303,7 @@ export function picks(library: Library, left: Film[], details: Details): Film[] 
 
 /** The films on Tonight, the large one first: the film he chose, the suggestions, then the watchlist. A film just taken off tonight goes last. */
 export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}): Film[] {
-  const chosen = [library.pinned, library.then].flatMap((id) => library.films.find((f) => f.id === id) ?? []), all = watchlist(library, packs, asked).filter((f) => !chosen.includes(f));
+  const chosen = library.films.filter((f) => f.id === library.pinned), all = watchlist(library, packs, asked).filter((f) => !chosen.includes(f));
   const left = all.filter((f) => !passed.has(f.id));
   // Suggestions come from what the person put there, and only without any of that from the packs that fill it up.
   const own = left.filter((f) => f.id in asked || listedAs(library, f));
@@ -383,8 +398,7 @@ export function joinSame(before: Library): Library {
     const [id, ...rest] = key.split(' '), now = [to(id), ...rest].join(' ');
     library.unsaved[now] = [library.unsaved[now], text].filter(Boolean).join('\n\n');
   }
-  const [first, then] = [library.pinned, library.then].map((id) => id && to(id));
-  choose(library, first, then === first ? null : then);
+  choose(library, library.pinned && to(library.pinned));
   return library;
 }
 
@@ -478,7 +492,7 @@ export function readBackup(text: string): Backup {
     && each(all.viewings, { filmId: isText, date: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
     && each(all.watchlist, { filmId: isText, added: isText })
     && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(from[name])) && link(from.url)) })
-    && words(all.unsaved) && words(all.marks) && [all.pinned, all.then, all.lastImport, all.lastBackup].every(maybe(isText));
+    && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));
   if (!fine) throw damaged;
   const ids = new Set(all.films.map((f: Film) => f.id));
   if (ids.size !== all.films.length || [...all.viewings, ...all.watchlist, ...all.notes].some((item) => !ids.has(item.filmId))) throw damaged;

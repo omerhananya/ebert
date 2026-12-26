@@ -1,7 +1,7 @@
 import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
-import { addToWatchlist, choose, isWatched, listedAs, moveOn, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
+import { addToWatchlist, choose, isWatched, listedAs, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
@@ -11,7 +11,6 @@ import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
 import { Backdrop, day, directorOf, filmPath, Facts, letterboxd, Outside, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
-import { drawnOn, Pair } from './pair.tsx';
 import { LastTime, NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
 import { Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
@@ -29,14 +28,14 @@ const before = new Map<string, string>();
 const markWatched = (film: Film, on: boolean) => edit((l) => {
   const date = on ? before.get(film.id) ?? today() : null;
   if (!on && film.markedWatched) before.set(film.id, film.markedWatched);
-  l.films.find((f) => f.id === film.id)!.markedWatched = date; if (date && l.then) moveOn(l, film.id);
+  l.films.find((f) => f.id === film.id)!.markedWatched = date;
 });
 
 export function FilmPage({ film, page }: { film: Film; page: string }) {
   const { library, packs } = useStore();
   const pack = packs.get(film.id);
-  const look = useLook(film), who = readPersonPage(page), drew = pack && drawnOn(pack, page);
-  return <div class="tinted" style={tint(look)}>{who ? <PersonPage key={page} film={film} {...who} /> : drew ? <Pair key={page} film={film} pack={pack} drew={drew} /> : page === 'lineage' ? <Lineage film={film} pack={pack} /> : page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
+  const look = useLook(film), who = readPersonPage(page);
+  return <div class="tinted" style={tint(look)}>{who ? <PersonPage key={page} film={film} {...who} /> : page === 'lineage' ? <Lineage film={film} pack={pack} /> : page === 'notes' ? <NotesPage film={film} pack={pack} /> : pack ? <PackPage film={film} pack={pack} page={page} watched={isWatched(library, film)} /> : <Bare film={film} watched={isWatched(library, film)} />}</div>;
 }
 
 function PackPage({ page, ...rest }: Omit<PageProps, 'scene'> & { page: string }) {

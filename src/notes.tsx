@@ -253,7 +253,7 @@ function Find({ all, query, turn }: Open & { query: string }) {
   return (
     <div class="plain films">
       <div class="search">
-        <input ref={field} class="field body" type="search" placeholder="Find in your notes" aria-label="Find in your notes" autocomplete="off" value={query} onInput={(e) => turn({ query: e.currentTarget.value })} />
+        <input ref={field} class="field" type="search" placeholder="Find in your notes" aria-label="Find in your notes" autocomplete="off" value={query} onInput={(e) => turn({ query: e.currentTarget.value })} />
         <button aria-label="Leave the search" onClick={() => turn({ query: null })}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
       </div>
       {[...new Set(found.map((w) => w.filmId))].map((id) => <Chapter key={id} film={films.get(id)!} words={found.filter((w) => w.filmId === id)} />)}

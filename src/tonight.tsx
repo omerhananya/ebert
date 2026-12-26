@@ -8,7 +8,7 @@ import { go } from './way.ts';
 
 const START_STEP = 5 * 60 * 1000;
 /** The next five-minute mark, kept current while the screen is open. */
-export function useStart(): Date {
+function useStart(): Date {
   const next = () => Math.ceil(Date.now() / START_STEP) * START_STEP;
   const [at, set] = useState(next);
   useEffect(() => { const timer = setInterval(() => set(next()), 20_000); return () => clearInterval(timer); }, []);
@@ -201,14 +201,10 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
     return () => clearTimeout(timer);
   }, [beside]);
 
-  // Of two in a row, the first says what comes after it, and the second when it can begin.
-  const second = library.films.find((f) => f.id === library.then), first = library.films.find((f) => f.id === library.pinned);
   const clock = (after: number) => time(new Date(start.getTime() + after * 60_000));
   const words = (film: Film) => {
-    const chosen = library.pinned === film.id, ready = packs.has(film.id), minutes = runtimeOf(film), before = second === film && first ? runtimeOf(first) : 0;
-    const line = (second === film && first
-      ? before ? [`starts at ${clock(before)}`, minutes && `ends at ${clock(before + minutes)}`] : [`after ${first.title}`]
-      : [!(chosen && second) && directorOf(film), minutes && `ends at ${clock(minutes)}`, chosen && second && `then ${second.title}`]).filter(Boolean).join(', ');
+    const chosen = library.pinned === film.id, ready = packs.has(film.id), minutes = runtimeOf(film);
+    const line = [directorOf(film), minutes && `ends at ${clock(minutes)}`].filter(Boolean).join(', ');
     return (
       <>
         <h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1>

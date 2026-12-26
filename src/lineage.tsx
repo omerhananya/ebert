@@ -6,7 +6,6 @@ import { sourcesFor, type Pack } from './pack.ts';
 import { Unfolding } from './pages.tsx';
 import { By, filmPath, today, Top } from './parts.tsx';
 import { around, lineageOf, personPage, relatives, type Kin } from './people.ts';
-import { pairPage } from './pair.tsx';
 import { easing, Made, tone, useOnPhone, useRows, type Ref } from './person.tsx';
 import { moving } from './picture.tsx';
 import { namedAs, useStore, wantNamed, wantPerson } from './store.ts';
@@ -63,7 +62,7 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
             <ol class="made">
               {drewOn.map((d, i) => (
                 <Made key={i} {...rows[i]} note={said(rows[i].known) || undefined}>
-                  <div class="named">{sourcesFor(pack!, d).every((s) => s.role === 'filmmaker') && <span class="caption soft">Named by</span>} <By pack={pack!} item={d} /><a class="btn label" href={filmPath(film, pairPage(pack!, d))}>Watch both</a></div>
+                  <div class="named">{sourcesFor(pack!, d).every((s) => s.role === 'filmmaker') && <span class="caption soft">Named by</span>} <By pack={pack!} item={d} /></div>
                 </Made>
               ))}
             </ol>

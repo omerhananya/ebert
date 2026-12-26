@@ -1,9 +1,10 @@
-// Two jobs for the app. It opens pack requests on GitHub, because the key for that cannot be in a public page. And it brings film details, the people who made them, posters and photos from TMDB, for the same reason, and keeps copies so TMDB is asked less often. Nothing about who asked is stored.
+// Three jobs for the app. It opens pack requests on GitHub, because the key for that cannot be in a public page. And it brings film details, the people who made them, posters and photos from TMDB, for the same reason, and keeps copies so TMDB is asked less often. It also reads a member's public Letterboxd diary, because Letterboxd does not let web pages do that. A diary is kept for ten minutes, so Letterboxd is not asked more often than that. Nothing about who asked is stored.
+import { parseDiary } from './diary.ts';
 import { BadRequest, requestPack } from './github.ts';
 import { details, named, person, search } from './tmdb.ts';
 
 interface Limit { limit(options: { key: string }): Promise<{ success: boolean }> }
-export interface Env { REQUESTS: Limit; FILMS: Limit; GITHUB_APP_KEY: string; TMDB_KEY: string }
+export interface Env { DIARIES: Limit; REQUESTS: Limit; FILMS: Limit; GITHUB_APP_KEY: string; TMDB_KEY: string }
 interface Context { waitUntil(work: Promise<unknown>): void }
 
 const APP = 'https://omerhananya.github.io';
@@ -14,7 +15,27 @@ export async function answer(request: Request, env: Env, context: Context, cache
   const { pathname } = new URL(request.url);
   if (pathname === '/films' || pathname === '/people' || pathname.startsWith('/posters/')) return films(request, env, context, cache, get);
   if (pathname === '/requests') return takeRequest(request, env, get);
-  return refuse(404, 'Nothing here.');
+  const member = /^\/diary\/([a-z0-9_]{2,15})$/.exec(pathname)?.[1];
+  return member ? diary(member, request, env, context, cache, get) : refuse(404, 'Nothing here.');
+}
+
+async function diary(member: string, request: Request, env: Env, context: Context, cache: Pick<Cache, 'match' | 'put'>, get: typeof fetch): Promise<Response> {
+  if (request.method !== 'GET') return refuse(405, 'Only GET works here.');
+  const key = new URL(`/diary/${member}`, request.url).href;
+  const saved = await cache.match(key);
+  if (saved) return saved;
+  const { success } = await env.DIARIES.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });
+  if (!success) return refuse(429, 'Too many requests. Try again in a minute.');
+
+  const page = await get(`https://letterboxd.com/${member}/rss/`, { headers: { 'user-agent': 'feed-sync/1.0' } }).catch(() => null);
+  if (page?.status === 404) return refuse(404, 'Letterboxd has no member by that name.');
+  if (!page?.ok) return refuse(502, 'Letterboxd did not answer. Try again later.');
+  let response: Response;
+  try {
+    response = Response.json({ entries: parseDiary(await page.text()) }, { headers: { ...headers, 'cache-control': 'public, max-age=600' } });
+  } catch { return refuse(502, 'Letterboxd did not answer with a diary. Try again later.'); }
+  context.waitUntil(cache.put(key, response.clone()));
+  return response;
 }
 
 const HOUR = 3600;

@@ -16,7 +16,7 @@ const EDGE = 24; // px
 /** The pages over this one, from the top. */
 export function above(to: string): string[] {
   const [page, id, part] = to.split('/');
-  if (page === 'film') return !part ? [HOME] : /^line-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/reading`] : /^pair-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/lineage`] : /^write-/.test(part) ? [HOME, `film/${id}`, `film/${id}/${part.slice(6)}`] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
+  if (page === 'film') return !part ? [HOME] : /^line-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/reading`] : /^write-/.test(part) ? [HOME, `film/${id}`, `film/${id}/${part.slice(6)}`] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
   // A chapter opened from a term on a film's page lies under that page: guide/<chapter>/<film>/<page>.
   if (page === 'guide' && part) { const film = `film/${to.split('/').slice(2).join('/')}`; return [...above(film), film]; }
   // A chapter lies under its part.

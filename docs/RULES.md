@@ -1,6 +1,6 @@
 # Rules
 
-Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/store.test.ts`, `test/guide.test.ts`, `test/ask.test.ts` and `test/tmdb.test.ts`.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/diary.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/store.test.ts`, `test/guide.test.ts`, `test/ask.test.ts` and `test/tmdb.test.ts`.
 
 ## Films
 
@@ -25,7 +25,6 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **Left alone:** after 25 seconds the next film on the shelf is shown, and after the last the first again. Any touch starts the 25 seconds over. It stays on one film with the animations off, and while the app is out of sight.
 - **Touching the shelf:** a film that is not shown yet is shown. The one that is shown opens its page, once it has arrived.
 - **Order of the shelf:** settled when Tonight opens. Coming back to it, the film left on screen is still the one shown, unless another was chosen for tonight since.
-- **A double feature:** offered in Lineage for each film a pack says the makers drew on. The older one is first. Its page says who named it, and when each film starts and ends, counted from the next five-minute mark, once both lengths are known. Watching both puts the first on Tonight with the second beside it on the shelf. Once the first is marked as watched, the second takes its place. Choosing another film, or taking the first off tonight, ends the pair.
 - **Watchlist order:** unless another order is chosen, each film leads to the next through someone who worked on both: one of the first twelve billed, the director, a writer, the cinematographer, the composer, the production designer or the editor. Those among the three billed first in both films count for more than other actors.
 - **The small line on Films:** whenever a film shares one of these people with the one above it, the line says so, in every order and on Watched too, and as soon as it is known. When they share several, it names the three billed first, then the director and the others who made it, then smaller parts. The person named on the film above gives way to someone else if it can, and is otherwise named again. An actor is "starring". The words take turns down the list: "also starring", "starring … too", and "starring" alone, and the same for the other kinds of work. Someone named again right after is there "again", and the time after that "once more".
 - **How it leads:** it opens on the newest film with a pack, or else on the newest. It avoids being led by the same person twice in a row, and someone who has led before counts for less. A film with few other links goes first, so it is not left over. Posters closer in colour win between equal links. When nobody is shared, the film with the closest colours follows. Films with no details yet come last, newest first.
@@ -157,5 +156,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app, in Settin
 
 - **Packs:** checked when the app opens or comes back to the front.
 - **Rotten Tomatoes and IMDb:** never contacted. TMDB gives the IMDb page, and Wikidata gives the Rotten Tomatoes page. The Worker asks both and sends Wikidata only the film's number there.
-- **Letterboxd:** the app does not contact it. Films come in only from an export the person chooses.
+- **Letterboxd:** nothing is asked of it until a person gives their username in Settings. Then their public diary is read through the Worker whenever the app is opened, and never more than once in ten minutes. There is no password, and Ebert posts nothing there. Everything else comes in from an export the person chooses.
+- **The diary:** each entry brings the day, the rating, and the review. One that is known already, from here or from an export, is brought up to date and never doubled. It holds only the latest entries, and not the watchlist. What is taken off Letterboxd later stays here.
+- **Logging the film for tonight:** once an entry for it arrives that is new and from today or yesterday, tonight moves on, as it does when the film is marked as watched here.
 - **New version:** the app reloads itself into a new version only within ten seconds of opening, and never in watch mode, on the two questions after it, or while typing.

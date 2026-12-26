@@ -72,7 +72,7 @@ function App() {
   const pack = film && packs.get(film.id);
   // Words that are no longer here are looked for in the film's notes, and a page the film does not have is the film's own.
   const gone = !!film && !!asked && (asked.startsWith('edit-') ? !library.notes.some((n) => n.id === asked.slice(5)) : asked.startsWith('line-') && !pack?.reading[Number(asked.slice(5))]);
-  const mode = gone ? 'notes' : asked && pack && !/^(watch|finished|stayed)$|^(person|pair)-/.test(asked) && !WRITES.test(asked) && !trail(pack, isWatched(library, film), true, true).flat().some((stop) => stop.page === asked) ? undefined : asked;
+  const mode = gone ? 'notes' : asked && pack && !/^(watch|finished|stayed)$|^person-/.test(asked) && !WRITES.test(asked) && !trail(pack, isWatched(library, film), true, true).flat().some((stop) => stop.page === asked) ? undefined : asked;
   const isTab = TABS.some(([to]) => to === path);
 
   useLayoutEffect(() => {
@@ -94,7 +94,7 @@ function App() {
   const trouble = problem && <p class="trouble body" role="alert">{problem}</p>;
   const alone = !film || !mode ? null : pack && mode === 'watch' ? <Watch film={film} pack={pack} /> : pack && mode === 'finished' ? <Finished film={film} /> : pack && mode === 'stayed' ? <Stayed film={film} /> : WRITES.test(mode) ? <Write key={mode} film={film} pack={pack} page={mode} /> : null;
   if (alone) return <>{alone}{trouble}</>;
-  const tour = page === 'tour', tab = page === 'film' ? 'films' : TABS.some(([to]) => to === page) ? page : '', rail = film && mode && !/^(person|pair)-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
+  const tour = page === 'tour', tab = page === 'film' ? 'films' : TABS.some(([to]) => to === page) ? page : '', rail = film && mode && !/^person-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   const from = path.split('/').slice(2).join('/'), chapter = page === 'guide' && !!chapterAt(`guide/${id}`);
   return (
     <>
