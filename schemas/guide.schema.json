@@ -170,6 +170,15 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "pillar": {
+            "enum": [
+              "story",
+              "acting",
+              "staging",
+              "camera",
+              "sound"
+            ]
+          },
           "ways": {
             "type": "object",
             "additionalProperties": false,

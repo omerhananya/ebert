@@ -1,6 +1,6 @@
 // The Guide's own text, and where the packs talk about the same things.
 import guide from '../content/guide.json' with { type: 'json' };
-import { isWatched, type Film, type Library } from './library.ts';
+import { isWatched, plain, type Film, type Library } from './library.ts';
 import { PILLARS, sourcesFor, withTerms, type Pack, type PackNote, type Pillar } from './pack.ts';
 
 export interface Book { id: string; person: string; title: string; year: number; url?: string }
@@ -11,6 +11,8 @@ export interface Told { name: string; text: string[] }
 export interface Named { title: string; year: number; tmdbId: number }
 export interface Chapter {
   id: string; name: string; when?: string; ask: string;
+  /** The pillar it is about, by the chapter of the book that its pages are in. Whole kinds of film and movements have none. */
+  pillar?: Pillar;
   /** The book that all of it comes from, and its pages. */
   source: string; at: string;
   /** What it is, and what it does to someone watching. */
@@ -44,6 +46,10 @@ export const pieces = (text: string) => text.split(/(\*[^*]+\*|\{[^{}|]+\|[^{}|]
 /** All the text of a chapter in which terms can be marked, in the order in which it is read. */
 export const textOf = ({ is, does, ways, more = [], after }: Chapter) => [...is, ...ways?.each.map((w) => w.text) ?? [], does, ...more.flatMap((m) => m.text), ...after?.text ?? []];
 export const termsOf = (chapter: Chapter) => textOf(chapter).flatMap(pieces).flatMap((p) => (typeof p !== 'string' && p.term ? [p.term] : []));
+
+const isNamed = (film: Film) => (named: Named) => (film.tmdbId ? named.tmdbId === film.tmdbId : named.year === film.year && plain(named.title) === plain(film.title));
+/** The chapters that name a film, in the Guide's order. */
+export const chaptersOn = (film: Film) => CHAPTERS.filter((c) => [...c.films ?? [], ...(c.ways?.film ? [c.ways.film] : [])].some(isNamed(film)));
 
 const among = (list: string[] | undefined, term: string) => !!list?.some((t) => t.toLowerCase() === term.toLowerCase());
 /** The chapter that a term belongs to, if there is one: of those that mention it, the one that is about it, or else the first. */

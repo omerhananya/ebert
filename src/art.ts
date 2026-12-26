@@ -838,14 +838,13 @@ export function drawKnots(g: Pen, W: number, H: number, t: number, colours: stri
   wear(g, W, H, 128);
 }
 
-/** What there is to read: a ribbon down the right side, with a bead beside each piece. A bead fills from below, half for later and whole once read. */
-export function drawMarks(g: Pen, W: number, H: number, t: number, colour: string, beads: { y: number; full: number; colour: string }[]) {
+/** What there is to read: a ribbon down the right side, with a bead beside each piece. A bead fills from below, half for later and whole once read. Without one `colour`, each stretch has that of the bead it leads to. */
+export function drawMarks(g: Pen, W: number, H: number, t: number, colour: string | null, beads: { y: number; full: number; colour: string }[]) {
   if (!beads.length) return;
-  const x = (y: number) => W - 40 + sin(y / 88 + t * 0.35) * 5, end = beads.at(-1)!.y, points: number[][] = [];
-  for (let y = -10; y < end; y += 5) points.push([x(y), y]);
-  points.push([x(end), end]);
+  const x = (y: number) => W - 40 + sin(y / 88 + t * 0.35) * 5, run = (from: number, to: number) => { const points: number[][] = []; for (let y = from; y < to; y += 5) points.push([x(y), y]); return [...points, [x(to), to]]; };
+  const parts = colour ? [{ points: run(-10, beads.at(-1)!.y), colour }] : beads.map((bead, i) => ({ points: run(i ? beads[i - 1].y : -10, bead.y), colour: bead.colour }));
   g.lineCap = 'butt'; g.lineJoin = 'round';
-  stroke(g, points, 17, GROUND); stroke(g, points, 9, colour);
+  for (const one of parts) { stroke(g, one.points, 17, GROUND); stroke(g, one.points, 9, one.colour); }
   for (const { y, full, colour: own } of beads) {
     const dot = (size: number, tone: string) => { g.beginPath(); g.arc(x(y), y, size, 0, TAU); g.fillStyle = tone; g.fill(); };
     dot(18, GROUND); dot(13, own); dot(9.6, GROUND);

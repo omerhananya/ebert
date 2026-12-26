@@ -175,6 +175,11 @@
       "access": "first-hand"
     }
   ],
+  "line": {
+    "text": "This is insane!",
+    "person": "Paul Thomas Anderson",
+    "source": "anderson-avclub"
+  },
   "pillars": {
     "story": {
       "title": "A silver miner becomes an oilman.",

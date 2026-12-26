@@ -2,11 +2,14 @@
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawDebate, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
-import { isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
+import { chaptersOn } from './lessons.ts';
+import { clockOf, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
+import { momentsAbout } from './next.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
-import { By, filmPath, Outside, Top, useOpenTop } from './parts.tsx';
+import { By, filmPath, Outside, Top, useLook, useOpenTop } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
+import { WAVES } from './scene.ts';
 import { edit, useStore } from './store.ts';
 import { Told } from './terms.tsx';
 import { glide } from './travel.ts';
@@ -228,6 +231,22 @@ export function Unfolding({ name, idea, up, deep, draw, near, children }: { name
   );
 }
 
+/** Under what the makers said: the moments the reader kept that are about this pillar, and then the Guide's chapters on it that name the film. */
+function Yours({ film, pillar }: { film: Film; pillar: Pillar }) {
+  const { library } = useStore(), { box, beads } = useBeads(), colour = useLook(film).colours[0], moments = momentsAbout(library, film.id, pillar), chapters = chaptersOn(film).filter((c) => c.pillar === pillar);
+  if (!moments.length && !chapters.length) return null;
+  const tones = [...moments.map(() => colour), ...chapters.map(() => WAVES[1])];
+  return (
+    <section class="yours" ref={box}>
+      <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, null, beads(g).map((bead, i) => ({ ...bead, colour: tones[i] })))} />
+      <ol>
+        {moments.map((n) => <li key={n.id}><div><i data-full={1} /><span class="caption" style={{ color: legible(colour) }}>You, at {clockOf(n.at)}</span><span class="title">{n.text}</span></div></li>)}
+        {chapters.map((c) => <li key={c.id}><a href={`#/guide/${c.id}/${film.id}/${pillar}`}><i data-full={0} /><span class="title">{c.name}</span><span class="caption" style={{ color: legible(WAVES[1]) }}>{c.ask}</span></a></li>)}
+      </ol>
+    </section>
+  );
+}
+
 export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & { pillar: Pillar }) {
   const { title, notes, after } = pack.pillars[pillar];
   const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
@@ -240,6 +259,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
         {after && (watched
           ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} /></section>
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
+        {watched && <Yours film={film} pillar={pillar} />}
         {watched && <div><a class="btn label" href={filmPath(film, `write-${pillar}`)}>Write a note</a></div>}
         <Onward film={film} pack={pack} page={pillar} />
       </Unfolding>

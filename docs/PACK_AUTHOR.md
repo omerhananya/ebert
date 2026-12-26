@@ -54,6 +54,16 @@ At least half of all these paragraphs bring two or more people together. Where t
 
 A short quote may stand inside a paragraph, in curly quotation marks, if the same words are in `quote`. At most one quote per source in the whole pack, under 15 words, exactly as printed.
 
+## The line
+
+`line` stands under the film's name on Tonight, before anyone has seen it: `text`, the `person` who said it, and its `source`. Choose it as you would an excerpt.
+
+- Someone who made the film said it, about this film or about making it. Never a critic.
+- Exactly as printed, under 15 words, without quotation marks. You may take part of a sentence, if what is left still says what the person meant.
+- It makes sense to someone who knows nothing about the film, and gives nothing away.
+- Of several, prefer a whole sentence. Never one that only praises the film or someone in it.
+- It counts as the one quote of its source. If a note already quotes that source, use the same words.
+
 ## Themes
 
 A theme runs through the whole film. It is not a pillar's idea, and it is not an opinion about the film.
@@ -97,7 +107,7 @@ Do not change `content/questions.json`.
   "story, after": { "source-id": "an exact passage" },
   "theme Family, camera": { "source-id": "an exact passage" },
   "reaction 1, view 2": {}, "anecdote 1": {}, "during 1": {},
-  "drewOn 1": {}, "terms 1": {}, "facts, shotSeconds": {}, "facts, buzz": {}
+  "line": {}, "drewOn 1": {}, "terms 1": {}, "facts, shotSeconds": {}, "facts, buzz": {}
 }
 ```
 
