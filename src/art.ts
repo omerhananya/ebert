@@ -706,6 +706,8 @@ const LANES: Record<number, number[][]> = {
   3: [[94, 94, 30, 62, 94, 30], [62, 62, 94, 30, 62, 94], [30, 30, 62, 94, 30, 62]],
 };
 
+/** How wide a ribbon is, by how many people raise its theme. */
+export const widthOf = (people: number) => 2.2 * max(2, min(5, people));
 /** The height of a theme's band under the weave. */
 export const BAND = 132;
 /** The places the ribbons leave the weave by, from the right edge. */
@@ -724,33 +726,38 @@ function entry(k: number, x: number, W: number, t: number): number[][] {
   });
 }
 
-/** A bead of his own on a ribbon: where it is, and how full, from 0 to 1. */
-export interface Own { y: number; full: number }
+/** A word at the foot of a film's page: where it ends, how far down it is, and how full its bead is, from 0 to 1. */
+export interface End { x: number; y: number; full: number }
+const TURN = 38; // px, how wide a ribbon turns
 /**
- * The ribbons that end at Tonight, Watchlist and Watched. Without a pack there are three, which come in under the title and each end at a bead
- * of their own: when one ends, the next moves over into its place, and one with no bead left sinks away. With a pack there is one, for all of them.
+ * The ribbons that turn at the foot of a film's page, and each end at a word: Tonight, Watchlist, or Watched. `from` is where each one starts,
+ * which is the bead of its theme. Without a pack they come in under the title. The first ribbon always has the first word and the last ribbon
+ * the last one, so no word changes its colour. With two ribbons the first divides. One that has no word ends at its theme, or sinks away.
  */
-export function drawOwn(g: Pen, W: number, H: number, t: number, colours: string[], beads: Own[]) {
-  const alone = colours.length < 2, first = colours.length - 1, soft = (v: number) => { const p = max(0, min(1, v)); return p * p * (3 - 2 * p); };
-  if (!beads.length) return;
-  const sway = (k: number, y: number) => sin(t * 0.8 + y * 0.013 + k * 2.1) * 6 * (alone ? 0.7 : soft((y - WEAVE_ROWS[0]) / 90));
-  // `n` counts the ribbons from the outermost, which ends first.
-  const x = (n: number, y: number) => W - 30 - 32 * n + (alone ? 0 : beads.slice(0, min(n, beads.length - 1)).reduce((over, bead) => over + 32 * soft((y - bead.y - 8) / 54), 0)) + sway(first - n, y);
+export function drawFoot(g: Pen, W: number, H: number, t: number, ribbons: { colour: string; width: number }[], ends: End[], from: number[] | null) {
+  if (!ends.length) return;
+  const last = ribbons.length - 1, soft = (v: number) => { const p = max(0, min(1, v)); return p * p * (3 - 2 * p); };
+  const lane = (k: number) => W - EXITS[EXITS.length - ribbons.length + k], of = ends.map((_, i) => (!i ? 0 : i === ends.length - 1 ? last : min(1, last - 1)));
   g.lineCap = 'butt'; g.lineJoin = 'round';
-  for (let n = first; n >= 0; n--) {
-    const k = first - n, end = alone ? beads.at(-1)!.y : beads[n]?.y ?? WEAVE_END, points = alone ? [] : entry(k, W - 30 - 32 * n, W, t);
-    for (let y = alone ? 0 : WEAVE_ROWS[0]; y < end; y += 4) points.push([x(n, y), y]);
-    points.push([x(n, end), end]);
-    stroke(g, points, 12.6, GROUND); stroke(g, points, 6.6, colours[k]);
-    if (alone || !beads[n]) { // out of nothing at the top, or away into it at the foot
-      const [from, to, at] = alone ? [30, 0, 0] : [WEAVE_END - 60, WEAVE_END, WEAVE_END - 60], fade = g.createLinearGradient(0, from, 0, to);
-      fade.addColorStop(0, '#0000'); fade.addColorStop(1, '#000');
-      g.globalCompositeOperation = 'destination-out'; g.fillStyle = fade; g.fillRect(points.at(-1)![0] - 16, at, 32, alone ? 30 : 70); g.globalCompositeOperation = 'source-over';
-    }
-  }
-  beads.forEach(({ y, full }, i) => {
-    const n = alone ? 0 : min(i, first), at = x(n, y), colour = colours[first - n];
-    for (const [size, tone] of [[15, GROUND], [11, colour], [8 * (1 - full), GROUND]] as const) if (size > 0.2) { g.beginPath(); g.arc(at, y, size, 0, TAU); g.fillStyle = tone; g.fill(); }
+  const down = (k: number, to: number) => {
+    const start = from ? from[k] : WEAVE_ROWS[0], points = from ? [] : entry(k, lane(k), W, t);
+    for (let y = start; y < to; y += 4) points.push([lane(k) + sin(t * 0.8 + y * 0.013 + k * 2.1) * 6 * soft((y - start) / 90) * soft((to - y) / 90), y]);
+    return points;
+  };
+  if (!from) ribbons.forEach(({ colour, width }, k) => {
+    if (of.includes(k)) return;
+    const points = down(k, WEAVE_END), fade = g.createLinearGradient(0, WEAVE_END - 60, 0, WEAVE_END);
+    fade.addColorStop(0, colour); fade.addColorStop(1, `${colour}00`);
+    g.beginPath(); for (const [x, y] of points) g.lineTo(x, y);
+    g.strokeStyle = fade; g.lineWidth = width; g.stroke();
+  });
+  ends.forEach(({ x: word, y, full }, i) => {
+    const k = of[i], { colour, width } = ribbons[k], x = lane(k) - TURN, end = min(word + 24, x - 6), points = down(k, y - TURN);
+    for (let n = 0; n <= 12; n++) { const a = (n / 12) * (Math.PI / 2); points.push([x + cos(a) * TURN, y - TURN + sin(a) * TURN]); }
+    for (let at = x; at > end; at -= 4) points.push([at, y + sin(Math.PI * ((x - at) / (x - end))) ** 2 * sin(t * 0.8 + at * 0.02 + k) * 3]);
+    points.push([end, y]);
+    stroke(g, points, width, colour);
+    for (const [size, tone] of [[15, GROUND], [11, colour], [8 * (1 - full), GROUND]] as const) if (size > 0.2) { g.beginPath(); g.arc(end, y, size, 0, TAU); g.fillStyle = tone; g.fill(); }
   });
   wear(g, W, H, 128);
 }
@@ -779,7 +786,7 @@ export function drawKnots(g: Pen, W: number, H: number, t: number, colours: stri
 }
 
 /** What there is to read: a ribbon down the right side, with a bead beside each piece. A bead fills from below, half for later and whole once read. */
-export function drawMarks(g: Pen, W: number, H: number, t: number, colour: string, beads: (Own & { colour: string })[]) {
+export function drawMarks(g: Pen, W: number, H: number, t: number, colour: string, beads: { y: number; full: number; colour: string }[]) {
   if (!beads.length) return;
   const x = (y: number) => W - 40 + sin(y / 88 + t * 0.35) * 5, end = beads.at(-1)!.y, points: number[][] = [];
   for (let y = -10; y < end; y += 5) points.push([x(y), y]);
@@ -811,7 +818,7 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
   };
   g.lineCap = 'butt'; g.lineJoin = 'round';
   for (let i = 0; i < ys.length - 1; i++) for (let q = 0; q < ribbons.length; q++) {
-    const k = (q + i) % ribbons.length, { colour, people } = ribbons[k], width = 2.2 * max(2, min(5, people));
+    const k = (q + i) % ribbons.length, { colour, people } = ribbons[k], width = widthOf(people);
     if (!i) { enter(k, width + 6, GROUND); enter(k, width, colour); continue; }
     strand(k, i, ys[i], ys[i + 1], width + 6, GROUND);
     strand(k, i, max(ys[0], ys[i] - 1), min(H, ys[i + 1] + 1), width, colour);
@@ -822,7 +829,7 @@ export function drawWeave(g: Pen, W: number, H: number, t: number, ribbons: Ribb
     g.beginPath();
     for (let y = WEAVE_END - 1; y <= end; y += 3) { const u = max(0, (y - WEAVE_END) / (end - WEAVE_END)); g.lineTo(x + sin(Math.PI * u) ** 2 * sin(t * 0.8 + y * 0.012 + k * 2.1) * 5, y); }
     g.lineTo(x, end);
-    g.strokeStyle = colour; g.lineWidth = 2.2 * max(2, min(5, people)); g.stroke();
+    g.strokeStyle = colour; g.lineWidth = widthOf(people); g.stroke();
     g.beginPath(); g.arc(x, end, 13 + sin(t * 1.2 + k) * 1.2, 0, TAU); g.fillStyle = colour; g.fill();
   });
   ribbons.forEach(({ colour, beads }, k) => beads.forEach((bead, i) => {

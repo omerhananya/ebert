@@ -1,6 +1,6 @@
-import type { ComponentChildren, CSSProperties, RefObject } from 'preact';
+import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { BAND, drawOwn, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
+import { BAND, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
 import { addToWatchlist, choose, isWatched, listedAs, moveOn, ratingOf, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
@@ -53,7 +53,8 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const started = useRef<number | null>(null);
   const [fresh] = useState(() => watched && moving() && !opened.has(film.id));
   useEffect(() => { if (watched) opened.add(film.id); }, [watched]);
-  const ribbons = pack ? ribbonsOf(pack, scene) : [], own = useOwn(pack ? [ribbons.at(-1)!.colour] : [scene.dim, ...scene.rest]);
+  const ribbons = pack ? ribbonsOf(pack, scene) : [], { box, beads } = useBeads();
+  const foot = pack ? ribbons.map(({ colour, people }) => ({ colour, width: widthOf(people) })) : [scene.dim, ...scene.rest].map((colour) => ({ colour, width: 6.6 }));
   const look = useLook(film);
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
@@ -78,8 +79,9 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         <Returning film={film} />
         <Hush />
       </div>
-      <div class={pack ? undefined : 'hung'}>
-      {!pack && <Picture class="own-ribbons" draw={own.draw} />}
+      <div class="hung">
+      {/* With a pack this begins at the bead of the first theme. */}
+      <Picture class="own-ribbons" style={pack && { top: `${WEAVE_END + BAND / 2}px`, height: `calc(100% - ${WEAVE_END + BAND / 2}px)` }} draw={(g, w, h, t) => drawFoot(g, w, h, t, foot, beads(g), pack ? pack.themes.map((_, i) => i * BAND) : null)} />
       <div class="weave">
         {pack && <Picture class="threads" style={{ height: `${WEAVE_END + pack.themes.length * BAND}px` }} draw={(g, w, h, t) => {
           // The waiting beads fill once the first pillar has been scrolled into view.
@@ -116,7 +118,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
             {notes && <a href={filmPath(film, 'notes')}><span data-part="notes">Notes</span></a>}
           </nav>
         )}
-        <Actions film={film} box={own.box}>{pack && <Picture class="own-ribbons" draw={own.draw} />}</Actions>
+        <Actions film={film} box={box} />
         <Hush />
       </div>
       </div>
@@ -174,14 +176,8 @@ function sites(film: Film, meta: Meta | undefined): [says: string, href: string,
   ];
 }
 
-/** The ribbons that end at his own beads, wherever those stand on the page. */
-function useOwn(colours: string[]) {
-  const { box, beads } = useBeads();
-  return { box, draw: (g: CanvasRenderingContext2D, w: number, h: number, t: number) => drawOwn(g, w, h, t, colours, beads(g)) };
-}
-
-/** `children` is the ribbon its beads are on, when that starts here. */
-function Actions({ film, box, children }: { film: Film; box: RefObject<HTMLElement | null>; children: ComponentChildren }) {
+/** What is true of this film for the person using the app, and the film on other sites. */
+function Actions({ film, box }: { film: Film; box: RefObject<HTMLElement | null> }) {
   const { library, meta } = useStore();
   const watched = isWatched(library, film), rating = ratingOf(library, film), onList = listedAs(library, film);
   const seen = viewingsOf(library, film.id), lastSeen = seen[0]?.date ?? film.markedWatched;
@@ -190,7 +186,6 @@ function Actions({ film, box, children }: { film: Film; box: RefObject<HTMLEleme
   const fixed = watched && (!film.markedWatched || seen.length > 0);
   return (
     <section class="own-beads" ref={box}>
-      {children}
       <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => choose(l, film.id)))}>Tonight</Toggle>
       {/* A film watched today would leave the list at once. */}
       {(onList || (lastSeen ?? '') < today()) && (
@@ -207,11 +202,11 @@ function Actions({ film, box, children }: { film: Film; box: RefObject<HTMLEleme
   );
 }
 
-/** A word and a bead on a ribbon, filled when it is true of the film. */
+/** A word at which a ribbon ends in a bead, filled when it is true of the film. */
 function Toggle({ on, fixed, detail, onFlip, children }: { on: boolean; fixed?: boolean; detail?: string; onFlip: () => void; children: string }) {
   return (
-    <button class="own-bead" data-full={on ? 1 : 0} aria-pressed={on} disabled={fixed} onClick={onFlip}>
-      <span><span class="big">{children}</span>{detail && <span class="caption soft">{detail}</span>}</span>
+    <button class="own-bead" aria-pressed={on} disabled={fixed} onClick={onFlip}>
+      <span><span class="big" data-full={on ? 1 : 0}>{children}</span>{detail && <span class="caption soft">{detail}</span>}</span>
     </button>
   );
 }

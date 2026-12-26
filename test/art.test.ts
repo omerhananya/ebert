@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawOwn, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -74,7 +74,7 @@ test('every picture draws with and without facts, at any moment, using real numb
     for (const notes of [[], [[]], [[3]], [[1, 7, 4], [90], [2, 2]]]) { drawNotes(pen as never, scene, notes, t, near); drawWords(pen as never, 390, 80, t, notes[0] ?? [], [[4, '#ff8040']], 9); }
     for (const beads of [[], [0], [0.5, 1, 0]]) drawMarks(pen as never, 390, 900, t, '#ff8040', beads.map((full, i) => ({ y: 60 + i * 200, full, colour: '#80ff40' })));
     for (const rows of [[], [200], [200, 290, 380, 510]]) drawKnots(pen as never, 390, 900, t, ['#ff8040', '#80ff40', '#4080ff'], rows);
-    for (const beads of [0, 1, 2, 3]) for (const colours of [['#ff8040'], ['#ff8040', '#80ff40', '#4080ff']]) drawOwn(pen as never, 390, 1000, t, colours, Array.from({ length: beads }, (_, i) => ({ y: 780 + i * 72, full: 0.5 })));
+    for (const beads of [0, 1, 2, 3]) for (const colours of [['#ff8040', '#4080ff'], ['#ff8040', '#80ff40', '#4080ff']]) for (const from of [null, [0, 132, 264]]) drawFoot(pen as never, 390, 1000, t, colours.map((colour) => ({ colour, width: 6.6 })), Array.from({ length: beads }, (_, i) => ({ x: 150, y: 780 + i * 72, full: 0.5 })), from);
   }
 });
 
@@ -120,10 +120,10 @@ test('the colours in the code are those of the design system', () => {
 });
 
 test('without a pack every ribbon ends at a bead of its own', () => {
-  for (const many of [2, 3]) for (const t of [0, 3, 9]) {
+  for (const many of [2, 3]) for (const ribbons of [2, 3]) for (const from of [null, [0, 132, 264]]) for (const t of [0, 3, 9]) {
     const ends: number[][] = [], beads: number[][] = []; let last: number[] = [];
     const pen = new Proxy({} as any, { get: (own, key) => own[key] ?? ((...a: number[]) => { if (key === 'lineTo') last = a; if (key === 'stroke' && own.strokeStyle !== GROUND) ends.push(last); if (key === 'arc') beads.push(a); return { addColorStop() {} }; }) });
-    drawOwn(pen, 390, 1000, t, ['#ff8040', '#80ff40', '#4080ff'], Array.from({ length: many }, (_, i) => ({ y: 780 + i * 72, full: 0 })));
+    drawFoot(pen, 390, 1000, t, ['#ff8040', '#80ff40', '#4080ff'].slice(-ribbons).map((colour) => ({ colour, width: 6.6 })), Array.from({ length: many }, (_, i) => ({ x: 150, y: 780 + i * 72, full: 0 })), from);
     for (const [x, y] of beads) assert.ok(ends.some((end) => Math.hypot(end[0] - x, end[1] - y) < 1), `no ribbon ends at ${x}, ${y}`);
   }
 });
