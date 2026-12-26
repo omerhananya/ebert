@@ -355,33 +355,43 @@ export function evening(library: Library, packs: Packs, details: Details, passed
 export const listed = (words: string[]) => new Intl.ListFormat('en-US').format(words);
 
 const byTitle = (a: Film, b: Film) => a.title.localeCompare(b.title, 'en');
-/** Before anyone chooses, each film leads to the next; see order.ts. */
-export const LEADS = 'One leads to the next';
-export const WATCHLIST_SORTS = [LEADS, 'Packs first', 'Newest added', 'Oldest added', 'Release year', 'Title'];
-export const WATCHED_SORTS = ['Latest', 'Oldest', 'Highest rated', 'Lowest rated'];
+/** What a list can be sorted by, and what its two ways are called. Before anyone chooses, each film on the watchlist leads to the next; see order.ts. */
+export type Sorts = Record<string, [string, string] | null>;
+export const WATCHLIST_SORTS: Sorts = { 'Packs first': null, Added: ['Newest first', 'Oldest first'], 'Release year': ['Newest first', 'Oldest first'], Title: ['A to Z', 'Z to A'] };
+export const WATCHED_SORTS: Sorts = { Date: ['Latest first', 'Earliest first'], Rating: ['Highest first', 'Lowest first'] };
+const BACK = ', turned around';
+/** An order as it is saved: what it goes by, and whether it is turned around. Nothing, or an order there no longer is, means the list's own. */
+export function orderOf(sorts: Sorts, saved = ''): { by: string; back: boolean } {
+  const back = saved.endsWith(BACK), by = back ? saved.slice(0, -BACK.length) : saved;
+  return Object.hasOwn(sorts, by) ? { by, back } : { by: '', back: false };
+}
+/** What a touch on one of them makes of the order: first its own way, then turned around, then the list's own order again. */
+export function turnTo(sorts: Sorts, { by, back }: { by: string; back: boolean }, name: string): string {
+  return by !== name ? name : !back && sorts[name] ? name + BACK : '';
+}
 
-export function sortWatchlist(library: Library, packs: Packs, sort: string, asked: Asked = {}): Film[] {
-  const films = watchlist(library, packs, asked);
-  if (sort === 'Title') return films.sort(byTitle);
-  if (sort === 'Release year') return films.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || byTitle(a, b));
-  if (sort === 'Newest added' || sort === 'Oldest added') {
+export function sortWatchlist(library: Library, packs: Packs, sort = '', asked: Asked = {}): Film[] {
+  const films = watchlist(library, packs, asked), { by, back } = orderOf(WATCHLIST_SORTS, sort), way = back ? -1 : 1;
+  if (by === 'Title') return films.sort((a, b) => way * byTitle(a, b));
+  // Films without a year, or that are not on the list itself, are last either way.
+  if (by === 'Release year') return films.sort((a, b) => Number(!a.year) - Number(!b.year) || way * ((b.year ?? 0) - (a.year ?? 0)) || byTitle(a, b));
+  if (by === 'Added') {
     const added = new Map(library.watchlist.map((w) => [w.filmId, w.added]));
     const listed = films.filter((f) => added.has(f.id)).sort((a, b) => added.get(b.id)!.localeCompare(added.get(a.id)!));
-    if (sort === 'Oldest added') listed.reverse();
-    return [...listed, ...films.filter((f) => !added.has(f.id))];
+    return [...(back ? listed.reverse() : listed), ...films.filter((f) => !added.has(f.id))];
   }
   return films;
 }
 
 export interface Seen { film: Film; date: string | null; rating: number | null }
-export function sortWatched(library: Library, sort: string): Seen[] {
-  const seen = watchedLatest(library);
-  if (sort.endsWith('rated')) {
-    const rated = seen.filter((s) => s.rating !== null).sort((a, b) => (sort === 'Highest rated' ? 1 : -1) * (b.rating! - a.rating!));
+export function sortWatched(library: Library, sort = ''): Seen[] {
+  const seen = watchedLatest(library), { by, back } = orderOf(WATCHED_SORTS, sort);
+  if (by === 'Rating') {
+    const rated = seen.filter((s) => s.rating !== null).sort((a, b) => (back ? -1 : 1) * (b.rating! - a.rating!));
     return [...rated, ...seen.filter((s) => s.rating === null)];
   }
   const dated = seen.filter((s) => s.date);
-  if (sort === 'Oldest') dated.reverse();
+  if (back) dated.reverse();
   return [...dated, ...seen.filter((s) => !s.date)];
 }
 

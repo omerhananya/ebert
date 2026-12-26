@@ -171,15 +171,28 @@ test('sorting: every order keeps the same films', () => {
   const packs = new Map([[film(library, 'Eraserhead').id, pack]]);
   const same = (a: Film[], b: Film[], sort: string) => { assert.equal(a.length, b.length, sort); assert.deepEqual(new Set(a), new Set(b), sort); };
   const watched = (sort: string) => lib.sortWatched(library, sort).map((s) => s.film);
-  for (const sort of lib.WATCHLIST_SORTS) same(lib.sortWatchlist(library, packs, sort), lib.watchlist(library, packs), sort);
-  for (const sort of lib.WATCHED_SORTS) same(watched(sort), lib.watchedLatest(library).map((s) => s.film), sort);
+  const both = (sorts: typeof lib.WATCHED_SORTS) => ['', ...Object.keys(sorts).flatMap((name) => [name, lib.turnTo(sorts, { by: name, back: false }, name)])];
+  for (const sort of both(lib.WATCHLIST_SORTS)) same(lib.sortWatchlist(library, packs, sort), lib.watchlist(library, packs), sort);
+  for (const sort of both(lib.WATCHED_SORTS)) same(watched(sort), lib.watchedLatest(library).map((s) => s.film), sort);
   assert.equal(lib.sortWatchlist(library, packs, 'Packs first')[0].title, 'Eraserhead');
   const years = lib.sortWatchlist(library, packs, 'Release year').map((f) => f.year ?? 0);
   assert.deepEqual(years, [...years].sort((a, b) => b - a));
-  const ratings = watched('Highest rated').map((f) => lib.ratingOf(library, f) ?? -1);
+  const ratings = watched('Rating').map((f) => lib.ratingOf(library, f) ?? -1);
   assert.deepEqual(ratings, [...ratings].sort((a, b) => b - a));
-  const lowest = watched('Lowest rated').map((f) => lib.ratingOf(library, f) ?? 9);
+  const lowest = watched(lib.turnTo(lib.WATCHED_SORTS, { by: 'Rating', back: false }, 'Rating')).map((f) => lib.ratingOf(library, f) ?? 9);
   assert.deepEqual(lowest, [...lowest].sort((a, b) => a - b));
+});
+
+test('sorting: a second touch turns an order around, and a third leaves the list its own order', () => {
+  const sorts = lib.WATCHLIST_SORTS, touch = (saved: string, name: string) => lib.turnTo(sorts, lib.orderOf(sorts, saved), name);
+  const once = touch('', 'Title'), twice = touch(once, 'Title');
+  assert.deepEqual([once, twice].map((s) => lib.orderOf(sorts, s)), [{ by: 'Title', back: false }, { by: 'Title', back: true }]);
+  assert.equal(touch(twice, 'Title'), '');
+  assert.equal(touch(twice, 'Added'), 'Added');
+  assert.equal(touch('Packs first', 'Packs first'), ''); // it has only one way
+  assert.deepEqual(lib.orderOf(sorts, 'One leads to the next'), { by: '', back: false }); // as it was saved before
+  const library = more(), titles = (sort: string) => lib.sortWatchlist(library, new Map(), sort).map((f) => f.title);
+  assert.deepEqual(titles(twice), titles(once).reverse());
 });
 
 test('backup restores exactly, and refuses other files', () => {
