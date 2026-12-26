@@ -71,9 +71,11 @@ function useRows() {
       setAt((was) => (was.end === end && rows.every((y, i) => y === was.rows[i]) ? was : { rows, end }));
     };
     measure();
-    const sized = new ResizeObserver(measure);
+    // The ribbons may not change their size while the browser is still telling of one, so they do it in the next frame.
+    let next = 0;
+    const sized = new ResizeObserver(() => { cancelAnimationFrame(next); next = requestAnimationFrame(measure); });
     for (const box of [here, ...names]) sized.observe(box);
-    return () => sized.disconnect();
+    return () => { sized.disconnect(); cancelAnimationFrame(next); };
   }, []);
   return { weave, ...at };
 }

@@ -81,7 +81,7 @@ for (const [name, how] of [['an iPhone', {}], ['a narrow phone', { width: 320, h
 
 test('the credits of one pillar never run into the next', async () => {
   for (const how of [{}, { width: 320, height: 568 }, { largeText: true }]) {
-    const { page, phone: own } = await phone(how);
+    const { page, phone: own, errors } = await phone(how);
     await visit(page, `film/${FILM}`);
     await page.locator('.part .who').getByText('Kevin').waitFor(); // everyone's name is there
     const gaps = await page.evaluate(() => { const parts = [...document.querySelectorAll('.part')], foot = (part: Element) => Math.max(...[part, ...part.querySelectorAll('*')].map((e) => e.getBoundingClientRect().bottom)); return parts.slice(1).map((next, i) => next.getBoundingClientRect().top - foot(parts[i])); }); // the words, which can be taller than their part
@@ -95,6 +95,15 @@ test('the credits of one pillar never run into the next', async () => {
     }));
     assert.ok(names.length > 1);
     for (const { name, size, lines, height, own } of names) assert.ok(size >= 15 && lines === 1 && height >= 27 && own, `${JSON.stringify(how)}: ${name} ${size} ${lines} ${height} ${own}`);
+    // The credits can change their size later, as when the font arrives. The ribbons follow them down.
+    const ends = () => page.evaluate(() => [document.querySelector<HTMLElement>('.weave')!.offsetHeight, document.querySelector<HTMLElement>('.own-ribbons')!.offsetTop - 32]);
+    const [before] = await ends();
+    await page.addStyleTag({ content: '.part .caption { padding-bottom: 20px; }' });
+    await page.waitForTimeout(300);
+    const [weave, ribbons] = await ends();
+    assert.ok(weave >= before + 60);
+    assert.equal(ribbons, weave);
+    assert.deepEqual(errors, []);
     await own.close();
   }
 });
