@@ -4,6 +4,7 @@ import { createVerify, generateKeyPairSync } from 'node:crypto';
 import { test } from 'node:test';
 import { readRequest, writeRequest } from '../src/request.ts';
 import { answer } from '../worker/index.ts';
+import { released } from '../worker/tmdb.ts';
 
 const KEY = '0123456789abcdef0123456789abcdef';
 const limit = (success: boolean) => ({ limit: async () => ({ success }) });
@@ -126,14 +127,14 @@ test('requests: refuses other sites, floods, bad text and a full queue', async (
   assert.equal(full.opened.length, 0);
 });
 
-const movie = { poster_path: '/abcdefghij12.jpg', images: { posters: [{ file_path: '/plain1.jpg' }, { file_path: '/abcdefghij12.jpg' }, { file_path: '/plain2.jpg' }] }, runtime: 170, genres: [{ id: 80, name: 'Crime' }], external_ids: { imdb_id: 'tt0113277', wikidata_id: 'Q42198' }, videos: { results: [{ site: 'YouTube', type: 'Teaser', key: 'aaaaaaaaaaa', official: true }, { site: 'YouTube', type: 'Trailer', key: 'bbbbbbbbbbb', official: true, published_at: '2017-05-01' }, { site: 'YouTube', type: 'Trailer', key: 'ccccccccccc', official: false, published_at: '2008-01-01' }, { site: 'YouTube', type: 'Trailer', key: 'ddddddddddd', official: true, published_at: '2012-01-01' }, { site: 'YouTube', type: 'Trailer', key: '"><script>', official: true, published_at: '2001-01-01' }, { site: 'Vimeo', type: 'Trailer', key: 'eeeeeeeeeee', official: true, published_at: '2001-01-01' }] }, credits: { cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer', 'Jon Voight'].map((name) => ({ name })), crew: [{ id: 638, name: 'Michael Mann', job: 'Director' }, { id: 5, name: 'Someone', job: 'Driver' }] } };
+const movie = { poster_path: '/abcdefghij12.jpg', images: { posters: [{ file_path: '/plain1.jpg' }, { file_path: '/abcdefghij12.jpg' }, { file_path: '/plain2.jpg' }] }, runtime: 170, release_date: '1995-12-15', genres: [{ id: 80, name: 'Crime' }], external_ids: { imdb_id: 'tt0113277', wikidata_id: 'Q42198' }, videos: { results: [{ site: 'YouTube', type: 'Teaser', key: 'aaaaaaaaaaa', official: true }, { site: 'YouTube', type: 'Trailer', key: 'bbbbbbbbbbb', official: true, published_at: '2017-05-01' }, { site: 'YouTube', type: 'Trailer', key: 'ccccccccccc', official: false, published_at: '2008-01-01' }, { site: 'YouTube', type: 'Trailer', key: 'ddddddddddd', official: true, published_at: '2012-01-01' }, { site: 'YouTube', type: 'Trailer', key: '"><script>', official: true, published_at: '2001-01-01' }, { site: 'Vimeo', type: 'Trailer', key: 'eeeeeeeeeee', official: true, published_at: '2001-01-01' }] }, credits: { cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer', 'Jon Voight'].map((name) => ({ name })), crew: [{ id: 638, name: 'Michael Mann', job: 'Director' }, { id: 5, name: 'Someone', job: 'Driver' }] } };
 const tmdb = (url: string) => Response.json(url.includes('wikidata.org') ? { claims: { P1258: [{ mainsnak: { datavalue: { value: 'm/heat_1995' } } }] } } : url.includes('/search/person') ? { results: [{ id: 638, name: 'Michael Mann', known_for: [{ media_type: 'movie', title: 'Heat' }, { media_type: 'tv', name: 'Miami Vice' }] }, { id: 7, name: 'Michael Mann', known_for: [] }] } : url.includes('/search/') ? { results: [{ id: 949, title: 'Heat', release_date: '1995-12-15', poster_path: '/abcdefghij12.jpg' }] } : movie);
 
 test('worker: finds a film and its details, asks TMDB once, and never shows the key', async () => {
   const { call, asked } = setup(tmdb);
   const response = await call('/films?title=Heat&year=1995');
   const text = await response.text();
-  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', others: ['/plain1.jpg', '/plain2.jpg'], runtime: 170, genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'], billed: ['Jon Voight'], ids: { 'Michael Mann': 638 }, imdb: 'tt0113277', trailer: 'ddddddddddd', tomatoes: 'm/heat_1995' });
+  assert.deepEqual(JSON.parse(text).film, { tmdbId: 949, poster: '/abcdefghij12.jpg', others: ['/plain1.jpg', '/plain2.jpg'], runtime: 170, released: '1995-12-15', genres: ['Crime'], crew: [{ name: 'Michael Mann', job: 'Director' }], cast: ['Al Pacino', 'Robert De Niro', 'Val Kilmer'], billed: ['Jon Voight'], ids: { 'Michael Mann': 638 }, imdb: 'tt0113277', trailer: 'ddddddddddd', tomatoes: 'm/heat_1995' });
   assert.ok(!text.includes(KEY) && ![...response.headers.values()].some((v) => v.includes(KEY)));
   await call('/films?title=Heat&year=1995&again=1');
   assert.equal(asked.length, 3);
@@ -142,6 +143,14 @@ test('worker: finds a film and its details, asks TMDB once, and never shows the 
   assert.equal(searched.films[0].tmdbId, 949);
   assert.deepEqual(searched.people, [{ id: 638, name: 'Michael Mann', known: ['Heat'] }]); // not a namesake without a film
   assert.equal((await (await call('/films?title=Nothing&year=1995')).json()).film, null);
+});
+
+test('worker: a film is out from its first day anywhere but at a festival', () => {
+  const on = (...days: [number, string][]) => ({ release_date: '2026-09-02', release_dates: { results: days.map(([type, day]) => ({ release_dates: [{ type, release_date: `${day}T00:00:00.000Z` }] })) } });
+  assert.equal(released(on([1, '2026-09-02'], [3, '2027-02-05'], [4, '2027-01-20'])), '2027-01-20');
+  assert.equal(released(on([1, '2026-09-02'])), '2026-09-02');
+  assert.equal(released({ release_date: '' }), null);
+  assert.equal(released({}), null);
 });
 
 test('worker: a film still has its details when Wikidata fails or gives an odd answer', async () => {

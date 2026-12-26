@@ -1,10 +1,10 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { hasPrimer, ledTo } from './next.ts';
-import { choose, evening, isRunning, type Film } from './library.ts';
-import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
+import { choose, evening, isOut, isRunning, watchlist, type Film } from './library.ts';
+import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, today, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
 import { moving } from './picture.tsx';
-import { offer, edit, useStore } from './store.ts';
+import { offer, edit, useStore, wantAll } from './store.ts';
 import { go } from './way.ts';
 
 const START_STEP = 5 * 60 * 1000;
@@ -88,7 +88,9 @@ let left: { film: string; pinned: string | null; visit: number } | null = null;
 
 export function Tonight() {
   const { library, packs, meta, passed, requested, turns, visit } = useStore(), led = ledTo(library, meta, packs);
-  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film) }), passed, requested, led, turns);
+  // People have written about a film with a pack, so it is out.
+  const day = today(), out = (film: Film) => packs.has(film.id) || isOut(film, meta[film.id]?.released, day);
+  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film), out: out(film) }), passed, requested, led, turns);
   // The order is settled once. Details that arrive later never move a film under his finger.
   const [order] = useState<string[]>(() => films.map((f) => f.id));
   const [shown, setShown] = useState<string | null>(() => (left && left.pinned === library.pinned && left.visit === visit ? left.film : null));
@@ -96,6 +98,9 @@ export function Tonight() {
   const shelf = [...known, ...films.map((f) => f.id).filter((id) => !known.includes(id))].map((id) => films.find((f) => f.id === id)!);
   const at = Math.max(0, shelf.findIndex((f) => f.id === shown)), there = shelf.map((f) => f.id).join();
   useEffect(() => offer(shelf), [there]);
+  // A film that waits only for its day to be known is asked about, one after another.
+  const open = useRef(true);
+  useEffect(() => { open.current = true; void wantAll(watchlist(library, packs, requested).filter((f) => !out(f)), () => open.current); return () => { open.current = false; }; }, [library]);
   return shelf.length ? <Evening films={shelf} at={at} show={(film) => { left = { film: film.id, pinned: library.pinned, visit }; setShown(film.id); }} /> : <Nothing />;
 }
 
