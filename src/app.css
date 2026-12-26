@@ -164,11 +164,11 @@ canvas { display: block; width: 100%; height: 100%; }
 .request.at-once *,.request.at-once i::after { transition: none; }
 .requesting { width: 100%; }
 .requesting p:empty { display: none; }
-.weave { position: relative; height: 478px; }
+.weave { position: relative; display: grid; gap: 26px; padding: 66px 112px 32px var(--space-4); }
 .threads { position: absolute; top: 0; left: 0; }
-.part .caption { font-size: min(.8125rem, 14px); line-height: 1.2; } /* two lines always fit before the next name */
+.part .caption { margin-top: 2px; font-size: min(.9375rem, 18px); line-height: 1.87; }
 .part .word::after { content: ""; position: absolute; inset: 0; }
-.part { position: absolute; left: var(--space-4); right: 112px; display: grid; }
+.part { position: relative; display: grid; align-content: start; min-height: 68px; } /* as high as with one line, so little moves when the credits arrive */
 .word { font: 400 min(38px, 10vw)/1 var(--font-voice); letter-spacing: -.025em; white-space: nowrap; }
 /* A list of names that needs a second line breaks before its last name, never inside it. */
 .last { display: inline-block; }
@@ -240,6 +240,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .made-by { display: grid; gap: 2px; }
 .part .who { position: relative; } /* over the link that covers the whole part, and under the sheet at the top of the page */
 .who { margin: -10px -4px; padding: 10px 4px; color: var(--ink); text-decoration: none; }
+/* On two lines each name keeps to its own. The last one has the free space below it too. */
+.part .who { margin: -5px -4px; padding: 5px 4px; white-space: nowrap; }
+.part .caption > .who:only-child, .part .last .who { margin-bottom: -21px; padding-bottom: 21px; }
 
 /* A pillar or a theme. The picture, the name and the line under it scroll with the page until the name is just under the way back, and stay there; see Unfolding. */
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 0 var(--space-4); }

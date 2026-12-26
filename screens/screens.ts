@@ -87,6 +87,14 @@ test('the credits of one pillar never run into the next', async () => {
     const gaps = await page.evaluate(() => { const parts = [...document.querySelectorAll('.part')], foot = (part: Element) => Math.max(...[part, ...part.querySelectorAll('*')].map((e) => e.getBoundingClientRect().bottom)); return parts.slice(1).map((next, i) => next.getBoundingClientRect().top - foot(parts[i])); }); // the words, which can be taller than their part
     assert.equal(gaps.length, 4);
     assert.ok(gaps.every((gap) => gap >= 0), `${JSON.stringify(how)}: ${gaps.map(Math.round)}`);
+    // Every name is large enough to read, is on one line, and has its own place to touch.
+    const names = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.part .who')].map((who) => {
+      who.scrollIntoView({ block: 'center' });
+      const boxes = who.getClientRects(), { left, top, width, height } = boxes[0];
+      return { name: who.textContent, size: parseFloat(getComputedStyle(who).fontSize), lines: boxes.length, height, own: [3, height / 2, height - 3].every((y) => document.elementFromPoint(left + width / 2, top + y) === who) };
+    }));
+    assert.ok(names.length > 1);
+    for (const { name, size, lines, height, own } of names) assert.ok(size >= 15 && lines === 1 && height >= 27 && own, `${JSON.stringify(how)}: ${name} ${size} ${lines} ${height} ${own}`);
     await own.close();
   }
 });

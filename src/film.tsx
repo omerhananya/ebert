@@ -61,6 +61,23 @@ const MARKS = {
   notes: ['Notes', 'M5 19l1-4L16.500 4.500l3 3L9 18zM14 7l3 3'],
 } as const;
 
+/** Where each pillar has come to lie, and where the weave ends. The credits decide how much room each one takes, and the ribbons follow. */
+function useRows() {
+  const weave = useRef<HTMLDivElement>(null), [at, setAt] = useState({ rows: WEAVE_ROWS, end: WEAVE_END });
+  useLayoutEffect(() => {
+    const here = weave.current!, names = [...here.querySelectorAll<HTMLElement>('.part')];
+    const measure = () => {
+      const rows = names.map((name) => name.offsetTop + 26), end = here.offsetHeight;
+      setAt((was) => (was.end === end && rows.every((y, i) => y === was.rows[i]) ? was : { rows, end }));
+    };
+    measure();
+    const sized = new ResizeObserver(measure);
+    for (const box of [here, ...names]) sized.observe(box);
+    return () => sized.disconnect();
+  }, []);
+  return { weave, ...at };
+}
+
 /** Every film's page, the same whether it has a pack or not, before the film and after. */
 function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?: Pack }) {
   const { library, meta } = useStore();
@@ -69,7 +86,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   useEffect(() => { if (watched) opened.add(film.id); }, [watched]);
   const ribbons = pack ? ribbonsOf(pack, scene) : [], { box, beads } = useBeads();
   const foot = pack ? ribbons.map(({ colour, people }) => ({ colour, width: widthOf(people) })) : [scene.dim, ...scene.rest].map((colour) => ({ colour, width: 6.6 }));
-  const look = useLook(film), head = useRef<HTMLElement>(null);
+  const look = useLook(film), head = useRef<HTMLElement>(null), { weave, rows, end } = useRows();
   useTitleCard(head, useMissing(film));
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), rating = ratingOf(library, film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
@@ -97,17 +114,17 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       </div>
       <div class="hung">
       {/* With a pack this begins at the bead of the first theme. */}
-      <Picture class="own-ribbons" style={pack && { top: `${WEAVE_END + BAND / 2}px`, height: `calc(100% - ${WEAVE_END + BAND / 2}px)` }} draw={(g, w, h, t) => drawFoot(g, w, h, t, foot, beads(g), pack ? pack.themes.map((_, i) => i * BAND) : null)} />
-      <div class="weave">
-        {pack && <Picture class="threads" style={{ height: `${WEAVE_END + pack.themes.length * BAND}px` }} draw={(g, w, h, t) => {
+      <Picture class="own-ribbons" style={pack && { top: `${end + BAND / 2}px`, height: `calc(100% - ${end + BAND / 2}px)` }} draw={(g, w, h, t) => drawFoot(g, w, h, t, foot, beads(g), pack ? pack.themes.map((_, i) => i * BAND) : null)} />
+      <div class="weave" ref={weave}>
+        {pack && <Picture class="threads" style={{ height: `${end + pack.themes.length * BAND}px` }} draw={(g, w, h, t) => {
           // The waiting beads fill once the first pillar has been scrolled into view.
           if (started.current === null && g.canvas.getBoundingClientRect().top + WEAVE_ROWS[0] < innerHeight * 0.75) started.current = t;
           const since = started.current === null ? 0 : t - started.current;
-          drawWeave(g, w, h, t, ribbons, !watched ? 0 : !fresh || !moving() ? 1 : Math.min(1, Math.max(0, (since - 0.4) / 2.4)));
+          drawWeave(g, w, h, t, ribbons, !watched ? 0 : !fresh || !moving() ? 1 : Math.min(1, Math.max(0, (since - 0.4) / 2.4)), rows, end);
         }} />}
-        {PILLARS.map((p, i) => {
+        {PILLARS.map((p) => {
           return (
-            <div class="part" key={p} style={{ top: `${WEAVE_ROWS[i] - 26}px` }}>
+            <div class="part" key={p}>
               {pack ? <a class="word" data-part={p} href={filmPath(film, p)}>{pillarName(p)}</a> : <span class="word">{pillarName(p)}</span>}
               {credits[p] && <span class="caption soft"><Credits film={film} text={credits[p]} work={workOf(p, credits[p])} /></span>}
             </div>
