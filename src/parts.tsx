@@ -1,4 +1,4 @@
-import type { ComponentChildren, CSSProperties, Ref } from 'preact';
+import { options, type ComponentChildren, type CSSProperties, type Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawSink, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import { faceOf, keepFace } from './faces.ts';
@@ -19,6 +19,13 @@ export function today(): string {
 }
 
 export const filmPath = (film: Film, page = '') => `#/film/${encodeURIComponent(film.id)}${page && `/${page}`}`;
+
+/** Shows a change before the touch that made it is over. The iPhone brings its keyboard only for a box that gets the cursor by then. */
+export function atOnce(change: () => void) {
+  const before = options.debounceRendering;
+  options.debounceRendering = (render) => render();
+  try { change(); } finally { options.debounceRendering = before; }
+}
 
 /** The mark of a search, on every page that has one. */
 export const Glass = () => (

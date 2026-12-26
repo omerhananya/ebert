@@ -5,7 +5,7 @@ import { BEGINS, drawCurtain, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, typ
 import { lookUp } from './find.ts';
 import { findFilm, listedAs, orderOf, plain, sortWatched, sortWatchlist, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film, type Sorts } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
-import { Glass, day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
+import { atOnce, Glass, day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
 import { allOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { openNew } from './person.tsx';
@@ -282,7 +282,7 @@ export function Library() {
           <div class="two">
             {['Watchlist', 'Watched'].map((name) => <button key={name} aria-pressed={name === list} onClick={() => { view({ list: name }); settle(); }}>{name}</button>)}
             {shown.length > 1 && <Sort key={list} sorts={sorts} order={order} sorted={!!chosen.by && (order.back || order.by !== 'Date')} choose={(name) => { setSort(list, turnTo(sorts, order, name)); settle(); }} />}
-            <button class="find" aria-label="Find a film, an actor, or a director" onClick={() => { view({ finding: true }); scrollTo(0, 0); requestAnimationFrame(() => field.current?.focus({ preventScroll: true })); }}><Glass /></button>
+            <button class="find" aria-label="Find a film, an actor, or a director" onClick={() => { atOnce(() => view({ finding: true })); field.current?.focus({ preventScroll: true }); scrollTo(0, 0); }}><Glass /></button>
           </div>
         )}
       </header>
