@@ -37,7 +37,7 @@ function fromHsv(h: number, s: number, v: number): RGB {
   return [5, 3, 1].map((n) => { const k = (n + h * 6) % 6; return 255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))); });
 }
 
-export const READ = 5;
+export const READ = 6;
 /** What a poster gives the pictures. */
 export interface Look {
   /** Raised when posters are read differently, and every one is read again. */
@@ -83,7 +83,18 @@ export function palette(pixels: RGB[]): string[] {
   return filled(pixels, strong.length ? strong : strongest(pixels, 0.25, 0.15));
 }
 const mean = (list: RGB[]) => [0, 1, 2].map((i) => list.reduce((sum, p) => sum + p[i], 0) / list.length);
-function strongest(pixels: RGB[], sat: number, val: number): string[] {
+/** How far apart two colours look, about 0.02 when they can only just be told apart and 1 from black to white. */
+export function apart(a: string, b: string): number {
+  const seen = (c: string) => {
+    const [r, g, b] = rgb(c).map((v) => (v / 255 > 0.04045 ? ((v / 255 + 0.055) / 1.055) ** 2.4 : v / 255 / 12.92));
+    const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0815 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b);
+    return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+  };
+  const p = seen(a), q = seen(b);
+  return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+}
+const SAME = 0.075, APART = 0.13, CLEAR = 0.17; // nearer than the first, two ribbons look like one colour twice. One that is added has to be further off, and a tone further still if it can
+function strongest(pixels: RGB[], sat: number, val: number, least = 25): string[] {
   const bins = new Map<number, { weight: number; pixels: [number, RGB][] }>();
   for (const p of pixels) {
     const [h, s, v] = toHsv(p);
@@ -96,29 +107,36 @@ function strongest(pixels: RGB[], sat: number, val: number): string[] {
   }
   const kept: [number, string][] = [];
   for (const [bin, { pixels: near }] of [...bins].sort((a, b) => b[1].weight - a[1].weight)) {
-    if (near.length < 25 || kept.some(([k]) => Math.min(Math.abs(bin - k), 18 - Math.abs(bin - k)) < 2)) continue;
+    if (near.length < least || kept.some(([k]) => Math.min(Math.abs(bin - k), 18 - Math.abs(bin - k)) < 2)) continue;
     near.sort((a, b) => b[0] - a[0]);
     let [h, s, v] = toHsv(mean(near.slice(0, Math.max(8, Math.floor(near.length / 12))).map(([, p]) => p)));
     s = Math.min(s, 0.8); v = Math.min(v, 0.93);
     while (contrast(hex(fromHsv(h, s, v)), GROUND) < 4.6) { if (v < 1) v = Math.min(1, v + 0.04); else s = Math.max(0, s - 0.05); }
+    if (kept.some(([, c]) => apart(c, hex(fromHsv(h, s, v))) < SAME)) continue;
     kept.push([bin, hex(fromHsv(h, s, v))]);
     if (kept.length === 3) break;
   }
   return kept.map(([, c]) => c);
 }
-/** Fewer than three are filled up with the poster's palest tone. */
+/** Fewer than three are filled up: with the poster's palest tone, then with a weaker colour of it, and then with the nearest tone that is clearly another. */
 function filled(pixels: RGB[], colours: string[]): string[] {
-  if (colours.length < 3) {
-    // How light each one is, worked out once: there are tens of thousands, and everything on the page waits for this.
-    const lit = pixels.map((p): [number, RGB] => [light(p), p]).sort((a, b) => b[0] - a[0]);
-    let pale = mean(lit.slice(0, Math.max(1, Math.floor(lit.length / 10))).map(([, p]) => p));
-    while (contrast(hex(pale), GROUND) < 7) pale = pale.map((v) => v + (255 - v) * 0.1);
-    for (let part = 1; colours.length < 3; part -= 0.15) {
-      let shade = part;
-      while (contrast(mix(hex(pale), GROUND, shade), GROUND) < 4.6) shade += 0.02;
-      colours.push(mix(hex(pale), GROUND, shade));
-    }
-  }
+  if (colours.length >= 3) return colours;
+  const far = (c: string) => Math.min(1, ...colours.map((other) => apart(c, other))), add = (c: string) => { if (colours.length < 3 && far(c) >= APART) colours.push(c); };
+  // How light each one is, worked out once: there are tens of thousands, and everything on the page waits for this.
+  const lit = pixels.map((p): [number, RGB] => [light(p), p]).sort((a, b) => b[0] - a[0]);
+  let pale = mean(lit.slice(0, Math.max(1, Math.floor(lit.length / 10))).map(([, p]) => p));
+  while (contrast(hex(pale), GROUND) < 7) pale = pale.map((v) => v + (255 - v) * 0.1);
+  add(hex(pale));
+  // A weaker colour counts only when there is enough of it to be seen, and not as the noise in a grey.
+  if (colours.length < 3) strongest(pixels, 0.2, 0.2, pixels.length / 60).forEach(add);
+  // Tones of the palest one: a step darker, a step lighter, and so on, for as long as they can be read.
+  const tones = Array.from({ length: 24 }, (_, i) => (i % 2 ? mix('#ffffff', hex(pale), (i + 1) * 0.04) : mix(hex(pale), GROUND, 1 - i * 0.025))).filter((c) => contrast(c, GROUND) >= 4.6);
+  // When two are missing they are chosen together, because the darker one can leave no room for the other.
+  let best = 0, chosen: string[] = [];
+  const weigh = (some: string[], room: number) => { if (Math.min(CLEAR, room) > best) { best = Math.min(CLEAR, room); chosen = some; } };
+  if (colours.length === 2) for (const c of tones) weigh([c], far(c));
+  if (colours.length === 1) for (const [i, a] of tones.entries()) for (const b of tones.slice(i + 1)) weigh([a, b], Math.min(far(a), far(b), apart(a, b)));
+  colours.push(...chosen);
   return colours;
 }
 

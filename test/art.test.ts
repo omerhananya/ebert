@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { apart, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { PILLARS } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -180,4 +180,17 @@ test('pictures: a heavy line is in front of the name for its whole length, or no
 test('a colour is made light enough for small words, and left alone when it is already', () => {
   for (const c of ['#7a1f1f', '#2a3f8f', '#000000', GROUND]) assert.ok(contrast(legible(c), GROUND) >= 4.5, c);
   assert.equal(legible('#e1985b'), '#e1985b');
+});
+
+test('colours: a film never has the same one twice, however few its poster has', () => {
+  const few: [number, number, number][][] = [
+    [...fill([250, 220, 60], 900), ...fill([225, 70, 45], 200), ...fill([5, 5, 5], 300)], // yellow all over, like Little Miss Sunshine
+    [...fill([170, 165, 160], 300), ...fill([20, 20, 20], 900)], // black and white
+    [...fill([40, 130, 190], 500), ...fill([8, 8, 12], 900)], // one colour in the dark
+  ] as [number, number, number][][];
+  for (const poster of few) {
+    const three = palette(poster);
+    for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) assert.ok(apart(three[a], three[b]) >= 0.12, three.join(' ')); // three greys that can all be read have no more room than this
+    for (const c of three) assert.ok(contrast(c, GROUND) >= 4.5, c);
+  }
 });
