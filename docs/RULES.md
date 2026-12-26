@@ -134,7 +134,7 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 
 Tested in `test/guide.test.ts`. Its text is in `content/guide.json`.
 
-- **What is in it:** only what has been checked against a published book. Each chapter names the book and its pages, and `npm run validate` turns down one that does not. What has no checked text is left out.
+- **What is in it:** only what has been checked against a published book. Each chapter ends with the book's title and the pages, and `npm run validate` turns down one that does not. What has no checked text is left out.
 - **Parts and chapters:** each chapter is in one part. A part is shown once it has a chapter. In a chapter the bar at the bottom holds the chapters of its part, and the bead of the open one is full. Their names are there only while a finger slides along them. Only the last of them ends with a link to the next part, or, on the way from a film, to the first chapter there.
 - **Films to look for:** named by the book, with their number at TMDB, which finds the poster. A film that is on the phone opens its page, and is marked once it has been seen. Another one is added when it is opened, as in Lineage. The first in a chapter is large.
 - **Your moment:** beside a film that a chapter names, a link to the first moment the reader kept there that is about the chapter's pillar. Their words are not shown in the Guide.
