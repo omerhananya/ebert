@@ -1,0 +1,497 @@
+{
+  "film": {
+    "title": "Ocean's Eleven",
+    "year": 2001,
+    "director": "Steven Soderbergh",
+    "runtime": 116,
+    "letterboxd": "https://letterboxd.com/film/oceans-eleven-2001/",
+    "tmdbId": 161
+  },
+  "sources": [
+    { "id": "soderbergh-ac", "person": "Steven Soderbergh", "role": "filmmaker", "job": "Director and cinematographer", "outlet": "American Cinematographer", "year": 2002, "url": "https://stevensoderbergh.net/articles/2002/cinematographer.php", "access": "second-hand", "quotedBy": "Steven Soderbergh Online, a fan site that reprints the article" },
+    { "id": "plannette", "person": "James Plannette", "role": "filmmaker", "job": "Gaffer", "outlet": "American Cinematographer", "year": 2002, "url": "https://stevensoderbergh.net/articles/2002/cinematographer.php", "access": "second-hand", "quotedBy": "Steven Soderbergh Online, a fan site that reprints the article" },
+    { "id": "soderbergh-arena", "person": "Steven Soderbergh", "role": "filmmaker", "job": "Director and cinematographer", "outlet": "Arena", "year": 2002, "url": "https://stevensoderbergh.net/articles/2002/arena.php", "access": "second-hand", "quotedBy": "Steven Soderbergh Online, a fan site that reprints the interview" },
+    { "id": "soderbergh-movieline", "person": "Steven Soderbergh", "role": "filmmaker", "job": "Director and cinematographer", "outlet": "Movieline", "year": 2002, "url": "https://stevensoderbergh.net/articles/2002/movieline-outtakes.php", "access": "second-hand", "quotedBy": "Steven Soderbergh Online, a fan site that reprints the interview" },
+    { "id": "soderbergh-notes", "person": "Steven Soderbergh", "role": "filmmaker", "job": "Director and cinematographer", "outlet": "Production notes, published by Cinema.com", "year": 2001, "url": "https://cinema.com/articles/697/oceans-11-production-notes.phtml", "access": "first-hand" },
+    { "id": "soderbergh-plan", "person": "Steven Soderbergh", "role": "filmmaker", "job": "Director and cinematographer", "outlet": "Production notes", "year": 2001, "url": "https://stevensoderbergh.net/info/notes_O11_layingtheplan.php", "access": "second-hand", "quotedBy": "Steven Soderbergh Online, a fan site that reprints the notes" },
+    { "id": "griffin", "person": "Ted Griffin", "role": "filmmaker", "job": "Screenwriter", "outlet": "Production notes", "year": 2001, "url": "https://stevensoderbergh.net/info/notes_O11_layingtheplan.php", "access": "second-hand", "quotedBy": "Steven Soderbergh Online, a fan site that reprints the notes" },
+    { "id": "messina", "person": "Philip Messina", "role": "filmmaker", "job": "Production designer", "outlet": "Production notes, published by Cinema.com", "year": 2001, "url": "https://cinema.com/articles/697/oceans-11-production-notes.phtml", "access": "first-hand" },
+    { "id": "kurland", "person": "Jeffrey Kurland", "role": "filmmaker", "job": "Costume designer", "outlet": "Production notes, published by Cinema.com", "year": 2001, "url": "https://cinema.com/articles/697/oceans-11-production-notes.phtml", "access": "first-hand" },
+    { "id": "holmes-irishtimes", "person": "David Holmes", "role": "filmmaker", "job": "Composer", "outlet": "The Irish Times", "year": 2002, "url": "https://www.irishtimes.com/culture/sound-on-a-shared-wavelength-1.1048922", "access": "first-hand" },
+    { "id": "holmes-hotpress", "person": "David Holmes", "role": "filmmaker", "job": "Composer", "outlet": "Hot Press", "year": 2002, "url": "https://www.hotpress.com/music/all-the-way-up-to-11-1672991", "access": "first-hand" },
+    { "id": "cheadle", "person": "Don Cheadle", "role": "filmmaker", "job": "Actor", "outlet": "People’s Party with Talib Kweli", "year": 2019, "url": "https://uproxx.com/movies/cockney-accent-cheadle-oceans-11", "access": "second-hand", "quotedBy": "Uproxx" },
+    { "id": "zacharek", "person": "Stephanie Zacharek", "role": "critic", "outlet": "Salon", "year": 2001, "url": "https://www.salon.com/2001/12/07/oceans_11/", "access": "first-hand" },
+    { "id": "honeycutt", "person": "Kirk Honeycutt", "role": "critic", "outlet": "The Hollywood Reporter", "year": 2001, "url": "https://www.hollywoodreporter.com/movies/movie-news/oceans-eleven-2001-review-953698/", "access": "first-hand" },
+    { "id": "fuchs", "person": "Cynthia Fuchs", "role": "critic", "outlet": "PopMatters", "year": 2001, "url": "https://www.popmatters.com/oceans-eleven-steven-soderbergh-2001", "access": "first-hand" },
+    { "id": "savlov", "person": "Marc Savlov", "role": "critic", "outlet": "The Austin Chronicle", "year": 2001, "url": "https://www.austinchronicle.com/screens/oceans-eleven-11917176/", "access": "first-hand" },
+    { "id": "dewaal", "person": "Shaun de Waal", "role": "critic", "outlet": "Mail & Guardian", "year": 2002, "url": "https://mg.co.za/article/2002-02-01-he-did-it-his-way", "access": "first-hand" },
+    { "id": "teachout", "person": "Terry Teachout", "role": "critic", "outlet": "Crisis Magazine", "year": 2002, "url": "https://crisismagazine.com/vault/film-stylishness-and-its-discontents", "access": "first-hand" },
+    { "id": "walsh", "person": "David Walsh", "role": "critic", "outlet": "World Socialist Web Site", "year": 2001, "url": "https://www.wsws.org/en/articles/2001/12/ocea-d11.html", "access": "first-hand" },
+    { "id": "hassenger", "person": "Jesse Hassenger", "role": "critic", "outlet": "Paste", "year": 2021, "url": "https://pastemagazine.com/movies/steven-soderbergh/oceans-eleven-steven-soderbergh", "access": "first-hand" },
+    { "id": "udell", "person": "Phil Udell", "role": "critic", "job": "Music critic", "outlet": "Hot Press", "year": 2002, "url": "https://www.hotpress.com/music/music-from-the-motion-picture-ocean8217s-eleven-1636502", "access": "first-hand" },
+    { "id": "bordwell", "person": "David Bordwell", "role": "scholar", "job": "Film historian", "outlet": "Observations on Film Art", "year": 2017, "url": "https://www.davidbordwell.net/blog/2017/10/12/one-last-big-job-how-heist-movies-tell-their-stories/", "access": "first-hand" },
+    { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
+  ],
+  "line": {
+    "text": "I wanted it to be sparkling.",
+    "person": "Steven Soderbergh",
+    "source": "soderbergh-notes"
+  },
+  "pillars": {
+    "story": {
+      "title": "A team is gathered to rob three casinos.",
+      "notes": [
+        {
+          "text": "Fresh out of prison, Danny Ocean gathers a team to rob three Las Vegas casinos. Seeing the team being put together is part of the joy in a caper, Soderbergh says. One critic points out that these thieves never raise their voices.",
+          "spoiler": "light",
+          "sources": ["soderbergh-plan", "honeycutt"]
+        },
+        {
+          "text": "The film remakes one from 1960 with Frank Sinatra and the Rat Pack. Griffin, the screenwriter, had never seen it, and says he had no reverence for it. For one critic the new film is a remake that’s not quite a remake.",
+          "spoiler": "none",
+          "sources": ["griffin", "fuchs"]
+        },
+        {
+          "text": "Griffin wanted each of the eleven to be memorable. Are they? There are so many that only a few are drawn as well as they should be, says one critic. Another calls the characters stick figures.",
+          "spoiler": "none",
+          "sources": ["griffin", "zacharek", "teachout"]
+        }
+      ],
+      "after": {
+        "text": "Soderbergh says the trick was to lay out the heist, but not in such detail that you know what’s coming. A film scholar notes that the plots of the Ocean’s films hide key information about the plan.",
+        "spoiler": "full",
+        "sources": ["soderbergh-plan", "bordwell"]
+      }
+    },
+    "acting": {
+      "title": "Movie stars who make it look easy.",
+      "notes": [
+        {
+          "text": "Performing with apparent ease takes a real knack, Soderbergh says. Before they started he told everyone: “If anybody gets smug, we’re dead.” One critic thinks he gives actors the space to find their most natural rhythms.",
+          "quote": { "text": "If anybody gets smug, we’re dead.", "source": "soderbergh-arena" },
+          "spoiler": "none",
+          "sources": ["soderbergh-movieline", "soderbergh-arena", "zacharek"]
+        },
+        {
+          "text": "Brad Pitt came up with the idea that Rusty should be eating all the time, and wanted to overlap dialogue with George Clooney. One critic finds the banter between the two charming. Another finds it strangely flabby.",
+          "spoiler": "none",
+          "sources": ["soderbergh-arena", "savlov", "teachout"]
+        },
+        {
+          "text": "Don Cheadle plays the explosives expert with a Cockney accent. It is marvelous to one critic and unconvincing to another. Cheadle jokes that he was in a trailer with a speech coach while the others played basketball and poker.",
+          "spoiler": "none",
+          "sources": ["honeycutt", "fuchs", "cheadle"]
+        }
+      ],
+      "after": {
+        "text": "Soderbergh told Julia Roberts that he wanted Tess to be justifiably angry and hurt until the very end. One critic feels a crackle in her scenes with Clooney, and says there aren’t enough of them. For another, the relationship is dead in the water.",
+        "spoiler": "full",
+        "sources": ["soderbergh-arena", "zacharek", "walsh"]
+      }
+    },
+    "staging": {
+      "title": "A real casino, and sets built to match.",
+      "notes": [
+        {
+          "text": "The company spent nearly five weeks filming at the Bellagio in Las Vegas. Messina, the production designer, also had twenty sets built. To one critic, the sets and the real casinos bind seamlessly together.",
+          "spoiler": "none",
+          "sources": ["messina", "honeycutt"]
+        },
+        {
+          "text": "Soderbergh wanted the look fairly low-key until the film hits Las Vegas. There, Messina used warm reds and yellows for the front of the house, and a cooler palette for the rooms at the back.",
+          "spoiler": "none",
+          "sources": ["soderbergh-notes", "messina"]
+        },
+        {
+          "text": "The wardrobe was meant to seem theatrical without being unreal, Soderbergh says. Kurland, the costume designer, saw Danny as the Cary Grant of the movie. He and Brad Pitt came up with a sleek, streamlined look for Rusty. One critic tells us to watch out for Pitt’s clothes.",
+          "spoiler": "none",
+          "sources": ["soderbergh-notes", "kurland", "dewaal"]
+        }
+      ],
+      "after": {
+        "text": "The vault had to go through two explosions and come back to being pristine, Messina says. Its roof lifted off on motors. Plannette, who handled the lighting, had lights above the ceiling, and used fewer of them after the explosion.",
+        "spoiler": "full",
+        "sources": ["messina", "plannette"]
+      }
+    },
+    "camera": {
+      "title": "Always show where everyone is.",
+      "notes": [
+        {
+          "text": "Soderbergh was his own cinematographer, under the name Peter Andrews. He likes people to be comfortable with where everyone is and where each is going. One critic calls the camerawork elegant, and says it takes you backstage at the Bellagio.",
+          "spoiler": "none",
+          "sources": ["soderbergh-ac", "honeycutt"]
+        },
+        {
+          "text": "There is a lot of movement in the film, Soderbergh says. Messina connected all the back hallways into one large set, knowing that Soderbergh would film them. He did, in many tracking shots.",
+          "spoiler": "none",
+          "sources": ["soderbergh-ac", "messina"]
+        },
+        {
+          "text": "Plannette, who handled the lighting, says they wanted the movie to look as if it wasn’t lit at all. The yellow glow of the casino and hotel interiors, says one critic, makes the Las Vegas scenery vivid and a little bit otherworldly.",
+          "spoiler": "none",
+          "sources": ["plannette", "hassenger"]
+        }
+      ],
+      "after": {
+        "text": "Tess’s long walk across the casino floor was added after they had finished shooting, because Soderbergh felt a beat was missing. One critic likens the staging of the robbery to a big-budget ballet, and calls it by far the best part.",
+        "spoiler": "full",
+        "sources": ["soderbergh-arena", "teachout"]
+      }
+    },
+    "sound": {
+      "title": "A retro score that should sound modern.",
+      "notes": [
+        {
+          "text": "Holmes, the composer, says he and Soderbergh agreed on no Rat Pack influences, and that even with a retro feel it should sound completely modern. One critic says his cool, jazzy score makes this film feel hipper than Sinatra’s.",
+          "spoiler": "none",
+          "sources": ["holmes-hotpress", "honeycutt"]
+        },
+        {
+          "text": "Holmes looked at the instruments on old records by Quincy Jones and Arthur Lyman, and applied them to his own pieces. Aside from the jazz, one critic hears bursts of funk and pulsating electronica.",
+          "spoiler": "none",
+          "sources": ["holmes-hotpress", "udell"]
+        },
+        {
+          "text": "For Holmes it is all about talking to the picture with the music. Where Soderbergh cut in a triple freeze-frame, the music does a stop, a jump and a skip, and then it’s back into the groove.",
+          "spoiler": "none",
+          "sources": ["holmes-irishtimes"]
+        }
+      ],
+      "after": {
+        "text": "Soderbergh wanted the end to be elegant. Debussy’s Clair de lune is one of his favorite pieces, and he says he stole its use from The Right Stuff. The scene at the fountains now hits one critic differently, because Bernie Mac and Carl Reiner have died.",
+        "spoiler": "full",
+        "sources": ["soderbergh-movieline", "hassenger"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Love",
+      "words": ["ex-wife", "former wife", "tess", "romantic comedy"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Danny also wants to win back his ex-wife. To one critic this gives the heist hot blood; to another it smacks of cynicism.",
+          "spoiler": "light",
+          "sources": ["honeycutt", "teachout"]
+        },
+        {
+          "pillar": "acting",
+          "text": "The scenes between Roberts and Clooney have a noticeable crackle, says one critic. To another, the two hardly seem to know each other.",
+          "spoiler": "light",
+          "sources": ["dewaal", "walsh"]
+        },
+        {
+          "pillar": "staging",
+          "text": "With Benedict, Tess wears incredible jewelry. At one point Kurland gets away from the glamorous look, to show the Tess Ocean personality.",
+          "spoiler": "light",
+          "sources": ["kurland"]
+        },
+        {
+          "pillar": "camera",
+          "text": "When Danny and Tess meet in the restaurant, Soderbergh wanted classical Hollywood close-ups, warm and appealing.",
+          "spoiler": "light",
+          "sources": ["soderbergh-ac"]
+        }
+      ]
+    },
+    {
+      "name": "Past",
+      "words": ["throwback", "old vegas", "outdated profession", "forties studio", "retro feel", "golden age"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Soderbergh calls the film a throwback to an earlier period in cinema. Griffin calls con-artistry an outdated profession.",
+          "spoiler": "none",
+          "sources": ["soderbergh-notes", "griffin"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Elliott Gould’s Reuben could easily make it in the old Vegas, says one critic, but can’t hold it together in the new one.",
+          "spoiler": "light",
+          "sources": ["zacharek"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Reuben’s house is the one throwback to the 1950s and 60s. Messina found no such homes left in Las Vegas, and used Palm Springs.",
+          "spoiler": "none",
+          "sources": ["messina"]
+        },
+        {
+          "pillar": "camera",
+          "text": "The last ten minutes, with Tess’s long walk, shift into the mode of a Forties studio movie, Soderbergh says.",
+          "spoiler": "full",
+          "sources": ["soderbergh-arena"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Holmes speaks of a retro feel that should also sound modern. The soundtrack has much in common with the genre’s golden age, says one critic.",
+          "spoiler": "none",
+          "sources": ["holmes-hotpress", "udell"]
+        }
+      ]
+    },
+    {
+      "name": "Artifice",
+      "words": ["artifice", "artificial", "theatrical", "fake identity", "disguises"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "The heist film is a highly artificial genre, writes a film scholar. One critic sees Soderbergh shift here into sheer artifice.",
+          "spoiler": "none",
+          "sources": ["bordwell", "honeycutt"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Reiner’s old flimflammer concocts a fake identity: a tycoon named Lyman Zerga. The Malloy brothers have six disguises each, and six personalities to match.",
+          "spoiler": "full",
+          "sources": ["zacharek", "kurland"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Soderbergh told his designers that he would become more and more theatrical as the movie went on.",
+          "spoiler": "none",
+          "sources": ["soderbergh-notes"]
+        },
+        {
+          "pillar": "camera",
+          "text": "It is a different way of shooting from Traffic, Soderbergh says: very constructed, composed and theatrical.",
+          "spoiler": "none",
+          "sources": ["soderbergh-plan"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Whenever Brad Pitt is on screen",
+      "notice": "Whether he is eating. It was his own idea that he should be, all the time.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["soderbergh-arena"]
+    },
+    {
+      "trigger": "The first scenes in Las Vegas",
+      "notice": "The colours. Soderbergh did not want them too intense in the early part of the movie.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["soderbergh-notes"]
+    },
+    {
+      "trigger": "When the whole group is in one room",
+      "notice": "How the shots establish where everyone is, with enough depth and geometry to be interesting to look at.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["soderbergh-ac"]
+    },
+    {
+      "trigger": "When the picture freezes three times",
+      "notice": "The stop, the jump and the skip in the music.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["holmes-irishtimes"]
+    },
+    {
+      "trigger": "A room full of machines, all in blue",
+      "notice": "The lights are in the floor. Soderbergh had turned a magazine picture upside down by accident.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["soderbergh-ac"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is it enough for a film to be fun?",
+      "views": [
+        {
+          "text": "Fun is the key to it, and it radiates from the faces of the stars.",
+          "quote": { "text": "It’s a kick, it’s a gas", "source": "savlov" },
+          "spoiler": "none",
+          "sources": ["savlov"]
+        },
+        {
+          "text": "What seemed minor on release looks better with age.",
+          "quote": { "text": "strangely truthful", "source": "hassenger" },
+          "spoiler": "full",
+          "sources": ["hassenger"]
+        },
+        {
+          "text": "Mildly entertaining, but without commitment or charm.",
+          "quote": { "text": "it isn’t even close to enough", "source": "teachout" },
+          "spoiler": "light",
+          "sources": ["teachout"]
+        },
+        {
+          "text": "Empty, without deep feeling or purpose. Soderbergh doesn’t believe in his own material.",
+          "quote": { "text": "a waste of time", "source": "walsh" },
+          "spoiler": "light",
+          "sources": ["walsh"]
+        }
+      ]
+    },
+    {
+      "question": "Does the love story work?",
+      "views": [
+        {
+          "text": "Yes. The one problem is that there aren’t enough scenes between Roberts and Clooney.",
+          "quote": { "text": "a satisfying crackle", "source": "zacharek" },
+          "spoiler": "light",
+          "sources": ["zacharek"]
+        },
+        {
+          "text": "It has a nicely bittersweet tang, but not the heat or longing of Out of Sight.",
+          "spoiler": "full",
+          "sources": ["hassenger"]
+        },
+        {
+          "text": "Tess looks lost in the plot, and the choice she has to make between the two men is unbelievable.",
+          "quote": { "text": "you might be disappointed", "source": "fuchs" },
+          "spoiler": "full",
+          "sources": ["fuchs"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Soderbergh kept forgetting that the hotel suite was a set. At one point his assistant director, sitting on the couch, instinctively picked up the room service menu from the coffee table.",
+      "spoiler": "none",
+      "sources": ["soderbergh-notes"]
+    },
+    {
+      "text": "Nobody left the set when they were done, for fear of missing Carl Reiner being hilarious. Soderbergh would be working fifteen feet away from the circle around him, and had to tell them to knock it off.",
+      "spoiler": "none",
+      "sources": ["soderbergh-movieline", "soderbergh-arena"]
+    },
+    {
+      "text": "Soderbergh told Pitt that no doctor on call at a casino looks like him. The hair person offered the wig Mike Myers uses to rehearse Austin Powers. Pitt kept walking around the casino with it on.",
+      "spoiler": "full",
+      "sources": ["soderbergh-arena"]
+    },
+    {
+      "text": "Holmes saw a little caption about the film in the Daily Mirror one night, when he came in from a club. He called Soderbergh straight away and said he’d love to do it.",
+      "spoiler": "none",
+      "sources": ["holmes-hotpress"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.39,
+      "url": "https://moviebuff.com/oceans-eleven"
+    }
+  },
+  "reading": [
+    {
+      "title": "Smooth Operators: Ocean’s Eleven",
+      "author": "Douglas Bankston",
+      "outlet": "American Cinematographer, reprinted by Steven Soderbergh Online",
+      "year": 2002,
+      "kind": "interview",
+      "minutes": 21,
+      "spoiler": "full",
+      "url": "https://stevensoderbergh.net/articles/2002/cinematographer.php",
+      "covers": "Soderbergh and his gaffer on lighting, film stock and camera movement.",
+      "sources": ["soderbergh-ac", "plannette"]
+    },
+    {
+      "title": "The Master: Steven Soderbergh",
+      "author": "Stephen Rebello",
+      "outlet": "Arena, reprinted by Steven Soderbergh Online",
+      "year": 2002,
+      "kind": "interview",
+      "minutes": 9,
+      "spoiler": "full",
+      "url": "https://stevensoderbergh.net/articles/2002/arena.php",
+      "covers": "Soderbergh on the cast, and on a shot he added late.",
+      "sources": ["soderbergh-arena"]
+    },
+    {
+      "title": "One last big job: How heist movies tell their stories",
+      "author": "David Bordwell",
+      "outlet": "Observations on Film Art",
+      "year": 2017,
+      "kind": "essay",
+      "minutes": 27,
+      "spoiler": "full",
+      "url": "https://www.davidbordwell.net/blog/2017/10/12/one-last-big-job-how-heist-movies-tell-their-stories/",
+      "covers": "A history of heist plots, with a short passage on the Ocean’s films. Gives away many other films.",
+      "sources": ["bordwell"]
+    },
+    {
+      "title": "“Ocean’s Eleven”",
+      "author": "Stephanie Zacharek",
+      "outlet": "Salon",
+      "year": 2001,
+      "kind": "review",
+      "minutes": 7,
+      "spoiler": "light",
+      "url": "https://www.salon.com/2001/12/07/oceans_11/",
+      "covers": "An admiring review, mostly about Clooney and Gould.",
+      "sources": ["zacharek"]
+    },
+    {
+      "title": "Film: Stylishness and Its Discontents",
+      "author": "Terry Teachout",
+      "outlet": "Crisis Magazine",
+      "year": 2002,
+      "kind": "review",
+      "minutes": 5,
+      "spoiler": "light",
+      "url": "https://crisismagazine.com/vault/film-stylishness-and-its-discontents",
+      "covers": "A disappointed review by an admirer of Out of Sight and The Limey.",
+      "sources": ["teachout"]
+    }
+  ],
+  "drewOn": [
+    { "title": "Ghostbusters", "year": 1984, "sources": ["soderbergh-movieline"] },
+    { "title": "The Hot Rock", "year": 1972, "sources": ["soderbergh-movieline"] },
+    { "title": "The Right Stuff", "year": 1983, "sources": ["soderbergh-movieline"] }
+  ],
+  "terms": [
+    {
+      "term": "Tracking shot",
+      "definition": "The frame travels through space: forward, backward, or to the side.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Close-up",
+      "definition": "A framing that shows something large, most often a person’s head from the neck up, or a thing of about that size.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "American Cinematographer’s own page for “Smooth Operators” (theasc.com)",
+      "why": "It answered with a server error (520). The article was read in a fan site’s reprint, so it is marked second-hand. Worth comparing by hand."
+    },
+    {
+      "what": "Roger Ebert, Screen Daily, Slant, DVD Savant and The Harvard Crimson reviews; Live Design on the sets; Jazzwise, BMI and an Associated Press profile of Clooney",
+      "why": "Their sites refused automated requests. Worth reading by hand."
+    },
+    {
+      "what": "Soderbergh’s 2014 Directors Guild interview, as quoted by SlashFilm",
+      "why": "Read there, not at the Guild. It is about all three Ocean’s films, and the scene it describes is from Ocean’s Thirteen."
+    },
+    {
+      "what": "Ted Griffin on the Script Apart podcast",
+      "why": "Only the episode description was readable, with no transcript."
+    },
+    {
+      "what": "Filmtracks’ review of the score",
+      "why": "The page does not say who wrote the review."
+    },
+    {
+      "what": "Jaws",
+      "why": "The production notes say Soderbergh drew inspiration from it, but in his own words it is a favourite and a model of entertainment, not something he worked from."
+    },
+    {
+      "what": "Average shot length and minutes of music",
+      "why": "No source found that states them."
+    },
+    {
+      "what": "Trivia lists, encyclopedias and user reviews",
+      "why": "Not named, first-hand sources."
+    }
+  ]
+}
