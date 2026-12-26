@@ -184,6 +184,8 @@ const TAU = Math.PI * 2;
 const { sin, cos, max, min, floor, abs } = Math;
 /** A sine wave with pointed tips. */
 const zig = (a: number) => Math.asin(0.9 * sin(a)) / 1.1198;
+/** A number for a text, always the same one. */
+export const seed = (text: string) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.codePointAt(0)!, 16777619) >>> 0; return h; };
 /** The same numbers every time for the same seed, so a film's pictures never change between visits. */
 function dice(seed: number) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
 
@@ -849,7 +851,6 @@ export interface Twist { kind: 0 | 1 | 2 | 3; turns: number; hand: 1 | -1; waist
 
 /** The same film and theme always give the same weave, and themes next to each other in a film never share a kind. */
 export function twistOf(film: string, theme: string, index: number): Twist {
-  const seed = (text: string) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.codePointAt(0)!, 16777619) >>> 0; return h; };
   let state = seed(`${film}/${theme}`);
   const next = () => { state = (state + 0x6d2b79f5) >>> 0; let x = state; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 2 ** 32; };
   return {

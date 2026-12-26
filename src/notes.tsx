@@ -3,6 +3,7 @@ import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStops, drawWords, FEET, GROUND, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
 import { bare, isWatched, lastTime, markdownOf, plain, returning, sortWatched, WATCHED_SORTS, wordsOf, type Film, type Note, type Source, type Words } from './library.ts';
+import { another, placeOf, QUESTIONS, questionsFor } from './ask.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
@@ -11,25 +12,25 @@ import { send } from './send.ts';
 import { edit, useStore, wantLook } from './store.ts';
 import { AGAIN, go } from './way.ts';
 
-export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillar }: Pick<Note, 'moment' | 'review' | 'from' | 'pillar'> = {}) {
+export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillar, question }: Pick<Note, 'moment' | 'review' | 'from' | 'pillar' | 'question'> = {}) {
   const now = new Date().toISOString();
-  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now, ...(moment && { moment }), ...(review && { review }), ...(from && { from }), ...(pillar && { pillar }) });
+  notes.push({ id: crypto.randomUUID(), filmId, text: text.trim(), createdAt: now, updatedAt: now, ...(moment && { moment }), ...(review && { review }), ...(from && { from }), ...(pillar && { pillar }), ...(question && { question }) });
 }
 
-const ABOUT = ' about'; // what a draft is about is kept beside it
+const ABOUT = ' about', ASKED = ' asked'; // what a draft is about is kept beside it, and the question it answers: its id, or nothing once it was skipped
 /** Words being written, kept safe under `key` before they are saved. */
 export function useDraft(key: string, before = '') {
   const { library } = useStore();
   return {
     text: library.unsaved[key] ?? before,
     write: (value: string) => { void edit((l) => { if (value !== before) l.unsaved[key] = value; else delete l.unsaved[key]; }); },
-    save: (change: (notes: Note[]) => void) => edit((l) => { change(l.notes); delete l.unsaved[key]; delete l.unsaved[key + ABOUT]; }),
+    save: (change: (notes: Note[]) => void) => edit((l) => { change(l.notes); delete l.unsaved[key]; delete l.unsaved[key + ABOUT]; delete l.unsaved[key + ASKED]; }),
   };
 }
 
 const about = (w: Words, pillar: Pillar | null | undefined = w.pillar) => [w.kind, pillar && pillarName(pillar), w.date && day(w.date)].filter(Boolean).join(', ');
-/** The words themselves. A line he kept stands in quotation marks, over who wrote it. */
-const Said = ({ words: { text, from } }: { words: Words }) => <><span class={size(text)}>{from ? `“${text}”` : text}</span>{from && <span class="caption soft">{from.author} ({from.outlet})</span>}</>;
+/** The words themselves, under the question they answer. A line he kept stands in quotation marks, over who wrote it. */
+const Said = ({ words: { text, from, question } }: { words: Words }) => <>{question && <span class="caption soft">{question}</span>}<span class={size(text)}>{from ? `“${text}”` : text}</span>{from && <span class="caption soft">{from.author} ({from.outlet})</span>}</>;
 const size = (text: string) => (text.length > 260 ? 'wrote long' : 'wrote');
 
 /** What he wrote about the film before, right under its title. It opens his notes. */
@@ -106,12 +107,13 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
   );
 }
 
-/** Writing, on paper. `under` is what else can be done here. */
-export function Paper({ film, name, idea, text, write, empty = !text.trim(), onSave, about, under }: { film: Film; name: string; about?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
+/** Writing, on paper. `asking` is what can be done about the question it is named after, and `under` is what else can be done here. */
+export function Paper({ film, name, asking, idea, text, write, empty = !text.trim(), onSave, about, under }: { film: Film; name: string; about?: ComponentChildren; asking?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
   return (
     <main class="writing" style={tint(useLook(film))}>
       <Top back={film.title} film={film} />
-      <h1>{name}</h1>
+      <h1 class={asking ? 'question' : undefined} aria-live={asking ? 'polite' : undefined}>{name}</h1>
+      {asking}
       {idea && <p class="body soft">{idea}</p>}
       <div class="sheet-of"><textarea class="words" aria-label={name} placeholder="Write here" value={text} onInput={(e) => write(e.currentTarget.value)} /></div>
       {about}
@@ -131,18 +133,33 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
   const from: Source | undefined = note?.from ?? (piece && { title: piece.title, author: piece.author, outlet: piece.outlet, url: piece.url });
   const key = note?.id ?? (from ? `${film.id} ${from.url}` : page === 'write' ? film.id : `${film.id} ${page}`), { text, write, save } = useDraft(key, note?.text);
   const pillar = PILLARS.find((p) => p === (library.unsaved[key + ABOUT] ?? note?.pillar ?? page.slice(6)));
+  // A question stands over a new note once the film has been seen, and over the note that answered it.
+  const all = questionsFor(film.id, pillar, library.notes.flatMap((n) => (n.filmId === film.id && n.question ? [n.question] : [])));
+  const kept = library.unsaved[key + ASKED], asks = !review && !from && (note ? !!note.question : isWatched(library, film) && all.length > 0);
+  const now = asks && !note ? QUESTIONS.find((q) => q.id === kept) ?? all[0] : undefined, question = asks && kept !== '' ? note?.question ?? now!.text : undefined;
+  const ask = (id?: string) => { void edit((l) => { if (id === undefined) delete l.unsaved[key + ASKED]; else l.unsaved[key + ASKED] = id; }); };
   const back = () => go(filmPath(film, piece ? 'reading' : 'notes')), words = from ? bare(text) : text.trim();
   const keep = async (change: (notes: Note[]) => void) => { if (await save(change)) back(); };
   return (
-    <Paper film={film} name={from ? 'A line to keep' : review ? 'Your review' : 'Your note'} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : review ? 'It stays on this phone. You can copy it to Letterboxd from your notes.' : undefined} text={text} write={write} empty={!words}
+    <Paper film={film} name={from ? 'A line to keep' : review ? 'Your review' : question ?? 'Your note'} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : review ? 'It stays on this phone. You can copy it to Letterboxd from your notes.' : undefined} text={text} write={write} empty={!words}
+      asking={asks && (
+        <div class="asking caption">
+          <span class="soft">{question && now && placeOf(now)}</span>
+          {question === undefined ? <button onClick={() => ask()}>A question</button> : <><button onClick={() => ask('')}>Skip</button>{now && <button onClick={() => ask(another(all, now).id)}>Another</button>}</>}
+        </div>
+      )}
       onSave={() => keep((notes) => {
         const old = note && notes.find((n) => n.id === note.id);
-        if (old) { old.text = words; old.updatedAt = new Date().toISOString(); if (pillar) old.pillar = pillar; else delete old.pillar; } else addNote(notes, film.id, words, { review, from, pillar });
+        if (old) { old.text = words; old.updatedAt = new Date().toISOString(); if (pillar) old.pillar = pillar; else delete old.pillar; if (question) old.question = question; else delete old.question; } else addNote(notes, film.id, words, { review, from, pillar, question });
       })}
       about={!review && !from && (
         <div class="about">
           <p class="caption soft">What is it about? Leave it for the whole film.</p>
-          <Stops on={pillar} film={film} pick={(p) => { void edit((l) => { l.unsaved[key + ABOUT] = p === pillar ? '' : p; }); }} />
+          <Stops on={pillar} film={film} pick={(p) => { void edit((l) => {
+            l.unsaved[key + ABOUT] = p === pillar ? '' : p;
+            // The question goes with the pillar, but never changes over words already written.
+            if (now && question) { if (text.trim()) l.unsaved[key + ASKED] = now.id; else delete l.unsaved[key + ASKED]; }
+          }); }} />
         </div>
       )}
       under={note && <Confirm ask="Delete" sure="Delete it for good" onYes={() => keep((notes) => { notes.splice(notes.findIndex((n) => n.id === note.id), 1); })} />} />
@@ -229,7 +246,7 @@ function Find({ all, query, turn }: Open & { query: string }) {
   const { library } = useStore();
   const field = useRef<HTMLInputElement>(null), wanted = plain(query), films = new Map(library.films.map((f) => [f.id, f]));
   useLayoutEffect(() => { scrollTo(0, 0); field.current?.focus(); }, []);
-  const found = all.filter((w) => plain(`${w.text} ${w.from ? `${w.from.author} ${w.from.title}` : ''}`).includes(wanted) || plain(films.get(w.filmId)!.title).includes(wanted));
+  const found = all.filter((w) => plain(`${w.question ?? ''} ${w.text} ${w.from ? `${w.from.author} ${w.from.title}` : ''}`).includes(wanted) || plain(films.get(w.filmId)!.title).includes(wanted));
   return (
     <div class="plain films">
       <div class="search">

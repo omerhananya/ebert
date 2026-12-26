@@ -1,6 +1,6 @@
 # Rules
 
-Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/feed.test.ts`, `test/guide.test.ts` and `test/tmdb.test.ts`.
+Every choice the app makes, one sentence each. The app rules are tested in `test/library.test.ts`, `test/order.test.ts`, `test/art.test.ts`, `test/feed.test.ts`, `test/guide.test.ts`, `test/ask.test.ts` and `test/tmdb.test.ts`.
 
 ## Films
 
@@ -82,12 +82,13 @@ Up to three films from the watchlist, picked in this order:
 - **Last time:** once the film is watched, the newest words written right after it are shown under the opening, or otherwise the newest of all. They say Today on the day they were written.
 - **Notes:** every note, review draft and Letterboxd review of the film, newest first by the day it was written. A Letterboxd review cannot be changed here.
 - **What a note is about:** one pillar, or the whole film when none is chosen. It is set already when the writing starts from a pillar's page or on a cue in watch mode. Reviews and kept lines have none.
+- **A question over a note:** once a film has been seen, a new note is asked one of the questions in *Film Art*, 12th edition, that belong to the pillar it is about, or to the whole film. Each film has its own fixed order, with those already answered on it last. Another brings the next, and Skip leaves the note without one. Choosing another pillar brings a question about that, unless something has been written already. The question is kept with the note. Tested in `test/ask.test.ts`.
 - **Writing:** what is written is kept from the first letter on, and becomes a note only with Save. Saving a change keeps the note's first date.
 - **A review:** copied to the clipboard as its film opens at Letterboxd. Ebert posts nothing.
 - **Notebook, before anything is written:** ruled lines in the colours of the film seen last, or in grey if none has been seen.
 - **Notebook by film:** opens on the film written about last. Its words stand under the pillar they are about, in the order of the pillars, then those about the whole film, then the lines kept. The posters to choose from go by the newest words.
 - **Notebook by pillar:** opens on the pillar written about last. The films follow by their newest words. The picture at the top is drawn for the first of them.
-- **Notebook search:** finds notes with the text in them or in the film's title, ignoring case, accents and punctuation.
+- **Notebook search:** finds notes with the text in them, in the question they answer, or in the film's title, ignoring case, accents and punctuation.
 - **Notebook as text:** one Markdown file with everything in it, in the same order: a heading for each film, and one with the kind, the pillar and the date for each note.
 - **Kept safe:** notes and marks stay on the phone and are in the backup.
 
