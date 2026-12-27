@@ -92,10 +92,10 @@ function usePictured(): Film | undefined {
 
 const MEANING: { pillar: Pillar; says: string; from: string }[] = [
   { pillar: 'story', says: 'One fold for every 20 minutes of film.', from: 'Running time, from the pack' },
-  { pillar: 'acting', says: 'The genre shapes the line. Drama flows, crime turns sharp, comedy bounces.', from: 'Genres, from TMDB' },
+  { pillar: 'acting', says: 'The words people use for the acting lay the rings: still ones hardly move, deadpan has straight sides, wild bursts.', from: 'The people quoted in the pack, or genres from TMDB' },
   { pillar: 'staging', says: 'A set, traced from the light and dark parts of the poster.', from: 'The poster, from TMDB' },
   { pillar: 'camera', says: 'Frames in the film’s real shape. They move on as often as the film cuts, on average.', from: 'Published frame shapes and shot counts' },
-  { pillar: 'sound', says: 'The words people use for the music choose the movement: buzzing trembles, building swells, quiet barely stirs.', from: 'The people quoted in the pack, or genres from TMDB' },
+  { pillar: 'sound', says: 'The words people use for the sound choose the movement: a pulse beats, strings ring, voices chatter, quiet barely stirs.', from: 'The people quoted in the pack, or genres from TMDB' },
 ];
 
 function Pictures() {

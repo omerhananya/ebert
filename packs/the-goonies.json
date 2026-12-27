@@ -392,7 +392,28 @@
     }
   ],
   "facts": {
-    "frame": { "ratio": 2.39, "url": "https://www.wikidata.org/wiki/Q636043" }
+    "frame": { "ratio": 2.39, "url": "https://www.wikidata.org/wiki/Q636043" },
+    "sound": [
+      {
+        "word": "voices",
+        "sources": [
+          "ebert",
+          "sterritt",
+          "quan",
+          "eggert"
+        ]
+      }
+    ],
+    "acting": [
+      {
+        "word": "loose",
+        "sources": [
+          "donner-yahoo",
+          "eggert",
+          "quan-expo"
+        ]
+      }
+    ]
   },
   "reading": [
     {

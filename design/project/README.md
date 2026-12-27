@@ -179,6 +179,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 ## Pictures
 
 - Each pillar has one picture, drawn from facts about the film. `docs/RULES.md` says which. Never draw something the facts do not say.
+- **Sound and Acting follow what people say of the film** (decided on 28 December 2026, boards 288 and 290). The lines of Sound and the rings of Acting move and lie the way at least two people describe them: plucked strings, voices over each other, no score, deadpan, still, wild. Before, they came from the genre, and looked alike in most films. Genre is left for a film nobody agrees about. Turned down: a band each for music, voices, and noises (289), and a set of rings for each actor (291).
 - A picture fades out at its lower edge. It should never look cut.
 - Everything drawn is flat colour, worn like old print, all to the same degree. The wear lies still. It is on every ribbon, bead and written line, those of buttons and of the bar at the bottom too. A very short ribbon, like the way back, lies on the most worn part of the pattern, so that it does not look new beside the others. It is never on text, icons, posters or paper: those are always sharp.
 - Paper is a soft, warm off-white, never a bright one, and has a very fine grain. The grain lies still under the text, and is felt more than seen. It is the same on the cards in Anecdotes, the card of a term, and the paper to write on.

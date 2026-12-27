@@ -30,7 +30,7 @@ export function parts(pack: Pack) {
   for (const part of ['during', 'reading', 'drewOn', 'terms'] as const) pack[part].forEach((item, i) => cited.push([`${part} ${i + 1}`, item.sources]));
   pack.lines?.forEach((l, i) => cited.push([`line ${i + 1}`, [l.source]]));
   for (const key of ['shotSeconds', 'musicMinutes'] as const) if (pack.facts[key]) cited.push([`facts, ${key}`, pack.facts[key].sources]);
-  for (const s of pack.facts.sound ?? []) cited.push([`facts, ${s.word}`, s.sources]);
+  for (const s of [...pack.facts.sound ?? [], ...pack.facts.acting ?? []]) cited.push([`facts, ${s.word}`, s.sources]);
   return { pillarNotes, views, notes, links, cited };
 }
 
@@ -113,8 +113,11 @@ export function checkPack(pack: Pack, slug: string): string[] {
     if (voices(pack, t.links.flatMap((l) => l.sources)) < 2) problems.push(`theme "${t.name}": only one person raises it, so drop it`);
   }
   pack.reactions.forEach((r, i) => { if (voices(pack, r.views.flatMap((n) => n.sources)) < 2) problems.push(`reaction ${i + 1}: only one person answers it, so drop it`); });
-  for (const s of pack.facts.sound ?? []) if (voices(pack, s.sources) < 2) problems.push(`facts, sound "${s.word}": only one person says it, so drop it`);
-  for (const w of repeated((pack.facts.sound ?? []).map((s) => s.word))) problems.push(`facts, sound "${w}" is listed twice`);
+  for (const kind of ['sound', 'acting'] as const) {
+    const said = pack.facts[kind] ?? [];
+    for (const s of said) if (voices(pack, s.sources) < 2) problems.push(`facts, ${kind} "${s.word}": only one person says it, so drop it`);
+    for (const w of repeated(said.map((s) => s.word))) problems.push(`facts, ${kind} "${w}" is listed twice`);
+  }
   const shared = pillarNotes.filter(([, n]) => voices(pack, n.sources) > 1).length;
   if (shared * 2 < pillarNotes.length) problems.push(`pillars: ${shared} of ${pillarNotes.length} notes bring two or more people together, and at least half should`);
   if (new Set(pack.during.map((c) => c.pillar)).size < 3) problems.push('during: the cues should cover at least three pillars');

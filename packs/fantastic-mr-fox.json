@@ -595,7 +595,26 @@
     "frame": {
       "ratio": 1.85,
       "url": "https://www.grouchoreviews.com/reviews/6334f9185fe75d1811c6309e"
-    }
+    },
+    "sound": [
+      {
+        "word": "pluck",
+        "sources": [
+          "anderson-npr",
+          "filmtracks"
+        ]
+      }
+    ],
+    "acting": [
+      {
+        "word": "loose",
+        "sources": [
+          "nzherald",
+          "north",
+          "puppets"
+        ]
+      }
+    ]
   },
   "reading": [
     {

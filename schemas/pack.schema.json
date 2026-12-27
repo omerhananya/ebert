@@ -1108,7 +1108,12 @@
                   "buzz",
                   "clash",
                   "build",
-                  "quiet"
+                  "quiet",
+                  "pulse",
+                  "pluck",
+                  "groove",
+                  "voices",
+                  "unscored"
                 ]
               },
               "sources": {
@@ -1124,6 +1129,39 @@
           },
           "minItems": 0,
           "maxItems": 4
+        },
+        "acting": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "word",
+              "sources"
+            ],
+            "properties": {
+              "word": {
+                "enum": [
+                  "still",
+                  "deadpan",
+                  "large",
+                  "loose",
+                  "wild"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 2
         }
       }
     },

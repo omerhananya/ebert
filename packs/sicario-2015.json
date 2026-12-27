@@ -641,7 +641,17 @@
     },
     "sound": [
       { "word": "buzz", "sources": ["johannsson-moviemom", "allen", "kniaz"] },
-      { "word": "quiet", "sources": ["moviemaker-1", "kniaz"] }
+      { "word": "quiet", "sources": ["moviemaker-1", "kniaz"] },
+      { "word": "pulse", "sources": ["johannsson-moviemom", "murray", "kniaz"] }
+    ],
+    "acting": [
+      {
+        "word": "still",
+        "sources": [
+          "cast-rs",
+          "kaye"
+        ]
+      }
     ]
   },
   "reading": [
