@@ -50,6 +50,17 @@
       "quotedBy": "Tim Pelan"
     },
     {
+      "id": "nolan-jonathan",
+      "person": "Jonathan Nolan",
+      "role": "filmmaker",
+      "job": "Writer of the short story",
+      "outlet": "Interviews collected by Cinephilia & Beyond",
+      "year": 2020,
+      "url": "https://cinephiliabeyond.org/lived-all-our-best-times-left-with-the-worst-christopher-nolans-memento/",
+      "access": "second-hand",
+      "quotedBy": "Tim Pelan"
+    },
+    {
       "id": "pearce-darkhorizons",
       "person": "Guy Pearce",
       "role": "filmmaker",
@@ -68,6 +79,17 @@
       "year": 2020,
       "url": "https://www.empireonline.com/movies/features/memento-guy-pearce-interview-working-with-christopher-nolan/",
       "access": "first-hand"
+    },
+    {
+      "id": "pearce-cinephilia",
+      "person": "Guy Pearce",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Interviews collected by Cinephilia & Beyond",
+      "year": 2020,
+      "url": "https://cinephiliabeyond.org/lived-all-our-best-times-left-with-the-worst-christopher-nolans-memento/",
+      "access": "second-hand",
+      "quotedBy": "Tim Pelan"
     },
     {
       "id": "tobolowsky",
@@ -193,10 +215,15 @@
       "access": "first-hand"
     }
   ],
-  "line": {"text": "a very simple story", "person": "Christopher Nolan", "source": "nolan-filmthreat"},
+  "lines": [
+    { "text": "the story is actually very simple, and that’s part of the point", "person": "Christopher Nolan", "source": "nolan-cinephilia" },
+    { "text": "Leonard operates almost like a synapse really", "person": "Guy Pearce", "source": "pearce-darkhorizons" },
+    { "text": "this film doesn’t run back; it’s a Möbius strip.", "person": "Jonathan Nolan", "source": "nolan-jonathan" },
+    { "text": "I’m fascinated with the conflict that goes on within someone’s mind", "person": "Guy Pearce", "source": "pearce-cinephilia" }
+  ],
   "pillars": {
     "story": {
-      "title": "Simple, but out of order.",
+      "title": "Simple, but out of order",
       "notes": [
         {
           "text": "Leonard Shelby cannot make new memories. He wants revenge on the man who murdered his wife, and he keeps track with notes, Polaroids and tattoos.",
@@ -222,7 +249,7 @@
       }
     },
     "acting": {
-      "title": "A man with no memory.",
+      "title": "A man with no memory",
       "notes": [
         {
           "text": "Tobolowsky, who plays Sammy Jankis, calls it the most difficult part he has ever played: motivation moves an actor through a scene, and a character who can’t remember anything has none. Pearce, as Leonard, found freedom in letting go of emotional continuity.",
@@ -230,8 +257,8 @@
           "sources": ["tobolowsky", "pearce-darkhorizons"]
         },
         {
-          "text": "Leonard operates “almost like a synapse”, says Pearce, responding to everything around him. One critic finds him so affectless that being a blank seems to be what he aspires to. A scholar counts Pearce among the actors who put some flesh on Nolan’s somewhat schematic situations.",
-          "quote": { "text": "almost like a synapse", "source": "pearce-darkhorizons" },
+          "text": "“Leonard operates almost like a synapse really”, says Pearce, responding to everything around him. One critic finds him so affectless that being a blank seems to be what he aspires to. A scholar counts Pearce among the actors who put some flesh on Nolan’s somewhat schematic situations.",
+          "quote": { "text": "Leonard operates almost like a synapse really", "source": "pearce-darkhorizons" },
           "spoiler": "none",
           "sources": ["pearce-darkhorizons", "taylor", "bordwell"]
         },
@@ -259,6 +286,11 @@
           "text": "Room 21 is where most of the black-and-white scenes are set, and two writers on architecture call it nondescript. Nolan likens being confined there to being a rat in a box, according to a scholar.",
           "spoiler": "none",
           "sources": ["interiors", "yeo"]
+        },
+        {
+          "text": "The camera on set took better pictures than Leonard does, says Nolan, who wanted the Polaroids to look a bit poor: short of detail, oddly coloured, and creepy.",
+          "spoiler": "none",
+          "sources": ["nolan-cinephilia"]
         }
       ],
       "after": {
@@ -268,7 +300,7 @@
       }
     },
     "camera": {
-      "title": "Two ways to see Leonard.",
+      "title": "Two ways to see Leonard",
       "notes": [
         {
           "text": "There are no establishing shots, Nolan says. Each scene begins inside, to share the experience of someone who doesn’t know how he got into the room. A scholar finds remarkably few such shots, and almost everything seen from Leonard’s point of view.",
@@ -293,7 +325,7 @@
       }
     },
     "sound": {
-      "title": "Mostly Leonard’s voice.",
+      "title": "Mostly Leonard’s voice",
       "notes": [
         {
           "text": "Leonard narrates almost constantly, a scholar writes, repeating his thoughts and what he writes on his Polaroids and his skin. Another hears him ramble in the black-and-white scenes, uncertain and hesitant.",

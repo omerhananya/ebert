@@ -43,7 +43,7 @@ test('sources: page text keeps words and drops scripts', () => {
 
 test('sources: every claim must rest on a passage in the text it cites', () => {
   const pack: Pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
-  const text = `${'word '.repeat(100)} FIXTURE a short fixture quote, near-silent`;
+  const text = `${'word '.repeat(100)} FIXTURE a short fixture quote, near-silent, a second fixture line. A third fixture line.`;
   const evidence = Object.fromEntries(parts(pack).cited.map(([where, ids]) => [where, Object.fromEntries(ids.map((id) => [id, 'fixture  a short FIXTURE quote, near-silent']))]));
   assert.deepEqual(checkSources(pack, evidence, () => text), []);
   assert.ok(checkSources(pack, {}, () => text).some((p) => p.startsWith('story, note 1: no passage')));

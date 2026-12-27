@@ -6,7 +6,7 @@ import { chaptersOn } from './lessons.ts';
 import { begun, clockOf, inOrder, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { alsoAbout } from './next.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
-import { By, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop } from './parts.tsx';
+import { By, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop, printed } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { WAVES } from './scene.ts';
@@ -278,7 +278,7 @@ function Hung({ theme, colour, ground, films }: { theme: string; colour: string;
 }
 function Hanging({ film, page }: { film: Film; page: string }) {
   const missing = useMissing(film); // a poster that is not there has the name on it
-  return <li style={{ '--long': Math.max(...film.title.split(' ').map((word) => word.length)) } as CSSProperties}><i data-full={1} /><a href={filmPath(film, page)} aria-label={film.title}><Poster film={film} />{!missing && <span>{film.title}</span>}</a></li>;
+  return <li style={{ '--long': Math.max(...film.title.split(' ').map((word) => word.length)) } as CSSProperties}><i data-full={1} /><a href={filmPath(film, page)} aria-label={film.title}><Poster film={film} />{!missing && <span>{printed(film.title)}</span>}</a></li>;
 }
 
 export function ThemePage({ film, pack, scene, watched, index }: PageProps & { index: number }) {

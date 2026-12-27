@@ -11,7 +11,7 @@ export function addedBy(before: Pack, after: Pack): string[] {
   const within = (what: string, had: string[], has: string[]) => { for (const one of has) if (!had.includes(one)) problems.push(`${what} “${one}” is new`); };
   const fewer = (what: string, had: unknown[], has: unknown[]) => { if (has.length > had.length) problems.push(`${what}: ${has.length}, and there were ${had.length}`); };
   same('the film', before.film, after.film);
-  same('the line', before.line, after.line);
+  within('the line', (before.lines ?? []).map((l) => `${l.text} (${l.person}, ${l.source})`), (after.lines ?? []).map((l) => `${l.text} (${l.person}, ${l.source})`));
   within('the source', before.sources.map((s) => `${s.id} ${s.url}`), after.sources.map((s) => `${s.id} ${s.url}`));
   within('the reading', before.reading.map((r) => r.url), after.reading.map((r) => r.url));
   within('the influence', before.drewOn.map((d) => d.title), after.drewOn.map((d) => d.title));

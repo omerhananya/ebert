@@ -35,11 +35,23 @@
     { "id": "lauria", "person": "Pedro Artur Baptista Lauria", "role": "scholar", "job": "Film scholar", "outlet": "A Barca, Universidade Federal Fluminense", "year": 2024, "url": "https://periodicos.uff.br/abarca/article/download/61423/37722/229788", "access": "first-hand" },
     { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
   ],
-  "line": {
-    "text": "So that’s what I was looking for, the amazement of a child.",
-    "person": "Richard Donner",
-    "source": "donner-lamag"
-  },
+  "lines": [
+    {
+      "text": "So that’s what I was looking for, the amazement of a child.",
+      "person": "Richard Donner",
+      "source": "donner-lamag"
+    },
+    {
+      "text": "a film I didn’t want to direct but I did want to see",
+      "person": "Steven Spielberg",
+      "source": "spielberg-time"
+    },
+    {
+      "text": "every kid dreams about finding a pirate ship and a pot of gold",
+      "person": "Michael McAlister",
+      "source": "mcalister"
+    }
+  ],
   "pillars": {
     "story": {
       "title": "A treasure hunt to save home",

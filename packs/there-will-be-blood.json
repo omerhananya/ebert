@@ -39,6 +39,16 @@
       "access": "first-hand"
     },
     {
+      "id": "greenwood-nonesuch",
+      "person": "Jonny Greenwood",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Nonesuch Journal",
+      "year": 2007,
+      "url": "https://www.nonesuch.com/journal/nonesuch-journal-exclusive-interview-jonny-greenwood",
+      "access": "first-hand"
+    },
+    {
       "id": "daylewis-london",
       "person": "Daniel Day-Lewis",
       "role": "filmmaker",
@@ -175,14 +185,36 @@
       "access": "first-hand"
     }
   ],
-  "line": {
-    "text": "He’s just a fellow trying to make a living.",
-    "person": "Daniel Day-Lewis",
-    "source": "daylewis-newyork"
-  },
+  "lines": [
+    {
+      "text": "He’s just a fellow trying to make a living.",
+      "person": "Daniel Day-Lewis",
+      "source": "daylewis-newyork"
+    },
+    {
+      "text": "think of this movie as a boxing match between these two guys",
+      "person": "Paul Thomas Anderson",
+      "source": "anderson-avclub"
+    },
+    {
+      "text": "It was all about the underlying menace in the film, the greed",
+      "person": "Jonny Greenwood",
+      "source": "greenwood-nonesuch"
+    },
+    {
+      "text": "The pictures tell the story.",
+      "person": "Robert Elswit",
+      "source": "elswit-moviemaker"
+    },
+    {
+      "text": "I was trying to find something that was 100 percent straightforward, old-fashioned storytelling",
+      "person": "Paul Thomas Anderson",
+      "source": "anderson-dga"
+    }
+  ],
   "pillars": {
     "story": {
-      "title": "From silver to oil.",
+      "title": "From silver to oil",
       "notes": [
         {
           "text": "It begins in 1898, with Daniel Plainview mining for silver. By 1911 he is an oilman, going from town to town and buying up land.",
@@ -219,14 +251,10 @@
       }
     },
     "acting": {
-      "title": "An echo of John Huston.",
+      "title": "An echo of John Huston",
       "notes": [
         {
-          "text": "Day-Lewis sent Anderson the voice on little Dictaphone recordings. Anderson’s first impression was “This is insane!” Day-Lewis says he based it on no one in particular, though he did listen to recordings of Huston.",
-          "quote": {
-            "text": "This is insane!",
-            "source": "anderson-avclub"
-          },
+          "text": "Day-Lewis sent Anderson the voice on little Dictaphone recordings. Anderson’s first impression was that it was insane. Day-Lewis says he based it on no one in particular, though he did listen to recordings of Huston.",
           "spoiler": "none",
           "sources": [
             "anderson-avclub",
@@ -264,7 +292,7 @@
       }
     },
     "staging": {
-      "title": "A town built in the desert.",
+      "title": "A town built in the desert",
       "notes": [
         {
           "text": "They filmed around Marfa, Texas, as a stand-in for California. From one hill you could look all the way round and not see a building, a road or a power line, so they could shoot in any direction.",
@@ -302,7 +330,7 @@
       }
     },
     "camera": {
-      "title": "Long takes and few cuts.",
+      "title": "Long takes and few cuts",
       "notes": [
         {
           "text": "Tichenor, the editor, says he and Anderson approached it like a horror film, trying to build tension “without a lot of cuts”. One count finds 678 shots, which makes the average about 13 seconds long.",
@@ -325,16 +353,16 @@
           ]
         },
         {
-          "text": "Tichenor kept asking Anderson for more shots of the boy, H.W., so that we could watch the same events from his point of view.",
+          "text": "A few shots were made with an uncoated lens from a 1910 Pathé camera. Elswit, the cinematographer, says it gave them low contrast and a vintage look. Otherwise there was no attempt to imitate the pictures of that era.",
           "spoiler": "none",
           "sources": [
-            "tichenor-panel"
+            "elswit-moviemaker"
           ]
         }
       ]
     },
     "sound": {
-      "title": "A score close to noise.",
+      "title": "A score close to noise",
       "notes": [
         {
           "text": "The film opens with a long stretch without dialogue, under a rising score by Jonny Greenwood of Radiohead. One critic hears an orchestra tuning up in hell, and another a string section under duress.",
@@ -345,7 +373,7 @@
           ]
         },
         {
-          "text": "It sounds to one critic like a plague of locusts, and often tiptoes up to the line between music and noise. Another hears a field of anxious cicadas.",
+          "text": "It sounds to one critic like a plague of locusts, and often tiptoes up to the line between music and noise. Another hears a field of anxious cicadas, and thinks Anderson uses the score intelligently in some places and rashly in others.",
           "spoiler": "none",
           "sources": [
             "orr",
@@ -353,11 +381,11 @@
           ]
         },
         {
-          "text": "Anderson says Greenwood’s pieces puzzled him when they first came in, and that it takes a day or two to see what another person was thinking. One critic thinks Anderson uses the score intelligently in some places and rashly in others.",
+          "text": "Greenwood wrote to the scenery and the story, not themes for characters. He was after the menace underneath, the greed, and an oppressive religious mood. Anderson says the pieces puzzled him when they first came in.",
           "spoiler": "none",
           "sources": [
-            "anderson-avclub",
-            "zacharek"
+            "greenwood-nonesuch",
+            "anderson-avclub"
           ]
         }
       ],
@@ -637,6 +665,13 @@
       ]
     },
     {
+      "text": "The score features the ondes martenot, an early electronic instrument that Greenwood plays. He says it makes the theremin look like a toy.",
+      "spoiler": "none",
+      "sources": [
+        "greenwood-nonesuch"
+      ]
+    },
+    {
       "text": "The mother of the boy who plays H.W. wanted to check on the people who would be looking after him, so she got hold of Gangs of New York. She was appalled. Somebody sent her The Age of Innocence.",
       "spoiler": "none",
       "sources": [
@@ -772,7 +807,9 @@
       "term": "Cut",
       "said": ["a lot of cuts"],
       "definition": "An instant change from one framing to another.",
-      "sources": ["film-art"]
+      "sources": [
+        "film-art"
+      ]
     },
     {
       "term": "Long take",
@@ -811,10 +848,6 @@
     {
       "what": "Encyclopedia, trivia and aggregator pages",
       "why": "Not named, first-hand sources."
-    },
-    {
-      "what": "Robert Elswit (Below the Line) and Jonny Greenwood (Fresh Air), read in full",
-      "why": "What they say is already covered."
     }
   ]
 }

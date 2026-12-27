@@ -34,7 +34,7 @@ const pack = {
       if: { properties: { access: { const: 'second-hand' } } },
       then: { required: ['quotedBy'] },
     }, 1),
-    line: object({ text, person: text, source: id }),
+    lines: list(object({ text, person: text, source: id }), 3, 6),
     pillars: object(Object.fromEntries(PILLARS.map((p) => [p, page]))),
     // Words are what a source has to contain to count as talking about the theme.
     themes: list(object({

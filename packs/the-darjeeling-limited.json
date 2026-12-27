@@ -202,14 +202,31 @@
       "access": "first-hand"
     }
   ],
-  "line": {
-    "text": "I was happy we were leaving ourselves open to surprises.",
-    "person": "Wes Anderson",
-    "source": "anderson-irish"
-  },
+  "lines": [
+    {
+      "text": "I was happy we were leaving ourselves open to surprises.",
+      "person": "Wes Anderson",
+      "source": "anderson-irish"
+    },
+    {
+      "text": "I had this idea about a movie with three brothers on a train together.",
+      "person": "Wes Anderson",
+      "source": "anderson-rt"
+    },
+    {
+      "text": "the train always had to be moving",
+      "person": "Robert Yeoman",
+      "source": "yeoman"
+    },
+    {
+      "text": "The primary music comes from the films of Satyajit Ray",
+      "person": "Wes Anderson",
+      "source": "vindy"
+    }
+  ],
   "pillars": {
     "story": {
-      "title": "A trip with a laminated plan.",
+      "title": "A trip with a laminated plan",
       "notes": [
         {
           "text": "Anderson had two ideas: a film set in India, and three brothers together on a train. He mixed them. Schwartzman, who wrote it with him and Roman Coppola, says India was already decided when he was asked to be a part of it.",
@@ -238,7 +255,7 @@
       }
     },
     "acting": {
-      "title": "Three very different brothers.",
+      "title": "Three very different brothers",
       "notes": [
         {
           "text": "Schwartzman brought something quite reserved, says Anderson, and his character does a lot of reacting. Brody’s is roiled up, and expressive about it. Wilson’s is trying to manage and control everything. All three are relatable, says one critic who had never taken to Anderson’s films.",
@@ -263,7 +280,7 @@
       }
     },
     "staging": {
-      "title": "A real train, painted by hand.",
+      "title": "A real train, painted by hand",
       "notes": [
         {
           "text": "More than a hundred artists worked on the train, inside and out, says Aradhana Seth: truck painters, stencil artists, miniaturists and lettering painters. Its walls have 900 hand-painted elephants, says one critic, and most never make it into shot.",
@@ -292,7 +309,7 @@
       }
     },
     "camera": {
-      "title": "A camera on a moving train.",
+      "title": "A camera on a moving train",
       "notes": [
         {
           "text": "Anderson insisted that the train always be moving, says Yeoman, the cinematographer, and that it be a real train and not a set. Yeoman thinks this gives the film more reality. For Anderson, it means that what you shoot is what you see.",
@@ -317,7 +334,7 @@
       }
     },
     "sound": {
-      "title": "Music from older films.",
+      "title": "Music from older films",
       "notes": [
         {
           "text": "The primary music, says Anderson, comes from the films of Satyajit Ray, who composed a lot of his own scores, and those of James Ivory and Ismail Merchant. Randall Poster, the music supervisor, went to Calcutta, where the Satyajit Ray Film Society turned over its archive.",

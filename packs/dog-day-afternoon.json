@@ -62,6 +62,17 @@
       "quotedBy": "Mental Floss"
     },
     {
+      "id": "lumet-cunningham",
+      "person": "Sidney Lumet",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Sidney Lumet: Film and Literary Vision, in TCM",
+      "year": 2011,
+      "url": "https://www.tcm.com/articles/387832/dog-day-afternoon",
+      "access": "second-hand",
+      "quotedBy": "Stephanie Zacharek"
+    },
+    {
       "id": "pacino-freshair",
       "person": "Al Pacino",
       "role": "filmmaker",
@@ -81,6 +92,28 @@
       "url": "https://www.slashfilm.com/1695319/al-pacino-fought-dog-day-afternoon-scene-cut",
       "access": "second-hand",
       "quotedBy": "SlashFilm"
+    },
+    {
+      "id": "pacino-grobel",
+      "person": "Al Pacino",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Interview with Lawrence Grobel, in TCM",
+      "year": 2011,
+      "url": "https://www.tcm.com/articles/387832/dog-day-afternoon",
+      "access": "second-hand",
+      "quotedBy": "Stephanie Zacharek"
+    },
+    {
+      "id": "pacino-eggert",
+      "person": "Al Pacino",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Deep Focus Review",
+      "year": 2022,
+      "url": "https://www.deepfocusreview.com/definitives/dog-day-afternoon",
+      "access": "second-hand",
+      "quotedBy": "Brian Eggert"
     },
     {
       "id": "pierson",
@@ -196,10 +229,15 @@
       "access": "first-hand"
     }
   ],
-  "line": {"text": "I don’t like actors to improvise", "person": "Sidney Lumet", "source": "lumet-commentary"},
+  "lines": [
+    { "text": "These people are not the freaks we think they are", "person": "Sidney Lumet", "source": "lumet-pbs" },
+    { "text": "Hey folks, this is really happening", "person": "Sidney Lumet", "source": "lumet-dga" },
+    { "text": "In a way it was reality TV.", "person": "Al Pacino", "source": "pacino-eggert" },
+    { "text": "we never went into any background, but it was there, you knew it all", "person": "Sidney Lumet", "source": "lumet-cunningham" }
+  ],
   "pillars": {
     "story": {
-      "title": "It really happened.",
+      "title": "It really happened",
       "notes": [
         {
           "text": "The opening titles say that what you are about to see is true, and that it happened in Brooklyn on August 22, 1972. To Lumet it was so outrageous that the film’s first obligation was to convince the audience it really happened.",
@@ -207,13 +245,14 @@
           "sources": ["eggert", "lumet-score"]
         },
         {
-          "text": "Frank Pierson’s script was strapped to the story as it happened, says one critic, who finds a structural defect there. Another calls it sardonically funny and brilliantly constructed.",
+          "text": "Frank Pierson’s script was strapped to the story as it happened, says one critic, who finds a structural defect there. Pacino says Pierson had structured it beautifully and “really made it sing”.",
+          "quote": { "text": "really made it sing", "source": "pacino-grobel" },
           "spoiler": "none",
-          "sources": ["kauffmann", "hattaway"]
+          "sources": ["kauffmann", "pacino-grobel"]
         },
         {
-          "text": "Lumet said of the people in it that they are “not the freaks we think they are”. One critic writes that the director sought to humanize the two robbers, Sonny and Sal.",
-          "quote": { "text": "not the freaks we think they are", "source": "lumet-pbs" },
+          "text": "“These people are not the freaks we think they are”, Lumet said. One critic writes that the director sought to humanise the two robbers, Sonny and Sal.",
+          "quote": { "text": "These people are not the freaks we think they are", "source": "lumet-pbs" },
           "spoiler": "light",
           "sources": ["lumet-pbs", "eggert"]
         }
@@ -225,7 +264,7 @@
       }
     },
     "acting": {
-      "title": "Actors in their own words.",
+      "title": "Actors in their own words",
       "notes": [
         {
           "text": "“I don’t like actors to improvise”, Lumet said. Here he let them do it in rehearsal, recorded it, and added some of their conversations to the script. One critic in 1975 assumed that the actors had loosened up much of the dialogue.",
@@ -252,17 +291,17 @@
       }
     },
     "staging": {
-      "title": "A bank inside a warehouse.",
+      "title": "A bank inside a warehouse",
       "notes": [
         {
-          "text": "Lumet wanted us to see that someone who enters the bank from the street is really doing that. He found a Brooklyn block with a vacant warehouse to turn into the bank. One critic adds that the set had removable walls.",
+          "text": "Lumet wanted us to see that someone who enters the bank from the street is really doing that. He found a Brooklyn block with a vacant warehouse to turn into the bank.",
           "spoiler": "none",
-          "sources": ["lumet-commentary", "eggert"]
+          "sources": ["lumet-commentary"]
         },
         {
-          "text": "Lumet insisted that the cast wear their own clothes. The bank was lit by its fluorescent bulbs and emergency lights, and the street at night by police spotlights and street lamps. One critic finds the look naturalistic, almost documentary.",
+          "text": "Lumet never tells you a word, says Pacino, but by the way he has you move, the scenes come alive. The cast wore their own clothes, and the bank was lit by its fluorescent bulbs. One critic finds the look naturalistic, almost documentary.",
           "spoiler": "none",
-          "sources": ["eggert", "hattaway"]
+          "sources": ["pacino-grobel", "eggert", "hattaway"]
         },
         {
           "text": "Flat surfaces in grey and beige heighten the robbers’ sense of being trapped inside, says one critic. Outside, big crowds gather behind barricades, and another critic says the talks with the police become street theatre.",
@@ -277,7 +316,7 @@
       }
     },
     "camera": {
-      "title": "Made to feel like a newsreel.",
+      "title": "Made to feel like a newsreel",
       "notes": [
         {
           "text": "Lumet wanted you to feel you were watching a newsreel. He spoke of recording events, with no fake climaxes. A scholar says we are made secure in an illusion: that the camera is witnessing everything exactly as it happened.",
@@ -302,7 +341,7 @@
       }
     },
     "sound": {
-      "title": "No score, only a radio.",
+      "title": "No score, only a radio",
       "notes": [
         {
           "text": "Lumet left out a score so that people would believe the story. How would it have felt, he asked, if “in the midst of a sequence you heard an orchestra”? One critic reckons that ninety per cent of the audio is dialogue.",
@@ -330,7 +369,7 @@
       "links": [
         {
           "pillar": "story",
-          "text": "Adherence to fact finally makes the picture unsatisfying, says one critic. Another says that covering a real news story led to disorganized, drawn-out cinema.",
+          "text": "Adherence to fact finally makes the picture unsatisfying, says one critic. Another says that covering a real news story led to disorganised, drawn-out cinema.",
           "spoiler": "light",
           "sources": ["kauffmann", "holub"]
         },
@@ -348,7 +387,7 @@
         },
         {
           "pillar": "camera",
-          "text": "Lumet’s aim was to record events, not to dramatize them.",
+          "text": "Lumet’s aim was to record events, not to dramatise them.",
           "spoiler": "none",
           "sources": ["lumet-dga"]
         },
@@ -511,7 +550,7 @@
   ],
   "anecdotes": [
     {
-      "text": "Pacino grew a mustache to get into character. Lumet thought it looked terrible. After seeing the first day’s footage Pacino agreed, asked to shave it off, and they shot that day’s work again.",
+      "text": "Pacino grew a moustache to get into character. Lumet thought it looked terrible. After seeing the first day’s footage Pacino agreed, asked to shave it off, and they shot that day’s work again.",
       "spoiler": "none",
       "sources": ["lumet-commentary"]
     },

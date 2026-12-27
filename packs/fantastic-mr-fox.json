@@ -226,14 +226,36 @@
       "access": "first-hand"
     }
   ],
-  "line": {
-    "text": "The movie should be allowed to be a bit of a wild animal",
-    "person": "Wes Anderson",
-    "source": "bfi"
-  },
+  "lines": [
+    {
+      "text": "The movie should be allowed to be a bit of a wild animal",
+      "person": "Wes Anderson",
+      "source": "bfi"
+    },
+    {
+      "text": "something that would be childlike, not childish",
+      "person": "Alexandre Desplat",
+      "source": "desplat"
+    },
+    {
+      "text": "this sort of heroic and slightly full-of-himself animal",
+      "person": "Wes Anderson",
+      "source": "nzherald"
+    },
+    {
+      "text": "We rebuilt the chair that Roald Dahl sat in",
+      "person": "Nelson Lowry",
+      "source": "bbc-sets"
+    },
+    {
+      "text": "An animator is an actor",
+      "person": "Tristan Oliver",
+      "source": "oliver-empire"
+    }
+  ],
   "pillars": {
     "story": {
-      "title": "A wild animal with a family.",
+      "title": "A wild animal with a family",
       "notes": [
         {
           "text": "Mr. Fox gave up stealing birds when his wife fell pregnant, and became a newspaper columnist. Now he wants one last big job. He is a wild animal burdened by instincts and desires, says one critic, but also a husband and father.",
@@ -258,7 +280,7 @@
       }
     },
     "acting": {
-      "title": "Voices recorded on a farm.",
+      "title": "Voices recorded on a farm",
       "notes": [
         {
           "text": "Anderson took his cast to a farm in Connecticut, where they could talk at the same time as each other. Bill Murray remembers barns, belfries, basements and the inside of a pipe. It was, he says, “kind of like a radio play”.",
@@ -291,7 +313,7 @@
       }
     },
     "staging": {
-      "title": "A world with no green.",
+      "title": "A world with no green",
       "notes": [
         {
           "text": "Anderson visited Dahl’s house when it was autumn, and muddy, and left feeling that this was the setting of the film. There is almost nothing blue or green in it, and the skies are pink. The browns, oranges, reds and yellows look stunning to one critic.",
@@ -316,7 +338,7 @@
       }
     },
     "camera": {
-      "title": "Twelve poses for each second.",
+      "title": "Twelve poses for each second",
       "notes": [
         {
           "text": "In stop-motion, an animator moves a puppet a little, takes a picture, and does it again. Here that meant 12 poses for every second of film. One critic says the slight jerkiness brings out the characters’ weight. Another says we never forget how the film was constructed.",
@@ -341,7 +363,7 @@
       }
     },
     "sound": {
-      "title": "A very small orchestra.",
+      "title": "A very small orchestra",
       "notes": [
         {
           "text": "Alexandre Desplat worried that a large orchestra would overpower such little puppets, so he suggested a miniature one, with glockenspiels, triangles, and only one brass instrument per section. It created a very intimate sound, he says. One critic hears an almost manic momentum.",

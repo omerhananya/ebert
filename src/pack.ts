@@ -53,8 +53,8 @@ export interface Reading {
 export interface Pack {
   film: { title: string; year: number; director: string; runtime: number; letterboxd: string; tmdbId: number };
   sources: Source[];
-  /** The line under the film's name on Tonight: words of someone who made it. A pack kept on the phone from before there was one has none. */
-  line?: { text: string; person: string; source: string };
+  /** Under the film's name on Tonight stands one of these, another each time the film comes round: words of people who made it. A pack kept on the phone from before has none. */
+  lines?: { text: string; person: string; source: string }[];
   pillars: Record<Pillar, { title: string; notes: PackNote[]; after?: PackNote }>;
   themes: { name: string; words: string[]; links: { pillar: Pillar; text: string; spoiler: Spoiler; sources: string[] }[] }[];
   during: Cue[];

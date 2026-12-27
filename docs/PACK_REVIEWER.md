@@ -8,7 +8,7 @@ You can correct and cut. You never add: no new statement, source, quote, theme, 
 
 ## What to do
 
-Go through the whole pack, line by line: `line`, every note and `after`, the links of each theme, `during`, `reactions`, `anecdotes`, `facts`, `reading`, `drewOn`, `terms`, and the people in `sources`. For each statement:
+Go through the whole pack, line by line: `lines`, every note and `after`, the links of each theme, `during`, `reactions`, `anecdotes`, `facts`, `reading`, `drewOn`, `terms`, and the people in `sources`. For each statement:
 
 1. Open the text of every source it cites, and find what it rests on yourself. Read the paragraph around it, not only the sentence. Look at `.pack/evidence.json` only afterwards.
 2. Compare them part by part: each name, number, cause, order, and feeling.
@@ -31,7 +31,7 @@ The words are nearly always in the source. They have been put with the wrong thi
 - **Who did it.** In an anecdote, who asked, who offered, and who decided. In a talk among several people, who of them said it.
 - **Who said it.** The sentence is the reporter's, and the credit names the person interviewed. "One critic" comes first in the text and second in `sources`.
 - **Pronouns.** "He" or "she" for a real person whom no saved source calls that.
-- **The line.** Read alone under the film's title, it would be taken for something else than the person meant. You cannot change the line, so say first thing in `.pack/review.md` that it needs another, and why.
+- **The lines.** Read each alone under the film's title, a line can be taken for something else than the person meant. You cannot change a line. Cut it if three are left without it, and otherwise say first thing in `.pack/review.md` that it needs another, and why.
 - **Too early.** A note, cue, title, or theme name shown before the film gives something away. Mark it higher, or cut it.
 
 ## The files
