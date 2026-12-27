@@ -783,10 +783,10 @@ test('a film term in a pack has a line under it even if the pack does not explai
   await own.close();
 });
 
-test('the page of terms: a bead leaves only its own, a second touch brings all back, and each term has a card', async () => {
+test('the Glossary: a bead leaves only its own, a second touch brings all back, and each term has a card', async () => {
   for (const width of [320, 393]) {
     const { page, phone: own, errors } = await phone({ width }), listed = page.locator('.every-word button'), on = page.locator('.every-word .on');
-    await visit(page, 'guide/terms');
+    await visit(page, 'guide/glossary');
     await listed.first().waitFor();
     const all = await listed.count();
     assert.ok(all > 100);
@@ -811,7 +811,7 @@ test('the page of terms: a bead leaves only its own, a second touch brings all b
     await until('all are back', async () => (await listed.count()) === all);
     // Left in the middle of a drawing that moves.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    for (let i = 0; i < 3; i++) { await visit(page, 'guide/terms'); await listed.first().waitFor(); await page.waitForTimeout(300); await move(page, 'guide'); await page.locator('.every-word').waitFor({ state: 'detached' }); await page.waitForTimeout(300); }
+    for (let i = 0; i < 3; i++) { await visit(page, 'guide/glossary'); await listed.first().waitFor(); await page.waitForTimeout(300); await move(page, 'guide'); await page.locator('.every-word').waitFor({ state: 'detached' }); await page.waitForTimeout(300); }
     assert.deepEqual(errors, []);
     await own.close();
   }

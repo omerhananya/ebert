@@ -1,4 +1,4 @@
-// The picture of the page of terms: one stage on which every term is acted out. Each has a drawing of its own, made of lines,
+// The picture of the Glossary: one stage on which every term is acted out. Each has a drawing of its own, made of lines,
 // and the lines of one move to where the next one needs them, so that it stays one picture.
 import { GROUND, mix, wear } from './art.ts';
 import { between, COOL, ease, FRAME, INK, PALE, steps, turn, WARM, type Pen } from './scene.ts';
@@ -254,25 +254,70 @@ function even(at: number[][]): number[][] {
   return steps(POINTS, (q) => { const d = q * far.at(-1)!; while (i < at.length - 2 && far[i + 1] < d) i++; const k = far[i + 1] - far[i]; return at[i].map((v, n) => between(v, at[i + 1][n], k ? min(1, (d - far[i]) / k) : 0)); });
 }
 const keyed = (lines: Stroke[]) => new Map(lines.filter((l) => l.tone !== GROUND).map((l, i) => [l.key ?? i, l]));
-/** Between two stages, `q` of the way. Lines with one key belong together, and the others are paired as they come. Where there are more on one side, several come out of one line, or go into one. What is cut out of a drawing, in the colour of the ground, waits until the rest has arrived. */
+/** A few places along a line, to compare it with another. */
+const few = (l: Stroke) => { const p = even(l.at); return [0, 1, 2, 3, 4, 5, 6].map((i) => p[Math.round(i * (p.length - 1) / 6)]); };
+/** How far one line has to go to become another, and whether it gets there sooner from its other end. */
+function way(a: Stroke, b: Stroke, p = few(a), r = few(b)): { far: number; turned: boolean } {
+  let there = 0, back = 0;
+  for (let i = 0; i < 7; i++) { there += Math.hypot(p[i][0] - r[i][0], p[i][1] - r[i][1]); back += Math.hypot(p[i][0] - r[6 - i][0], p[i][1] - r[6 - i][1]); }
+  return { far: min(there, back) / 7 + abs(a.wide - b.wide) * 0.8 + (a.tone === b.tone ? 0 : 14) + (a.full === b.full ? 0 : 40), turned: back < there - 1 };
+}
+interface Pairs { come: Map<Key, { from: Stroke; alone: boolean; turned: boolean }>; go: { from: Stroke; to: Key }[]; count: number; far: number }
+type Key = string | number;
+/** Which line becomes which. Those with one key belong together, and of the others always the two that are nearest. Where there are more on one side, several come out of one line, or go into one. */
+function pairs(from: Stage, to: Stage): Pairs {
+  const a = [...keyed(from.lines)], b = [...keyed(to.lines)], places = new Map([...a, ...b].map(([, l]) => [l, few(l)])), names = new Map(a), come: Pairs['come'] = new Map(), go: Pairs['go'] = [];
+  const measure = (l: Stroke, m: Stroke) => way(l, m, places.get(l), places.get(m)), used = new Set<Stroke>();
+  let far = 0;
+  const take = (key: Key, l: Stroke, was: Stroke, alone: boolean) => { const w = measure(was, l); come.set(key, { from: was, alone, turned: w.turned }); far += w.far + (alone ? 0 : 45); if (alone) used.add(was); };
+  for (const [key, l] of b) { const was = typeof key === 'string' ? names.get(key) : undefined; if (was) take(key, l, was, true); }
+  const all = b.flatMap(([key, l]) => (come.has(key) ? [] : a.flatMap(([, was]) => (used.has(was) ? [] : [{ key, l, was, far: measure(was, l).far }])))).sort((x, y) => x.far - y.far);
+  for (const { key, l, was } of all) if (!come.has(key) && !used.has(was)) take(key, l, was, true);
+  const nearest = <T,>(them: [T, Stroke][], l: Stroke) => them.reduce<{ one: [T, Stroke]; far: number } | undefined>((best, one) => { const d = measure(one[1], l).far; return best && best.far <= d ? best : { one, far: d }; }, undefined);
+  for (const [key, l] of b) if (!come.has(key)) { const near = nearest(a, l); if (near) take(key, l, near.one[1], false); }
+  for (const [, was] of a) if (!used.has(was)) { const near = nearest(b, was); if (near) { go.push({ from: was, to: near.one[0] }); far += near.far + 45; } }
+  return { come, go, count: b.length, far: far / max(1, b.length + go.length) };
+}
+const known = new WeakMap<Stage, Pairs>();
+/** Between two stages, `q` of the way. What is cut out of a drawing, in the colour of the ground, waits until the rest has arrived. */
 function meet(from: Stage, to: Stage, q: number): Stage {
-  const a = keyed(from.lines), b = keyed(to.lines), left = [...a].filter(([k]) => typeof k === 'number' || !b.has(k)).map(([, l]) => l), came = [...b].filter(([k]) => typeof k === 'number' || !a.has(k)).map(([, l]) => l);
-  const any = left.length ? left : [...a.values()], onto = came.length ? came : [...b.values()], pair = new Map<Stroke, Stroke>(came.map((l, i) => [l, any[i % any.length]]));
-  const way = (was: Stroke, l: Stroke, seen: number): Stroke => {
-    const x = even(was.at), y = even(l.at);
+  let set = known.get(from);
+  if (!set || set.count !== keyed(to.lines).size) known.set(from, (set = pairs(from, to)));
+  const move = (was: Stroke, l: Stroke, seen: number, turned = false): Stroke => {
+    const x = even(was.at), y = even(l.at); if (turned) x.reverse();
     return { key: l.key, at: x.map((p, i) => [between(p[0], y[i][0], q), between(p[1], y[i][1], q)]), tone: mix(l.tone, was.tone, q), wide: between(was.wide, l.wide, q), seen, full: between(was.full, l.full, q) };
   };
+  const b = keyed(to.lines), keys = new Map([...b].map(([key, l]) => [l, key]));
   const lines = [
-    ...left.slice(came.length).map((l, i) => way(l, onto[i % onto.length], l.seen * (1 - q))),
+    ...set.go.flatMap(({ from: was, to: key }) => { const l = b.get(key); return l ? [move(was, l, l.seen * was.seen * (1 - q))] : []; }),
     // Each in the order in which it is drawn at the end, with what is cut out in its place.
-    ...to.lines.flatMap((l, i) => {
+    ...to.lines.map((l) => {
       if (l.tone === GROUND) return { ...l, seen: l.seen * max(0, q * 4 - 3) };
-      const own = l.key !== undefined ? a.get(l.key) : undefined, was = own ?? pair.get(l) ?? any[i % any.length];
-      return was ? way(was, l, own || came.indexOf(l) < left.length ? between(was.seen, l.seen, q) : l.seen * q) : { ...l, seen: l.seen * q };
+      const was = set.come.get(keys.get(l)!);
+      return was ? move(was.from, l, was.alone ? between(was.from.seen, l.seen, q) : l.seen * q, was.turned) : { ...l, seen: l.seen * q };
     }),
   ];
   const view = Object.fromEntries(Object.entries(to.view).map(([k, v]) => [k, between(from.view[k as keyof View], v, q)])) as unknown as View;
   return { lines, view };
+}
+
+const SOME = 2.2; // a moment at which every drawing can be told, in seconds
+const costs = new Map<string, number>(), stood = new Map<string, Stage>();
+const still = (term: string) => { const one = stood.get(term) ?? (ACTS[term] ?? ACTS.Form)(SOME); stood.set(term, one); return one; };
+/** How much has to move for one term to become another. */
+export function effort(a: string, b: string): number {
+  const key = `${a}|${b}`, was = costs.get(key); if (was !== undefined) return was;
+  const from = still(a), to = still(b), cost = pairs(from, to).far + (from.view.edge === to.view.edge ? 0 : 12);
+  costs.set(key, cost); return cost;
+}
+/** Finds out one of the efforts that `follower` will ask for. Called while a drawing rests, so that nothing stands still when it has to choose. */
+export function weigh(now: string, names: string[]) { const to = names.find((n) => n !== now && !costs.has(`${now}|${n}`)); if (to) effort(now, to); }
+const CLOSE = 5;
+/** The term to go on with: any one of the few that `now` turns into with the least effort, leaving out those of `past`, latest last, that were on not long ago. */
+export function follower(now: string, names: string[], past: string[] = [], chance = Math.random()): string | undefined {
+  const others = names.filter((n) => n !== now), lately = new Set(past.slice(-floor(others.length * 0.8)));
+  const near = others.filter((n) => !lately.has(n)).sort((a, b) => effort(now, a) - effort(now, b)).slice(0, CLOSE);
+  return near[floor(chance * near.length)];
 }
 
 function put(g: Pen, lines: Stroke[], much: number) {
@@ -297,9 +342,9 @@ const TURNS = 1; // how long the lines take from one term to the next, in second
 /** A stage of its own for a page. `show` draws a term, and leads the lines there from whatever is drawn at that moment. */
 export function newStage() {
   let on = '', since = 0, from: Stage | undefined, last: Stage | undefined;
-  return (g: Pen, term: string, t: number, still: boolean) => {
-    if (term !== on) { from = still ? undefined : last; on = term; since = t; }
-    const at = still ? 2.2 : max(0, t - since), to = (ACTS[term] ?? ACTS.Form)(at), q = from ? ease(at / TURNS) : 1;
+  return (g: Pen, term: string, t: number, calm: boolean) => {
+    if (term !== on) { from = calm ? undefined : last; on = term; since = t; }
+    const at = calm ? SOME : max(0, t - since), to = (ACTS[term] ?? ACTS.Form)(at), q = from ? ease(at / TURNS) : 1;
     last = q < 1 ? meet(from!, to, q) : to;
     g.lineJoin = g.lineCap = 'round';
     paint(g, last);

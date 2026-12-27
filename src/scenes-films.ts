@@ -224,4 +224,31 @@ export const WHOLE: Record<string, Drawing> = {
     for (const [a, b] of [[128, 74], [157, 157], [186, 240]]) line(g, [[a, 232], [b, 330]], PALE, 7);
     sink(g, 262, 424);
   },
+  // Cards in the order of the alphabet. One after another comes up, with its word, its picture, and what it means, and goes back into its place.
+  glossary(g, t, near) {
+    if (near) return;
+    const letters = ['A', 'C', 'F', 'L', 'M', 'S', 'W'], each = 1.7, now = turn(t / each, letters.length);
+    const pictures: ((tone: string) => void)[] = [
+      (c) => { line(g, box(-27, -17, 54, 34), c, 5); line(g, [[-11, -17], [-11, 17]], c, 3); line(g, [[11, -17], [11, 17]], c, 3); },
+      (c) => { const lid = (s: number) => steps(17, (q) => [-28 + q * 56, s * sin(q * PI) * 18]); line(g, lid(-1), c, 5); line(g, lid(1), c, 5); disc(g, 0, 0, 9, c); },
+      (c) => { for (const r of [21, 12]) line(g, ring(0, 0, r), c, 4); disc(g, 0, 0, 4.5, c); },
+      (c) => { shape(g, steps(33, (q) => [cos(q * TAU) * 8, sin(q * TAU) * 24]), c); for (const y of [-13, 0, 13]) { line(g, [[-30, y], [-12, y]], c, 3.4); line(g, [[12, y], [32, y * 0.1]], c, 3.4); } },
+      (c) => { line(g, ring(0, 0, 21), c, 5); shape(g, [[-10, 12], [-10, -3], [0, -13], [10, -3], [10, 12]], c); },
+      (c) => { for (let i = -4; i < 5; i++) { const h = 5 + 15 * abs(sin(i * 1.1 + t * 3)); line(g, [[i * 7, -h], [i * 7, h]], c, 3.8); } },
+      (c) => { line(g, box(-27, -18, 54, 36), c, 5); for (let i = -2; i < 3; i++) line(g, [[-24, i * 6.6], [2, i * 6.6]], c, 3.4); line(g, [[3, -18], [3, 18]], c, 4); },
+    ];
+    letters.forEach((letter, i) => {
+      const d = turn(now - i + letters.length / 2, letters.length) - letters.length / 2, up = ease((d + 0.18) / 0.42) * (1 - ease((d - 0.82) / 0.42));
+      const tone = [WARM, PALE, COOL][i % 3], y = 112 + i * 11 - up * 82, tab = 40 + i * 41, c = mix(tone, GROUND, 0.62 + 0.38 * up);
+      const card = [[30, 330], [30, y], [tab, y], [tab + 5, y - 25], [tab + 45, y - 25], [tab + 50, y], [360, y], [360, 330]];
+      shape(g, card, GROUND); shape(g, card, mix(tone, GROUND, 0.12 + 0.08 * up)); line(g, card, c, 5);
+      g.fillStyle = c; g.font = "500 23px Newsreader, serif"; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(letter, tab + 25, y - 3);
+      if (up < 0.02) return;
+      g.save(); g.translate(84, y + 47); pictures[i](c); g.restore();
+      // The word, and what it means.
+      line(g, [[136, y + 28], [136 + [92, 74, 58, 48, 66, 104, 52][i], y + 28]], mix(INK, GROUND, 0.4 + 0.6 * up), 9);
+      [[190, 47], [120 + (i * 37) % 64, 62]].forEach(([long, down]) => { for (let x = 136, k = 0; x < 136 + long; k++) { const w = 13 + ((i * 5 + k * 7 + down) % 17); line(g, [[x, y + down], [min(336, x + w), y + down]], c, 3.8); x += w + 9; } });
+    });
+    sink(g, 262, 330);
+  },
 };

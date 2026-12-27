@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
-import { ACTS, newStage } from '../src/acts.ts';
+import { ACTS, effort, follower, newStage } from '../src/acts.ts';
 import { drawIdea, IDEAS } from '../src/ideas.ts';
 import { asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
@@ -51,6 +51,17 @@ test('terms: each is acted out in its own way, at any moment, and on the way fro
   });
 });
 
+test('terms: one is followed by any of those it turns into most easily, and never soon by the same', () => {
+  const names = TERMS.map((t) => t.term), past = ['Long shot'];
+  for (let i = 0; i < 260; i++) { const to = follower(past.at(-1)!, names, past, ((i * 37) % 100) / 100)!; assert.ok(!past.slice(-90).includes(to), to); past.push(to); }
+  assert.ok(new Set(past).size > 115, `only ${new Set(past).size} were shown`);
+  // Far less has to move than in the order of the alphabet.
+  const whole = (all: string[]) => all.slice(1).reduce((sum, to, i) => sum + effort(all[i], to), 0) / (all.length - 1);
+  assert.ok(whole(past) < whole([...names].sort()) * 0.75, `${whole(past)} against ${whole([...names].sort())}`);
+  assert.notEqual(follower('Long shot', names, [], 0), follower('Long shot', names, [], 0.99));
+  assert.equal(follower('Long shot', ['Long shot']), undefined);
+});
+
 test('guide: every part and chapter has a scene, every chapter a drawing, and each draws at any moment, using real numbers only', () => {
   for (const { id } of [...PARTS, ...CHAPTERS]) assert.ok(SHOWN.includes(id), id);
   for (const { id, drawing } of CHAPTERS) assert.equal(IDEAS[id].says?.length ?? 0, drawing.says?.length ?? 0, id);
@@ -82,7 +93,7 @@ test('guide: back from a chapter goes to its part, and from there to the Guide, 
   assert.equal(up(path.slice(0, 2)), 'guide');
   assert.deepEqual(plan(path, 'guide/joining').path, ['guide', 'guide/joining']);
   assert.equal(up(plan(path, 'guide/cut').path), 'guide/joining', 'a chapter of another part goes back to its own');
-  assert.deepEqual(above('guide/terms'), ['guide']);
+  assert.deepEqual(above('guide/glossary'), ['guide']);
   assert.deepEqual(above('guide'), []);
 });
 
