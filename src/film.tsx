@@ -175,7 +175,8 @@ function Leave({ film }: { film: Film }) {
       if (!large || !here) return; // on the way to another page
       here.classList.toggle('still', !moving());
       here.classList.toggle('on', large.getBoundingClientRect().top < here.offsetHeight);
-      clear(document.querySelectorAll<HTMLElement>('.part, .bands-of a > span, .marks-of a'), here.offsetHeight - 24);
+      // A pillar and its credit go one after the other, each only just before it would reach the film's name, so no empty place is left below that.
+      clear(document.querySelectorAll<HTMLElement>('.part > *, .bands-of a > span, .marks-of a'), here.offsetHeight - 44, 30);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });

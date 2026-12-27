@@ -20,7 +20,7 @@ import { isWatched } from './library.ts';
 import { Tonight } from './tonight.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
-import { above, AGAIN, go as goTo, keepWay, partsOf, route } from './way.ts';
+import { above, AGAIN, go as goTo, isBack, keepWay, partsOf, route } from './way.ts';
 import { EVENING, Finished, Moments, Noticed, Primer, Stayed, Watch, WhereNext } from './watch.tsx';
 import { hasPrimer, leadsOn, whereNext } from './next.ts';
 
@@ -34,7 +34,7 @@ const TABS: [to: string, name: string, icon: string][] = [
   ['notebook', 'Notebook', 'M5 3.5h14v17H5zM8.5 8.500h7M8.5 12h7M8.5 15.500h3.500'],
   ['settings', 'Settings', 'M3.500 7h9.500M18 7h2.500M3.500 17h2.500M11 17h9.500M15.500 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM8.500 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z'],
 ];
-const scrolls: Record<string, number> = {}; // where each tab was left
+const scrolls: Record<string, number> = {}; // where each page was left
 let moved = false; // whether he has gone anywhere yet
 
 // Safari puts its frame round whatever a closed card gives the focus back to, after a touch as well. It is only of use with a keyboard.
@@ -60,7 +60,7 @@ function App() {
 
   useEffect(() => {
     let at = route();
-    const go = () => { if (isWaiting(route())) { void fetchDrawings().then(() => { if (route() !== at) go(); }); return; } const from = at, to = route(); at = to; moved = true; leaveBehind(from, to); travel(from, to, () => setPath(to)); };
+    const go = () => { if (isWaiting(route())) { void fetchDrawings().then(() => { if (route() !== at) go(); }); return; } const from = at, to = route(); scrolls[from] = scrollY; at = to; moved = true; leaveBehind(from, to); travel(from, to, () => setPath(to)); };
     const scroll = () => { if (route() === at) scrolls[at] = scrollY; };
     const leave = keepWay(go), rest = keepSwipe();
     addEventListener('scroll', scroll, { passive: true });
@@ -84,8 +84,10 @@ function App() {
   useLayoutEffect(() => {
     // A tab, a part of the Guide seen from one of its chapters, a chapter seen from a film it names, or a film's page seen from one of its own pages or from the Guide, is found again where it was left.
     const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !EVENING.test(partsOf(last.current)[2] ?? '')) || page === 'guide' && !isTab && !mode && (last.current.startsWith('film/') || above(last.current).at(-1) === path);
+    // So is any page that another film was opened from.
+    const back = isBack() && last.current.startsWith('film/') && !(film && last.current.startsWith(`film/${film.id}/`));
     last.current = path;
-    scrollTo(0, isTab || inside ? scrolls[path] ?? 0 : 0);
+    scrollTo(0, isTab || inside || back ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
     // Every page says which one it is, in the browser's list and to a screen reader.
     const main = document.querySelector('main'), head = main?.querySelector('h1'), name = TABS.find(([to]) => to === path)?.[1] ?? head?.getAttribute('aria-label') ?? head?.textContent;
