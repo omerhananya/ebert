@@ -9,7 +9,7 @@ import tmdbMark from './assets/tmdb-mark.svg?raw';
 import tomatoesMark from './assets/rottentomatoes.svg?raw';
 import youtubeMark from './assets/youtube.svg?raw';
 import { Debate, PillarPage, Reading, Stories, ThemePage, type PageProps } from './pages.tsx';
-import { Backdrop, clear, day, directorOf, filmPath, Facts, letterboxd, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard } from './parts.tsx';
+import { Backdrop, clear, day, directorOf, filmPath, Facts, letterboxd, useOpenTop, ribbonsOf, runtimeOf, tint, today, Top, useLook, useMissing, useScene, useTitleCard, printed } from './parts.tsx';
 import { Lineage } from './lineage.tsx';
 import { NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
@@ -102,7 +102,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       <div class="opening">
         <Backdrop film={film} />
         <header ref={head}>
-          <h1 style={{ '--letters': film.title.length } as CSSProperties}>{film.title}</h1>
+          <h1 style={{ '--letters': film.title.length } as CSSProperties}>{printed(film.title)}</h1>
           <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
           {watched && <p class="label hot">{seen ? `Watched ${day(seen)}` : 'Watched'}</p>}
           {watched && <Score film={film} />}

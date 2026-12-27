@@ -19,6 +19,7 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 - For each thing you write, save the exact passages it rests on in `.pack/evidence.json`, copied from the saved text, for every source it cites. Every part of the sentence needs a passage: a number, a name and a feeling are three parts. The checks refuse anything without one.
 - Do not go beyond the passage. No added reason, consequence, emphasis or summary of a mood. If someone says a scene is long, do not write that it is slow.
 - Name the people who made the film in the text. Never name a critic or a scholar there: write "one critic", "another" or "a scholar", and the credit underneath names them, in the same order. Someone credited as a scholar is "a scholar" and not "a critic". An opinion must still read as someone's opinion, never as a fact.
+- Spell the British way (colour, realise, grey). Words in quotation marks stay as they were printed.
 - Never open a note or a theme link with "One critic" or the like. Open with the idea, and vary how it is attributed: "says one critic" later in the sentence, a question someone asks, or "may" and "could be read as" where that is how they put it.
 - Never guess a real person's pronouns from their name or a photograph. Use "he" or "she" only if a source you read uses it for them. Otherwise write "they" or repeat the name.
 - Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand". This is what goes wrong most: the words are in the source, and are put with the wrong thing.
@@ -56,7 +57,7 @@ Sort what people said into five pillars. Each has the same parts.
 
 For each one write:
 
-- `title`: the idea people raise most, in plain words, 30 characters at most. It stands on one line of a phone.
+- `title`: the idea people raise most, in plain words, 30 characters at most, without a full stop. It stands on one line of a phone.
 - `notes`: 2 or 3 short paragraphs to read before the film, one to three sentences and 50 words at most. Give away nothing that happens. Explain any craft word, or add it to `terms`.
 - `after`: one more paragraph with full spoilers, only if people said something that could not be said before. Leave it out otherwise.
 
@@ -64,16 +65,16 @@ At least half of all these paragraphs bring two or more people together. Where t
 
 A short quote may stand inside a paragraph, in curly quotation marks, if the same words are in `quote`. At most one quote per source in the whole pack, under 15 words, exactly as printed.
 
-## The line
+## The lines
 
-`line` stands under the film's name on Tonight, before anyone has seen it: `text`, the `person` who said it, and its `source`. Choose it as you would an excerpt.
+`lines` stand under the film's name on Tonight, before anyone has seen it, a different one each time the film comes round. Together they make someone want to see it. Give five if the sources have them, at least three and at most six: each a `text`, the `person` who said it, and its `source`. Choose them as you would excerpts. Each is from another source, and as far as possible from other people and about other things: a character, the subject, the idea, the look, the sound. For each:
 
 - Someone who made the film said it, about this film or about making it. Never a critic.
 - Exactly as printed, under 15 words, without quotation marks. You may take part of a sentence, if what is left still says what the person meant.
 - It makes sense to someone who knows nothing about the film, and gives nothing away. Read it alone, under the title: a reader has to take it the way the person meant it. "This is insane!", said about an actor's recordings, reads there as a verdict on the film.
 - It says something: about a character, the subject, or the idea behind the film. "The face is the ultimate landscape." does. A remark on how the work went does not.
 - Of several, prefer a whole sentence. Never one that only praises the film or someone in it.
-- It counts as the one quote of its source. If a note already quotes that source, use the same words.
+- It is the one quote of its source. If a note already quotes that source, use the same words.
 
 ## Themes
 
@@ -119,7 +120,7 @@ Do not change `content/questions.json`.
   "story, after": { "source-id": "an exact passage" },
   "theme Family, camera": { "source-id": "an exact passage" },
   "reaction 1, view 2": {}, "anecdote 1": {}, "during 1": {},
-  "line": {}, "drewOn 1": {}, "terms 1": {}, "facts, shotSeconds": {}, "facts, buzz": {}
+  "line 1": {}, "line 2": {}, "drewOn 1": {}, "terms 1": {}, "facts, shotSeconds": {}, "facts, buzz": {}
 }
 ```
 

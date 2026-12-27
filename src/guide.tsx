@@ -9,7 +9,7 @@ import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
 import { type Pillar, type Term } from './pack.ts';
 import { Beads } from './pages.tsx';
-import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
+import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown, printed } from './parts.tsx';
 import { openNew } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { namedAs, shownAs, wantNamed, wantStrangers } from './details.ts';
@@ -238,7 +238,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
 const Shown = ({ film, pack, note }: Passage) => (
   <article class="shown-in">
     <a href={filmPath(film)} aria-label={film.title}><Poster film={film} /></a>
-    <div><h3><a href={filmPath(film)}>{film.title}</a></h3><p class="prose">{note.text}</p><By pack={pack} item={note} /></div>
+    <div><h3><a href={filmPath(film)}>{printed(film.title)}</a></h3><p class="prose">{note.text}</p><By pack={pack} item={note} /></div>
   </article>
 );
 

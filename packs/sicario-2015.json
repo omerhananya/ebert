@@ -269,14 +269,31 @@
       "access": "first-hand"
     }
   ],
-  "line": {
-    "text": "Let the silences say more.",
-    "person": "Benicio Del Toro",
-    "source": "cast-rs"
-  },
+  "lines": [
+    {
+      "text": "Let the silences say more.",
+      "person": "Benicio Del Toro",
+      "source": "cast-rs"
+    },
+    {
+      "text": "The movie is really like you’re holding a flashlight in a dark room.",
+      "person": "Denis Villeneuve",
+      "source": "villeneuve-laist"
+    },
+    {
+      "text": "Nobody is just tough, and nobody is just vulnerable",
+      "person": "Emily Blunt",
+      "source": "blunt-npr"
+    },
+    {
+      "text": "every gunshot had to match the personality and the character of the shooter",
+      "person": "Alan Robert Murray",
+      "source": "murray"
+    }
+  ],
   "pillars": {
     "story": {
-      "title": "An agent kept in the dark.",
+      "title": "An agent kept in the dark",
       "notes": [
         {
           "text": "Kate Macer, an FBI agent, joins a special task force on the border. Sheridan, the screenwriter, keeps the audience in the dark by keeping her in the dark. To Villeneuve, the director, the film is like holding a flashlight in a dark room.",
@@ -302,7 +319,7 @@
       }
     },
     "acting": {
-      "title": "Del Toro asked to say less.",
+      "title": "Del Toro asked to say less",
       "notes": [
         {
           "text": "Del Toro got rid of a huge chunk of his dialogue. Nobody opens up like that, he says, to somebody they have just met: “Let the silences say more.” One critic finds that the performances often convey more by what is not said.",
@@ -329,7 +346,7 @@
       }
     },
     "staging": {
-      "title": "A border in a parking lot.",
+      "title": "A border in a parking lot",
       "notes": [
         {
           "text": "There was no way to shoot at a real border, says Vermette, the production designer. His crossing was about 800 feet long, with about 250 cars on it. Deakins, the cinematographer, says it stood on a parking lot in Albuquerque.",
@@ -337,7 +354,7 @@
           "sources": ["vermette", "deakins-dog"]
         },
         {
-          "text": "Villeneuve wanted to emphasize the brutality of the sun. Deakins had imagined a blander look, but it was a very active monsoon season, with amazing cloud formations. The landscape, he says, was almost a character.",
+          "text": "Villeneuve wanted to emphasise the brutality of the sun. Deakins had imagined a blander look, but it was a very active monsoon season, with amazing cloud formations. The landscape, he says, was almost a character.",
           "spoiler": "none",
           "sources": ["moviemaker-1", "deakins-dog"]
         },
@@ -354,7 +371,7 @@
       }
     },
     "camera": {
-      "title": "Tension from holding a shot.",
+      "title": "Tension from holding a shot",
       "notes": [
         {
           "text": "Walker is best known, he says, for holding shots longer and wringing some tension out of that. Deakins says of one shot that it builds tension just by being held, where a filmmaker would normally try to do it with a lot of cuts.",
@@ -379,7 +396,7 @@
       }
     },
     "sound": {
-      "title": "Felt before it is heard.",
+      "title": "Felt before it is heard",
       "notes": [
         {
           "text": "Villeneuve wanted music that the audience would feel before they hear it. He also used a phrase that Jóhannsson, the composer, liked a lot: “subtle war music”. A scholar compares the sound to a heavy heartbeat.",
@@ -419,7 +436,7 @@
         },
         {
           "pillar": "acting",
-          "text": "Kate is the closest thing to a moral center, Blunt agrees. Alejandro’s moral underpinnings seem so ambiguous, says one critic.",
+          "text": "Kate is the closest thing to a moral centre, Blunt agrees. Alejandro’s moral underpinnings seem so ambiguous, says one critic.",
           "spoiler": "light",
           "sources": ["blunt-npr", "kaye"]
         },

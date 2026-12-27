@@ -14,6 +14,7 @@ const words = (text: string) => text.trim().split(/\s+/).filter((w) => /[\p{L}\p
 const repeated = (items: string[]) => [...new Set(items.filter((x, i) => items.indexOf(x) !== i))];
 
 const NOBODY = /^(the )?(guide|app|staff|editors?|anonymous|anon|unknown|various|no ?one|n\/?a|none)\.?$/i;
+const AMERICAN = /(?<!\p{L})(?:mustache|marvelous|jewelry|gray|center|theater|humor|color|favorite|behavior|neighbor|flavor|honor|rumor|labor|traveled|traveling|\p{Ll}{3,}(?:[lntsm]iz|yz)(?:e|es|ed|ing))(?:s|ed|ful|less|hood)?(?!\p{L})/gu;
 const VOICELESS = /\b(according to (the|this) (guide|app)|(the|this) (guide|app) (says|notes|suggests|argues|believes|thinks|recommends))\b/i;
 
 /** Everything a pack says, each under a label a person can find it by, and all it cites. */
@@ -27,7 +28,7 @@ export function parts(pack: Pack) {
   const links = pack.themes.flatMap((t) => t.links.map((l) => [`theme ${t.name}, ${l.pillar}`, l] as const));
   const cited: [string, string[]][] = [...notes, ...links].map(([where, n]) => [where, n.sources]);
   for (const part of ['during', 'reading', 'drewOn', 'terms'] as const) pack[part].forEach((item, i) => cited.push([`${part} ${i + 1}`, item.sources]));
-  if (pack.line) cited.push(['line', [pack.line.source]]);
+  pack.lines?.forEach((l, i) => cited.push([`line ${i + 1}`, [l.source]]));
   for (const key of ['shotSeconds', 'musicMinutes'] as const) if (pack.facts[key]) cited.push([`facts, ${key}`, pack.facts[key].sources]);
   for (const s of pack.facts.sound ?? []) cited.push([`facts, ${s.word}`, s.sources]);
   return { pillarNotes, views, notes, links, cited };
@@ -59,11 +60,19 @@ export function checkPack(pack: Pack, slug: string): string[] {
     if (/["“”]/.test(item.text)) problems.push(`${where}: quoted words belong in a note's "quote"`);
   for (const id of repeated(notes.flatMap(([, n]) => (n.quote ? [n.quote.source] : [])))) problems.push(`sources: "${id}" is quoted more than once`);
 
-  const line = pack.line!, by = pack.sources.find((s) => s.id === line.source);
-  if (words(line.text) >= 15) problems.push('line: it must be under 15 words');
-  if (/["“”]/.test(line.text)) problems.push('line: leave out the quotation marks, the app adds them');
-  if (by && (by.role !== 'filmmaker' || !by.person.includes(line.person))) problems.push(`line: "${line.person}" has to be someone who made the film, and speak in "${by.id}"`);
-  if (notes.some(([, n]) => n.quote?.source === line.source && n.quote.text !== line.text)) problems.push(`line: "${line.source}" is quoted already, so use the same words or another source`);
+  for (const [i, line] of pack.lines!.entries()) {
+    const where = `line ${i + 1}`, by = pack.sources.find((s) => s.id === line.source);
+    if (words(line.text) >= 15) problems.push(`${where}: it must be under 15 words`);
+    if (/["“”]/.test(line.text)) problems.push(`${where}: leave out the quotation marks, the app adds them`);
+    if (by && (by.role !== 'filmmaker' || !by.person.includes(line.person))) problems.push(`${where}: "${line.person}" has to be someone who made the film, and speak in "${by.id}"`);
+    if (notes.some(([, n]) => n.quote?.source === line.source && n.quote.text !== line.text)) problems.push(`${where}: "${line.source}" is quoted already, so use the same words or another source`);
+  }
+  for (const id of repeated(pack.lines!.map((l) => l.source))) problems.push(`lines: "${id}" has more than one`);
+
+  for (const [p, page] of Object.entries(pack.pillars)) if (/[^.]\.$/.test(page.title) && !/\b\w\.\w\.$/.test(page.title)) problems.push(`${p}: a title has no full stop`);
+  // Everything the app says is spelled the British way. Words that are quoted stay as they were printed.
+  for (const text of [...shown, ...pack.anecdotes.map((n) => n.text), ...links.map(([, l]) => l.text), ...Object.values(pack.pillars).map((p) => p.title)])
+    for (const [word] of text.replace(/“[^”]*”/g, '').matchAll(AMERICAN)) problems.push(`spelling: "${word}" is American, in “${text.slice(0, 40)}…”`);
 
   // The film's makers are named in the text. Critics and scholars are credited underneath it.
   const said: [string, string, string[]][] = [

@@ -6,7 +6,7 @@ import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, rati
 import { QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
-import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard } from './parts.tsx';
+import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard, printed } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { Score } from './score.tsx';
 import { BLANK, Sheets, type Asked } from './sheets.tsx';
@@ -202,7 +202,7 @@ function Chapter({ film, words, under }: { film: Film; words: Words[]; under?: P
     <section class="chapter">
       <a class="chapter-of" href={filmPath(film, 'notes')}>
         <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[14, colour], [31, mix(colour, GROUND, 0.6)]], 11)} />
-        <Poster film={film} /><h2 class={film.title.length > 24 ? 'soft-long' : ''}>{film.title}</h2>
+        <Poster film={film} /><h2 class={film.title.length > 24 ? 'soft-long' : ''}>{printed(film.title)}</h2>
       </a>
       {words.map((w, i) => <Entry key={w.id ?? i} film={film} words={w} under={under} />)}
     </section>
@@ -294,13 +294,13 @@ function Night({ evening: { film, day: on, words }, before, tie, first }: { even
     {first && (
       <div class={look.fade ? 'opening pale' : 'opening'} style={tint(look)}>
         <Backdrop key={film.id} film={film} />
-        <header ref={head}>{when}<h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1></header>
+        <header ref={head}>{when}<h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{printed(film.title)}</a></h1></header>
       </div>
     )}
     <section class={first ? 'evening latest' : 'evening'} ref={box} style={tint(look)}>
       <Picture draw={(g, _w, h, t) => drawStem(g, h, t, colour, older.colours[0], beads(g).map((b) => ({ ...b, colour: tie?.chapter ? WAVES[1] : colour, open: !!tie?.chapter })), first ? 4 : 0, before ? h : POSTER, box.current?.offsetTop ?? 0)} />
       {!first && <a class="small-poster" href={filmPath(film)} aria-label={film.title}><Poster film={film} /></a>}
-      {!first && <div>{when}<h2><a href={filmPath(film)}>{film.title}</a></h2></div>}
+      {!first && <div>{when}<h2><a href={filmPath(film)}>{printed(film.title)}</a></h2></div>}
       {words.map((w, i) => <a key={w.id ?? i} class="words-of" href={filmPath(film, w.id ? `edit-${w.id}` : 'notes')}><Said words={{ ...w, text: begun(w.text) }} /><span class="caption soft">{under(w)}</span></a>)}
       {tie && (tie.chapter ? <a class="tie" href={`#/guide/${tie.chapter.id}`}><i data-full={0} />{tie.says}</a> : <p class="tie caption soft"><i data-full={1} />{tie.says}</p>)}
     </section>
@@ -317,7 +317,7 @@ function ByFilm({ films, film, words, turn }: { films: Film[]; film: Film; words
     <div style={tint(look)}>
       <div class={look.fade ? 'opening pale' : 'opening'}>
         <Backdrop key={film.id} film={film} />
-        <header ref={head}><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film, 'notes')}>{film.title}</a></h1></header>
+        <header ref={head}><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film, 'notes')}>{printed(film.title)}</a></h1></header>
       </div>
       <div class="row-of" ref={row}>{films.map((f) => <button key={f.id} aria-label={f.title} aria-pressed={f.id === film.id} onClick={() => turn({ film: f.id })}><Poster film={f} /></button>)}</div>
       {PILLARS.map((p) => { const mine = words.filter((w) => w.pillars.includes(p)); return mine.length > 0 && <section key={p}><Strip pillar={p} film={film} />{mine.map((w) => <Entry key={w.id} film={film} words={w} under={p} />)}</section>; })}

@@ -282,14 +282,26 @@
       "access": "first-hand"
     }
   ],
-  "line": {
-    "text": "There is a difference between a violent movie and a movie about violence.",
-    "person": "Javier Bardem",
-    "source": "bardem-macdonald"
-  },
+  "lines": [
+    {
+      "text": "There is a difference between a violent movie and a movie about violence.",
+      "person": "Javier Bardem",
+      "source": "bardem-macdonald"
+    },
+    {
+      "text": "It was a scary dog. It wasn’t a movie dog.",
+      "person": "Joel Coen",
+      "source": "coens-time"
+    },
+    {
+      "text": "It’s a guy who has no concern at all about how he comes across",
+      "person": "Josh Brolin",
+      "source": "brolin-wmag"
+    }
+  ],
   "pillars": {
     "story": {
-      "title": "Close to the book.",
+      "title": "Close to the book",
       "notes": [
         {
           "text": "West Texas, 1980. Llewelyn Moss is out hunting when he finds $2 million. A killer, Anton Chigurh, is soon on his trail, and Sheriff Bell sets out to find Moss too.",
@@ -332,7 +344,7 @@
       }
     },
     "acting": {
-      "title": "A killer left unexplained.",
+      "title": "A killer left unexplained",
       "notes": [
         {
           "text": "Joel Coen says the novel withholds the killer’s nature, and that the part needed someone who would command attention. Javier Bardem says it made no sense to ask when Chigurh was born, so he decided just to show what he represents.",
@@ -374,7 +386,7 @@
       }
     },
     "staging": {
-      "title": "The desert sets the colours.",
+      "title": "The desert sets the colours",
       "notes": [
         {
           "text": "Deakins says most of the film was shot in New Mexico, which has better tax breaks. Ethan Coen says they went to Marfa, in West Texas, for the parts where you really see the landscape.",
@@ -414,7 +426,7 @@
       }
     },
     "camera": {
-      "title": "Matter-of-fact violence.",
+      "title": "Matter-of-fact violence",
       "notes": [
         {
           "text": "Deakins says the Coens wanted the lighting and filming to be “very matter of fact”, without sensationalising the violence or playing it down. One critic finds some of the violence trite, and says one extreme close-up suggests a futile effort to shock.",
@@ -457,7 +469,7 @@
       }
     },
     "sound": {
-      "title": "Almost no music at all.",
+      "title": "Almost no music at all",
       "notes": [
         {
           "text": "Carter Burwell, the composer, counts 16 minutes of music, almost six of them under the end titles. He says the music in the film is always snuck in behind wind or car sounds. One writer calls the score featureless, and says it focuses us on the silence.",
@@ -781,7 +793,7 @@
           ]
         },
         {
-          "text": "The brutality of actual life is stylized here, and drained of its human qualities.",
+          "text": "The brutality of actual life is stylised here, and drained of its human qualities.",
           "spoiler": "full",
           "sources": [
             "saccarelli"

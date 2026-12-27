@@ -276,6 +276,25 @@ test('Tonight never scrolls', async () => {
   await own.close();
 });
 
+test('Tonight says something else each time a film comes round', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, '');
+  const shelf = page.locator('.shelf button'), said = page.locator('.words-of:not([inert]) .line-of span:first-child');
+  await said.waitFor();
+  const at = await page.evaluate(() => [...document.querySelectorAll('.shelf button')].findIndex((b) => b.getAttribute('aria-current')));
+  const heard = [await said.textContent()], beside = shelf.nth(at === 0 ? 1 : 0), name = (await shelf.nth(at).getAttribute('aria-label'))!;
+  for (let i = 0; i < 2; i++) {
+    await beside.evaluate((b) => (b as HTMLElement).click());
+    await until('the other film is shown', async () => (await beside.getAttribute('aria-current')) === 'true');
+    await page.getByRole('button', { name, exact: true }).evaluate((b) => (b as HTMLElement).click());
+    await until('the film is back', async () => (await shelf.nth(at).getAttribute('aria-current')) === 'true');
+    await said.waitFor();
+    heard.push(await said.textContent());
+  }
+  assert.equal(new Set(heard).size, 3, heard.join(' '));
+  await own.close();
+});
+
 test('Tonight waits with a film until it is out, and finds out by itself', async () => {
   const { page, phone: own } = await phone();
   const year = new Date().getFullYear() + 1; // to the end of a year that has not ended
@@ -320,6 +339,7 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await page.getByRole('link', { name: 'Start watching' }).tap();
   await page.locator('.primer .reading').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
+  await page.evaluate(async () => { await document.fonts.ready; });
   for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of the primer does not fit');
   await page.getByRole('link', { name: 'The film has started' }).tap();
   const ring = page.getByRole('button', { name: 'Keep this moment' });
@@ -357,6 +377,7 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await page.getByRole('button', { name: 'Save' }).tap();
   await page.locator('.pages section').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
+  await page.evaluate(async () => { await document.fonts.ready; });
   for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of what others noticed does not fit');
   await page.locator('.primer > .btn').tap();
   await page.waitForFunction(() => location.hash.endsWith('/next'));

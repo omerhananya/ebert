@@ -6,7 +6,7 @@ import { begin, canBeOver, clockOf, finish, isImpression, keepMoment, momentsOf,
 import { addNote, Paper, useDraft } from './notes.tsx';
 import { knownFrom, leadsOn, whereNext } from './next.ts';
 import { pillarName, primerOf, type Pack, type Pillar } from './pack.ts';
-import { Backdrop, By, filmPath, Poster, runtimeOf, tint, today, Top, useLook, useScene } from './parts.tsx';
+import { Backdrop, By, filmPath, Poster, runtimeOf, tint, today, Top, useLook, useScene, printed } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { WAVES } from './scene.ts';
 import { draft, edit, useStore } from './store.ts';
@@ -129,7 +129,7 @@ export function Watch({ film }: { film: Film }) {
   const before = kept.filter((n) => n.id !== asked).slice(-8).reverse();
   return (
     <main class="watch-mode watch" tabIndex={-1}>
-      <h1 class="unseen">{film.title}</h1>
+      <h1 class="unseen">{printed(film.title)}</h1>
       <button class="corner label" onClick={now ? undo : over}>{now ? 'Undo' : 'The film is over'}</button>
       <div class="ring-of">
         <div class="so-far" aria-hidden="true">{before.map((n) => <i key={n.id} />)}</div>

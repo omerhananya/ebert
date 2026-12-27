@@ -273,14 +273,36 @@
       "access": "first-hand"
     }
   ],
-  "line": {
-    "text": "Time is the most cinematic of subjects",
-    "person": "Christopher Nolan",
-    "source": "nolan-npr"
-  },
+  "lines": [
+    {
+      "text": "Time is the most cinematic of subjects",
+      "person": "Christopher Nolan",
+      "source": "nolan-npr"
+    },
+    {
+      "text": "The defensive moves became the attack moves, the attack moves become defensive moves.",
+      "person": "John David Washington",
+      "source": "washington-blink"
+    },
+    {
+      "text": "this woman was concealing a tremendous amount about herself in order to survive",
+      "person": "Elizabeth Debicki",
+      "source": "debicki-notes"
+    },
+    {
+      "text": "How do you decide when to trust someone and when to be skeptical?",
+      "person": "Robert Pattinson",
+      "source": "pattinson-notes"
+    },
+    {
+      "text": "I wanted it to sound like what the film looks like",
+      "person": "Ludwig Göransson",
+      "source": "goransson"
+    }
+  ],
   "pillars": {
     "story": {
-      "title": "Spies, and time reversed.",
+      "title": "Spies, and time reversed",
       "notes": [
         {
           "text": "Nolan had an image of a bullet sucked out of a wall and back into the gun. He put it in Memento as a symbol, and always wanted a story whose characters would have to deal with it as a physical reality.",
@@ -323,7 +345,7 @@
       }
     },
     "acting": {
-      "title": "Learning to move backwards.",
+      "title": "Learning to move backwards",
       "notes": [
         {
           "text": "The actors had to learn to walk and talk backwards, says Nolan. Kenneth Branagh had to do the talking with a Russian accent. For John David Washington, the hardest thing to do backwards might have been blinking.",
@@ -353,7 +375,7 @@
       ]
     },
     "staging": {
-      "title": "As real as possible.",
+      "title": "As real as possible",
       "notes": [
         {
           "text": "They filmed in seven countries. Nathan Crowley, the production designer, says they lose the energy on a sound stage. Debicki says feeling something shake around you feeds the truth of a performance. As ever, one critic writes, Nolan shuns green-screen fakery.",
@@ -390,7 +412,7 @@
       }
     },
     "camera": {
-      "title": "Cameras that run backwards.",
+      "title": "Cameras that run backwards",
       "notes": [
         {
           "text": "Hoyte van Hoytema, the cinematographer, wanted the big IMAX camera to run in reverse. It was not built for that, so parts of it were rebuilt. One critic is reminded of the Lumière brothers, whose film of 1896 made a fallen wall whole again.",
@@ -428,7 +450,7 @@
       }
     },
     "sound": {
-      "title": "Words you may not catch.",
+      "title": "Words you may not catch",
       "notes": [
         {
           "text": "At a first viewing, one critic could make out only one in every three or four utterances. Another hears people drowned out by explosions or the seat-rocking score. A third calls it Nolan’s choice not to put dialogue first.",

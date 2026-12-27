@@ -2,7 +2,7 @@ import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { hasPrimer, ledTo } from './next.ts';
 import { choose, evening, isOut, isRunning, watchlist, type Film } from './library.ts';
-import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, today, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
+import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, today, useLook, useMissing, useOpenTop, useTitleCard, printed } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { wantAll } from './details.ts';
 import { offer, edit, useStore } from './store.ts';
@@ -77,6 +77,17 @@ function Words({ film, leaves, first, children }: { film: Film; leaves: boolean;
     else el.animate({ opacity: [0, 1] }, { duration: 380, delay: 170, easing: 'ease-out', fill: 'backwards' });
   }, [leaves]);
   return <div class="words-of" ref={box} style={tint(look)} aria-hidden={leaves ? 'true' : undefined} inert={leaves}>{children}</div>;
+}
+
+// How often each film has stood here since the app was opened.
+const stood = new Map<string, number>();
+/** One of the lines its makers said, another each time the film comes round. The first of a visit is not the first of the last one. */
+function Said({ film }: { film: Film }) {
+  const { packs, turns } = useStore(), lines = packs.get(film.id)?.lines ?? [];
+  const [time] = useState(() => { const n = stood.get(film.id) ?? Math.max(0, ...Object.values(turns)); stood.set(film.id, n + 1); return n; });
+  if (!lines.length) return null;
+  const { text, person } = lines[time % lines.length];
+  return <p class="line-of"><span>“{text[0].toUpperCase() + text.slice(1)}”</span> <span class="soft">{person}</span></p>;
 }
 
 /** The one button. It stays where it is from film to film, and only its colour goes over into the next one's: along the ribbon first, and then into the bead. */
@@ -233,13 +244,13 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
 
   const clock = (after: number) => time(new Date(start.getTime() + after * 60_000));
   const words = (film: Film) => {
-    const said = packs.get(film.id)?.line, minutes = runtimeOf(film);
+    const minutes = runtimeOf(film);
     const line = [directorOf(film), minutes && `ends at ${clock(minutes)}`].filter(Boolean).join(', ');
     return (
       <>
-        <h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{film.title}</a></h1>
+        <h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{printed(film.title)}</a></h1>
         {line && <Facts text={line[0].toUpperCase() + line.slice(1)} />}
-        {said && <p class="line-of"><span>“{said.text}”</span> <span class="soft">{said.person}</span></p>}
+        <Said film={film} />
       </>
     );
   };

@@ -207,10 +207,13 @@ export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 
       {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} empty={isRead(film) ? looks[film.id].place?.empty ?? 0 : 0} />}
       {path && use
         ? <img src={posterUrl(path, use)} alt="" class={use === 780 ? (arrived === path || largeSeen.has(path) ? 'large-copy' : 'large-copy coming') : undefined} crossOrigin="anonymous" loading={use === 780 ? 'eager' : 'lazy'} onLoad={(e) => { loaded(e); if (use === 780) { largeSeen.add(path); setArrived(path); } if (use === 342) small.add(path); onSeen?.(); }} onError={() => { setFailed(use); if (use === 342 && fade !== undefined && !came.get(path)) tell(path, false); }} />
-        : <span class="voice" aria-hidden="true" style={{ '--longest': Math.max(...film.title.split(/\s+/).map((word) => word.length)) } as CSSProperties}>{film.title}</span>}
+        : <span class="voice" aria-hidden="true" style={{ '--longest': Math.max(...film.title.split(/\s+/).map((word) => word.length)) } as CSSProperties}>{printed(film.title)}</span>}
     </div>
   );
 }
+
+/** A film's name as it is printed. Letterboxd and TMDB write a straight apostrophe. */
+export const printed = (title: string) => title.replaceAll("'", '’');
 
 /** A list of names. One that is too long for its line breaks before the "and". */
 export function Names({ text }: { text: string }) {
@@ -278,7 +281,7 @@ export function Top({ back, film, name, bar }: { back: string; film?: Film; name
         <svg viewBox="0 0 11 18" width="11" height="18" aria-hidden="true"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         {poster && <span class="tile"><img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" /></span>}
       </a>
-      {name && <span class={name.length > 34 ? 'called long longest' : name.length > 13 ? 'called long' : 'called'} aria-hidden="true"><span>{name}</span></span>}
+      {name && <span class={name.length > 34 ? 'called long longest' : name.length > 13 ? 'called long' : 'called'} aria-hidden="true"><span>{printed(name)}</span></span>}
     </div>
   );
 }

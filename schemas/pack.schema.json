@@ -6,7 +6,7 @@
   "required": [
     "film",
     "sources",
-    "line",
+    "lines",
     "pillars",
     "themes",
     "during",
@@ -131,28 +131,33 @@
       },
       "minItems": 1
     },
-    "line": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "text",
-        "person",
-        "source"
-      ],
-      "properties": {
-        "text": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "person": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "source": {
-          "type": "string",
-          "pattern": "^[a-z0-9][a-z0-9-]*$"
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "person",
+          "source"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "person": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          }
         }
-      }
+      },
+      "minItems": 3,
+      "maxItems": 6
     },
     "pillars": {
       "type": "object",

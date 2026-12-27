@@ -32,14 +32,31 @@
     { "id": "bordwell", "person": "David Bordwell", "role": "scholar", "job": "Film historian", "outlet": "Observations on Film Art", "year": 2017, "url": "https://www.davidbordwell.net/blog/2017/10/12/one-last-big-job-how-heist-movies-tell-their-stories/", "access": "first-hand" },
     { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
   ],
-  "line": {
-    "text": "I wanted it to be sparkling.",
-    "person": "Steven Soderbergh",
-    "source": "soderbergh-notes"
-  },
+  "lines": [
+    {
+      "text": "I wanted it to be sparkling.",
+      "person": "Steven Soderbergh",
+      "source": "soderbergh-notes"
+    },
+    {
+      "text": "While the heist is Danny’s idea, Rusty is the man who makes it happen.",
+      "person": "Jeffrey Kurland",
+      "source": "kurland"
+    },
+    {
+      "text": "It’s one of those movies that people forgot to make.",
+      "person": "David Holmes",
+      "source": "holmes-hotpress"
+    },
+    {
+      "text": "it’s all about talking to the picture with the music",
+      "person": "David Holmes",
+      "source": "holmes-irishtimes"
+    }
+  ],
   "pillars": {
     "story": {
-      "title": "A team for three casinos.",
+      "title": "A team for three casinos",
       "notes": [
         {
           "text": "Fresh out of prison, Danny Ocean gathers a team to rob three Las Vegas casinos. Seeing the team being put together is part of the joy in a caper, Soderbergh says. One critic points out that these thieves never raise their voices.",
@@ -64,7 +81,7 @@
       }
     },
     "acting": {
-      "title": "Stars who make it look easy.",
+      "title": "Stars who make it look easy",
       "notes": [
         {
           "text": "Performing with apparent ease takes a real knack, Soderbergh says. Before they started he told everyone: “If anybody gets smug, we’re dead.” One critic thinks he gives actors the space to find their most natural rhythms.",
@@ -78,7 +95,7 @@
           "sources": ["soderbergh-arena", "savlov", "teachout"]
         },
         {
-          "text": "Don Cheadle plays the explosives expert with a Cockney accent. It is marvelous to one critic and unconvincing to another. Cheadle jokes that he was in a trailer with a speech coach while the others played basketball and poker.",
+          "text": "Don Cheadle plays the explosives expert with a Cockney accent. It is marvellous to one critic and unconvincing to another. Cheadle jokes that he was in a trailer with a speech coach while the others played basketball and poker.",
           "spoiler": "none",
           "sources": ["honeycutt", "fuchs", "cheadle"]
         }
@@ -90,7 +107,7 @@
       }
     },
     "staging": {
-      "title": "A real casino, and sets.",
+      "title": "A real casino, and sets",
       "notes": [
         {
           "text": "The company filmed at the Bellagio in Las Vegas. Messina, the production designer, also had twenty sets built. To one critic, the sets and the real casinos bind seamlessly together.",
@@ -115,7 +132,7 @@
       }
     },
     "camera": {
-      "title": "Always show who is where.",
+      "title": "Always show who is where",
       "notes": [
         {
           "text": "Soderbergh was his own cinematographer, under the name Peter Andrews. He likes people to be comfortable with where everyone is and where each is going. One critic calls the camerawork elegant, and says it takes you backstage at the Bellagio.",
@@ -140,7 +157,7 @@
       }
     },
     "sound": {
-      "title": "Retro, but meant as modern.",
+      "title": "Retro, but meant as modern",
       "notes": [
         {
           "text": "Holmes, the composer, says he and Soderbergh agreed on no Rat Pack influences, and that even with a retro feel it should sound completely modern. One critic says his cool, jazzy score makes this film feel hipper than Sinatra’s.",
@@ -159,7 +176,7 @@
         }
       ],
       "after": {
-        "text": "Soderbergh wanted the end to be elegant. Debussy’s Clair de lune is one of his favorite pieces, and he says he stole its use from The Right Stuff. The scene at the fountains now hits one critic differently, because Bernie Mac and Carl Reiner have died.",
+        "text": "Soderbergh wanted the end to be elegant. Debussy’s Clair de lune is one of his favourite pieces, and he says he stole its use from The Right Stuff. The scene at the fountains now hits one critic differently, because Bernie Mac and Carl Reiner have died.",
         "spoiler": "full",
         "sources": ["soderbergh-movieline", "hassenger"]
       }
@@ -184,7 +201,7 @@
         },
         {
           "pillar": "staging",
-          "text": "With Benedict, Tess wears incredible jewelry. At one point Kurland gets away from the glamorous look, to show the Tess Ocean personality.",
+          "text": "With Benedict, Tess wears incredible jewellery. At one point Kurland gets away from the glamorous look, to show the Tess Ocean personality.",
           "spoiler": "light",
           "sources": ["kurland"]
         },

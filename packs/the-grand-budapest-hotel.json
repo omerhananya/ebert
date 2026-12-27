@@ -34,11 +34,28 @@
     { "id": "li", "person": "Ziyan Li", "role": "scholar", "outlet": "Proceedings of SDMC 2021, Atlantis Press", "year": 2022, "url": "https://www.atlantis-press.com/article/125968607.pdf", "access": "first-hand" },
     { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
   ],
-  "line": {
-    "text": "We made a pastiche of the greatest hits of Eastern Europe.",
-    "person": "Wes Anderson",
-    "source": "anderson-freshair"
-  },
+  "lines": [
+    {
+      "text": "We made a pastiche of the greatest hits of Eastern Europe.",
+      "person": "Wes Anderson",
+      "source": "anderson-freshair"
+    },
+    {
+      "text": "Gustave is witty and he’s profane and he’s possibly a part-time gigolo.",
+      "person": "Ralph Fiennes",
+      "source": "anderson-npr"
+    },
+    {
+      "text": "the movies that I do have no plot, really. And this one actually does!",
+      "person": "Wes Anderson",
+      "source": "anderson-geek"
+    },
+    {
+      "text": "Instead of having a string orchestra, we have a balalaika orchestra.",
+      "person": "Alexandre Desplat",
+      "source": "desplat-yahoo"
+    }
+  ],
   "pillars": {
     "story": {
       "title": "A story inside a story",
@@ -207,7 +224,7 @@
         },
         {
           "pillar": "acting",
-          "text": "Fiennes thinks Gustave realizes he is probably fighting a sort of rearguard action against brutalizing forces, and obviously against fascism.",
+          "text": "Fiennes thinks Gustave realises he is probably fighting a sort of rearguard action against brutalising forces, and obviously against fascism.",
           "spoiler": "light",
           "sources": ["fiennes-revolori"]
         },

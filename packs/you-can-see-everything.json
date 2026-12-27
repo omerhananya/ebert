@@ -204,7 +204,13 @@
       "access": "first-hand"
     }
   ],
-  "line": {"text": "The face is the ultimate landscape.", "person": "Lance Oppenheim", "source": "directors-variety"},
+  "lines": [
+    { "text": "The face is the ultimate landscape.", "person": "Lance Oppenheim", "source": "directors-variety" },
+    { "text": "People are not, you know, normally this difficult for us to make sense of.", "person": "Nathan Fielder", "source": "seyfried-rollingstone" },
+    { "text": "is she being real right now?", "person": "David Bolen", "source": "bolen-indiewire" },
+    { "text": "we felt like there was some game going on", "person": "Nathan Fielder", "source": "directors-thr" },
+    { "text": "Everyone has their own perception of things", "person": "Ari Balouzian", "source": "balouzian-variety" }
+  ],
   "pillars": {
     "story": {
       "title": "Is she telling the truth?",
@@ -373,7 +379,7 @@
         },
         {
           "pillar": "sound",
-          "text": "Balouzian says it mattered that everything on screen was what actually happened, and that nothing was editorialized.",
+          "text": "Balouzian says it mattered that everything on screen was what actually happened, and that nothing was editorialised.",
           "spoiler": "none",
           "sources": ["balouzian-billboard"]
         }
