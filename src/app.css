@@ -87,6 +87,7 @@ canvas { display: block; width: 100%; height: 100%; }
 /* A film's own page has no strip. Each part hides its own words there, in its own colour, and the poster, ribbons and bands run on to the top of the screen. */
 .hush { position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none; }
 .hush::before { content: ""; display: block; position: sticky; top: 0; height: calc(var(--top) + 90px); margin: calc(-90px - var(--top)) 0; background: var(--under); } /* the margin below lets it stay until the last of the part has gone */
+.stays-whole:not(.part > *), .part:has(> .stays-whole) { position: relative; z-index: 2; } /* it stops below the name, so nothing hides it */
 .earlier, .under { position: relative; }
 .opening .btn::before, .opening .btn::after, .opening .btn > * { z-index: 2; }
 .shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
@@ -233,6 +234,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .reach.full::before { top: 8px; height: 8px; }
 .reach::after { content: ""; box-sizing: border-box; position: absolute; right: 0; top: 0; width: 24px; height: 24px; border: 3.3px solid var(--own); border-radius: 50%; }
 .reach.full::after { background: var(--own); }
+.reach.half::before { top: 9.25px; height: 5.5px; }
+.reach.half::after { background: linear-gradient(90deg, var(--own) 50%, transparent 0) border-box; }
 /* A name that leads to a page of its own, inside a line that may lead somewhere else. */
 .made-by { display: grid; gap: 2px; }
 .part .who { position: relative; } /* over the link that covers the whole part, and under the sheet at the top of the page */

@@ -2,7 +2,7 @@
 // The phone's own swipe moves two photographs and then changes the page, which feels like a browser.
 import { moving, setTime, timeNow } from './picture.tsx';
 import { arriveStill } from './travel.ts';
-import { above, go, route, wayUp } from './way.ts';
+import { above, behind, go, route, wayUp } from './way.ts';
 
 const EDGE = 24, STRAYS = 14, LAG = 0.28; // px, how far a touch may stray, and how much slower the page underneath moves
 const seen = (el: Element) => { const box = el.getBoundingClientRect(); return box.width > 0 && box.bottom > 0 && box.top < innerHeight; };
@@ -30,11 +30,15 @@ function still(): Still | undefined {
 }
 const stand = ({ box, rows }: Still) => { document.body.append(box); for (const [row, left] of rows) row.scrollLeft = left; };
 
+const MOST = 8;
 const kept = new Map<string, Still>();
 /** Called before every move. A page that is gone into is kept as it was, for as long as it can be gone back to. */
 export function leaveBehind(from: string, to: string) {
-  if (moving() && above(to).length > above(from).length) { const made = still(); if (made) kept.set(from, made); }
-  for (const page of kept.keys()) if (page === to || (page !== from && !above(to).includes(page) && above(page).length)) kept.delete(page);
+  const way = behind();
+  if (moving() && way.at(-1) === from) { const made = still(); if (made) { kept.delete(from); kept.set(from, made); } }
+  for (const page of kept.keys()) if (page === to || (!way.includes(page) && above(page).length)) kept.delete(page);
+  // Each holds its pictures, so of a long way only the nearest are kept.
+  for (const page of kept.keys()) if (kept.size > MOST) kept.delete(page);
 }
 
 interface Swipe { x: number; y: number; way: '' | 'back' | 'read'; last: number; at: number; speed: number; page?: Still; under?: Still }

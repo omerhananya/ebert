@@ -20,5 +20,5 @@ f.beginPath(); f.ellipse(250, 270, 120, 160, 0, 0, 7); f.fill(); f.beginPath(); 
   }));
   document.getElementById('works').append(box);
 });
-document.getElementById('films').innerHTML = [['A film they made', 1997, 1], ['One not seen yet, with a longer name', 2007, 0], ['Another', 2014, 1]].map(([title, year, seen], i) => `<li style="--own:${colours[i]}"><button><span class="poster"></span><span class="called-it"><span class="voice">${title}</span><span class="caption soft">${year}</span></span><span class="reach${seen ? ' full' : ''}"></span></button></li>`).join('');
+document.getElementById('films').innerHTML = [['A film they made', 1997, 1], ['One on the watchlist, with a longer name', 2007, 0.5], ['Another', 2014, 0]].map(([title, year, full], i) => `<li style="--own:${colours[i]}"><button><span class="poster"></span><span class="called-it"><span class="voice">${title}</span><span class="caption soft">${year}</span></span><span class="reach${full === 1 ? ' full' : full ? ' half' : ''}"></span></button></li>`).join('');
 </script>

@@ -472,7 +472,7 @@ test('the end of an evening leads on, and back again', async () => {
   await visit(page, 'film/dog-day-afternoon-1975/theme-1');
   await page.getByRole('link', { name: 'You Can See Everything' }).tap(); // the ribbon of Truth leads there, and back
   await page.waitForFunction(() => location.hash === '#/film/you-can-see-everything-2026/theme-1');
-  await page.getByRole('link', { name: 'Dog Day Afternoon' }).waitFor();
+  await page.getByRole('link', { name: 'Dog Day Afternoon', exact: true }).waitFor();
   await visit(page, '');
   assert.equal(await page.locator('.tonight h1').first().textContent(), 'Zodiac'); // it stands first tonight
   assert.deepEqual(errors, []);
@@ -503,13 +503,13 @@ test('on the way back up a name comes back with the page, and a picture does not
   await visit(page, `film/${FILM}`);
   await page.locator('.weave .threads').waitFor();
   const seen = await page.evaluate(async () => {
-    const frame = () => new Promise(requestAnimationFrame), name = document.querySelectorAll<HTMLElement>('.part')[2], ribbons = document.querySelector<HTMLCanvasElement>('.threads')!;
+    const frame = () => new Promise(requestAnimationFrame), name = document.querySelectorAll<HTMLElement>('.part .word')[2], ribbons = document.querySelector<HTMLCanvasElement>('.threads')!;
     document.body.style.paddingBottom = '2000px';
-    const foot = () => ribbons.getBoundingClientRect().bottom + scrollY, end = document.querySelector<HTMLElement>('.top')!.offsetHeight - 24, steps: { goal: number; is: number }[] = [];
+    const foot = () => ribbons.getBoundingClientRect().bottom + scrollY, end = document.querySelector<HTMLElement>('.top')!.offsetHeight - 44, steps: { goal: number; is: number }[] = [];
     // Every step is looked at in the very next frame, so nothing that needs time can have finished.
-    for (const above of [-10, 12, 24, 36, 60]) {
+    for (const above of [-10, 8, 15, 22, 60]) {
       scrollBy(0, name.getBoundingClientRect().top - end - above); await frame(); await frame();
-      steps.push({ goal: Math.max(0, Math.min(1, (name.getBoundingClientRect().top - end) / 48)), is: Number(getComputedStyle(name).opacity) });
+      steps.push({ goal: Math.max(0, Math.min(1, (name.getBoundingClientRect().top - end) / 30)), is: Number(getComputedStyle(name).opacity) });
     }
     const pen = ribbons.getContext('2d')!, look = () => pen.getImageData(0, 0, ribbons.width, ribbons.height).data.join();
     scrollTo(0, foot() + 200); await new Promise((done) => setTimeout(done, 400));
@@ -709,6 +709,54 @@ test('every touch counts: twice on the shelf, a finger that strays, the words, a
   await page.evaluate(() => { const on = document.querySelector('.top-sheet [aria-live]')!, seen = ((window as any).asked = [on.textContent]); new MutationObserver(() => { if (seen.at(-1) !== on.textContent) seen.push(on.textContent); }).observe(on, { subtree: true, childList: true, characterData: true }); });
   await touch('.next-sheet'); await touch('.next-sheet');
   await until('two sheets are turned', async () => await page.evaluate(() => (window as any).asked.length) === 3);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('back from another film leads to the very page it was opened from, where that was left', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, '');
+  /** As a touch on a link to it. */
+  const open = async (to: string) => { await page.evaluate((to) => { const link = document.createElement('a'); link.href = `#/${to}`; document.body.append(link); link.click(); link.remove(); }, to); await until(to, async () => await at(page) === to); };
+  for (const to of [`film/${FILM}`, `film/${FILM}/camera`]) await open(to);
+  await page.evaluate(() => scrollTo(0, 260));
+  await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
+  for (const to of ['film/heat-1995', 'film/heat-1995/lineage', 'film/ran-1985']) await open(to);
+  for (const [to, named] of [['film/heat-1995/lineage', 'Heat'], ['film/heat-1995', 'Heat'], [`film/${FILM}/camera`, 'There Will Be Blood'], [`film/${FILM}`, 'There Will Be Blood'], ['', 'Tonight']]) {
+    await page.getByRole('link', { name: `Back to ${named}` }).click();
+    await until(`back at ${to || 'Tonight'}`, async () => await at(page) === to);
+    if (to.endsWith('/camera')) await until('it is where it was left', async () => await page.evaluate(() => scrollY) === 260);
+  }
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('at the foot of a film’s page every pillar and theme is either whole or gone', async () => {
+  for (const [height, top] of [[874, 62], [874, 0], [778, 0], [700, 20], [667, 20], [568, 0]]) {
+    const { page, phone: own } = await phone({ width: 402, height });
+    await visit(page, `film/${FILM}`);
+    await page.locator('.part .who').getByText('Kevin').waitFor();
+    await page.addStyleTag({ content: `.screen { --top: ${top}px !important; } :root { --base: ${top ? 22 : 0}px !important; }` });
+    const words = await page.evaluate(async () => {
+      scrollTo(0, 99999);
+      await new Promise((done) => setTimeout(done, 150));
+      return [...document.querySelectorAll<HTMLElement>('.part > *, .bands-of a > span')].map((word) => ({ name: word.textContent, top: Math.round(word.getBoundingClientRect().top), strong: Number(getComputedStyle(word).opacity) }));
+    });
+    const name = top + 54;
+    for (const word of words) assert.equal(word.strong, word.top >= name ? 1 : 0, `${height} high: ${JSON.stringify(word)}`);
+    await own.close();
+  }
+});
+
+test('on someone’s page a bead is full for a film seen, half full for one on the watchlist, and open otherwise', async () => {
+  const { page, phone: own, errors } = await phone();
+  const film = (tmdbId: number, title: string, year: number) => ({ tmdbId, title, year, released: `${year}-06-01`, poster: null, works: ['camera'], votes: 5000, minutes: 120, called: ['Cinematographer'] });
+  await page.route(/\/(person|people)\b/, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { person: { id: 4, name: 'Robert Elswit', photo: null, known: 'camera', films: [film(7345, 'There Will Be Blood', 2007), film(949, 'Heat', 1995), film(1, 'Another Film', 2001)] } } }));
+  await visit(page, `film/${FILM}/person-4-camera`);
+  await page.locator('.made li').nth(2).waitFor();
+  const beads = await page.locator('.made li').evaluateAll((all) => all.map((row) => [row.querySelector('.voice')!.textContent, row.querySelector('.reach')!.className, row.querySelector('.unseen')?.textContent ?? '']));
+  assert.deepEqual(beads, [['Heat', 'reach half', ', on the watchlist'], ['Another Film', 'reach', ''], ['There Will Be Blood', 'reach full', ', seen']]);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
   assert.deepEqual(errors, []);
   await own.close();
 });

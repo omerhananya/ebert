@@ -8,7 +8,7 @@ import { isRead, readAt, wantLook, wantLooks, wantMeta } from './details.ts';
 import { state, useStore } from './store.ts';
 import { moving } from './picture.tsx';
 import { isStale, posterUrl } from './tmdb.ts';
-import { wayUp } from './way.ts';
+import { partsOf, wayUp } from './way.ts';
 
 export const day = (date: string) =>
   new Date(date.length === 10 ? `${date}T12:00` : date).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -231,11 +231,14 @@ export function Backdrop({ film }: { film: Film }) {
   return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} fade={looks[film.id]?.fade ?? null} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
 }
 
-const GOES = 48; // px
-/** Large words go before they would reach `end`, and come back the same way: how strong each one is follows from where it is, never from a clock. So none is left standing half hidden, and none appears all at once. */
-export function clear(words: Iterable<HTMLElement>, end: number) {
-  const all = [...words], left = all.map((word) => Math.max(0, Math.min(1, (word.getBoundingClientRect().top - end) / GOES)));
-  all.forEach((word, i) => { word.style.opacity = left[i] < 1 ? left[i].toFixed(3) : ''; });
+/**
+ * Large words go before they would reach `end`, and come back the same way: how strong each one is follows from where it is, never from a clock. So none is left standing half hidden, and none appears all at once.
+ * One that never comes as high as `end`, even at the very foot of the page, stays whole. `over` is how far before it they begin to go, in px.
+ */
+export function clear(words: Iterable<HTMLElement>, end: number, over = 48) {
+  const more = Math.max(0, document.documentElement.scrollHeight - innerHeight - scrollY);
+  const all = [...words], tops = all.map((word) => word.getBoundingClientRect().top), left = tops.map((top) => (top - more >= end ? 1 : Math.max(0, Math.min(1, (top - end) / over))));
+  all.forEach((word, i) => { word.style.opacity = left[i] < 1 ? left[i].toFixed(3) : ''; word.classList.toggle('stays-whole', tops[i] - more >= end); });
 }
 
 /** Nothing is ever shown without who said it and where. */
@@ -264,14 +267,14 @@ export function Confirm({ ask, sure, wide, onYes }: { ask: string; sure: string;
 
 /**
  * The way back, at the top of every page under a tab. A ribbon runs in from the edge to an arrow, and to the film's poster once `film` is given
- * and shows, with `name` beside it. It goes up one level, never merely to the last page seen.
+ * and shows, with `name` beside it. It goes up one level, and from a film to the page of another film that it was opened from.
  */
 export function Top({ back, film, name, bar }: { back: string; film?: Film; name?: string; bar?: Ref<HTMLDivElement> }) {
-  const { meta } = useStore();
-  const poster = film && meta[film.id]?.poster;
+  const { meta, library } = useStore(), [page, id] = partsOf(wayUp());
+  const poster = film && meta[film.id]?.poster, other = page === 'film' && library.films.find((f) => f.id === id);
   return (
     <div class={bar ? 'top clear' : film ? 'top on' : 'top'} ref={bar}>
-      <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${back}`}>
+      <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${other ? other.title : back}`}>
         <svg viewBox="0 0 11 18" width="11" height="18" aria-hidden="true"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         {poster && <span class="tile"><img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" /></span>}
       </a>

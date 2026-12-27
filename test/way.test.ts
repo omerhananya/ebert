@@ -22,8 +22,31 @@ test('changing tabs never makes the path longer', () => {
   assert.deepEqual(plan(['', 'film/heat', 'film/heat/story'], 'films'), { back: 2, add: false, path: ['films'] });
 });
 
-test('another film takes the place of the one it was opened from', () => {
-  assert.deepEqual(walk('films', 'film/heat', 'film/heat/story', 'film/ran'), ['films', 'film/ran']);
+test('another film leads back to the very page it was opened from, and on from there', () => {
+  let path = walk('', 'film/heat', 'film/heat/person-638-acting', 'film/ran', 'film/ran/camera', 'film/ran/person-5-camera', 'film/dune');
+  assert.deepEqual(path, ['', 'film/heat', 'film/heat/person-638-acting', 'film/ran', 'film/ran/person-5-camera', 'film/dune']);
+  const seen = [];
+  while (path.length > 1) { const to = up(path), then = plan(path, to); assert.equal(then.back, 1); path = then.path; seen.push(path.at(-1)); }
+  assert.deepEqual(seen, ['film/ran/person-5-camera', 'film/ran', 'film/heat/person-638-acting', 'film/heat', '']);
+});
+
+test('a page of another film goes back to where it was opened, also after moving sideways there', () => {
+  const path = walk('films', 'film/heat', 'film/heat/theme-1', 'film/ran/theme-2', 'film/ran/theme-1');
+  assert.deepEqual(path, ['films', 'film/heat', 'film/heat/theme-1', 'film/ran/theme-1']);
+  assert.equal(up(path), 'film/heat/theme-1');
+});
+
+test('a film met again on the way is one more step, and a tab ends the way', () => {
+  const path = walk('', 'film/heat', 'film/heat/person-1', 'film/ran', 'film/ran/person-1', 'film/heat');
+  assert.equal(path.length, 6);
+  assert.equal(up(path), 'film/ran/person-1');
+  assert.deepEqual(walk(...path, 'notebook'), ['notebook']);
+});
+
+test('a chapter opened from a film leads back to it, and a film named there leads back to the chapter', () => {
+  const path = walk('films', 'film/heat', 'film/heat/camera', 'guide/close-up/heat/camera', 'film/ran');
+  assert.equal(up(path), 'guide/close-up/heat/camera');
+  assert.equal(up(plan(path, up(path)).path), 'film/heat/camera');
 });
 
 test('watching from Tonight ends on the film, one step from Tonight', () => {
@@ -49,8 +72,8 @@ test('writing leads back to the notes, and the Notebook is a tab', () => {
   assert.deepEqual(walk('films', 'film/heat', 'notebook'), ['notebook']);
 });
 
-test('someone who made the film goes back to the film, and one of their films takes its place', () => {
+test('someone who made the film goes back to the film, and one of their films goes back to them', () => {
   const path = walk('films', 'film/heat', 'film/heat/camera', 'film/heat/person-638-directing');
   assert.equal(up(path), 'film/heat');
-  assert.deepEqual(plan(path, 'film/ran').path, ['films', 'film/ran']);
+  assert.deepEqual(plan(path, 'film/ran').path, ['films', 'film/heat', 'film/heat/person-638-directing', 'film/ran']);
 });

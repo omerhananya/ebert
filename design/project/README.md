@@ -109,7 +109,7 @@ How they go together:
 The films before and after a film. Chosen on 25 December 2026 from board 54.
 
 - **One line for each film,** in its poster's colour, oldest from the left. They come in from all over, pass the name together and leave as one. This film's line is the only one in front of the name, about twice as wide as the others and in full colour. The others are darker and stand back. It crosses the foot of the L, where there is room, so every letter stays whole.
-- **The list is the one a person's page has:** a poster, a name, and a short ribbon to a bead that is full once the film has been seen. The board had one long ribbon down the page. That was turned down later for every page, so it is not here.
+- **The list is the one a person's page has:** a poster, a name, and a short ribbon to a bead that is full once the film has been seen and half full while it is on the watchlist. The board had one long ribbon down the page. That was turned down later for every page, so it is not here.
 - **This film stands out in the list too:** a band in its own deep colour from side to side, like the themes on a film's page, with a larger poster and name.
 - **A series has its own section,** "The series", after "Influences" and before the director's films. It is the same list, with this film's band in it. A film alone has none (asked for on 26 December 2026).
 - **The names lead on.** The director and the crew in the headings open their own pages.
@@ -168,7 +168,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - **The person is soft grey.** A photo is printed on `bar-colour`, the same wherever the reader came from. It never takes a film's colour, because one person has many films. Only its tone and its outline change, never the face.
 - **The photo is part of the picture.** It is cut to the picture's own shapes: a ring, an arch, the steps of a set, the slant of a cut. It never lies on top as a plain box or circle that the picture knows nothing of.
 - **Scrolling gives the photo back to the picture.** By the time the name has stopped at the top, only the picture is above it. The photo leaves the way the picture runs: rings and arches close inwards, waves and folds take it from below along their curve, frames one at a time, strips from both sides, and a set is raised in front of it. It is soft and slow, follows the finger with a slight glide, never passes through black, and comes back the same way. What is already drawn stays where it is.
-- **Beside each film is a ribbon that ends in a bead,** in that film's colour. Full means seen. A thin ribbon and an open bead mean not yet.
+- **Beside each film is a ribbon that ends in a bead,** in that film's colour. Full means seen, half full, from the left, means on the watchlist, and open means neither. The ribbon is the thicker the fuller its bead (Omer's note, 27 December 2026).
 - Without a photo, the picture is whole from the start. A photo that is still coming has its place kept, and never fades in.
 - **Grey means not known yet.** A film whose poster has not been read is grey, never in some other film's colours or the app's own.
 
@@ -236,7 +236,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - **When something cannot be saved**, a small slip of paper says so above the tabs, on every page, and the words stay where they were written. It goes away by itself once something can be saved again.
 - **A second tap that comes at once never deletes.** It was meant for the first button.
 - **The tour** never scrolls. It is like the opening titles of a film (decided on 26 December 2026, board 182): six pages, Ebert, Tonight, Films, A film, Guide, and Notebook, each with one picture, one large name, and one line. The bar is the ribbon of beads. It opens by itself on the first visit only, `Skip` is always there, and it can be found in Settings. Nothing is explained at length.
-- Back goes up one level: from a page to its film, from a film to the tab it was opened from. Moving sideways never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
+- Back goes up one level: from a page to its film, from a film to the tab it was opened from. A film opened from a page of another film goes back to that page, where it was left, and so on step by step (Omer's note, 27 December 2026). Moving sideways within a film never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
 - **Nothing lies behind the film's name at the top of its page.** Only words go: they fade out over a short way just under it, and are never blurred. What is drawn or coloured, the poster, the ribbons and the bands of the themes, runs on behind the name to the top of the screen. On pages of plain words the same short fade is used.
 - On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster dissolves in over the last one, settling towards that place. Touching it again opens its page. Left alone, the next film takes its place after 25 seconds. **What is the same for both films stays:** the button is never drawn again, and only its colour moves on, along the ribbon and then into the bead (decided on 26 December 2026).
@@ -286,12 +286,12 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
 
 - A long press does nothing, except in a text field. No selected words, no link menus.
 - The page only scrolls. No pinch, no double-tap zoom, no stretching past an edge, no scroll bar.
-- Swiping back goes up one level. Swiping forward does nothing.
+- Swiping back goes the same way as the way back at the top. Swiping forward does nothing.
 - The swipe back is the app's own. The page goes with the finger, and the one it came from is already there under it, a little darker and moving more slowly. No picture jumps when it lands.
 - A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
 - Tapping the open tab goes to its top and leaves a search.
 - A large poster never loses its fade on the way from one page to another. The fade is drawn into the poster itself, never blended over it by the page. It keeps it between two large posters, and going back to a small one the fade goes along and clears.
-- No large word is left standing half hidden behind the film's name at the top. It fades as a whole over the last 48px before it gets there, and comes back the same way: its strength follows from where it is, never from a clock, so nothing appears all at once on the way back up (Omer's note, 27 December 2026). A moving picture goes on for 320px beyond the screen, for the same reason.
+- No large word is left standing half hidden behind the film's name at the top. It fades over the last 30px before it gets there, a pillar first and then its credit, so no hole is left under the name, and comes back the same way: its strength follows from where it is, never from a clock, so nothing appears all at once on the way back up (Omer's note, 27 December 2026). A word that comes to rest below the name, at the foot of the page, stays whole. A moving picture goes on for 320px beyond the screen, for the same reason.
 - Everything already seen works without a connection, and nothing waits on the network to appear.
 
 ## Staying in step

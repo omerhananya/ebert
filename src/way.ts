@@ -1,12 +1,12 @@
 import { chapterAt, partOf } from './lessons.ts';
 
-// The way back. It goes up one level, from a page to its film to the tab he came from, however he moved about in between.
-// The browser's own history is kept to those levels, so the phone's swipe back follows them too.
+// The way back. Within a film it goes up one level, from a page to the film, however the reader moved about in between. From one film to another it goes
+// back to the very page the other was opened from. The browser's own history is kept to those steps, so the phone's swipe back follows them too.
 
-/** Sent when the tab he is on is touched again. */
 /** The parts of an address. One that was typed or cut wrongly is taken as it stands. */
 export const partsOf = (route: string) => route.split('/').map((part) => { try { return decodeURIComponent(part); } catch { return part; } });
 
+/** Sent when the open tab is touched again. */
 export const AGAIN = 'again';
 
 const HOME = 'films';
@@ -28,11 +28,18 @@ const level = (to: string) => above(to).length;
 /** A chapter of the Guide that was not opened from a film. A film opened from it lies under it. */
 const isChapter = (to: string) => !!chapterAt(to);
 
+/** The film a page belongs to. A chapter of the Guide opened from a film belongs to it too. */
+const filmOf = (to = '') => { const [page, id, from] = to.split('/'); return page === 'film' ? id : page === 'guide' ? from : undefined; };
+
 /** How to go somewhere: how many steps back first, and the path once there. Without a step back, `add` puts the page after this one. */
 export function plan(path: string[], to: string): { back: number; add: boolean; path: string[] } {
-  const chapter = to.startsWith('film/') ? path.findIndex((p, i) => isChapter(p) && (path[i + 1] ?? to).startsWith('film/')) : -1;
-  if (chapter >= 0) { const then = plan(path.slice(chapter + 1), to); return { ...then, path: [...path.slice(0, chapter + 1), ...then.path] }; }
-  const at = path.findIndex((p) => level(p) >= level(to));
+  if (path.length > 1 && to === up(path) && to === path.at(-2)) return { back: 1, add: false, path: path.slice(0, -1) };
+  const film = filmOf(to), last = path.at(-1);
+  // Another film, or a film from a chapter, comes after the page it was opened from.
+  if (film && last !== undefined && (isChapter(last) || (filmOf(last) ?? film) !== film)) return { back: 0, add: true, path: [...path, to] };
+  // Within a film only its own pages make room, and those of the film before stay.
+  const from = film && filmOf(last) ? path.findLastIndex((p) => filmOf(p) !== film) + 1 : 0;
+  const at = path.findIndex((p, i) => i >= from && level(p) >= level(to));
   return at < 0 ? { back: 0, add: true, path: [...path, to] } : { back: path.length - 1 - at, add: false, path: [...path.slice(0, at), to] };
 }
 
@@ -40,17 +47,19 @@ export function plan(path: string[], to: string): { back: number; add: boolean; 
 export function up(path: string[]): string {
   const [last, before] = [path.at(-1)!, path.at(-2)], over = above(last).at(-1) ?? HOME;
   if (before !== undefined && isChapter(before) && over === HOME) return before;
+  if (filmOf(last) && filmOf(before) && filmOf(before) !== filmOf(last)) return before!;
   return before !== undefined && level(before) === level(over) && level(over) === 0 ? before : over;
 }
 
 export const route = () => location.hash.replace(/^#\/?/, '');
 
-let path: string[] = [];
+let path: string[] = [], returned = false;
 let next: string[] | null = null; // set while the browser steps back to make room for it
 let tell = () => {};
 
+const walk = (to: string[]) => { returned = to.length < path.length && to.every((page, i) => page === path[i]); path = to; };
 const put = (how: 'pushState' | 'replaceState', to: string[]) => {
-  path = to;
+  walk(to);
   history[how]({ path }, '', `#/${to.at(-1)}`);
   history.scrollRestoration = 'manual'; // Safari keeps this for each page of the history by itself
   if (how === 'pushState') sessionStorage.setItem(FURTHEST, String(path.length));
@@ -73,6 +82,9 @@ export function go(href: string) {
 }
 
 export const wayUp = () => up(path);
+/** The pages that can be gone back to from here, and whether this one was just gone back to. */
+export const behind = () => path.slice(0, -1);
+export const isBack = () => returned;
 /** The page this one was opened from, or nothing. */
 export const cameFrom = () => path.at(-2) ?? '';
 
@@ -85,7 +97,7 @@ export function keepWay(changed: () => void) {
   const pop = () => {
     const then = next;
     next = null;
-    path = kept() ?? [];
+    walk(kept() ?? []);
     if (then) { if (then.at(-1) !== route() || !kept()) put('replaceState', then); } else if (path.at(-1) !== route()) settle();
     tell();
   };

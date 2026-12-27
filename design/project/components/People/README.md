@@ -4,4 +4,4 @@ Someone who made the film. The picture is the one of the pillar they work in, wi
 - Without a photo the picture is whole.
 - Everything they do stands under the name, the most frequent first. If it is more than one thing, each film says which.
 - A name stays on one line if it can be at least three quarters as large there as a short one. Otherwise it takes two, and grows no wider than the screen.
-- Each film has a short ribbon to a bead, full once it has been seen.
+- Each film has a short ribbon to a bead: full once it has been seen, half full while it is on the watchlist, and open otherwise.
