@@ -252,7 +252,7 @@ function Stage({ list, now, rests, turnTo, step }: { list: Meaning[]; now: strin
   const names = list.map((m) => m.term), next = () => {
     const follow = (names: string[]) => follower(now, names, own.current.past) ?? now;
     if (scrollY < 60) return follow(names);
-    const top = word.current!.getBoundingClientRect().bottom;
+    const top = document.querySelector('.acted')!.getBoundingClientRect().bottom;
     return follow([...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < innerHeight - 80; }).map((b) => b.dataset.term!));
   };
   step.current = {
