@@ -2,7 +2,7 @@
 import { partsOf } from './way.ts';
 import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { contrast, drawKnots, drawStops, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
+import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
 import { drawIdea, drawScene, follower, ideaOf, stage, weigh } from './drawings.ts';
 import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, TOPICS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
 import { clockOf, findFilm, isWatched } from './library.ts';
@@ -15,6 +15,7 @@ import { moving, Picture, useBeads } from './picture.tsx';
 import { namedAs, shownAs, wantNamed, wantStrangers } from './details.ts';
 import { between, COOL, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { useStore } from './store.ts';
+import { Sort } from './sort.tsx';
 import { Card, From, Lead } from './terms.tsx';
 import { posterUrl } from './tmdb.ts';
 
@@ -252,7 +253,7 @@ function Stage({ list, now, rests, turnTo, step }: { list: Meaning[]; now: strin
     const follow = (names: string[]) => follower(now, names, own.current.past) ?? now;
     if (scrollY < 60) return follow(names);
     const top = word.current!.getBoundingClientRect().bottom;
-    return follow([...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < innerHeight - 100; }).map((b) => b.dataset.term!));
+    return follow([...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < innerHeight - 80; }).map((b) => b.dataset.term!));
   };
   step.current = {
     // Back to what was on before, as far as it is still in the list.
@@ -323,9 +324,10 @@ function Live({ term, away, open, step, turnTo, hold }: { term: string; away: bo
   );
 }
 
-/** Every term the Guide knows, and those that only a pack explains, with a ribbon at the foot to choose what they are about. */
+/** Every term the Guide knows, and those that only a pack explains, with a menu in the corner to choose what they are about. */
+const ABOUT = Object.fromEntries(['All', ...TOPICS].map((name) => [name, null]));
 function Glossary() {
-  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), full = useRef<number[]>([]), [held, setHeld] = useState(false), [slip, setSlip] = useState<HTMLElement>(), step = useRef<Step>({ peek: () => '', back: () => {} });
+  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), [held, setHeld] = useState(false), [slip, setSlip] = useState<HTMLElement>(), step = useRef<Step>({ peek: () => '', back: () => {} });
   const all = useMemo(() => {
     const known = new Set(TERMS.map((m) => m.term.toLowerCase()));
     const others = [...packs.values()].flatMap((pack) => pack.terms.map((term) => ({ term, pack }))).filter(({ term }) => !known.has(term.term.toLowerCase()) && known.add(term.term.toLowerCase()));
@@ -335,17 +337,18 @@ function Glossary() {
   const chosen = all.find((m) => m === open), chapter = open && chapterOf(open.term);
   return (
     <>
+      <div class="narrower">
+        {topic && <span aria-hidden="true">{topic}</span>}
+        <Sort narrows sorts={ABOUT} order={{ by: topic ?? 'All', back: false }} sorted={!!topic} choose={(name) => {
+          const to = TOPICS.find((one) => one === name) ?? null;
+          setTopic(to); scrollTo({ top: 0 });
+          if (to && !all.some((m) => m.term === on && m.topic === to)) setNow(follower(on, all.filter((m) => m.topic === to).map((m) => m.term)) ?? '');
+        }} />
+      </div>
       <Stage list={list} now={on} rests={!!open || held} turnTo={setNow} step={step} />
       <Live term={on} away={!!open && !!slip && moving()} open={(term, from) => { setNow(term); setSlip(from); setOpen(all.find((m) => m.term === term)!); }} step={step} turnTo={setNow} hold={setHeld} />
       <div class="every-word">
         {list.map((m) => <button key={m.term} data-term={m.term} class={m.term === on ? 'on' : undefined} aria-haspopup="dialog" onClick={() => { setNow(m.term); setSlip(undefined); setOpen(m); }}><span>{m.term}</span></button>)}
-      </div>
-      <div class="stops topics" role="group" aria-label="Show only">
-        <Picture draw={(g, w, h, t) => {
-          full.current = TOPICS.map((name, i) => { const goal = name === topic ? 1 : 0, was = full.current[i] ?? goal; return moving() ? was + (goal - was) * 0.2 : goal; });
-          drawStops(g, w, h, t, WARM, full.current);
-        }} />
-        {TOPICS.map((name) => <button key={name} aria-pressed={name === topic} onClick={() => { const to = name === topic ? null : name; setTopic(to); scrollTo({ top: 0 }); if (to && !all.some((m) => m.term === on && m.topic === to)) setNow(follower(on, all.filter((m) => m.topic === to).map((m) => m.term)) ?? ''); }}>{name}</button>)}
       </div>
       {open && <Card term={asTerm(open)} by={chosen?.other ? <By pack={chosen.other.pack} item={chosen.other.term} /> : <From cited={open} />} onto={chapter ? `#/guide/${chapter.id}` : undefined} slip={slip} onClose={() => setOpen(null)} />}
     </>

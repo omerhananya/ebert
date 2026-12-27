@@ -783,7 +783,7 @@ test('a film term in a pack has a line under it even if the pack does not explai
   await own.close();
 });
 
-test('the Glossary: a bead leaves only its own, a second touch brings all back, and each term has a card', async () => {
+test('the Glossary: the menu leaves only what was chosen, All brings the rest back, and each term has a card', async () => {
   for (const width of [320, 393]) {
     const { page, phone: own, errors } = await phone({ width }), listed = page.locator('.every-word button'), on = page.locator('.every-word .on');
     await visit(page, 'guide/glossary');
@@ -791,13 +791,14 @@ test('the Glossary: a bead leaves only its own, a second touch brings all back, 
     const all = await listed.count();
     assert.ok(all > 100);
     assert.equal(await on.count(), 1);
-    // The words under the beads, at the foot of the screen, stand apart, and inside the page.
-    const words = await page.evaluate(() => [...document.querySelectorAll('.topics button')].map((b) => { const r = document.createRange(); r.selectNodeContents(b); const { left, right } = r.getBoundingClientRect(); return [left, right]; }));
-    words.forEach(([left, right], i) => assert.ok(left >= (i ? words[i - 1][1] + 2 : 0) && right <= width, `word ${i} at ${width}`));
-    const sound = page.getByRole('button', { name: 'Sound', exact: true });
-    await sound.tap();
+    const menu = page.getByRole('button', { name: /^Show only/ }), about = async (name: string) => { await menu.tap(); await page.getByRole('menuitemradio', { name, exact: true }).tap(); await page.getByRole('menu').waitFor({ state: 'detached' }); };
+    // All of the menu can be seen, above the bar.
+    await menu.tap();
+    const { left, right, bottom, bar } = await page.getByRole('menu').evaluate((el) => { const { left, right, bottom } = el.getBoundingClientRect(); return { left, right, bottom, bar: document.querySelector('.tabs')!.getBoundingClientRect().top }; });
+    assert.ok(left >= 0 && right <= width && bottom <= bar, JSON.stringify({ left, right, bottom, bar }));
+    await page.getByRole('menuitemradio', { name: 'Sound', exact: true }).tap();
     await until('only those about sound are left', async () => (await listed.count()) < 20);
-    assert.equal(await sound.getAttribute('aria-pressed'), 'true');
+    assert.equal(await menu.getAttribute('aria-label'), 'Show only: Sound');
     const drawn = () => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>('.stage canvas')!; return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.reduce((sum, v, i) => (sum * 31 + v * (i % 7)) % 1000003, 0); });
     const before = await until('the stage is drawn', drawn);
     await page.getByRole('button', { name: 'Sound bridge' }).tap();
@@ -832,8 +833,7 @@ test('the Glossary: a bead leaves only its own, a second touch brings all back, 
     await swipe(120);
     await until('the one before', async () => (await name()) === 'Sound bridge');
     assert.equal(await page.locator('.term-card').count(), 0);
-    assert.equal(await page.locator('.tabs').count(), 0);
-    await sound.tap();
+    await about('All');
     await until('all are back', async () => (await listed.count()) === all);
     // Left in the middle of a drawing that moves. The slips lie in one place, and the list below stays where it is.
     await page.emulateMedia({ reducedMotion: 'no-preference' });

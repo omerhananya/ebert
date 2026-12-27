@@ -1,10 +1,10 @@
-// The menu that sorts Films and the Notebook.
+// The menu that sorts Films and the Notebook, and narrows down the Glossary.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Sorts } from './library.ts';
 import { moving } from './picture.tsx';
 
-/** The order of a list. The choices unfold under it, in the app's own style. */
-export function Sort({ sorts, order: { by, back }, sorted, choose }: { sorts: Sorts; order: { by: string; back: boolean }; /** Whether it is another order than the list's own. */ sorted: boolean; choose: (name: string) => void }) {
+/** The order of a list, or with `narrows` what is left in it. The choices unfold under it, in the app's own style. */
+export function Sort({ sorts, order: { by, back }, sorted, narrows, choose }: { narrows?: boolean; sorts: Sorts; order: { by: string; back: boolean }; /** Whether it is another order than the list's own. */ sorted: boolean; choose: (name: string) => void }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -48,19 +48,20 @@ export function Sort({ sorts, order: { by, back }, sorted, choose }: { sorts: So
   const twoWays = Object.values(sorts).some(Boolean);
   const pick = (name: string) => { choose(name); if (!twoWays) setOpen(false); under.current = null; if (glide.current) glide.current.style.opacity = '0'; };
   const says = (name: string) => sorts[name]?.[back ? 1 : 0];
+  const what = narrows ? 'Show only' : 'Sort by';
   const byKey = (e: MouseEvent) => e.detail === 0; // a touch has already been handled when its click arrives
   return (
     <div class="sort" ref={box} onPointerDown={(e) => { under.current = null; if (e.target === beneath.current) return; down.current = [e.clientX, e.clientY]; if (button.current!.contains(e.target as Node)) setOpen(!open); else over(e); }}
       onPointerMove={(e) => { if (open && e.target !== beneath.current && (under.current || Math.hypot(e.clientX - down.current[0], e.clientY - down.current[1]) > 10)) over(e); }}
       onPointerUp={() => { const name = under.current?.dataset.name; if (open && name) pick(name); }}
       onPointerCancel={() => { under.current = null; if (glide.current) glide.current.style.opacity = '0'; }}>
-      <button ref={button} aria-haspopup="menu" aria-expanded={open} class={sorted ? 'sorted' : undefined} aria-label={by ? `Sort by: ${[by, says(by)].filter(Boolean).join(', ')}` : 'Sort'} onClick={(e) => { if (byKey(e)) setOpen(!open); }}>
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3.5 7h10M3.5 12h7M3.5 17h4M17.5 6v12M14 14.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <button ref={button} aria-haspopup="menu" aria-expanded={open} class={sorted ? 'sorted' : undefined} aria-label={by ? `${what}: ${[by, says(by)].filter(Boolean).join(', ')}` : 'Sort'} onClick={(e) => { if (byKey(e)) setOpen(!open); }}>
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={narrows ? 'M4 7h16M7 12h10M10 17h4' : 'M3.5 7h10M3.5 12h7M3.5 17h4M17.5 6v12M14 14.5l3.5 3.5 3.5-3.5'} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
       {/* A touch beside the menu closes it, and opens nothing. */}
       {open && <i class="beneath" ref={beneath} onClick={() => setOpen(false)} onPointerCancel={() => setOpen(false)} />}
       {open && (
-        <div class={moving() ? 'choices unfolds' : 'choices'} ref={menu} role="menu" aria-label="Sort by">
+        <div class={moving() ? 'choices unfolds' : 'choices'} ref={menu} role="menu" aria-label={what}>
           <span class="glide" ref={glide} />
           {Object.keys(sorts).map((name) => (
             <button key={name} data-name={name} role="menuitemradio" aria-checked={name === by} aria-label={name === by && says(name) ? `${name}, ${says(name)}` : name} onClick={(e) => { if (byKey(e)) pick(name); }}>
