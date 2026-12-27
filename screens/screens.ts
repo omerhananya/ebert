@@ -809,6 +809,9 @@ test('the page of terms: a bead leaves only its own, a second touch brings all b
     await page.locator('.term-card').waitFor({ state: 'detached' });
     await sound.tap();
     await until('all are back', async () => (await listed.count()) === all);
+    // Left in the middle of a drawing that moves.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    for (let i = 0; i < 3; i++) { await visit(page, 'guide/terms'); await listed.first().waitFor(); await page.waitForTimeout(300); await move(page, 'guide'); await page.locator('.every-word').waitFor({ state: 'detached' }); await page.waitForTimeout(300); }
     assert.deepEqual(errors, []);
     await own.close();
   }
