@@ -581,6 +581,18 @@
   "drewOn": [],
   "terms": [
     {
+      "term": "Point-of-view shot",
+      "said": ["seen from Leonard’s point of view"],
+      "definition": "A shot from about where someone’s eyes would be, showing what they would see.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Handheld camera",
+      "said": ["handheld"],
+      "definition": "The camera is held by hand or worn in a harness, with the operator’s body as its support.",
+      "sources": ["film-art"]
+    },
+    {
       "term": "Establishing shot",
       "definition": "A shot, usually from far off, that shows how the people, the things, and the setting of a scene lie in the space.",
       "sources": ["film-art"]

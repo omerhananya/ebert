@@ -447,6 +447,12 @@
   "drewOn": [],
   "terms": [
     {
+      "term": "Backlighting",
+      "said": ["backlit"],
+      "definition": "Light from the side opposite the camera. It usually draws a thin bright line round the figures.",
+      "sources": ["film-art"]
+    },
+    {
       "term": "Cut",
       "definition": "An instant change from one framing to another.",
       "sources": ["film-art"]

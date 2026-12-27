@@ -56,7 +56,7 @@ const pack = {
       { paywalled: { type: 'boolean' } },
     ), 3, 5),
     drewOn: list(object({ title: text, year, sources: cited }, { letterboxd, tmdbId: { type: 'integer', minimum: 1 } })),
-    terms: list(object({ term: text, definition: text, sources: cited })),
+    terms: list(object({ term: text, definition: text, sources: cited }, { said: list(text, 1) })),
     leftOut: list(object({ what: text, why: text })),
   }),
 };

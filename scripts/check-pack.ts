@@ -47,6 +47,7 @@ export function checkPack(pack: Pack, slug: string): string[] {
   const { pillarNotes, views, notes, links, cited } = parts(pack);
   const shown = [...[...pillarNotes, ...views, ...links].map(([, n]) => n.text), ...pack.during.flatMap((cue) => [cue.trigger, cue.notice])];
   for (const t of pack.terms) if (!shown.some((text) => withTerms(text, [t]).some((part) => typeof part !== 'string'))) problems.push(`terms: "${t.term}" is not used in any paragraph, answer or cue`);
+  for (const t of pack.terms) for (const said of t.said ?? []) if (!shown.some((text) => withTerms(text, [{ ...t, said: [said] }]).length > 1 || text === said)) problems.push(`terms: “${said}”, said for "${t.term}", is not in any paragraph, answer or cue`);
   for (const [where, ids] of cited) for (const id of ids) if (!known.has(id)) problems.push(`${where}: no source called "${id}"`);
 
   for (const [where, n] of notes) {

@@ -104,3 +104,9 @@ test('the primer: every pack has something for each pillar that spoils nothing a
     assert.ok(parts.every(({ note }) => note.spoiler === 'none' && sourcesFor(pack, note).length), file);
   }
 });
+
+test('terms: a pack can say which of its own words lead to one, and then only those do', () => {
+  const cut = { term: 'Cut', said: ['quick cuts', 'a single cut'], definition: '', sources: [] }, read = (text: string) => withTerms(text, [cut]).map((p) => (typeof p === 'string' ? p : [p.said, p.term.term]));
+  assert.deepEqual(read('A well cut suit. Then quick cuts, without a single cut.'), ['A well cut suit. Then ', ['quick cuts', 'Cut'], ', without a single cut.']);
+});
+broken('words for a term that are nowhere', (p) => { p.terms[0].said = ['words nobody wrote']; }, /words nobody wrote/);

@@ -769,7 +769,14 @@
   ],
   "terms": [
     {
+      "term": "Cut",
+      "said": ["a lot of cuts"],
+      "definition": "An instant change from one framing to another.",
+      "sources": ["film-art"]
+    },
+    {
       "term": "Long take",
+      "said": ["a single shot"],
       "definition": "A shot that goes on for an unusually long time before the next one.",
       "sources": [
         "film-art"

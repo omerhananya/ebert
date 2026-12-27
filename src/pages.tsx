@@ -163,11 +163,11 @@ export function Beads({ path, stops, page, quiet }: { path: (page: string) => st
 
 export interface PageProps { film: Film; pack: Pack; scene: Scene; watched: boolean }
 
-function Said({ pack, note }: { pack: Pack; note: PackNote }) {
+function Said({ pack, note, page }: { pack: Pack; note: PackNote; page: string[] }) {
   if (!sourcesFor(pack, note).length) return null;
   return (
     <div class="said">
-      <p class="reading"><Told pack={pack} text={note.text} /></p>
+      <p class="reading"><Told pack={pack} text={note.text} page={page} /></p>
       {note.quote && !note.text.includes(note.quote.text) && <blockquote class="reading">“{note.quote.text}”</blockquote>}
       <By pack={pack} item={note} />
     </div>
@@ -247,15 +247,16 @@ function Yours({ film, pillar }: { film: Film; pillar: Pillar }) {
 
 export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & { pillar: Pillar }) {
   const { title, notes, after } = pack.pillars[pillar];
+  const page = [...notes, ...(after && watched ? [after] : [])].map((n) => n.text);
   const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
   return (
     <>
       <Unfolding name={pillarName(pillar)} idea={title} up={UP[pillar]} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
         <MadeBy film={film} pillar={pillar} />
         {sound.length > 0 && <p class="caption hot">{listed(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
-        {notes.map((n, i) => <Said key={i} pack={pack} note={n} />)}
+        {notes.map((n, i) => <Said key={i} pack={pack} note={n} page={page} />)}
         {after && (watched
-          ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} /></section>
+          ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} page={page} /></section>
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
         {watched && <Yours film={film} pillar={pillar} />}
       </Unfolding>
@@ -291,7 +292,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
       <Unfolding name={theme.name} up={-104} draw={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t)} near={(g, _w, _h, t) => drawTheme(g, scene, colour, ground, people, twist, t, true)}>
         <div class={others.length ? 'links goes-on' : 'links'}>
           {links.map((l) => watched || l.spoiler !== 'full'
-            ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading"><Told pack={pack} text={l.text} /></p><By pack={pack} item={l} /></div>
+            ? <div class="said" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="reading"><Told pack={pack} text={l.text} page={links.filter((o) => watched || o.spoiler !== 'full').map((o) => o.text)} /></p><By pack={pack} item={l} /></div>
             : <div class="said waiting" key={l.pillar}><h2 class="heading">{pillarName(l.pillar)}</h2><p class="body">Opens after the film.</p></div>)}
         </div>
         {others.length > 0 && <Hung theme={theme.name} colour={colour} ground={ground} films={others} />}
@@ -334,7 +335,7 @@ export function Debate({ film, pack, scene }: PageProps) {
                 <div class="voice-of" key={i} style={{ color: ink(tone) }}>
                   <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, tone, n, LIFT)} />
                   {v.quote && <blockquote style={{ fontSize: `min(${Math.min(74, 640 / Math.max(...v.quote.text.split(' ').map((w) => w.length + 2), v.quote.text.length / 2)) / 3.9}vw, 84px)` }}>“{v.quote.text}”</blockquote>}
-                  <p class={v.quote ? 'reading' : 'said-alone'}><Told pack={pack} text={v.text} /></p>
+                  <p class={v.quote ? 'reading' : 'said-alone'}><Told pack={pack} text={v.text} page={heard.flatMap((h) => h.views.map((o) => o.text))} /></p>
                   <By pack={pack} item={v} />
                 </div>
               );

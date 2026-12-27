@@ -68,7 +68,8 @@ export interface Pack {
   };
   reading: Reading[];
   drewOn: { title: string; year: number; letterboxd?: string; tmdbId?: number; sources: string[] }[];
-  terms: { term: string; definition: string; sources: string[] }[];
+  /** `said` holds the pack's own words for a term, when they are not its name. Only those then lead to it. */
+  terms: { term: string; said?: string[]; definition: string; sources: string[] }[];
 }
 
 /** The sources an item may be shown with. An item with none is not shown. */
@@ -97,14 +98,15 @@ export function voices(pack: Pack, ids: string[]): number {
 }
 
 export type Term = Pack['terms'][number];
+const phrasesOf = (term: Term) => [...term.said ?? [term.term]].sort((a, b) => b.length - a.length);
 /**
  * Cuts a paragraph where it uses a craft term the pack explains, each term once, where it comes first. Capitals do not matter, a hyphen counts
  * as a space, and a plural counts too. A term inside a longer one is left to the longer one.
  */
 export function withTerms(text: string, terms: Term[]): (string | { said: string; term: Term })[] {
-  for (const term of [...terms].sort((a, b) => b.term.length - a.term.length)) {
-    const words = term.term.trim().split(/[\s-]+/).map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    const found = new RegExp(`(^|[^\\p{L}\\p{N}])(${words.join('[\\s-]+')}(?:e?s)?)(?![\\p{L}\\p{N}])`, 'iu').exec(text);
+  for (const term of [...terms].sort((a, b) => phrasesOf(b)[0].length - phrasesOf(a)[0].length)) {
+    const named = phrasesOf(term).map((phrase) => phrase.trim().split(/[\s-]+/).map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s-]+')).join('|');
+    const found = new RegExp(`(^|[^\\p{L}\\p{N}])((?:${named})(?:e?s)?)(?![\\p{L}\\p{N}])`, 'iu').exec(text);
     if (!found) continue;
     const at = found.index + found[1].length, rest = terms.filter((t) => t !== term);
     return [...withTerms(text.slice(0, at), rest), { said: found[2], term }, ...withTerms(text.slice(at + found[2].length), rest)].filter((part) => part !== '');

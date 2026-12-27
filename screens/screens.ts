@@ -765,3 +765,17 @@ test('on someone’s page a bead is full for a film seen, half full for one on t
   assert.deepEqual(errors, []);
   await own.close();
 });
+
+test('a film term in a pack has a line under it even if the pack does not explain it, and leads to the Guide', async () => {
+  const { page, phone: own, errors } = await phone();
+  await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    const library = got.result; library.films = library.films.filter((f: { id: string }) => f.id !== 'memento-2000' && f.id !== 'memento');
+    library.films.push({ id: 'memento', title: 'Memento', year: 2000, filmLink: null, tmdbId: 77, shortLink: null, seen: true, markedWatched: '2026-12-20', rating: null }); kv.put(library, 'library'); };
+    all.oncomplete = () => { asked.result.close(); done(); }; }; }));
+  await visit(page, 'film/memento/staging');
+  await page.getByRole('button', { name: 'film noir' }).first().tap();
+  await page.locator('.term-card').getByText('Film Art').waitFor();
+  assert.equal(await page.locator('.term-card').getAttribute('aria-label'), 'Film noir');
+  assert.deepEqual(errors, []);
+  await own.close();
+});

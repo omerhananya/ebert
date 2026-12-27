@@ -651,6 +651,12 @@
   ],
   "terms": [
     {
+      "term": "Cut",
+      "said": ["The cut that follows"],
+      "definition": "An instant change from one framing to another.",
+      "sources": ["film-art"]
+    },
+    {
       "term": "Tracking shot",
       "definition": "The frame travels through space: forward, backward, or to the side.",
       "sources": ["film-art"]
