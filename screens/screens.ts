@@ -783,35 +783,80 @@ test('a film term in a pack has a line under it even if the pack does not explai
   await own.close();
 });
 
-test('the page of terms: a bead leaves only its own, a second touch brings all back, and each term has a card', async () => {
+test('the Glossary: the menu leaves only what was chosen, All brings the rest back, and each term has a card', async () => {
   for (const width of [320, 393]) {
     const { page, phone: own, errors } = await phone({ width }), listed = page.locator('.every-word button'), on = page.locator('.every-word .on');
-    await visit(page, 'guide/terms');
+    await visit(page, 'guide/glossary');
     await listed.first().waitFor();
     const all = await listed.count();
     assert.ok(all > 100);
     assert.equal(await on.count(), 1);
-    // The words under the beads stand apart, and inside the page.
-    const words = await page.evaluate(() => [...document.querySelectorAll('.topics button')].map((b) => { const r = document.createRange(); r.selectNodeContents(b); const { left, right } = r.getBoundingClientRect(); return [left, right]; }));
-    words.forEach(([left, right], i) => assert.ok(left >= (i ? words[i - 1][1] + 2 : 0) && right <= width, `word ${i} at ${width}`));
-    const sound = page.getByRole('button', { name: 'Sound', exact: true });
-    await sound.tap();
+    const menu = page.getByRole('button', { name: /^Show only/ }), about = async (name: string) => { await menu.tap(); await page.getByRole('menuitemradio', { name, exact: true }).tap(); await page.getByRole('menu').waitFor({ state: 'detached' }); };
+    // All of the menu can be seen, above the bar.
+    await menu.tap();
+    const { left, right, bottom, bar } = await page.getByRole('menu').evaluate((el) => { const { left, right, bottom } = el.getBoundingClientRect(); return { left, right, bottom, bar: document.querySelector('.tabs')!.getBoundingClientRect().top }; });
+    assert.ok(left >= 0 && right <= width && bottom <= bar, JSON.stringify({ left, right, bottom, bar }));
+    await page.getByRole('menuitemradio', { name: 'Sound', exact: true }).tap();
     await until('only those about sound are left', async () => (await listed.count()) < 20);
-    assert.equal(await sound.getAttribute('aria-pressed'), 'true');
+    assert.equal(await menu.getAttribute('aria-label'), 'Show only: Sound');
     const drawn = () => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>('.stage canvas')!; return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.reduce((sum, v, i) => (sum * 31 + v * (i % 7)) % 1000003, 0); });
     const before = await until('the stage is drawn', drawn);
     await page.getByRole('button', { name: 'Sound bridge' }).tap();
     await page.locator('.term-card').getByText('Film Art').waitFor();
     assert.equal(await on.textContent(), 'Sound bridge');
-    assert.equal(await page.locator('.acted').textContent(), 'Sound bridge');
+    assert.equal(await page.locator('.acted').getAttribute('aria-label'), 'Sound bridge');
     await until('the stage shows it', async () => (await drawn()) !== before);
     await page.keyboard.press('Escape');
     await page.locator('.term-card').waitFor({ state: 'detached' });
-    await sound.tap();
+    // The slip with the term on the stage opens its card too, wherever it stands in the list.
+    await page.locator('.acted').tap();
+    await page.locator('.term-card').waitFor();
+    assert.equal(await page.locator('.term-card').getAttribute('aria-label'), 'Sound bridge');
+    await page.keyboard.press('Escape');
+    await page.locator('.term-card').waitFor({ state: 'detached' });
+    // A finger takes the slip away from the next one. Too short a way brings it back, and a swipe the other way goes to the one before.
+    const swipe = (by: number) => page.locator('.acted').evaluate(async (el, by) => {
+      const send = (type: string, x: number) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, clientX: x })), rest = () => new Promise((r) => setTimeout(r, 60));
+      el.setPointerCapture = () => {};
+      send('pointerdown', 160); await rest();
+      for (const part of [0.3, 0.6, 1]) { send('pointermove', 160 + by * part); await rest(); }
+      const seen = [...el.querySelectorAll('.slip')].map((slip) => slip.getBoundingClientRect().left);
+      await new Promise((r) => setTimeout(r, 200)); send('pointerup', 160 + by); (el as HTMLElement).click();
+      return seen;
+    }, by);
+    const name = () => page.locator('.acted').getAttribute('aria-label');
+    const [here, next] = await swipe(-120);
+    assert.equal(Math.round(next - here), 120);
+    const after = await until('the next term', async () => { const n = await name(); return n !== 'Sound bridge' && n; });
+    await page.waitForTimeout(100); await swipe(-30); await page.waitForTimeout(100);
+    assert.equal(await name(), after);
+    await swipe(120);
+    await until('the one before', async () => (await name()) === 'Sound bridge');
+    assert.equal(await page.locator('.term-card').count(), 0);
+    await about('All');
     await until('all are back', async () => (await listed.count()) === all);
-    // Left in the middle of a drawing that moves.
+    // Left in the middle of a drawing that moves. The slips lie in one place, and the list below stays where it is.
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    for (let i = 0; i < 3; i++) { await visit(page, 'guide/terms'); await listed.first().waitFor(); await page.waitForTimeout(300); await move(page, 'guide'); await page.locator('.every-word').waitFor({ state: 'detached' }); await page.waitForTimeout(300); }
+    await visit(page, 'guide/glossary');
+    await listed.first().waitFor();
+    const top = () => listed.first().evaluate((row) => row.getBoundingClientRect().top), stood = await top();
+    const lines = await until('one slip goes and the next one lies there', () => page.evaluate(() => { const both = [...document.querySelectorAll<HTMLElement>('.acted > .slip')]; return both.length === 2 ? both.map((slip) => slip.offsetTop) : null; }));
+    assert.equal(new Set(lines).size, 1);
+    assert.equal(await top(), stood);
+    // The card begins where the slip lies, as high as the slip, and can be seen from the first moment.
+    const begins = await page.locator('.acted').evaluate(async (el) => {
+      const lay = el.querySelector('.slip')!.getBoundingClientRect(); (el as HTMLElement).click(); await new Promise((r) => setTimeout(r));
+      for (const a of document.getAnimations()) if ((a.effect as KeyframeEffect).target!.closest('.term-card')) { a.pause(); a.currentTime = 0; }
+      const card = document.querySelector<HTMLElement>('.term-card .card')!, folded = parseFloat(getComputedStyle(card, '::before').bottom), now = card.getBoundingClientRect();
+      const seen = [document.querySelector('.term-card')!, card].map((e) => getComputedStyle(e).opacity);
+      document.getAnimations().forEach((a) => a.play());
+      return { top: Math.abs(now.top - lay.top), foot: Math.abs(now.bottom - folded - lay.bottom), seen };
+    });
+    assert.ok(begins.top < 1 && begins.foot < 1, JSON.stringify(begins));
+    assert.deepEqual(begins.seen, ['1', '1']);
+    await page.keyboard.press('Escape');
+    await page.locator('.term-card').waitFor({ state: 'detached' });
+    for (let i = 0; i < 3; i++) { await visit(page, 'guide/glossary'); await listed.first().waitFor(); await page.waitForTimeout(300); await move(page, 'guide'); await page.locator('.every-word').waitFor({ state: 'detached' }); await page.waitForTimeout(300); }
     assert.deepEqual(errors, []);
     await own.close();
   }

@@ -323,6 +323,18 @@ canvas { display: block; width: 100%; height: 100%; }
 .card::before, .card::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--radius-poster); }
 .card::before { background: var(--second); transform: rotate(2.4deg); }
 .card::after { background: var(--accent); transform: rotate(-1.7deg); }
+/* Unfolding from a slip of paper: `--lies` is the way up to it, `--shut` what is still folded away, and `--small` and `--rise` bring the name to its size and place. */
+.off-pile > .card { transition: none; } /* it is there at once, and folded */
+.off-pile.leaves > .card, .off-pile.leaves .paper, .off-pile.leaves .paper h2, .off-pile.leaves > .card::before, .off-pile.leaves > .card::after { transition: all .34s cubic-bezier(.4, 0, .4, 1); }
+.off-pile.on > .card, .off-pile.on .paper, .off-pile.on .paper h2, .off-pile.on > .card::before, .off-pile.on > .card::after { transition: all .5s cubic-bezier(.3, .7, .2, 1); }
+.off-pile:not(.on) > .card { transform: translateY(var(--lies)); }
+.off-pile .paper { clip-path: inset(0 round var(--radius-poster)); }
+.off-pile:not(.on) .paper { clip-path: inset(0 0 var(--shut) 0 round var(--radius-poster)); }
+.off-pile .paper h2 { transform-origin: 0 0; }
+.off-pile:not(.on) .paper h2 { transform: translateY(var(--rise)) scale(var(--small)); }
+.off-pile:not(.on) > .card::before { bottom: var(--shut); transform: rotate(1.5deg); }
+.off-pile:not(.on) > .card::after { bottom: var(--shut); transform: rotate(-1.2deg); }
+.term-card.still :is(.card, .paper, h2), .term-card.still > .card::before, .term-card.still > .card::after { transition: none; }
 .paper { box-sizing: border-box; max-height: calc(100dvh - var(--top) - 120px); overflow: auto; overscroll-behavior: contain; padding: 28px 24px 24px; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); box-shadow: inset 0 0 44px #8a7d641f; }
 .paper h2 { margin: 0; font: 400 min(2.75rem, 12vw)/1 var(--font-voice); letter-spacing: -.035em; }
 .means { margin-top: 14px; font: 400 1.5rem/1.26 var(--font-voice); letter-spacing: -.015em; }
@@ -739,21 +751,37 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .shown-in > a { flex: none; }
 .shown-in h3 { font: 400 1.5rem/1.05 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }
 .shown-in .prose { margin: 7px 0; }
-.every-word button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 1.6875rem/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color .5s; }
+.every-word button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 min(1.6875rem, 7vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color .5s; }
 .every-word button.on { color: var(--accent); }
-/* What the terms are about: beads on a ribbon, to choose from. The name of the term on the stage stands above it. */
+/* The list, with the term on the stage above it on a slip of paper. */
 /* Its stage stays larger than the pictures of other pages, because the list below goes on with it. */
 .pinned.stage { top: calc(var(--top) + 106px + var(--page) * .375 - var(--tall)); }
-.acted { margin: 0; padding: 14px var(--space-4) 0; color: var(--accent); font: 500 .9375rem/1.3 var(--font-app); }
-.topics { margin-top: -4px; }
-.topics button { min-width: 0; font: 500 min(.8125rem, 13.5px, 3.25vw)/1.2 var(--font-app); }
+.acted { position: relative; display: grid; box-sizing: border-box; width: 100%; height: 108px; margin: 0; padding: 26px max(18px, 50% - 250px) 14px; border: 0; overflow-x: clip; background: none; color: var(--print); font: 400 min(1.9375rem, 7.9vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; white-space: nowrap; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.acted.away { opacity: 0; } /* it is the card now */
+.acted::before, .acted::after { content: ""; grid-area: 1 / 1; border-radius: var(--radius-poster); }
+.acted::before { background: var(--second); transform: rotate(1.5deg); }
+.acted::after { background: var(--accent); transform: rotate(-1.2deg); }
+.slip { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; align-items: center; padding: 0 24px; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); box-shadow: inset 0 0 20px #8a7d6455; }
+.slip > span { font-size: calc(1em * var(--fit, 1)); }
+/* The one that moves lies on top. `--by` is how far a finger has moved it, and `--from` where it let go. */
+.slip:is(.held, .goes, .comes) { z-index: 2; }
+.slip.held { transform: translateX(var(--by)); }
+.slip.goes { animation: taken-off .7s cubic-bezier(.5, 0, .2, 1) both; }
+.slip.comes { animation: put-back .7s cubic-bezier(.5, 0, .2, 1) both; }
+.flung > .slip { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+@keyframes taken-off { from { transform: translateX(var(--from)); } to { transform: translateX(-115vw) rotate(-5deg); } }
+@keyframes put-back { from { transform: translateX(var(--from)); } }
+/* In the corner, across from the way back, and there however far the list has been moved. */
+.narrower { position: fixed; z-index: 5; top: calc(var(--top) + 11px); right: calc(max(0px, 50vw - 280px) + 10px); display: flex; align-items: center; color: var(--accent); font: 400 min(1.5rem, 6.4vw)/1 var(--font-voice); letter-spacing: -.02em; }
+.narrower > span { padding: 6px 0 8px 14px; border-radius: 18px 0 0 18px; background: var(--ground); }
+.narrower .sort > button { border-radius: 50%; background: radial-gradient(circle, var(--ground) 60%, transparent 72%); }
+.narrower .sort .choices button { min-width: 10rem; min-height: 46px; }
 .every-word { display: grid; justify-items: start; padding: 10px var(--space-4) 0; }
 /* The chapters of a part, on ribbons that weave down beside their names. */
 .knots { position: relative; display: grid; gap: 34px; padding: 138px 122px 60px var(--space-4); }
 .knots > .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .knots .word > span { display: block; }
 .knots a { display: grid; gap: 7px; color: inherit; text-decoration: none; }
-.manual > .lines { padding: 0 var(--space-4); }
 .manual > .onward { margin: 20px var(--space-4) 0; justify-content: end; }
 
 /* The tour: each part of the app with its picture, its name, and one line. */

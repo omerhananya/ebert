@@ -14,5 +14,7 @@ export function drawScene(name: string, g: Pen, t: number, near = false) { got?.
 export function drawIdea(name: string, g: Pen, t: number) { got?.[1].drawIdea(name, g, t); }
 /** How high a drawing is, and where its words stand. */
 export const ideaOf = (name: string) => got?.[1].IDEAS[name];
-/** The stage of the page of terms, on which each is acted out. */
+/** The stage of the Glossary, on which each term is acted out, and the term that follows another there. */
 export const stage = () => got?.[2].newStage();
+export const weigh = (now: string, names: string[]) => got?.[2].weigh(now, names);
+export const follower = (now: string, names: string[], past?: string[]) => got?.[2].follower(now, names, past);
