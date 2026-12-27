@@ -739,9 +739,15 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .shown-in > a { flex: none; }
 .shown-in h3 { font: 400 1.5rem/1.05 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }
 .shown-in .prose { margin: 7px 0; }
-.every-word button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 1.5625rem/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; }
+.every-word button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 1.6875rem/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color .5s; }
+.every-word button.on { color: var(--accent); }
+/* What the terms are about: beads on a ribbon, to choose from. The name of the term on the stage stands above it. */
+/* Its stage stays larger than the pictures of other pages, because the list below goes on with it. */
+.pinned.stage { top: calc(var(--top) + 106px + var(--page) * .375 - var(--tall)); }
+.acted { margin: 0; padding: 14px var(--space-4) 0; color: var(--accent); font: 500 .9375rem/1.3 var(--font-app); }
+.topics { margin-top: -4px; }
+.topics button { min-width: 0; font: 500 min(.8125rem, 13.5px, 3.25vw)/1.2 var(--font-app); }
 .every-word { display: grid; justify-items: start; padding: 10px var(--space-4) 0; }
-.every-word button { width: 100%; font-size: 1.6875rem; }
 /* The chapters of a part, on ribbons that weave down beside their names. */
 .knots { position: relative; display: grid; gap: 34px; padding: 138px 122px 60px var(--space-4); }
 .knots > .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

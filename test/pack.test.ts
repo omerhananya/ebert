@@ -86,6 +86,13 @@ test('a maker of the film may be named in the text', () => {
 });
 broken('a note that opens with who said it', (p) => { p.pillars.story.notes[0].text = 'One critic finds it moving.'; }, /story, note 1: open with what was said/);
 
+test('who a line calls a critic or a scholar is credited as one, and in that order', () => {
+  const told = (text: string, sources: string[]) => { const pack = fixture(); pack.sources.push({ ...pack.sources.find((s: any) => s.id === 'admirer'), id: 'scholar', person: 'Fixture Scholar', role: 'scholar' }); Object.assign(pack.pillars.story.notes[0], { text, sources }); return checkPack(pack, 'fixture-film').filter((p) => /says "|credit that source first/.test(p)); };
+  assert.deepEqual(told('It is moving, says one critic. It is cold, says a scholar.', ['admirer', 'scholar']), []);
+  assert.match(told('It is moving, says one critic.', ['scholar'])[0], /says "critic", and none of its sources is one/);
+  assert.match(told('It is cold, says a scholar. It is moving, says one critic.', ['admirer', 'scholar'])[0], /names a scholar first/);
+});
+
 broken('a term nothing uses', (p) => { p.terms[0].term = 'Dolly zoom'; }, /"Dolly zoom" is not used/);
 
 test('terms: found once in a paragraph, in any capitals, with a hyphen or a space, and in the plural', () => {

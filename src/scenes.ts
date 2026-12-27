@@ -1,10 +1,11 @@
 // The pictures of the Guide, one for each chapter, in lines and simple shapes. None of them looks like a picture on a film's pages.
 import { cords, GROUND, mix, wear, type Cord } from './art.ts';
+import { CRAFT } from './scenes-craft.ts';
+import { WHOLE } from './scenes-films.ts';
+import { cord, sink, type Drawing, type Point } from './scene-parts.ts';
 import { across, between, COOL, disc, ease, FRAME, INK, line, PALE, shape, steps, turn, WARM, type Pen } from './scene.ts';
 
-type Point = [x: number, y: number];
 const { sin, cos, min, max, abs, floor, exp, sqrt, PI } = Math, TAU = PI * 2;
-const cord = (points: number[][], width: number, colour: string, front = false): Cord => ({ points, width, front, colour: () => colour });
 
 /** Who is speaking in Cut at a moment, 1 or 2 or no one, and how loudly. It comes round every eleven seconds. */
 const ROUND = 11;
@@ -19,18 +20,10 @@ const wait = (at: number) => (abs(floor(at / ROUND)) % 2 ? 1.2 : -1.9);
 /** Which of the two is on screen. */
 export const onScreen = (at: number) => { const n = round(at) - wait(at); return n >= SPOKEN[0] && n < SPOKEN[1] ? 1 : 0; };
 
-/** A picture sinks into the page towards its lower edge. */
-function sink(g: Pen, from: number, to: number) {
-  const dark = g.createLinearGradient(0, from, 0, to);
-  dark.addColorStop(0, GROUND + '00'); dark.addColorStop(0.75, GROUND + 'b0'); dark.addColorStop(1, GROUND);
-  g.fillStyle = dark; g.fillRect(0, from, FRAME.width, FRAME.height - from);
-}
-
 /** From one way of showing a thing to the other and back, 0 to 1. It rests at both ends. */
 const swing = (t: number) => 0.5 + 0.5 * min(1, max(-1, 1.6 * sin(t * 0.38)));
-/** `near` draws only what passes in front of the name. */
-type Drawing = (g: Pen, t: number, near: boolean) => void;
 const SCENES: Record<string, Drawing> = {
+  ...CRAFT, ...WHOLE,
   // The leaves of a lens, one for each chapter, opening and closing.
   guide(g, t, near) {
     const tones = [WARM, COOL, PALE, mix(WARM, GROUND, 0.66), mix(COOL, PALE, 0.5), mix(WARM, PALE, 0.5)];
@@ -843,7 +836,7 @@ const SCENES: Record<string, Drawing> = {
 };
 export const SHOWN = Object.keys(SCENES);
 
-/** How fast each one goes, so that a change can be seen within a few seconds. Those with little in them need more. */
+/** How fast each one goes where that is not as written, so that a change can be seen within a few seconds. Those with little in them need more. */
 const PACE: Record<string, number> = {
   guide: 1.3, telling: 1.4, looking: 1.8, joining: 1.8, movements: 2.4, meaning: 2.2,
   suspense: 1.5, focus: 1.9, framing: 1.8, 'close-up': 2.2, cut: 1.3, score: 1.6, expressionism: 2.6, interpretation: 3,
@@ -866,7 +859,7 @@ const DOWN: Record<string, number> = {
 export function drawScene(name: string, g: Pen, t: number, near = false) {
   g.lineJoin = g.lineCap = 'round';
   g.translate(0, DOWN[name] ?? 0);
-  SCENES[name](g, STILL + (t - STILL) * PACE[name], near);
+  SCENES[name](g, STILL + (t - STILL) * (PACE[name] ?? 1), near);
   g.translate(0, -(DOWN[name] ?? 0));
   wear(g, FRAME.width, FRAME.height, 130);
 }

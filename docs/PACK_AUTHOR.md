@@ -18,15 +18,19 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 
 - For each thing you write, save the exact passages it rests on in `.pack/evidence.json`, copied from the saved text, for every source it cites. Every part of the sentence needs a passage: a number, a name and a feeling are three parts. The checks refuse anything without one.
 - Do not go beyond the passage. No added reason, consequence, emphasis or summary of a mood. If someone says a scene is long, do not write that it is slow.
-- Name the people who made the film in the text. Never name a critic or a scholar there: write "one critic", "another" or "a scholar", and the credit underneath names them, in the same order. An opinion must still read as someone's opinion, never as a fact.
+- Name the people who made the film in the text. Never name a critic or a scholar there: write "one critic", "another" or "a scholar", and the credit underneath names them, in the same order. Someone credited as a scholar is "a scholar" and not "a critic". An opinion must still read as someone's opinion, never as a fact.
 - Never open a note or a theme link with "One critic" or the like. Open with the idea, and vary how it is attributed: "says one critic" later in the sentence, a question someone asks, or "may" and "could be read as" where that is how they put it.
 - Never guess a real person's pronouns from their name or a photograph. Use "he" or "she" only if a source you read uses it for them. Otherwise write "they" or repeat the name.
 - Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand". This is what goes wrong most: the words are in the source, and are put with the wrong thing.
   - Source: the shock of a sudden death is like the Nazis' arrival. Wrong: "The film turns black and white. The Nazis came as suddenly." Right: "Gustave is shot. The Nazis, says a scholar, caught people off guard this way."
   - Source: a zoom shows the brothers, before following them. Wrong: "A zoom follows the brothers." Right: "A zoom shows the brothers, then the camera follows them."
   - Never join two remarks with a "but", "so", or "because" that the source does not have.
+- Keep every word that limits a statement: "may", "seems", "helps to", "nearly", "early in the film", "in one scene", "most". Without it, the line claims more than the person did. "The angle helps to distance the audience" is not "the angle distances the audience".
+- Keep the strength and the scope. "Rapid" is not "breakneck", and "hard to forgive the entire film for its ending" is not "an ending that is hard to forgive".
+- Keep who does what, and who proposed it. In a story from the set, check each step: who asked, who offered, who decided.
+- Where several people talk together, a remark belongs to the one who made it. Say "one of the seven", not "the reviewers".
 - What a maker says about older films, or about films in general, is not about this one.
-- Put the name wherever "his", "they", or "the two" could mean more than one person.
+- Put the name wherever "he", "his", "they", or "the two" could mean more than one person. A pronoun is read as the last person named, and in every new paragraph and every theme link nobody has been named yet. This is the second most common mistake.
 - A reporter's own sentence belongs to the reporter, not to the person interviewed. Do not cite it under that person.
 - Do not say that two people agree if they only touch the same subject. Say what each one said, apart.
 - A statement about the film itself, such as a year or a place, also needs a source that says it.
@@ -66,7 +70,8 @@ A short quote may stand inside a paragraph, in curly quotation marks, if the sam
 
 - Someone who made the film said it, about this film or about making it. Never a critic.
 - Exactly as printed, under 15 words, without quotation marks. You may take part of a sentence, if what is left still says what the person meant.
-- It makes sense to someone who knows nothing about the film, and gives nothing away.
+- It makes sense to someone who knows nothing about the film, and gives nothing away. Read it alone, under the title: a reader has to take it the way the person meant it. "This is insane!", said about an actor's recordings, reads there as a verdict on the film.
+- It says something: about a character, the subject, or the idea behind the film. "The face is the ultimate landscape." does. A remark on how the work went does not.
 - Of several, prefer a whole sentence. Never one that only praises the film or someone in it.
 - It counts as the one quote of its source. If a note already quotes that source, use the same words.
 

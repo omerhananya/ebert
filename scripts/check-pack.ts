@@ -79,6 +79,14 @@ export function checkPack(pack: Pack, slug: string): string[] {
     for (const [where, text, ids] of said) if (names(text, person) || (!shared && ids.includes(s.id) && names(text, last))) problems.push(`${where}: names ${person} in the text; credit critics and scholars only in "sources"`);
   }
 
+  // The credit under a line names its people in the order in which the text has them, and as what the text calls them.
+  const roleOf = new Map(pack.sources.map((s) => [s.id, s.role]));
+  for (const [where, text, ids] of said) {
+    const called = [...new Set([...text.matchAll(/\b(critic|scholar)s?\b/gi)].map(([, who]) => who.toLowerCase()))], roles = ids.map((id) => roleOf.get(id) as string);
+    for (const who of called) if (!roles.includes(who)) problems.push(`${where}: says "${who}", and none of its sources is one`);
+    if (called.length > 1 && called.every((who) => roles.includes(who)) && roles.indexOf(called[0]) > roles.indexOf(called[1])) problems.push(`${where}: names a ${called[0]} first, so credit that source first`);
+  }
+
   // A page where every line opens with "One critic" reads like a list of reviews.
   for (const [where, { text }] of [...pillarNotes, ...links])
     if (/^(One|Two|A|An|Another|Some)( film)? (critic|writer|reviewer|scholar|psychologist)s?\b/.test(text)) problems.push(`${where}: open with what was said, not with who said it`);

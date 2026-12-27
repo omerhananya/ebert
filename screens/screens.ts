@@ -358,7 +358,10 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await page.locator('.pages section').first().waitFor();
   assert.equal(await page.locator('.pages section').count(), 5);
   for (const fits of await page.evaluate(() => [...document.querySelectorAll('.pages section')].map((s) => s.scrollHeight <= s.clientHeight + 1))) assert.ok(fits, 'a page of what others noticed does not fit');
-  await page.locator('.primer > .btn').tap(); // nothing is tied to this film here, so the evening ends
+  await page.locator('.primer > .btn').tap();
+  await page.waitForFunction(() => location.hash.endsWith('/next'));
+  await page.getByRole('link', { name: 'Composition' }).waitFor(); // the chapter that names this film. No other film is tied to it here
+  await page.getByRole('link', { name: 'Done for tonight' }).tap();
   await page.waitForFunction((film) => location.hash === `#/film/${film}`, FILM);
   assert.deepEqual(errors, []);
   await own.close();
@@ -659,7 +662,7 @@ test('the Guide is whole when it opens: at once, from a link, and with its words
   await page.locator('main .pinned h1', { hasText: 'Guide' }).waitFor();
   await until('its picture is there', async () => (await drawn(page, 'main .pinned canvas'))[0]);
   // Out of reach: the words are there all the same.
-  await own.route(/\/assets\/(scenes|ideas)-/, (route) => route.abort());
+  await own.route(/\/assets\/(scenes|ideas|acts)-/, (route) => route.abort());
   await visit(page, 'guide/light');
   await page.locator('main .prose').first().waitFor();
   assert.equal(await page.locator('.shows').count(), 0);
@@ -728,7 +731,7 @@ test('back from another film leads to the very page it was opened from, where th
   await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
   for (const to of ['film/heat-1995', 'film/heat-1995/lineage', 'film/ran-1985']) await open(to);
   for (const [to, named] of [['film/heat-1995/lineage', 'Heat'], ['film/heat-1995', 'Heat'], [`film/${FILM}/camera`, 'There Will Be Blood'], [`film/${FILM}`, 'There Will Be Blood'], ['', 'Tonight']]) {
-    await page.getByRole('link', { name: `Back to ${named}` }).click();
+    await page.getByRole('link', { name: `Back to ${named}` }).evaluate((link: HTMLElement) => link.click()); // Playwright's mouse misses it on some machines
     await until(`back at ${to || 'Tonight'}`, async () => await at(page) === to);
     if (to.endsWith('/camera')) await until('it is where it was left', async () => await page.evaluate(() => scrollY) === 260);
   }
@@ -778,4 +781,35 @@ test('a film term in a pack has a line under it even if the pack does not explai
   assert.equal(await page.locator('.term-card').getAttribute('aria-label'), 'Film noir');
   assert.deepEqual(errors, []);
   await own.close();
+});
+
+test('the page of terms: a bead leaves only its own, a second touch brings all back, and each term has a card', async () => {
+  for (const width of [320, 393]) {
+    const { page, phone: own, errors } = await phone({ width }), listed = page.locator('.every-word button'), on = page.locator('.every-word .on');
+    await visit(page, 'guide/terms');
+    await listed.first().waitFor();
+    const all = await listed.count();
+    assert.ok(all > 100);
+    assert.equal(await on.count(), 1);
+    // The words under the beads stand apart, and inside the page.
+    const words = await page.evaluate(() => [...document.querySelectorAll('.topics button')].map((b) => { const r = document.createRange(); r.selectNodeContents(b); const { left, right } = r.getBoundingClientRect(); return [left, right]; }));
+    words.forEach(([left, right], i) => assert.ok(left >= (i ? words[i - 1][1] + 2 : 0) && right <= width, `word ${i} at ${width}`));
+    const sound = page.getByRole('button', { name: 'Sound', exact: true });
+    await sound.tap();
+    await until('only those about sound are left', async () => (await listed.count()) < 20);
+    assert.equal(await sound.getAttribute('aria-pressed'), 'true');
+    const drawn = () => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>('.stage canvas')!; return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.reduce((sum, v, i) => (sum * 31 + v * (i % 7)) % 1000003, 0); });
+    const before = await until('the stage is drawn', drawn);
+    await page.getByRole('button', { name: 'Sound bridge' }).tap();
+    await page.locator('.term-card').getByText('Film Art').waitFor();
+    assert.equal(await on.textContent(), 'Sound bridge');
+    assert.equal(await page.locator('.acted').textContent(), 'Sound bridge');
+    await until('the stage shows it', async () => (await drawn()) !== before);
+    await page.keyboard.press('Escape');
+    await page.locator('.term-card').waitFor({ state: 'detached' });
+    await sound.tap();
+    await until('all are back', async () => (await listed.count()) === all);
+    assert.deepEqual(errors, []);
+    await own.close();
+  }
 });

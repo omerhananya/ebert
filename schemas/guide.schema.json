@@ -328,7 +328,8 @@
           "term",
           "text",
           "source",
-          "at"
+          "at",
+          "topic"
         ],
         "properties": {
           "term": {
@@ -346,6 +347,18 @@
           "at": {
             "type": "string",
             "pattern": "\\S"
+          },
+          "topic": {
+            "enum": [
+              "Story",
+              "Light",
+              "Frame",
+              "Moving",
+              "Cutting",
+              "Sound",
+              "Making",
+              "Ideas"
+            ]
           }
         }
       },

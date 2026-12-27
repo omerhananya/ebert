@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
+import { ACTS, newStage } from '../src/acts.ts';
 import { drawIdea, IDEAS } from '../src/ideas.ts';
 import { asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
@@ -29,14 +30,33 @@ test('guide: what is in the app passes, and a text without its book or not check
   assert.ok(no((g) => { g.parts[0].id = g.chapters[0].id; }), 'a part and a chapter with one address');
 });
 
+/** A pen that takes down what is drawn with it, and wants real numbers only. */
+const pen = (seen: (name: string, ...args: unknown[]) => void = () => {}) => {
+  const own = new Proxy({} as Record<string, unknown>, { get: (o, name: string) => o[name] ?? ((...args: unknown[]) => { seen(name, ...args); for (const a of args) if (typeof a === 'number') assert.ok(Number.isFinite(a), `${name} got ${a}`); }), set: (o, name: string, value) => { if (name === 'globalAlpha') seen(name, value); o[name] = value; return true; } });
+  Object.assign(own, { createLinearGradient: () => ({ addColorStop() {} }), createImageData: () => ({ data: [] }) });
+  Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => own }) } });
+  return own as never;
+};
+
+test('terms: each is acted out in its own way, at any moment, and on the way from one to the next', () => {
+  assert.deepEqual(Object.keys(ACTS).sort(), TERMS.map((t) => t.term).sort());
+  const drawn = new Map<string, string>(), show = newStage();
+  TERMS.forEach(({ term }, i) => {
+    for (const t of [0, 0.3, 1.7, 3.1, 4.1]) show(pen(), term, i * 4.2 + t, false);
+    let all = '';
+    const fresh = newStage(), take = pen((name, ...args) => { if (name === 'lineTo' || name === 'globalAlpha') all += args.map((a) => (a as number).toFixed(1)).join(); });
+    for (const t of [0, 1.2, 2.4, 3.6]) fresh(take, term, t, false);
+    assert.equal(drawn.get(all), undefined, `${term} looks like ${drawn.get(all)}`);
+    drawn.set(all, term);
+  });
+});
+
 test('guide: every part and chapter has a scene, every chapter a drawing, and each draws at any moment, using real numbers only', () => {
   for (const { id } of [...PARTS, ...CHAPTERS]) assert.ok(SHOWN.includes(id), id);
   for (const { id, drawing } of CHAPTERS) assert.equal(IDEAS[id].says?.length ?? 0, drawing.says?.length ?? 0, id);
-  const pen = new Proxy({} as Record<string, unknown>, { get: (own, name: string) => own[name] ?? ((...args: unknown[]) => { for (const a of args) if (typeof a === 'number') assert.ok(Number.isFinite(a), `${name} got ${a}`); }) });
-  Object.assign(pen, { createLinearGradient: () => ({ addColorStop() {} }), createImageData: () => ({ data: [] }) });
-  Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => pen }) } });
-  for (const name of SHOWN) for (const t of [0, 3.3, 8.2, 17.4, 20, 4000]) for (const near of [false, true]) drawScene(name, pen as never, t, near);
-  for (const name of Object.keys(IDEAS)) for (const t of [0, 3.3, 8.2, 11.9, 17.4, 20, 4000]) drawIdea(name, pen as never, t);
+  const g = pen();
+  for (const name of SHOWN) for (const t of [0, 3.3, 8.2, 17.4, 20, 4000]) for (const near of [false, true]) drawScene(name, g, t, near);
+  for (const name of Object.keys(IDEAS)) for (const t of [0, 3.3, 8.2, 11.9, 17.4, 20, 4000]) drawIdea(name, g, t);
 });
 
 const pack = read('./fixtures/fixture-film.json') as Pack;
@@ -56,9 +76,9 @@ test('guide: nothing with a spoiler is shown before the film has been watched', 
 });
 
 test('guide: back from a chapter goes to its part, and from there to the Guide, however many were read', () => {
-  const path = ['', 'guide', 'guide/looking', 'guide/focus', 'guide/framing', 'guide/close-up'].reduce<string[]>((p, to) => plan(p, to).path, []);
-  assert.deepEqual(path, ['guide', 'guide/looking', 'guide/close-up']);
-  assert.equal(up(path), 'guide/looking');
+  const path = ['', 'guide', 'guide/showing', 'guide/focus', 'guide/framing', 'guide/close-up'].reduce<string[]>((p, to) => plan(p, to).path, []);
+  assert.deepEqual(path, ['guide', 'guide/showing', 'guide/close-up']);
+  assert.equal(up(path), 'guide/showing');
   assert.equal(up(path.slice(0, 2)), 'guide');
   assert.deepEqual(plan(path, 'guide/joining').path, ['guide', 'guide/joining']);
   assert.equal(up(plan(path, 'guide/cut').path), 'guide/joining', 'a chapter of another part goes back to its own');
@@ -113,7 +133,9 @@ test('guide: a term leads to the chapter that lists it, and every term of the Gu
   assert.equal(chapterOf('close-up')?.id, 'close-up');
   // Several chapters list these. The one that is about it comes first.
   for (const [term, id] of [['Long take', 'long-takes'], ['Cut', 'cut'], ['Eyeline match', 'continuity'], ['Tracking shot', 'moving-camera'], ['Point-of-view shot', 'through-their-eyes'], ['Narration', 'narrators'], ['Plot', 'time'], ['Sound bridge', 'sound-off-screen'], ['Dialogue overlap', 'cut']]) assert.equal(chapterOf(term)?.id, id, term);
-  assert.equal(chapterOf('Wipe'), undefined);
+  assert.equal(chapterOf('No such term'), undefined);
+  // Nothing in the Guide ends nowhere: each term has a chapter to read on in.
+  assert.deepEqual(TERMS.filter((t) => !chapterOf(t.term)).map((t) => t.term), []);
   assert.equal(new Set(TERMS.map((t) => t.term)).size, TERMS.length);
 });
 

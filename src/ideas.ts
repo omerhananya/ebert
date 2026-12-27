@@ -1,14 +1,17 @@
 // The drawings that stand beside an idea in the Guide and show it, one for each chapter. The large picture at the top is in scenes.ts.
 import { GROUND, mix, wear } from './art.ts';
+import { CRAFT_IDEAS } from './ideas-craft.ts';
+import { FILM_IDEAS } from './ideas-films.ts';
 import { across, between, COOL, disc, ease, INK, line, PALE, shape, steps, turn, WARM, type Pen } from './scene.ts';
 
 const { sin, cos, min, max, abs, floor, PI } = Math, TAU = PI * 2;
 const dim = (colour: string, much: number) => mix(colour, GROUND, much);
 
 /** How high each drawing is on a sheet 390 wide, and where the words under its parts begin: from the left and from the top. Words stand close under what they name, and far from what comes next. */
-interface Idea { high: number; says?: [x: number, y: number][]; draw(g: Pen, t: number): void }
+export interface Idea { high: number; says?: [x: number, y: number][]; draw(g: Pen, t: number): void }
 /** With animations off each is seen as it is at 14 seconds, so there it has to show what it is for. */
 export const IDEAS: Record<string, Idea> = {
+  ...CRAFT_IDEAS, ...FILM_IDEAS,
   // The same talk twice. Above, nothing, and then a bang. Below we know of it, and wait.
   suspense: {
     high: 254, says: [[20, 94], [20, 232]],
@@ -754,6 +757,6 @@ const PACE: Record<string, number> = {
 /** One of them, on a sheet 390 wide. The clock stands at 20 with animations off, and there each shows its 14th second. */
 export function drawIdea(name: string, g: Pen, t: number) {
   g.lineJoin = g.lineCap = 'round';
-  IDEAS[name].draw(g, 14 + (t - 20) * PACE[name]);
+  IDEAS[name].draw(g, 14 + (t - 20) * (PACE[name] ?? 1));
   wear(g, 390, IDEAS[name].high, 130);
 }

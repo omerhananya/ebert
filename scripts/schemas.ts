@@ -1,5 +1,6 @@
 // Writes the JSON Schemas in schemas/. Run: npm run schemas
 import { writeFileSync } from 'node:fs';
+import { TOPICS } from '../src/lessons.ts';
 import { PILLARS, SOUND_WORDS } from '../src/pack.ts';
 
 const text = { type: 'string', pattern: '\\S' };
@@ -79,7 +80,7 @@ const guide = {
       when: text, pillar, ways: object({ each: list(object({ name: text, text }), 2) }, { film: object(shown) }),
       more: list(told, 1), films: list(object({ ...shown, text }), 1), after: told,
     }), 1),
-    terms: list(object({ term: text, text, source: id, at: text }), 1),
+    terms: list(object({ term: text, text, source: id, at: text, topic: { enum: TOPICS } }), 1),
   }),
 };
 for (const [name, schema] of Object.entries({ pack, questions, guide }))
