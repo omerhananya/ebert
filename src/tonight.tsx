@@ -4,7 +4,8 @@ import { hasPrimer, ledTo } from './next.ts';
 import { choose, evening, isOut, isRunning, watchlist, type Film } from './library.ts';
 import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, today, useLook, useMissing, useOpenTop, useTitleCard } from './parts.tsx';
 import { moving } from './picture.tsx';
-import { offer, edit, useStore, wantAll } from './store.ts';
+import { wantAll } from './details.ts';
+import { offer, edit, useStore } from './store.ts';
 import { go } from './way.ts';
 
 const START_STEP = 5 * 60 * 1000;

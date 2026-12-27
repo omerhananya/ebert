@@ -10,7 +10,8 @@ import { allOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { openNew } from './person.tsx';
 import { Sort } from './sort.tsx';
-import { isRead, setSort, state, strangerLook, useStore, wantAll, wantLook, wantPerson, wantStrangers } from './store.ts';
+import { isRead, strangerLook, wantAll, wantLook, wantPerson, wantStrangers } from './details.ts';
+import { setSort, state, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
 import { AGAIN, go } from './way.ts';
 

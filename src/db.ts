@@ -58,6 +58,22 @@ export async function saveLibrary<T>(seen: string | undefined, rebase: (saved: T
   return version;
 }
 
-export async function remove(key: string): Promise<void> {
-  (await open()).transaction('kv', 'readwrite').objectStore('kv').delete(key);
+/** Where one of many is kept: each film and each person by itself, so that saving one costs the same however many there are. */
+export const one = (kind: string, id: string | number) => `${kind}/${id}`;
+
+/** Everything kept of each kind, by id. Older versions kept all of a kind together, and that is taken apart the first time. */
+export async function loadEach(kinds: string[]): Promise<Record<string, Record<string, any>>> {
+  const store = (await open()).transaction('kv').objectStore('kv');
+  const got = await Promise.all(kinds.map((kind) => new Promise<Record<string, any>>((resolve, reject) => {
+    const those = IDBKeyRange.bound(`${kind}/`, `${kind}0`, false, true), keys = store.getAllKeys(those), values = store.getAll(those); // "0" comes right after "/"
+    values.onsuccess = () => resolve(Object.fromEntries(keys.result.map((key, i) => [String(key).slice(kind.length + 1), values.result[i]])));
+    values.onerror = () => reject(values.error);
+  })));
+  const together = await load(kinds), old = kinds.filter((kind) => together[kind]);
+  kinds.forEach((kind, i) => { got[i] = { ...together[kind], ...got[i] }; });
+  // If there is no room for it now, nothing has changed, and it is tried again the next time.
+  if (old.length) await change((all) => { for (const kind of old) { for (const [id, value] of Object.entries(together[kind])) all.put(got[kinds.indexOf(kind)][id] ?? value, one(kind, id)); all.delete(kind); } }).catch(() => {});
+  return Object.fromEntries(kinds.map((kind, i) => [kind, got[i]]));
 }
+
+export const remove = (keys: string[]): Promise<void> => change((store) => { for (const key of keys) store.delete(key); });

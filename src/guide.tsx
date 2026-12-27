@@ -13,7 +13,8 @@ import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, w
 import { openNew } from './person.tsx';
 import { Picture, useBeads } from './picture.tsx';
 import { COOL, drawScene, FRAME, PALE, WARM, WAVES } from './scene.ts';
-import { namedAs, shownAs, useStore, wantNamed, wantStrangers } from './store.ts';
+import { namedAs, shownAs, wantNamed, wantStrangers } from './details.ts';
+import { useStore } from './store.ts';
 import { Card, Lead } from './terms.tsx';
 import { posterUrl } from './tmdb.ts';
 

@@ -40,3 +40,18 @@ test('a backup keeps the scores, and one with an impossible score is refused', (
   lib.rate(library, id, 9);
   assert.throws(() => lib.readBackup(saved(library)), /damaged/);
 });
+
+test('the line about the last backup says when something was written or scored after it', () => {
+  const library = lib.emptyLibrary(), film = lib.addFilm(library.films, { title: 'Dune', year: 2021 }), at = (day: number) => `2026-12-${day}T10:00:00.000Z`;
+  lib.rate(library, film.id, 4, at(20));
+  assert.equal(lib.isBehind(library), false); // there is no backup to be behind
+  library.lastBackup = at(21);
+  assert.equal(lib.isBehind(library), false);
+  library.notes.push({ id: 'n', filmId: film.id, text: 'words', createdAt: at(19), updatedAt: at(22) });
+  assert.equal(lib.isBehind(library), true);
+  library.lastBackup = at(23);
+  assert.equal(lib.isBehind(library), false);
+  lib.rate(library, film.id, null, at(24)); // a score taken away is a change too
+  assert.equal(lib.isBehind(library), true);
+  assert.equal(lib.readBackup(JSON.stringify(lib.makeBackup(library, at(25)))).library.films[0].scoredAt, at(24));
+});

@@ -290,7 +290,7 @@ test('Tonight waits with a film until it is out, and finds out by itself', async
   await visit(page, '');
   const there = () => page.evaluate(() => document.querySelector('main')!.innerHTML);
   await until('the film that is out is there', async () => (await there()).includes('Early'));
-  await until('the day of the other is known', async () => (await kept(page, 'meta'))?.[`later-${year}`]?.released);
+  await until('the day of the other is known', async () => (await kept(page, `meta/later-${year}`))?.released);
   assert.ok(!(await there()).includes('Later'));
   await visit(page, 'films');
   await page.locator('.band-name', { hasText: 'Later' }).waitFor({ state: 'attached' }); // it stays on the watchlist
@@ -619,7 +619,7 @@ test('a poster is read beside the page, and on it where that cannot be done, wit
   const read = async (workers: boolean) => {
     const { page, phone: own } = await phone({ workers });
     await visit(page, `film/${FILM}`);
-    const look = await until('the poster is read', async () => (await kept(page, 'looks'))?.[FILM]);
+    const look = await until('the poster is read', () => kept(page, `looks/${FILM}`));
     const answer = { look, workers: page.workers().length };
     await own.close();
     return answer;
