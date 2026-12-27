@@ -1,0 +1,461 @@
+{
+  "film": {
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "director": "Wes Anderson",
+    "runtime": 99,
+    "letterboxd": "https://letterboxd.com/film/the-grand-budapest-hotel/",
+    "tmdbId": 120467
+  },
+  "sources": [
+    { "id": "anderson-geek", "person": "Wes Anderson", "role": "filmmaker", "job": "Director", "outlet": "Den of Geek", "year": 2014, "url": "https://www.denofgeek.com/movies/wes-anderson-interview-looks-inside-the-grand-budapest-hotel/", "access": "first-hand" },
+    { "id": "anderson-sbs", "person": "Wes Anderson", "role": "filmmaker", "job": "Director", "outlet": "SBS", "year": 2014, "url": "https://www.sbs.com.au/movies/article/2014/04/10/grand-budapest-hotel-wes-anderson-interview", "access": "first-hand" },
+    { "id": "anderson-telegraph", "person": "Wes Anderson", "role": "filmmaker", "job": "Director", "outlet": "The Telegraph", "year": 2014, "url": "https://www.telegraph.co.uk/culture/film/10684250/I-stole-from-Stefan-Zweig-Wes-Anderson-on-the-author-who-inspired-his-latest-movie.html", "access": "first-hand" },
+    { "id": "anderson-freshair", "person": "Wes Anderson", "role": "filmmaker", "job": "Director", "outlet": "Fresh Air, NPR", "year": 2014, "url": "https://www.npr.org/2014/03/12/289423863/wes-anderson-we-made-a-pastiche-of-eastern-europes-greatest-hits", "access": "first-hand" },
+    { "id": "anderson-time", "person": "Wes Anderson", "role": "filmmaker", "job": "Director", "outlet": "Time", "year": 2014, "url": "https://time.com/10223/on-the-night-train-with-wes-anderson", "access": "first-hand" },
+    { "id": "anderson-npr", "person": "Wes Anderson and Ralph Fiennes", "role": "filmmaker", "job": "Director and lead actor", "outlet": "Morning Edition, NPR", "year": 2014, "url": "https://www.npr.org/2014/03/04/284936204/a-psychological-game-of-casting-for-the-grand-budapest-hotel", "access": "first-hand" },
+    { "id": "fiennes-collider", "person": "Ralph Fiennes", "role": "filmmaker", "job": "Lead actor", "outlet": "Collider", "year": 2014, "url": "https://collider.com/ralph-fiennes-grand-budapest-hotel-interview/", "access": "first-hand" },
+    { "id": "fiennes-revolori", "person": "Ralph Fiennes and Tony Revolori", "role": "filmmaker", "job": "Lead actors", "outlet": "Den of Geek", "year": 2014, "url": "https://www.denofgeek.com/movies/grand-budapest-hotel-interview-with-ralph-fiennes-and-tony-revolori/", "access": "first-hand" },
+    { "id": "revolori-nerdist", "person": "Tony Revolori", "role": "filmmaker", "job": "Lead actor", "outlet": "Nerdist", "year": 2014, "url": "https://archive.nerdist.com/interview-checking-in-to-the-grand-budapest-hotel-with-tony-revolori", "access": "first-hand" },
+    { "id": "stockhausen-ew", "person": "Adam Stockhausen", "role": "filmmaker", "job": "Production designer", "outlet": "Entertainment Weekly, republished by Yahoo", "year": 2021, "url": "https://news.yahoo.com/wes-andersons-production-designer-built-232521463.html", "access": "first-hand" },
+    { "id": "yeoman-mpa", "person": "Robert Yeoman", "role": "filmmaker", "job": "Cinematographer", "outlet": "The Credits, Motion Picture Association", "year": 2014, "url": "https://www.motionpictures.org/?p=2946", "access": "first-hand" },
+    { "id": "pilling-thr", "person": "Barney Pilling", "role": "filmmaker", "job": "Editor", "outlet": "The Hollywood Reporter", "year": 2015, "url": "https://www.hollywoodreporter.com/movies/movie-news/grand-budapest-hotel-editor-barney-765016/", "access": "first-hand" },
+    { "id": "desplat-yahoo", "person": "Alexandre Desplat", "role": "filmmaker", "job": "Composer", "outlet": "Yahoo Movies", "year": 2015, "url": "https://www.yahoo.com/movies/composer-alexandre-desplat-on-his-8-110276519917.html", "access": "first-hand" },
+    { "id": "desplat-npr", "person": "Alexandre Desplat", "role": "filmmaker", "job": "Composer", "outlet": "All Things Considered, NPR", "year": 2015, "url": "https://www.npr.org/sections/deceptivecadence/2015/02/19/387535508/composing-the-folk-music-of-a-made-up-country", "access": "first-hand" },
+    { "id": "poster-npr", "person": "Randall Poster", "role": "filmmaker", "job": "Music supervisor", "outlet": "All Things Considered, NPR", "year": 2015, "url": "https://www.npr.org/sections/deceptivecadence/2015/02/19/387535508/composing-the-folk-music-of-a-made-up-country", "access": "first-hand" },
+    { "id": "ohehir", "person": "Andrew O’Hehir", "role": "critic", "outlet": "Salon", "year": 2014, "url": "https://www.salon.com/2014/03/07/the_grand_budapest_hotel_wes_andersons_bittersweet_historical_candy", "access": "first-hand" },
+    { "id": "brody", "person": "Richard Brody", "role": "critic", "outlet": "The New Yorker", "year": 2014, "url": "https://www.newyorker.com/culture/richard-brody/the-grand-budapest-hotel-wes-andersons-artistic-manifesto", "access": "first-hand" },
+    { "id": "podhoretz", "person": "John Podhoretz", "role": "critic", "outlet": "The Weekly Standard, archived by the Washington Examiner", "year": 2014, "url": "https://www.washingtonexaminer.com/?p=2745522", "access": "first-hand" },
+    { "id": "klawans", "person": "Stuart Klawans", "role": "critic", "outlet": "The Nation", "year": 2014, "url": "https://www.truthdig.com/articles/yearning-for-an-imagined-past/", "access": "second-hand", "quotedBy": "Truthdig, which reprints part of the review" },
+    { "id": "mathewes-green", "person": "Frederica Mathewes-Green", "role": "critic", "outlet": "Books & Culture, Christianity Today", "year": 2014, "url": "https://www.christianitytoday.com/?p=97409", "access": "first-hand" },
+    { "id": "mccarthy", "person": "John P. McCarthy", "role": "critic", "outlet": "America", "year": 2014, "url": "https://www.americamagazine.org/issue/art-hospitality", "access": "first-hand" },
+    { "id": "broxton", "person": "Jonathan Broxton", "role": "critic", "job": "Film music critic", "outlet": "Movie Music UK", "year": 2014, "url": "https://moviemusicuk.us/2014/03/26/the-grand-budapest-hotel-alexandre-desplat/", "access": "first-hand" },
+    { "id": "bordwell", "person": "David Bordwell", "role": "scholar", "job": "Film historian", "outlet": "Observations on Film Art", "year": 2014, "url": "https://www.davidbordwell.net/blog/2014/03/26/the-grand-budapest-hotel-wes-anderson-takes-the-43-challenge/", "access": "first-hand" },
+    { "id": "li", "person": "Ziyan Li", "role": "scholar", "outlet": "Proceedings of SDMC 2021, Atlantis Press", "year": 2022, "url": "https://www.atlantis-press.com/article/125968607.pdf", "access": "first-hand" },
+    { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
+  ],
+  "line": {
+    "text": "We made a pastiche of the greatest hits of Eastern Europe.",
+    "person": "Wes Anderson",
+    "source": "anderson-freshair"
+  },
+  "pillars": {
+    "story": {
+      "title": "A story inside a story",
+      "notes": [
+        {
+          "text": "In 1932, Zero starts as a lobby boy at an alpine hotel and becomes the protégé of its concierge, M. Gustave. We get to them through a story within a story within a story, which is two stories too many for one critic.",
+          "spoiler": "light",
+          "sources": ["mccarthy", "podhoretz"]
+        },
+        {
+          "text": "Anderson lifted the form from the Austrian writer Stefan Zweig: somebody meets a mysterious person, who settles down to tell their whole tale. These frames are magnificently executed but not necessary, says one critic. To another they are also a mirror, reflecting the lessons of distant times to us.",
+          "spoiler": "none",
+          "sources": ["anderson-telegraph", "anderson-sbs", "mathewes-green", "brody"]
+        },
+        {
+          "text": "M. Gustave is modelled on a real person. Anderson and Hugo Guinness began a story about a friend of theirs, could not work out what should happen next, and set it aside. Later they combined it with Zweig, and made the friend a concierge.",
+          "spoiler": "none",
+          "sources": ["anderson-sbs"]
+        }
+      ],
+      "after": {
+        "text": "Soldiers shoot Gustave dead. A scholar finds it a bit abrupt, maybe exactly the effect Anderson wanted. Fiennes calls the end a stronger punch because you weren’t expecting it. For one critic the fun has died by the time Zero recalls a death from the Prussian grippe.",
+        "spoiler": "full",
+        "sources": ["li", "fiennes-collider", "klawans"]
+      }
+    },
+    "acting": {
+      "title": "Lots and lots of takes",
+      "notes": [
+        {
+          "text": "Fiennes remembers lots and lots of takes, and has the sense that Anderson chose the simpler, more underplayed ones. Pilling, the editor, says Fiennes delivered long, complex speeches very fast, and could change just one word, or even half of one, on the next take.",
+          "spoiler": "none",
+          "sources": ["fiennes-collider", "pilling-thr"]
+        },
+        {
+          "text": "For M. Gustave, Fiennes thought of his first agent, a charming and honourable man who could go into profanities very quickly. The accent suggests a working-class Englishman to one critic, and the vocabulary an American striver putting on airs.",
+          "spoiler": "none",
+          "sources": ["fiennes-revolori", "ohehir"]
+        },
+        {
+          "text": "Fiennes has never before shown such delightful liveliness, says one critic. Another sees melancholy and desperation show through, and thinks Gustave can come off as more creepy than whimsical. A third calls Revolori, who plays the young Zero, wonderfully deadpan.",
+          "spoiler": "none",
+          "sources": ["podhoretz", "mccarthy", "ohehir"]
+        }
+      ],
+      "after": {
+        "text": "Gustave berates Zero, then hears that his family was murdered. Fiennes calls it a sort of lesson in humility: Gustave sees that they are sort of equals. Revolori says Zero emulates Gustave, and later comes into his own. A scholar sees in Zero a microcosm of all refugees.",
+        "spoiler": "full",
+        "sources": ["fiennes-revolori", "li"]
+      }
+    },
+    "staging": {
+      "title": "A hotel in a department store",
+      "notes": [
+        {
+          "text": "Anderson toured Eastern Europe and Germany for the right hotel, but everything had changed too much. A department store in Görlitz became the entrance hall. Stockhausen, the production designer, built the 1960s hotel inside the lobby of the 1930s one, a “Russian nesting doll thing”.",
+          "quote": { "text": "Russian nesting doll thing", "source": "stockhausen-ew" },
+          "spoiler": "none",
+          "sources": ["anderson-sbs", "anderson-freshair", "stockhausen-ew"]
+        },
+        {
+          "text": "The hotel on its hillside is a miniature in a painting. Miniatures have a certain charm, says Anderson, and can be made exactly the way you want. The scale models and painted backdrops look purposefully artificial to one critic, and the first view of the hotel toylike to another.",
+          "spoiler": "none",
+          "sources": ["anderson-freshair", "mccarthy", "klawans"]
+        },
+        {
+          "text": "Spaces are absurdly small or absurdly large, says one critic: an elevator barely big enough for four, a dining room where two people sit among an acre of empty tables. Another sees a cake on the outside and a jewel box on the inside, with uniforms nuanced to the buttons.",
+          "spoiler": "none",
+          "sources": ["klawans", "brody"]
+        }
+      ],
+      "after": {
+        "text": "For the ski chase, Stockhausen says, they emphatically did not want a James Bond ski unit and helicopters. It was assembled like a kit, from ski figures, miniatures and pieces of live action. For one critic, this is where the fun has begun to wear thin.",
+        "spoiler": "full",
+        "sources": ["stockhausen-ew", "klawans"]
+      }
+    },
+    "camera": {
+      "title": "A different frame for each era",
+      "notes": [
+        {
+          "text": "The aspect ratio changes with the period: more or less square for the 1930s, wide for the 1960s. Each era gets a shape that a film could have used at the time, says a scholar. Most viewers won’t notice, says one critic: they look at the image, not its borders.",
+          "spoiler": "none",
+          "sources": ["anderson-geek", "bordwell", "mathewes-green"]
+        },
+        {
+          "text": "People are often framed straight on, as if in a police line-up. It can make adults seem to be toy people, says one scholar, and one critic sees figurines in a diorama. Anderson compares his framing to handwriting, and says he doesn’t fully understand it.",
+          "spoiler": "none",
+          "sources": ["bordwell", "podhoretz", "anderson-freshair"]
+        },
+        {
+          "text": "There are fewer cuts than in a more conventional comedy, says Pilling, because camera moves take their place. Fiennes was impressed by the whip pans, 90 degrees without a jiggle. To one critic the camera whips around “like Bugs Bunny outrunning Elmer Fudd”.",
+          "quote": { "text": "like Bugs Bunny outrunning Elmer Fudd", "source": "ohehir" },
+          "spoiler": "none",
+          "sources": ["pilling-thr", "fiennes-collider", "ohehir"]
+        }
+      ],
+      "after": {
+        "text": "At the end the picture goes to black and white. Yeoman, the cinematographer, says the scene was shot in colour, and that the change added a whole different feeling. Fiennes says that something shifts there, and that the film has a sad, almost troubling quality at the end.",
+        "spoiler": "full",
+        "sources": ["yeoman-mpa", "fiennes-collider"]
+      }
+    },
+    "sound": {
+      "title": "Balalaikas in place of strings",
+      "notes": [
+        {
+          "text": "Desplat chose his orchestra for a land that runs from Switzerland to somewhere in the east of Europe: balalaikas instead of strings, cimbalom and zither instead of piano and harp. The cimbalom is a hammered dulcimer. Everything in the score tinkles and twinkles, says one critic.",
+          "spoiler": "none",
+          "sources": ["desplat-yahoo", "desplat-npr", "broxton"]
+        },
+        {
+          "text": "M. Gustave has mandolins, whose trembling is “a bit solemn”, says Desplat, because Gustave has solemnity and elegance. Other music has a church organ and a male choir singing rum-te-tum, which reminds one critic of Monty Python’s comedy soldiers.",
+          "quote": { "text": "a bit solemn", "source": "desplat-npr" },
+          "spoiler": "none",
+          "sources": ["desplat-npr", "broxton"]
+        },
+        {
+          "text": "Desplat says he could not take himself too seriously, or he would have killed the humour of the picture. One critic thinks it his best score for Anderson so far, and fears it will be too quirky and precious for many mainstream listeners.",
+          "spoiler": "none",
+          "sources": ["desplat-npr", "broxton"]
+        }
+      ]
+    }
+  },
+  "themes": [
+    {
+      "name": "Nostalgia",
+      "words": ["nostalgi", "out of time"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Anderson says the story comes partly out of Zweig’s sense of loss. One critic calls it a light comedy about the destruction of Old Europe.",
+          "spoiler": "none",
+          "sources": ["anderson-geek", "ohehir"]
+        },
+        {
+          "pillar": "acting",
+          "text": "M. Gustave is certainly nostalgic, says Anderson. Fiennes thinks that in his own head he doesn’t feel out of time, though he sees things changing.",
+          "spoiler": "none",
+          "sources": ["anderson-geek", "fiennes-revolori"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Most places have changed, usually for the worse, says Anderson. A scholar sees Europe’s transformation in the hotel’s colours, from delicate pink to old yellow.",
+          "spoiler": "light",
+          "sources": ["anderson-time", "li"]
+        },
+        {
+          "pillar": "sound",
+          "text": "In the music called The War, the main theme turns dream-like and nostalgic, says one critic, and the cimbalom sounds almost wistful.",
+          "spoiler": "light",
+          "sources": ["broxton"]
+        }
+      ]
+    },
+    {
+      "name": "Fascism",
+      "words": ["fascis", "nazi", "jackboots"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Anderson made up his own fascists, as a background. They serve the plot, says one critic, rather than explore the nature of evil.",
+          "spoiler": "light",
+          "sources": ["anderson-npr", "mathewes-green"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Fiennes thinks Gustave realizes he is probably fighting a sort of rearguard action against brutalizing forces, and obviously against fascism.",
+          "spoiler": "light",
+          "sources": ["fiennes-revolori"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Black jackboots and leather coats begin to seem slightly more sinister, says one critic. A scholar finds Dmitri’s flag very much like the Nazi one.",
+          "spoiler": "full",
+          "sources": ["ohehir", "li"]
+        },
+        {
+          "pillar": "camera",
+          "text": "The final scene shifts suddenly to black and white. The Nazis caught people off guard in the same way, says a scholar.",
+          "spoiler": "full",
+          "sources": ["li"]
+        }
+      ]
+    },
+    {
+      "name": "Artifice",
+      "words": ["artifici", "artifice"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Anderson does not disguise that plot and dialogue are artifices, says one critic. To another, artificiality on the surface may be what irritates some people.",
+          "spoiler": "none",
+          "sources": ["podhoretz", "ohehir"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Anderson resists psychological realism, says one critic: we never learn anything about M. Gustave’s childhood or parentage.",
+          "spoiler": "none",
+          "sources": ["ohehir"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Scale models and painted backdrops are low-tech devices, says one critic, used to generate purposefully artificial effects.",
+          "spoiler": "none",
+          "sources": ["mccarthy"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Centred symmetry wasn’t used much in the mainstream tradition, says a scholar, because it looks artificial.",
+          "spoiler": "none",
+          "sources": ["bordwell"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The picture turning squarish",
+      "notice": "How much room there is above people’s heads, and what fills it.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["bordwell"]
+    },
+    {
+      "trigger": "People in a red elevator",
+      "notice": "How little room there is for four, and the empty space above the two who are sitting.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["klawans", "bordwell"]
+    },
+    {
+      "trigger": "From the 1960s to the 1930s",
+      "notice": "How the talk changes. The 1960s are quieter and slower, and the 1930s start to move quicker.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["anderson-geek"]
+    },
+    {
+      "trigger": "A train pulling into a stop",
+      "notice": "What you see of the train. The makers decided never to show it, and to look out at the platform.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["stockhausen-ew"]
+    },
+    {
+      "trigger": "Food on a conveyor belt",
+      "notice": "The cheese being stabbed and the sausage being chopped. The volume is ever so slightly raised.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["pilling-thr"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is it more than style?",
+      "views": [
+        {
+          "text": "A work of true artistry, but heavy. There seems to be no underlying purpose and no worldview, nothing Anderson is trying to tell us.",
+          "quote": { "text": "What the hell is The Grand Budapest Hotel about? Beats me.", "source": "podhoretz" },
+          "spoiler": "none",
+          "sources": ["podhoretz"]
+        },
+        {
+          "text": "Style is the subject: the spiritual heritage and political force of long-vanished styles. It is the closest thing to a credo that Anderson has yet offered.",
+          "quote": { "text": "the substance of style", "source": "brody" },
+          "spoiler": "none",
+          "sources": ["brody"]
+        },
+        {
+          "text": "Beneath the zany caper is a tale of tragedy and doom, a lot more sophisticated about politics, history and nostalgia than it appears to be.",
+          "spoiler": "light",
+          "sources": ["ohehir"]
+        }
+      ]
+    },
+    {
+      "question": "Can a comedy take on fascism?",
+      "views": [
+        {
+          "text": "Sets, costumes and acting are deliberately mismatched to the terrors of this history. By the end, any hope that Anderson has a grip on his material has died.",
+          "quote": { "text": "the fun, too, has died", "source": "klawans" },
+          "spoiler": "full",
+          "sources": ["klawans"]
+        },
+        {
+          "text": "The soldiers come when the film is at its most comic. The punch is stronger because you weren’t expecting it.",
+          "quote": { "text": "ridicule is also a weapon against forces of evil", "source": "fiennes-collider" },
+          "spoiler": "full",
+          "sources": ["fiennes-collider"]
+        },
+        {
+          "text": "It engages with history in an oblique way, with a comic-pathetic alternative account of Nazi imperialism. That is partly why it is better than the sprawling 1960s spoofs it suggests.",
+          "quote": { "text": "It imagines the collapse of Europe in operetta terms", "source": "bordwell" },
+          "spoiler": "light",
+          "sources": ["bordwell"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Harvey Keitel slapped Revolori 42 times for one scene. After every slap Revolori had to come back to exactly the right position, not covering Fiennes and not out of frame. At the last cut he thought, “Oh, thank god!”",
+      "quote": { "text": "Oh, thank god!", "source": "revolori-nerdist" },
+      "spoiler": "light",
+      "sources": ["revolori-nerdist"]
+    },
+    {
+      "text": "Poster and Anderson found real yodellers in a small Swiss village. The leader was the baker, another was the postman, and matching their schedules would have taken four or five months. They settled on a recording by a Swiss group.",
+      "spoiler": "none",
+      "sources": ["poster-npr"]
+    },
+    {
+      "text": "In the Czech Republic, says Stockhausen, they stumbled into a place with vinyl chairs bolted to the wall. They decided to lift the idea, then liked the chairs so much that they got permission to unbolt the real ones.",
+      "spoiler": "none",
+      "sources": ["stockhausen-ew"]
+    },
+    {
+      "text": "It was cold during the shoot, and the writer in the film had a warm herringbone suit. Anderson had another one made for himself. He says he identifies with the character because he actually stole his wardrobe.",
+      "spoiler": "none",
+      "sources": ["anderson-time"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.37,
+      "url": "https://www.davidbordwell.net/blog/2014/03/26/the-grand-budapest-hotel-wes-anderson-takes-the-43-challenge/"
+    },
+    "sound": []
+  },
+  "reading": [
+    {
+      "title": "Wes Anderson takes the 4:3 challenge",
+      "author": "David Bordwell",
+      "outlet": "Observations on Film Art",
+      "year": 2014,
+      "kind": "essay",
+      "minutes": 20,
+      "spoiler": "full",
+      "url": "https://www.davidbordwell.net/blog/2014/03/26/the-grand-budapest-hotel-wes-anderson-takes-the-43-challenge/",
+      "covers": "Straight-on framing, and how it is fitted to a squarish picture.",
+      "sources": ["bordwell"]
+    },
+    {
+      "title": "‘I stole from Stefan Zweig’",
+      "author": "George Prochnik",
+      "outlet": "The Telegraph",
+      "year": 2014,
+      "kind": "interview",
+      "minutes": 12,
+      "spoiler": "full",
+      "url": "https://www.telegraph.co.uk/culture/film/10684250/I-stole-from-Stefan-Zweig-Wes-Anderson-on-the-author-who-inspired-his-latest-movie.html",
+      "covers": "Anderson and a biographer of Zweig on the books behind the film.",
+      "sources": ["anderson-telegraph"]
+    },
+    {
+      "title": "Wes Anderson Interview Looks Inside The Grand Budapest Hotel",
+      "author": "David Crow",
+      "outlet": "Den of Geek",
+      "year": 2014,
+      "kind": "interview",
+      "minutes": 11,
+      "spoiler": "full",
+      "url": "https://www.denofgeek.com/movies/wes-anderson-interview-looks-inside-the-grand-budapest-hotel/",
+      "covers": "Anderson on Hitchcock, the shape of the picture, and nostalgia.",
+      "sources": ["anderson-geek"]
+    },
+    {
+      "title": "Wes Anderson’s bittersweet historical candy",
+      "author": "Andrew O’Hehir",
+      "outlet": "Salon",
+      "year": 2014,
+      "kind": "review",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://www.salon.com/2014/03/07/the_grand_budapest_hotel_wes_andersons_bittersweet_historical_candy",
+      "covers": "An admiring review that answers common complaints about Anderson.",
+      "sources": ["ohehir"]
+    },
+    {
+      "title": "Just Checking In",
+      "author": "John Podhoretz",
+      "outlet": "The Weekly Standard",
+      "year": 2014,
+      "kind": "review",
+      "minutes": 4,
+      "spoiler": "full",
+      "url": "https://www.washingtonexaminer.com/?p=2745522",
+      "covers": "A dissenting review that asks what the film is about.",
+      "sources": ["podhoretz"]
+    }
+  ],
+  "drewOn": [
+    { "title": "Torn Curtain", "year": 1966, "sources": ["anderson-geek"] },
+    { "title": "Grand Hotel", "year": 1932, "sources": ["anderson-sbs"] },
+    { "title": "To Be or Not to Be", "year": 1942, "sources": ["anderson-sbs"] },
+    { "title": "The Shop Around the Corner", "year": 1940, "sources": ["pilling-thr"] },
+    { "title": "Trouble in Paradise", "year": 1932, "sources": ["fiennes-revolori"] },
+    { "title": "Love Me Tonight", "year": 1932, "sources": ["anderson-sbs"] },
+    { "title": "The Good Fairy", "year": 1935, "sources": ["anderson-sbs"] },
+    { "title": "The Mortal Storm", "year": 1940, "sources": ["anderson-sbs"] },
+    { "title": "The Silence", "year": 1963, "sources": ["anderson-sbs"] }
+  ],
+  "terms": [
+    { "term": "Aspect ratio", "definition": "The width of the frame in relation to its height.", "sources": ["film-art"] },
+    { "term": "Whip pan", "definition": "The camera turns to the side so fast that the picture blurs into streaks. It can hide a cut from one scene to the next.", "sources": ["film-art"] }
+  ],
+  "leftOut": [
+    { "what": "Filmmaker Magazine interviews with Anderson and Robert Yeoman, RogerEbert.com, Time’s review, Screen Daily, The Forward, Chronicles", "why": "Their sites refused automated requests. Worth reading by hand." },
+    { "what": "David Thomson, “‘Grand Budapest Hotel’ Is Wes Anderson At His Worst”, The New Republic", "why": "Only the headline was found on the site’s tag page, not the review. A strong dissenter, worth reading by hand." },
+    { "what": "Ryan Gilbey (New Statesman) and Giovanni Fazio (The Japan Times)", "why": "Only the opening paragraphs are public, so neither review could be read in full." },
+    { "what": "Jamie L. Bick’s essay on nostalgia in the film, Cinesthesia", "why": "The abstract opened, but the server refused the essay itself." },
+    { "what": "Milena Canonero on the costumes", "why": "No interview about this film was found." },
+    { "what": "101 Dalmatians as the inspiration for the Society of the Crossed Keys", "why": "Anderson names it, but not which of the two films, so it is not listed as an influence." },
+    { "what": "Average shot length and minutes of music", "why": "No source found states either." },
+    { "what": "Robert Yeoman at NAB (TVBEurope), Adam Stockhausen (Vice), Anderson and Revolori (LAist), read in full", "why": "What they say is already covered." },
+    { "what": "No Film School on the three frame shapes", "why": "It summarises a video essay that could not be checked." }
+  ]
+}
