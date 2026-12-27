@@ -19,6 +19,8 @@ export interface Film {
   rating: number | null;
   /** Given here, from 0.5 to 5. It counts before any from Letterboxd. Null when it was taken away. */
   score?: number | null;
+  /** When that was given or taken away. */
+  scoredAt?: string;
 }
 
 export interface Viewing {
@@ -243,7 +245,7 @@ export function ratingOf(library: Library, film: Film): number | null {
   return viewingsOf(library, film.id).find((v) => v.rating !== null)?.rating ?? film.rating;
 }
 /** The score given here. Null takes it away, also one from Letterboxd. Changes `library`. */
-export function rate(library: Library, filmId: string, score: number | null) { library.films.find((f) => f.id === filmId)!.score = score; }
+export function rate(library: Library, filmId: string, score: number | null, now = new Date().toISOString()) { Object.assign(library.films.find((f) => f.id === filmId)!, { score, scoredAt: now }); }
 /** A score as it is said: 4½. */
 export const stars = (rating: number) => `${Math.floor(rating) || ''}${rating % 1 ? '½' : ''}`;
 
@@ -451,7 +453,7 @@ export function joinSame(before: Library): Library {
     const gone = byId.get(from)!, film = byId.get(id)!;
     film.filmLink ??= gone.filmLink;
     film.rating ??= gone.rating;
-    if (film.score === undefined && gone.score !== undefined) film.score = gone.score;
+    if (film.score === undefined && gone.score !== undefined) Object.assign(film, { score: gone.score, scoredAt: gone.scoredAt });
     film.seen ||= gone.seen;
     film.markedWatched = [film.markedWatched, gone.markedWatched].filter(Boolean).sort().at(-1) ?? null;
   }
@@ -534,6 +536,9 @@ export const bare = (line: string) => {
   return /^["“”«„]/.test(said) && /["“”»]$/.test(said) && !/["“”«»„]/.test(inside) ? inside.trim() : said;
 };
 
+/** Whether something was written or scored here that the last backup does not have. */
+export const isBehind = ({ lastBackup, notes, films }: Library) => !!lastBackup && [...notes.map((n) => n.updatedAt), ...films.map((f) => f.scoredAt ?? '')].some((at) => at > lastBackup);
+
 export const makeBackup = (library: Library, savedAt: string): Backup => ({ app: 'ebert', version: 1, savedAt, library });
 
 export function readBackup(text: string): Backup {
@@ -554,7 +559,7 @@ export function readBackup(text: string): Backup {
   const each = (list: unknown, parts: Record<string, (value: any) => boolean>) => Array.isArray(list) && list.every((item) => item && typeof item === 'object' && Object.entries(parts).every(([name, is]) => is(item[name])));
   const words = (of: unknown) => !!of && typeof of === 'object' && !Array.isArray(of) && Object.values(of).every(isText);
   const fine = ['films', 'viewings', 'watchlist', 'notes'].every((name) => Array.isArray(data.library[name]))
-    && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number), score: maybe((score) => number(score) && score > 0 && score <= 5) })
+    && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number), score: maybe((score) => number(score) && score > 0 && score <= 5), scoredAt: maybe(isText) })
     && each(all.viewings, { filmId: isText, date: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
     && each(all.watchlist, { filmId: isText, added: isText })
     && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(from[name])) && link(from.url)) })

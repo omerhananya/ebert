@@ -4,6 +4,7 @@ import './tokens.css';
 import '../design/project/components/bundle.css';
 import './app.css';
 import { grain, wearMask } from './art.ts';
+import { fetchDrawings, isWaiting } from './drawings.ts';
 import { FilmPage } from './film.tsx';
 import { ChapterRail, GuidePage } from './guide.tsx';
 import { Library } from './home.tsx';
@@ -12,7 +13,8 @@ import { TOUR, TourPage, TourRail } from './tour.tsx';
 import { SettingsPage } from './settings.tsx';
 import { Rail, trail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
-import { comeBack, changeOver, refresh, start, state, useStore } from './store.ts';
+import { changeOver } from './details.ts';
+import { comeBack, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
 import { isWatched } from './library.ts';
 import { Tonight } from './tonight.tsx';
@@ -52,12 +54,13 @@ class Safe extends Component<{ children: ComponentChildren }, { broken: boolean 
 
 function App() {
   const { ready, library, packs, meta, problem } = useStore();
-  const [path, setPath] = useState(route);
+  const [path, setPath] = useState(route), [waits, setWaits] = useState(() => isWaiting(route()));
+  useEffect(() => { if (waits) void fetchDrawings().then(() => setWaits(false)); }, []);
   const last = useRef('');
 
   useEffect(() => {
     let at = route();
-    const go = () => { const from = at, to = route(); at = to; moved = true; leaveBehind(from, to); travel(from, to, () => setPath(to)); };
+    const go = () => { if (isWaiting(route())) { void fetchDrawings().then(() => { if (route() !== at) go(); }); return; } const from = at, to = route(); at = to; moved = true; leaveBehind(from, to); travel(from, to, () => setPath(to)); };
     const scroll = () => { if (route() === at) scrolls[at] = scrollY; };
     const leave = keepWay(go), rest = keepSwipe();
     addEventListener('scroll', scroll, { passive: true });
@@ -90,9 +93,9 @@ function App() {
     document.title = called && called !== 'Ebert' ? `${called} | Ebert` : 'Ebert';
     if (called) main?.setAttribute('aria-label', called);
     if (moved) main?.focus({ preventScroll: true });
-  }, [path, ready]);
+  }, [path, ready, waits]);
 
-  if (!ready) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
+  if (!ready || waits) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
   if (begins) return null;
   const trouble = problem && <p class="trouble body" role="alert">{problem}</p>;
   const alone = !film || !mode ? null : mode === 'before' ? <Primer film={film} pack={pack} /> : mode === 'watch' ? <Watch film={film} /> : mode === 'finished' ? <Finished film={film} /> : mode === 'moments' ? <Moments film={film} /> : mode === 'stayed' ? <Stayed film={film} /> : pack && mode === 'noticed' ? <Noticed film={film} pack={pack} /> : mode === 'next' ? <WhereNext film={film} /> : WRITES.test(mode) ? <Write key={mode} film={film} pack={pack} page={mode} /> : null;
@@ -129,6 +132,7 @@ render(<Safe><App /></Safe>, document.getElementById('app')!);
 start().then(() => {
   void navigator.storage?.persist?.();
   void refresh();
+  void fetchDrawings();
   let since = 0;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { since = Date.now(); changeOver(); return; }

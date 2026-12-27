@@ -1,19 +1,18 @@
+// What this phone keeps, and every change to it. What TMDB knows about films and people is gathered in details.ts.
 import { useEffect, useState } from 'preact/hooks';
-import { load, remove, save, saveLibrary } from './db.ts';
+import { load, loadEach, one, remove, save, saveLibrary } from './db.ts';
 import { API } from './api.ts';
 import { readDiary, type FeedEntry } from './feed.ts';
-import { choose, emptyLibrary, isSame, joinSame, mergeDiary, mergePacks, type Film, type Library, type Packs, type Turns } from './library.ts';
+import { choose, emptyLibrary, joinSame, mergeDiary, mergePacks, type Film, type Library, type Packs, type Turns } from './library.ts';
 import type { Pack } from './pack.ts';
-import { READ, type Look } from './art.ts';
-import { choosePoster, readLook } from './look.ts';
+import type { Look } from './art.ts';
 import type { Person } from './people.ts';
-import { fetchMeta, fetchPerson, isOld, isPast, isStale, type Meta, posterUrl } from './tmdb.ts';
+import { isPast, type Meta } from './tmdb.ts';
 
 interface PackFile { slug: string; hash: string; pack: Pack }
 
 /** The number and poster of a film that need not be on this phone. */
 export interface Named { tmdbId: number; poster: string | null; at: string }
-export const namedAs = (film: { title: string; year: number | null }) => `${film.title}, ${film.year}`;
 
 export const state = {
   ready: false,
@@ -23,14 +22,13 @@ export const state = {
   packs: new Map() as Packs,
   packFiles: [] as PackFile[],
   meta: {} as Record<string, Meta>,
-  /** Kept on this phone only, and never part of a backup. */
+  // From here on: kept on this phone only, and never part of a backup.
   /** Whose public Letterboxd diary this phone follows. */
   member: '',
   /** Films asked for from this phone, and where the request is. */
   requested: {} as Record<string, string>,
   /** The chosen order of each list. */
   sorted: {} as Record<string, string>,
-  /** When the diary last brought something new. */
   /** Whether the pictures move. Null leaves it to the phone's own setting. */
   motion: null as boolean | null,
   passed: new Set<string>(),
@@ -51,7 +49,7 @@ export const state = {
 
 const listeners = new Set<() => void>();
 let version = 0;
-const changed = () => { version++; listeners.forEach((listener) => listener()); };
+export const changed = () => { version++; listeners.forEach((listener) => listener()); };
 
 export function useStore() {
   const [drawn, redraw] = useState(version);
@@ -72,7 +70,7 @@ function told(problem: string | null) {
   changed();
 }
 
-async function keep(values: Record<string, unknown>): Promise<boolean> {
+export async function keep(values: Record<string, unknown>): Promise<boolean> {
   try { await save(values); } catch { told(UNSAVED); return false; }
   told(null);
   return true;
@@ -142,16 +140,17 @@ async function catchUp() {
 tabs?.addEventListener('message', () => void catchUp());
 
 export async function start() {
-  const saved = await load(['library', 'version', 'packFiles', 'meta', 'member', 'requested', 'sorted', 'motion', 'looks', 'people', 'shades', 'named', 'turns']);
+  const saved = await load(['library', 'version', 'packFiles', 'member', 'requested', 'sorted', 'motion', 'shades', 'named', 'turns']);
+  const { meta, looks, people } = await loadEach(['meta', 'looks', 'people']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
-  state.meta = saved.meta ?? {};
+  state.meta = meta;
   state.member = saved.member ?? '';
   state.requested = saved.requested ?? {};
   state.sorted = saved.sorted ?? {};
   state.motion = saved.motion ?? null;
-  state.looks = saved.looks ?? {};
-  state.people = Object.fromEntries(Object.entries((saved.people ?? {}) as Record<string, Person>).filter(([, person]) => !isPast(person.at)));
+  state.looks = looks;
+  state.people = Object.fromEntries(Object.entries(people as Record<string, Person>).filter(([, person]) => !isPast(person.at)));
   state.shades = saved.shades ?? {};
   state.named = Object.fromEntries(Object.entries((saved.named ?? {}) as Record<string, Named>).filter(([, film]) => !isPast(film.at)));
   state.turns = offered = saved.turns ?? {};
@@ -163,7 +162,9 @@ export async function start() {
   state.first = !saved.library;
   state.ready = true;
   changed();
-  void remove('tmdbKey'); // Older versions asked each person for a key of their own.
+  const here = new Set(state.library.films.map((f) => f.id)), left = (all: object) => Object.keys(all).filter((id) => !here.has(id));
+  // What nobody needs any more, and what TMDB does not want kept for longer. Older versions also asked each person for a key of their own.
+  void remove(['tmdbKey', ...left(meta).map((id) => one('meta', id)), ...left(looks).map((id) => one('looks', id)), ...Object.keys(people).filter((id) => !state.people[Number(id)]).map((id) => one('people', id))]).catch(() => {});
 }
 
 const site = async (path: string) => {
@@ -250,11 +251,6 @@ export function refresh(): Promise<unknown> {
   return (refreshing ??= Promise.allSettled([refreshPacks(), refreshDiary()]).finally(() => { refreshing = undefined; }));
 }
 
-// Film details from TMDB: asked for once per film per session, three at a time, then kept for a few months.
-const tried = new Set<string>();
-const queue: Film[] = [];
-let working = 0;
-
 /** The same with the films of this visit. It counts from the next one on, so that nothing changes under a finger. */
 let offered: Turns = {};
 export function offer(films: Film[]) {
@@ -274,207 +270,4 @@ export function comeBack() {
 export function passOver(film: Film) {
   state.passed.add(film.id);
   return edit((l) => choose(l, null));
-}
-
-export function wantMeta(film: Film) {
-  if ((state.meta[film.id] && !isStale(state.meta[film.id])) || tried.has(film.id) || !navigator.onLine) return;
-  tried.add(film.id);
-  queue.push(film);
-  if (working < 3) void work();
-}
-
-/** Which poster its colours come from, and whether it has lettering. Another picture than the film's own gives its own colours. */
-const readAs = (meta: Meta) => ({ own: meta.twin ? meta.own : undefined, clean: !!meta.own });
-
-/** What TMDB has on films that were shown by their posters somewhere, since the app was opened. */
-const fetched = new Map<number, Meta>();
-/** A poster chosen while the film was already shown with another one. It is saved at once, but takes its place only while nobody is looking. */
-const later: { meta: Record<string, Meta>; looks: Record<string, Look> } = { meta: {}, looks: {} };
-const keepFilms = () => keep({ meta: { ...state.meta, ...later.meta }, looks: { ...state.looks, ...later.looks } });
-export function changeOver() {
-  if (!Object.keys(later.meta).length) return;
-  state.meta = { ...state.meta, ...later.meta }; state.looks = { ...state.looks, ...later.looks };
-  later.meta = {}; later.looks = {};
-  changed();
-}
-
-/** A film opened from a list keeps the poster it had there, and its colours if they are known, so its page never starts out empty. */
-export function shownAs(film: Film, poster: string | null | undefined) {
-  if (!poster || state.meta[film.id]) return;
-  const { others: _, ...known } = (film.tmdbId ? fetched.get(film.tmdbId) : undefined) ?? { tmdbId: film.tmdbId ?? 0, runtime: null, genres: [], crew: [] }, look = strangers.get(poster);
-  state.meta = { ...state.meta, [film.id]: { ...known, poster, shape: undefined } }; // without a shape it is asked for as if nothing were known
-  if (look) state.looks = { ...state.looks, [film.id]: look };
-  changed();
-}
-
-const lose = (id: string) => { state.lost = new Set([...state.lost, id]); changed(); };
-
-async function work() {
-  working++;
-  for (let film = queue.shift(); film; film = queue.shift()) {
-    try {
-      const { id } = film, found = (film.tmdbId && fetched.get(film.tmdbId)) || await fetchMeta(film, state.packs.has(id));
-      if (!found) { lose(id); continue; }
-      const { others = [], ...meta } = found, own = meta.poster, shown = !!own && state.meta[id]?.poster === own;
-      const at = new Date().toISOString();
-      // Who made it need not wait for the poster to be settled.
-      if (shown) { state.meta = { ...state.meta, [id]: { ...meta, shape: undefined, at } }; changed(); }
-      // The poster is settled before it is shown, so it never changes in front of him. If it cannot be read now, that is tried again another day.
-      if (own) await choosePoster(own, others).then(({ poster, twin, settled }) => { if (poster !== own) Object.assign(meta, { own, twin, poster }); if (!settled) meta.shape = undefined; }, () => { meta.shape = undefined; });
-      // Its colours are read before it is shown, so the two arrive together.
-      const look = meta.poster ? await readLook(meta.poster, readAs(meta)).catch(() => null) : null;
-      if (shown && meta.poster !== own) {
-        later.meta[id] = { ...meta, at };
-        if (look) later.looks[id] = look;
-        if (document.hidden) changeOver();
-      } else {
-        state.meta = { ...state.meta, [id]: { ...meta, at } };
-        if (look) { if (!isRead(film)) readAt.set(id, performance.now()); state.looks = { ...state.looks, [id]: look }; }
-        changed();
-      }
-      await keepFilms();
-      // Another entry with this number is the same film, and the two are joined when the app is next opened. If it cannot be, this one stays without.
-      if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId && !state.library.films.some((other) => other.tmdbId === meta.tmdbId && !isSame(other, f, meta.tmdbId))))
-        await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
-    } catch { tried.delete(film.id); if (!state.meta[film.id]) { lose(film.id); } }
-  }
-  working--;
-}
-
-let gathering = false;
-/** Gathers what is missing for every film on this phone, one after another with a rest between, so that they can be ordered and found by the people who made them. */
-export async function wantAll(films: Film[], wanted: () => boolean): Promise<void> {
-  if (gathering || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
-  gathering = true;
-  for (const film of films) {
-    if (!wanted()) break;
-    const known = state.meta[film.id];
-    if ((known && !isStale(known)) || tried.has(film.id)) continue;
-    wantMeta(film);
-    // Each film needs several requests, and the Worker takes only so many a minute.
-    do await new Promise((done) => setTimeout(done, 1500)); while (wanted() && (working || document.hidden));
-    if (!navigator.onLine || !tried.has(film.id)) break; // it could not be reached, and the rest wait until the page is opened again
-  }
-  gathering = false;
-}
-
-/** Whether a film's poster has been read, by the rules of today. */
-export const isRead = ({ id }: Film) => { const look = state.looks[id]; return !!look && look.poster === state.meta[id]?.poster && look.read === READ; };
-/** Reads a film's poster once for its colours and shapes, and again only if the poster changes. */
-const reading = new Set<string>();
-/** When a film's colours were read, for those read since the app was opened. */
-export const readAt = new Map<string, number>();
-const toRead: Film[] = [];
-let quiet = false;
-/** The colours of films that are only on a list, read one after another with a rest between, so that their pages open with them. */
-export function wantLooks(film: Film) {
-  toRead.push(film);
-  if (quiet) return;
-  quiet = true;
-  const next = async () => {
-    const one = toRead.shift();
-    if (!one) { quiet = false; return; }
-    const poster = state.meta[one.id]?.poster;
-    if (poster && !isRead(one)) { await wantLook(one); setTimeout(next, 120); } else void next();
-  };
-  setTimeout(next, 400);
-}
-export async function wantLook(film: Film): Promise<void> {
-  const poster = state.meta[film.id]?.poster;
-  if (!poster || isRead(film) || reading.has(poster)) return;
-  reading.add(poster);
-  try {
-    const look = await readLook(poster, readAs(state.meta[film.id])); // several are read at once, so the others are gathered only after it
-    state.looks = { ...state.looks, [film.id]: look };
-    readAt.set(film.id, performance.now());
-    changed();
-    await keepFilms();
-  } catch {
-    // The app's own colours stand in until the poster can be read. What an older reading left may be wrong.
-    if (state.looks[film.id] && state.looks[film.id].read !== READ) { const { [film.id]: _, ...looks } = state.looks; state.looks = looks; changed(); }
-  }
-  reading.delete(poster);
-}
-
-const asking = new Map<number, Promise<boolean>>();
-/** Someone's photo and films. False when they could not be reached. */
-export function wantPerson(id: number): Promise<boolean> {
-  const asked = asking.get(id) ?? askPerson(id).finally(() => asking.delete(id));
-  asking.set(id, asked);
-  return asked;
-}
-/** Everyone a page names, fetched quietly with their photos, so that their own pages open at once. */
-export async function wantPeople(ids: number[], wanted: () => boolean): Promise<void> {
-  if (!navigator.onLine || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
-  for (const id of ids) {
-    if (!wanted()) return;
-    if (!await wantPerson(id)) return;
-    const photo = state.people[id]?.photo;
-    if (photo) await loadPhoto(photo, 342).catch(() => {});
-  }
-}
-const photos = new Map<string, HTMLImageElement>();
-/** A photo that can be drawn at once. */
-export const readyPhoto = (photo: string) => photos.get(photo);
-export async function loadPhoto(photo: string, width: 342 | 780): Promise<HTMLImageElement> {
-  const image = new Image();
-  image.crossOrigin = 'anonymous';
-  image.src = posterUrl(photo, width);
-  await image.decode();
-  photos.delete(photo);
-  photos.set(photo, image);
-  if (photos.size > 12) photos.delete(photos.keys().next().value!);
-  return image;
-}
-async function askPerson(id: number): Promise<boolean> {
-  const known = state.people[id];
-  if (known && !isOld(known)) return true;
-  try {
-    const person = await fetchPerson(id);
-    if (!person) return !!known;
-    state.people = { ...state.people, [id]: { ...person, at: new Date().toISOString() } };
-    changed();
-    await keep({ people: state.people });
-    return true;
-  } catch { return !!known; }
-}
-
-/** Looks up films that makers named in a pack, for their posters. Those that cannot be found keep their names alone. */
-export async function wantNamed(films: { title: string; year: number; tmdbId?: number }[]): Promise<void> {
-  const unknown = films.filter((film) => !state.named[namedAs(film)]);
-  if (!unknown.length) return;
-  await Promise.all(unknown.map(async (film) => {
-    const found = await fetchMeta({ title: film.title, year: film.year, tmdbId: film.tmdbId ?? null }, true).catch(() => null);
-    if (found) fetched.set(found.tmdbId, found);
-    if (found) state.named = { ...state.named, [namedAs(film)]: { tmdbId: found.tmdbId, poster: found.poster, at: new Date().toISOString() } };
-  }));
-  changed();
-  await keep({ named: state.named });
-}
-
-const shading = new Set<string>();
-/** The strongest colour of a poster, read once, one after another so that the page stays smooth. */
-export async function wantShades(posters: string[]): Promise<void> {
-  const left = posters.filter((poster) => !state.shades[poster] && !shading.has(poster));
-  for (const poster of left) shading.add(poster);
-  for (const poster of left) {
-    try {
-      const { colours: [colour] } = await readLook(poster, { place: false });
-      state.shades = { ...state.shades, [poster]: colour };
-      changed();
-    } catch { /* its part stays grey until next time */ }
-    shading.delete(poster);
-  }
-  if (left.length) await keep({ shades: state.shades });
-}
-
-/** How posters of films that are not on this phone are shown on the Films page. Kept while the app is open. */
-const strangers = new Map<string, Look>();
-export const strangerLook = (poster: string | null) => (poster ? strangers.get(poster) : undefined);
-export async function wantStrangers(posters: string[], wanted: () => boolean): Promise<void> {
-  for (const poster of posters) {
-    if (!wanted()) return;
-    if (strangers.has(poster)) continue;
-    try { strangers.set(poster, await readLook(poster)); changed(); } catch { /* it is shown from its top */ }
-  }
 }

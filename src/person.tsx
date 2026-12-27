@@ -7,7 +7,8 @@ import { sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, seriesOf, rolesOf, twoLines, writesToo, type Work } from './people.ts';
 import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
-import { edit, loadPhoto, readyPhoto, useStore, wantPeople, wantPerson, wantShades, shownAs } from './store.ts';
+import { loadPhoto, readyPhoto, wantPeople, wantPerson, wantShades, shownAs } from './details.ts';
+import { edit, useStore } from './store.ts';
 import { posterUrl, type Meta } from './tmdb.ts';
 import { go } from './way.ts';
 

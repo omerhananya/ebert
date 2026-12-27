@@ -8,7 +8,8 @@ import { By, filmPath, today, Top } from './parts.tsx';
 import { around, lineageOf, personPage, relatives, seriesOf, type Kin } from './people.ts';
 import { easing, Made, tone, useOnPhone, useRows, type Ref } from './person.tsx';
 import { moving } from './picture.tsx';
-import { namedAs, useStore, wantNamed, wantPerson } from './store.ts';
+import { namedAs, wantNamed, wantPerson } from './details.ts';
+import { useStore } from './store.ts';
 
 const LINES = 12;
 /** The open space over the foot of the L: how far from the middle of the name, when the screen is as wide as the picture. */

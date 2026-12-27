@@ -13,7 +13,8 @@ import { BLANK, Sheets, type Asked } from './sheets.tsx';
 import { Sort } from './sort.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
-import { draft, edit, useStore, wantLook } from './store.ts';
+import { wantLook } from './details.ts';
+import { draft, edit, useStore } from './store.ts';
 import { AGAIN, cameFrom, go } from './way.ts';
 
 export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillars, question }: Pick<Note, 'moment' | 'review' | 'from' | 'pillars' | 'question'> = {}) {

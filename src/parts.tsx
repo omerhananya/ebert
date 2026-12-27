@@ -4,7 +4,8 @@ import { drawSink, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribb
 import { faceOf, keepFace } from './faces.ts';
 import type { Film } from './library.ts';
 import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
-import { isRead, readAt, state, useStore, wantLook, wantLooks, wantMeta } from './store.ts';
+import { isRead, readAt, wantLook, wantLooks, wantMeta } from './details.ts';
+import { state, useStore } from './store.ts';
 import { moving } from './picture.tsx';
 import { isStale, posterUrl } from './tmdb.ts';
 import { wayUp } from './way.ts';

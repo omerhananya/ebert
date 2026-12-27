@@ -5,7 +5,7 @@ import tmdbLogo from './assets/tmdb.svg';
 import { readExport } from './export.ts';
 import { memberName } from './feed.ts';
 import { fitted, onSheet } from './guide.tsx';
-import { makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film } from './library.ts';
+import { isBehind, makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film, type Library } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
 import { Confirm, day, Outside, ribbonsOf, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
@@ -53,11 +53,18 @@ export function SettingsPage({ page }: { page: string }) {
 }
 const NAMES: Record<string, string> = { pictures: 'Pictures', letterboxd: 'Letterboxd', backup: 'Backup' };
 
+/** The state of the backup, on one line: the year is only said when it is not this one. */
+const lastBackup = (library: Library) => {
+  if (!library.lastBackup) return 'Not done yet';
+  const at = new Date(library.lastBackup), when = at.getFullYear() === new Date().getFullYear() ? at.toLocaleDateString(undefined, { day: 'numeric', month: 'long' }) : day(library.lastBackup);
+  return `${isBehind(library) ? 'Changes since' : 'Last done'} ${when}`;
+};
+
 function Settings() {
   const { motion, library, member } = useStore(), on = motion ?? moving();
   const says: Record<string, string> = {
     letterboxd: member ? `Following ${member}` : library.lastImport ? `Brought in on ${day(library.lastImport)}` : 'Bring in your films',
-    backup: library.lastBackup ? `Last done ${day(library.lastBackup)}` : 'Not done yet',
+    backup: lastBackup(library),
   };
   return (
     <>
@@ -192,7 +199,7 @@ function Letterboxd() {
 }
 
 function Keep() {
-  const { library: { lastBackup: last } } = useStore();
+  const { library } = useStore();
   const [backup, setBackup] = useState<Backup | null>(null);
   const [said, setSaid] = useState('');
   const save = async () => {
@@ -223,7 +230,7 @@ function Keep() {
       ) : (
         <div class="setting">
           <button class="btn primary label wide" onClick={save}>Back up</button>
-          <p class="caption soft">{last ? `Last done ${day(last)}` : 'Not done yet'}</p>
+          <p class="caption soft">{lastBackup(library)}</p>
           <FilePick label="Restore" accept=".json,application/json" onFile={choose} />
           <Said text={said} />
         </div>
