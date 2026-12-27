@@ -59,9 +59,9 @@ const GITHUB_APP_KEY = privateKey.export({ type: 'pkcs8', format: 'pem' }) as st
 const heat = { title: 'Heat', year: 1995, link: 'https://letterboxd.com/tmdb/949/', tmdbId: 949, member: 'oh16' };
 
 function github(waiting: { html_url: string; body: string; created_at?: string }[]) {
-  const opened: any[] = [];
+  const opened: any[] = [], soon = (days: number) => new Date(Date.now() + days * 86400e3).toISOString().slice(0, 10);
   const get = async (url: any, init: any) => {
-    if (new URL(String(url)).origin === 'https://api.themoviedb.org') return String(url).includes('/movie/949') ? Response.json({ id: 949, title: 'Heat', release_date: '1995-12-15' }) : String(url).includes('/search/') ? Response.json({ results: [] }) : new Response('', { status: 404 });
+    if (new URL(String(url)).origin === 'https://api.themoviedb.org') return String(url).includes('/movie/949') ? Response.json({ id: 949, title: 'Heat', release_date: '1995-12-15' }) : String(url).includes('/movie/950') ? Response.json({ id: 950, title: 'Later', release_date: soon(-9), release_dates: { results: [{ release_dates: [{ type: 1, release_date: soon(-9) }, { type: 3, release_date: soon(9) }] }] } }) : String(url).includes('/search/') ? Response.json({ results: [] }) : new Response('', { status: 404 });
     const path = String(url).replace('https://api.github.com', '');
     const token = init.headers.authorization.slice(7);
     if (path.endsWith('/installation') || path.endsWith('/access_tokens')) {
@@ -95,6 +95,13 @@ test('requests: opens an issue the workflow can read', async () => {
 test('requests: a film already asked for is not asked for twice', async () => {
   const { send, opened } = github([{ html_url: 'https://github.com/old', body: writeRequest('Heat (1995)', 'https://letterboxd.com/film/heat-1995/', 949, null) }]);
   assert.deepEqual(await (await send(heat)).json(), { url: 'https://github.com/old', already: true });
+  assert.equal(opened.length, 0);
+});
+
+test('requests: a film that is not out yet is not asked for, even after a festival', async () => {
+  const { send, opened } = github([]), answer = await send({ ...heat, title: 'Later', tmdbId: 950 });
+  assert.equal(answer.status, 400);
+  assert.deepEqual(await answer.json(), { error: 'This film is not out yet.' });
   assert.equal(opened.length, 0);
 });
 

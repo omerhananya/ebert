@@ -1,7 +1,7 @@
 import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, bandOf, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
-import { addToWatchlist, choose, isWatched, listedAs, viewingsOf, wordsOf, type Film } from './library.ts';
+import { addToWatchlist, choose, isOut, isWatched, listedAs, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
@@ -242,9 +242,11 @@ function Toggle({ on, fixed, onFlip, children }: { on: boolean; fixed?: boolean;
 
 /** One line that never moves: its ribbon fills while the request is sent, and its bead is full once it has been. Only a failure needs words of its own. */
 function NoPack({ film }: { film: Film }) {
-  const { member, requested } = useStore(), [sending, setSending] = useState(false), [failed, setFailed] = useState('');
+  const { member, requested, meta } = useStore(), details = meta[film.id], [sending, setSending] = useState(false), [failed, setFailed] = useState('');
   const link = filmPage(film), done = !!requested[film.id];
-  if (!done && (!link || !film.year)) return <p class="body soft">No pack yet.</p>;
+  // There is nothing to collect about a film before anyone could see it.
+  if (!done && !isOut(film, details?.released, today())) return <p class="body soft">{details?.released ? `Out ${day(details.released)}` : details?.released === null ? 'Not out yet' : 'No pack yet'}</p>;
+  if (!done && (!link || !film.year)) return <p class="body soft">No pack yet</p>;
   const send = async () => {
     if (sending || done || !link) return;
     setSending(true); setFailed('');

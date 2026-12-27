@@ -544,19 +544,19 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
     for (let k = -Math.ceil(FEET / step) - 1; k <= 2; k++) {
       const y = FEET + 34 - h + (k - moved) * step, u = 0.5 + 0.5 * sin(t * 0.16 + (n + k) * 1.7);
       if (y > 400 || y + h < 0) continue;
-      if (near) {
-        // The nearest thing in the shot is in front of the letters' feet, and moves on with its frame.
+      // The nearest thing in the shot moves on with its frame. It is behind the name, and in front of the letters' feet alone: a strip that glides would cover them.
+      const nearest = () => {
         const row = s.hills[3], roll = dice(5000 + (n + k + 50) * 311), tall = min(75, h * 0.8);
         roll();
         const x = left - 36 - roll() * 36 + u * 16, wide = (w * 1.5) / row.length;
         g.save(); g.beginPath(); g.rect(left, y, w, h); g.clip();
         g.beginPath(); g.moveTo(x, y + h);
-        ridge(g, s, row, x, wide, (part) => y + h - 5 - part * tall);
+        ridge(g, s, row, x, wide, (part) => max(y + h - 5 - part * tall, near ? FEET - 1 - part * 10 : 0));
         g.lineTo(x + wide * row.length, y + h); g.closePath(); g.fillStyle = [s.rest[0], s.rest[1], s.dim][(((n + k) % 3) + 3) % 3]; g.fill();
         g.restore();
-        continue;
-      }
-      shot(g, s, n + k, left, y, w, h, u);
+      };
+      if (near) { nearest(); continue; }
+      shot(g, s, n + k, left, y, w, h, u); nearest();
       g.fillStyle = GROUND; g.globalAlpha = 0.1 + 0.62 * min(1, abs(k + 1 - moved)); g.fillRect(left - 1, y - 1, w + 2, h + 2); g.globalAlpha = 1;
     }
   },

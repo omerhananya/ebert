@@ -173,6 +173,16 @@ test('asking for a pack answers in its own line, and nothing moves', async () =>
   await own.close();
 });
 
+test('a pack cannot be asked for before the film is out', async () => {
+  const { page, phone: own } = await phone();
+  const released = '2099-03-12';
+  await page.route(`${API}/films**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: { ...META, tmdbId: 949, released } } }));
+  await visit(page, 'film/heat-1995');
+  await page.getByText(/^Out .*2099/).waitFor();
+  assert.equal(await page.locator('.request').count(), 0);
+  await own.close();
+});
+
 test('sorting sits before the search, fits on a narrow phone, and says what is chosen', async () => {
   const { page, phone: own } = await phone({ width: 320, height: 568 });
   await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
