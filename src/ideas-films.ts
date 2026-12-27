@@ -104,6 +104,57 @@ export const FILM_IDEAS: Record<string, Idea> = {
         for (const [cx, cy, s] of [[x, y, k], [u, v, m]]) { if (!s) continue; disc(g, cx, cy, 20 * s, GROUND); if (i === 0) { shape(g, box(cx - 9, cy - 11, 18, 22), INK); line(g, [[cx - 9, cy - 3], [cx + 9, cy - 3]], WARM, 5); } if (i === 1) { line(g, [[cx - 14, cy], [cx + 14, cy - 1]], INK, 6); line(g, [[cx + 2, cy], [cx - 6, cy + 11]], INK, 4); line(g, [[cx + 2, cy], [cx - 5, cy - 10]], INK, 4); } if (i === 2) { disc(g, cx - 8, cy, 7, INK); disc(g, cx + 8, cy, 7, INK); line(g, [[cx - 14, cy - 4], [cx + 14, cy - 4]], INK, 3); } } });
     },
   },
+  // The same jug twice: with three lamps round it, and in front of a window.
+  breathless: {
+    high: 246, says: [[20, 212], [205, 212]],
+    draw(g, t) {
+      const jug = (x: number) => [[x - 20, 74], [x + 14, 74], [x + 15, 92], [x + 32, 116], [x + 34, 144], [x + 22, 172], [x - 24, 172], [x - 36, 144], [x - 34, 116], [x - 18, 92]], lit = (k: number) => 0.45 + 0.55 * ease((sin(t * 0.8 - k * 0.9) + 0.6) / 0.8);
+      for (const x of [20, 205]) { g.save(); g.beginPath(); g.rect(x, 24, 165, 164); g.clip(); const X = x + 82, all = jug(X); g.fillStyle = dim(COOL, 0.12); g.fillRect(x, 24, 165, 164);
+        if (x === 20) { [[x + 22, 46, WARM, -1], [x + 145, 60, COOL, 1], [x + 128, 34, PALE, 1]].forEach(([u, v, tone], k) => { const a = u as number, b = v as number; shape(g, [[a, b], [X - 34, 100 + k * 20], [X + 34, 128 + k * 12]], dim(tone as string, 0.16 * lit(k))); disc(g, a, b, 7 + 2 * lit(k), dim(tone as string, 0.4 + 0.6 * lit(k))); }); }
+        else { const sway = sin(t * 0.7) * 4; shape(g, box(x + 26, 32, 112, 108), dim(PALE, 0.85)); line(g, box(x + 26, 32, 112, 108), dim(COOL, 0.9), 5); line(g, [[X, 32], [X, 140]], dim(COOL, 0.9), 5); line(g, [[x + 26, 84], [x + 138, 84]], dim(COOL, 0.9), 4); shape(g, [[x - 2, 24], [x + 30 + sway, 24], [x + 24 + sway * 2, 150], [x - 2, 150]], dim(COOL, 0.45)); shape(g, [[x + 167, 24], [x + 136 + sway, 24], [x + 142 + sway * 2, 150], [x + 167, 150]], dim(COOL, 0.45)); }
+        line(g, [[x, 174], [x + 165, 174]], dim(PALE, 0.8), 6); shape(g, all, x === 20 ? dim(PALE, 0.9) : dim(COOL, 0.13)); line(g, steps(17, (q) => [X + 29 + sin(q * PI) * 25, 98 + q * 46]), x === 20 ? dim(PALE, 0.9) : dim(COOL, 0.13), 9);
+        if (x === 20) { g.save(); g.beginPath(); for (const [u, v] of all) g.lineTo(u, v); g.clip(); for (let i = 0; i < 6; i++) line(g, [[X - 32 + i * 5, 74], [X - 32 + i * 5, 174]], mix(WARM, INK, 0.55 * lit(0)), 4); for (let i = 0; i < 4; i++) line(g, [[X + 20 + i * 5, 74], [X + 20 + i * 5, 174]], dim(COOL, 0.45 + 0.4 * lit(1)), 4); g.restore(); line(g, [all[0], all[1], all[2], all[3], all[4]], dim(INK, lit(2)), 4); }
+        else { line(g, [all[9], all[0], all[1], all[2]], INK, 3); line(g, [all[2], all[3]], dim(INK, 0.6), 3); line(g, [all[8], all[9]], dim(INK, 0.6), 3); }
+        g.restore(); line(g, box(x, 24, 165, 164), dim(PALE, 0.8), 4); }
+    },
+  },
+  // Their suitcase and record player, more and more turned, until both are in one picture.
+  'moonrise-kingdom': {
+    high: 176, says: [[20, 142], [146, 142], [272, 142]],
+    draw(g, t) {
+      const now = floor(turn(t / 2, 3)), crate = (X: number, Y: number, a: number, s: number, tone: string, k: number, round: boolean) => { const w = 60 * s, h = 44 * s, front = w * cos(a), side = w * 0.8 * sin(a), rise = 12 * s * sin(a), l = X - (front + side) / 2;
+        const one = [[l, Y - h], [l + front, Y - h + rise * 0.5], [l + front, Y + rise * 0.5], [l, Y]], two = [[l + front, Y - h + rise * 0.5], [l + front + side, Y - h - rise], [l + front + side, Y - rise], [l + front, Y + rise * 0.5]];
+        shape(g, one, GROUND); shape(g, one, dim(tone, 0.5 * k)); line(g, [...one, one[0]], dim(tone, k), 4); if (side > 2) { shape(g, two, dim(tone, 0.22 * k)); line(g, [...two, two[0]], dim(tone, k), 4); }
+        const mx = l + front / 2, my = Y - h / 2 + rise * 0.25; if (round) { line(g, ring(mx, my, 13 * s * cos(a), 13 * s), dim(INK, k), 3.6); disc(g, mx, my, 3.4 * s, dim(INK, k)); } else { line(g, [[l + front * 0.28, Y - h + rise * 0.2], [l + front * 0.28, Y + rise * 0.2]], dim(INK, k), 3.6); line(g, [[l + front * 0.72, Y - h + rise * 0.36], [l + front * 0.72, Y + rise * 0.36]], dim(INK, k), 3.6); } };
+      [20, 146, 272].forEach((x, i) => { const on = i === now ? 1 : 0.55, a = [0, 0.42, 0.72][i] + (i ? sin(t * 0.8) * 0.05 : 0); g.save(); g.beginPath(); g.rect(x, 26, 98, 90); g.clip(); g.fillStyle = dim(COOL, 0.15 * on); g.fillRect(x, 26, 98, 90); line(g, i ? [[x, 96 + i * 3], [x + 98, 88 - i * 2]] : [[x, 94], [x + 98, 94]], dim(PALE, 0.6 * on), 3);
+        crate(x + (i === 2 ? 60 : 49), i === 2 ? 84 : 94, a, i === 2 ? 0.86 : 1, WARM, on, true); if (i === 2) crate(x + 6, 124, 0.72, 1.45, COOL, on, false);
+        g.restore(); line(g, box(x, 26, 98, 90), i === now ? INK : dim(PALE, 0.7), i === now ? 5.5 : 4); });
+    },
+  },
+  // Three things that let the light in, and shut it out, at the same moment.
+  'man-with-a-movie-camera': {
+    high: 178, says: [[20, 146], [146, 146], [272, 146]],
+    draw(g, t) {
+      const open = ease((cos(t * 1.25) + 0.75) / 1.3), Y = 74;
+      { const X = 69, up = 27 * open, lid = (s: number, far: number) => steps(25, (q) => [X - 46 + q * 92, Y + s * sin(q * PI) * far + 4]); const white = [...lid(-1, up), ...lid(1, 20).reverse()]; shape(g, white, dim(INK, 0.9)); g.save(); g.beginPath(); for (const [u, v] of white) g.lineTo(u, v); g.clip(); disc(g, X, Y + 1, 19, COOL); disc(g, X, Y + 1, 8.5, GROUND); g.restore(); line(g, lid(1, 20), INK, 5); line(g, lid(-1, up), INK, 6.5); for (const q of [0.2, 0.36, 0.5, 0.64, 0.8]) { const x = X - 46 + q * 92, y = Y - sin(q * PI) * up + 4; line(g, [[x, y], [x + (q - 0.5) * 22, y - 13 + (1 - open) * 22]], INK, 4); } }
+      { const X = 146; g.fillStyle = dim(PALE, 0.86); g.fillRect(X, 30, 98, 88); for (let i = 0; i < 7; i++) { const y = 36.5 + i * 12.6, h = between(12.8, 2.6, open); g.fillStyle = mix(WARM, GROUND, 0.92); g.fillRect(X, y - h / 2, 98, h); line(g, [[X, y - h / 2], [X + 98, y - h / 2]], dim(WARM, 0.5), 1.6); } line(g, box(X, 30, 98, 88), INK, 5); }
+      { const X = 321, r = between(3, 30, open); disc(g, X, Y, 44, dim(COOL, 0.42)); const blade = (i: number, d: number) => (i / 7) * TAU + d + open * 0.7; shape(g, steps(8, (_, i) => [X + cos(blade(i, 0)) * r, Y + sin(blade(i, 0)) * r]), dim(PALE, 0.9)); for (let i = 0; i < 7; i++) line(g, [[X + cos(blade(i, 0)) * r, Y + sin(blade(i, 0)) * r], [X + cos(blade(i, 1.15)) * 44, Y + sin(blade(i, 1.15)) * 44]], dim(COOL, 1), 3.6); line(g, ring(X, Y, 44), INK, 6); }
+    },
+  },
+  // The same car on the same road, as three people remember it. What is lit is never quite the same.
+  'the-thin-blue-line': {
+    high: 214, says: [[20, 180], [146, 180], [272, 180]],
+    draw(g, t) {
+      const now = turn(t / 2.2, 3);
+      [20, 146, 272].forEach((x, i) => { const k = ease(1.25 - abs(turn(now - i + 1, 3) - 1.5) * 1.6), on = 0.42 + 0.58 * k; g.save(); g.beginPath(); g.rect(x, 24, 98, 130); g.clip(); g.fillStyle = dim(COOL, 0.13); g.fillRect(x, 24, 98, 130);
+        line(g, [[x + 78, 24], [x + 78, 154]], dim(PALE, 0.5 * on), 4); for (let j = 0; j < 4; j++) line(g, [[x + 8, 30 + j * 36], [x + 8, 48 + j * 36]], dim(PALE, 0.4 * on), 3);
+        // Seen from above, with the light of the one behind it.
+        const X = x + 44, Y = [84, 76, 92][i]; shape(g, [[X - 8, 154], [X + 8, 154], [X + 34, Y - 30], [X - 34, Y - 30]], mix(WARM, GROUND, 0.1 + 0.22 * k)); const tone = [COOL, COOL, PALE][i], body = [[X - 19, Y - 34], [X - 13, Y - 43], [X + 13, Y - 43], [X + 19, Y - 34], [X + 19, Y + 36], [X + 14, Y + 43], [X - 14, Y + 43], [X - 19, Y + 36]];
+        shape(g, body, GROUND); shape(g, body, dim(tone, 0.45 * on)); line(g, [...body, body[0]], dim(tone, on), 4.5); shape(g, box(X - 14, Y - 17, 28, 9), dim(INK, 0.75 * on)); shape(g, box(X - 14, Y + 24, 28, 7), dim(INK, 0.6 * on));
+        for (const [s, side] of [[0, -1], [1, 1]]) { const taken = [[1, 1], [1, 0], [0, 1]][i][s]; if (taken) disc(g, X + side * 8, Y + 6, 6, dim(WARM, on)); else line(g, ring(X + side * 8, Y + 6, 5), dim(PALE, 0.6 * on), 2.4); }
+        g.restore(); line(g, box(x, 24, 98, 130), k > 0.5 ? INK : dim(PALE, 0.7), k > 0.5 ? 5.5 : 4); });
+    },
+  },
   // The same scene as a drawing, as a rough film, and as a shot.
   preparing: {
     high: 160, says: [[20, 130], [146, 130], [272, 130]],

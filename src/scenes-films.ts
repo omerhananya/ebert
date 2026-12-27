@@ -131,6 +131,75 @@ export const WHOLE: Record<string, Drawing> = {
     const plane = (d: number, c: string) => { line(g, [[px - 32, py], [px + 30, py - 3]], c, 11 + d); line(g, [[px + 4, py], [px - 15, py + 23]], c, 6 + d); line(g, [[px + 4, py - 2], [px - 9, py - 21]], c, 5 + d); line(g, [[px - 30, py], [px - 39, py - 15]], c, 6 + d); }; plane(8, GROUND); plane(0, PALE);
     sink(g, 262, 424);
   },
+  // A cigarette, left lying. Its smoke goes up without a break, while below it a piece of time is missing, and then another.
+  breathless(g, t, near) {
+    if (near) return;
+    const each = 1.7, n = floor(t / each), left = 1 - turn(n, 7) / 7 * 0.72, X = 210, Y = 216;
+    const lie = [[-8, 0], [3, 4], [-3, -3], [9, 2], [-6, 5], [5, -2], [0, 3]][turn(n, 7)], tip: Point = [X + 34 - 176 * left + lie[0], Y - 36 - 34 * left + lie[1]], butt: Point = [X + 96 + lie[0], Y - 22 + lie[1]];
+    // The smoke begins at the same place whatever lies there.
+    for (let i = 0; i < 5; i++) line(g, steps(64, (q) => { const up = q * 320, wide = q ** 1.4; return [between(tip[0], 118, ease(q / 0.24)) + sin(up * 0.021 - t * 1.15 + i * 0.5) * (6 + wide * 74) + (i - 2) * wide * 26, tip[1] - 6 - up * 0.82]; }), mix(i % 2 ? COOL : PALE, GROUND, 0.92 - i * 0.13), 6 - i * 0.7);
+    shape(g, ring(X, Y + 16, 132, 36), mix(COOL, GROUND, 0.3)); line(g, ring(X, Y + 16, 132, 36), COOL, 6); line(g, ring(X, Y + 8, 98, 21), mix(COOL, GROUND, 0.75), 4);
+    for (let i = 0; i < 6 - floor(left * 6); i++) disc(g, X - 52 + i * 21, Y + 10 + sin(i * 2.3) * 6, 5 + sin(i) * 2, mix(PALE, GROUND, 0.5));
+    line(g, [tip, butt], GROUND, 25); line(g, [tip, butt], INK, 17); line(g, [[between(butt[0], tip[0], 0.02), between(butt[1], tip[1], 0.02)], [butt[0] - 34, butt[1] - 34 * (butt[1] - tip[1]) / (butt[0] - tip[0])]], WARM, 17);
+    disc(g, tip[0], tip[1], 10, mix(PALE, GROUND, 0.7)); disc(g, tip[0] + 1, tip[1], 7, WARM); for (let i = 3; i > 0; i--) disc(g, tip[0], tip[1], 9 + i * 7, WARM, 0.1);
+    sink(g, 270, 424);
+  },
+  // A house cut open. The light goes through it along straight lines only, to the side or up and down, and stops in each room.
+  'moonrise-kingdom'(g, t, near) {
+    if (near) return;
+    const L = 36, T = 84, W = 106, H = 100, way: Point[] = [[0, 1], [1, 1], [1, 0], [2, 0], [2, 1], [1, 1], [1, 0], [0, 0]], each = 2.4, n = floor(t / each), k = ease((turn(t, each) - 1.35) / 1.05), a = way[turn(n, 8)], b = way[turn(n + 1, 8)], cx = between(a[0], b[0], k), cy = between(a[1], b[1], k);
+    shape(g, [[195, 14], [L - 12, T], [L + W * 3 + 12, T]], mix(COOL, GROUND, 0.26)); line(g, [[L - 14, T], [195, 14], [L + W * 3 + 14, T]], COOL, 7); line(g, [[288, 44], [288, 14], [308, 14], [308, 53]], COOL, 5);
+    line(g, ring(195, 54, 12), PALE, 4);
+    const things = [
+      (x: number, y: number, c: (tone: string) => string) => { line(g, [[x + 12, y + 76], [x + 12, y + 42]], c(PALE), 5); line(g, [[x + 12, y + 62], [x + 94, y + 62], [x + 94, y + 78]], c(PALE), 6); shape(g, box(x + 14, y + 48, 76, 13), c(WARM)); shape(g, box(x + 16, y + 42, 22, 10), c(INK)); },
+      (x: number, y: number, c: (tone: string) => string) => { shape(g, box(x + 34, y + 14, 38, 40), c(COOL)); line(g, box(x + 34, y + 14, 38, 40), c(PALE), 4); line(g, [[x + 53, y + 14], [x + 53, y + 54]], c(PALE), 3); shape(g, box(x + 37, y + 62, 12, 20), c(WARM)); shape(g, box(x + 57, y + 62, 12, 20), c(WARM)); line(g, [[x + 48, y + 66], [x + 58, y + 66]], c(WARM), 5); for (const u of [43, 63]) line(g, ring(x + u, y + 82, 7, 3), c(INK), 3); },
+      (x: number, y: number, c: (tone: string) => string) => { for (let r = 0; r < 3; r++) { line(g, [[x + 14, y + 30 + r * 22], [x + 92, y + 30 + r * 22]], c(PALE), 4); for (let i = 0; i < 8; i++) if ((i + r * 3) % 5) shape(g, box(x + 17 + i * 9, y + 14 + r * 22 + ((i + r) % 3) * 2, 6.5, 14 - ((i + r) % 3) * 2), c([WARM, INK, COOL][(i + r) % 3])); } },
+      (x: number, y: number, c: (tone: string) => string) => { line(g, [[x + 53, y], [x + 53, y + 24]], c(PALE), 3); shape(g, [[x + 34, y + 38], [x + 44, y + 22], [x + 62, y + 22], [x + 72, y + 38]], c(WARM)); line(g, [[x + 18, y + 64], [x + 88, y + 64]], c(INK), 6); line(g, [[x + 53, y + 64], [x + 53, y + 80]], c(PALE), 6); for (const u of [36, 70]) shape(g, box(x + u - 6, y + 54, 12, 8), c(COOL)); },
+      (x: number, y: number, c: (tone: string) => string) => { shape(g, box(x + 22, y + 46, 62, 34), c(COOL)); line(g, box(x + 22, y + 46, 62, 34), c(INK), 4); line(g, ring(x + 53, y + 42, 26, 6), c(INK), 4); const s = t * 2.4; line(g, [[x + 53, y + 42], [x + 53 + cos(s) * 20, y + 42 + sin(s) * 4.6]], c(WARM), 4); line(g, [[x + 80, y + 26], [x + 66, y + 38]], c(PALE), 4); },
+      (x: number, y: number, c: (tone: string) => string) => { shape(g, box(x + 32, y + 10, 42, 70), c(WARM)); line(g, box(x + 32, y + 10, 42, 70), c(PALE), 5); disc(g, x + 66, y + 48, 3.6, c(INK)); shape(g, box(x + 8, y + 58, 16, 22), c(COOL)); for (const d of [-9, 0, 9]) line(g, [[x + 16, y + 58], [x + 16 + d, y + 38 + abs(d) * 0.7]], c(PALE), 3.6); },
+    ];
+    for (let i = 0; i < 6; i++) {
+      const u = i % 3, v = floor(i / 3), x = L + u * W, y = T + v * H, lit = max(0, 1 - max(abs(cx - u), abs(cy - v))), much = 0.36 + 0.64 * ease(lit);
+      g.fillStyle = mix(PALE, GROUND, 0.05 + 0.19 * ease(lit)); g.fillRect(x, y, W, H); things[i](x, y + (i === 1 ? 5 : i === 3 ? 0 : 12), (tone) => mix(tone, GROUND, much));
+    }
+    for (let i = 0; i < 3; i++) line(g, [[L - (i === 2 ? 26 : 0), T + i * H], [L + W * 3 + (i === 2 ? 26 : 0), T + i * H]], mix(COOL, GROUND, 0.9), i === 1 ? 5 : 7); for (let i = 0; i < 4; i++) line(g, [[L + i * W, T], [L + i * W, T + 2 * H]], mix(COOL, GROUND, 0.9), i % 3 ? 5 : 7);
+    line(g, box(L + cx * W, T + cy * H, W, H), GROUND, 13); line(g, box(L + cx * W, T + cy * H, W, H), INK, 6.5);
+    for (let i = 1; i < 4; i++) line(g, across((x) => [x, T + 2 * H + i * 14 + sin(x * 0.03 + i) * 2]), mix(COOL, GROUND, 0.6 - i * 0.13), 3);
+    sink(g, 300, 424);
+  },
+  // The camera walks over the city on its three legs, taller than the houses.
+  'man-with-a-movie-camera'(g, t, near) {
+    if (near) return;
+    const pace = 1.5, go = t * 34, X = 195, high = (n: number) => 34 + turn(n * 47, 58), roofs = (far: number, wide: number, foot: number, much: number, scale: number) => { const d = go * far; for (let i = floor((d - 40) / wide); i * wide - d < 430; i++) { const x = i * wide - d, h = high(i + far * 90) * scale, tone = mix(turn(i, 3) ? COOL : PALE, GROUND, much); shape(g, box(x + 2, foot - h, wide - 5, h + 190), mix(COOL, GROUND, much * 0.36)); line(g, [[x + 2, foot + 120], [x + 2, foot - h], [x + wide - 3, foot - h], [x + wide - 3, foot + 120]], tone, 4); if (turn(i, 4) === 1) line(g, [[x + wide * 0.7, foot - h], [x + wide * 0.7, foot - h - 22 * scale]], tone, 7 * scale); for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) shape(g, box(x + wide * (0.2 + c * 0.36), foot - h + 12 + r * 20, wide * 0.17, 9), mix(turn(i * 3 + r + c * 2, 4) ? WARM : COOL, GROUND, much * 0.95)); } };
+    roofs(0.35, 44, 178, 0.4, 0.9);
+    const bob = abs(sin(t * pace * PI)) * 5, hip: Point = [X - 4, 104 - bob];
+    [0, 1, 2].forEach((i) => { const p = turn(t * pace / 2 + i / 3, 1), step = p < 0.62 ? between(1, -1, p / 0.62) : between(-1, 1, ease((p - 0.62) / 0.38)), lift = p < 0.62 ? 0 : sin(((p - 0.62) / 0.38) * PI) * 26, foot: Point = [hip[0] + (i - 1) * 34 + step * 40, 270 - lift], knee: Point = [between(hip[0], foot[0], 0.5) + 5, between(hip[1], foot[1], 0.5) - lift * 0.2], tone = [PALE, INK, PALE][i]; line(g, [hip, knee, foot], GROUND, 17); line(g, [hip, knee], tone, 9); line(g, [knee, foot], tone, 6); disc(g, ...knee, 6.5, tone); });
+    g.save(); g.translate(hip[0], hip[1]); g.rotate(sin(t * 0.55) * 0.13);
+    const body = box(-46, -72, 88, 66); shape(g, body, GROUND); line(g, body, GROUND, 15); shape(g, body, mix(WARM, GROUND, 0.3)); line(g, body, WARM, 6); line(g, [[-24, -2], [22, -2]], INK, 9);
+    for (const [x, r] of [[-22, 21], [20, 21]]) { shape(g, ring(x, -92, r), GROUND); line(g, ring(x, -92, r), PALE, 5); for (let i = 0; i < 3; i++) { const a = t * 1.8 + (i / 3) * TAU; line(g, [[x, -92], [x + cos(a) * (r - 4), -92 + sin(a) * (r - 4)]], mix(PALE, GROUND, 0.8), 3.4); } }
+    shape(g, [[44, -54], [78, -62], [78, -18], [44, -26]], GROUND); shape(g, [[44, -54], [78, -62], [78, -18], [44, -26]], mix(COOL, GROUND, 0.6)); line(g, [[44, -54], [78, -62], [78, -18], [44, -26]], COOL, 5); line(g, ring(78, -40, 7, 22), INK, 5);
+    const a = t * 3.6; line(g, [[-20, -38], [-20 + cos(a) * 19, -38 + sin(a) * 19]], INK, 6); disc(g, -20 + cos(a) * 19, -38 + sin(a) * 19, 6, INK); g.restore();
+    roofs(1, 72, 262, 0.95, 0.72);
+    sink(g, 270, 424);
+  },
+  // Beside a road at night. The same cup falls again and again, and never comes down in the same place.
+  'the-thin-blue-line'(g, t, near) {
+    if (near) return;
+    const spin = t * 1.9, glow = max(0, cos(spin)), each = 5.2, n = floor(t / each), now = turn(t, each) / each, at = (i: number) => 128 + turn(i * 83 + 40, 176);
+    for (let i = 0; i < 9; i++) { const x = 20 + i * 47, h = 30 + turn(i * 29, 40); shape(g, box(x - 16, 126 - h, 30, h), mix(COOL, GROUND, 0.17)); disc(g, x, 122 - h, 3, WARM, 0.35 + 0.65 * max(0, sin(t * 1.5 + i * 1.9))); }
+    shape(g, [[-10, 128], [400, 128], [400, 330], [-10, 330]], mix(COOL, GROUND, 0.11));
+    line(g, [[-10, 128], [400, 128]], mix(PALE, GROUND, 0.7), 4); line(g, [[-20, 268], [410, 238]], mix(PALE, GROUND, 0.75), 6); for (let i = 0; i < 6; i++) line(g, [[-6 + i * 74, 174 - i * 1.6], [30 + i * 74, 173 - i * 1.6]], mix(PALE, GROUND, 0.42), 4);
+    // The light goes round, and takes in the road as it passes.
+    const sweep = -0.1 + sin(spin * 0.5) * 0.5; for (let i = 3; i > 0; i--) shape(g, [[52, 104], [52 + cos(sweep + 0.5 - i * 0.07) * 460, 104 + sin(sweep + 0.62 - i * 0.07) * 330], [52 + cos(sweep + 0.5 + i * 0.07) * 460, 104 + sin(sweep + 0.62 + i * 0.07) * 330]], mix(WARM, GROUND, 0.06 + (3 - i) * 0.05));
+    car(g, 58, 152, 0.62, mix(COOL, GROUND, 0.95), INK); for (let i = 4; i > 0; i--) disc(g, 52, 101, 6 + i * 9, WARM, glow * 0.12); shape(g, box(43, 95, 18, 11), mix(WARM, GROUND, 0.55 + 0.45 * glow));
+    // Where it came down before.
+    const spill = (i: number, much: number, q: number) => { const x = at(i), y = 232 + turn(i * 31, 20); g.globalAlpha = much; shape(g, steps(33, (u) => { const a = u * TAU, r = (30 + 9 * sin(a * 3 + i) + 5 * sin(a * 5 + i * 2)) * q; return [x + 24 + cos(a) * r * 1.35, y + 9 + sin(a) * r * 0.36]; }), PALE); g.globalAlpha = 1; };
+    const land = 0.56, down = min(1, now / land), wet = ease((now - land) / 0.2); for (let k = 3; k > 0; k--) spill(n - k, k === 3 ? 0.3 * (1 - now) : 0.5 - k * 0.1, 1); if (wet) spill(n, 0.95, wet);
+    const x = between(96, at(n), down), y = between(98, 226 + turn(n * 31, 20), down) - sin(down * PI) * 128, tilt = down < 1 ? down * (5.4 + turn(n, 3) * 0.5) : between(5.4 + turn(n, 3) * 0.5, floor(4.9 / PI) * PI + PI / 2, ease((now - land) / 0.08));
+    for (let i = 0; i < 6; i++) { const b = down - 0.05 - i * 0.035; if (down < 1 && b > 0) disc(g, between(96, at(n), b), between(98, 226, b) - sin(b * PI) * 128 + i * 3, 6.5 - i * 0.8, PALE, 0.9 - i * 0.12); }
+    g.globalAlpha = now > 0.93 ? (1 - now) / 0.07 : min(1, now / 0.05); g.save(); g.translate(x, y); g.rotate(tilt); const cup = [[-15, -25], [15, -25], [11, 24], [-11, 24]]; line(g, [...cup, cup[0]], GROUND, 13); shape(g, cup, INK); shape(g, [[-13.5, -8], [13.5, -8], [12, 9], [-12, 9]], WARM); line(g, [[-18, -26], [18, -26]], INK, 6); line(g, [[4, -28], [11, -49]], COOL, 5); g.restore(); g.globalAlpha = 1;
+    sink(g, 272, 424);
+  },
   // A blank page. Lines come, are crossed out, and come again a little differently, until there is a house, and there is light in it.
   preparing(g, t, near) {
     if (near) return;

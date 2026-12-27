@@ -123,8 +123,12 @@
         "his-girl-friday",
         "north-by-northwest",
         "tokyo-story",
+        "breathless",
         "do-the-right-thing",
-        "chungking-express"
+        "chungking-express",
+        "moonrise-kingdom",
+        "man-with-a-movie-camera",
+        "the-thin-blue-line"
       ]
     },
     {
@@ -4885,6 +4889,287 @@
           "year": 1932,
           "tmdbId": 33680,
           "text": "Many stories woven together, long before that became common in the 1990s."
+        }
+      ]
+    },
+    {
+      "id": "breathless",
+      "name": "Breathless",
+      "ask": "Why does it skip?",
+      "source": "film-art",
+      "at": "pages 420 to 424",
+      "words": [
+        "à bout de souffle",
+        "godard"
+      ],
+      "is": [
+        "Michel steals a car, shoots a policeman, and hides in Paris. He needs money to get to Italy, and he wants Patricia to come. Hollywood had told that kind of story many times. Jean-Luc Godard tells it as if he were making it up on the way.",
+        "Michel himself has seen those films. He stops at a cinema to look at a photo of Humphrey Bogart, and rubs his thumb across his lips, as Bogart does. But he is only a small thief who would like to be one of them."
+      ],
+      "does": "We have to be quick, and then we have to wait. The shooting is over before we have quite seen it. Soon after, two people sit in a bedroom and talk about nothing much. We are never told why they do what they do, so we go on wondering.",
+      "drawing": {
+        "by": "more",
+        "says": [
+          "Lamps, in a studio",
+          "A window, in a real room"
+        ]
+      },
+      "more": [
+        {
+          "name": "Story",
+          "text": [
+            "Michel wants two things, the money and Patricia. In most films that would drive every scene. Here most scenes take less than four minutes, and many lead nowhere. Then one takes nearly 25, about a third of the film, and at its end he is no closer to either."
+          ]
+        },
+        {
+          "name": "Staging",
+          "text": [
+            "It was all filmed in real places, often with {no lamps at all|Three-point lighting}. When Patricia sits in front of a window, her face stays dark. In the street, people passing by turn round to look at the actors."
+          ]
+        },
+        {
+          "name": "Camera",
+          "text": [
+            "The camera was {held in the hands|Handheld camera}, and followed people through streets and offices. The cuts {leave out a moment|Jump cut} in the middle of things, so that people jump from one place to the next. Patricia walks to the right, and after the cut {to the left|Screen direction}."
+          ]
+        },
+        {
+          "name": "Sound",
+          "text": [
+            "Time is missing from the picture, but not always from the sound. People may go on talking as if nothing had been cut. A siren in the street nearly drowns out what they say, and nobody has turned it down."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Breathless",
+          "year": 1960,
+          "tmdbId": 269,
+          "text": "How often someone looks straight at us, and when."
+        },
+        {
+          "title": "Gun Crazy",
+          "year": 1950,
+          "tmdbId": 18671,
+          "text": "A couple on the run, the way Hollywood told it."
+        },
+        {
+          "title": "Bonnie and Clyde",
+          "year": 1967,
+          "tmdbId": 475,
+          "text": "The same kind of couple, once Godard had been there."
+        },
+        {
+          "title": "Badlands",
+          "year": 1973,
+          "tmdbId": 3133,
+          "text": "Two more who drift. How much do we learn about why?"
+        }
+      ]
+    },
+    {
+      "id": "moonrise-kingdom",
+      "name": "Moonrise Kingdom",
+      "ask": "Why is everything so straight?",
+      "source": "film-art",
+      "at": "pages 415 to 419",
+      "words": [
+        "moonrise kingdom",
+        "symmetry",
+        "symmetrical",
+        "head-on"
+      ],
+      "is": [
+        "Sam and Suzy are still children, and run away together. The grown-ups come after them. It is an old story, but it takes place on an island that Wes Anderson has made up, with its own map, its own weather, and its own scouts.",
+        "He films it by strict rules. We look into rooms straight on, as into a doll’s house. People face us, or stand sideways. The camera moves only along a straight line, to the side or up and down."
+      ],
+      "does": "It feels like a fairy tale, a little flat and a little funny. Because the rules are so strict, we feel it when one of them gives way. That happens for the two children, and hardly for anyone else.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "They meet",
+          "They talk",
+          "They are close"
+        ]
+      },
+      "more": [
+        {
+          "name": "Story",
+          "text": [
+            "First we are with Suzy, who gets a letter. We are not told what it says. Then the scouts find that Sam is gone. Only after that does the film {go back to the morning|Order}, and show us how he left and where the two meet."
+          ]
+        },
+        {
+          "name": "Staging",
+          "text": [
+            "The scouts’ treehouse is far too high, and the lighthouse looks like candy. When there is a fight, we do not see it. We see an arrow, and a picture of a pair of scissors, as on a sticker. For the film it is still a game."
+          ]
+        },
+        {
+          "name": "Camera",
+          "text": [
+            "When two people talk, most films look {over one shoulder and then the other|Shot/reverse shot}. Here the camera stands right between them, so that each looks out at us. As Sam and Suzy get to know each other it moves round, a little at a time, until they are filmed the way most films would."
+          ]
+        },
+        {
+          "name": "Sound",
+          "text": [
+            "Much of the music is by Benjamin Britten, who wrote it for children, or about being young. Alexandre Desplat’s own music is one tune in seven versions. At the very end, Sam’s voice names the instruments one by one."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Moonrise Kingdom",
+          "year": 2012,
+          "tmdbId": 83666,
+          "text": "Suzy’s house at the beginning, and the same rooms at the end. What has changed?"
+        },
+        {
+          "title": "The Royal Tenenbaums",
+          "year": 2001,
+          "tmdbId": 9428,
+          "text": "The same straight look, eleven years earlier."
+        },
+        {
+          "title": "Fantastic Mr. Fox",
+          "year": 2009,
+          "tmdbId": 10315,
+          "text": "The puppets that this island seems to have learned from."
+        }
+      ]
+    },
+    {
+      "id": "man-with-a-movie-camera",
+      "name": "Man with a Movie Camera",
+      "ask": "What can a camera do?",
+      "source": "film-art",
+      "at": "pages 434 to 438",
+      "words": [
+        "vertov",
+        "man with a movie camera"
+      ],
+      "is": [
+        "A city wakes up, goes to work, and goes out to play. In the 1920s there were several films like that. This one also shows us the man who films it. He sets out with his camera in the morning, like everyone else who has a job.",
+        "It isn’t even one city. Dziga Vertov filmed in Moscow, Kiev, and Odessa, and put them together as if they were one place on one day. There is no story, and nobody explains anything."
+      ],
+      "does": "We see things we could never see for ourselves, and we see how it was done. A shot is filmed, then cut, and then shown to people in a cinema, who watch it with us. We enjoy the trick, and are told that it is one.",
+      "drawing": {
+        "by": "more",
+        "says": [
+          "An eye",
+          "A blind",
+          "A lens"
+        ]
+      },
+      "more": [
+        {
+          "name": "One thing is like another",
+          "text": [
+            "A woman blinks, a blind opens and closes, and so does a lens. The film never says that they are alike. {It puts them side by side|Associational form}, and we do the rest. In the same way, joining two pieces of film is set beside the work in a beauty shop."
+          ]
+        },
+        {
+          "name": "Staging",
+          "text": [
+            "Most of it is real life, but not all. The woman who wakes up and washes was plainly asked to. The film is on the side of work and of machines, and laughs a little at an afternoon in a beauty shop."
+          ]
+        },
+        {
+          "name": "Camera",
+          "text": [
+            "The man climbs onto a camera as large as a hill. The camera gets out of its box {by itself|Pixillation}, and walks off on three legs. Another shot lets it stand taller than the houses."
+          ]
+        },
+        {
+          "name": "Sound",
+          "text": [
+            "It is a silent film, but it wants us to hear. For a radio we see a dancer, and a hand on a piano, {laid over the same picture|Superimposition}."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Man with a Movie Camera",
+          "year": 1929,
+          "tmdbId": 26317,
+          "text": "Elizaveta Svilova, who cut the film, at work on it in the film."
+        },
+        {
+          "title": "Berlin: Symphony of a Great City",
+          "year": 1927,
+          "tmdbId": 222,
+          "text": "Another day in a city, without the man who films it."
+        },
+        {
+          "title": "Koyaanisqatsi",
+          "year": 1982,
+          "tmdbId": 11314,
+          "text": "Cities again, more than fifty years later, and again no one explains."
+        }
+      ],
+      "after": {
+        "name": "What it left",
+        "text": [
+          "It has more than 1,700 shots, more than twice as many as most Hollywood films of its time. The people in charge wanted films that were easy to follow, and Vertov was allowed less and less. Only later did it become a classic."
+        ]
+      }
+    },
+    {
+      "id": "the-thin-blue-line",
+      "name": "The Thin Blue Line",
+      "ask": "How do we find the truth?",
+      "source": "film-art",
+      "at": "pages 438 to 443",
+      "words": [
+        "errol morris",
+        "thin blue line"
+      ],
+      "is": [
+        "In 1976 a policeman was shot by the side of a road in Dallas. Randall Adams went to prison for it. Errol Morris came to believe that he had not done it, and spent three years on this film. In 1989 Adams was free.",
+        "The film does not tell us so. No voice explains the case, and nothing on the screen says who is speaking. We hear what each of them remembers, and it doesn’t fit together."
+      ],
+      "does": "We listen as a jury would. Some people look straight at us while they speak, and we ask ourselves whether to believe them. The film leads us to an answer, but we feel that we have found it.",
+      "drawing": {
+        "by": "more",
+        "says": [
+          "One tells it",
+          "Another does",
+          "And a third"
+        ]
+      },
+      "more": [
+        {
+          "name": "Story",
+          "text": [
+            "We see the shooting again and again, played by actors, and each time as someone else tells it. This does not mean that anything could be true. One version after another gets hard to believe, and one gets easier."
+          ]
+        },
+        {
+          "name": "Staging",
+          "text": [
+            "These scenes look like a crime film from the 1940s, dark and carefully lit, and we hardly ever see a face. So nobody could take them for the real night."
+          ]
+        },
+        {
+          "name": "Camera",
+          "text": [
+            "It goes very near to small things: a hand on a wheel, a clock, a milkshake that flies through the air. Any of them could matter. That is how it must be for someone who has to solve a crime."
+          ]
+        },
+        {
+          "name": "Sound",
+          "text": [
+            "Philip Glass wrote music that goes round and round. It stays the same over an empty city and over a murder, which is what makes it so uneasy."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Thin Blue Line",
+          "year": 1988,
+          "tmdbId": 14285,
+          "text": "The colour red. It begins with small lights on tall buildings, and even the word “Blue” is written in it."
         }
       ]
     },
