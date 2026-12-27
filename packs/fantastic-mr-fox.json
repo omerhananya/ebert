@@ -238,7 +238,7 @@
         {
           "text": "Mr. Fox gave up stealing birds when his wife fell pregnant, and became a newspaper columnist. Now he wants one last big job. He is a wild animal burdened by instincts and desires, says one critic, but also a husband and father.",
           "spoiler": "light",
-          "sources": ["bitel-film", "flavorwire"]
+          "sources": ["flavorwire", "bitel-film"]
         },
         {
           "text": "It was the first Roald Dahl book Anderson ever owned. He and Noah Baumbach stayed in Dahl’s house while they worked on the screenplay, and thought of Mr. Fox as Dahl himself, as a fox. Dahl’s spirit haunts the film, says one critic.",
@@ -321,7 +321,7 @@
         {
           "text": "In stop-motion, an animator moves a puppet a little, takes a picture, and does it again. Here that meant 12 poses for every second of film. One critic says the slight jerkiness brings out the characters’ weight. Another says we never forget how the film was constructed.",
           "spoiler": "none",
-          "sources": ["anderson-npr", "bbc-sets", "edelstein", "mubi"]
+          "sources": ["anderson-npr", "edelstein", "mubi"]
         },
         {
           "text": "Anderson likes to crowd people together in layers, says a scholar, so that some images look like group portraits or over-posed yearbook shots. Another scholar points to his love of tracking shots that move sideways, and of places seen in cross-section.",
@@ -469,7 +469,7 @@
     },
     {
       "trigger": "Fur that will not keep still",
-      "notice": "The touch of the animators’ fingers. They always think it is bad form, says Anderson, but you are very aware it’s handmade.",
+      "notice": "The touch of the animators’ fingers. They always think it is bad form, says Anderson, but they really got into it here.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["rt"]
@@ -545,7 +545,7 @@
   ],
   "anecdotes": [
     {
-      "text": "“He has made our lives miserable”, Mark Gustafson, the animation director, said of Anderson on set. Anderson directed most of the film by email from Paris. Oliver called the feedback blind, essentially. The two later smoothed over their differences.",
+      "text": "“He has made our lives miserable”, Mark Gustafson, the animation director, said of Anderson on set. Anderson directed most of the film by email from Paris. Oliver called the feedback blind, essentially. Anderson and Oliver later smoothed over their differences.",
       "quote": {
         "text": "He has made our lives miserable",
         "source": "odt"
