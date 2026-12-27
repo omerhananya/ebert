@@ -255,6 +255,7 @@ function Stage({ list, now, turnTo }: { list: Meaning[]; now: string; turnTo: (t
     <header class="pinned stage">
       <Picture draw={(g, w, _h, t) => {
         const o = own.current;
+        if (!word.current) return; // the page has just been left
         if (o.term !== now) { o.term = now; o.since = t; o.asked = ''; }
         // Asked for only once, because the page answers a moment later.
         if (t - o.since > LASTS && o.asked !== now) { const to = next(); if (to === now) o.since = t; else { o.asked = now; turnTo(to); } }
