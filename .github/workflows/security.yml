@@ -65,3 +65,21 @@ jobs:
         env:
           FOUND: ${{ steps.analyze.outputs.sarif-output }}
         run: node scripts/check-code.ts "$FOUND"
+  # GitHub does not count the checks of a run that another workflow started, as for a pack. So their results are reported to it here, each as it was.
+  reported:
+    needs: [packages, code]
+    if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RESULTS: packages=${{ needs.packages.result }} code=${{ needs.code.result }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: |
+          for one in $RESULTS; do
+            if [ "${one#*=}" = success ]; then state=success; else state=failure; fi
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context="${one%%=*}" -f state="$state" -f target_url="$RUN"
+          done

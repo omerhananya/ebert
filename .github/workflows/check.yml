@@ -47,5 +47,24 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - run: npx playwright install --with-deps webkit
+      # It takes half a minute, and once hung until the job ran out of time. So it is stopped and started again.
+      - run: for try in 1 2 3; do timeout 150 npx playwright install --with-deps webkit && exit 0; done; exit 1
       - run: npm run screens
+  # GitHub does not count the checks of a run that another workflow started, as for a pack. So their results are reported to it here, each as it was.
+  reported:
+    needs: [check, screens]
+    if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RESULTS: check=${{ needs.check.result }} screens=${{ needs.screens.result }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: |
+          for one in $RESULTS; do
+            if [ "${one#*=}" = success ]; then state=success; else state=failure; fi
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context="${one%%=*}" -f state="$state" -f target_url="$RUN"
+          done
