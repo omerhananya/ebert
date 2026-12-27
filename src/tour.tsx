@@ -1,13 +1,14 @@
 // Once round the app: a picture, a name, and a line for each part of it. It opens by itself on the first visit, and can be found in Settings after that.
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { drawCurtain, drawKnots, drawMoon, drawNotes, drawTitles, SHEET, UNKNOWN } from './art.ts';
+import { drawScene } from './drawings.ts';
 import { fitted, onSheet } from './guide.tsx';
 import { tonight } from './library.ts';
 import { Beads } from './pages.tsx';
 import { Poster, tint, useLook } from './parts.tsx';
 import { Picture } from './picture.tsx';
 import { BLOB_SCENE, BLOBS } from './notes.tsx';
-import { COOL, drawScene, FRAME, PALE, WARM } from './scene.ts';
+import { COOL, FRAME, PALE, WARM } from './scene.ts';
 import { useStore } from './store.ts';
 import { posterUrl } from './tmdb.ts';
 import { glide } from './travel.ts';

@@ -1,4 +1,4 @@
-// The drawings that stand beside an idea in the Guide and show it, one for each chapter. The large picture at the top is in scene.ts.
+// The drawings that stand beside an idea in the Guide and show it, one for each chapter. The large picture at the top is in scenes.ts.
 import { GROUND, mix, wear } from './art.ts';
 import { across, between, COOL, disc, ease, INK, line, PALE, shape, steps, turn, WARM, type Pen } from './scene.ts';
 

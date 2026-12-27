@@ -17,8 +17,12 @@ const KEPT = 150 * 24 * 3600 * 1000; // TMDB asks that nothing be kept longer th
 const FILES = ${JSON.stringify(['./', ...files])};
 
 self.addEventListener('install', (event) => {
+  // Vite names the files in assets/ after what is in them, so one that an older version has already is not fetched again.
   event.waitUntil(caches.open(SHELL)
-    .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
+    .then((cache) => Promise.all(FILES.map(async (file) => {
+      const saved = file.startsWith('assets/') && await caches.match(file, { ignoreVary: true });
+      return saved ? cache.put(file, saved) : cache.add(new Request(file, { cache: 'reload' }));
+    })))
     .then(() => self.skipWaiting()));
 });
 
