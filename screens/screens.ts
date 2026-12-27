@@ -800,8 +800,14 @@ test('the Glossary: the menu leaves only what was chosen, All brings the rest ba
     await until('only those about sound are left', async () => (await listed.count()) < 20);
     assert.equal(await menu.getAttribute('aria-label'), 'Show only: Sound');
     const drawn = () => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>('.stage canvas')!; return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.reduce((sum, v, i) => (sum * 31 + v * (i % 7)) % 1000003, 0); });
+    // Chance chose what is on the stage now, so another term is put there first.
+    const row = (term: string) => page.locator(`.every-word [data-term="${term}"]`);
+    await row('Diegetic sound').tap();
+    await page.locator('.term-card').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.term-card').waitFor({ state: 'detached' });
     const before = await until('the stage is drawn', drawn);
-    await page.getByRole('button', { name: 'Sound bridge' }).tap();
+    await row('Sound bridge').tap();
     await page.locator('.term-card').getByText('Film Art').waitFor();
     assert.equal(await on.textContent(), 'Sound bridge');
     assert.equal(await page.locator('.acted').getAttribute('aria-label'), 'Sound bridge');
@@ -843,6 +849,12 @@ test('the Glossary: the menu leaves only what was chosen, All brings the rest ba
     const lines = await until('one slip goes and the next one lies there', () => page.evaluate(() => { const both = [...document.querySelectorAll<HTMLElement>('.acted > .slip')]; return both.length === 2 ? both.map((slip) => slip.offsetTop) : null; }));
     assert.equal(new Set(lines).size, 1);
     assert.equal(await top(), stood);
+    // Further down the slip stays under the page's name, and what it names is acted out.
+    await page.evaluate(() => scrollTo(0, 1500));
+    await page.waitForTimeout(100);
+    const kept = await page.evaluate(() => { const at = (one: string) => document.querySelector(one)!.getBoundingClientRect(), slip = at('.acted > .slip'); return { gap: slip.top - at('.stage h1').bottom, foot: slip.bottom, bar: at('.tabs').top, hit: document.elementFromPoint(slip.left + 40, slip.top + slip.height / 2)!.closest('.acted') !== null }; });
+    assert.ok(kept.gap > -10 && kept.gap < 40 && kept.hit, JSON.stringify(kept));
+    assert.ok(kept.bar - kept.foot > 150, `only ${kept.bar - kept.foot} are left for the list`);
     // The card begins where the slip lies, as high as the slip, and can be seen from the first moment.
     const begins = await page.locator('.acted').evaluate(async (el) => {
       const lay = el.querySelector('.slip')!.getBoundingClientRect(); (el as HTMLElement).click(); await new Promise((r) => setTimeout(r));
