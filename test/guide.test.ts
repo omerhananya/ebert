@@ -6,7 +6,8 @@ import { drawIdea, IDEAS } from '../src/ideas.ts';
 import { chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, TERMS, type Chapter, type Guide } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
-import { COOL, drawScene, onScreen, PALE, SHOWN, WARM } from '../src/scene.ts';
+import { COOL, PALE, WARM } from '../src/scene.ts';
+import { drawScene, onScreen, SHOWN } from '../src/scenes.ts';
 import { above, plan, up } from '../src/way.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));

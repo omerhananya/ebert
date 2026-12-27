@@ -646,3 +646,25 @@ test('a touch on a search can be typed after at once, in Films and in the Notebo
   }
   await own.close();
 });
+
+test('the Guide is whole when it opens: at once, from a link, and with its words alone when its drawings cannot be had', async () => {
+  const drawn = (page: Page, which: string) => page.evaluate((which) => [...document.querySelectorAll<HTMLCanvasElement>(which)].map((c) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0)), which);
+  const { page, phone: own, errors } = await phone();
+  for (const to of ['guide', 'guide/light', 'tour/guide']) {
+    await visit(page, to);
+    await until(`the picture of ${to} is there`, async () => (await drawn(page, 'main .pinned canvas, .tour canvas'))[0]);
+  }
+  await visit(page, '');
+  await move(page, 'guide');
+  await page.locator('main .pinned h1', { hasText: 'Guide' }).waitFor();
+  await until('its picture is there', async () => (await drawn(page, 'main .pinned canvas'))[0]);
+  // Out of reach: the words are there all the same.
+  await own.route(/\/assets\/(scenes|ideas)-/, (route) => route.abort());
+  await visit(page, 'guide/light');
+  await page.locator('main .prose').first().waitFor();
+  assert.equal(await page.locator('.shows').count(), 0);
+  await move(page, 'guide/colour');
+  await page.locator('main .pinned h1', { hasText: 'Colour' }).waitFor();
+  assert.deepEqual(errors, []);
+  await own.close();
+});

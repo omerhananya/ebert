@@ -3,7 +3,7 @@ import { partsOf } from './way.ts';
 import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
-import { drawIdea, IDEAS } from './ideas.ts';
+import { drawIdea, drawScene, ideaOf } from './drawings.ts';
 import { BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
 import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
@@ -12,8 +12,8 @@ import { Beads } from './pages.tsx';
 import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
 import { openNew } from './person.tsx';
 import { Picture, useBeads } from './picture.tsx';
-import { COOL, drawScene, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { namedAs, shownAs, wantNamed, wantStrangers } from './details.ts';
+import { COOL, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { useStore } from './store.ts';
 import { Card, Lead } from './terms.tsx';
 import { posterUrl } from './tmdb.ts';
@@ -166,7 +166,9 @@ const Section = ({ name, text, tell }: Told & { tell: Tell }) => <><h2>{name}</h
 
 /** The drawing that shows a chapter's idea, with what its parts are. */
 function Idea({ id, says = [] }: { id: string; says?: string[] }) {
-  const { high, says: places } = IDEAS[id];
+  const drawn = ideaOf(id);
+  if (!drawn) return null;
+  const { high, says: places } = drawn;
   // Words end before the next words on their line begin.
   const wide = (i: number) => { const [x, y] = places![i], next = places![i + 1]; return `${(((next?.[1] === y ? next[0] - 8 : FRAME.width - 12) - x) / FRAME.width) * 100}%`; };
   return (
