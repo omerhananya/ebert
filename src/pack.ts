@@ -2,12 +2,25 @@ export const PILLARS = ['story', 'acting', 'staging', 'camera', 'sound'] as cons
 export type Pillar = (typeof PILLARS)[number];
 export const pillarName = (pillar: Pillar) => pillar[0].toUpperCase() + pillar.slice(1);
 
-/** How people describe a film's music, sorted by the movement each kind of word gives the Sound picture. */
+/** How people describe the sound of a film, sorted by the movement each kind of word gives the Sound picture. */
 export const SOUND_WORDS = {
   buzz: ['buzz', 'locust', 'cicada', 'swarm', 'insect', 'drone', 'droning', 'hum ', 'humming'],
   clash: ['discordant', 'dissonant', 'dissonance', 'atonal', 'jarring'],
   build: ['crescendo', 'swell', 'mounting', 'builds'],
   quiet: ['silence', 'silent', 'near-silent', 'sparse', 'featureless'],
+  pulse: ['pulse', 'pulsing', 'pulsating', 'throb', 'heartbeat'],
+  pluck: ['pluck', 'banjo', 'zither', 'cimbalom', 'balalaika', 'mandolin'],
+  groove: ['groove', 'funk', 'jazzy'],
+  voices: ['all at once', 'over one another', 'over each other', 'overlapping', 'shriek', 'babbling'],
+  unscored: ['no score', 'score-free', 'no music', 'without a score'],
+};
+/** How people describe the acting in it, sorted by how each kind of word lays the rings of the Acting picture. */
+export const ACTING_WORDS = {
+  still: ['still', 'silent', 'silence', 'minimalist', 'unblinking', 'understated', 'restrained'],
+  deadpan: ['deadpan', 'expressionless', 'affectless'],
+  large: ['larger than life', 'over the top', 'operatic', 'theatrical', 'caricature', 'dominates the film'],
+  loose: ['improvis', 'natural', 'spontan', 'casual', 'instinct'],
+  wild: ['lunatic', 'manic', 'frenzied', 'hysterical', 'explosive'],
 };
 
 export type Spoiler = 'none' | 'light' | 'full';
@@ -65,6 +78,7 @@ export interface Pack {
     shotSeconds?: { value: number; sources: string[] };
     musicMinutes?: { value: number; sources: string[] };
     sound?: { word: keyof typeof SOUND_WORDS; sources: string[] }[];
+    acting?: { word: keyof typeof ACTING_WORDS; sources: string[] }[];
   };
   reading: Reading[];
   drewOn: { title: string; year: number; letterboxd?: string; tmdbId?: number; sources: string[] }[];

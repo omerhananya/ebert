@@ -574,7 +574,32 @@
     "frame": {
       "ratio": 1.85,
       "url": "https://www.dvdtalk.com/reviews/review/27554"
-    }
+    },
+    "sound": [
+      {
+        "word": "unscored",
+        "sources": [
+          "lumet-commentary",
+          "seitz"
+        ]
+      }
+    ],
+    "acting": [
+      {
+        "word": "wild",
+        "sources": [
+          "schickel",
+          "holub"
+        ]
+      },
+      {
+        "word": "loose",
+        "sources": [
+          "kauffmann",
+          "eggert"
+        ]
+      }
+    ]
   },
   "reading": [
     {

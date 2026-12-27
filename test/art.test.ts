@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { apart, bandOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
-import { PILLARS } from '../src/pack.ts';
+import { ACTING_WORDS, PILLARS, SOUND_WORDS, type Pack } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 const fill = (colour: number[], count: number) => Array.from({ length: count }, () => colour);
@@ -50,6 +50,20 @@ test('a film with no published facts makes no claim about cuts or music', () => 
 test('music never fills more than the whole film', () => {
   const scene = sceneOf({ ...pack, facts: { musicMinutes: { value: 9999 } } }, PLAIN, []);
   assert.equal(scene.music, 1);
+});
+
+test('sound and acting: every word people use has a picture of its own', () => {
+  Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => new Proxy({}, { get: (_, name) => (name === 'createImageData' ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} })), set: () => true }) }) } });
+  const drawn = (kind: 'sound' | 'acting', word?: string) => {
+    let all = '';
+    const pen = new Proxy({} as Record<string, unknown>, { get: (own, name: string) => own[name] ?? ((...args: number[]) => { if (name === 'lineTo') { assert.ok(args.every(Number.isFinite), `${word}`); all += args.map((n) => n.toFixed(1)).join(); } return { addColorStop() {} }; }) });
+    drawPillar(kind, pen as never, sceneOf({ ...pack, facts: word ? { [kind]: [{ word, sources: [] }] } : {} } as Pack, PLAIN, ['Drama']), 13.4, false);
+    return all;
+  };
+  for (const [kind, words] of [['sound', SOUND_WORDS], ['acting', ACTING_WORDS]] as const) {
+    const each = [undefined, ...Object.keys(words)].map((word) => drawn(kind, word));
+    assert.equal(new Set(each).size, each.length, kind);
+  }
 });
 
 test('the darkest colour is set apart and the others keep their order', () => {

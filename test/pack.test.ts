@@ -64,6 +64,7 @@ broken('a sound word only one person uses', (p) => { p.facts.sound[0].sources = 
 broken('a long note', (p) => { p.pillars.story.notes[1].text = Array(51).fill('word').join(' '); }, /51 words/);
 broken('pillars of single voices', (p) => { for (const x of Object.values<any>(p.pillars)) for (const n of x.notes) if (!n.quote) n.sources = ['camera']; for (const k of ['story', 'acting', 'staging', 'sound']) p.pillars[k].after.sources = ['camera']; for (const k of ['acting', 'staging']) p.pillars[k].notes[0].sources = ['camera']; }, /at least half should/);
 broken('cues about two pillars only', (p) => { for (const c of p.during) c.pillar = 'sound'; }, /at least three pillars/);
+broken('an acting word only one person uses', (p) => { p.facts.acting = [{ word: 'still', sources: ['admirer'] }]; }, /acting "still": only one person/);
 broken('too many notes', (p) => { const n = p.pillars.sound.notes; n.push(n[1], n[1]); }, /sound\/notes/);
 broken('an unused source', (p) => { p.sources.push({ ...p.sources[0], id: 'spare' }); }, /"spare" is not used/);
 

@@ -5,7 +5,7 @@ import { contrast, drawDebate, drawHung, drawMarks, drawPillar, drawReading, dra
 import { chaptersOn } from './lessons.ts';
 import { begun, clockOf, inOrder, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { alsoAbout } from './next.ts';
-import { PILLARS, pillarName, sourcesFor, voices, type Pack, type PackNote, type Pillar } from './pack.ts';
+import { PILLARS, pillarName, sourcesFor, voices, type ACTING_WORDS, type Pack, type PackNote, type Pillar, type SOUND_WORDS } from './pack.ts';
 import { By, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop, printed } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
@@ -178,7 +178,10 @@ const FULL = 382, NAME = 408; // the least a picture has to fill, and where the 
 /** How far up a picture made of lines is pulled. The others stand on the feet of the name's letters. */
 const UP: Partial<Record<Pillar, number>> = { story: 0, acting: -112, sound: 0 };
 type Draw = Parameters<typeof Picture>[0]['draw'];
-const WORDS: Record<string, string> = { buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet' };
+const WORDS: Record<keyof typeof SOUND_WORDS | keyof typeof ACTING_WORDS, string> = {
+  buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet', pulse: 'pulsing', pluck: 'plucked', groove: 'funky', voices: 'full of voices', unscored: 'unscored',
+  still: 'still', deadpan: 'deadpan', large: 'large', loose: 'natural', wild: 'wild',
+};
 
 /**
  * The way most pages of a film open: a picture, the page's name as wide as the screen, and what it says in one line. They move up with the
@@ -248,12 +251,12 @@ function Yours({ film, pillar }: { film: Film; pillar: Pillar }) {
 export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & { pillar: Pillar }) {
   const { title, notes, after } = pack.pillars[pillar];
   const page = [...notes, ...(after && watched ? [after] : [])].map((n) => n.text);
-  const sound = pillar === 'sound' ? [...scene.sound].map((w) => WORDS[w]) : [];
+  const said = (pillar === 'sound' || pillar === 'acting' ? pack.facts[pillar] ?? [] : []).map(({ word }) => WORDS[word]);
   return (
     <>
       <Unfolding name={pillarName(pillar)} idea={title} up={UP[pillar]} draw={(g, _w, _h, t) => drawPillar(pillar, g, scene, t)} near={(g, _w, _h, t) => drawPillar(pillar, g, scene, t, true)}>
         <MadeBy film={film} pillar={pillar} />
-        {sound.length > 0 && <p class="caption hot">{listed(sound).replace(/^./, (c) => c.toUpperCase())}: how at least two of these people describe the music, in these words or close to them. That sets how the lines move.</p>}
+        {said.length > 0 && <p class="caption hot">Described as {listed(said)}</p>}
         {notes.map((n, i) => <Said key={i} pack={pack} note={n} page={page} />)}
         {after && (watched
           ? <section class="late"><h2 class="label hot">Now that you have seen it</h2><Said pack={pack} note={after} page={page} /></section>

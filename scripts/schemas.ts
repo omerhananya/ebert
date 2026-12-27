@@ -1,7 +1,7 @@
 // Writes the JSON Schemas in schemas/. Run: npm run schemas
 import { writeFileSync } from 'node:fs';
 import { TOPICS } from '../src/lessons.ts';
-import { PILLARS, SOUND_WORDS } from '../src/pack.ts';
+import { ACTING_WORDS, PILLARS, SOUND_WORDS } from '../src/pack.ts';
 
 const text = { type: 'string', pattern: '\\S' };
 /** Stands on one line of a phone. */
@@ -51,6 +51,7 @@ const pack = {
       shotSeconds: object({ value: { type: 'number', exclusiveMinimum: 0 }, sources: cited }),
       musicMinutes: object({ value: { type: 'number', minimum: 0 }, sources: cited }),
       sound: list(object({ word: { enum: Object.keys(SOUND_WORDS) }, sources: cited }), 0, 4),
+      acting: list(object({ word: { enum: Object.keys(ACTING_WORDS) }, sources: cited }), 0, 2),
     }),
     reading: list(object(
       { title: text, author: text, outlet: text, year, kind: { enum: ['interview', 'review', 'essay', 'book chapter', 'talk'] }, minutes: { type: 'integer', minimum: 1 }, spoiler: anySpoiler, url: https, covers: text, sources: cited },

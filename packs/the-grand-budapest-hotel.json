@@ -385,7 +385,16 @@
       "ratio": 1.37,
       "url": "https://www.davidbordwell.net/blog/2014/03/26/the-grand-budapest-hotel-wes-anderson-takes-the-43-challenge/"
     },
-    "sound": []
+    "sound": [{ "word": "pluck", "sources": ["desplat-yahoo", "broxton"] }],
+    "acting": [
+      {
+        "word": "deadpan",
+        "sources": [
+          "ohehir",
+          "mathewes-green"
+        ]
+      }
+    ]
   },
   "reading": [
     {

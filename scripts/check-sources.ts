@@ -1,7 +1,7 @@
 // Checks a new pack against the source texts saved by read-source.ts.
 import { existsSync, readFileSync } from 'node:fs';
 import { TERMS } from '../src/lessons.ts';
-import { SOUND_WORDS, type Pack } from '../src/pack.ts';
+import { ACTING_WORDS, SOUND_WORDS, type Pack } from '../src/pack.ts';
 import { parts } from './check-pack.ts';
 
 /** For each thing the pack says, the exact passages it rests on in each source it cites. */
@@ -29,8 +29,9 @@ export function checkSources(pack: Pack, evidence: Evidence, read: (id: string) 
     if (quote && !flat(texts.get(quote.source) ?? '').includes(flat(quote.text))) problems.push(`"${quote.text}" is not in the text of "${quote.source}"`);
   for (const theme of pack.themes) for (const id of theme.links.flatMap((l) => l.sources))
     if (!says(id, theme.words)) problems.push(`theme "${theme.name}": none of its words are in the text of "${id}"`);
-  for (const { word, sources } of pack.facts.sound ?? []) for (const id of sources)
-    if (!SOUND_WORDS[word].some((w) => flat([evidence[`facts, ${word}`]?.[id] ?? []].flat().join(' ')).includes(w))) problems.push(`sound "${word}": none of its words are in the passage from "${id}"`);
+  const words: Record<string, string[]> = { ...SOUND_WORDS, ...ACTING_WORDS };
+  for (const kind of ['sound', 'acting'] as const) for (const { word, sources } of pack.facts[kind] ?? []) for (const id of sources)
+    if (!words[word].some((w) => flat([evidence[`facts, ${word}`]?.[id] ?? []].flat().join(' ')).includes(w))) problems.push(`${kind} "${word}": none of its words are in the passage from "${id}"`);
   return [...new Set(problems)];
 }
 

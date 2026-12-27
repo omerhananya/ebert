@@ -207,6 +207,8 @@ export interface Scene {
   /** The share of the film that has music, if someone has counted it. */
   music: number | null;
   sound: Set<string>;
+  /** How at least two people describe the acting. */
+  acting: Set<string>;
 }
 
 export function sceneOf(pack: Pack | null, look: Look, genres: string[]): Scene {
@@ -215,7 +217,7 @@ export function sceneOf(pack: Pack | null, look: Look, genres: string[]): Scene 
     colours: look.colours, ...split(look.colours), hills: look.hills, line: lineOf(genres), runtime,
     frame: facts.frame?.ratio ?? 1.85, shot: facts.shotSeconds?.value ?? null,
     music: facts.musicMinutes ? Math.min(1, facts.musicMinutes.value / runtime) : null,
-    sound: new Set(facts.sound?.map((s) => s.word)),
+    sound: new Set(facts.sound?.map((s) => s.word)), acting: new Set(facts.acting?.map((s) => s.word)),
   };
 }
 
@@ -347,7 +349,7 @@ export const PRIMER = { width: 393, height: 210 };
 export function drawPrimer(g: Pen, W: number, t: number, s: Scene, pillars: Pillar[], at: number) {
   const H = PRIMER.height, N = 260, mid = 108, across = (u: number) => -20 + u * (W + 40), flat = min(194, W * 0.5), tall = min(150, flat / s.frame), wide = tall * s.frame;
   const soft = (v: number) => { const p = max(0, min(1, v)); return p * p * p * (p * (p * 6 - 15) + 10); };
-  const quiet = s.sound.has('quiet') || (s.music !== null && s.music < 0.25);
+  const quiet = s.sound.has('quiet') || s.sound.has('unscored') || (s.music !== null && s.music < 0.25);
   // Round a frame from the middle of its foot, so that a line can close into it.
   const round = (u: number, x: number) => {
     let d = u * 2 * (wide + tall);
@@ -487,6 +489,20 @@ function dusk(g: Pen) {
   g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = dark; g.fillRect(0, 197, SHEET.width, 303); g.restore();
 }
 
+/** What is left after the whole number. */
+const past = (n: number) => n - floor(n);
+/** Where the beats of a groove fall, and how hard. */
+const OFFBEAT = [1, 0, 0.6, 0, 0.35, 1, 0, 0.75];
+/** How far out a ring lies at an angle, for each way people describe the acting. `far` is 0 for the innermost ring and 1 for the last. */
+const RINGS: Record<string, (a: number, t: number, far: number) => number> = {
+  still: (a, t) => 1 + 0.02 * sin(a * 2 + t * 0.35),
+  // A straight face.
+  deadpan: (a) => 0.94 * (abs(cos(a)) ** 5 + abs(sin(a)) ** 5) ** -0.2,
+  large: (a, t, far) => 1 + (0.12 + 0.3 * far) * sin(a * 3 + t * 0.42 + far * 1.6) + 0.1 * sin(a * 2 - t * 0.35),
+  loose: (a, t, far) => 1 + 0.13 * sin(a * 2 + t * 0.6 + far * 1.6) + 0.1 * sin(a * 3 - t * 0.35 + far * 2) + 0.05 * sin(a * 5 + t * 0.7 + far * 1.4),
+  wild: (a, t, far) => 1 + 0.26 * zig(a * 8 + t * 0.21) * (0.45 + 0.55 * max(0, sin(t * 0.8 - far * 3))),
+};
+
 const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => void> = {
   story(g, s, t, near) {
     const [sharp, flow, bounce] = s.line, folds = s.runtime / 10, last = 640, lit = ((t * 34) % (last + 170)) - 170;
@@ -502,14 +518,15 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
     }), near, true);
   },
   acting(g, s, t, near) {
-    const [sharp, flow, bounce] = s.line, heavy: Cord[] = [];
-    for (let k = 0; k < 29; k++) {
+    const [sharp, flow, bounce] = s.line, heavy: Cord[] = [], ways = [...s.acting].map((word) => RINGS[word]), calm = s.acting.has('still') || s.acting.has('deadpan');
+    for (let k = 0; k < (s.acting.has('large') ? 45 : 29); k++) { // wide swings leave room at the edges
       const bold = k % 4 === 0;
       if (near && !bold) continue;
-      const r = (9 + k * 7.6) * (1 + 0.05 * sin(t * 0.9 - k * 0.32)), points: number[][] = [];
+      const r = (9 + k * 7.6) * (calm ? 1 + 0.012 * sin(t * 0.7 - k * 0.3) : 1 + 0.05 * sin(t * 0.9 - k * 0.32)), points: number[][] = [];
       for (let i = 0; i <= 240; i++) {
         const a = (i / 240) * TAU, turn = t * 0.35 + k * 0.12;
-        const q = r * (1 + flow * (0.14 * sin(a * 2 + turn) + 0.08 * sin(a * 3 - turn * 1.3)) + sharp * 0.3 * zig(a * 7 + sin(turn) * 0.6) + bounce * 0.24 * (sin(a * 2.5 + turn * 0.5) ** 2 - 0.4));
+        const q = r * (ways.length ? ways.reduce((sum, way) => sum + way(a, t, min(1, k / 29)), 0) / ways.length
+          : 1 + flow * (0.14 * sin(a * 2 + turn) + 0.08 * sin(a * 3 - turn * 1.3)) + sharp * 0.3 * zig(a * 7 + sin(turn) * 0.6) + bounce * 0.24 * (sin(a * 2.5 + turn * 0.5) ** 2 - 0.4));
         points.push([120 + cos(a) * q * 0.95, 190 + sin(a) * q * 1.2, (k % 8 ? -1 : 1) * cos(a + 0.25 * sin(t * 0.2 + k))]); // each is bright on the other side from the last
       }
       if (bold) { heavy.push({ points, width: k ? 4.2 : 3, front: k % 8 === 0, colour: () => s.colours[0] }); continue; } // every other one in front
@@ -561,28 +578,35 @@ const DRAWINGS: Record<Pillar, (g: Pen, s: Scene, t: number, near: boolean) => v
     }
   },
   sound(g, s, t, near) {
-    const [sharp, flow, bounce] = s.line, count = 44, told = s.sound.size > 0, heavy: Cord[] = [];
-    const level = s.sound.has('build') ? 0.45 + 0.55 * (0.5 - 0.5 * cos((t * TAU) / 16)) : 0.85 + 0.15 * sin(t * 0.5);
+    const [sharp, flow, bounce] = s.line, count = 44, told = s.sound.size > 0, has = (word: string) => s.sound.has(word), heavy: Cord[] = [];
+    const still = has('unscored') || (s.music !== null && s.music < 0.25), own = ['pulse', 'pluck', 'groove', 'clash', 'unscored'].some(has);
+    const level = has('build') ? 0.45 + 0.55 * (0.5 - 0.5 * cos((t * TAU) / 16)) : 0.85 + 0.15 * sin(t * 0.5), swing = !told ? 45 : still ? 5 : own ? 9 : has('quiet') ? 20 : 34;
     for (let i = -4; i < count; i++) { // from above the top of the screen
       const bold = i % 7 === 5;
       if (near && !bold) continue;
-      const on = bold || s.music === null || (i * 7) % 30 < 30 * s.music, a = i * 0.45 + t * 0.9, points: number[][] = [];
-      for (let x = -4; x <= 244; x += bold ? 1.5 : 2) {
+      const talks = has('voices') && (i * 5) % 7 < 4, music = !has('unscored') && (s.music === null || (i * 7) % 30 < 30 * s.music), on = music || talks;
+      const a = i * 0.45 + t * 0.9, rung = past(t * 0.23 + past(i * 0.618)) * 4.3, points: number[][] = [];
+      for (let x = -4; x <= 244; x += bold || told ? 1.5 : 2) {
         const p = x / 240;
         let d = 0;
-        if (on && told) {
-          d = s.sound.has('clash') ? sin(p * (9 + (i % 5) * 1.7) + t * (0.5 + (i % 3) * 0.13) + i * 1.3) * 7 : sin(p * 9 + a * 0.6) * 6;
-          if (s.sound.has('quiet')) d *= 0.45;
-          if (s.sound.has('buzz')) d += sin(p * 110 + i * 2.1 + t * 3) * 2.2 * (0.6 + 0.4 * sin(p * 7 - t * 0.4 + i * 0.3));
-        } else if (on) d = flow * sin(p * 13 + a) * 8 + sharp * zig(p * 22 + a) * 7 - bounce * sin(p * 11 + a * 0.6) ** 2 * 9;
-        // The bold ones swing wide enough to cross the name and each other.
+        if (told && music) {
+          if (has('clash')) d += sin(p * (9 + (i % 5) * 1.7) + t * (0.5 + (i % 3) * 0.13) + i * 1.3) * 7;
+          else if (!own) d += sin(p * 9 + a * 0.6) * 6;
+          if (has('pulse')) d += sin(p * 26) * 13 * sin(Math.PI * past(t * 0.36 - abs(p - 0.5) * 0.9 - i * 0.012)) ** 6; // one beat, from the middle outwards
+          if (has('pluck')) d += sin(Math.PI * p * (2 + (((i % 3) + 3) % 3))) * Math.exp(-rung * 0.55) * 19 * cos(t * 6 + i); // a string that rings, and falls quiet
+          if (has('groove')) { const q = p * 7 - t * 0.42 + floor(i / 2) * 0.5; d -= OFFBEAT[((floor(q) % 8) + 8) % 8] * sin(past(q) * Math.PI) ** 1.4 * 15; }
+          if (has('quiet')) d *= 0.45;
+          if (has('buzz')) d += sin(p * 110 + i * 2.1 + t * 3) * 2.2 * (0.6 + 0.4 * sin(p * 7 - t * 0.4 + i * 0.3));
+        } else if (!told && on) d = flow * sin(p * 13 + a) * 8 + sharp * zig(p * 22 + a) * 7 - bounce * sin(p * 11 + a * 0.6) ** 2 * 9;
+        if (talks) d += max(0, sin(p * 7 + i * 2.4 + t * 0.8 * (i % 2 ? 1 : -1))) ** 1.3 * sin(p * 74 + i * 3 + t * 3.2) * 7.5; // somebody says something, and somebody else
+        // The bold ones move in the same way, only further, and cross the name.
         const turn = p * 15 + t * 0.45 + i;
-        points.push([x, 30 + i * 11 + d * sin(p * Math.PI) * level * (bold ? 0.5 : 1) + (bold ? sin(turn) * 45 : 0), cos(turn)]);
+        points.push([x, 30 + i * 11 + d * sin(p * Math.PI) * level * (bold ? (own && !still ? 2.6 : told ? 1 : 0.5) : 1) + (bold ? sin(turn) * swing : 0), cos(turn)]);
       }
       if (bold) { heavy.push({ points, width: 4.2, front: i % 14 === 5, colour: () => s.colours[0] }); continue; }
       g.beginPath();
       for (const [x, y] of points) g.lineTo(x, y);
-      g.strokeStyle = on ? mix(s.colours[0], GROUND, 0.55) : mix(s.dim, GROUND, 0.4); g.lineWidth = on ? 1.4 : 1; g.stroke();
+      g.strokeStyle = on ? mix(talks && music ? s.colours[1] : s.colours[0], GROUND, 0.55) : mix(s.dim, GROUND, 0.4); g.lineWidth = on ? 1.4 : 1; g.stroke();
     }
     cords(g, heavy, near, true);
   },
