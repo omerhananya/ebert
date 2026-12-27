@@ -800,8 +800,14 @@ test('the Glossary: the menu leaves only what was chosen, All brings the rest ba
     await until('only those about sound are left', async () => (await listed.count()) < 20);
     assert.equal(await menu.getAttribute('aria-label'), 'Show only: Sound');
     const drawn = () => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>('.stage canvas')!; return c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.reduce((sum, v, i) => (sum * 31 + v * (i % 7)) % 1000003, 0); });
+    // Chance chose what is on the stage now, so another term is put there first.
+    const row = (term: string) => page.locator(`.every-word [data-term="${term}"]`);
+    await row('Diegetic sound').tap();
+    await page.locator('.term-card').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.term-card').waitFor({ state: 'detached' });
     const before = await until('the stage is drawn', drawn);
-    await page.getByRole('button', { name: 'Sound bridge' }).tap();
+    await row('Sound bridge').tap();
     await page.locator('.term-card').getByText('Film Art').waitFor();
     assert.equal(await on.textContent(), 'Sound bridge');
     assert.equal(await page.locator('.acted').getAttribute('aria-label'), 'Sound bridge');
