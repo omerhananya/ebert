@@ -63,11 +63,11 @@ export function trailer(videos: { site?: string; type?: string; key?: string; of
 }
 
 /** A film by its name and number as TMDB has them. Its year stays when it is one off, because Letterboxd goes by the premiere. */
-export async function named(film: FilmRef, key: string, get: typeof fetch): Promise<{ title: string; year: number; tmdbId: number } | null> {
+export async function named(film: FilmRef, key: string, get: typeof fetch): Promise<{ title: string; year: number; tmdbId: number; released: string | null } | null> {
   const id = film.tmdbId ?? (plain(film.title) ? pickResult((await ask('search/movie', key, get, { query: film.title, ...(film.year && { year: String(film.year) }) }))?.results ?? [], film) : null);
-  const movie = id && await ask(`movie/${id}`, key, get);
+  const movie = id && await ask(`movie/${id}`, key, get, { append_to_response: 'release_dates' });
   const year = Number(movie?.release_date?.slice(0, 4));
-  return movie?.title && year ? { title: movie.title, year: film.year && Math.abs(film.year - year) === 1 ? film.year : year, tmdbId: movie.id } : null;
+  return movie?.title && year ? { title: movie.title, year: film.year && Math.abs(film.year - year) === 1 ? film.year : year, tmdbId: movie.id, released: released(movie) } : null;
 }
 
 /** The day a film came out anywhere: in a cinema, at home, or on television. TMDB marks a premiere at a festival as 1, and that alone lets nobody watch it. Without such a day it is TMDB's own, and null when none is set. */

@@ -103,6 +103,8 @@ async function takeRequest(request: Request, env: Env, get: typeof fetch): Promi
     // Requests are public, so only the name of a real film gets into one, as TMDB writes it.
     const film = await named({ title: String(input?.title ?? '').slice(0, 200), year: Number(input?.year) || null, tmdbId: Number(input?.tmdbId) || null }, env.TMDB_KEY, get);
     if (!film) return refuse(400, 'TMDB does not know this film, so nobody could look it up.');
+    // Nobody has written about a film that nobody has seen. The day may already have begun where the reader is.
+    if (!film.released || film.released > new Date(Date.now() + 14 * HOUR * 1000).toISOString().slice(0, 10)) return refuse(400, 'This film is not out yet.');
     return Response.json(await requestPack({ ...film, link: input?.link, member: input?.member }, env.GITHUB_APP_KEY, get), { headers });
   } catch (error) {
     if (error instanceof BadRequest) return refuse(400, error.message);
