@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - worker/**
-      - src/** # the Worker shares a few of these files
+      - src/*.ts # the Worker shares a few of these, but no screens (.tsx) or styles
       - package-lock.json
       - .github/workflows/worker.yml
   workflow_dispatch:

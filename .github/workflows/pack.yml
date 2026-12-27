@@ -150,7 +150,7 @@ jobs:
           git push origin "$branch"
           printf '\n\nCloses #%s\n\nResearched by Claude in GitHub Actions. The validator, tests and build passed in that run.\n' "$ISSUE" >> out/pr.md
           gh pr create --base main --head "$branch" --title "Film pack: $TITLE ($YEAR)" --body-file out/pr.md
-          # A pull request opened by a workflow does not start these by itself, and it cannot be merged without them.
+          # Nothing else starts these for a pack, and it cannot be merged without them.
           gh workflow run check.yml --ref "$branch"
           gh workflow run security.yml --ref "$branch"
   failed:
