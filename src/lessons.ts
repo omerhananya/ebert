@@ -28,7 +28,9 @@ export interface Chapter {
   words: string[];
 }
 export interface Part { id: string; name: string; idea: string; chapters: string[] }
-export interface Meaning extends Cited { term: string }
+/** What the terms are about, on their page. */
+export const TOPICS = ['Story', 'Light', 'Frame', 'Moving', 'Cutting', 'Sound', 'Making', 'Ideas'] as const;
+export interface Meaning extends Cited { term: string; topic: (typeof TOPICS)[number] }
 export interface Guide { sources: Book[]; parts: Part[]; chapters: Chapter[]; terms: Meaning[] }
 
 export const { sources: BOOKS, parts: PARTS, terms: TERMS } = guide as Guide;
@@ -59,7 +61,7 @@ export const chapterOf = (term: string) => {
 };
 
 /** Terms that mean nothing else in a sentence about a film, so every pack has a line under them. Cut, plot, or long shot can mean something else: a pack has to say so itself. */
-export const PLAIN_TERMS = ['Aspect ratio', 'Backlighting', 'Canted framing', 'Cinematography', 'Close-up', 'Continuity editing', 'Crane shot', 'Crosscutting', 'Deep focus', 'Depth of field', 'Diegetic sound', 'Editing', 'Elliptical editing', 'Establishing shot', 'Extreme close-up', 'Extreme long shot', 'Eyeline match', 'Film noir', 'Focal length', 'Graphic match', 'Handheld camera', 'High-key lighting', 'Jump cut', 'Key light', 'Long take', 'Low-key lighting', 'Match on action', 'Medium close-up', 'Medium shot', 'Mise-en-scène', 'Montage sequence', 'Nondiegetic sound', 'Point-of-view shot', 'Racking focus', 'Shot/reverse shot', 'Sound bridge', 'Three-point lighting', 'Tracking shot', 'Whip pan', 'Zoom lens'];
+export const PLAIN_TERMS = ['Academy ratio', 'Anamorphic lens', 'Aspect ratio', 'Backlighting', 'Canted framing', 'Cinematography', 'Close-up', 'Continuity editing', 'Crane shot', 'Crosscutting', 'Deep focus', 'Depth of field', 'Diegetic sound', 'Editing', 'Elliptical editing', 'Establishing shot', 'Extreme close-up', 'Extreme long shot', 'Eyeline match', 'Film noir', 'Focal length', 'Graphic match', 'Handheld camera', 'High-key lighting', 'Jump cut', 'Key light', 'Long take', 'Low-key lighting', 'Match on action', 'Medium close-up', 'Medium shot', 'Mise-en-scène', 'Montage sequence', 'Nondiegetic sound', 'Point-of-view shot', 'Racking focus', 'Rear projection', 'Shot/reverse shot', 'Sound bridge', 'Storyboard', 'Three-point lighting', 'Tracking shot', 'Whip pan', 'Zoom lens'];
 const MOST_IN_ONE = 2, MOST_ON_PAGE = 4;
 /** A term as a card shows it. */
 export const asTerm = (m: Meaning): Term => ({ term: m.term, definition: m.text, sources: [m.source] });

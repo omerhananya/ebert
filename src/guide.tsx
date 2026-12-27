@@ -1,19 +1,19 @@
 // The Guide: how films work, and what that does to someone watching. It has parts, and each part has chapters. Everything drawn in it explains something, and plays by itself.
 import { partsOf } from './way.ts';
 import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
-import { drawIdea, drawScene, ideaOf } from './drawings.ts';
-import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { contrast, drawKnots, drawStops, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
+import { drawIdea, drawScene, ideaOf, stage } from './drawings.ts';
+import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, TOPICS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
 import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
 import { type Pillar, type Term } from './pack.ts';
 import { Beads } from './pages.tsx';
 import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown } from './parts.tsx';
 import { openNew } from './person.tsx';
-import { Picture, useBeads } from './picture.tsx';
+import { moving, Picture, useBeads } from './picture.tsx';
 import { namedAs, shownAs, wantNamed, wantStrangers } from './details.ts';
-import { COOL, FRAME, PALE, WARM, WAVES } from './scene.ts';
+import { between, COOL, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { useStore } from './store.ts';
 import { Card, From, Lead } from './terms.tsx';
 import { posterUrl } from './tmdb.ts';
@@ -71,7 +71,7 @@ function Head({ name, scene, inside, calms }: { name: string; scene: string; ins
 }
 
 /** Which part of its picture a page shows on the way to it: how much is left out at the top. */
-const FROM: Record<string, number> = { framing: 66, score: 20, 'close-up': 20, cut: 12, movements: 50, joining: 30, telling: 30, looking: 30, meaning: 10 };
+const FROM: Record<string, number> = { framing: 66, score: 20, 'close-up': 20, cut: 12, movements: 50, joining: 30, telling: 30, looking: 30, meaning: 10, making: 24, 'whole-films': 40, showing: 20 };
 
 /** A large name is gone before it would pass under the name at the top. */
 function useClears(box: RefObject<HTMLElement | null>, names: string) {
@@ -117,7 +117,7 @@ function Knots({ to }: { to: { id: string; name: string; says: string }[] }) {
   return (
     <div class="knots" ref={box as Ref<HTMLDivElement>}>
       <Picture class="threads" draw={(g, w, h, t) => drawKnots(g, w, h, t, [WARM, PALE, COOL], beads(g).map((b) => b.y))} />
-      {to.map(({ id, name, says }) => <a key={id} href={`#/guide/${id}`}><span class="word" data-part={id} data-full="1" style={{ fontSize: `min(54px, calc((100vw - 142px) * ${2.15 / longest}))` }}>{onLines(name).map((l, i) => <Fragment key={l}>{i > 0 && ' '}<span>{l}</span></Fragment>)}</span><span class="caption soft">{says}</span></a>)}
+      {to.map(({ id, name, says }) => <a key={id} href={`#/guide/${id}`}><span class="word" data-part={id} data-full="1" style={{ fontSize: `min(54px, calc((100vw - 142px) * ${2.02 / longest}))` }}>{onLines(name).map((l, i) => <Fragment key={l}>{i > 0 && ' '}<span>{l}</span></Fragment>)}</span><span class="caption soft">{says}</span></a>)}
     </div>
   );
 }
@@ -240,25 +240,66 @@ const Shown = ({ film, pack, note }: Passage) => (
   </article>
 );
 
-function Words({ terms, by, onto }: { terms: Meaning[]; by: (term: Meaning) => ComponentChildren; onto: Leads }) {
-  const [open, setOpen] = useState<Meaning | null>(null);
+const LASTS = 4.2; // how long a term stays on the stage, in seconds
+/** The name of the page, over a stage on which the terms are acted out one after another. Further down only those that can be seen in the list. */
+function Stage({ list, now, turnTo }: { list: Meaning[]; now: string; turnTo: (term: string) => void }) {
+  const word = useRef<HTMLSpanElement>(null), own = useRef({ act: stage(), term: '', since: 0, asked: '' });
+  useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
+  const next = () => {
+    const names = list.map((m) => m.term), at = names.indexOf(now);
+    if (scrollY < 60) return names[(at + 1) % names.length];
+    const top = word.current!.getBoundingClientRect().bottom, seen = [...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < innerHeight - 80; }).map((b) => b.dataset.term!);
+    return seen.find((s) => names.indexOf(s) > at) ?? seen[0] ?? now;
+  };
   return (
-    <div class="every-word">
-      {terms.map((m) => <button key={m.term} aria-haspopup="dialog" onClick={() => setOpen(m)}><span>{m.term}</span></button>)}
-      {open && <Card term={asTerm(open)} by={by(open) ?? <From cited={open} />} onto={onto(open.term)} onClose={() => setOpen(null)} />}
-    </div>
+    <header class="pinned stage">
+      <Picture draw={(g, w, _h, t) => {
+        const o = own.current;
+        if (o.term !== now) { o.term = now; o.since = t; o.asked = ''; }
+        // Asked for only once, because the page answers a moment later.
+        if (t - o.since > LASTS && o.asked !== now) { const to = next(); if (to === now) o.since = t; else { o.asked = now; turnTo(to); } }
+        // The further the list has been moved, the smaller it is, so that all of it stays in what is left above the name.
+        const up = -g.canvas.getBoundingClientRect().top, top = word.current!.offsetTop + word.current!.parentElement!.offsetTop, k = Math.min(1, Math.max(0, up / 200)), full = w / FRAME.width, size = between(full, Math.min(full * 0.55, (top - up) / 235), k), y = between(150 * full, (up + top) / 2 + 6, k);
+        g.translate(w * (0.5 + 0.06 * k), y); g.scale(size, size); g.translate(-195, -150);
+        o.act?.(g, now, t, !moving());
+        if (k > 0) softSides(g, k);
+      }} />
+      <h1><span ref={word} data-here="">Terms</span></h1>
+    </header>
   );
 }
+/** Takes away the ends of the lines on both sides of a small stage. */
+function softSides(g: CanvasRenderingContext2D, much: number) {
+  g.globalCompositeOperation = 'destination-out';
+  for (const [edge, inside] of [[-12, 62], [402, 328]]) { const fade = g.createLinearGradient(edge, 0, inside, 0); fade.addColorStop(0, `rgba(0,0,0,${much})`); fade.addColorStop(1, 'transparent'); g.fillStyle = fade; g.fillRect(Math.min(edge, inside) - (edge < 0 ? 30 : 0), -200, Math.abs(edge - inside) + 30, 800); }
+  g.globalCompositeOperation = 'source-over';
+}
 
-/** Every term the Guide knows, and those that only a pack explains. */
+/** Every term the Guide knows, and those that only a pack explains, with a ribbon to choose what they are about. */
 function Terms() {
-  const { packs } = useStore(), known = new Set(TERMS.map((m) => m.term.toLowerCase()));
-  const others = [...packs.values()].flatMap((pack) => pack.terms.map((term) => ({ term, pack }))).filter(({ term }) => !known.has(term.term.toLowerCase()) && known.add(term.term.toLowerCase()));
-  const all = [...TERMS, ...others.map(({ term }) => ({ term: term.term, text: term.definition, source: '', at: '' }))].sort((a, b) => a.term.localeCompare(b.term, 'en'));
+  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(''), full = useRef<number[]>([]);
+  const all = useMemo(() => {
+    const known = new Set(TERMS.map((m) => m.term.toLowerCase()));
+    const others = [...packs.values()].flatMap((pack) => pack.terms.map((term) => ({ term, pack }))).filter(({ term }) => !known.has(term.term.toLowerCase()) && known.add(term.term.toLowerCase()));
+    return [...TERMS.map((m) => ({ ...m, other: undefined })), ...others.map((other) => ({ term: other.term.term, text: other.term.definition, source: '', at: '', topic: 'Ideas' as const, other }))].sort((a, b) => a.term.localeCompare(b.term, 'en'));
+  }, [packs]);
+  const list = topic ? all.filter((m) => m.topic === topic) : all, on = list.some((m) => m.term === now) ? now : list[0].term;
+  const chosen = all.find((m) => m === open), chapter = open && chapterOf(open.term);
   return (
     <>
-      <Head name="All terms" scene="guide" inside />
-      <Words terms={all} onto={(term) => { const to = chapterOf(term); return to && `#/guide/${to.id}`; }} by={(m) => { const other = others.find(({ term }) => term.term === m.term); return other && <By pack={other.pack} item={other.term} />; }} />
+      <Stage list={list} now={on} turnTo={setNow} />
+      <p class="acted" aria-hidden="true">{on}</p>
+      <div class="stops topics" role="group" aria-label="Show only">
+        <Picture draw={(g, w, h, t) => {
+          full.current = TOPICS.map((name, i) => { const goal = name === topic ? 1 : 0, was = full.current[i] ?? goal; return moving() ? was + (goal - was) * 0.2 : goal; });
+          drawStops(g, w, h, t, WARM, full.current);
+        }} />
+        {TOPICS.map((name) => <button key={name} aria-pressed={name === topic} onClick={() => { setTopic(name === topic ? null : name); setNow(''); }}>{name}</button>)}
+      </div>
+      <div class="every-word">
+        {list.map((m) => <button key={m.term} data-term={m.term} class={m.term === on ? 'on' : undefined} aria-haspopup="dialog" onClick={() => { setNow(m.term); setOpen(m); }}><span>{m.term}</span></button>)}
+      </div>
+      {open && <Card term={asTerm(open)} by={chosen?.other ? <By pack={chosen.other.pack} item={chosen.other.term} /> : <From cited={open} />} onto={chapter ? `#/guide/${chapter.id}` : undefined} onClose={() => setOpen(null)} />}
     </>
   );
 }
