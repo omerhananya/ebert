@@ -19,7 +19,7 @@ When the format changes in a way older versions of the app cannot read, raise th
 
 ## Requests
 
-"Request a pack" on a film's page asks the Worker, which opens an issue as a GitHub App that can only touch this repository's issues. The issue form on GitHub works too. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`, and a pull request opens if the pack passes every check. If there are too few sources, it says so on the issue instead. It never merges.
+"Request a pack" on a film's page asks the Worker, which opens an issue as a GitHub App that can only touch this repository's issues. The issue form on GitHub works too. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`. Then a second Claude, which has not seen the author's reasons, reads every line beside its sources by following `docs/PACK_REVIEWER.md`. It can correct and cut, and `scripts/check-review.ts` refuses anything it adds. A pull request opens if the pack passes every check, and lists what the review changed. If the review fails, the pack goes on as its author left it, and the pull request says that nobody reviewed it. If there are too few sources, it says so on the issue instead. It never merges.
 
 Who can do what:
 
@@ -36,4 +36,4 @@ No API key is stored. The run signs in to Claude with [workload identity federat
 - Audience: `https://api.anthropic.com`
 - Claim `workflow_ref`: `omerhananya/ebert/.github/workflows/pack.yml@refs/heads/main`
 
-It needs the repository variables `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_WORKSPACE_ID`, and the repository setting that lets Actions open pull requests. Each run may spend up to 10 US dollars. Set the variable `PACK_BUDGET_USD` to change that.
+It needs the repository variables `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_WORKSPACE_ID`, and the repository setting that lets Actions open pull requests. Each run may spend up to 10 US dollars on the research and 4 on the review. Set the variables `PACK_BUDGET_USD` and `PACK_REVIEW_USD` to change that. The pull request says what both cost.
