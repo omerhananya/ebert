@@ -1,0 +1,693 @@
+{
+  "film": {
+    "title": "Fantastic Mr. Fox",
+    "year": 2009,
+    "director": "Wes Anderson",
+    "runtime": 87,
+    "letterboxd": "https://letterboxd.com/film/fantastic-mr-fox/",
+    "tmdbId": 10315
+  },
+  "sources": [
+    {
+      "id": "anderson-npr",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "NPR, Fresh Air",
+      "year": 2009,
+      "url": "https://www.npr.org/transcripts/120682083",
+      "access": "first-hand"
+    },
+    {
+      "id": "rt",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Rotten Tomatoes",
+      "year": 2009,
+      "url": "https://editorial.rottentomatoes.com/article/wes-anderson-talks-fantastic-mr-fox-rt-interview/",
+      "access": "first-hand"
+    },
+    {
+      "id": "bfi",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Sight and Sound, reprinted in BFI Southbank programme notes",
+      "year": 2009,
+      "url": "https://bfidatadigipres.github.io/stop%20motion%3Cbr%3Ecelebrating%20handmade%20animation%3Cbr%3E%20on%20the%20big%20screen/2024/08/01/fantastic-mr-fox/",
+      "access": "first-hand"
+    },
+    {
+      "id": "collider",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Group interview, published by Collider",
+      "year": 2009,
+      "url": "https://collider.com/wes-anderson-interview-fantastic-mr-fox/",
+      "access": "first-hand"
+    },
+    {
+      "id": "nzherald",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "New Zealand Herald",
+      "year": 2010,
+      "url": "https://nzherald.co.nz/entertainment/fun-with-the-fox/A2DXETZJ3EMFVB5ILGHDSNYJUA",
+      "access": "first-hand"
+    },
+    {
+      "id": "murray",
+      "person": "Bill Murray",
+      "role": "filmmaker",
+      "job": "Actor, voice of Badger",
+      "outlet": "Who, on Yahoo",
+      "year": 2010,
+      "url": "https://au.lifestyle.yahoo.com/who/a/7399948/bill-murray-on-fantastic-mr-fox/",
+      "access": "first-hand"
+    },
+    {
+      "id": "puppets",
+      "person": "Ian Mackinnon, Andy Biddle, and Andy Gent",
+      "role": "filmmaker",
+      "job": "Puppet makers and animator",
+      "outlet": "Den of Geek",
+      "year": 2010,
+      "url": "https://www.denofgeek.com/movies/fantastic-mr-fox-animators-interview-ian-mckinnon-andy-biddle-and-andy-ghent/",
+      "access": "first-hand"
+    },
+    {
+      "id": "oliver-empire",
+      "person": "Tristan Oliver",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Empire",
+      "year": 2009,
+      "url": "https://drnorth.wordpress.com/2009/08/16/fantastic/",
+      "access": "second-hand",
+      "quotedBy": "Dan North, Spectacular Attractions"
+    },
+    {
+      "id": "odt",
+      "person": "Mark Gustafson and Tristan Oliver",
+      "role": "filmmaker",
+      "job": "Animation director and cinematographer",
+      "outlet": "Los Angeles Times-Washington Post, printed in the Otago Daily Times",
+      "year": 2009,
+      "url": "https://www.odt.co.nz/entertainment/film/stop-start-affair",
+      "access": "second-hand",
+      "quotedBy": "Chris Lee"
+    },
+    {
+      "id": "bbc-sets",
+      "person": "Nelson Lowry",
+      "role": "filmmaker",
+      "job": "Production designer",
+      "outlet": "BBC News",
+      "year": 2009,
+      "url": "https://rushmoreacademy.com/2009/10/bbc-a-look-at-the-fantastic-sets-of-mr-fox",
+      "access": "second-hand",
+      "quotedBy": "Tim Masters, in a reprint by The Rushmore Academy"
+    },
+    {
+      "id": "desplat",
+      "person": "Alexandre Desplat",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Entertainment Weekly, on Yahoo",
+      "year": 2021,
+      "url": "https://www.yahoo.com/entertainment/fantastic-mr-fox-composer-alexandre-130000056.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "edelstein",
+      "person": "David Edelstein",
+      "role": "critic",
+      "outlet": "NPR, Fresh Air",
+      "year": 2009,
+      "url": "https://www.npr.org/transcripts/120348665",
+      "access": "first-hand"
+    },
+    {
+      "id": "bitel-film",
+      "person": "Anton Bitel",
+      "role": "critic",
+      "outlet": "Eye For Film",
+      "year": 2009,
+      "url": "https://www.eyeforfilm.co.uk/review/fantastic-mr-fox-film-review-by-anton-bitel",
+      "access": "first-hand"
+    },
+    {
+      "id": "flavorwire",
+      "person": "Jason Bailey",
+      "role": "critic",
+      "outlet": "Flavorwire",
+      "year": 2014,
+      "url": "https://www.flavorwire.com/439302/is-fantastic-mr-fox-the-quintessential-wes-anderson-movie",
+      "access": "first-hand"
+    },
+    {
+      "id": "mubi",
+      "person": "Jonah Jeng",
+      "role": "critic",
+      "outlet": "MUBI Notebook",
+      "year": 2020,
+      "url": "https://mubi.com/notebook/posts/the-action-scene-fantastic-mr-fox-and-the-dynamics-of-stop-motion",
+      "access": "first-hand"
+    },
+    {
+      "id": "sorrento",
+      "person": "Matthew Sorrento",
+      "role": "critic",
+      "outlet": "Film Threat",
+      "year": 2009,
+      "url": "https://filmthreat.com/uncategorized/fantastic-mr-fox/",
+      "access": "first-hand"
+    },
+    {
+      "id": "filmtracks",
+      "person": "Christian Clemmensen",
+      "role": "critic",
+      "job": "Film music critic",
+      "outlet": "Filmtracks",
+      "year": 2010,
+      "url": "https://www.filmtracks.com/titles/fantastic_fox.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "bordwell",
+      "person": "David Bordwell",
+      "role": "scholar",
+      "job": "Film historian",
+      "outlet": "Observations on Film Art",
+      "year": 2014,
+      "url": "https://www.davidbordwell.net/blog/2014/03/26/the-grand-budapest-hotel-wes-anderson-takes-the-43-challenge/",
+      "access": "first-hand"
+    },
+    {
+      "id": "north",
+      "person": "Dan North",
+      "role": "scholar",
+      "job": "Film lecturer",
+      "outlet": "Spectacular Attractions",
+      "year": 2009,
+      "url": "https://drnorth.wordpress.com/2009/10/28/fantastic/",
+      "access": "first-hand"
+    },
+    {
+      "id": "yaz-thesis",
+      "person": "Farzaneh Yazdandoost",
+      "role": "scholar",
+      "job": "Animation scholar",
+      "outlet": "Doctoral thesis, Anglia Ruskin University (abstract)",
+      "year": 2023,
+      "url": "https://aru.figshare.com/articles/thesis/Realism_and_the_specificity_of_stop-motion_puppet_animation_aesthetics_in_Wes_Anderson_s_Fantastic_Mr_Fox/30136105",
+      "access": "first-hand"
+    },
+    {
+      "id": "other-journal",
+      "person": "Paul Jaussen",
+      "role": "scholar",
+      "job": "Literature scholar",
+      "outlet": "The Other Journal",
+      "year": 2010,
+      "url": "https://theotherjournal.com/2010/09/at-least-theyve-got-stars-on-them-fantasy-cinema-and-wes-anderson/",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "line": {
+    "text": "The movie should be allowed to be a bit of a wild animal",
+    "person": "Wes Anderson",
+    "source": "bfi"
+  },
+  "pillars": {
+    "story": {
+      "title": "A wild animal with a family.",
+      "notes": [
+        {
+          "text": "Mr. Fox gave up stealing birds when his wife fell pregnant, and became a newspaper columnist. Now he wants one last big job. He is a wild animal burdened by instincts and desires, says one critic, but also a husband and father.",
+          "spoiler": "light",
+          "sources": ["bitel-film", "flavorwire"]
+        },
+        {
+          "text": "It was the first Roald Dahl book Anderson ever owned. He and Noah Baumbach stayed in Dahl’s house while they worked on the screenplay, and thought of Mr. Fox as Dahl himself, as a fox. Dahl’s spirit haunts the film, says one critic.",
+          "spoiler": "none",
+          "sources": ["rt", "bfi", "bitel-film"]
+        },
+        {
+          "text": "The book has four little foxes. Here there is one son, Ash, and a visiting cousin who overshadows him. A son trying to forge a bond with his unappreciative father is a motif in all of Anderson’s work, says one critic.",
+          "spoiler": "light",
+          "sources": ["anderson-npr", "edelstein"]
+        }
+      ],
+      "after": {
+        "text": "The meeting with the wolf was not planned as the theme of the film, says Anderson, but became it. For one critic it shows the limits of Mr. Fox’s wildness. A scholar writes that the wilderness is no longer his natural habitat.",
+        "spoiler": "full",
+        "sources": ["bfi", "bitel-film", "other-journal"]
+      }
+    },
+    "acting": {
+      "title": "Voices recorded on a farm.",
+      "notes": [
+        {
+          "text": "Anderson took his cast to a farm in Connecticut, where they could talk at the same time as each other. Bill Murray remembers barns, belfries, basements and the inside of a pipe. It was, he says, “kind of like a radio play”.",
+          "quote": {
+            "text": "kind of like a radio play",
+            "source": "murray"
+          },
+          "spoiler": "none",
+          "sources": ["nzherald", "murray"]
+        },
+        {
+          "text": "How much of George Clooney’s performance comes through in just his voice surprised Anderson. One critic could not stop picturing Clooney’s face at first, but says he is doing his best work in years.",
+          "spoiler": "none",
+          "sources": ["nzherald", "edelstein"]
+        },
+        {
+          "text": "“An animator is an actor”, says Tristan Oliver, the cinematographer: you direct the animator, not the puppet. Andy Biddle, one of the animators, says you would try to get away with putting in a blink, and Anderson would cut it out.",
+          "quote": {
+            "text": "An animator is an actor",
+            "source": "oliver-empire"
+          },
+          "spoiler": "none",
+          "sources": ["oliver-empire", "puppets"]
+        }
+      ],
+      "after": {
+        "text": "Mrs. Fox strikes her husband’s face, and one critic says you don’t see stuff that serious in many animated family films. A scholar hears in Meryl Streep’s voice a yearning for a quiet life, slowly extinguished by Mr. Fox’s self-absorbed behaviour.",
+        "spoiler": "full",
+        "sources": ["edelstein", "north"]
+      }
+    },
+    "staging": {
+      "title": "A world with no green.",
+      "notes": [
+        {
+          "text": "Anderson visited Dahl’s house when it was autumn, and muddy, and left feeling that this was the setting of the film. There is almost nothing blue or green in it, and the skies are pink. The browns, oranges, reds and yellows look stunning to one critic.",
+          "spoiler": "none",
+          "sources": ["anderson-npr", "rt", "bitel-film"]
+        },
+        {
+          "text": "The grass is towelling, and the smoke is cotton wool. In a single frame, says Anderson, you can see exactly what it is, but moving, it represents something else. A scholar argues that such materials constantly refer viewers to their daily life.",
+          "spoiler": "none",
+          "sources": ["rt", "anderson-npr", "yaz-thesis"]
+        },
+        {
+          "text": "Mr. Fox’s study recreates the garden hut where Dahl did most of his writing. They rebuilt his chair, says Nelson Lowry, the production designer, small enough for a kitten. Lowry doesn’t think it is important whether you see such details.",
+          "spoiler": "none",
+          "sources": ["bitel-film", "bbc-sets"]
+        }
+      ],
+      "after": {
+        "text": "The film ends with juice boxes and dancing under the fluorescent light of a supermarket. A scholar finds that a surprising place for Anderson, with his love of ships and Victorian architecture, and says that animals, like human beings, adapt.",
+        "spoiler": "full",
+        "sources": ["other-journal"]
+      }
+    },
+    "camera": {
+      "title": "Twelve poses for each second.",
+      "notes": [
+        {
+          "text": "In stop-motion, an animator moves a puppet a little, takes a picture, and does it again. Here that meant 12 poses for every second of film. One critic says the slight jerkiness brings out the characters’ weight. Another says we never forget how the film was constructed.",
+          "spoiler": "none",
+          "sources": ["anderson-npr", "bbc-sets", "edelstein", "mubi"]
+        },
+        {
+          "text": "Anderson likes to crowd people together in layers, says a scholar, so that some images look like group portraits or over-posed yearbook shots. Another scholar points to his love of tracking shots that move sideways, and of places seen in cross-section.",
+          "spoiler": "none",
+          "sources": ["bordwell", "north"]
+        },
+        {
+          "text": "A puppet can enter a shot sideways or upside down, or leave close to us and come back far away. That appeals to Anderson. Biddle, the animator, recalls spending a long time on perfecting the looks straight into the camera.",
+          "spoiler": "none",
+          "sources": ["bfi", "puppets"]
+        }
+      ],
+      "after": {
+        "text": "In the shoot-out the crates burst into splinters that spray in all directions. That is astonishing, says one critic, because camera and sets otherwise keep more or less to straight lines: vertical, horizontal, and straight ahead.",
+        "spoiler": "full",
+        "sources": ["mubi"]
+      }
+    },
+    "sound": {
+      "title": "A very small orchestra.",
+      "notes": [
+        {
+          "text": "Alexandre Desplat worried that a large orchestra would overpower such little puppets, so he suggested a miniature one, with glockenspiels, triangles, and only one brass instrument per section. It created a very intimate sound, he says. One critic hears an almost manic momentum.",
+          "spoiler": "none",
+          "sources": ["desplat", "filmtracks"]
+        },
+        {
+          "text": "As in Peter and the Wolf, Anderson wanted certain instruments to go with certain characters. Mr. Fox has a banjo, the farmers have horns, and a rat has a kind of flamenco guitar and a whistle. The whistling is by Desplat himself.",
+          "spoiler": "none",
+          "sources": ["anderson-npr", "desplat"]
+        },
+        {
+          "text": "Anderson wanted music from children’s films and entertainment, such as The Ballad of Davy Crockett and songs by Burl Ives. The Beach Boys and the Rolling Stones are there too. The mix is disjunctive, says one critic, but then so is the whole film.",
+          "spoiler": "none",
+          "sources": ["anderson-npr", "edelstein"]
+        }
+      ],
+      "after": {
+        "text": "The song at the end is Let Her Dance, by the Bobby Fuller Four. Anderson says he and Randall Poster, the music supervisor, had set it aside for many years, with the idea of finding a place for it.",
+        "spoiler": "full",
+        "sources": ["collider"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Wildness",
+      "words": ["wild animal", "wildness", "growly", "animalistic", "untamed"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "To Anderson, the encounter with the wolf is what the film is about. A scholar finds Mr. Fox’s own wildness present, but never complete.",
+          "spoiler": "full",
+          "sources": ["bfi", "other-journal"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Anderson could ask Clooney and Streep to eat in a more growly way. A petty argument descends into snarls and bared claws, notes one critic.",
+          "spoiler": "light",
+          "sources": ["collider", "bitel-film"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Mr. Fox has a new house and a tailor. The truly untamed beast he meets, a scholar notes, has no clothing.",
+          "spoiler": "full",
+          "sources": ["other-journal"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Dinner is scarfed down with maximum noise. It is a quick reminder, says a scholar, that beasts are beastly.",
+          "spoiler": "light",
+          "sources": ["north"]
+        }
+      ]
+    },
+    {
+      "name": "Family",
+      "words": ["family", "father", "dad"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "The family is fleshed out from his own experience and Baumbach’s, says Anderson. One critic sees a patriarch who both bonds and divides everyone.",
+          "spoiler": "light",
+          "sources": ["nzherald", "bitel-film"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Ash, desperate to please his father, acts out furious looks, says a scholar. To one critic he is a bit of a drag.",
+          "spoiler": "light",
+          "sources": ["north", "edelstein"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Tired of his modest hole, Mr. Fox moves his wife and son to a classier tree. A scholar sees a larger identity crisis.",
+          "spoiler": "light",
+          "sources": ["other-journal"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Ash has tried to win his father’s approval. As he bounds through gunfire, the animation’s stutter lends a sense of exertion, says one critic.",
+          "spoiler": "full",
+          "sources": ["mubi"]
+        }
+      ]
+    },
+    {
+      "name": "Craft",
+      "words": ["handmade", "hand-made", "crafted", "by hand"],
+      "links": [
+        {
+          "pillar": "acting",
+          "text": "In a very still shot, Biddle would blow on the fur to give it life. To one critic, the puppets seem to enjoy moving.",
+          "spoiler": "none",
+          "sources": ["puppets", "edelstein"]
+        },
+        {
+          "pillar": "staging",
+          "text": "The rat’s striped sweater was knitted by hand, says Anderson, and took six weeks.",
+          "spoiler": "none",
+          "sources": ["anderson-npr"]
+        },
+        {
+          "pillar": "camera",
+          "text": "The film keeps the trace of the artist’s hand, says one critic. A scholar sets it against films that conceal how they were made.",
+          "spoiler": "none",
+          "sources": ["mubi", "yaz-thesis"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Smoke, fire or running water",
+      "notice": "What it is made of. Anderson’s crew used cotton balls, carved soap and Saran Wrap.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["anderson-npr"]
+    },
+    {
+      "trigger": "Animals sitting down to eat",
+      "notice": "How genteel the table looks, and how fast the food goes.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["bitel-film"]
+    },
+    {
+      "trigger": "Fur that will not keep still",
+      "notice": "The touch of the animators’ fingers. They always think it is bad form, says Anderson, but you are very aware it’s handmade.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["rt"]
+    },
+    {
+      "trigger": "A toy train in a bedroom",
+      "notice": "The cut that follows, from the train set to the wider world outside.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["other-journal"]
+    },
+    {
+      "trigger": "A rat in a striped sweater",
+      "notice": "The whistling and the flamenco guitar, and movements that are sort of West Side Story.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["anderson-npr"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is there more than style?",
+      "views": [
+        {
+          "text": "Anderson has a great eye, but cannot tell a story. The animals are diverting at first, and at feature length they fall short of any purpose.",
+          "quote": {
+            "text": "filling elegant, multicolored balloons with stale air",
+            "source": "sorrento"
+          },
+          "spoiler": "light",
+          "sources": ["sorrento"]
+        },
+        {
+          "text": "Anderson’s films are often a little precious and mannered. This one gels, because its hero is a dandy too, and because the animation fits the story.",
+          "quote": {
+            "text": "the puppets are so vivid they seem like people",
+            "source": "edelstein"
+          },
+          "spoiler": "light",
+          "sources": ["edelstein"]
+        },
+        {
+          "text": "This may be the purest distillation of Anderson’s style. That such design keeps his characters at a distance is a silly argument: he likes to invent an entire world for his stories.",
+          "spoiler": "light",
+          "sources": ["flavorwire"]
+        }
+      ]
+    },
+    {
+      "question": "Is it true to Roald Dahl?",
+      "views": [
+        {
+          "text": "It is one of the finest adaptations, and brings out the best from both Dahl and Anderson.",
+          "quote": {
+            "text": "surpass its source material while staying entirely true to its spirit",
+            "source": "bitel-film"
+          },
+          "spoiler": "none",
+          "sources": ["bitel-film"]
+        },
+        {
+          "text": "The aim was to make it seem like Dahl, but in the end it is American, written by two Americans. No one can really guess what Dahl would have thought.",
+          "spoiler": "none",
+          "sources": ["collider"]
+        },
+        {
+          "text": "Dahl would have found the design of the animals rewarding, right before he hung Anderson from the floodlights.",
+          "spoiler": "none",
+          "sources": ["sorrento"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "“He has made our lives miserable”, Mark Gustafson, the animation director, said of Anderson on set. Anderson directed most of the film by email from Paris. Oliver called the feedback blind, essentially. The two later smoothed over their differences.",
+      "quote": {
+        "text": "He has made our lives miserable",
+        "source": "odt"
+      },
+      "spoiler": "none",
+      "sources": ["odt"]
+    },
+    {
+      "text": "Just before the recording, Meryl Streep told Anderson, she saw a fox on her doorstep in England. They stared at each other for five minutes. She says she just sort of thought about that.",
+      "spoiler": "none",
+      "sources": ["anderson-npr"]
+    },
+    {
+      "text": "Mr. Fox’s suit is made from the material of Anderson’s own. It was not that he identified with the character, he says. He really liked the corduroy, and thought Mr. Fox would probably like it too.",
+      "spoiler": "none",
+      "sources": ["rt"]
+    },
+    {
+      "text": "A choir of boys sings about the three farmers. Desplat says Anderson brought all the puppets to the recording studio to show them, so that they would not be nervous.",
+      "spoiler": "none",
+      "sources": ["desplat"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://www.grouchoreviews.com/reviews/6334f9185fe75d1811c6309e"
+    }
+  },
+  "reading": [
+    {
+      "title": "Wes Anderson Covers New Ground With ‘Mr. Fox’",
+      "author": "Terry Gross",
+      "outlet": "NPR, Fresh Air",
+      "year": 2009,
+      "kind": "interview",
+      "minutes": 28,
+      "spoiler": "full",
+      "url": "https://www.npr.org/transcripts/120682083",
+      "covers": "Anderson on Dahl, puppets, colours and music.",
+      "sources": ["anderson-npr"]
+    },
+    {
+      "title": "Fantastic Mr Fox animators interview",
+      "author": "Lesa Keddie",
+      "outlet": "Den of Geek",
+      "year": 2010,
+      "kind": "interview",
+      "minutes": 20,
+      "spoiler": "light",
+      "url": "https://www.denofgeek.com/movies/fantastic-mr-fox-animators-interview-ian-mckinnon-andy-biddle-and-andy-ghent/",
+      "covers": "Two puppet makers and an animator on fur, scale and repairs.",
+      "sources": ["puppets"]
+    },
+    {
+      "title": "The Action Scene: “Fantastic Mr. Fox” and the Dynamics of Stop-Motion",
+      "author": "Jonah Jeng",
+      "outlet": "MUBI Notebook",
+      "year": 2020,
+      "kind": "essay",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://mubi.com/notebook/posts/the-action-scene-fantastic-mr-fox-and-the-dynamics-of-stop-motion",
+      "covers": "A close look at the shoot-out.",
+      "sources": ["mubi"]
+    },
+    {
+      "title": "“At Least They’ve Got Stars on Them”: Fantasy, Cinema, and Wes Anderson",
+      "author": "Paul Jaussen",
+      "outlet": "The Other Journal",
+      "year": 2010,
+      "kind": "essay",
+      "minutes": 11,
+      "spoiler": "full",
+      "url": "https://theotherjournal.com/2010/09/at-least-theyve-got-stars-on-them-fantasy-cinema-and-wes-anderson/",
+      "covers": "The film beside Dahl’s book, and its ending.",
+      "sources": ["other-journal"]
+    },
+    {
+      "title": "Fantastic Mr. Fox",
+      "author": "Matthew Sorrento",
+      "outlet": "Film Threat",
+      "year": 2009,
+      "kind": "review",
+      "minutes": 2,
+      "spoiler": "light",
+      "url": "https://filmthreat.com/uncategorized/fantastic-mr-fox/",
+      "covers": "A review by a critic the film did not work for.",
+      "sources": ["sorrento"]
+    }
+  ],
+  "drewOn": [
+    {
+      "title": "The Apartment",
+      "year": 1960,
+      "sources": ["murray"]
+    },
+    {
+      "title": "Creature Comforts",
+      "year": 1989,
+      "sources": ["collider"]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Tracking shot",
+      "definition": "The frame travels through space: forward, backward, or to the side.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "RogerEbert.com, The Guardian, Slant, Criterion, ComingSoon (Nelson Lowry), Animation World Network (Mark Gustafson) and HuffPost (Jason Schwartzman)",
+      "why": "Their sites refused automated requests, so they could not be read. Worth reading by hand, above all the two interviews with Lowry and Gustafson."
+    },
+    {
+      "what": "Ángeles Jordán Soriano’s article on the film in Gaudeamus, and TIME’s Techland interview with Anderson",
+      "why": "The pages would not open, so nothing in them could be checked."
+    },
+    {
+      "what": "A Guardian essay on Dahl and the film, and a Seattle Weekly review",
+      "why": "The copies that could be read do not name their authors."
+    },
+    {
+      "what": "Randall Poster’s remarks to Spinner on the soundtrack",
+      "why": "Found only as a fan-site reprint. Anderson tells the story of the last song first-hand."
+    },
+    {
+      "what": "King Kong, the films of Ray Harryhausen, the Rankin/Bass specials, Watership Down, The Plague Dogs and West Side Story as influences",
+      "why": "Anderson says he loves them, or that something is sort of like them, but not plainly that he worked from them."
+    },
+    {
+      "what": "Average shot length and minutes of music",
+      "why": "No source that could be read states either for the film."
+    },
+    {
+      "what": "Reviews by Kenneth Turan, Peter Travers, Peter Rainer, Ian Nathan and Brian Eggert, and Anderson’s talk in Annecy reported by Variety, read in full",
+      "why": "What they say is already covered, or is praise."
+    },
+    {
+      "what": "Karsten Runquist’s video essay on the wolf scene",
+      "why": "Known only through a summary by The A.V. Club, with no transcript to check it against."
+    }
+  ]
+}
