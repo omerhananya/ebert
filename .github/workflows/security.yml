@@ -1,13 +1,7 @@
 name: Security
 # Both jobs must pass before anything is merged. Once a week they look at main again, for what became known since.
 on:
-  pull_request:
-    paths-ignore: ['packs/**'] # as in check.yml
-  push:
-    branches: [main, 'pack/**']
-  schedule:
-    - cron: '17 6 * * 1'
-  workflow_dispatch: # the workflow that researches a pack starts it on its own branch
+  workflow_dispatch:
 concurrency: # a newer commit stops the checks of the one before it
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}

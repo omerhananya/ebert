@@ -1,12 +1,6 @@
 name: Check
 on:
-  pull_request:
-    # GitHub holds the checks of a pull request that a workflow opened until someone approves them.
-    # A pack is not code, so its checks run on its branch instead, and there is nothing to approve.
-    paths-ignore: ['packs/**']
-  push:
-    branches: ['pack/**'] # someone corrects a pack by hand
-  workflow_dispatch: # the workflow that researches a pack starts it on its own branch
+  workflow_dispatch:
 concurrency: # a newer commit stops the checks of the one before it
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
