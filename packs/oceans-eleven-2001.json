@@ -93,7 +93,7 @@
       "title": "A real casino, and sets.",
       "notes": [
         {
-          "text": "The company spent nearly five weeks filming at the Bellagio in Las Vegas. Messina, the production designer, also had twenty sets built. To one critic, the sets and the real casinos bind seamlessly together.",
+          "text": "The company filmed at the Bellagio in Las Vegas. Messina, the production designer, also had twenty sets built. To one critic, the sets and the real casinos bind seamlessly together.",
           "spoiler": "none",
           "sources": ["messina", "honeycutt"]
         },
@@ -103,7 +103,7 @@
           "sources": ["soderbergh-notes", "messina"]
         },
         {
-          "text": "The wardrobe was meant to seem theatrical without being unreal, Soderbergh says. Kurland, the costume designer, saw Danny as the Cary Grant of the movie. He and Brad Pitt came up with a sleek, streamlined look for Rusty. One critic tells us to watch out for Pitt’s clothes.",
+          "text": "The wardrobe was meant to seem theatrical without being unreal, Soderbergh says. Kurland, the costume designer, saw Danny as the Cary Grant of the movie. Kurland and Brad Pitt came up with a sleek, streamlined look for Rusty. One critic tells us to watch out for Pitt’s clothes.",
           "spoiler": "none",
           "sources": ["soderbergh-notes", "kurland", "dewaal"]
         }
@@ -226,7 +226,7 @@
         },
         {
           "pillar": "sound",
-          "text": "Holmes speaks of a retro feel that should also sound modern. The soundtrack has much in common with the genre’s golden age, says one critic.",
+          "text": "Holmes speaks of a retro feel that should also sound modern. One critic hears much in common with the golden age of soundtracks.",
           "spoiler": "none",
           "sources": ["holmes-hotpress", "udell"]
         }
@@ -273,7 +273,7 @@
     },
     {
       "trigger": "The first scenes in Las Vegas",
-      "notice": "The colours. Soderbergh did not want them too intense in the early part of the movie.",
+      "notice": "The colours. Soderbergh did not want them too intense earlier in the movie.",
       "pillar": "staging",
       "spoiler": "none",
       "sources": ["soderbergh-notes"]
@@ -311,7 +311,7 @@
           "sources": ["savlov"]
         },
         {
-          "text": "What seemed minor on release looks better with age.",
+          "text": "What might have seemed minor on release looks better with age.",
           "quote": { "text": "strangely truthful", "source": "hassenger" },
           "spoiler": "full",
           "sources": ["hassenger"]

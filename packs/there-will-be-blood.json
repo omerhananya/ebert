@@ -209,7 +209,7 @@
         }
       ],
       "after": {
-        "text": "The ending divides people. One critic says the film runs aground in its final act, and another calls the ending overplayed. Day-Lewis believes you see the seeds of the man at the end in the man at the beginning.",
+        "text": "The film runs aground in its final act, says one critic, and another calls the ending overplayed. Day-Lewis believes you see the seeds of the man at the end in the man at the beginning.",
         "spoiler": "full",
         "sources": [
           "orr",
@@ -247,7 +247,7 @@
           ]
         },
         {
-          "text": "His body language may say more than his lines do: elbows locked at an awkward angle and a stiff walk, left by old mining injuries.",
+          "text": "Day-Lewis’s body language may say more about Plainview than his line readings do: elbows locked at an awkward angle and a stiff walk, left by old mining injuries.",
           "spoiler": "light",
           "sources": [
             "zacharek"
@@ -302,7 +302,7 @@
       }
     },
     "camera": {
-      "title": "Long scenes with few cuts.",
+      "title": "Long takes and few cuts.",
       "notes": [
         {
           "text": "Tichenor, the editor, says he and Anderson approached it like a horror film, trying to build tension “without a lot of cuts”. One count finds 678 shots, which makes the average about 13 seconds long.",
@@ -353,7 +353,7 @@
           ]
         },
         {
-          "text": "Anderson says Greenwood’s pieces puzzled him when they first came in, and that it takes a day or two to see what another person was thinking. One critic thinks he uses the score intelligently in some places and rashly in others.",
+          "text": "Anderson says Greenwood’s pieces puzzled him when they first came in, and that it takes a day or two to see what another person was thinking. One critic thinks Anderson uses the score intelligently in some places and rashly in others.",
           "spoiler": "none",
           "sources": [
             "anderson-avclub",
@@ -390,7 +390,7 @@
         },
         {
           "pillar": "acting",
-          "text": "He sells himself to each town as a family man.",
+          "text": "Plainview sells himself to each town as a family man.",
           "spoiler": "light",
           "sources": [
             "orr",

@@ -230,7 +230,7 @@
         }
       ],
       "after": {
-        "text": "Once Holmes is in prison, the film picks up two years later. Fielder says the first half felt complete but the picture did not. One critic says the directors keep going without a good story in their footage. Another treats it as two movies stitched together.",
+        "text": "Once Holmes is in prison, the film picks up two years later. Fielder says something felt complete with her going to prison, but the picture did not. One critic says the directors keep going without a good story in their footage. Another treats it as two movies stitched together.",
         "spoiler": "full",
         "sources": ["directors-thr", "harris", "linda-holmes"]
       }
@@ -239,7 +239,7 @@
       "title": "An unblinking gaze",
       "notes": [
         {
-          "text": "Holmes’s gaze is unblinking and blue-eyed, and her confidence quiet, as one critic describes them. A psychologist first saw an unnatural expression, with wide eyes and a fixed smile. Then, the psychologist says, it began to look like an attempt to appease the man questioning her.",
+          "text": "Holmes’s gaze is unblinking and blue-eyed, and her confidence quiet, as one scholar describes them. A psychologist first saw an unnatural expression, with wide eyes and a fixed smile. Then, the psychologist says, it began to look like an attempt to appease the man questioning her.",
           "spoiler": "none",
           "sources": ["mitchell", "well"]
         },
@@ -255,7 +255,7 @@
         }
       ],
       "after": {
-        "text": "Seyfried credits muscle memory, and the ten hours of deposition tapes behind her Holmes in The Dropout. When something differed from what Fielder had witnessed, they adjusted it. One critic says “we barely see Amanda Seyfried at all”. To another it feels like one more gimmick.",
+        "text": "Seyfried credits muscle memory, and the ten hours of deposition tapes behind her Holmes in The Dropout. When something differed from what Fielder had witnessed, they adjusted it. One critic says “we barely see Amanda Seyfried at all”. To another, her appearance feels like one more gimmick.",
         "quote": {
           "text": "we barely see Amanda Seyfried at all",
           "source": "snow"
@@ -303,13 +303,13 @@
           "sources": ["directors-variety", "bolen-indiewire", "morshed"]
         },
         {
-          "text": "Extreme close-ups let a documentary editor do exactly what they want, says one critic. Another points to scenes that end in a wide shot, showing there are two cameras and implying real time. A third says Holmes’s face stays inscrutable, however close we get.",
+          "text": "Extreme close-ups let a documentary editor do exactly what they want, says one critic. Another points to scenes that end in a wide shot, showing there are two cameras and implying real time. A scholar says Holmes’s face stays inscrutable, however close we get.",
           "spoiler": "none",
           "sources": ["notebook", "mitchell"]
         }
       ],
       "after": {
-        "text": "Nobody expected Holmes to call from prison while Seyfried was at the house. Bolen zoomed in on Seyfried’s face, thinking of it as “the reaction shot of the movie” and hoping to keep focus. Seyfried says you can see everything she is feeling.",
+        "text": "Nobody expected Holmes to call from prison while Seyfried was at Evans’s house. Bolen zoomed in on Seyfried’s face, thinking of it as “the reaction shot of the movie” and hoping to keep focus. Seyfried says you can see everything she is feeling.",
         "quote": {
           "text": "the reaction shot of the movie",
           "source": "bolen-variety"
@@ -367,7 +367,7 @@
         },
         {
           "pillar": "camera",
-          "text": "Fielder looked for honesty in a face before it answered. Yet the closer he looks, says one critic, the less the movie can conclude.",
+          "text": "Fielder looked for honesty in a face before it answered. The closer he looks, says one critic, the less the movie can conclude.",
           "spoiler": "light",
           "sources": ["directors-thr", "harris"]
         },
@@ -397,7 +397,7 @@
         },
         {
           "pillar": "staging",
-          "text": "The setting may be part of the role. Constructing it carefully could have helped Holmes rewrite her character.",
+          "text": "Constructing the setting carefully could have helped Holmes rewrite her character.",
           "spoiler": "light",
           "sources": ["schultz"]
         },
@@ -415,7 +415,7 @@
       "links": [
         {
           "pillar": "story",
-          "text": "Evans strikes one critic as controlling and domineering in the second half. Another says someone very close to Holmes maintains control over her image.",
+          "text": "Evans strikes one scholar as controlling and domineering in the second half. One critic says someone very close to Holmes maintains control over her image.",
           "spoiler": "full",
           "sources": ["mitchell", "koresky"]
         },
@@ -427,7 +427,7 @@
         },
         {
           "pillar": "camera",
-          "text": "Fielder controls the questions, the closeness and what audiences see, says a psychologist. Bolen says Fielder kept his frames from feeling perfectly composed.",
+          "text": "Fielder controls the questions, the closeness and what audiences see, says a psychologist. Bolen says Fielder kept the frames from feeling perfectly composed.",
           "spoiler": "none",
           "sources": ["well", "bolen-indiewire"]
         }
@@ -465,7 +465,7 @@
     },
     {
       "trigger": "The music coming in",
-      "notice": "What it makes you feel. Balouzian did not mean it to tell you, and one critic says it can make us suspicious.",
+      "notice": "What you feel. Balouzian did not mean it to tell you. One critic says it can make us suspicious of our feelings.",
       "pillar": "sound",
       "spoiler": "none",
       "sources": ["balouzian-billboard", "morshed"]
@@ -490,7 +490,7 @@
           "sources": ["linda-holmes"]
         },
         {
-          "text": "Very disappointing. Holmes is a generic Silicon Valley fraudster, and everything seemed really contrived.",
+          "text": "One of the seven was very disappointed. Holmes is a generic Silicon Valley fraudster, and everything seemed really contrived.",
           "spoiler": "full",
           "sources": ["notebook"]
         },
@@ -514,12 +514,12 @@
           "sources": ["linda-holmes"]
         },
         {
-          "text": "He should have asked more directly how the device worked, and avoids it to keep an air of ambiguity.",
+          "text": "One of the seven says the filmmakers should have asked more directly how the device worked, and Fielder seems to avoid it to keep an air of ambiguity.",
           "spoiler": "full",
           "sources": ["notebook"]
         },
         {
-          "text": "His questioning is increasingly intrusive, and leaves far more empathy for Holmes than expected.",
+          "text": "His questioning is increasingly intrusive. The film left far more empathy for Holmes than expected.",
           "quote": {
             "text": "often at the same invasive distance",
             "source": "well"
