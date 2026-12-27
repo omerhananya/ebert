@@ -110,13 +110,14 @@ function App() {
       {trouble}
       {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight key={state.visit} />}
     </main>
-    <nav class="tabs" aria-label="Main">
+    {/* The Glossary has a ribbon of its own there. */}
+    {path !== 'guide/glossary' && <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}
       {chapter && <ChapterRail chapter={id} tail={library.films.some((f) => f.id === partsOf(from)[0]) ? `/${from}` : ''} />}
       {tour && <TourRail page={id ?? ''} />}
       {!tour && !rail && !chapter && TABS.map(([to, name, icon]) => <a key={to} class="heading" aria-label={name} href={`#/${to}`} aria-current={to === tab ? 'page' : undefined}
         onClick={() => { if (to === path) { dispatchEvent(new Event(AGAIN)); scrollTo({ top: 0 }); } }}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>)}
-    </nav>
+    </nav>}
     </>
   );
 }

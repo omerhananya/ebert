@@ -241,16 +241,23 @@ const Shown = ({ film, pack, note }: Passage) => (
   </article>
 );
 
+/** For the banner: the term that a swipe brings, and what has to be forgotten after going back to one. */
+interface Step { peek: (ahead: boolean) => string; back: (to: string) => void }
 const LASTS = 4.2; // how long a term stays on the stage, in seconds
 /** The name of the page, over a stage on which the terms are acted out, each followed by one that it turns into easily. Further down only those that can be seen in the list. */
-function Stage({ list, now, turnTo }: { list: Meaning[]; now: string; turnTo: (term: string) => void }) {
+function Stage({ list, now, rests, turnTo, step }: { list: Meaning[]; now: string; rests: boolean; turnTo: (term: string) => void; step: { current: Step } }) {
   const word = useRef<HTMLSpanElement>(null), own = useRef({ act: stage(), term: '', since: 0, asked: '', past: [] as string[] });
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   const names = list.map((m) => m.term), next = () => {
     const follow = (names: string[]) => follower(now, names, own.current.past) ?? now;
     if (scrollY < 60) return follow(names);
     const top = word.current!.getBoundingClientRect().bottom;
-    return follow([...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < innerHeight - 80; }).map((b) => b.dataset.term!));
+    return follow([...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < innerHeight - 100; }).map((b) => b.dataset.term!));
+  };
+  step.current = {
+    // Back to what was on before, as far as it is still in the list.
+    peek: (ahead) => (!ahead && [...own.current.past].reverse().find((term) => term !== now && names.includes(term))) || next(),
+    back: (to) => { const { past } = own.current; past.length = Math.max(0, past.lastIndexOf(to)); },
   };
   return (
     <header class="pinned stage">
@@ -259,6 +266,7 @@ function Stage({ list, now, turnTo }: { list: Meaning[]; now: string; turnTo: (t
         if (!word.current) return; // the page has just been left
         if (o.term !== now) { o.term = now; o.since = t; o.asked = ''; o.past.push(now); }
         if (t - o.since > 1.1) weigh(now, names); // once the lines have arrived
+        if (rests) o.since = Math.max(o.since, t - 2); // its card is being read
         // Asked for only once, because the page answers a moment later.
         if (t - o.since > LASTS && o.asked !== now) { const to = next(); if (to === now) o.since = t; else { o.asked = now; turnTo(to); } }
         // The further the list has been moved, the smaller it is, so that all of it stays in what is left above the name.
@@ -278,9 +286,46 @@ function softSides(g: CanvasRenderingContext2D, much: number) {
   g.globalCompositeOperation = 'source-over';
 }
 
-/** Every term the Guide knows, and those that only a pack explains, with a ribbon to choose what they are about. */
+const GONE = '-115vw'; // where a slip lies that was taken away
+/** The term on the stage, on a slip of paper that lies on a pile, as the first row of a list that never moves itself. When the stage goes on, the slip is taken away and the next one lies under it. A finger can do the same, or bring back the one before. A touch unfolds it into the card of its term. */
+function Live({ term, away, open, step, turnTo, hold }: { term: string; away: boolean; open: (term: string, slip: HTMLElement) => void; step: { current: Step }; turnTo: (term: string) => void; hold: (held: boolean) => void }) {
+  // Of two slips only one moves, from `from` to its place or away from it.
+  const [shown, setShown] = useState({ now: term, was: '', moves: '', from: '0px', flung: false }), [drag, setDrag] = useState<{ to: string; ahead: boolean } | null>(null);
+  const box = useRef<HTMLButtonElement>(null), touch = useRef({ x: 0, at: 0, meant: '', slides: false, down: false, to: {} as Record<string, string> });
+  if (shown.now !== term) setShown({ now: term, was: moving() ? shown.now : '', moves: shown.now, from: '0px', flung: false });
+  const lift = (e: PointerEvent, given: boolean) => {
+    const f = touch.current, by = e.clientX - f.x;
+    if (!f.down) return;
+    f.down = false; hold(false);
+    if (!f.slides || !drag) return;
+    const { to, ahead } = drag, goes = given && to !== term && by > 0 !== ahead && (Math.abs(by) > 70 || Math.abs(by) / Math.max(1, e.timeStamp - f.at) > 0.35); // far enough, or a quick flick
+    setDrag(null);
+    setShown({ now: goes ? to : term, was: moving() ? (goes ? term : to) : '', moves: ahead ? term : to, from: ahead ? `${Math.min(0, by)}px` : `calc(${Math.max(0, by)}px + ${GONE})`, flung: true });
+    if (goes) { if (!ahead) step.current.back(to); turnTo(to); }
+  };
+  const other = drag?.to ?? shown.was, moves = drag ? (drag.ahead ? term : drag.to) : shown.was && shown.moves;
+  const slip = (name: string) => <span key={name} class={`slip${name === moves ? (drag ? ' held' : name === term ? ' comes' : ' goes') : ''}`} style={{ '--fit': Math.min(1, 21 / name.length) }} aria-hidden={name !== term}><span>{name}</span></span>;
+  return (
+    <button ref={box} class={`acted${shown.flung ? ' flung' : ''}${away ? ' away' : ''}`} style={{ '--from': shown.from }} aria-haspopup="dialog" aria-label={term}
+      /* What is there when the finger comes down is what it means, even if the next one comes before it is lifted. */
+      onPointerDown={(e) => { if (!e.isPrimary) return; touch.current = { x: e.clientX, at: e.timeStamp, meant: term, slides: false, down: true, to: {} }; hold(true); }}
+      onPointerMove={(e) => {
+        const f = touch.current, by = e.clientX - f.x, ahead = by < 0;
+        if (!f.down || (!f.slides && Math.abs(by) < 8)) return;
+        if (!f.slides) { f.slides = true; e.currentTarget.setPointerCapture(e.pointerId); }
+        box.current!.style.setProperty('--by', ahead ? `${by}px` : `calc(${by}px + ${GONE})`);
+        if (drag?.ahead !== ahead) setDrag({ to: (f.to[String(ahead)] ??= step.current.peek(ahead)), ahead });
+      }}
+      onPointerUp={(e) => lift(e, true)} onPointerCancel={(e) => lift(e, false)}
+      onClick={() => { const { slides, meant } = touch.current; touch.current.slides = false; touch.current.meant = ''; if (!slides) open(meant || term, box.current!); }}>
+      {[term, ...(other && other !== term ? [other] : [])].map(slip)}
+    </button>
+  );
+}
+
+/** Every term the Guide knows, and those that only a pack explains, with a ribbon at the foot to choose what they are about. */
 function Glossary() {
-  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), full = useRef<number[]>([]);
+  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), full = useRef<number[]>([]), [held, setHeld] = useState(false), [slip, setSlip] = useState<HTMLElement>(), step = useRef<Step>({ peek: () => '', back: () => {} });
   const all = useMemo(() => {
     const known = new Set(TERMS.map((m) => m.term.toLowerCase()));
     const others = [...packs.values()].flatMap((pack) => pack.terms.map((term) => ({ term, pack }))).filter(({ term }) => !known.has(term.term.toLowerCase()) && known.add(term.term.toLowerCase()));
@@ -290,19 +335,19 @@ function Glossary() {
   const chosen = all.find((m) => m === open), chapter = open && chapterOf(open.term);
   return (
     <>
-      <Stage list={list} now={on} turnTo={setNow} />
-      <p class="acted" aria-hidden="true">{on}</p>
+      <Stage list={list} now={on} rests={!!open || held} turnTo={setNow} step={step} />
+      <Live term={on} away={!!open && !!slip && moving()} open={(term, from) => { setNow(term); setSlip(from); setOpen(all.find((m) => m.term === term)!); }} step={step} turnTo={setNow} hold={setHeld} />
+      <div class="every-word">
+        {list.map((m) => <button key={m.term} data-term={m.term} class={m.term === on ? 'on' : undefined} aria-haspopup="dialog" onClick={() => { setNow(m.term); setSlip(undefined); setOpen(m); }}><span>{m.term}</span></button>)}
+      </div>
       <div class="stops topics" role="group" aria-label="Show only">
         <Picture draw={(g, w, h, t) => {
           full.current = TOPICS.map((name, i) => { const goal = name === topic ? 1 : 0, was = full.current[i] ?? goal; return moving() ? was + (goal - was) * 0.2 : goal; });
           drawStops(g, w, h, t, WARM, full.current);
         }} />
-        {TOPICS.map((name) => <button key={name} aria-pressed={name === topic} onClick={() => { const to = name === topic ? null : name; setTopic(to); if (to && !all.some((m) => m.term === on && m.topic === to)) setNow(follower(on, all.filter((m) => m.topic === to).map((m) => m.term)) ?? ''); }}>{name}</button>)}
+        {TOPICS.map((name) => <button key={name} aria-pressed={name === topic} onClick={() => { const to = name === topic ? null : name; setTopic(to); scrollTo({ top: 0 }); if (to && !all.some((m) => m.term === on && m.topic === to)) setNow(follower(on, all.filter((m) => m.topic === to).map((m) => m.term)) ?? ''); }}>{name}</button>)}
       </div>
-      <div class="every-word">
-        {list.map((m) => <button key={m.term} data-term={m.term} class={m.term === on ? 'on' : undefined} aria-haspopup="dialog" onClick={() => { setNow(m.term); setOpen(m); }}><span>{m.term}</span></button>)}
-      </div>
-      {open && <Card term={asTerm(open)} by={chosen?.other ? <By pack={chosen.other.pack} item={chosen.other.term} /> : <From cited={open} />} onto={chapter ? `#/guide/${chapter.id}` : undefined} onClose={() => setOpen(null)} />}
+      {open && <Card term={asTerm(open)} by={chosen?.other ? <By pack={chosen.other.pack} item={chosen.other.term} /> : <From cited={open} />} onto={chapter ? `#/guide/${chapter.id}` : undefined} slip={slip} onClose={() => setOpen(null)} />}
     </>
   );
 }

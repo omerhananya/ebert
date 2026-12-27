@@ -41,13 +41,20 @@ export function Marked({ parts, by, onto }: { parts: ReturnType<typeof withTerms
 }
 
 const AWAY = 340; // ms. app.css has the same.
-/** It comes up from below. A tap anywhere, a flick down or Escape sends it away. */
-export function Card({ term, by, onto, onClose }: { term: Term; by: ComponentChildren; onto?: string; onClose: () => void }) {
+/** It comes up from below, or unfolds from the slip of paper that was touched, and goes back the same way. A tap anywhere, a flick down or Escape sends it away. */
+export function Card({ term, by, onto, slip, onClose }: { term: Term; by: ComponentChildren; onto?: string; slip?: HTMLElement; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null), card = useRef<HTMLDivElement>(null), start = useRef<number | null>(null), leaving = useRef(0), pulled = useRef(false);
   const still = !moving();
   useLayoutEffect(() => {
     const dialog = box.current!;
     dialog.showModal();
+    if (slip) {
+      // At first the card is as high as the slip and lies where that lies, with its name as large.
+      const at = slip.querySelector('.slip')!.getBoundingClientRect(), { offsetTop, offsetHeight } = card.current!, name = card.current!.querySelector('h2')!, small = slip.querySelector<HTMLElement>('.slip > span')!, size = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize), k = size(small) / size(name);
+      for (const [key, value] of [['--lies', at.top - offsetTop], ['--shut', Math.max(0, offsetHeight - at.height)], ['--rise', (at.height - size(small)) / 2 - name.offsetTop]] as const) dialog.style.setProperty(key, `${value}px`);
+      dialog.style.setProperty('--small', String(k));
+      dialog.classList.add('off-pile');
+    }
     void dialog.offsetWidth; // it has to be seen below before it can come up
     dialog.classList.add('on');
     return () => clearTimeout(leaving.current);
@@ -55,7 +62,7 @@ export function Card({ term, by, onto, onClose }: { term: Term; by: ComponentChi
   const leave = () => {
     if (leaving.current) return;
     card.current!.style.cssText = '';
-    box.current!.classList.remove('on');
+    box.current!.classList.add('leaves'); box.current!.classList.remove('on');
     leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); }, still ? 0 : AWAY);
   };
   const pull = (y: number) => { const by = Math.max(0, y - start.current!); if (by > 6) pulled.current = true; return by; };
