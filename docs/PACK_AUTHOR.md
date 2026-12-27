@@ -21,7 +21,13 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 - Name the people who made the film in the text. Never name a critic or a scholar there: write "one critic", "another" or "a scholar", and the credit underneath names them, in the same order. An opinion must still read as someone's opinion, never as a fact.
 - Never open a note or a theme link with "One critic" or the like. Open with the idea, and vary how it is attributed: "says one critic" later in the sentence, a question someone asks, or "may" and "could be read as" where that is how they put it.
 - Never guess a real person's pronouns from their name or a photograph. Use "he" or "she" only if a source you read uses it for them. Otherwise write "they" or repeat the name.
-- Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand".
+- Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand". This is what goes wrong most: the words are in the source, and are put with the wrong thing.
+  - Source: the shock of a sudden death is like the Nazis' arrival. Wrong: "The film turns black and white. The Nazis came as suddenly." Right: "Gustave is shot. The Nazis, says a scholar, caught people off guard this way."
+  - Source: a zoom shows the brothers, before following them. Wrong: "A zoom follows the brothers." Right: "A zoom shows the brothers, then the camera follows them."
+  - Never join two remarks with a "but", "so", or "because" that the source does not have.
+- What a maker says about older films, or about films in general, is not about this one.
+- Put the name wherever "his", "they", or "the two" could mean more than one person.
+- A reporter's own sentence belongs to the reporter, not to the person interviewed. Do not cite it under that person.
 - Do not say that two people agree if they only touch the same subject. Say what each one said, apart.
 - A statement about the film itself, such as a year or a place, also needs a source that says it.
 - If you cannot support a line exactly, delete it.
@@ -114,7 +120,7 @@ Do not change `content/questions.json`.
 ## Before you finish
 
 1. Run `npm run validate` and `node scripts/check-sources.ts packs/<slug>.json`. Fix every problem.
-2. Read every line once more beside its passages in the saved text, part by part. The checks prove a passage exists; only you can tell whether the line says the same thing. Fix or delete whatever does not match.
+2. Read every line once more beside its passages in the saved text, part by part. Someone who has not seen your reasons does the same after you. The checks prove a passage exists; only you can tell whether the line says the same thing. Fix or delete whatever does not match.
 3. Check that the notes, cues, titles and theme names shown before the film give nothing away. Delete any sentence that is your opinion.
 4. Write `.pack/pr.md`, the pull request description: each theme with who raises it and in which pillars, themes that nearly qualified, sources read, what you left out and why, anything second-hand, and any line whose wording may not be faithful. Do not write `@` before a name.
 

@@ -44,7 +44,7 @@ jobs:
         run: npm ci --ignore-scripts --prefix research
       - id: research
         if: ${{ !steps.request.outputs.problem }}
-        name: Research the film
+        name: Research the film and review the pack
         env:
           # Identifiers, not secrets. Set as repository variables.
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
@@ -52,6 +52,7 @@ jobs:
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           PACK_BUDGET_USD: ${{ vars.PACK_BUDGET_USD }}
+          PACK_REVIEW_USD: ${{ vars.PACK_REVIEW_USD }}
           SLUG: ${{ steps.request.outputs.slug }}
           TITLE: ${{ steps.request.outputs.title }}
           YEAR: ${{ steps.request.outputs.year }}
