@@ -1,0 +1,722 @@
+{
+  "film": {
+    "title": "The Darjeeling Limited",
+    "year": 2007,
+    "director": "Wes Anderson",
+    "runtime": 91,
+    "letterboxd": "https://letterboxd.com/film/the-darjeeling-limited/",
+    "tmdbId": 4538
+  },
+  "sources": [
+    {
+      "id": "anderson-irish",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "The Irish Times",
+      "year": 2007,
+      "url": "https://www.irishtimes.com/culture/indian-territory-1.982908",
+      "access": "first-hand"
+    },
+    {
+      "id": "anderson-rt",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Rotten Tomatoes",
+      "year": 2007,
+      "url": "https://editorial.rottentomatoes.com/article/wes-anderson-on-darjeeling-limited-the-rt-interview",
+      "access": "first-hand"
+    },
+    {
+      "id": "hollywood",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Hollywood.com",
+      "year": 2007,
+      "url": "https://www.hollywood.com/general/director-wes-anderson-darjeeling-limited-new-york-film-festival-57174097",
+      "access": "first-hand"
+    },
+    {
+      "id": "vindy",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "The Vindicator",
+      "year": 2007,
+      "url": "https://vindyarchives.com/news/2007/oct/25/director-says-experience-in-india-was",
+      "access": "first-hand"
+    },
+    {
+      "id": "crimson-interview",
+      "person": "Wes Anderson",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Press event in Boston, reported in The Harvard Crimson",
+      "year": 2007,
+      "url": "https://www.thecrimson.com/article/2007/10/19/deep-focus-the-darjeeling-limited-three",
+      "access": "first-hand"
+    },
+    {
+      "id": "mvff",
+      "person": "Wes Anderson, Jason Schwartzman, and Roman Coppola",
+      "role": "filmmaker",
+      "job": "Writers",
+      "outlet": "Screen Anarchy",
+      "year": 2007,
+      "url": "https://screenanarchy.com/2007/10/2007-mvff30-the-darjeeling-limitedinterview-with-wes-anderson-jason-schwart.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "tufts",
+      "person": "Wes Anderson, Roman Coppola, and Waris Ahluwalia",
+      "role": "filmmaker",
+      "job": "Director, co-writer and actor",
+      "outlet": "The Tufts Daily",
+      "year": 2007,
+      "url": "https://www.tuftsdaily.com/article/2007/10/interview-wes-anderson-roman-coppola-waris-ahluwalia",
+      "access": "first-hand"
+    },
+    {
+      "id": "schwartzman-npr",
+      "person": "Jason Schwartzman",
+      "role": "filmmaker",
+      "job": "Lead actor and co-writer",
+      "outlet": "NPR, Weekend Edition Saturday",
+      "year": 2007,
+      "url": "https://www.npr.org/transcripts/14829424",
+      "access": "first-hand"
+    },
+    {
+      "id": "smdp",
+      "person": "Adrien Brody",
+      "role": "filmmaker",
+      "job": "Lead actor",
+      "outlet": "Santa Monica Daily Press",
+      "year": 2007,
+      "url": "https://www.smdp.com/taking-a-ride-with-the-boys/",
+      "access": "first-hand"
+    },
+    {
+      "id": "yeoman",
+      "person": "Robert Yeoman",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "Yahoo",
+      "year": 2018,
+      "url": "https://www.yahoo.com/lifestyle/wes-anderson-movie-trusted-cinematographer-120424639.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "seth",
+      "person": "Aradhana Seth",
+      "role": "filmmaker",
+      "job": "Art director",
+      "outlet": "Outlook India",
+      "year": 2023,
+      "url": "https://www.outlookindia.com/amp/story/art-entertainment/photo-essay-working-with-imagined-and-real-spaces-for-characters-to-inhabit-in-hindi-cinema-magazine-249415",
+      "access": "first-hand"
+    },
+    {
+      "id": "poster-carnevale",
+      "person": "Randall Poster",
+      "role": "filmmaker",
+      "job": "Music supervisor",
+      "outlet": "Interview published by Rob Carnevale",
+      "year": 2007,
+      "url": "https://sites.google.com/view/robcarnevale/the-darjeeling-limited-randall-poster-interview",
+      "access": "first-hand"
+    },
+    {
+      "id": "zacharek",
+      "person": "Stephanie Zacharek",
+      "role": "critic",
+      "outlet": "Salon",
+      "year": 2007,
+      "url": "https://www.salon.com/2007/09/28/darjeeling/",
+      "access": "first-hand"
+    },
+    {
+      "id": "reverseshot",
+      "person": "Michael Joshua Rowin",
+      "role": "critic",
+      "outlet": "Reverse Shot",
+      "year": 2007,
+      "url": "https://reverseshot.org/reviews/entry/1614/the_darjeeling_limited",
+      "access": "first-hand"
+    },
+    {
+      "id": "weiner",
+      "person": "Jonah Weiner",
+      "role": "critic",
+      "outlet": "Slate",
+      "year": 2007,
+      "url": "https://www.slate.com/articles/arts/culturebox/2007/09/unbearable_whiteness.2.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "wsws",
+      "person": "Joanne Laurier",
+      "role": "critic",
+      "outlet": "World Socialist Web Site",
+      "year": 2007,
+      "url": "https://wsws.org/en/articles/2007/12/darj-d01.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "bitel-film",
+      "person": "Anton Bitel",
+      "role": "critic",
+      "outlet": "Eye For Film",
+      "year": 2007,
+      "url": "https://www.eyeforfilm.co.uk/review/the-darjeeling-limited-film-review-by-anton-bitel",
+      "access": "first-hand"
+    },
+    {
+      "id": "lwl",
+      "person": "Nathanael Smith",
+      "role": "critic",
+      "outlet": "Little White Lies",
+      "year": 2017,
+      "url": "https://lwlies.com/in-praise-of/the-darjeeling-limited-wes-anderson-best-film",
+      "access": "first-hand"
+    },
+    {
+      "id": "duarte",
+      "person": "José Duarte",
+      "role": "scholar",
+      "job": "Film scholar, University of Lisbon",
+      "outlet": "Revista de Humanidades, in Portuguese",
+      "year": 2014,
+      "url": "https://ojs.unifor.br/rh/article/download/4707/3764/15626",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "line": {
+    "text": "I was happy we were leaving ourselves open to surprises.",
+    "person": "Wes Anderson",
+    "source": "anderson-irish"
+  },
+  "pillars": {
+    "story": {
+      "title": "A trip with a laminated plan.",
+      "notes": [
+        {
+          "text": "Anderson had two ideas: a film set in India, and three brothers together on a train. He mixed them. Schwartzman, who wrote it with him and Roman Coppola, says India was already decided when he was asked to be a part of it.",
+          "spoiler": "none",
+          "sources": ["anderson-rt", "schwartzman-npr"]
+        },
+        {
+          "text": "The brothers have not met since their father’s death a year earlier. Francis, the eldest, has arranged the trip, with cards for each day’s itinerary. Schwartzman says they want “a laminated, adventurous, meaningful experience”, and that it is probably not going to work.",
+          "quote": {
+            "text": "a laminated, adventurous, meaningful experience",
+            "source": "schwartzman-npr"
+          },
+          "spoiler": "light",
+          "sources": ["reverseshot", "zacharek", "schwartzman-npr"]
+        },
+        {
+          "text": "The writers tried to use their own experiences as much as they could. Anderson says one brother, Jack, came to do the same, making stories out of his life. They are barely disguised, says one critic, though Jack keeps insisting they are fiction.",
+          "spoiler": "light",
+          "sources": ["tufts", "bitel-film"]
+        }
+      ],
+      "after": {
+        "text": "Do the brothers change? In the last scene one critic sees a false maturation, and a return to careless boyhood. A scholar finds them wiser and more adult, though the journey has not completely transformed them.",
+        "spoiler": "full",
+        "sources": ["reverseshot", "duarte"]
+      }
+    },
+    "acting": {
+      "title": "Three very different brothers.",
+      "notes": [
+        {
+          "text": "Schwartzman brought something quite reserved, says Anderson, and his character does a lot of reacting. Brody’s is roiled up, and expressive about it. Wilson’s is trying to manage and control everything. All three are relatable, says one critic who had never taken to Anderson’s films.",
+          "spoiler": "none",
+          "sources": ["hollywood", "reverseshot"]
+        },
+        {
+          "text": "As they wrote, says Schwartzman, Anderson would play Francis, Coppola Peter, and Schwartzman Jack. Might the controlling Francis be a stand-in for Anderson? One critic asks.",
+          "spoiler": "none",
+          "sources": ["schwartzman-npr", "zacharek"]
+        },
+        {
+          "text": "Brody says it feels very improvised but was very choreographed, down to camera movements and timing. The rhythms of the dialogue are awkward on purpose, says one critic, and Schwartzman makes them comically graceful.",
+          "spoiler": "none",
+          "sources": ["smdp", "zacharek"]
+        }
+      ],
+      "after": {
+        "text": "A single line of Brody’s stops everything cold and sends the film in a wholly different direction, says one critic. Another calls Irrfan Khan unforgettable as the dead boy’s father.",
+        "spoiler": "full",
+        "sources": ["zacharek", "lwl"]
+      }
+    },
+    "staging": {
+      "title": "A real train, painted by hand.",
+      "notes": [
+        {
+          "text": "More than a hundred artists worked on the train, inside and out, says Aradhana Seth: truck painters, stencil artists, miniaturists and lettering painters. Its walls have 900 hand-painted elephants, says one critic, and most never make it into shot.",
+          "spoiler": "none",
+          "sources": ["seth", "lwl"]
+        },
+        {
+          "text": "Anderson says the look is all from India. A wall painter might be asked for one thing and do something completely different. The rule was “whatever we get back, that’s what we want”. One critic sees Anderson’s eye for bric-a-brac binge on prayer altars and street markets.",
+          "quote": {
+            "text": "whatever we get back, that’s what we want",
+            "source": "mvff"
+          },
+          "spoiler": "none",
+          "sources": ["mvff", "weiner"]
+        },
+        {
+          "text": "The brothers travel with suitcases their father owned. To Anderson the cases represent him, and holding on to them is a way of staying connected. They were full of real things, says Schwartzman, to make them heavier.",
+          "spoiler": "light",
+          "sources": ["anderson-irish", "schwartzman-npr"]
+        }
+      ],
+      "after": {
+        "text": "At the end the brothers let the luggage go. They had to be free of their emotional baggage to go on, says a scholar. One critic finds the image unsubtle, and hopes it means Anderson is leaving creative crutches behind.",
+        "spoiler": "full",
+        "sources": ["duarte", "reverseshot"]
+      }
+    },
+    "camera": {
+      "title": "A camera on a moving train.",
+      "notes": [
+        {
+          "text": "Anderson insisted that the train always be moving, says Yeoman, the cinematographer, and that it be a real train and not a set. Yeoman thinks this gives the film more reality. For Anderson, it means that what you shoot is what you see.",
+          "spoiler": "none",
+          "sources": ["yeoman", "hollywood"]
+        },
+        {
+          "text": "In a busy market, one long shot with a zoom lens follows the brothers around. It feels a world away from Anderson’s usual compositions, says one critic. Another says he relaxes his symmetrical claim on space as much as he can, and keeps his pans to a minimum.",
+          "spoiler": "none",
+          "sources": ["lwl", "reverseshot"]
+        },
+        {
+          "text": "Anderson often joins songs to slow motion. It is as though he were sweeping a giant highlighter across the emotions of a scene, says one critic. Another likes an early slow-motion run, where Brody’s arms and legs suggest a cartoon spider in a rush.",
+          "spoiler": "light",
+          "sources": ["weiner", "zacharek"]
+        }
+      ],
+      "after": {
+        "text": "For the tracking shot past the compartments, they gutted a train car, built the sets inside it, and shot it live as the train moved through the desert. Anderson calls it a very odd thing. To one critic it is dollhouse showmanship.",
+        "spoiler": "full",
+        "sources": ["mvff", "reverseshot"]
+      }
+    },
+    "sound": {
+      "title": "Music from older films.",
+      "notes": [
+        {
+          "text": "The primary music, says Anderson, comes from the films of Satyajit Ray, who composed a lot of his own scores, and those of James Ivory and Ismail Merchant. Randall Poster, the music supervisor, went to Calcutta, where the Satyajit Ray Film Society turned over its archive.",
+          "spoiler": "none",
+          "sources": ["vindy", "poster-carnevale"]
+        },
+        {
+          "text": "The writers played this music all the time on their travels. Anderson calls it a soundtrack for the making of the movie. One critic sees an attitude adjustment in the choice of Ray, but says Anderson turns one tune into airport muzak.",
+          "spoiler": "none",
+          "sources": ["mvff", "reverseshot"]
+        }
+      ],
+      "after": {
+        "text": "The Rolling Stones’ Play With Fire goes with the shot past the compartments. It is the right song in the right place, says one critic, for the film’s most resonant moment of reckoning. Another calls its use lazy and incongruent.",
+        "spoiler": "full",
+        "sources": ["zacharek", "reverseshot"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Family",
+      "words": ["family", "families", "família", "three brothers"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "What drives us crazy about families also binds us, one critic finds. A scholar sees parents and children forgiving each other.",
+          "spoiler": "light",
+          "sources": ["zacharek", "duarte"]
+        },
+        {
+          "pillar": "acting",
+          "text": "It didn’t feel like work to Brody, who says Anderson creates a wonderful, family-like environment.",
+          "spoiler": "none",
+          "sources": ["smdp"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Their late father’s luggage appears to be the brothers’ deepest connection, says one critic. To a scholar, the tense carriage lets them solve some problems.",
+          "spoiler": "light",
+          "sources": ["zacharek", "duarte"]
+        },
+        {
+          "pillar": "camera",
+          "text": "When Huston’s character suggests doing without words, says Anderson, the shot along the train expresses what they were saying to each other.",
+          "spoiler": "full",
+          "sources": ["mvff"]
+        }
+      ]
+    },
+    {
+      "name": "Grief",
+      "words": ["grief", "funeral"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "The brothers thaw out of a grief that has frozen them, says one critic. Another says they studiously avoid it, until the boy’s death.",
+          "spoiler": "full",
+          "sources": ["zacharek", "lwl"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Anderson says they hang on to the suitcases because their father is gone. To a scholar, the cases stand for not getting over his death.",
+          "spoiler": "light",
+          "sources": ["anderson-irish", "duarte"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Khan’s collapse into the river is among Anderson’s most powerful shots, says one critic. A scholar notes a flashback that sets one funeral against another.",
+          "spoiler": "full",
+          "sources": ["lwl", "duarte"]
+        },
+        {
+          "pillar": "sound",
+          "text": "The village scenes are shot largely without dialogue, masterfully to one critic. Another says Anderson cannot resist setting the funeral to a Kinks song.",
+          "spoiler": "full",
+          "sources": ["reverseshot", "weiner"]
+        }
+      ]
+    },
+    {
+      "name": "Control",
+      "words": ["control", "choreographed", "over-organized", "whatever we get back"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "You can’t control a spiritual experience, says Schwartzman, least of all in India. One critic says Francis’s need to control drives his brothers crazy.",
+          "spoiler": "light",
+          "sources": ["schwartzman-npr", "zacharek"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Wilson’s character is trying to control everything, says Anderson. Brody says the acting was physically somewhat improvised, within something very choreographed.",
+          "spoiler": "none",
+          "sources": ["hollywood", "smdp"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Anderson’s rule was to want whatever came back from the painters, even when it was completely different from what was asked.",
+          "spoiler": "none",
+          "sources": ["mvff"]
+        },
+        {
+          "pillar": "camera",
+          "text": "In the crowded market shot, Anderson allows India into his detailed world, says one critic. Another says he relaxes a possessive claim on space.",
+          "spoiler": "none",
+          "sources": ["lwl", "reverseshot"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Someone running in slow motion",
+      "notice": "How the arms and legs windmill.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["zacharek"]
+    },
+    {
+      "trigger": "The walls of the train",
+      "notice": "The hand-painted elephants, each one different, and the work of truck painters, stencil artists and miniaturists.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["lwl", "seth"]
+    },
+    {
+      "trigger": "The matching suitcases",
+      "notice": "The monkeys, palm trees and gazelles on them, and the weight. They were filled with real things.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["zacharek", "schwartzman-npr"]
+    },
+    {
+      "trigger": "Indian music starting",
+      "notice": "It may come from an older film. Much of the music is from those of Satyajit Ray, James Ivory and Ismail Merchant.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["vindy"]
+    },
+    {
+      "trigger": "A crowded marketplace",
+      "notice": "How the shot zooms, and then follows the brothers around.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["lwl"]
+    },
+    {
+      "trigger": "A scene by a fire",
+      "notice": "The light. Anderson wanted to shoot the whole thing with torches, which gave out less light as they went down.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["yeoman"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is India more than a backdrop?",
+      "views": [
+        {
+          "text": "It goes from being in the background to being something like the fourth brother.",
+          "spoiler": "light",
+          "sources": ["schwartzman-npr"]
+        },
+        {
+          "text": "The film skewers the idea of using other cultures to find yourself, and treats the villagers with warmth and humanity.",
+          "quote": {
+            "text": "authenticity pokes through Anderson’s beautiful artifice",
+            "source": "lwl"
+          },
+          "spoiler": "full",
+          "sources": ["lwl"]
+        },
+        {
+          "text": "Beware of any film where an entire race and culture is turned into scenery.",
+          "quote": {
+            "text": "therapeutic scenery",
+            "source": "weiner"
+          },
+          "spoiler": "full",
+          "sources": ["weiner"]
+        },
+        {
+          "text": "It does not engage in any serious way with life in India.",
+          "quote": {
+            "text": "more than a whiff of condescension",
+            "source": "wsws"
+          },
+          "spoiler": "full",
+          "sources": ["wsws"]
+        }
+      ]
+    },
+    {
+      "question": "Does the turning point work?",
+      "views": [
+        {
+          "text": "The boy’s death is a manipulative device, but the moment feels right, and Anderson handles it masterfully.",
+          "quote": {
+            "text": "this moment of gravitas feels right, not underwhelming",
+            "source": "reverseshot"
+          },
+          "spoiler": "full",
+          "sources": ["reverseshot"]
+        },
+        {
+          "text": "The brothers come to see how much it matters to be united.",
+          "spoiler": "full",
+          "sources": ["duarte"]
+        },
+        {
+          "text": "It is heavy-handed and offensive. The child dies so that the American heroes won’t have to die spiritually.",
+          "spoiler": "full",
+          "sources": ["weiner"]
+        },
+        {
+          "text": "Presumably it should bring the brothers out of themselves, but there hardly seems to be an impact at all.",
+          "spoiler": "full",
+          "sources": ["wsws"]
+        }
+      ]
+    },
+    {
+      "question": "Is it Anderson at his best?",
+      "views": [
+        {
+          "text": "Yes, his richest work up to 2017. When the time calls for it, he relaxes his preoccupations and lets the form meld with the themes.",
+          "spoiler": "full",
+          "sources": ["lwl"]
+        },
+        {
+          "text": "It has more heart than his other full-length films, but he is still remote from his characters.",
+          "quote": {
+            "text": "a maddeningly cool filmmaker",
+            "source": "zacharek"
+          },
+          "spoiler": "full",
+          "sources": ["zacharek"]
+        },
+        {
+          "text": "No. It is less urgent and coherent than his previous films, and repeats elements from them.",
+          "spoiler": "full",
+          "sources": ["wsws"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Schwartzman’s suit was dropped off at his hotel room. He put it on in the morning, rode to the set in it, and would even leave it on for dinner. The microphones were built into the suits.",
+      "spoiler": "none",
+      "sources": ["schwartzman-npr"]
+    },
+    {
+      "text": "While scouting, the three writers climbed a high sand dune full of burrs, until their fingers were bleeding. Then Coppola disappeared off the edge, more or less skiing down. They decided that it had to go in the film.",
+      "spoiler": "light",
+      "sources": ["crimson-interview"]
+    },
+    {
+      "text": "Anderson told Bill Murray his part was so little it was more of a symbol. Murray said he’d like to be one, and came to India with costumes that might suit, including a yellow linen suit with short pants.",
+      "spoiler": "none",
+      "sources": ["tufts"]
+    },
+    {
+      "text": "To hint at a part for Anjelica Huston, Anderson sent her a nun in the mail. Then he thinks he sent her another, having forgotten the first.",
+      "spoiler": "full",
+      "sources": ["mvff"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.4,
+      "url": "https://www.theaterbyte.com/the-darjeeling-limited-criterion-collection-blu-ray-review/"
+    }
+  },
+  "reading": [
+    {
+      "title": "The Darjeeling Limited: Interview With Wes Anderson, Jason Schwartzman & Roman Coppola",
+      "author": "Michael Guillén",
+      "outlet": "Screen Anarchy",
+      "year": 2007,
+      "kind": "interview",
+      "minutes": 20,
+      "spoiler": "full",
+      "url": "https://screenanarchy.com/2007/10/2007-mvff30-the-darjeeling-limitedinterview-with-wes-anderson-jason-schwart.html",
+      "covers": "The three writers on travelling, writing and shooting in India.",
+      "sources": ["mvff"]
+    },
+    {
+      "title": "Schwartzman Lives The Darjeeling Limited",
+      "author": "Scott Simon",
+      "outlet": "NPR",
+      "year": 2007,
+      "kind": "interview",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://www.npr.org/transcripts/14829424",
+      "covers": "The actor and co-writer on the brothers, the suits and the luggage.",
+      "sources": ["schwartzman-npr"]
+    },
+    {
+      "title": "Why The Darjeeling Limited is Wes Anderson’s best film",
+      "author": "Nathanael Smith",
+      "outlet": "Little White Lies",
+      "year": 2017,
+      "kind": "essay",
+      "minutes": 4,
+      "spoiler": "full",
+      "url": "https://lwlies.com/in-praise-of/the-darjeeling-limited-wes-anderson-best-film",
+      "covers": "An admiring look back, ten years on.",
+      "sources": ["lwl"]
+    },
+    {
+      "title": "Unbearable Whiteness",
+      "author": "Jonah Weiner",
+      "outlet": "Slate",
+      "year": 2007,
+      "kind": "essay",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://www.slate.com/articles/arts/culturebox/2007/09/unbearable_whiteness.2.html",
+      "covers": "A critical essay on race in this film and Anderson’s earlier ones.",
+      "sources": ["weiner"]
+    },
+    {
+      "title": "The Darjeeling Limited",
+      "author": "Stephanie Zacharek",
+      "outlet": "Salon",
+      "year": 2007,
+      "kind": "review",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://www.salon.com/2007/09/28/darjeeling/",
+      "covers": "A mixed review of the film and its short companion, Hotel Chevalier.",
+      "sources": ["zacharek"]
+    }
+  ],
+  "drewOn": [
+    {
+      "title": "The River",
+      "year": 1951,
+      "sources": ["mvff", "anderson-irish"]
+    },
+    {
+      "title": "La Collectionneuse",
+      "year": 1967,
+      "sources": ["mvff"]
+    },
+    {
+      "title": "Saint Jack",
+      "year": 1979,
+      "sources": ["vindy"]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Tracking shot",
+      "definition": "The frame travels through space: forward, backward, or to the side.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Zoom lens",
+      "definition": "A lens that can be changed during a shot. One way it enlarges the picture and flattens it, and the other way it does the opposite.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Pan",
+      "definition": "The camera turns to the right or the left, and the frame scans the space from side to side.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Richard Brody’s Criterion essay, Emily J. May in Senses of Cinema, Nandana Bose in Mediascape, José Duarte’s English article in ELOPE, and Bright Lights Film Journal",
+      "why": "Their sites refused automated requests or the page was gone. Worth reading by hand, above all the scholars."
+    },
+    {
+      "what": "Reviews by Roger Ebert, A. O. Scott, Nick Schager (Slant), Screen Daily, the Guardian and the Austin Chronicle",
+      "why": "The sites refused automated requests."
+    },
+    {
+      "what": "Robert Yeoman and others on the shoot at D&CFilm, and Wes Anderson at ComingSoon",
+      "why": "The sites refused automated requests. Search results mention a camera track in the corridor ceiling, which could not be checked."
+    },
+    {
+      "what": "Student and amateur reviews in The Harvard Crimson, Daily Bruin, The Mac Weekly and Noise to Signal",
+      "why": "Read, but not by professional critics."
+    },
+    {
+      "what": "The unsigned Total Film review and the E! Online review",
+      "why": "The pages do not name the critic."
+    },
+    {
+      "what": "Average shot length, minutes of music, and words for the sound of the music",
+      "why": "No source found states the first two, and no two people use the same listed word about the music."
+    },
+    {
+      "what": "Jason Schwartzman at GamesRadar, Bob Mondello at NPR, and the No Film School summary of Yeoman’s video, read in full",
+      "why": "They add little on this film, or could not be checked against the original."
+    }
+  ]
+}
