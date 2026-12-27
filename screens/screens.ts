@@ -702,13 +702,18 @@ test('every touch counts: twice on the shelf, a finger that strays, the words, a
   await visit(page, `film/${FILM}/stories`);
   const card = async () => Number(/\d+/.exec(await page.locator('.stack-of').getAttribute('aria-label') ?? '')![0]);
   assert.equal(await card(), 1);
-  await touch('.stack-of'); await touch('.stack-of');
+  /** Two touches in one breath, before anything has been drawn. */
+  const twice = (what: string) => page.evaluate((what) => { const on = document.querySelector<HTMLElement>(what)!; on.click(); on.click(); }, what);
+  await twice('.stack-of');
   await until('two cards are turned', async () => await card() === 3);
   await visit(page, `film/${FILM}/write`);
   await page.locator('.next-sheet').waitFor();
   await page.evaluate(() => { const on = document.querySelector('.top-sheet [aria-live]')!, seen = ((window as any).asked = [on.textContent]); new MutationObserver(() => { if (seen.at(-1) !== on.textContent) seen.push(on.textContent); }).observe(on, { subtree: true, childList: true, characterData: true }); });
-  await touch('.next-sheet'); await touch('.next-sheet');
+  await twice('.next-sheet');
   await until('two sheets are turned', async () => await page.evaluate(() => (window as any).asked.length) === 3);
+  await page.waitForTimeout(600);
+  await touch('.next-sheet'); await page.waitForTimeout(150); await touch('.next-sheet'); // and while it turns
+  await until('two more are turned', async () => await page.evaluate(() => (window as any).asked.length) === 5);
   assert.deepEqual(errors, []);
   await own.close();
 });

@@ -356,7 +356,7 @@ export function Stories({ film, pack, watched }: PageProps) {
   const stories = pack.anecdotes.filter((a) => sourcesFor(pack, a).length), many = stories.length > 1;
   const around = (i: number) => (i + stories.length) % stories.length;
   const cards = useRef<(HTMLElement | null)[]>([]);
-  const turn = useRef({ now: 0, frame: 0, start: null as null | { x: number; y: number; width: number }, moved: false, waits: false });
+  const turn = useRef({ now: 0, frame: 0, start: null as null | { x: number; y: number; width: number }, moved: false, waits: false, turns: false }); // `turns` from the touch itself until the next card is there
 
   // `part` runs from -1, turned back to the story before, through 0 to 1, turned on to the next.
   const show = (part: number) => {
@@ -391,6 +391,7 @@ export function Stories({ film, pack, watched }: PageProps) {
 
   const settle = (to: -1 | 0 | 1) => {
     cancelAnimationFrame(turn.current.frame);
+    turn.current.turns = to !== 0;
     const from = turn.current.now, began = performance.now(), time = moving() ? Math.max(1, TURN * Math.abs(to - from)) : 1;
     const step = () => {
       const done = Math.min(1, (performance.now() - began) / time);
@@ -426,9 +427,9 @@ export function Stories({ film, pack, watched }: PageProps) {
     },
     onPointerCancel: () => { if (turn.current.start && turn.current.moved) settle(0); turn.current.start = null; },
     // A touch while a card is still turning counts once that has landed.
-    onClick: (e: MouseEvent) => { if (!many || turn.current.moved || (e.target as HTMLElement).closest('a')) return; if (turn.current.now) turn.current.waits = true; else settle(1); },
+    onClick: (e: MouseEvent) => { if (!many || turn.current.moved || (e.target as HTMLElement).closest('a')) return; if (turn.current.now || turn.current.turns) turn.current.waits = true; else settle(1); },
   };
-  useEffect(() => { if (turn.current.waits) { turn.current.waits = false; settle(1); } }, [at]);
+  useEffect(() => { turn.current.turns = false; if (turn.current.waits) { turn.current.waits = false; settle(1); } }, [at]);
   // The same for a keyboard, or a screen reader.
   const keys = (e: KeyboardEvent) => {
     const to = e.key === 'ArrowLeft' ? -1 : ['ArrowRight', 'Enter', ' '].includes(e.key) ? 1 : 0;
