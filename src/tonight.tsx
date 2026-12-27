@@ -21,6 +21,7 @@ const RISE = 700; // how long one film takes to dissolve into the next, in ms
 const PACE = 600; // and how long before the next may start
 const STAYS = 25_000; // how long one is shown before the next takes its place by itself
 const SOFT = 'cubic-bezier(.4, 0, .2, 1)';
+const DRIFTS = 24; // how far a finger may stray, in px, and still have only touched
 const NEARER = 0.05; // how much larger a film is when it begins to appear
 
 type Layer = { key: number; film: Film; peek: boolean };
@@ -172,15 +173,20 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
     return () => clearInterval(timer);
   }, [film.id, many, touches]);
 
-  // Touching the film that is already shown opens it. One that is still arriving does not count, so a quick second touch does nothing.
-  const held = useRef(false), opens = useRef(false);
-  const settled = (place: number) => place === at && marked === at && performance.now() - last.current.at > PACE;
+  // Touching the film that stands up opens it, also while its large poster is still arriving.
+  const held = useRef(false), opens = useRef(false), down = useRef(0);
+  const open = () => {
+    const one = films[marked];
+    clearTimeout(last.current.wait);
+    if (one.id !== film.id) rise(one.id);
+    go(filmPath(one));
+  };
   // A finger on the shelf shows the film under it, and goes on to the next as it slides.
   const over = (e: PointerEvent) => {
     const x = e.clientX - row.current!.getBoundingClientRect().left;
     const place = ([...row.current!.children] as HTMLElement[]).findIndex((c) => x >= c.offsetLeft - 2 && x < c.offsetLeft + c.offsetWidth + 2);
-    if (place < 0 || place === touched.current) return;
-    opens.current = touched.current < 0 && settled(place);
+    if (place < 0 || place === touched.current || (touched.current >= 0 && Math.abs(e.clientX - down.current) < 8)) return;
+    opens.current = touched.current < 0 && place === marked;
     touched.current = place;
     if (!opens.current) pick(place);
   };
@@ -211,8 +217,8 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
     began.current = null;
     if (!start) return;
     const x = e.clientX - start.x, y = e.clientY - start.y;
+    if (Math.hypot(x, y) < DRIFTS && (drag.current?.most ?? 0) < DRIFTS) { drag.current = null; setPeek(null); return go(filmPath(film)); }
     if (drag.current) return letGo(x);
-    if (Math.hypot(x, y) < 10) return go(filmPath(film));
     if (many < 2 || Math.abs(x) < 30 || Math.abs(x) < Math.abs(y)) return;
     pick((marked + (x < 0 ? 1 : -1) + many) % many);
   };
@@ -249,11 +255,11 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
       </section>
       {many > 1 && (
         <div class="shelf" role="group" aria-label="Films for tonight" ref={row}
-          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); held.current = true; touched.current = -1; over(e); }}
-          onPointerUp={() => { held.current = false; if (opens.current) { opens.current = false; go(filmPath(film)); } }}
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); held.current = true; touched.current = -1; down.current = e.clientX; over(e); }}
+          onPointerUp={() => { held.current = false; if (opens.current) { opens.current = false; open(); } }}
           onPointerCancel={() => { held.current = opens.current = false; }}
           onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) over(e); }}>
-          {films.map((f, i) => <Place key={f.id} film={f} here={i === marked} pick={() => (settled(i) ? go(filmPath(f)) : pick(i))} />)}
+          {films.map((f, i) => <Place key={f.id} film={f} here={i === marked} pick={() => (i === marked ? open() : pick(i))} />)}
         </div>
       )}
     </div>

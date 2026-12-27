@@ -4,7 +4,7 @@ import { moving, setTime, timeNow } from './picture.tsx';
 import { arriveStill } from './travel.ts';
 import { above, go, route, wayUp } from './way.ts';
 
-const EDGE = 24, LAG = 0.28; // px, and how much slower the page underneath moves
+const EDGE = 24, STRAYS = 14, LAG = 0.28; // px, how far a touch may stray, and how much slower the page underneath moves
 const seen = (el: Element) => { const box = el.getBoundingClientRect(); return box.width > 0 && box.bottom > 0 && box.top < innerHeight; };
 
 /** The page as it is now, standing still, with the time its pictures show and where the rows in it that slide sideways were. */
@@ -58,7 +58,7 @@ export function keepSwipe() {
     if (!now) return;
     const { clientX, clientY } = e.touches[0], x = clientX - now.x, y = clientY - now.y;
     if (!now.way) {
-      if (Math.hypot(x, y) < 8) return;
+      if (Math.hypot(x, y) < STRAYS) return;
       now.way = x > Math.abs(y) ? 'back' : 'read';
       now.last = now.way === 'back' ? clientX : clientY;
       if (now.way === 'back') {
