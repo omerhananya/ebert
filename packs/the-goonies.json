@@ -1,0 +1,498 @@
+{
+  "film": {
+    "title": "The Goonies",
+    "year": 1985,
+    "director": "Richard Donner",
+    "runtime": 114,
+    "letterboxd": "https://letterboxd.com/film/the-goonies/",
+    "tmdbId": 9340
+  },
+  "sources": [
+    { "id": "donner-lamag", "person": "Richard Donner", "role": "filmmaker", "job": "Director", "outlet": "Los Angeles Magazine", "year": 2020, "url": "https://lamag.com/l-a-on-screen/goonies-filming-history/", "access": "first-hand" },
+    { "id": "donner-yahoo", "person": "Richard Donner", "role": "filmmaker", "job": "Director", "outlet": "Uproxx", "year": 2015, "url": "https://www.yahoo.com/news/goonies-director-reveals-the-pain-behind-the-094813250.html", "access": "second-hand", "quotedBy": "Yahoo" },
+    { "id": "spielberg-time", "person": "Steven Spielberg", "role": "filmmaker", "job": "Executive producer, story", "outlet": "Time", "year": 1985, "url": "https://www.deepfocusreview.com/reviews/the-goonies/", "access": "second-hand", "quotedBy": "Brian Eggert, Deep Focus Review" },
+    { "id": "columbus", "person": "Chris Columbus", "role": "filmmaker", "job": "Screenwriter", "outlet": "Empire", "year": 2021, "url": "https://empireonline.com/movies/news/chris-columbus-recalls-richard-donner-phone-call-goonies-2", "access": "first-hand" },
+    { "id": "carter", "person": "Rick Carter", "role": "filmmaker", "job": "Art director", "outlet": "Los Angeles Magazine", "year": 2020, "url": "https://lamag.com/l-a-on-screen/goonies-filming-history/", "access": "first-hand" },
+    { "id": "mcalister", "person": "Michael McAlister", "role": "filmmaker", "job": "Visual effects supervisor", "outlet": "ILM.com", "year": 2025, "url": "https://www.ilm.com/goonies-40-anniversary-ilm-oral-history", "access": "first-hand" },
+    { "id": "carson", "person": "Dave Carson", "role": "filmmaker", "job": "Visual effects art director", "outlet": "ILM.com", "year": 2025, "url": "https://www.ilm.com/goonies-40-anniversary-ilm-oral-history", "access": "first-hand" },
+    { "id": "george", "person": "Bill George", "role": "filmmaker", "job": "Chief modelmaker", "outlet": "ILM.com", "year": 2025, "url": "https://www.ilm.com/goonies-40-anniversary-ilm-oral-history", "access": "first-hand" },
+    { "id": "quan", "person": "Ke Huy Quan", "role": "filmmaker", "job": "Actor", "outlet": "Armchair Expert with Dax Shepard", "year": 2024, "url": "https://au.lifestyle.yahoo.com/ke-huy-quan-recalls-incredible-224731153.html", "access": "second-hand", "quotedBy": "People, republished by Yahoo" },
+    { "id": "quan-expo", "person": "Ke Huy Quan", "role": "filmmaker", "job": "Actor", "outlet": "Fan Expo Canada", "year": 2019, "url": "https://geektyrantindustries.squarespace.com/news/the-goonies-stars-ke-huy-quan-and-sean-astin-recall-improvising-famous-lines-and-their-experiences-on-set", "access": "second-hand", "quotedBy": "GeekTyrant" },
+    { "id": "astin-expo", "person": "Sean Astin", "role": "filmmaker", "job": "Lead actor", "outlet": "Fan Expo Canada", "year": 2019, "url": "https://geektyrantindustries.squarespace.com/news/the-goonies-stars-ke-huy-quan-and-sean-astin-recall-improvising-famous-lines-and-their-experiences-on-set", "access": "second-hand", "quotedBy": "GeekTyrant" },
+    { "id": "astin-panel", "person": "Sean Astin", "role": "filmmaker", "job": "Lead actor", "outlet": "Awesome Con panel", "year": 2025, "url": "https://comicbook.com/movies/news/the-goonies-cast-reunion-debunk-rumor-pirate-ship-scene-40th-anniversary/", "access": "second-hand", "quotedBy": "ComicBook.com" },
+    { "id": "plimpton", "person": "Martha Plimpton", "role": "filmmaker", "job": "Actor", "outlet": "Awesome Con panel", "year": 2025, "url": "https://comicbook.com/movies/news/the-goonies-cast-reunion-debunk-rumor-pirate-ship-scene-40th-anniversary/", "access": "second-hand", "quotedBy": "ComicBook.com" },
+    { "id": "brolin", "person": "Josh Brolin", "role": "filmmaker", "job": "Actor", "outlet": "Entertainment Tonight", "year": 2025, "url": "https://www.slashfilm.com/2051877/steven-spielberg-josh-brolin-ruined-the-goonies-scene", "access": "second-hand", "quotedBy": "SlashFilm" },
+    { "id": "ebert", "person": "Roger Ebert", "role": "critic", "outlet": "Chicago Sun-Times", "year": 1985, "url": "https://dailyastorian.com/?p=390472", "access": "second-hand", "quotedBy": "The Astorian, which reprints part of the review" },
+    { "id": "sterritt", "person": "David Sterritt", "role": "critic", "outlet": "The Christian Science Monitor", "year": 1985, "url": "https://www.csmonitor.com/1985/0607/lgoon.html", "access": "first-hand" },
+    { "id": "eggert", "person": "Brian Eggert", "role": "critic", "outlet": "Deep Focus Review", "year": 2020, "url": "https://www.deepfocusreview.com/reviews/the-goonies/", "access": "first-hand" },
+    { "id": "horner", "person": "Al Horner", "role": "critic", "outlet": "The Independent", "year": 2019, "url": "https://www.independent.co.uk/arts-entertainment/films/features/the-goonies-josh-brolin-avengers-sean-astin-steven-spielberg-a8876041.html", "access": "first-hand" },
+    { "id": "volpert", "person": "Megan Volpert", "role": "critic", "outlet": "Salon", "year": 2025, "url": "https://www.salon.com/2025/06/07/40-years-later-the-goonies-is-still-a-treasure", "access": "first-hand" },
+    { "id": "lussier", "person": "Germain Lussier", "role": "critic", "outlet": "Gizmodo", "year": 2025, "url": "https://gizmodo.com/we-love-the-goonies-but-something-irks-us-all-these-years-later-2000613838", "access": "first-hand" },
+    { "id": "knight", "person": "Rich Knight", "role": "critic", "outlet": "CinemaBlend", "year": 2023, "url": "https://cinemablend.com/movies/i-finally-watched-the-goonies-all-the-way-through-and-well-lets-talk", "access": "first-hand" },
+    { "id": "clemmensen", "person": "Christian Clemmensen", "role": "critic", "job": "Film music critic", "outlet": "Filmtracks", "year": 2010, "url": "https://www.filmtracks.com/titles/goonies.html", "access": "first-hand" },
+    { "id": "broxton", "person": "Jonathan Broxton", "role": "critic", "job": "Film music critic", "outlet": "Movie Music UK", "year": 2015, "url": "https://moviemusicuk.us/2015/06/11/the-goonies-dave-grusin/", "access": "first-hand" },
+    { "id": "mcfadzean", "person": "Angus McFadzean", "role": "scholar", "outlet": "Suburban Fantastic Cinema, Wallflower Press", "year": 2019, "url": "https://sfrareview.org/2021/03/29/review-of-suburban-fantastic-cinema/", "access": "second-hand", "quotedBy": "Rob Latham, SFRA Review" },
+    { "id": "lauria", "person": "Pedro Artur Baptista Lauria", "role": "scholar", "job": "Film scholar", "outlet": "A Barca, Universidade Federal Fluminense", "year": 2024, "url": "https://periodicos.uff.br/abarca/article/download/61423/37722/229788", "access": "first-hand" },
+    { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
+  ],
+  "line": {
+    "text": "So that’s what I was looking for, the amazement of a child.",
+    "person": "Richard Donner",
+    "source": "donner-lamag"
+  },
+  "pillars": {
+    "story": {
+      "title": "A treasure hunt to save home",
+      "notes": [
+        {
+          "text": "The Goonies are kids in Astoria, Oregon, whose families are being forced out for a golf course. They go after pirate treasure. It is the ultimate kid wish-fulfilment story, says one critic. Another reads it as an allegory for collective action in the face of hardship.",
+          "spoiler": "light",
+          "sources": ["lussier", "volpert"]
+        },
+        {
+          "text": "Spielberg came up with the idea, and called it “a film I didn’t want to direct but I did want to see”, so he asked Donner. One critic traces it to the influences of Spielberg’s childhood, from swashbucklers to Saturday matinee serials.",
+          "quote": { "text": "a film I didn’t want to direct but I did want to see", "source": "spielberg-time" },
+          "spoiler": "none",
+          "sources": ["spielberg-time", "eggert"]
+        },
+        {
+          "text": "Films like this now have a name, the suburban fantastic. In one scholar’s pattern, a boy with a problem of his own meets something supernatural, and the two crises run in parallel. Another scholar finds the root of these films in adventure, not fantasy.",
+          "spoiler": "none",
+          "sources": ["mcfadzean", "lauria"]
+        }
+      ],
+      "after": {
+        "text": "One bag of jewels saves every home. As a child, one critic never thought it was enough, and now finds it makes more sense. Another calls the closing scene so contrived that it is difficult to forgive the entire film. A third sees the win as a collective effort.",
+        "spoiler": "full",
+        "sources": ["lussier", "clemmensen", "volpert"]
+      }
+    },
+    "acting": {
+      "title": "Let the kids be kids",
+      "notes": [
+        {
+          "text": "Quan says the young cast kept talking over one another, and the sound guy objected. Donner’s answer was “Just let them be kids”. Astin recalls Donner’s attitude to a line he made up: if you would say it in your life, it should be in the movie.",
+          "quote": { "text": "Just let them be kids", "source": "quan" },
+          "spoiler": "none",
+          "sources": ["quan", "astin-expo"]
+        },
+        {
+          "text": "Donner says the cast worked on instinct, which was beautiful, and lacked discipline, which drove him nuts. Their clamour feels natural to one critic. The group feels authentic to another: they tease and bicker, but also support each other.",
+          "spoiler": "none",
+          "sources": ["donner-yahoo", "eggert", "horner"]
+        },
+        {
+          "text": "The characters are drawn in broad strokes, says one critic, with names to match: Mouth is talkative, Data is an inventor. They are not complex, says another, but everyone has a favourite. A third picks Jeff Cohen as Chunk.",
+          "spoiler": "none",
+          "sources": ["horner", "eggert", "sterritt"]
+        }
+      ],
+      "after": {
+        "text": "Chunk has to do the truffle shuffle, a belly dance, before he is let into the house. Donner says he gave no direction, and saw an honest pain in it. One critic counts the body-shaming among the things that would be deemed problematic today.",
+        "spoiler": "full",
+        "sources": ["donner-yahoo", "horner"]
+      }
+    },
+    "staging": {
+      "title": "Caves built by hand",
+      "notes": [
+        {
+          "text": "The cave walls were plaster, built on a soundstage. Carter, the art director, says so few plasterers had the experience that the foreman called his father out of retirement. To one critic the caves are richly lit, and straight out of an Indiana Jones adventure.",
+          "spoiler": "none",
+          "sources": ["carter", "eggert"]
+        },
+        {
+          "text": "The town is the real Astoria. To one critic it is an idyllic small town that gives the early scenes their personality, and to another it is perpetually dreary. A third sees beautiful houses and bustling businesses, and wonders how fifty families there stopped paying their mortgages at once.",
+          "spoiler": "none",
+          "sources": ["eggert", "clemmensen", "lussier"]
+        }
+      ],
+      "after": {
+        "text": "The pirate ship was built full size. Donner had the cast faced away from it, with a camera on each, to catch their first sight. Plimpton says her performance was honest. Astin had already had a sneak peek, and wanted to make them think his reaction was real.",
+        "spoiler": "full",
+        "sources": ["donner-lamag", "plimpton", "astin-panel"]
+      }
+    },
+    "camera": {
+      "title": "Cut at breakneck speed",
+      "notes": [
+        {
+          "text": "Shots last a few seconds at most, one critic wrote in 1985, and the rapid-fire editing never lets up. Another calls the breakneck speed of the story a Spielberg trademark, and says more happens here than in six ordinary action films.",
+          "spoiler": "none",
+          "sources": ["sterritt", "ebert"]
+        },
+        {
+          "text": "Making the shots match was hard. Donner says the cast were never on the same marks, the spots where actors are meant to be: every time there was a cut, they were all over the place, because their instincts told them to go there.",
+          "spoiler": "none",
+          "sources": ["donner-yahoo"]
+        },
+        {
+          "text": "In one shot a gold coin lines up with rocks in the sea. The rocks did not exist, says McAlister, so the shot had to be a visual effect. Carson remembers the challenge: the coin had to be crisp up close, which leaves anything in the distance soft.",
+          "spoiler": "light",
+          "sources": ["mcalister", "carson"]
+        }
+      ],
+      "after": {
+        "text": "The drop under the organ chamber was supposed to say absolute death. McAlister is still not really happy with it, because it did not look like instant death. George was a little disappointed too: the model ship was shown very backlit and very far away.",
+        "spoiler": "full",
+        "sources": ["mcalister", "george"]
+      }
+    },
+    "sound": {
+      "title": "Everyone talking at once",
+      "notes": [
+        {
+          "text": "All the kids talk at once, all the time, says one critic, who could not understand much of it early on and wants the film played loud, with extra treble. Another hears a babbling barrage of wisecracks, shrieks and screams, with music in any gap.",
+          "spoiler": "none",
+          "sources": ["ebert", "sterritt"]
+        },
+        {
+          "text": "Dave Grusin was better known for jazz than for symphonic scores. One critic says he delivered on all counts, with an infectious theme for the crooks and a warm, nostalgic one for the kids. Another hears an awkward blend of influences from three other composers.",
+          "spoiler": "none",
+          "sources": ["broxton", "clemmensen"]
+        },
+        {
+          "text": "Overlapping dialogue was unheard of back then, says Quan, because of the editing: one actor always finished before another spoke. A critic who turned the volume up cringed at the yelling, and enjoyed the film far more on low volume with subtitles.",
+          "spoiler": "none",
+          "sources": ["quan", "knight"]
+        }
+      ],
+      "after": {
+        "text": "In the climax the score borrows Max Steiner’s music for The Adventures of Don Juan. One critic calls the version boisterous, and hears a flash of the Superman march beside it. Another finds the borrowing jarringly unlike the rest of the score.",
+        "spoiler": "full",
+        "sources": ["broxton", "clemmensen"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Childhood",
+      "words": ["childhood", "childlike", "kid at heart", "amazement of a child", "when I was a kid", "let them be kids", "act like kids"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "The story reminded George of looking for adventure as a kid. Parents rarely show up, says one critic, and children are wiser anyway.",
+          "spoiler": "none",
+          "sources": ["george", "sterritt"]
+        },
+        {
+          "pillar": "acting",
+          "text": "The cast were just being themselves, says Quan. Columbus calls Donner a kid at heart, with the energy and humour of a teenager.",
+          "spoiler": "none",
+          "sources": ["quan", "columbus"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Donner kept the pirate ship from the young cast. He was looking for the amazement of a child.",
+          "spoiler": "full",
+          "sources": ["donner-lamag"]
+        },
+        {
+          "pillar": "sound",
+          "text": "They were kids, says Quan, so they talked over one another. One critic, surprised that they act like kids, could not take the screeching.",
+          "spoiler": "none",
+          "sources": ["quan", "knight"]
+        }
+      ]
+    },
+    {
+      "name": "Friendship",
+      "words": ["friendship", "solidarity", "kinship", "like a big family"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "The friendships are the one constant as the genres shift, says one critic. Another sees a collective effort, not a single chosen hero.",
+          "spoiler": "none",
+          "sources": ["horner", "volpert"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Their kinship feels natural to one critic. Quan says the cast were like a big family, with fighting, love and laughter.",
+          "spoiler": "none",
+          "sources": ["eggert", "quan"]
+        },
+        {
+          "pillar": "sound",
+          "text": "The warm theme for the kids, on strings and brass, is intended to reflect their friendship and closeness, says one critic.",
+          "spoiler": "none",
+          "sources": ["broxton"]
+        }
+      ]
+    },
+    {
+      "name": "Home",
+      "words": ["foreclos", "their homes", "seaside home"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Everybody joins in just to save Mikey’s house, says one critic, who sees the foreclosure as a symbol of a world where communities are expendable.",
+          "spoiler": "light",
+          "sources": ["volpert"]
+        },
+        {
+          "pillar": "staging",
+          "text": "The neighbourhood has lots of beautiful houses. One critic cannot tell what put so many families there into hardship at the same time.",
+          "spoiler": "light",
+          "sources": ["lussier"]
+        },
+        {
+          "pillar": "sound",
+          "text": "The kids’ theme is also intended to reflect their longing to remain in their seaside home, says one critic.",
+          "spoiler": "none",
+          "sources": ["broxton"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The town by daylight",
+      "notice": "The houses and the businesses. Does it look like a place where fifty families cannot pay their mortgages?",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["lussier"]
+    },
+    {
+      "trigger": "All the kids together",
+      "notice": "How they tease and bicker, but also support each other.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["horner"]
+    },
+    {
+      "trigger": "Several voices at once",
+      "notice": "How much of it you can understand.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["ebert"]
+    },
+    {
+      "trigger": "Music for the crooks",
+      "notice": "Their upbeat theme: a full orchestra, with a ticking synthesizer and drum pads.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["broxton"]
+    },
+    {
+      "trigger": "A gold coin and the sea",
+      "notice": "The coin is crisp up close. The rocks it lines up with were never in the ocean.",
+      "pillar": "camera",
+      "spoiler": "light",
+      "sources": ["carson", "mcalister"]
+    },
+    {
+      "trigger": "Something crashing down",
+      "notice": "How short the shots are, and how quickly the editing moves from one to the next.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["sterritt"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is all that noise fun?",
+      "views": [
+        {
+          "text": "Entertaining, though it is loud, vulgar and obvious.",
+          "quote": { "text": "in a nerve-bending sort of way", "source": "sterritt" },
+          "spoiler": "none",
+          "sources": ["sterritt"]
+        },
+        {
+          "text": "Often exhilarating while it is happening, and less so afterward.",
+          "quote": { "text": "the high energy without the sweetness", "source": "ebert" },
+          "spoiler": "none",
+          "sources": ["ebert"]
+        },
+        {
+          "text": "The constant arguing is a test of patience. The film has many strengths, but stirs no passion.",
+          "spoiler": "none",
+          "sources": ["eggert"]
+        },
+        {
+          "text": "The early scenes are enjoyable. The adventure is bland, and the yelling is too much.",
+          "quote": { "text": "Super annoying", "source": "knight" },
+          "spoiler": "light",
+          "sources": ["knight"]
+        }
+      ]
+    },
+    {
+      "question": "Does the story hold up?",
+      "views": [
+        {
+          "text": "An adult finds a few holes in the premise. None of it actually matters.",
+          "quote": { "text": "the ultimate kid wish-fulfillment story", "source": "lussier" },
+          "spoiler": "light",
+          "sources": ["lussier"]
+        },
+        {
+          "text": "Kids don’t see genre, and neither does the film. Jumping between so many gives it an innocent feel.",
+          "quote": { "text": "unbridled imagination", "source": "horner" },
+          "spoiler": "none",
+          "sources": ["horner"]
+        },
+        {
+          "text": "Logic has to be left at the door, and the closing scene is hard to forgive.",
+          "quote": { "text": "so ridiculously contrived", "source": "clemmensen" },
+          "spoiler": "light",
+          "sources": ["clemmensen"]
+        }
+      ]
+    },
+    {
+      "question": "Does the music work?",
+      "views": [
+        {
+          "text": "Yes. The action music can be unfocused, but the detailed writing of the themes rewards attention.",
+          "quote": { "text": "there’s treasure to be found", "source": "broxton" },
+          "spoiler": "none",
+          "sources": ["broxton"]
+        },
+        {
+          "text": "It is merely functional, a mixed bag of conflicting styles, for all its adventurous personality.",
+          "spoiler": "none",
+          "sources": ["clemmensen"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Quan and Astin were rehearsing off the set when Quan said booty traps and Astin corrected it to booby traps. They paused, looked at each other, and decided to do it exactly like that. It was not in the script.",
+      "spoiler": "none",
+      "sources": ["quan-expo"]
+    },
+    {
+      "text": "Brolin says he ruined the first half-day of filming. Every time they yelled action he laughed, he guesses out of nerves, until Spielberg came up and told him that this costs money.",
+      "spoiler": "none",
+      "sources": ["brolin"]
+    },
+    {
+      "text": "The cinematographer, Nick McLean, kept going to another stage, so he asked McAlister to light the pirate ship and walked away. McAlister had no idea how, and lit it like a miniature, scaled up. McLean changed only one thing.",
+      "spoiler": "full",
+      "sources": ["mcalister"]
+    },
+    {
+      "text": "Donner tried to save the pirate ship. He says he called every amusement park in the United States and offered to deliver it to them. It had to be destroyed, and he found that heartbreaking.",
+      "spoiler": "full",
+      "sources": ["donner-lamag"]
+    }
+  ],
+  "facts": {
+    "frame": { "ratio": 2.39, "url": "https://www.wikidata.org/wiki/Q636043" }
+  },
+  "reading": [
+    {
+      "title": "35 Years Ago, ‘The Goonies’ Came to Life on This Massive Burbank Soundstage",
+      "author": "Jared Cowan",
+      "outlet": "Los Angeles Magazine",
+      "year": 2020,
+      "kind": "interview",
+      "minutes": 11,
+      "spoiler": "full",
+      "url": "https://lamag.com/l-a-on-screen/goonies-filming-history/",
+      "covers": "Donner, the art director and the stage foreman on building the largest set.",
+      "sources": ["donner-lamag", "carter"]
+    },
+    {
+      "title": "“Never Say Die!”: Revisiting ILM’s Visual Effects Contributions as ‘The Goonies’ Turns 40",
+      "author": "Clayton Sandell",
+      "outlet": "ILM.com",
+      "year": 2025,
+      "kind": "interview",
+      "minutes": 11,
+      "spoiler": "full",
+      "url": "https://www.ilm.com/goonies-40-anniversary-ilm-oral-history",
+      "covers": "Four effects artists on the models, paintings and trick shots.",
+      "sources": ["mcalister", "carson", "george"]
+    },
+    {
+      "title": "The Goonies",
+      "author": "Brian Eggert",
+      "outlet": "Deep Focus Review",
+      "year": 2020,
+      "kind": "review",
+      "minutes": 11,
+      "spoiler": "full",
+      "url": "https://www.deepfocusreview.com/reviews/the-goonies/",
+      "covers": "A long review on Spielberg’s part in the film and on nostalgia.",
+      "sources": ["eggert"]
+    },
+    {
+      "title": "“The Goonies” is still a guide to surviving hard times",
+      "author": "Megan Volpert",
+      "outlet": "Salon",
+      "year": 2025,
+      "kind": "essay",
+      "minutes": 5,
+      "spoiler": "full",
+      "url": "https://www.salon.com/2025/06/07/40-years-later-the-goonies-is-still-a-treasure",
+      "covers": "A reading of the film as a story about community and foreclosure.",
+      "sources": ["volpert"]
+    },
+    {
+      "title": "The Goonies – Dave Grusin",
+      "author": "Jonathan Broxton",
+      "outlet": "Movie Music UK",
+      "year": 2015,
+      "kind": "review",
+      "minutes": 6,
+      "spoiler": "light",
+      "url": "https://moviemusicuk.us/2015/06/11/the-goonies-dave-grusin/",
+      "covers": "The score, theme by theme.",
+      "sources": ["broxton"]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Cut",
+      "definition": "An instant change from one framing to another.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Editing",
+      "definition": "Choosing and joining the shots. In the finished film, how the shots relate to each other.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Reviews at RogerEbert.com, The New York Times (Janet Maslin), The Washington Post (Paul Attanasio), The Guardian (Peter Bradshaw, on inkl) and the Michigan Daily archive",
+      "why": "The sites refused automated requests or the page was gone. Ebert is cited from the long extract in The Astorian. The others are worth reading by hand."
+    },
+    {
+      "what": "The Guardian’s 2025 oral history with the cast and crew, and Empire’s 2021 feature",
+      "why": "The Guardian page refused, and the Empire page returned no text. Columbus’s comparison of Donner’s method with Altman was seen only in search results, so it is not used."
+    },
+    {
+      "what": "Dave Grusin interview at runmovies.eu; The Digital Bits, DVD Talk, Cracked, AFI Catalog and JoBlo pages",
+      "why": "Their sites refused automated requests, so there is no composer’s voice in the pack. The Grusin interview is the one most worth reading by hand."
+    },
+    {
+      "what": "Influences: Captain Blood, The Adventures of Don Juan, the Indiana Jones films",
+      "why": "Critics and journalists name them. No maker was found saying the film was worked from them, so the list is empty."
+    },
+    {
+      "what": "Average shot length, minutes of music and words for the sound picture",
+      "why": "No source states the first two, and no two people use the same listed word about the music."
+    },
+    {
+      "what": "Length of the pirate ship and time taken to build it",
+      "why": "Sources disagree: 105 feet or 138 feet, two and a half months or six."
+    },
+    {
+      "what": "The Color Culture cinematography analysis and Easy Sociology article",
+      "why": "Both make technical or academic claims without saying where they come from."
+    },
+    {
+      "what": "Reviews by the critic who signs as Vern, Sezín Devi Koehler (Black Girl Nerds), Matt DeCristo (The Movie Buff) and J. Sheppard (Set the Tape), read in full",
+      "why": "The first uses a pseudonym. What the others say is largely covered by critics already cited."
+    },
+    {
+      "what": "Encyclopedia, trivia and aggregator pages",
+      "why": "Not named, first-hand sources."
+    }
+  ]
+}
