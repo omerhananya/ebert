@@ -1,6 +1,6 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
-import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawDebate, drawHung, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, groundOf, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { chaptersOn } from './lessons.ts';
 import { begun, clockOf, inOrder, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
@@ -356,7 +356,7 @@ export function Stories({ film, pack, watched }: PageProps) {
   const stories = pack.anecdotes.filter((a) => sourcesFor(pack, a).length), many = stories.length > 1;
   const around = (i: number) => (i + stories.length) % stories.length;
   const cards = useRef<(HTMLElement | null)[]>([]);
-  const turn = useRef({ now: 0, frame: 0, start: null as null | { x: number; y: number; width: number }, moved: false });
+  const turn = useRef({ now: 0, frame: 0, start: null as null | { x: number; y: number; width: number }, moved: false, waits: false });
 
   // `part` runs from -1, turned back to the story before, through 0 to 1, turned on to the next.
   const show = (part: number) => {
@@ -396,7 +396,7 @@ export function Stories({ film, pack, watched }: PageProps) {
       const done = Math.min(1, (performance.now() - began) / time);
       show(from + (to - from) * (1 - (1 - done) ** 3));
       if (done < 1) turn.current.frame = requestAnimationFrame(step);
-      else { turn.current.now = 0; if (to) setAt(around(at + to)); }
+      else { turn.current.now = 0; if (to) setAt(around(at + to)); else if (turn.current.waits) { turn.current.waits = false; settle(1); } }
     };
     turn.current.frame = requestAnimationFrame(step);
   };
@@ -425,8 +425,10 @@ export function Stories({ film, pack, watched }: PageProps) {
       settle(Math.abs(across) > 0.18 ? (across > 0 ? 1 : -1) : 0);
     },
     onPointerCancel: () => { if (turn.current.start && turn.current.moved) settle(0); turn.current.start = null; },
-    onClick: (e: MouseEvent) => { if (many && !turn.current.moved && !turn.current.now && !(e.target as HTMLElement).closest('a')) settle(1); },
+    // A touch while a card is still turning counts once that has landed.
+    onClick: (e: MouseEvent) => { if (!many || turn.current.moved || (e.target as HTMLElement).closest('a')) return; if (turn.current.now) turn.current.waits = true; else settle(1); },
   };
+  useEffect(() => { if (turn.current.waits) { turn.current.waits = false; settle(1); } }, [at]);
   // The same for a keyboard, or a screen reader.
   const keys = (e: KeyboardEvent) => {
     const to = e.key === 'ArrowLeft' ? -1 : ['ArrowRight', 'Enter', ' '].includes(e.key) ? 1 : 0;

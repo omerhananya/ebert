@@ -1,5 +1,5 @@
 // The paper a note is written on, with a question on it. The next question is the sheet behind.
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { placeOf, type Question } from './ask.ts';
 import { moving } from './picture.tsx';
 
@@ -15,7 +15,7 @@ const Asks = ({ sheet }: { sheet: Asked }) => sheet.text ? <><p class="paper-que
 /** `turn` opens another sheet and is left out once something is written, so the question never changes over words. `corner` takes the question off, or brings it back. */
 export function Sheets({ now, before, after, turn, corner, text, write }: { now: Asked; before: Asked; after: Asked; turn?: (to: Asked) => void; corner: () => void; text: string; write: (text: string) => void }) {
   const box = useRef<HTMLDivElement>(null), top = useRef<HTMLDivElement>(null), under = useRef<HTMLDivElement>(null);
-  const hand = useRef({ now: 0, frame: 0, start: null as null | { x: number; y: number; width: number }, moved: false });
+  const hand = useRef({ now: 0, frame: 0, start: null as null | { x: number; y: number; width: number }, moved: false, waits: false });
 
   // `part` runs from -1, gone to the right, through 0 to 1, gone to the left. The sheet behind straightens as this one leaves.
   const show = (part: number) => {
@@ -50,9 +50,12 @@ export function Sheets({ now, before, after, turn, corner, text, write }: { now:
       show(from + (to - from) * (1 - (1 - done) ** 3));
       if (done < 1) hand.current.frame = requestAnimationFrame(step);
       else if (to) turn?.(to > 0 ? after : before); // the new question puts the sheet back; see above
+      else if (hand.current.waits) { hand.current.waits = false; settle(1); }
     };
     hand.current.frame = requestAnimationFrame(step);
   };
+  // A touch while a sheet is still turning counts once that has landed.
+  useEffect(() => { if (hand.current.waits) { hand.current.waits = false; if (turn) settle(1); } }, [now.id]);
   const drag = turn && {
     onPointerDown: (e: PointerEvent) => {
       hand.current.moved = false;
@@ -89,7 +92,7 @@ export function Sheets({ now, before, after, turn, corner, text, write }: { now:
           <Mark cross={!!now.text} />
         </button>
       </div>
-      {turn && <button class="next-sheet" aria-label="Next question" onClick={() => { if (!hand.current.now && !hand.current.moved) settle(1); }} />}
+      {turn && <button class="next-sheet" aria-label="Next question" onClick={() => { if (hand.current.moved) return; if (hand.current.now) hand.current.waits = true; else settle(1); }} />}
     </div>
   );
 }

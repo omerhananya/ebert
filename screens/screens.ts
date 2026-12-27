@@ -668,3 +668,47 @@ test('the Guide is whole when it opens: at once, from a link, and with its words
   assert.deepEqual(errors, []);
   await own.close();
 });
+
+test('every touch counts: twice on the shelf, a finger that strays, the words, and a card that still turns', async () => {
+  const { page, phone: own, errors } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  /** A finger on whatever is at the middle of `what`, with the click that a phone adds. */
+  const touch = (what: string, strays = 0) => page.evaluate(async ([what, strays]) => {
+    Element.prototype.setPointerCapture = () => {}; Element.prototype.hasPointerCapture = () => true;
+    const box = document.querySelector(what as string)!.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2, to = x + Number(strays), on = document.elementFromPoint(x, y)!;
+    const how = (clientX: number) => ({ bubbles: true, clientX, clientY: y, pointerId: 1, isPrimary: true, pointerType: 'touch' });
+    on.dispatchEvent(new PointerEvent('pointerdown', how(x)));
+    await new Promise((done) => setTimeout(done, 40));
+    if (strays) on.dispatchEvent(new PointerEvent('pointermove', how(to)));
+    on.dispatchEvent(new PointerEvent('pointerup', how(to)));
+    if (Math.abs(Number(strays)) < 10) on.dispatchEvent(new MouseEvent('click', { ...how(to), detail: 1, cancelable: true }));
+  }, [what, strays]);
+  const tonight = async () => { await visit(page, ''); await page.locator('.shelf button').nth(1).waitFor(); };
+  for (const rest of [0, 150, 500]) {
+    await tonight();
+    const name = await page.locator('.shelf button').nth(1).getAttribute('aria-label');
+    await touch('.shelf button:nth-child(2)');
+    await page.waitForTimeout(rest);
+    await touch('.shelf button:nth-child(2)');
+    await until(`the film opens after ${rest} ms`, async () => /^film\/[^/]+$/.test(await at(page)));
+    await page.locator('main h1', { hasText: name! }).first().waitFor();
+  }
+  for (const strays of [0, 12, 20]) { await tonight(); await touch('.large', strays); await until(`the film opens though the finger strayed ${strays}`, async () => (await at(page)).startsWith('film/')); }
+  // As far as this it is a swipe, and one that was too short: nothing opens.
+  await tonight(); await touch('.large', 28); await page.waitForTimeout(400);
+  assert.equal(await at(page), '');
+  await tonight(); await touch('.tonight .words-of'); await until('the film opens from its words', async () => (await at(page)).startsWith('film/'));
+  // Two quick touches on the anecdotes turn two cards, and on the paper two sheets.
+  await visit(page, `film/${FILM}/stories`);
+  const card = async () => Number(/\d+/.exec(await page.locator('.stack-of').getAttribute('aria-label') ?? '')![0]);
+  assert.equal(await card(), 1);
+  await touch('.stack-of'); await touch('.stack-of');
+  await until('two cards are turned', async () => await card() === 3);
+  await visit(page, `film/${FILM}/write`);
+  await page.locator('.next-sheet').waitFor();
+  await page.evaluate(() => { const on = document.querySelector('.top-sheet [aria-live]')!, seen = ((window as any).asked = [on.textContent]); new MutationObserver(() => { if (seen.at(-1) !== on.textContent) seen.push(on.textContent); }).observe(on, { subtree: true, childList: true, characterData: true }); });
+  await touch('.next-sheet'); await touch('.next-sheet');
+  await until('two sheets are turned', async () => await page.evaluate(() => (window as any).asked.length) === 3);
+  assert.deepEqual(errors, []);
+  await own.close();
+});

@@ -21,7 +21,7 @@ Every push to `main` tests, builds and deploys to <https://omerhananya.github.io
 
 A pull request into `main` runs four checks: `check` (packs, tests, and the build), `screens` (the built app in WebKit), `packages` (known holes in any package, with `npm audit`), and `code` (mistakes in the code and the workflows, with CodeQL). The last two stop at anything high or critical, and run again on `main` every week.
 
-A pull request that only changes `packs/` is checked on its own branch, so there is nothing to approve, and `code` passes at once because there is no code to look at. The name of its branch has to begin with `pack/`.
+A pull request that only changes `packs/` is checked on its own branch, so there is nothing to approve, and `code` passes at once because there is no code to look at. The name of its branch has to begin with `pack/`. GitHub does not count checks that a workflow started, so those of a new pack are also reported to it as commit statuses, by the last job of each run.
 
 ## The Worker
 
