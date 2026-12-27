@@ -1,9 +1,9 @@
 // A craft term, explained on a card where it is used.
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { chapterOf } from './lessons.ts';
-import { sourcesFor, withTerms, type Pack, type Term } from './pack.ts';
-import { By } from './parts.tsx';
+import { BOOKS, chapterOf, termsFor, withLines, type Cited } from './lessons.ts';
+import { sourcesFor, type Pack, type Term, withTerms } from './pack.ts';
+import { By, Outside } from './parts.tsx';
 import { moving } from './picture.tsx';
 import { route } from './way.ts';
 
@@ -17,15 +17,21 @@ export const Lead = ({ said, open }: { said: string; open: () => void }) => (
   </span>
 );
 
-/** Text from a pack, with a line under each term it explains. */
-export function Told({ pack, text }: { pack: Pack; text: string }) {
-  return <Marked text={text} terms={pack.terms.filter((t) => sourcesFor(pack, t).length)} by={(t) => <By pack={pack} item={t} />} onto={toGuide} />;
+/** Who said it, and in which book. */
+export function From({ cited }: { cited: Pick<Cited, 'source'> }) {
+  const book = BOOKS.find((b) => b.id === cited.source)!, by = `${book.person} (${book.title})`;
+  return <p class="caption by">{book.url ? <Outside href={book.url}>{by}</Outside> : by}</p>;
 }
 
-/** Text with a line under each of the terms in it. `by` says where the meaning of a term comes from, and `onto` where to read more. */
-export function Marked({ text, terms, by, onto }: { text: string; terms: Term[]; by: (term: Term) => ComponentChildren; onto?: (term: Term) => string | undefined }) {
+/** Text from a pack, with a line under the craft terms in it. `page` is all the text it stands among, so that a term has its line only once there. */
+export function Told({ pack, text, page = [text] }: { pack: Pack; text: string; page?: string[] }) {
+  const parts = withLines(page, termsFor(pack))[page.indexOf(text)];
+  return <Marked parts={parts} by={(t) => (sourcesFor(pack, t).length ? <By pack={pack} item={t} /> : <From cited={{ source: t.sources[0] }} />)} onto={toGuide} />;
+}
+
+/** Text cut into pieces, with a line under each that is a term. `by` says where the meaning of a term comes from, and `onto` where to read more. */
+export function Marked({ parts, by, onto }: { parts: ReturnType<typeof withTerms>; by: (term: Term) => ComponentChildren; onto?: (term: Term) => string | undefined }) {
   const [open, setOpen] = useState<Term | null>(null);
-  const parts = withTerms(text, terms);
   return (
     <>
       {parts.map((part, i) => (typeof part === 'string' ? part : <Lead key={i} said={part.said} open={() => setOpen(part.term)} />))}

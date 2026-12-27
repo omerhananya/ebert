@@ -144,7 +144,8 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 A craft term is explained where it is used. Chosen on 25 December 2026 from boards 62 and 75.
 
 - The word has a line under it in the film's first colour, worn like any other. On a wave in Debate the line has the colour of the words.
-- In the Guide the words with a line need not be the term itself: `the whole room first` leads to Establishing shot. A long link breaks over lines like any other words.
+- **Few lines, each worth a touch** (Omer's note, 27 December 2026): a term has its line once on a page, two in a paragraph and four on a page at most. A word that also means something else has none, unless the pack says it is meant.
+- In the Guide and in a pack the words with a line need not be the term itself: `the whole room first` leads to Establishing shot. A long link breaks over lines like any other words.
 - A touch brings up a paper card from below, over the page it belongs to. The two cards behind it take the film's two main colours, as in Anecdotes. A touch anywhere, or a flick down, sends it away.
 - When a chapter of the Guide is about the term, the card leads on to it: `Read more`.
 

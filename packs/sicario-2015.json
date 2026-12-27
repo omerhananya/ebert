@@ -703,6 +703,18 @@
   ],
   "terms": [
     {
+      "term": "Long take",
+      "said": ["holding shots longer", "long-held shot"],
+      "definition": "A shot that goes on for an unusually long time before the next one.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Cut",
+      "said": ["a lot of cuts", "a single cut"],
+      "definition": "An instant change from one framing to another.",
+      "sources": ["film-art"]
+    },
+    {
       "term": "Long shot",
       "definition": "A framing that shows things small. Someone standing would be nearly as tall as the screen.",
       "sources": ["film-art"]

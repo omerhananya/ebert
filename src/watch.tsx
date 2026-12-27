@@ -68,7 +68,7 @@ function Swiped({ film, pack, name, parts, on }: { film: Film; pack?: Pack; name
       }} />
       <div class="pages" ref={row} onScroll={(e) => { if (!moving()) turned(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth)); }} tabIndex={0} role="region" aria-label={`${name}. Swipe for the next page.`}>
         {parts.map((part) => (
-          <section key={part.head}><div><h2 class={part.long ? 'long' : undefined}>{part.head}</h2>{part.from ? <div class="known"><Poster film={part.from} /><p>{part.text}</p></div> : pack && <><p class="reading"><Told pack={pack} text={part.text} /></p><By pack={pack} item={part} /></>}</div></section>
+          <section key={part.head}><div><h2 class={part.long ? 'long' : undefined}>{part.head}</h2>{part.from ? <div class="known"><Poster film={part.from} /><p>{part.text}</p></div> : pack && <><p class="reading"><Told pack={pack} text={part.text} page={parts.filter((p) => !p.from).map((p) => p.text)} /></p><By pack={pack} item={part} /></>}</div></section>
         ))}
       </div>
       <a class="btn primary label" href={filmPath(film, on[1] || undefined)}>{on[0]}</a>

@@ -444,6 +444,18 @@
     { "title": "The Silence", "year": 1963, "sources": ["anderson-sbs"] }
   ],
   "terms": [
+    {
+      "term": "Cut",
+      "said": ["fewer cuts"],
+      "definition": "An instant change from one framing to another.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Framing",
+      "said": ["his framing"],
+      "definition": "Using the edges of the frame to choose and arrange what will be seen.",
+      "sources": ["film-art"]
+    },
     { "term": "Aspect ratio", "definition": "The width of the frame in relation to its height.", "sources": ["film-art"] },
     { "term": "Whip pan", "definition": "The camera turns to the side so fast that the picture blurs into streaks. It can hide a cut from one scene to the next.", "sources": ["film-art"] }
   ],

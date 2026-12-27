@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
 import { drawIdea, IDEAS } from '../src/ideas.ts';
-import { chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, TERMS, type Chapter, type Guide } from '../src/lessons.ts';
+import { asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
 import { COOL, PALE, WARM } from '../src/scene.ts';
@@ -131,4 +131,14 @@ test('guide: in Cut, the film goes to the other one before the words are over, o
 test('guide: its colours are those of the design system', () => {
   const colours = read('../design/project/tokens.json').color.tokens as { name: string; value: string }[];
   assert.deepEqual(['orange', 'sand', 'blue'].map((n) => colours.find((c) => c.name === `guide-${n}`)?.value), [WARM, PALE, COOL]);
+});
+
+test('terms: once on a page, two in a paragraph and four on a page at most', () => {
+  const lines = (...texts: string[]) => withLines(texts, TERMS.map(asTerm)).map((parts) => parts.flatMap((p) => (typeof p === 'string' ? [] : [p.term.term])));
+  assert.deepEqual(lines('A jump cut, a whip pan, and a close-up.', 'A jump cut and a close-up.', 'A long take, a crane shot.'), [['Jump cut', 'Whip pan'], ['Close-up'], ['Long take']]);
+});
+test('terms: those marked in every pack are in the Guide, and one a pack explains is not there twice', () => {
+  assert.deepEqual(PLAIN_TERMS.filter((t) => !TERMS.some((m) => m.term === t)), []);
+  const at = new URL('../packs/', import.meta.url);
+  for (const file of readdirSync(at).filter((name) => name.endsWith('.json'))) { const pack = JSON.parse(readFileSync(new URL(file, at), 'utf8')); const names = termsFor(pack).map((t) => t.term); assert.equal(new Set(names).size, names.length); }
 });

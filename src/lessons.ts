@@ -1,7 +1,7 @@
 // The Guide's own text, and where the packs talk about the same things.
 import guide from '../content/guide.json' with { type: 'json' };
 import { isWatched, plain, type Film, type Library } from './library.ts';
-import { PILLARS, sourcesFor, withTerms, type Pack, type PackNote, type Pillar } from './pack.ts';
+import { PILLARS, sourcesFor, withTerms, type Pack, type PackNote, type Pillar, type Term } from './pack.ts';
 
 export interface Book { id: string; person: string; title: string; year: number; url?: string }
 /** Something a book says, and where in it. */
@@ -57,6 +57,31 @@ export const chapterOf = (term: string) => {
   const listed = CHAPTERS.filter((c) => among(termsOf(c), term));
   return listed.find((c) => among(c.words, term)) ?? listed[0];
 };
+
+/** Terms that mean nothing else in a sentence about a film, so every pack has a line under them. Cut, plot, or long shot can mean something else: a pack has to say so itself. */
+export const PLAIN_TERMS = ['Aspect ratio', 'Backlighting', 'Canted framing', 'Cinematography', 'Close-up', 'Continuity editing', 'Crane shot', 'Crosscutting', 'Deep focus', 'Depth of field', 'Diegetic sound', 'Editing', 'Elliptical editing', 'Establishing shot', 'Extreme close-up', 'Extreme long shot', 'Eyeline match', 'Film noir', 'Focal length', 'Graphic match', 'Handheld camera', 'High-key lighting', 'Jump cut', 'Key light', 'Long take', 'Low-key lighting', 'Match on action', 'Medium close-up', 'Medium shot', 'Mise-en-scène', 'Montage sequence', 'Nondiegetic sound', 'Point-of-view shot', 'Racking focus', 'Shot/reverse shot', 'Sound bridge', 'Three-point lighting', 'Tracking shot', 'Whip pan', 'Zoom lens'];
+const MOST_IN_ONE = 2, MOST_ON_PAGE = 4;
+/** A term as a card shows it. */
+export const asTerm = (m: Meaning): Term => ({ term: m.term, definition: m.text, sources: [m.source] });
+/** The terms a pack's text can lead to: its own, and those of the Guide that are always meant. */
+export function termsFor(pack: Pack): Term[] {
+  const own = pack.terms.filter((t) => sourcesFor(pack, t).length);
+  return [...own, ...TERMS.filter((m) => PLAIN_TERMS.includes(m.term) && !among(own.map((t) => t.term), m.term)).map(asTerm)];
+}
+/** The paragraphs of one page, cut where a term gets its line: each term once on the page, two in a paragraph and four on the page at most, the first ones first. */
+export function withLines(texts: string[], terms: Term[]): ReturnType<typeof withTerms>[] {
+  const used = new Set<Term>();
+  return texts.map((text) => {
+    let here = 0;
+    // Each is found first and only then left out, so that no shorter term is seen inside a longer one that already has its line.
+    return withTerms(text, terms).reduce<ReturnType<typeof withTerms>>((parts, part) => {
+      const before = parts.at(-1), marked = typeof part !== 'string' && !used.has(part.term) && here < MOST_IN_ONE && used.size < MOST_ON_PAGE;
+      if (marked) { used.add(part.term); here++; return [...parts, part]; }
+      const said = typeof part === 'string' ? part : part.said;
+      return typeof before === 'string' ? [...parts.slice(0, -1), before + said] : [...parts, said];
+    }, []);
+  });
+}
 
 const uses = (text: string, word: string) => withTerms(text, [{ term: word, definition: '', sources: [] }]).some((part) => typeof part !== 'string');
 

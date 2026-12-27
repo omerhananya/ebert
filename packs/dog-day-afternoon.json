@@ -602,6 +602,12 @@
   "drewOn": [],
   "terms": [
     {
+      "term": "Cut",
+      "said": ["quick cuts"],
+      "definition": "An instant change from one framing to another.",
+      "sources": ["film-art"]
+    },
+    {
       "term": "Close-up",
       "definition": "A framing that shows something large, most often a person’s head from the neck up, or a thing of about that size.",
       "sources": ["film-art"]

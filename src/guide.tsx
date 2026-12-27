@@ -4,7 +4,7 @@ import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'prea
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
 import { drawIdea, drawScene, ideaOf } from './drawings.ts';
-import { BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
+import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
 import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
 import { type Pillar, type Term } from './pack.ts';
@@ -15,7 +15,7 @@ import { Picture, useBeads } from './picture.tsx';
 import { namedAs, shownAs, wantNamed, wantStrangers } from './details.ts';
 import { COOL, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { useStore } from './store.ts';
-import { Card, Lead } from './terms.tsx';
+import { Card, From, Lead } from './terms.tsx';
 import { posterUrl } from './tmdb.ts';
 
 /** `from` is the page of a film whose term led here. The way back goes there, with that film's poster and colours. */
@@ -146,12 +146,6 @@ export function ChapterRail({ chapter, tail }: { chapter: string; tail: string }
   return <Beads key={part.id} path={(to) => `#/guide/${to}${tail}`} stops={part.chapters.map((c) => ({ page: c, name: named(c).name }))} page={chapter} quiet />;
 }
 
-/** Who said it, and in which book. */
-function From({ cited }: { cited: Cited }) {
-  const book = BOOKS.find((b) => b.id === cited.source)!, by = `${book.person} (${book.title})`;
-  return <p class="caption by">{book.url ? <Outside href={book.url}>{by}</Outside> : by}</p>;
-}
-const asTerm = (m: Meaning): Term => ({ term: m.term, definition: m.text, sources: [m.source] });
 /** Where to read more about a term. */
 type Leads = (term: string) => string | undefined;
 const meaning = (term: string) => TERMS.find((m) => m.term === term)!;
