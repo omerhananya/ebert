@@ -201,7 +201,7 @@
       "ask": "What if you move closer?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 186 to 190, 199, and 200",
+      "at": "pages 185 to 190, 199, and 200",
       "words": [
         "framing",
         "frame",
@@ -304,7 +304,7 @@
       ],
       "is": [
         "A {cut|Cut} goes from one shot to another in an instant. It is the most common way to join two shots.",
-        "How long each shot lasts makes a rhythm. Shots of the same length make a steady beat, and shorter and shorter ones make it quicken. Before the birds attack in *The Birds*, four shots go like this:"
+        "How long each shot lasts makes a rhythm. Shots of the same length make a steady beat, and shorter and shorter ones make it quicken. As the birds begin to attack in *The Birds*, four shots go like this:"
       ],
       "does": "Quick shots leave us little time to think, and they excite us. The moment of a cut matters too. Someone says “I love you”. The film can cut at once to {the one who hears it|Shot/reverse shot}, or stay a while with the one who said it. Or the words {go on over the next shot|Dialogue overlap}, and we hardly notice the change. The editor Tom Rolf says that the choice changes who we feel for.",
       "drawing": {
@@ -317,7 +317,7 @@
         {
           "name": "Why cut at all",
           "text": [
-            "That scene in *The Birds* could have been {a single shot|Long take}, with the people near us and the window behind them. By cutting, Hitchcock decides when we look at Melanie, and when we see what she sees. Each cut to her makes her suddenly larger, like a small punch."
+            "That scene in *The Birds* could have been {a single shot|Long take}, with the people near us and the window behind them. By cutting, Hitchcock decides when we look at Melanie, and when we see what she sees. The cut to her makes her suddenly larger, like a small punch."
           ]
         }
       ],
@@ -355,7 +355,7 @@
         "silence"
       ],
       "is": [
-        "Music added to a film most often comes from outside the world of its story. We hear it, and we do not expect to see an orchestra. That is {nondiegetic sound|Nondiegetic sound}.",
+        "Most music in films is added from outside the world of the story. We hear it, and we do not expect to see an orchestra. That is {nondiegetic sound|Nondiegetic sound}.",
         "Some directors choose music that already exists. Others have it written, and then its rhythm, melody, volume, and instruments can each change what we feel."
       ],
       "does": "The same calm face can seem happy, excited, sad, or disturbed, depending on the music that goes with it. And once a tune belongs to someone, the tune is enough. In *Jaws*, two low notes tell us that the shark is on its way.",
@@ -659,7 +659,7 @@
           "title": "Fargo",
           "year": 1996,
           "tmdbId": 275,
-          "text": "How little these two do: a sunny, sensible policewoman, and a kidnapper who gets everything wrong."
+          "text": "How little these two have in common: a sunny, sensible policewoman, and a kidnapper who gets everything wrong."
         },
         {
           "title": "Le Samouraï",
@@ -761,13 +761,13 @@
       "name": "Horror",
       "ask": "What should we be afraid of?",
       "source": "film-art",
-      "at": "pages 335 and 341 to 344",
+      "at": "pages 332, 335, and 341 to 344",
       "words": [
         "horror",
         "monster"
       ],
       "is": [
-        "Most kinds of film are known by what they are about. Horror is known by what it does to us. It wants to shock us, and to disgust us. For that it needs a monster: something that breaks the rules of nature. It may be far too large, or dead and still walking, or a person who turns into something else.",
+        "A Western is known by what it is about. Horror is known by what it does to us. It wants to shock us, and to disgust us. For that it needs a monster: something that breaks the rules of nature. It may be far too large, or dead and still walking, or a person who turns into something else.",
         "It often begins with an attack on normal life. The others have to find out what it is. Those in charge will not believe them. Then someone has to stop it."
       ],
       "does": "We learn it from the people in the film. When they shrink back, so do we. E.T. is as unnatural as any monster. But he is no threat, and the children do not treat him as one. So it is not a horror film.",
@@ -1144,7 +1144,7 @@
       "ask": "What do you film first?",
       "when": "1893 to 1903",
       "source": "film-art",
-      "at": "pages 113, 114, 177, 178, and 459 to 462",
+      "at": "pages 113, 114, 177, 178, and 459 to 463",
       "words": [
         "early cinema",
         "silent film",
@@ -1153,7 +1153,7 @@
       ],
       "is": [
         "The first films were one shot each, and ran for a few minutes at most. Thomas Edison showed his to one person at a time, through a peephole. On December 28, 1895, the Lumière brothers showed theirs on a screen, in a café in Paris, to a whole room.",
-        "The Lumières took their camera to parks, beaches, and stations. Georges Méliès was a stage magician, and built a studio with trapdoors. One day, the story goes, his camera jammed in the street as a bus went by. When it ran again, a hearse stood there. On the screen the bus turned into a hearse."
+        "The Lumières took their camera to parks, beaches, and stations. So did Georges Méliès, a stage magician. One day, the story goes, his camera jammed in the street as a bus went by. When it ran again, a hearse stood there. On the screen the bus turned into a hearse. Soon he had a studio of his own, with trapdoors."
       ],
       "does": "We see something happen that never did. Nothing on the screen shows that the camera had stopped, so our eyes tell us it was magic. A plain street or a train coming in could hold people just as well.",
       "drawing": {
@@ -1334,7 +1334,7 @@
       "after": {
         "name": "How it ended",
         "text": [
-          "In 1929 they began to quarrel over politics, and soon the money for their films stopped too. Buñuel carried on alone for fifty years."
+          "In 1929 they began to quarrel over politics, and soon the money for their films stopped too. Some went on by themselves, and Buñuel did so for fifty years."
         ]
       }
     },
@@ -1344,7 +1344,7 @@
       "ask": "What do two shots add up to?",
       "when": "Soviet Union, 1924 to 1930",
       "source": "film-art",
-      "at": "pages 226, 259 to 262, and 472 to 475",
+      "at": "pages 226, 259 to 262, 436, and 472 to 475",
       "words": [
         "montage",
         "Eisenstein",
@@ -1393,7 +1393,7 @@
           "title": "Man with a Movie Camera",
           "year": 1929,
           "tmdbId": 26317,
-          "text": "A city with no story and no actors, held together by the cuts."
+          "text": "No story and no actors. Three cities, cut together as if they were one place on one day."
         },
         {
           "title": "Storm Over Asia",
@@ -1460,7 +1460,7 @@
           "title": "Umberto D.",
           "year": 1952,
           "tmdbId": 833,
-          "text": "A housemaid grinds the coffee in the morning. That is the whole scene."
+          "text": "A housemaid grinds the coffee in the morning, and the film takes its time over it."
         },
         {
           "title": "The Apple",
@@ -1557,7 +1557,7 @@
         "By 1969 the studios were losing more than 200 million dollars a year. People stayed at home with television. Then a few films, such as *Jaws* and *Star Wars*, made far more money than anyone had thought they would, and without famous stars.",
         "The studios learned to plan for that. A few huge films would earn enough to pay for smaller and riskier ones. In the business it is called a tentpole."
       ],
-      "does": "We often feel at home in these films, and surprised by them. Many of their directors had been to film school, and knew the old films by heart. They took cheap old kinds of story, such as the space adventure and the monster film, and made them with great care. Beside them were small films about ordinary people, where little is explained.",
+      "does": "We often feel at home in these films, and surprised by them. Many of their directors had been to film school, and knew the old films by heart. They took cheap old kinds of story, such as the space adventure and the monster film, and made them with great care. Beside them were small films about ordinary people and their everyday troubles.",
       "drawing": {
         "by": "is",
         "says": [
@@ -1823,7 +1823,7 @@
       ],
       "is": [
         "Every group of people has beliefs that seem so natural that nobody mentions them. A film made among them has those beliefs in it, whether or not anyone meant to put them there. The word for it is {ideology|Ideology}.",
-        "*Meet Me in St. Louis* is about a family that may have to move to New York. It never says that home is best. But it is told in four seasons, and every one begins by moving in towards the house."
+        "*Meet Me in St. Louis* is about a family that may have to move to New York. Only in its last lines does anyone say that home is best. Long before that, the film is told in four seasons, and every one begins by moving in towards the house."
       ],
       "does": "We nod along, and don’t notice that we have agreed to something. If a family’s life goes round like the seasons, it seems that it could not be any other way. Once we notice, we can enjoy the film and still ask what it leaves out.",
       "drawing": {
@@ -1925,7 +1925,7 @@
       "ask": "What if the end came first?",
       "pillar": "story",
       "source": "film-art",
-      "at": "pages 80 to 85",
+      "at": "pages 75, and 80 to 85",
       "words": [
         "flashback",
         "flashforward",
@@ -1998,7 +1998,7 @@
       ],
       "is": [
         "The opening tells us what kind of thing can happen here. About the first quarter of a film often goes into this. Some films begin by {telling us who everyone is|Narration}. Others throw us into the middle of something, and explain it later.",
-        "Then things narrow. At the climax only a few outcomes are left, and often no more than two."
+        "Then things narrow. At the climax only a few outcomes are left, and sometimes just two."
       ],
       "does": "At the start many things could happen, and we are curious. At the climax few still can, and we are tense. We know by then exactly what to hope for. That is why the relief of the people in a film can be ours as well.",
       "drawing": {
@@ -2059,7 +2059,7 @@
         "point-of-view shot"
       ],
       "is": [
-        "Most of the time a film watches people from outside. We see what they do, and hear what they say. It can also come closer, and let us see and hear just what they do.",
+        "Most of the time a film watches people from outside. We see what they do, and hear what they say. It can also come closer, and let us {see and hear just what they do|Point-of-view shot}.",
         "And it can {go into their heads|Narration}, to a memory, a dream, or a wish. When someone is drunk or drugged, the picture may blur or slow down."
       ],
       "does": "Being inside someone’s head can make us feel more for them, and it tells us what they might do next. Staying outside keeps a secret. In *The Big Sleep* we are always with the detective, but we never hear what he thinks, and so he stays ahead of us.",
@@ -2075,7 +2075,7 @@
         {
           "name": "Without a warning",
           "text": [
-            "Usually we first see someone look, and so we know {whose eyes these are|Point-of-view shot}. *Slumdog Millionaire* once leaves that out. Something terrible seems to happen, and it was only somebody’s anger."
+            "Usually a film lets us know that we are inside someone’s head. *Slumdog Millionaire* once leaves that out. Something terrible seems to happen, and it was only somebody’s anger."
           ]
         }
       ],
@@ -2173,7 +2173,7 @@
       "name": "Motifs",
       "ask": "Have you seen that before?",
       "source": "film-art",
-      "at": "pages 63 to 66, 118, and 119",
+      "at": "pages 63 to 67, 118, and 119",
       "words": [
         "motif",
         "motifs",
@@ -2371,7 +2371,7 @@
         "A camera shows a much smaller piece of the world than our eyes do. But we know that the world goes on {past the edges|Framing}, and a film can use that.",
         "It takes very little. Someone {looks to the side|Eyeline match}. A sound comes from behind a door. A shadow falls into the picture. We do the rest."
       ],
-      "does": "What we can’t see, we imagine. A stranger’s shadow makes us expect the worst. And when a hand suddenly comes into the picture, we are startled, because we had forgotten that there was anything out there.",
+      "does": "What we can’t see, we imagine. A stranger’s shadow makes us expect the worst. And when a hand suddenly comes into the picture, we are startled.",
       "drawing": {
         "by": "does",
         "says": [
@@ -2392,13 +2392,13 @@
           "title": "Exodus",
           "year": 1960,
           "tmdbId": 1941,
-          "text": "Dov Landau tells what happened to him in the camp. We only ever see his face."
+          "text": "Dov Landau tells what happened to him in the camp. The film never shows it."
         },
         {
           "title": "Jezebel",
           "year": 1938,
           "tmdbId": 1976,
-          "text": "At a party, a hand with a glass, and nobody we can see."
+          "text": "At a party, a hand with a glass, and nothing to tell us whose it is."
         },
         {
           "title": "The Musketeers of Pig Alley",
@@ -2506,7 +2506,7 @@
         {
           "name": "A story in one shot",
           "text": [
-            "*Touch of Evil* begins with a bomb, set to go off, in the back of a car. Then the camera goes along, over roofs and through streets. It loses the car, and finds it again. There is no cut, and all that time we wait."
+            "*Touch of Evil* begins with a bomb, set to go off, in a car. Then the camera rises, and goes along through the streets. It loses the car, and finds it again. There is no cut, and all that time we wait."
           ]
         }
       ],
@@ -2671,7 +2671,7 @@
       "ask": "Did you just miss something?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 254 to 256",
+      "at": "pages 254 to 257",
       "words": [
         "jump cut",
         "jump cuts",
@@ -2682,7 +2682,7 @@
         "A {jump cut|Jump cut} joins two shots of the same thing, taken from almost the same place. It looks as if a piece had been cut out of a single shot.",
         "Many people who make films avoid it. They move the camera by at least 30 degrees before the next shot, and the cut looks smooth."
       ],
-      "does": "The picture jumps, and we can’t help noticing the cut. For a long time that was thought to be a mistake. Then people got used to it. Now a jump cut can stand for a shock, for violence, for a troubled mind, or for {time that flies|Elliptical editing}.",
+      "does": "The picture jumps, and we can’t help noticing the cut. For a long time that was thought to be a mistake. Then people got used to it. Now a jump cut can stand for a shock, for violence, for a troubled mind, or for {time that flies|Montage sequence}.",
       "drawing": {
         "by": "is",
         "says": [
@@ -3075,7 +3075,7 @@
       "term": "Low-key lighting",
       "text": "Light with strong contrast between bright and dark, with deep shadows.",
       "source": "film-art",
-      "at": "glossary, page G-2"
+      "at": "glossary, page G-3"
     },
     {
       "term": "Mask",
@@ -3183,7 +3183,7 @@
       "term": "Plot",
       "text": "Everything a film shows us directly, in the order and for the time that it shows it. The story is what we make of it in our minds.",
       "source": "film-art",
-      "at": "glossary, page G-2"
+      "at": "glossary, page G-3"
     },
     {
       "term": "Point-of-view shot",
@@ -3207,7 +3207,7 @@
       "term": "Reestablishing shot",
       "text": "A return to a view of the whole space, after closer shots.",
       "source": "film-art",
-      "at": "glossary, page G-1"
+      "at": "glossary, page G-4"
     },
     {
       "term": "Reframing",
@@ -3225,7 +3225,7 @@
       "term": "Screen direction",
       "text": "What is on the left and what is on the right in a scene, set by where people are, where they move, and where they look.",
       "source": "film-art",
-      "at": "glossary, page G-1"
+      "at": "glossary, page G-4"
     },
     {
       "term": "Shallow space",
@@ -3273,7 +3273,7 @@
       "term": "Superimposition",
       "text": "More than one picture, one over the other, in the same shot.",
       "source": "film-art",
-      "at": "glossary, page G-2"
+      "at": "glossary, page G-4"
     },
     {
       "term": "Three-point lighting",
