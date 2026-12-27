@@ -93,15 +93,15 @@ export const CRAFT_IDEAS: Record<string, Idea> = {
       });
     },
   },
-  // The same beat of two wings, and the same window. Where there are more pictures of it, it takes longer to go by.
+  // The same beat of two wings, and the same window. Where there are more pictures of it, it takes longer to go by. After an empty one it begins again.
   speed: {
     high: 306, says: [[20, 124], [20, 276]],
     draw(g, t) {
-      const W = 46, now = turn(t, 9.4), X = 172;
+      const W = 46, X = 172;
       [28, 180].forEach((y, row) => {
-        const many = row ? 5 : 13, at = now * 1.55, move = at * W;
-        for (let i = -1; i <= many; i++) {
-          const x = X + i * W - move + W; if (x < -W || x > 400) continue; const real = i >= 0 && i < many, q = real ? i / (many - 1) : 0, a = cos(q * TAU * 2) * -1.1, here = x > X - W / 2 && x < X + W / 2;
+        const many = row ? 5 : 13, at = t * 1.55, move = turn(at, 1) * W;
+        for (let i = -5; i <= 6; i++) {
+          const x = X + i * W - move + W; if (x < -W || x > 400) continue; const one = turn(floor(at) + i, many + 1), real = one < many, q = real ? one / (many - 1) : 0, a = cos(q * TAU * 2) * -1.1, here = x > X - W / 2 && x < X + W / 2;
           shape(g, box(x, y, W - 3, 84), dim(real ? PALE : COOL, real ? 0.17 : 0.1)); line(g, box(x, y, W - 3, 84), dim(real ? PALE : COOL, here ? 1 : 0.55), 3.4);
           if (!real) continue; const tone = here ? WARM : dim(WARM, 0.6); for (const s of [-1, 1]) line(g, steps(9, (u) => [x + 21.5 + s * u * 17, y + 44 - a * 6 + a * 15 * u - sin(u * PI) * 6]), tone, 5.5); disc(g, x + 21.5, y + 44 - a * 6, 5, here ? INK : dim(INK, 0.6));
         }
