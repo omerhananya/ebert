@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Locator, Page } from 'playwright';
-import { at, FILM, kept, phone, until, visit } from './help/phone.ts';
+import { API } from '../src/api.ts';
+import { at, FILM, kept, META, phone, until, visit } from './help/phone.ts';
 
 /** A finger that comes down on something, stays `long` ms, maybe slides a little, and is lifted. */
 const press = (what: Locator, long = 600, slides = 0) => what.first().evaluate((el, [long, slides]) => new Promise<void>((done) => {
@@ -99,6 +100,96 @@ test('a long press on a note offers to change it, and takes it away after asking
   await new Promise((done) => setTimeout(done, 650)); // a second touch by accident does not count
   await row(page, 'Delete it for good').tap();
   await until('it is gone', async () => (await kept(page, 'library')).notes.length === 0);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('the menu opens just below the finger, and is always whole', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, 'films');
+  const film = page.locator('.band[data-film="heat-1995"]');
+  const finger = (await film.boundingBox())!.y + 30;
+  await press(film);
+  await menu(page).waitFor();
+  const place = () => page.locator('.held').evaluate((el) => { const { top, bottom } = el.getBoundingClientRect(); return { top, below: innerHeight - bottom }; });
+  assert.ok(Math.abs((await place()).top - finger - 16) <= 1, `${(await place()).top} for a finger at ${finger}`);
+  await page.keyboard.press('Escape'); await gone(page);
+  await visit(page, '');
+  await page.locator('.shelf button').first().waitFor();
+  await press(page.locator('.shelf button')); // at the foot of the screen
+  await menu(page).waitFor();
+  assert.ok(Math.abs((await place()).below - 44) <= 1, `${(await place()).below} below`);
+  await own.close();
+});
+
+test('asking for a pack in the menu fills the same ribbon as on the page of the film', async () => {
+  const { page, phone: own } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const open = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+  await page.route(`${API}/films**`, (route) => route.fulfill({ headers: open, json: { film: { ...META, tmdbId: 949 } } }));
+  let free = () => {}, asked = 0;
+  await page.route(`${API}/requests`, async (route) => { asked++; await new Promise<void>((done) => { free = done; }); await route.fulfill({ headers: open, json: { url: 'https://example.com/1' } }); });
+  const ribbon = (of: string) => page.locator(`${of} > .fills`).evaluate((el) => { const { clipPath, transitionDuration, transitionTimingFunction } = getComputedStyle(el, '::after'); return { open: clipPath, transitionDuration, transitionTimingFunction }; });
+  await visit(page, 'film/heat-1995');
+  await page.locator('.request').waitFor();
+  const there = await ribbon('.request');
+  await visit(page, 'films');
+  await press(page.locator('.band[data-film="heat-1995"]'));
+  const ask = menu(page).locator('.held-row', { hasText: 'Request a pack' });
+  await ask.waitFor();
+  assert.deepEqual(await ribbon('.held-row[data-sent=no]:last-of-type'), there);
+  await ask.tap();
+  await until('it is on its way', async () => asked === 1 && await ask.getAttribute('data-sent') === 'going');
+  const part = () => ask.locator('.fills').evaluate((el) => Number(/([\d.]+)%/.exec(getComputedStyle(el, '::after').clipPath)?.[1] ?? 0));
+  const early = await part(); await page.waitForTimeout(300);
+  assert.ok(await part() < early, 'it does not fill'); // what is still cut off on the right
+  free();
+  await gone(page);
+  await own.close();
+});
+
+test('resting on a film in the row of Tonight brings up its own menu, and the film shown stays', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, '');
+  await page.locator('.shelf button').first().waitFor();
+  await page.evaluate(() => { Element.prototype.setPointerCapture = () => {}; }); // the finger here is made up
+  const names = () => page.locator('.shelf button').evaluateAll((all) => all.map((b) => b.getAttribute('aria-label')));
+  const large = () => page.locator('.tonight .large').getAttribute('data-hold');
+  const row = await names(), shown = await large();
+  await press(page.locator('.shelf button'));
+  await menu(page).waitFor();
+  assert.equal(await menu(page).getAttribute('aria-label'), row[0]);
+  assert.deepEqual([await names(), await large()], [row, shown]);
+  await page.keyboard.press('Escape'); await gone(page);
+  assert.deepEqual([await names(), await large()], [row, shown]);
+  await press(page.locator('.shelf button'), 80); // a touch
+  await until('the film is shown', async () => (await large()) !== shown);
+  assert.notEqual((await names())[0], row[0]);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('the menu is swiped away in any direction, a small pull brings it back, and nothing is picked', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'films');
+  await page.evaluate(() => { Element.prototype.setPointerCapture = () => {}; }); // the finger here is made up
+  const film = page.locator('.band[data-film="heat-1995"]'), before = await kept(page, 'library');
+  const swipe = (x: number, y: number) => row(page, 'Tonight').evaluate(async (el, [x, y]) => {
+    const how = (part: number) => ({ bubbles: true, cancelable: true, clientX: 200 + x * part, clientY: 500 + y * part, pointerId: 9, isPrimary: true, pointerType: 'touch' });
+    el.dispatchEvent(new PointerEvent('pointerdown', how(0)));
+    for (const part of [.3, .6, 1]) { await new Promise((next) => setTimeout(next, 30)); el.dispatchEvent(new PointerEvent('pointermove', how(part))); }
+    await new Promise((next) => setTimeout(next, 120)); // it rests before it is let go
+    el.dispatchEvent(new PointerEvent('pointerup', how(1)));
+    el.dispatchEvent(new MouseEvent('click', how(1)));
+  }, [x, y]);
+  for (const [x, y] of [[0, 90], [0, -90], [90, 0], [-90, 0]]) {
+    await press(film); await menu(page).waitFor();
+    await swipe(x / 3, y / 3);
+    await page.waitForTimeout(300);
+    assert.equal(await menu(page).count(), 1);
+    await swipe(x, y); await gone(page);
+  }
+  assert.deepEqual(await kept(page, 'library'), before);
   assert.deepEqual(errors, []);
   await own.close();
 });

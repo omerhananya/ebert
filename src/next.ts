@@ -1,6 +1,6 @@
 // How evenings, films, and the Guide hang together: where an evening leads, and what lies between two of them. The rules are in docs/RULES.md.
 import { chaptersOn, type Chapter } from './lessons.ts';
-import { inOrder, isOut, isWatched, listedAs, momentsOf, pillarsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
+import { dayOf, inOrder, isOut, isWatched, listedAs, momentsOf, momentsSeen, pillarsOf, plain, sharing, watchedLatest, wordsOf, type Film, type Library, type Note, type Words } from './library.ts';
 import { PILLARS, primerOf, voices, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
@@ -38,16 +38,10 @@ export function ledTo(library: Library, meta: Record<string, Meta>, packs: Map<s
 
 /** A film on the day it was seen, and what was written about it. `day` is null when nobody knows it. */
 export interface Evening { film: Film; day: string | null; words: Words[] }
-/** The day of a moment where the reader is. A day by itself is kept. */
-const dayOf = (at: string) => {
-  if (at.length === 10) return at;
-  const d = new Date(at);
-  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-};
 const after = (day: string, days: number) => { const d = new Date(`${day}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
 /** Every evening with something written about its film, and every one that was marked as seen in the app, newest first. */
 export function evenings(library: Library): Evening[] {
-  const seen = new Map<string, Set<string>>(), found = new Map<string, Evening>(), films = new Map(library.films.map((f) => [f.id, f]));
+  const seen = new Map<string, Set<string>>(), found = new Map<string, Evening>(), films = new Map(library.films.map((f) => [f.id, f])), moment = momentsSeen(library);
   const saw = (id: string, day: string) => seen.set(id, (seen.get(id) ?? new Set()).add(day));
   const at = (id: string, day: string | null) => { const key = `${id} ${day}`, one = found.get(key) ?? { film: films.get(id)!, day, words: [] }; found.set(key, one); return one; };
   for (const v of library.viewings) if (v.date) saw(v.filmId, v.date);
@@ -60,7 +54,7 @@ export function evenings(library: Library): Evening[] {
   }
   const last = (e: Evening) => e.words.map((w) => w.date ?? '').sort().at(-1) ?? '';
   return [...found.values()].map((e) => ({ ...e, words: inOrder(e.words) }))
-    .sort((a, b) => (b.day ?? '').localeCompare(a.day ?? '') || last(b).localeCompare(last(a)) || a.film.title.localeCompare(b.film.title, 'en'));
+    .sort((a, b) => (b.day ?? '').localeCompare(a.day ?? '') || moment(b.film.id, b.day).localeCompare(moment(a.film.id, a.day)) || last(b).localeCompare(last(a)) || a.film.title.localeCompare(b.film.title, 'en'));
 }
 /** What two films that were seen one after the other have in common: a chapter that names both, or else a person or a theme. */
 export function between(a: Film, b: Film, meta: Record<string, Meta>, packs: Map<string, Pack>): { chapter?: Chapter; says: string } | null {

@@ -16,6 +16,8 @@ export interface Film {
   seen: boolean;
   /** Day he marked it watched here. */
   markedWatched: string | null;
+  /** The moment he did, which only decides the order of one day. */
+  markedAt?: string;
   /** From the export's ratings file. */
   rating: number | null;
   /** Given here, from 0.5 to 5. It counts before any from Letterboxd. Null when it was taken away. */
@@ -27,6 +29,8 @@ export interface Film {
 export interface Viewing {
   filmId: string;
   date: string | null;
+  /** The moment it was logged on Letterboxd or marked here, which only decides the order of one day. */
+  logged?: string;
   rating: number | null;
   liked: boolean;
   rewatch: boolean;
@@ -141,7 +145,7 @@ export function mergeDiary(before: Library, entries: FeedEntry[], since: string)
     // The diary says which film it is. A number found by its title was a guess.
     if (same && e.tmdbId && (!same.filmLink || same.filmLink === e.filmLink)) same.tmdbId = e.tmdbId;
     const { id: filmId } = addFilm(library.films, e);
-    const said = { filmId, date: e.watchedDate, rating: e.rating, liked: e.liked, rewatch: e.rewatch, review: e.review, feedId: e.id, entryLink: e.link };
+    const said = { filmId, date: e.watchedDate, rating: e.rating, liked: e.liked, rewatch: e.rewatch, review: e.review, feedId: e.id, entryLink: e.link, ...(e.logged ? { logged: e.logged } : {}) };
     const known = library.viewings.find((v) => v.feedId === e.id) ?? library.viewings.find((v) => !v.feedId && v.filmId === filmId && v.date === e.watchedDate);
     if (known) { Object.assign(known, said); continue; }
     library.viewings.push({ ...said, exportLink: null });
@@ -306,14 +310,14 @@ export function momentsOf(library: Library, filmId: string, now = new Date().toI
 /** Whether a film this long can be over by now. An unknown length says nothing. */
 export const canBeOver = (library: Library, minutes: number | null, now: string) => !!library.sitting && !!minutes && secondsIn(library.sitting.from, now) > minutes * 60 * 0.85;
 /** The film has been watched to its end. The day it was seen before is kept as a viewing, with the score it had then. Changes `library`. */
-export function finish(library: Library, filmId: string, day: string) {
+export function finish(library: Library, filmId: string, day: string, now = new Date().toISOString()) {
   const film = library.films.find((f) => f.id === filmId)!, before = film.markedWatched;
   const last = viewingsOf(library, filmId)[0];
   const there = library.viewings.find((v) => v.filmId === filmId && v.date === before);
   if (before && before !== day && there) there.rating = ratingOf(library, film); // Letterboxd has that evening already
-  else if (before && before !== day) library.viewings.push({ filmId, date: before, rating: ratingOf(library, film), liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
+  else if (before && before !== day) library.viewings.push({ filmId, date: before, rating: ratingOf(library, film), liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null, ...(film.markedAt ? { logged: film.markedAt } : {}) });
   else if (!before && last && last.date !== day && film.score !== undefined) last.rating = film.score;
-  film.markedWatched = day;
+  Object.assign(film, { markedWatched: day, markedAt: now });
   if (library.sitting?.filmId === filmId) library.sitting = null;
   moveOn(library, filmId);
 }
@@ -451,13 +455,33 @@ export function sortWatched(library: Library, sort = ''): Seen[] {
   return [...dated, ...seen.filter((s) => !s.date)];
 }
 
-/** Each watched film once, by its latest viewing, with undated films last. */
+/** The day of a moment where the reader is. A day by itself is kept. */
+export const dayOf = (at: string) => {
+  if (at.length === 10) return at;
+  const d = new Date(at);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+};
+/** For films seen on one day: the earliest moment known for a film on a day, from marking it, its score, its notes of that evening, or its entry on Letterboxd. Empty when none is. */
+export function momentsSeen(library: Library): (filmId: string, day: string | null) => string {
+  const found = new Map<string, string>();
+  const knew = (id: string, day: string | null, at?: string | null) => {
+    if (!day || !at || at.length === 10 || dayOf(at) < day) return;
+    const key = `${id} ${day}`, had = found.get(key);
+    if (!had || at < had) found.set(key, at);
+  };
+  for (const v of library.viewings) knew(v.filmId, v.date, v.logged);
+  for (const f of library.films) { knew(f.id, f.markedWatched, f.markedAt); if (f.scoredAt) knew(f.id, dayOf(f.scoredAt), f.scoredAt); }
+  for (const n of library.notes) if (n.moment) knew(n.filmId, dayOf(n.createdAt), n.createdAt);
+  return (id, day) => found.get(`${id} ${day}`) ?? '';
+}
+
+/** Each watched film once, by its latest viewing, with undated films last. Of one day, the film seen last is first. */
 export function watchedLatest(library: Library): Seen[] {
-  const latest = new Map<string, string>();
-  for (const { filmId, date } of library.viewings) if (date && date > (latest.get(filmId) ?? '')) latest.set(filmId, date);
+  const latest = new Map<string, string>(), place = new Map<string, number>(), moment = momentsSeen(library);
+  library.viewings.forEach(({ filmId, date }, i) => { if (date && date > (latest.get(filmId) ?? '')) { latest.set(filmId, date); place.set(filmId, i); } });
   return library.films.filter((f) => isWatched(library, f))
     .map((film) => ({ film, date: [latest.get(film.id), film.markedWatched].filter(Boolean).sort().at(-1) ?? null, rating: ratingOf(library, film) }))
-    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.film.title.localeCompare(b.film.title, 'en'));
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || moment(b.film.id, b.date).localeCompare(moment(a.film.id, a.date)) || (place.get(b.film.id) ?? -1) - (place.get(a.film.id) ?? -1) || a.film.title.localeCompare(b.film.title, 'en'));
 }
 
 /** Films only a pack knows about join the library, and each pack is keyed by its film. */
@@ -495,7 +519,7 @@ export function joinSame(before: Library): Library {
     film.rating ??= gone.rating;
     if (film.score === undefined && gone.score !== undefined) Object.assign(film, { score: gone.score, scoredAt: gone.scoredAt });
     film.seen ||= gone.seen;
-    film.markedWatched = [film.markedWatched, gone.markedWatched].filter(Boolean).sort().at(-1) ?? null;
+    if ((gone.markedWatched ?? '') > (film.markedWatched ?? '')) Object.assign(film, { markedWatched: gone.markedWatched, markedAt: gone.markedAt });
   }
   library.films = library.films.filter((f) => !into.has(f.id));
   for (const item of [...library.viewings, ...library.notes, ...library.watchlist]) item.filmId = to(item.filmId);
@@ -604,8 +628,8 @@ export function readBackup(text: string): Backup {
   const each = (list: unknown, parts: Record<string, Is>) => Array.isArray(list) && list.every((item) => item && typeof item === 'object' && Object.entries(parts).every(([name, is]) => is(fields(item)[name])));
   const words = (of: unknown) => !!of && typeof of === 'object' && !Array.isArray(of) && Object.values(of).every(isText);
   const fine = ['films', 'viewings', 'watchlist', 'notes'].every((name) => Array.isArray(given[name]))
-    && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number), score: maybe((score) => number(score) && score > 0 && score <= 5), scoredAt: maybe(isText) })
-    && each(all.viewings, { filmId: isText, date: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
+    && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), markedAt: maybe(isText), rating: maybe(number), score: maybe((score) => number(score) && score > 0 && score <= 5), scoredAt: maybe(isText) })
+    && each(all.viewings, { filmId: isText, date: maybe(isText), logged: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
     && each(all.watchlist, { filmId: isText, added: isText })
     && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(fields(from)[name])) && link(fields(from).url)) })
     && maybe((s) => { const { filmId, from } = fields(s); return isText(filmId) && isText(from) && !Number.isNaN(Date.parse(from)); })(all.sitting) && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));

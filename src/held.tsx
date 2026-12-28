@@ -17,7 +17,8 @@ import { go, partsOf } from './way.ts';
 
 const LONG = 450; // ms a finger has to rest before it counts as a long press
 const SLIPS = 9; // px it may move in the meantime
-const SEEN = 420; // ms for which a bead that was just filled can be seen, before it all goes away
+const FAR = 56, FAST = 0.4; // px after which the menu is swiped away, and px per ms with which a shorter swipe does it too
+const SEEN = 520; // ms for which a bead that was just filled can be seen, before it all goes away
 
 /** What lies under the finger: a film on this phone, one that is not on it yet, or a note. */
 type Held = { film: string } | { named: Named } | { note: string };
@@ -37,9 +38,10 @@ export function LongPress() {
   const [hold, setHold] = useState<Hold | null>(null);
   useEffect(() => {
     let wait: ReturnType<typeof setTimeout> | undefined, at = { x: 0, y: 0 }, ended = () => {}, taken = false, telling = false;
-    const open = (target: Element, y: number) => {
-      const found = !document.querySelector('dialog[open]') && heldAt(target);
-      if (!found) return false;
+    /** What the finger came down on. The menu is about that, whatever has come to stand there since. */
+    let under: ReturnType<typeof heldAt> = null;
+    const open = (found: ReturnType<typeof heldAt>, y: number) => {
+      if (!found || document.querySelector('dialog[open]')) return false;
       const picture = found.box.querySelector('img')?.getBoundingClientRect(), own = getComputedStyle(found.box.querySelector('.reach') ?? found.box).getPropertyValue('--own').trim();
       setHold({ held: found.held, colour: own || PRINT, y, from: picture && picture.width > 0 && picture.width < 160 ? picture : null });
       return true;
@@ -49,14 +51,15 @@ export function LongPress() {
       stop();
       taken = false;
       const target = e.target as Element;
-      if (!e.isPrimary || e.button || !heldAt(target)) return;
+      under = e.isPrimary && !e.button ? heldAt(target) : null;
+      if (!under) return;
       at = { x: e.clientX, y: e.clientY };
       // Once the page is held, the same finger no longer scrolls it.
       const rest = (t: Event) => { if (taken) t.preventDefault(); };
       target.addEventListener('touchmove', rest, { passive: false });
       ended = () => target.removeEventListener('touchmove', rest);
       wait = setTimeout(() => {
-        if (!open(target, at.y)) return;
+        if (!open(under, at.y)) return;
         taken = true;
         // Whatever this finger had begun on the page, such as a swipe along the shelf, is over.
         telling = true;
@@ -65,11 +68,11 @@ export function LongPress() {
       }, LONG);
     };
     const move = (e: PointerEvent) => { if (!taken && Math.hypot(e.clientX - at.x, e.clientY - at.y) > SLIPS) stop(); };
-    const up = () => { if (!telling) stop(); };
+    const up = () => { if (!telling) { stop(); under = null; } };
     // Lifting the finger is not a touch on what lies under it.
     const click = (e: MouseEvent) => { if (!taken) return; taken = false; e.preventDefault(); e.stopImmediatePropagation(); };
     // Android's own long press, and the right button of a mouse.
-    const menu = (e: MouseEvent) => { if (!taken && open(e.target as Element, e.clientY)) { stop(); taken = !!(e as PointerEvent).pointerType && (e as PointerEvent).pointerType !== 'mouse'; } };
+    const menu = (e: MouseEvent) => { if (!taken && open(under ?? heldAt(e.target as Element), e.clientY)) { stop(); taken = !!(e as PointerEvent).pointerType && (e as PointerEvent).pointerType !== 'mouse'; } };
     addEventListener('pointerdown', down, true); addEventListener('pointermove', move, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
     addEventListener('click', click, true); addEventListener('contextmenu', menu, true); addEventListener('scroll', stop, true);
     return () => {
@@ -90,7 +93,7 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
     const dialog = box.current!, lies = inside.current!;
     hush(true);
     dialog.showModal();
-    const poster = lies.querySelector<HTMLElement>('.lifted'), high = lies.offsetHeight, top = Math.max(56, Math.min(y - 110, innerHeight - high - 44));
+    const poster = lies.querySelector<HTMLElement>('.lifted'), high = lies.offsetHeight, top = Math.max(56, Math.min(y + 16, innerHeight - high - 44)); // just below the finger, or as low as it fits
     lies.style.top = `${top}px`;
     if (poster && from) {
       const { left, top: over, width } = poster.getBoundingClientRect(); // still moved by what it starts from
@@ -107,8 +110,38 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
       leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); then?.(); }, still ? 0 : GOES);
     }, after);
   };
+  // It goes with a finger in any direction, and is gone once that has gone far or fast enough.
+  const pull = useRef<{ x: number; y: number; by: [number, number]; at: number; speed: number; on: boolean } | null>(null), swiped = useRef(false);
+  const put = (x: number, y: number, clear: number, soft: boolean) => {
+    const lies = inside.current!, haze = lies.previousElementSibling as HTMLElement;
+    Object.assign(lies.style, { transform: `translate(${x}px, ${y}px)`, transition: soft ? 'transform var(--goes) var(--ease-comes)' : 'none' });
+    Object.assign(haze.style, { opacity: String(clear), transition: soft ? '' : 'none' });
+  };
+  const down = (e: PointerEvent) => {
+    swiped.current = false;
+    pull.current = e.isPrimary && !leaving.current && !(e.target as Element).closest('.score') ? { x: e.clientX, y: e.clientY, by: [0, 0], at: e.timeStamp, speed: 0, on: false } : null;
+  };
+  const move = (e: PointerEvent) => {
+    const p = pull.current;
+    if (!p || leaving.current) return;
+    const by: [number, number] = [e.clientX - p.x, e.clientY - p.y], far = Math.hypot(...by);
+    if (!p.on) { if (far < SLIPS) return; p.on = swiped.current = true; box.current!.setPointerCapture(e.pointerId); }
+    p.speed = (far - Math.hypot(...p.by)) / Math.max(1, e.timeStamp - p.at);
+    p.by = by; p.at = e.timeStamp;
+    if (!still) put(...by, Math.max(.4, 1 - far / 400), false);
+  };
+  const up = (e: PointerEvent) => {
+    const p = pull.current;
+    pull.current = null;
+    if (!p?.on || leaving.current) return;
+    const [x, y] = p.by, far = Math.hypot(x, y), fast = e.timeStamp - p.at < 80 ? p.speed : 0;
+    if (e.type === 'pointercancel' || fast < -.2 || (far < FAR && fast < FAST)) { if (!still) put(0, 0, 1, true); return; }
+    if (!still) { box.current!.classList.add('thrown'); put(x + 120 * x / far, y + 120 * y / far, 0, true); }
+    leave();
+  };
   return (
     <dialog class={still ? 'long-press still' : 'long-press'} ref={box} aria-label={note ? 'Your note' : film?.title ?? ('named' in held ? held.named.title : '')} style={{ '--own': colour } as CSSProperties}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClickCapture={(e) => { if (swiped.current) { swiped.current = false; e.preventDefault(); e.stopPropagation(); } }}
       onCancel={(e) => { e.preventDefault(); leave(); }} onClick={(e) => { if (!(e.target as Element).closest('button, .score, .held-note')) leave(); }}>
       <div class="haze" tabIndex={-1} autofocus />
       <div class="held" ref={inside}>
@@ -120,8 +153,8 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
 type Leave = (after?: number, then?: () => void) => void;
 
 /** What is true of it, with a full bead, or what can be done, with an open one. */
-const Row = ({ on, fixed, waits, onPick, children }: { on?: boolean; fixed?: boolean; waits?: boolean; onPick: () => void; children: string }) => (
-  <button class="held-row" aria-pressed={on} disabled={fixed} aria-busy={waits} onClick={onPick}><span>{children}</span><span class={on ? 'reach full' : waits ? 'reach half' : 'reach'} aria-hidden="true" /></button>
+const Row = ({ on, fixed, waits, onPick, children }: { on?: boolean; fixed?: boolean; waits?: boolean; onPick: () => void; children: ComponentChildren }) => (
+  <button class="held-row" aria-pressed={on} disabled={fixed} aria-busy={waits} data-sent={on ? 'yes' : waits ? 'going' : 'no'} onClick={onPick}><span>{children}</span><i class="fills" aria-hidden="true" /></button>
 );
 
 const Head = ({ title, says, children }: { title: string; says: string; children: ComponentChildren }) => (
@@ -142,7 +175,7 @@ function OfFilm({ film, leave }: { film: Film; leave: Leave }) {
       <Row on={pinned} onPick={() => change(() => (pinned ? passOver(film) : edit((l) => choose(l, film.id, today()))))}>Tonight</Row>
       {had.lists && <Row on={onList} onPick={() => change(() => edit((l) => list(l, film.id, !onList)))}>Watchlist</Row>}
       {had.undone && <Row on={watched} onPick={() => change(() => markWatched(film, !watched))}>Watched</Row>}
-      {had.asks && <Row on={request.done} waits={request.sending} onPick={() => { if (!request.sending && !request.done) void request.send().then((sent) => { if (sent) leave(SEEN * 2); }); }}>{request.done ? 'Pack requested' : 'Request a pack'}</Row>}
+      {had.asks && <Row on={request.done} waits={request.sending} onPick={() => { if (!request.sending && !request.done) void request.send().then((sent) => { if (sent) leave(SEEN * 2); }); }}><span aria-hidden={request.done}>Request a pack</span><span aria-hidden={!request.done}>Pack requested</span></Row>}
       {request.failed && <p class="caption soft" role="alert">{request.failed}</p>}
     </div>
   );
@@ -164,7 +197,7 @@ function OfNew({ named, leave }: { named: Named; leave: Leave }) {
       <Head title={title} says={String(year ?? '')}><span class="poster">{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" />}</span></Head>
       <Row on={chosen === 'Tonight'} onPick={() => take('Tonight', (l, film) => choose(l, film.id, today()))}>Tonight</Row>
       <Row on={chosen === 'Watchlist'} onPick={() => take('Watchlist', (l, film) => addToWatchlist(l, film.id, today()))}>Watchlist</Row>
-      <Row on={chosen === 'Watched'} onPick={() => take('Watched', (_, film) => { film.markedWatched = today(); })}>Watched</Row>
+      <Row on={chosen === 'Watched'} onPick={() => take('Watched', (_, film) => { Object.assign(film, { markedWatched: today(), markedAt: new Date().toISOString() }); })}>Watched</Row>
     </>
   );
 }

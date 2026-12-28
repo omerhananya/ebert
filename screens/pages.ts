@@ -256,7 +256,7 @@ test('on someone’s page a bead is full for a film seen, half full for one on t
   await own.close();
 });
 
-test('a whole name in the search brings the person, whose page leads back to it', async () => {
+test('a name in the search brings the person, whose page leads back to it', async () => {
   const { page, phone: own, errors } = await phone();
   const some = (id: number, title: string, year: number) => ({ tmdbId: id, title, year, poster: null, released: `${year}-01-01`, votes: 900, works: ['acting'], called: ['Actor'] });
   await page.route(`${API}/films?search**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { films: [], people: [{ id: 1158, name: 'Al Pacino', known: ['Heat'] }] } }));
@@ -272,7 +272,6 @@ test('a whole name in the search brings the person, whose page leads back to it'
     await page.locator(`.band[data-film="${id}"] > .reach.${stands}`).waitFor();
   }
   await field.fill('pacino');
-  await press(page.getByRole('button', { name: 'Al Pacino' })); // the name first, and then the person
   await press(page.getByRole('link', { name: /^Al Pacino/ }));
   await page.getByRole('heading', { name: 'Al Pacino' }).waitFor();
   assert.equal(await at(page), 'person/1158');
@@ -283,7 +282,7 @@ test('a whole name in the search brings the person, whose page leads back to it'
   await until('the person is back', async () => await at(page) === 'person/1158');
   await press(page.getByRole('link', { name: 'Back to Films' }));
   await field.waitFor();
-  assert.equal(await field.inputValue(), 'Al Pacino');
+  assert.equal(await field.inputValue(), 'pacino');
   assert.deepEqual(errors, []);
   await own.close();
 });

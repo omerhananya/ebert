@@ -64,3 +64,9 @@ test('search: films are found by title, director, and actor, with the reason, an
   assert.deepEqual(found('  '), { hits: [], people: [] });
   assert.deepEqual(found('zzzzzz').hits, []);
 });
+
+test('search: a name that begins with what was typed comes first, and what is on the watchlist before the rest', () => {
+  const all = [film('Atlantic City', 1980), film('City Lights', 1931), film('City of God', 2002), film('Sin City', 2005)];
+  assert.deepEqual(lookUp(all, {}, 'city', (f) => f.title === 'City of God').hits.map((h) => h.film.title), ['City of God', 'City Lights', 'Atlantic City', 'Sin City']);
+  assert.equal(lookUp([film('A God', 1990), film('The Godfather', 1972)], {}, 'godf').hits[0].film.title, 'The Godfather');
+});

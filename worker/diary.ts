@@ -39,10 +39,11 @@ export function parseDiary(xml: string): FeedEntry[] {
   return xml.split('<item>').slice(1).flatMap((item): FeedEntry[] => {
     const get = (tag: string) => inside(item, tag), title = get('letterboxd:filmTitle'), id = get('guid'), link = get('link'), slug = link && LINK.exec(link)?.[1];
     if (!title || !id || !link || !slug) return []; // the feed can also hold lists
-    const date = get('letterboxd:watchedDate');
+    const date = get('letterboxd:watchedDate'), logged = Date.parse(get('pubDate') ?? '');
     return [{
       id, title, link, year: number(get('letterboxd:filmYear')),
       watchedDate: date && /^\d{4}-\d\d-\d\d$/.test(date) ? date : null,
+      logged: Number.isNaN(logged) ? null : new Date(logged).toISOString(),
       rating: number(get('letterboxd:memberRating')),
       liked: get('letterboxd:memberLike') === 'Yes',
       rewatch: get('letterboxd:rewatch') === 'Yes',

@@ -6,13 +6,13 @@ import * as lib from '../src/library.ts';
 import { parseDiary, reviewText } from '../worker/diary.ts';
 
 // A copy of the live public feed, taken on 24 December 2026.
-const entries = parseDiary(readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8'));
+const xml = readFileSync(new URL('./fixtures/feed.xml', import.meta.url), 'utf8'), entries = parseDiary(xml);
 const LATER = '2027-01-01';
 
 test('diary: every field of an entry is read', () => {
   assert.equal(entries.length, 10);
   assert.deepEqual(entries[0], {
-    id: 'letterboxd-watch-1649477497', title: 'There Will Be Blood', year: 2007, watchedDate: '2026-12-23',
+    id: 'letterboxd-watch-1649477497', title: 'There Will Be Blood', year: 2007, watchedDate: '2026-12-23', logged: new Date(/There Will Be Blood[\s\S]*?<pubDate>([^<]+)/.exec(xml)![1]).toISOString(),
     rating: 5, liked: true, rewatch: false, review: null,
     link: 'https://letterboxd.com/oh16/film/there-will-be-blood/',
     filmLink: 'https://letterboxd.com/film/there-will-be-blood/', tmdbId: 7345,

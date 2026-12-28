@@ -27,8 +27,8 @@ export function near(query: string, name: string): number | null {
 }
 
 export interface Hit { film: Film; /** Why it was found, when that is not its name. */ why: string | null }
-/** The films that fit best, with the people in them who do. A slip counts only when nothing was typed right. */
-export function lookUp(films: Film[], meta: Record<string, Meta | undefined>, query: string): { hits: Hit[]; people: string[] } {
+/** The films that fit best, with the people in them who do. A slip counts only when nothing was typed right. Names that begin with what was typed come first, and among them those that are `wanted`. */
+export function lookUp(films: Film[], meta: Record<string, Meta | undefined>, query: string, wanted: (film: Film) => boolean = () => false): { hits: Hit[]; people: string[] } {
   if (!plain(query)) return { hits: [], people: [] };
   const found: (Hit & { score: number; who: string[] })[] = [];
   for (const film of films) {
@@ -44,6 +44,7 @@ export function lookUp(films: Film[], meta: Record<string, Meta | undefined>, qu
   const best = Math.min(...found.map((f) => f.score)), hits = found.filter((f) => f.score === best);
   const often = new Map<string, number>();
   for (const name of hits.flatMap((f) => [...new Set(f.who)])) often.set(name, (often.get(name) ?? 0) + 1);
-  hits.sort((a, b) => Number(!!a.why) - Number(!!b.why) || a.film.title.localeCompare(b.film.title, 'en') || (a.film.year ?? 0) - (b.film.year ?? 0));
+  const begins = (film: Film) => Number(plain(film.title).replace(/^(the|a|an) /, '').startsWith(plain(query)) || plain(film.title).startsWith(plain(query)));
+  hits.sort((a, b) => Number(!!a.why) - Number(!!b.why) || begins(b.film) - begins(a.film) || Number(wanted(b.film)) - Number(wanted(a.film)) || a.film.title.localeCompare(b.film.title, 'en') || (a.film.year ?? 0) - (b.film.year ?? 0));
   return { hits: hits.map(({ film, why }) => ({ film, why })), people: [...often.keys()].sort((a, b) => often.get(b)! - often.get(a)!).slice(0, 3) };
 }

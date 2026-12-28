@@ -14,6 +14,9 @@ import { partsOf, wayUp } from './way.ts';
 
 export const day = (date: string) =>
   new Date(date.length === 10 ? `${date}T12:00` : date).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+/** The day where there is little room: 27 Dec, with the year only when it is another one. */
+export const shortDay = (date: string) =>
+  new Date(`${date}T12:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(date.startsWith(today().slice(0, 4)) ? {} : { year: 'numeric' }) });
 export const time = (date: Date) => date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
 
 export function today(): string {
