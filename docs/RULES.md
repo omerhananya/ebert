@@ -90,8 +90,10 @@ Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `
 - **A new pack:** nothing announces it. The film simply has its pages and its line from then on.
 - **Its picture:** three ribbons in the film's colours bend from one pillar's own form into the next, as far as the finger has gone. The land under Staging is read from the poster, and the frames under Camera have the film's shape. Under Sound the ribbons hold still for longer when people call the film quiet, or when less than a quarter of it has music.
 - **While it runs:** one ring, the same for every film. Nothing from a pack or from anyone else is shown.
-- **When a film begins:** when the ring is first opened. Opened again within six hours, it goes on. After that it begins again.
-- **A moment:** a touch on the ring keeps it at once, with how far into the film it is. A pause in the film is not known, and counts as film.
+- **When a film begins:** when the ring is first opened. Opened again within six hours of film, it goes on. After that it begins again. A paused film waits for 48 hours, so that it can be finished the next evening.
+- **A moment:** a touch on the ring keeps it at once, with how far into the film it is. While the film is paused, that is the place where it stands.
+- **A pause:** holding the ring for 550 ms pauses the film, and holding it again lets it go on. A shorter touch keeps a moment, during a pause too. Paused time is not film: it counts neither for the moments nor for whether the film can be over, and the screen may go dark.
+- **A pause that was forgotten:** on "What was it?", between two moments at least a minute apart, or before the first. All later moments of that evening move back by the minutes given, which can be no more than lie between the two. It can be undone until the page is left. The page of each moment leads there too, on any later day.
 - **A word with it:** waited for during five seconds, or for as long as it is being typed. Undo takes the moment away again. One that was begun is kept when the page is left.
 - **The film is over:** a film whose length is known, and of which at least 85 percent has passed, is marked as watched at once. Otherwise the app asks first. The day it was seen before is kept as a viewing.
 - **Afterwards:** the moments of that evening, in the order of the film, to say what each was. Then Impressions: the score, and words on the whole film, both of which can be left out. Those written in the last twelve hours are opened again. The moments of the latest evening are found again on the film's Notes page.
@@ -222,7 +224,7 @@ Tested in `test/art.test.ts`. The same rules are explained in the app, in Settin
 - **Behind the clock:** posters and pictures run up to the top of the screen, where an iPhone adds a blur of its own. Pages with words at the top keep that strip plain. On a film's own page only words are hidden there, by a strip in each part's own colour under everything drawn.
 - **Tour:** opens by itself once, when nothing has been kept on the phone yet and no link led to another page. After that it is in Settings. A swipe, a touch, or the beads on the bar go on, and Skip goes back to where it was opened from. Its pictures are the same for everyone, in the app's own colours, and show nothing of the films on the phone.
 - **Settings:** has the Guide's colours, since it belongs to no film. Under each name is its state: when Letterboxd was last brought in, and when a backup was last made. If anything was written or scored after that, it says “Changes since” that day instead, and nothing else ever mentions it.
-- **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. The ring that is touched during a film never moves.
+- **Animations:** on unless the phone is set to reduce motion, until the switch in Settings is used. Off keeps every picture, still. The ring that is touched during a film only opens and closes, when the film is paused or goes on.
 
 ## Contacting others
 

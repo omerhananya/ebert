@@ -1,18 +1,10 @@
 // The built app in the iPhone's browser engine: what a long press brings up. Run with `npm run screens`, after a build.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Locator, Page } from 'playwright';
+import type { Page } from 'playwright';
 import { API } from '../src/api.ts';
-import { at, FILM, kept, META, phone, until, visit } from './help/phone.ts';
+import { at, FILM, kept, META, phone, press, until, visit } from './help/phone.ts';
 
-/** A finger that comes down on something, stays `long` ms, maybe slides a little, and is lifted. */
-const press = (what: Locator, long = 600, slides = 0) => what.first().evaluate((el, [long, slides]) => new Promise<void>((done) => {
-  const box = el.getBoundingClientRect(), how = { bubbles: true, cancelable: true, clientX: box.left + 30, clientY: box.top + 30, pointerId: 7, isPrimary: true, pointerType: 'touch' };
-  el.setPointerCapture = () => {};
-  el.dispatchEvent(new PointerEvent('pointerdown', how));
-  if (slides) el.dispatchEvent(new PointerEvent('pointermove', { ...how, clientY: how.clientY + slides }));
-  setTimeout(() => { el.dispatchEvent(new PointerEvent('pointerup', how)); el.dispatchEvent(new MouseEvent('click', how)); done(); }, long);
-}), [long, slides]);
 const menu = (page: Page) => page.locator('dialog.long-press[open]');
 const row = (page: Page, name: string) => menu(page).getByRole('button', { name, exact: true });
 const gone = (page: Page) => menu(page).waitFor({ state: 'detached' });
