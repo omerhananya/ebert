@@ -1,6 +1,7 @@
 // The built app in the iPhone's browser engine. Going from page to page, Tonight, and the lists. Run with `npm run screens`, after a build.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import type { Page } from 'playwright';
 import { API } from '../src/api.ts';
 import type { Film } from '../src/library.ts';
 import { FILM, META, kept, until, phone, visit, move, at } from './help/phone.ts';
@@ -475,4 +476,62 @@ test('in a search what is found on the phone stands high and never moves, and sc
   assert.notEqual(await focused(), 'INPUT');
   assert.deepEqual(errors, []);
   await own.close();
+});
+
+/** A finger on the page that slides sideways in steps, and is lifted. `look` is asked while it is still down. */
+const slide = (page: Page, on: string, by: number, { y = 0, x = 200, fast = false } = {}) => page.locator(on).first().evaluate(async (el, [by, y, x, fast]) => {
+  const send = (kind: string, dx: number, dy: number) => { const touch = { identifier: 1, clientX: x + dx, clientY: 500 + dy, target: el }; const e = new Event(kind, { bubbles: true, cancelable: true }); Object.assign(e, { touches: kind === 'touchend' ? [] : [touch], changedTouches: [touch] }); el.dispatchEvent(e); };
+  const frame = () => new Promise((done) => setTimeout(done, fast ? 8 : 24));
+  send('touchstart', 0, 0);
+  for (let i = 1; i <= 8; i++) { await frame(); send('touchmove', by * i / 8, y * i / 8); }
+  if (!fast) { await new Promise((done) => setTimeout(done, 120)); send('touchmove', by, y); await new Promise((done) => setTimeout(done, 100)); }
+  const part = document.querySelector<HTMLElement>('.tinted > :not(.top, .shade)');
+  const seen = { moved: part?.style.transform ?? '', standing: document.querySelectorAll('.standing').length };
+  send('touchend', by, y);
+  return seen;
+}, [by, y, x, fast] as [number, number, number, boolean]);
+
+test('a swipe on a page with beads goes to the one beside it, from the first one back, and after the last nowhere', async () => {
+  for (const motion of ['no-preference', 'reduce'] as const) {
+    const { page, phone: own, errors } = await phone();
+    await page.emulateMedia({ reducedMotion: motion });
+    const main = 'main.sideways', still = async (to: string) => { await page.waitForTimeout(450); assert.equal(await at(page), to); assert.equal(await page.locator('.standing').count(), 0); assert.ok(await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.tinted > *')].every((el) => !el.style.transform && !el.style.opacity)), 'the page is not back in its place'); };
+    const to = (where: string) => page.waitForFunction((hash) => location.hash === hash, `#/${where}`);
+    await visit(page, `film/${FILM}`);
+    await move(page, `film/${FILM}/story`);
+    await page.locator(main).waitFor();
+    await page.waitForTimeout(500);
+    const seen = await slide(page, main, -190);
+    assert.equal(seen.moved, motion === 'reduce' ? '' : 'translate3d(-190px, 0px, 0px)');
+    await to(`film/${FILM}/acting`);
+    await still(`film/${FILM}/acting`);
+    await page.locator('.rail [aria-current=page][aria-label=Acting]').waitFor();
+    await slide(page, main, -60); await still(`film/${FILM}/acting`); // too short a way
+    await slide(page, main, -60, { y: 90 }); await still(`film/${FILM}/acting`); // read, not swiped
+    await slide(page, main, -80, { fast: true }); await to(`film/${FILM}/staging`); await still(`film/${FILM}/staging`);
+    await slide(page, main, 190); await to(`film/${FILM}/acting`); await still(`film/${FILM}/acting`);
+    await slide(page, main, 190); await to(`film/${FILM}/story`); await still(`film/${FILM}/story`);
+    // From the first the whole page goes, and the one it was opened from lies under it.
+    assert.equal((await slide(page, main, 190)).standing, motion === 'reduce' ? 0 : 2);
+    await to(`film/${FILM}`);
+    await page.waitForFunction(() => !document.querySelector('.standing'));
+    await move(page, `film/${FILM}/sound`);
+    await page.locator('.rail [aria-current=page][aria-label=Sound]').waitFor();
+    await slide(page, main, -190); await still(`film/${FILM}/sound`);
+    // The Guide's chapters are the same, and the cards of Anecdotes keep their own swipe.
+    await visit(page, 'guide/crosscutting');
+    const names = await page.locator('.rail a').evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).hash));
+    const next = names[names.indexOf('#/guide/crosscutting') + 1] ?? names.at(-2)!;
+    await slide(page, main, names.at(-1) === '#/guide/crosscutting' ? 190 : -190);
+    await page.waitForFunction((hash) => location.hash === hash, next);
+    // The way back stays where it is on a theme too, whose page has a ground of its own.
+    await visit(page, `film/${FILM}/theme-1`);
+    const top = await page.locator('.top').first().elementHandle(), stands = page.evaluate((el) => new Promise<number>((done) => { let most = 0; const from = el!.getBoundingClientRect().left, look = () => { if (el!.isConnected) most = Math.max(most, Math.abs(el!.getBoundingClientRect().left - from)); }; const every = setInterval(look, 10); setTimeout(() => { clearInterval(every); done(most); }, 900); }), top);
+    await slide(page, main, -190); await to(`film/${FILM}/theme-2`);
+    assert.equal(await stands, 0);
+    await visit(page, `film/${FILM}/stories`);
+    await slide(page, '.stack-of', -190); await still(`film/${FILM}/stories`);
+    assert.deepEqual(errors, []);
+    await own.close();
+  }
 });
