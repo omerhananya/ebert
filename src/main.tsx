@@ -62,7 +62,7 @@ function App() {
 
   useEffect(() => {
     let at = route();
-    const go = () => { if (isWaiting(route())) { void fetchDrawings().then(() => { if (route() !== at) go(); }); return; } const from = at, to = route(); scrolls[from] = scrollY; at = to; moved = true; leaveBehind(from, to); travel(from, to, () => setPath(to)); };
+    const go = () => { if (isWaiting(route())) { void fetchDrawings().then(() => { if (route() !== at) go(); }); return; } const from = at, to = route(); scrolls[from] = scrollY; at = to; moved = true; leaveBehind(from, to); changeOver(); travel(from, to, () => setPath(to)); };
     const scroll = () => { if (route() === at) scrolls[at] = scrollY; };
     const leave = keepWay(go), rest = keepSwipe();
     addEventListener('scroll', scroll, { passive: true });

@@ -1,6 +1,6 @@
 import { options, type ComponentChildren, type CSSProperties, type Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { drawSink, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { drawSink, sunk, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import { faceOf, keepFace } from './faces.ts';
 import type { Film } from './library.ts';
 import { CHAPTERS, PARTS } from './lessons.ts';
@@ -135,20 +135,33 @@ export function useTitleCard(box: Ref<HTMLElement> & { current: HTMLElement | nu
   });
 }
 
+/** The row at which a large poster has to be gone, because its title begins. One that was not found on a film's own poster is taken to stand low. A title in the middle cannot be hidden without most of the picture. */
+const titleOn = (stop: number | null | undefined, own: boolean) => (stop == null ? (own ? 76 : null) : stop < 50 ? null : stop);
+/** How much dark is left between a poster that ends sooner and the film's name, in px. */
+const CLOSE_BY = 14;
 /** The fade over a large poster, drawn into a copy of the poster's lower part. It lies on the poster and goes wherever that goes. */
-function Sink({ path, fade, loads, empty }: { path: string; fade: string | null; loads: number; empty: number }) {
+function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string | null; loads: number; empty: number; stop: number | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
-    const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header');
+    const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header'), closes = c.closest<HTMLElement>('.closes');
     let again = 0, tries = 0;
     const draw = () => {
       const W = c.clientWidth, H = c.clientHeight, image = faceOf(path), scale = Math.min(2, devicePixelRatio);
       if (!W || !H || !image) return;
+      // Where the name would stand under a whole poster. It is measured without the glide.
+      const less = closes?.style.getPropertyValue('--less') ?? '';
+      if (closes && less) { closes.style.transition = 'none'; closes.style.removeProperty('--less'); }
       const page = cover ? cover.clientHeight : header && over ? header.offsetTop - over.offsetTop : H;
       // Empty sky at its top goes up behind the edge of the screen, as far as the poster still reaches down to the dark behind the name.
       const up = c.closest('.book') ? 0 : Math.round(Math.max(0, Math.min((empty / 90) * H, H - page * (cover ? 0.88 : 1))));
       c.parentElement!.style.top = up ? `${-up}px` : '';
-      const end = up && cover ? Math.min(page + up, H + 50) : page + up;
+      const low = up && cover ? Math.min(page + up, H + 50) : page + up;
+      // A title that the poster has low down is gone in the dark, so the fade ends sooner over one that stands higher.
+      const end = stop ? Math.min(low, (stop / 90) * H + sunk(cover ? 'tonight' : 'film', fade, low)) : low;
+      if (closes) {
+        if (less) { closes.style.setProperty('--less', less); void closes.offsetHeight; closes.style.transition = ''; }
+        closes.style.setProperty('--less', `${Math.max(0, Math.round(low - end - CLOSE_BY))}px`);
+      }
       c.width = Math.round(W * scale); c.height = Math.round(H * scale);
       const g = c.getContext('2d')!;
       g.scale(scale, scale);
@@ -161,7 +174,7 @@ function Sink({ path, fade, loads, empty }: { path: string; fade: string | null;
     sized.observe(c);
     if (cover ?? header) sized.observe((cover ?? header)!);
     return () => { sized.disconnect(); cancelAnimationFrame(again); };
-  }, [path, fade, loads, empty]);
+  }, [path, fade, loads, empty, stop]);
   return <canvas class="sink-of" ref={canvas} aria-hidden="true" />;
 }
 
@@ -205,7 +218,7 @@ export function Poster({ film, size = 342, onSeen, fade }: { film: Film; size?: 
     <div class="poster" ref={box}>
       {/* The small copy is often there already, and stands in until the large one is. */}
       {path && use === 780 && <img src={posterUrl(path, 342)} alt="" crossOrigin="anonymous" decoding="sync" onLoad={(e) => { loaded(e); small.add(path); onSeen?.(); }} />}
-      {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} empty={isRead(film) ? looks[film.id].place?.empty ?? 0 : 0} />}
+      {path && use && fade !== undefined && <Sink path={path} fade={fade} loads={loads} empty={isRead(film) ? looks[film.id].place?.empty ?? 0 : 0} stop={isRead(film) ? titleOn(looks[film.id].place?.stop, !known?.own) : null} />}
       {path && use
         ? <img src={posterUrl(path, use)} alt="" class={use === 780 ? (arrived === path || largeSeen.has(path) ? 'large-copy' : 'large-copy coming') : undefined} crossOrigin="anonymous" loading={use === 780 ? 'eager' : 'lazy'} onLoad={(e) => { loaded(e); if (use === 780) { largeSeen.add(path); setArrived(path); } if (use === 342) small.add(path); onSeen?.(); }} onError={() => { setFailed(use); if (use === 342 && fade !== undefined && !came.get(path)) tell(path, false); }} />
         : <span class="voice" aria-hidden="true" style={{ '--longest': Math.max(...film.title.split(/\s+/).map((word) => word.length)) } as CSSProperties}>{printed(film.title)}</span>}

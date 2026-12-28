@@ -125,6 +125,9 @@ canvas { display: block; width: 100%; height: 100%; }
 
 /* A film's page. It opens like a title card, the same for every film, and the ribbons come in under it. */
 .opening { isolation: isolate; background: var(--ground); position: relative; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
+/* Where the poster ends sooner, because its title begins there, the film's name comes up after it. */
+.closes { min-height: calc(100dvh - var(--foot) - 50px - var(--less, 0px)); }
+.glides { transition: min-height .4s cubic-bezier(.3, .7, .2, 1); }
 .over { position: absolute; inset: 0 0 auto; }
 /* The poster waits until it and its colours are both there, so that it and its fade come up as one. */
 .over .poster { transition: opacity .35s; }

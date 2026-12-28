@@ -286,13 +286,17 @@ const SINKS = {
   tonight: { pale: [50, 110, 170, 275], over: [58, 170], dark: [60, 260] },
 };
 export type SinkOn = keyof typeof SINKS;
+/** On a small page the fade is shorter. */
+const shrinks = (on: SinkOn, end: number) => (on === 'film' ? 1 : Math.min(1, (end * 0.7) / SINKS[on].pale[3]));
+/** How far above the end of the fade the poster is already gone. */
+export const sunk = (on: SinkOn, fade: string | null, end: number) => (fade ? SINKS[on].over[0] : SINKS[on].dark[0]) * shrinks(on, end);
 /**
  * The lower part of a large poster, sinking into the page, which it has reached at `end`. Above the fade nothing is drawn. The picture is drawn along with
  * its fade, because a phone can drop a colour blend between two parts of a page while they move, and a pale poster then shows a hard edge.
  * False when the picture could not be drawn yet.
  */
 export function drawSink(g: Pen, W: number, H: number, image: CanvasImageSource & { width: number; height: number }, on: SinkOn, end: number, fade: string | null): boolean {
-  const { pale, over, dark } = SINKS[on], small = on === 'film' ? 1 : Math.min(1, (end * 0.7) / pale[3]), top = end - (fade ? pale[3] : dark[1]) * small;
+  const { pale, over, dark } = SINKS[on], small = shrinks(on, end), top = end - (fade ? pale[3] : dark[1]) * small;
   const [w, h] = 'naturalWidth' in image ? [image.naturalWidth, image.naturalHeight] as number[] : [image.width, image.height], k = Math.max(W / w, H / h);
   const sink = (from: number, stops: [number, string][]) => {
     const down = g.createLinearGradient(0, end, 0, end - from * small);

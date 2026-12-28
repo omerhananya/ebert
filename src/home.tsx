@@ -11,7 +11,7 @@ import { moving, Picture } from './picture.tsx';
 import { openNew, Stand, useFace } from './person.tsx';
 import { Sort } from './sort.tsx';
 import { shownWith } from './chosen.ts';
-import { isRead, strangerLook, wantAll, wantLook, wantPerson, wantStrangers } from './details.ts';
+import { isRead, strangerLook, wantAll, wantChoices, wantLook, wantPerson, wantStrangers } from './details.ts';
 import { setSort, state, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
 import { AGAIN, go } from './way.ts';
@@ -314,6 +314,14 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
         : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note, stands: '' }];
     });
   }, [answered, person, here, library, looks, meta, packs, ...answer.films.map((f) => strangerLook(shownWith(f))), strangersRead(person?.films)]);
+  // The best poster of each is chosen, from the top, once the typing has stopped.
+  const strange = more.flatMap((b) => b.found ?? []), which = strange.map((f) => f.tmdbId).join();
+  useEffect(() => {
+    if (!which) return;
+    let current = true;
+    const wait = setTimeout(() => void wantChoices(strange, () => current), 400);
+    return () => { current = false; clearTimeout(wait); };
+  }, [which]);
   // Where their posters are cut is found out one after another, from the top.
   const unread = more.filter((b) => !b.film && b.poster && !b.look).map((b) => b.poster!).slice(0, 24).join();
   useEffect(() => {

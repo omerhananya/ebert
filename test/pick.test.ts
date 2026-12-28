@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { alike, beginsAt, hasLetters, isPoor, lettering, pickPoster, placeOf, type Pixels } from '../src/pick.ts';
+import { alike, beginsAt, drawn, hasLetters, isPoor, lettering, pickPoster, placeOf, type Pixels } from '../src/pick.ts';
 
 const paint = (width: number, height: number, tone: (x: number, y: number) => number): Pixels => {
   const data = new Uint8ClampedArray(width * height * 4);
@@ -33,6 +33,26 @@ test('posters: the same picture is known by its pieces, with a title across it o
   assert.ok(await alike(own, both(hillsOf(1)).small) >= 0.6);
   assert.ok(await alike(own, both((x, y) => hillsOf(1)(x, y + 2 / 90)).small) >= 0.6);
   assert.ok(await alike(own, both(hillsOf(4)).small) < 0.6);
+});
+
+test('posters: the same picture is found when its copy is cropped differently, and all copies are asked for at once', async () => {
+  const closer = (x: number, y: number) => hillsOf(1)((x - 0.5) * 1.18 + 0.5, (y - 0.5) * 1.18 + 0.5);
+  const all: Record<string, ReturnType<typeof both>> = { '/own': both(words(hillsOf(1), 0.78)), '/other': both(hillsOf(4)), '/closer': both(closer) }, eyes = eyesOf(all);
+  let open = 0, most = 0;
+  const small = async (p: string) => { most = Math.max(most, ++open); await new Promise((done) => setTimeout(done, 2)); open--; return all[p].small; };
+  assert.deepEqual(await pickPoster('/own', ['/other', '/closer'], { ...eyes, small }), { poster: '/closer', twin: true });
+  assert.equal(most, 3);
+});
+
+test('posters: the same drawing on another background takes the place of one with a title, and another drawing does not', async () => {
+  const inside = (x: number, y: number) => Math.abs(x - 0.5) < 0.42 && y > 0.1 && y < 0.74;
+  const on = (n: number, back: (x: number, y: number) => number) => (x: number, y: number) => (inside(x, y) ? hillsOf(n)(x, y) : back(x, y));
+  const pale = () => 215, dusk = (x: number, y: number) => 50 + hillsOf(6)(x, y) * 0.15; // flat edges would be a frame
+  const all = { '/own': both(words(on(1, pale), 0.78)), '/dusk': both(on(1, dusk)), '/other': both(on(4, dusk)) };
+  assert.ok(await drawn(all['/own'].small, all['/dusk'].small) > 0.6);
+  assert.ok(await drawn(all['/own'].small, all['/other'].small) < 0.37);
+  assert.equal((await pickPoster('/own', ['/other', '/dusk'], eyesOf(all))).poster, '/dusk');
+  assert.equal((await pickPoster('/own', ['/other'], eyesOf(all))).poster, '/own');
 });
 
 test('posters: its own picture without the title comes first, and another only when its own has a fault', async () => {

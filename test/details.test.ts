@@ -165,7 +165,11 @@ test('the poster of a film a page leads to is chosen ahead, once, and the film o
   const ahead = { title: 'Ahead', year: 1995, tmdbId: 99999993, poster: '/ahead.jpg' };
   await details.wantChoices([ahead], () => false);
   assert.equal(asked.length, 0); // the page was left
-  await details.wantChoices([ahead, ahead], () => true);
+  fail = true;
+  await details.wantChoices([ahead], () => true);
+  assert.equal(isSettled(99999993), false);
+  fail = false; asked = [];
+  await details.wantChoices([ahead, ahead], () => true); // tried again
   assert.equal(asked.length, 1);
   assert.ok(isSettled(99999993));
   assert.equal((await load(['choices'])).choices[99999993].poster, '/ahead.jpg');
