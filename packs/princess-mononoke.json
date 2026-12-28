@@ -1,0 +1,879 @@
+{
+  "film": {
+    "title": "Princess Mononoke",
+    "year": 1997,
+    "director": "Hayao Miyazaki",
+    "runtime": 133,
+    "letterboxd": "https://letterboxd.com/film/princess-mononoke/",
+    "tmdbId": 128
+  },
+  "sources": [
+    {
+      "id": "miyazaki-nausicaa",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "director and writer",
+      "outlet": "Mononoke-hime theater program (tr. Ryoko Toyama, Nausicaa.net)",
+      "year": 1997,
+      "access": "first-hand",
+      "url": "https://nausicaa.net/miyazaki/interviews/m_on_mh.html"
+    },
+    {
+      "id": "ishida-walker",
+      "person": "Yuriko Ishida",
+      "role": "filmmaker",
+      "job": "voice of San",
+      "outlet": "MOVIE WALKER PRESS",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://press.moviewalker.jp/news/article/1301363/"
+    },
+    {
+      "id": "okui",
+      "person": "Atsushi Okui",
+      "role": "filmmaker",
+      "job": "director of photography",
+      "outlet": "Gizmodo / io9",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://gizmodo.com/princess-mononoke-4k-interview-atsushi-okui-2000579990"
+    },
+    {
+      "id": "matsuda-walker",
+      "person": "Yoji Matsuda",
+      "role": "filmmaker",
+      "job": "voice of Ashitaka",
+      "outlet": "MOVIE WALKER PRESS",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://press.moviewalker.jp/news/article/1301363/"
+    },
+    {
+      "id": "suzuki-walker",
+      "person": "Toshio Suzuki",
+      "role": "filmmaker",
+      "job": "producer",
+      "outlet": "MOVIE WALKER PRESS",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://press.moviewalker.jp/news/article/1301363/"
+    },
+    {
+      "id": "detroit",
+      "person": "Terry Lawson",
+      "role": "critic",
+      "outlet": "Detroit Free Press (reprinted at The Anime Café)",
+      "year": 1999,
+      "access": "first-hand",
+      "url": "https://www.abcb.com/newspaper/1999-10-31_detroitfreepress.htm"
+    },
+    {
+      "id": "us2",
+      "person": "Andy Klein",
+      "role": "critic",
+      "outlet": "New Times Los Angeles",
+      "year": 1999,
+      "access": "second-hand",
+      "url": "https://nausicaa.net/miyazaki/mh/reviews2.html",
+      "quotedBy": "Nausicaa.net review digest"
+    },
+    {
+      "id": "us1",
+      "person": "Roger Ebert",
+      "role": "critic",
+      "outlet": "Chicago Sun-Times",
+      "year": 1999,
+      "access": "second-hand",
+      "url": "https://www.nausicaa.net/wiki/Princess_Mononoke_(US_reviews_-_page_1)",
+      "quotedBy": "GhibliWiki review digest"
+    },
+    {
+      "id": "imp6",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "director and writer",
+      "outlet": "U.S. News Online, San Francisco Chronicle and others, excerpted at Nausicaa.net",
+      "year": 1999,
+      "access": "second-hand",
+      "url": "https://nausicaa.net/miyazaki/mh/impressions6.html",
+      "quotedBy": "Nausicaa.net article digest"
+    },
+    {
+      "id": "us1-atkinson",
+      "person": "Michael Atkinson",
+      "role": "critic",
+      "outlet": "Mr. Showbiz",
+      "year": 1999,
+      "access": "second-hand",
+      "url": "https://www.nausicaa.net/wiki/Princess_Mononoke_(US_reviews_-_page_1)",
+      "quotedBy": "GhibliWiki review digest"
+    },
+    {
+      "id": "liternet",
+      "person": "Junko Yoshida",
+      "role": "scholar",
+      "outlet": "LiterNet",
+      "year": 2005,
+      "access": "first-hand",
+      "url": "https://liternet.bg/publish15/j_joshida/mononoke.htm"
+    },
+    {
+      "id": "bso",
+      "person": "Benjamin Pesetsky",
+      "role": "scholar",
+      "outlet": "Boston Symphony Orchestra program note",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://www.bso.org/works/hisaishi-symphonic-suite-from-princess-mononoke"
+    },
+    {
+      "id": "broxton",
+      "person": "Jonathan Broxton",
+      "role": "critic",
+      "outlet": "Movie Music UK",
+      "year": 1999,
+      "access": "first-hand",
+      "url": "https://moviemusicuk.us/1999/10/29/princess-mononoke-joe-hisaishi/"
+    },
+    {
+      "id": "matsuda-bunshun2",
+      "person": "Yoji Matsuda",
+      "role": "filmmaker",
+      "job": "voice of Ashitaka",
+      "outlet": "Bunshun Online",
+      "year": 2021,
+      "access": "first-hand",
+      "url": "https://bunshun.jp/articles/-/47831"
+    },
+    {
+      "id": "filmtracks",
+      "person": "Christian Clemmensen",
+      "role": "critic",
+      "outlet": "Filmtracks",
+      "year": 1999,
+      "access": "first-hand",
+      "url": "https://www.filmtracks.com/titles/princess_mononoke.html"
+    },
+    {
+      "id": "gaiman-cast",
+      "person": "Neil Gaiman",
+      "role": "filmmaker",
+      "job": "writer of the English-language script",
+      "outlet": "Hollywood.com",
+      "year": 1999,
+      "access": "first-hand",
+      "url": "https://www.hollywood.com/general/princess-mononoke-cast-interview-57162883"
+    },
+    {
+      "id": "nippon-hansen",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "director and writer",
+      "outlet": "nippon.com",
+      "year": 2016,
+      "access": "first-hand",
+      "url": "https://www.nippon.com/ja/features/c00723/?pnum=1"
+    },
+    {
+      "id": "us2-edelstein",
+      "person": "David Edelstein",
+      "role": "critic",
+      "outlet": "Slate",
+      "year": 1999,
+      "access": "second-hand",
+      "url": "https://nausicaa.net/miyazaki/mh/reviews2.html",
+      "quotedBy": "Nausicaa.net review digest"
+    },
+    {
+      "id": "eggert",
+      "person": "Brian Eggert",
+      "role": "critic",
+      "outlet": "Deep Focus Review",
+      "year": 2010,
+      "access": "first-hand",
+      "url": "https://www.deepfocusreview.com/definitives/princess-mononoke/"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "lines": [
+    {
+      "text": "We share the planet with plants and air and wind and water",
+      "person": "Hayao Miyazaki",
+      "source": "imp6"
+    },
+    {
+      "text": "It’s not bad people who are destroying forests.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-nausicaa"
+    },
+    {
+      "text": "dialogue that didn’t sound like Saturday morning cartoons",
+      "person": "Neil Gaiman",
+      "source": "gaiman-cast"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "Neither good nor evil",
+      "notes": [
+        {
+          "text": "Ashitaka is not a cheerful, worry-free boy, Miyazaki says. He is a melancholy boy who has a fate, and the director feels that way himself. Despite the film’s title, Ashitaka is the protagonist, and not San, who is known as Princess Mononoke.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-nausicaa",
+            "liternet"
+          ]
+        },
+        {
+          "text": "It is medieval Japan, at the dawn of the Iron Age. Humans, forest animals and nature gods all fight for their share of the new order. Good and evil remain indefinite throughout. Miyazaki says: “It’s not bad people who are destroying forests.”",
+          "spoiler": "none",
+          "quote": {
+            "text": "It’s not bad people who are destroying forests.",
+            "source": "miyazaki-nausicaa"
+          },
+          "sources": [
+            "us1",
+            "eggert",
+            "miyazaki-nausicaa"
+          ]
+        },
+        {
+          "text": "The film has the form of a jidaigeki, a Japanese period piece, and leaves nobles and samurai on the sidelines. Miyazaki was inspired by a desire to correct the impression that ancient Japan was all samurai and warlords, and to restore the farmers to the prominence they deserve.",
+          "spoiler": "none",
+          "sources": [
+            "eggert",
+            "detroit"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Nature regenerates, but Miyazaki calls the new forest tame. For him, San’s last words are a thorn that Ashitaka decides to live with. Or the opposing sides achieve balance through their conflict. Perhaps that peaceful ending is what makes the film a fantasy.",
+        "spoiler": "full",
+        "sources": [
+          "miyazaki-nausicaa",
+          "eggert"
+        ]
+      }
+    },
+    "acting": {
+      "title": "Between human and animal",
+      "notes": [
+        {
+          "text": "Neil Gaiman’s job was to turn very literal translations into English dialogue, words that carried some of the poetry. At least in its American version, the film feels dramatically unengaging, perhaps partly through the English-language casting and direction. An enormous amount got lost in the translation.",
+          "spoiler": "none",
+          "sources": [
+            "gaiman-cast",
+            "us2",
+            "us1-atkinson"
+          ]
+        },
+        {
+          "text": "Miyazaki told Yoji Matsuda, the voice of Ashitaka, that his lines were round-shouldered. Matsuda did not grasp it at all. He thinks that was the aim: the director wanted the actors to think, and expression is born from there.",
+          "spoiler": "none",
+          "sources": [
+            "matsuda-bunshun2"
+          ]
+        },
+        {
+          "text": "San is human and not human, and would like to be an animal but cannot. Yuriko Ishida, the voice of San, found the strange part very hard, and stayed behind when the others had finished. Matsuda did not know what to do, and simply went for broke.",
+          "spoiler": "none",
+          "sources": [
+            "ishida-walker",
+            "matsuda-walker"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Ashitaka comes upon samurai slaughtering a farming community, and his arm takes over in a rage. The rage within his cursed body takes the form of snakes. When Eboshi and San fight to kill each other, he calls them demons. He tells Eboshi not to let hatred possess her.",
+        "spoiler": "full",
+        "sources": [
+          "eggert",
+          "liternet"
+        ]
+      }
+    },
+    "staging": {
+      "title": "A forest full of spirits",
+      "notes": [
+        {
+          "text": "You can draw all the giant trees in the world, Miyazaki says, and not have the same impact as the kodama. He chose a form with the liveliness, freedom and innocence of a baby. These ghostlike forest spirits wind and rattle their heads in curiosity and delight.",
+          "spoiler": "none",
+          "sources": [
+            "imp6",
+            "eggert"
+          ]
+        },
+        {
+          "text": "Tatara Ba is a fortress with an ironworks. There is no historical evidence of any on such a large scale in those days. Miyazaki does not consider its people good and the samurai bad. He wanted to make crowds that included disagreeable guys.",
+          "spoiler": "light",
+          "sources": [
+            "liternet",
+            "miyazaki-nausicaa"
+          ]
+        },
+        {
+          "text": "In combat San wears a vermilion mask, of a type that used to be worn in the rituals of prehistoric Japan. When Ashitaka comes from his village into town, he is hiding his face. Miyazaki says this shows that he is a non-person.",
+          "spoiler": "light",
+          "sources": [
+            "liternet",
+            "miyazaki-nausicaa"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The headless god turns into tar-like slime and explodes, and the bodies of the kodama fall like snow. A lush forest becomes a skeletal jungle in a swift wave. When morning comes, the murky, moist forest is gone. People stand in a bright, pleasant landscape under the blue sky.",
+        "spoiler": "full",
+        "sources": [
+          "liternet",
+          "eggert"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Hand-drawn, with a computer",
+      "notes": [
+        {
+          "text": "This is Miyazaki’s first film to use computer-generated animation. If he had his way, he says, every frame would have been drawn by hand. He also says that “we must now learn how to make the computer our electronic pen”. The computer animation disappears into the hand-drawn animation.",
+          "spoiler": "none",
+          "quote": {
+            "text": "we must now learn how to make the computer our electronic pen",
+            "source": "detroit"
+          },
+          "sources": [
+            "detroit",
+            "eggert"
+          ]
+        },
+        {
+          "text": "The camera travels over landscapes with a clear, steady gaze, like a Zen hang glider. Traditional Japanese painting has no rays of sunshine, Miyazaki says, and how to bring sunlight into the animation has been dealt with consciously. The film captures the texture of light and the currents of air.",
+          "spoiler": "none",
+          "sources": [
+            "us2-edelstein",
+            "imp6"
+          ]
+        },
+        {
+          "text": "Miyazaki seems to work from the outside in: first the curve of the earth, then the mossy hills, the watercolour foliage, the carvings on a teacup. In a transitional scene, the frame takes a tranquil moment to consider a rock. Rain begins to patter, then swells into a downpour.",
+          "spoiler": "none",
+          "sources": [
+            "us2-edelstein",
+            "eggert"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Computer animation captures the movements of the forest demons, and in the final scenes it brings plants back from death. Drawing by hand signifies Nature, the computer Industry, and as in the climax, the two come together. Miyazaki says he has to make the computer his adversary.",
+        "spoiler": "full",
+        "sources": [
+          "eggert",
+          "detroit"
+        ]
+      }
+    },
+    "sound": {
+      "title": "Where Japan meets the West",
+      "notes": [
+        {
+          "text": "Some themes combine European and Japanese scales. The orchestra is made up of Western instruments, while the percussion and flutes evoke the timbres of traditional Japanese music. Ashitaka’s theme is a mighty melody for searching strings and heroic brass, which surges from a bed of electronic bass.",
+          "spoiler": "none",
+          "sources": [
+            "bso",
+            "broxton"
+          ]
+        },
+        {
+          "text": "Is the battle music the score’s greatest weakness? The Taiko drums are powerful, and the action cues are disappointingly sparse. Or there is some excellent action material, with absolutely monumental percussion. Away from its lovely themes, the score is surprisingly moody and restrained for extended passages.",
+          "spoiler": "none",
+          "sources": [
+            "filmtracks",
+            "broxton"
+          ]
+        },
+        {
+          "text": "Joe Hisaishi, the composer, recalls that “an early word Miyazaki-san mentioned was tension, as in an arrow’s tension”. That led to the title song, and elements of it infuse the final score. The song is truly beautiful, and in its instrumental version a solo flute performs it.",
+          "spoiler": "none",
+          "quote": {
+            "text": "an early word Miyazaki-san mentioned was tension, as in an arrow’s tension",
+            "source": "bso"
+          },
+          "sources": [
+            "bso",
+            "broxton"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The Forest Spirit is decapitated, and its deathly alter ego begins to pollute the land. The music here is eerie synthesisers, with eerie electronic vocal effects. In the concert suite, breathy flutes and piccolo mark Ashitaka and San’s embrace, when all seems lost.",
+        "spoiler": "full",
+        "sources": [
+          "bso",
+          "broxton"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Nature",
+      "words": [
+        "nature",
+        "wilderness",
+        "plants",
+        "forest"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Some live in harmony with nature, and others try to tame it. Miyazaki says the film deals with how humans lost their respect for nature.",
+          "spoiler": "light",
+          "sources": [
+            "us1",
+            "miyazaki-nausicaa"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Miyazaki decided that the forest god is nature’s night, given form. San’s body depicts the interface between civilisation and wilderness.",
+          "spoiler": "light",
+          "sources": [
+            "miyazaki-nausicaa",
+            "liternet"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Miyazaki is as interested in portraying plants, air, wind and water as human characters. Hand-drawn animation signifies Nature.",
+          "spoiler": "none",
+          "sources": [
+            "imp6",
+            "eggert"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "Miyazaki wanted the kodama to kind of echo a woodpecker. In the concert suite, woodblocks and marimba evoke the sounds of a healthy forest.",
+          "spoiler": "none",
+          "sources": [
+            "imp6",
+            "bso"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Violence",
+      "words": [
+        "violence",
+        "bloodshed",
+        "battle",
+        "暴力"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "There is a surprising degree of violence. It was something new to Miyazaki, who says that this particular story required it.",
+          "spoiler": "none",
+          "sources": [
+            "bso",
+            "detroit"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "The battles resemble scenes in splatter movies, with the screen full of bloodshed and slimy filth.",
+          "spoiler": "full",
+          "sources": [
+            "liternet"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Rain turns the image from a shining landscape to a dampened shade, and suggests the oncoming storm of battle.",
+          "spoiler": "light",
+          "sources": [
+            "eggert"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "The battle music is the score’s greatest weakness. Or there is excellent action material, such as the unrelenting battle in front of the ironworks.",
+          "spoiler": "light",
+          "sources": [
+            "filmtracks",
+            "broxton"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Belonging",
+      "words": [
+        "non-person",
+        "place to stay",
+        "socially rejected",
+        "banishment",
+        "人間ではない",
+        "ハンセン病"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Miyazaki thinks that Ashitaka’s village actually forces him to leave. Eboshi accepts socially rejected people, such as lepers and victimised women.",
+          "spoiler": "light",
+          "sources": [
+            "miyazaki-nausicaa",
+            "liternet"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Ashitaka is at a loss as he comes into town, Miyazaki says, and hides his face to show that he is a non-person.",
+          "spoiler": "light",
+          "sources": [
+            "miyazaki-nausicaa"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "Ashitaka is banished from the village. In the concert suite, the music for this lyrically anticipates the main theme song.",
+          "spoiler": "light",
+          "sources": [
+            "bso"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "San was adopted by a wolf goddess and hates human beings, yet she speaks their language and wears clothes.",
+          "spoiler": "light",
+          "sources": [
+            "liternet"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Heads that rattle",
+      "notice": "How the kodama, the forest spirits, kind of echo the sound of a woodpecker.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "eggert",
+        "imp6"
+      ]
+    },
+    {
+      "trigger": "Rain on a rock",
+      "notice": "How the colours change, from a shining landscape to a dampened shade.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "eggert"
+      ]
+    },
+    {
+      "trigger": "San’s mask",
+      "notice": "It is vermilion, of a type that used to be worn in the primeval rituals of prehistoric Japan.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "liternet"
+      ]
+    },
+    {
+      "trigger": "Animals that talk",
+      "notice": "How savage these creatures are. They are not anthropomorphised, and do not break into song to express themselves.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "eggert"
+      ]
+    },
+    {
+      "trigger": "Porters eating",
+      "notice": "Several unlikable guys. Miyazaki tried to put them there, as he does not consider the samurai bad and the Tatara people good.",
+      "pillar": "story",
+      "spoiler": "none",
+      "sources": [
+        "miyazaki-nausicaa"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is it a great film?",
+      "views": [
+        {
+          "text": "It is a great film, and a thrilling epic: “a symphony of action and images”.",
+          "spoiler": "none",
+          "quote": {
+            "text": "a symphony of action and images",
+            "source": "us1"
+          },
+          "sources": [
+            "us1"
+          ]
+        },
+        {
+          "text": "A wacky cartoon fantasy, “vividly conceived but mundanely executed”, with an atrocious re-dubbing job.",
+          "spoiler": "none",
+          "quote": {
+            "text": "vividly conceived but mundanely executed",
+            "source": "us1-atkinson"
+          },
+          "sources": [
+            "us1-atkinson"
+          ]
+        },
+        {
+          "text": "It is a sprawling, perceptive wonder. “The story could not be told through another medium”.",
+          "spoiler": "none",
+          "quote": {
+            "text": "The story could not be told through another medium",
+            "source": "eggert"
+          },
+          "sources": [
+            "eggert"
+          ]
+        },
+        {
+          "text": "It is often gorgeous to look at, with a far more sophisticated story than most Japanese animated features. It still feels “overlong and dramatically unengaging”, at least in its American version.",
+          "spoiler": "none",
+          "quote": {
+            "text": "overlong and dramatically unengaging",
+            "source": "us2"
+          },
+          "sources": [
+            "us2"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "How good is the music?",
+      "views": [
+        {
+          "text": "At times it is “truly massive in scale”, and Ashitaka’s theme is one of the most beautiful of the year.",
+          "spoiler": "none",
+          "quote": {
+            "text": "truly massive in scale",
+            "source": "broxton"
+          },
+          "sources": [
+            "broxton"
+          ]
+        },
+        {
+          "text": "The themes are lovely. Much of the middle portion of the film has cues that tend to pass quickly and “without much notice”.",
+          "spoiler": "none",
+          "quote": {
+            "text": "without much notice",
+            "source": "filmtracks"
+          },
+          "sources": [
+            "filmtracks"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Does the ending bring peace?",
+      "views": [
+        {
+          "text": "The ending is peaceful. The opposing sides achieve balance through their conflict.",
+          "spoiler": "full",
+          "sources": [
+            "eggert"
+          ]
+        },
+        {
+          "text": "From a feminist perspective, “the journey’s goal is unfair to the feminine”. Eboshi, San and the forest god are all exploited for the sake of Ashitaka’s purification.",
+          "spoiler": "full",
+          "quote": {
+            "text": "the journey’s goal is unfair to the feminine",
+            "source": "liternet"
+          },
+          "sources": [
+            "liternet"
+          ]
+        },
+        {
+          "text": "Miyazaki says that a thorn is stuck in Ashitaka without being resolved. Ashitaka is torn between conflicts, and has no choice but to suffer and live.",
+          "spoiler": "full",
+          "sources": [
+            "miyazaki-nausicaa"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "It put Miyazaki in a foul mood to walk into the studio and see people using the computers. If every frame had been drawn by hand, he says, the work on the film would have taken another 10 years.",
+      "spoiler": "none",
+      "sources": [
+        "detroit"
+      ]
+    },
+    {
+      "text": "Miyazaki works without a script, says Atsushi Okui, the director of photography. Only about half of the storyboarding is completed as a film goes into production. Miyazaki made Jiko Bou without knowing what kind of role the character would play.",
+      "spoiler": "none",
+      "sources": [
+        "okui",
+        "miyazaki-nausicaa"
+      ]
+    },
+    {
+      "text": "Matsuda went to audition for a new Studio Ghibli film, and nobody was there. Toshio Suzuki, the producer, says that the choice of a voice for Ashitaka took quite some agonising. Ishida, offered the part of San, wondered why.",
+      "spoiler": "none",
+      "sources": [
+        "matsuda-walker",
+        "suzuki-walker",
+        "ishida-walker"
+      ]
+    },
+    {
+      "text": "Thinking things over, Miyazaki walked around with a notebook and came to Zenshoen, a leprosy sanatorium about 15 minutes from his home. He went back many times. The walks became a kind of ritual while he made the film.",
+      "spoiler": "none",
+      "sources": [
+        "nippon-hansen"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://www.nausicaa.net/wiki/Princess_Mononoke_(film_information)"
+    }
+  },
+  "reading": [
+    {
+      "title": "Miyazaki on Mononoke-hime",
+      "author": "Hayao Miyazaki, tr. Ryoko Toyama",
+      "outlet": "Nausicaa.net",
+      "year": 1997,
+      "kind": "interview",
+      "minutes": 15,
+      "spoiler": "full",
+      "covers": "Miyazaki on the characters, the ironworks, and people and forests.",
+      "paywalled": false,
+      "url": "https://nausicaa.net/miyazaki/interviews/m_on_mh.html",
+      "sources": [
+        "miyazaki-nausicaa"
+      ]
+    },
+    {
+      "title": "Princess Mononoke",
+      "author": "Brian Eggert",
+      "outlet": "Deep Focus Review",
+      "year": 2010,
+      "kind": "essay",
+      "minutes": 10,
+      "spoiler": "full",
+      "covers": "Nature and industry, in the story and in the animation.",
+      "paywalled": false,
+      "url": "https://www.deepfocusreview.com/definitives/princess-mononoke/",
+      "sources": [
+        "eggert"
+      ]
+    },
+    {
+      "title": "The Body, Pollution, and Danger in Miyazaki’s “Princess Mononoke”",
+      "author": "Junko Yoshida",
+      "outlet": "LiterNet",
+      "year": 2005,
+      "kind": "essay",
+      "minutes": 20,
+      "spoiler": "full",
+      "covers": "The bodies of Ashitaka, San and Eboshi, and what society rejects.",
+      "paywalled": false,
+      "url": "https://liternet.bg/publish15/j_joshida/mononoke.htm",
+      "sources": [
+        "liternet"
+      ]
+    },
+    {
+      "title": "Symphonic Suite from Princess Mononoke",
+      "author": "Benjamin Pesetsky",
+      "outlet": "Boston Symphony Orchestra",
+      "year": 2025,
+      "kind": "essay",
+      "minutes": 4,
+      "spoiler": "full",
+      "covers": "Joe Hisaishi’s music, and the concert suite made from it.",
+      "paywalled": false,
+      "url": "https://www.bso.org/works/hisaishi-symphonic-suite-from-princess-mononoke",
+      "sources": [
+        "bso"
+      ]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Computer-generated imagery",
+      "said": [
+        "computer-generated animation"
+      ],
+      "definition": "People, places, or anything else in the picture that were made with a computer.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Dubbing",
+      "said": [
+        "re-dubbing"
+      ],
+      "definition": "Talk that is recorded afterwards in a studio, by the same actors or in another language.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Climax",
+      "definition": "The high point of the plot, where only a few outcomes are still possible.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Jidaigeki",
+      "definition": "A Japanese period piece.",
+      "sources": [
+        "eggert"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Roger Ebert's review on rogerebert.com (refused, 403). His words are kept second-hand from the GhibliWiki review digest.",
+      "why": "Site refused."
+    },
+    {
+      "what": "Scholarship worth reading by hand: the Springer chapter 10.1007/978-3-031-42235-5_12 (503); Kristen Abbey, 'See with Eyes Unclouded', Resilience 2015, on Project MUSE (verification challenge); Sierra et al., 'Nature, Technology, and Ruined Women' at fisherpub.sjf.edu/english_facpub/33 (403).",
+      "why": "Sites refused or asked for human verification."
+    },
+    {
+      "what": "No first-hand account was found from animation director Masashi Ando or art directors Kazuo Oga and Nizo Yamamoto. The sound director Kazuhiro Wakabayashi's interview is in the printed Roman Album. The Boston Globe Gaiman interview on the Wayback Machine answered 429; its raindrop quotation is kept from the Nausicaa.net digest.",
+      "why": "Print only, not located in searches, or refused."
+    },
+    {
+      "what": "What the Japanese-language sources say: Yuriko Ishida, Yoji Matsuda and Toshio Suzuki on the voices, Miyazaki on leprosy, and Real Sound on the animation",
+      "why": "Every passage tried from them, even a full sentence, was refused as shorter than four words, because Japanese is written without spaces. The acting pillar therefore lacks the original voice cast."
+    },
+    {
+      "what": "Three Japanese sources are not used: Real Sound on the animation, BuzzFeed News Japan on leprosy, and Daily Sports with Yoji Matsuda on recording apart from Akihiro Miwa",
+      "why": "The tool counts words by the spaces between them, so it refuses Japanese sentences. The other Japanese sources are cited with passages several paragraphs long, which a reader of Japanese should check."
+    }
+  ]
+}
