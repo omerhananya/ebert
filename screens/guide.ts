@@ -253,12 +253,12 @@ test('a passage that gives a film away waits for that film, and the rest of its 
   await own.close();
 });
 
-test('the genre in the line under a film’s name leads to the Guide, and back to the film', async () => {
+test('a genre under a film’s name leads to the Guide, and back to the film', async () => {
   const { page, phone: own, errors } = await phone();
   await visit(page, `film/${FILM}`);
-  await page.getByRole('link', { name: 'drama', exact: true }).tap();
+  await page.getByRole('link', { name: 'Drama', exact: true }).tap();
   await until('the chapter is open', async () => await at(page) === `guide/drama/${FILM}`);
-  await page.getByRole('heading', { name: 'Drama', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Drama and romance', exact: true }).waitFor();
   await page.getByRole('link', { name: 'Back to There Will Be Blood' }).tap();
   await until('it is back at the film', async () => await at(page) === `film/${FILM}`);
   assert.deepEqual(errors, []);

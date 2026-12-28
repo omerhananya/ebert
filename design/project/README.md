@@ -53,7 +53,7 @@ Ebert is a quiet companion for watching films closely. It is read on an iPhone, 
 The same for every film, with or without a pack, before it and after. **The whole page is about two screens of a phone** (decided on 26 December 2026, board 212): the poster and the name take the first, and everything else the second. **Its credits are there to be read and touched** (Omer's note, 26 December 2026): 15px, never smaller, and every name whole on one line with a place of its own to touch. Each pillar takes the room its credits need, the space before the next one is always the same, and the ribbons and beads follow. **Camera always has two credits,** “Shot by” and under it “Edited by”, because cutting is part of that pillar. Many animated films have nobody credited with the camera, and then the editor stands there alone. The credits stop there: Ebert is no list of everyone who worked on a film (Omer's note, 28 December 2026: no animators beside the actors). When something is added, something else gives way. Turned down: three screens, other kinds of weave (204 to 210), upright words (205), and a wider weave with thicker ribbons (213).
 
 1. The poster, running up behind the clock and fading into the page.
-2. The film's name, then one line: who, when, how long, and what kind of film. Never two lines. The kind is a link to its chapter in the Guide (Omer's idea, 28 December 2026).
+2. The film's name, then two lines that never wrap, in one size: who, when, and how long, and under it every kind of film it is (Omer's idea, 28 December 2026). A kind is a link to its chapter in the Guide, or grey when it has none.
 3. The main action. What the reader wrote is not shown here (Omer's note, 27 December 2026): the icon of Notes at the foot leads to it.
 4. The five pillars, Story, Acting, Staging, Camera and Sound, each a large word with its makers under it. The ribbons come in under the name and run past them.
 5. The themes, each a band in its colour, where its ribbon ends.
@@ -139,7 +139,7 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 - **The way back from a term** goes to the page the term was on, the Glossary or a chapter, where it was left (28 December 2026).
 - **A chapter on a whole film waits for the film** (28 December 2026). Until it has been seen, there is its picture, its question, “This has spoilers.”, the film itself, and “Read it anyway” with its ribbon and bead, beside the warning and never under the film.
 - **A single passage that gives a film away waits too** (28 December 2026). It keeps its place in the chapter and its name, with “This has spoilers.” and “Read it anyway”, until that film has been seen. The rest of the chapter is open.
-- **Eighty-five chapters,** in ten parts: Telling, Looking, Showing, Joining, Kinds of film, Beyond genres, Movements, Meaning, Whole films, and Making. Every genre the book says enough about has one (28 December 2026). Adventure, family, romance, superheroes, and history have none, since it does not. A part has at most as many chapters as its bar can hold with room between the beads. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **Eighty-five chapters,** in ten parts: Telling, Looking, Showing, Joining, Kinds of film, Beyond genres, Movements, Meaning, Whole films, and Making. Every genre the book says enough about has one (28 December 2026). Adventure, family, superheroes, and history have none, since it does not. The name of a chapter has the word that leads to it: Crime and thrillers, Drama and romance. **A film can be several kinds,** so its page names all of them, in a line of their own under who, when, and how long. The kind whose chapter in the Guide shows the film comes first, so the two never contradict each other. A part has at most as many chapters as its bar can hold with room between the beads. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
 - **Turned down for the Guide:** a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
 - **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages and its appendices, the terms from its glossary and its text. They are told in short, plain words. What the book does not say is not shown.
 - **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
@@ -314,7 +314,7 @@ What a touch does is part of the design, and is written down like a colour or a 
 | A person's name or photo | their page |
 | Words the reader wrote | those words |
 | Words with a line under them | the card of that term, over the page |
-| The genre in the line under a film's name | its chapter in the Guide |
+| A genre under a film's name | its chapter in the Guide. One without a chapter is grey, and does nothing |
 | A ribbon with a bead | what its words say. No button is only underlined words, and only Cancel and Skip are plain |
 | A moving picture | nothing, except as the top of its page |
 
