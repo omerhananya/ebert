@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { addedBy } from '../scripts/check-review.ts';
+import { addedBy, changedIn } from '../scripts/check-review.ts';
 
 const pack = () => JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 const after = (change: (pack: any) => void) => { const now = pack(); change(now); return addedBy(pack(), now); };
@@ -23,6 +23,13 @@ test('review: nothing may be added to a pack', () => {
     ['links', (p) => p.themes[0].links.push(p.themes[0].links[0])],
     ['cues', (p) => p.during.push(p.during[0])],
     ['film', (p) => { p.film.year++; }],
+    ['acting word', (p) => { p.facts.acting = [...p.facts.acting ?? [], { word: 'wild', sources: [p.sources[0].id] }]; }],
   ];
   for (const [what, change] of adds) assert.match(after(change).join(), new RegExp(what), what);
+});
+test('review: a second one reads what was changed or added, and not what only moved up', () => {
+  const changed = (change: (pack: any) => void) => { const now = pack(); change(now); return changedIn(pack(), now); };
+  assert.deepEqual(changed(() => {}), []);
+  assert.deepEqual(changed((p) => { p.anecdotes.shift(); p.during.shift(); }), []);
+  assert.deepEqual(changed((p) => { p.pillars.sound.notes[0].text = 'Something new.'; p.facts.acting = [{ word: 'wild', sources: ['a', 'b'] }]; p.themes[0].links[0].text = 'Another.'; }).map((w) => w.replace(/^theme .*,/, 'theme,')), ['sound, note 1', `theme, ${pack().themes[0].links[0].pillar}`, 'facts, wild']);
 });

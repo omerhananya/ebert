@@ -20,6 +20,9 @@ const JUDGE = '( [\\w-]+)? (critic|reviewer|scholar|essayist|psychologist|histor
 export const UNNAMED = new RegExp(`\\b(one|two|three|some|many|most|several|another|other)${JUDGE}|\\b(to|for|as|${SAID}) (an?|the)${JUDGE}|\\ban?${JUDGE} ${SAID}\\b|\\b${SAID} another\\b|\\b(one|another) (review|essay)\\b|\\b(to|for) (one|another)(?=,| it\\b)`, 'i');
 const VOICELESS = /\b(according to (the|this) (guide|app)|(the|this) (guide|app) (says|notes|suggests|argues|believes|thinks|recommends))\b/i;
 
+/** Parts of a pack that no reader sees as text, or that have to match something elsewhere. */
+const UNSHOWN = new Set(['film', 'url', 'letterboxd', 'id', 'words', 'leftOut']);
+
 /** Everything a pack says, each under a label a person can find it by, and all it cites. */
 export function parts(pack: Pack) {
   const pillarNotes: [string, PackNote][] = PILLARS.flatMap((p) => [
@@ -130,6 +133,12 @@ export function checkPack(pack: Pack, slug: string): string[] {
     else if (value && typeof value === 'object') for (const [key, inner] of Object.entries(value)) scan(inner, path ? `${path}/${key}` : key);
   };
   scan(pack, '');
+  // The film's own title stays as TMDB has it, and the app prints that well by itself.
+  const straight = (value: unknown, path: string): void => {
+    if (typeof value === 'string') { if (/['"]/.test(value)) problems.push(`${path}: use curly quotation marks and apostrophes, in “${value.slice(0, 40)}…”`); }
+    else if (value && typeof value === 'object') for (const [key, inner] of Object.entries(value)) if (!UNSHOWN.has(key)) straight(inner, path ? `${path}/${key}` : key);
+  };
+  straight(pack, '');
   return problems;
 }
 

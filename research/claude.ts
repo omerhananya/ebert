@@ -69,6 +69,8 @@ async function work(prompt: string[], most: number, tools: string[], may: string
   throw new Error('Claude stopped without a result.');
 }
 
+/** What it takes to find sources, for those who may add to a pack. */
+export const RESEARCH = ['WebSearch', 'Bash(node scripts/read-source.ts *)', 'Bash(node scripts/check-gaps.ts *)'];
 export const CHECKS = ['Bash(node scripts/check-sources.ts *)', 'Bash(npm run validate)'];
 
 /** Signs in, has the work done, and signs out again. */

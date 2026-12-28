@@ -21,6 +21,7 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 - Name the people who made the film in the text. Never name a critic or a scholar there, and never mention one either: no "says one critic", "to another", "a scholar finds", or "in one review". Write what they said as a sentence of its own. The credit underneath names them, in the order in which the text has them.
 - Since the text does not say whose thought it is, keep two things clear. What a critic said may never read as the words of the maker named before it: keep the maker's name with the maker's own words, and begin a new sentence for the critic's. And where people disagree, the text disagrees too: "Is the banter charming, or strangely flabby?" or "The score works well on its own. Or it is surprisingly ordinary." Never blend them into one opinion.
 - Where a person was careful, stay careful: "may", "can seem", "could be read as". What only one person felt is not what everyone feels.
+- Use curly apostrophes and quotation marks (’ “ ”) everywhere, also in titles and outlets.
 - Spell the British way (colour, realise, grey). Words in quotation marks stay as they were printed.
 - Never guess a real person's pronouns from their name or a photograph. Use "he" or "she" only if a source you read uses it for them. Otherwise write "they" or repeat the name.
 - Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand". This is what goes wrong most: the words are in the source, and are put with the wrong thing.
@@ -86,7 +87,7 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 - 2 or 3 themes. Each is raised by at least two people and appears in at least three pillars. People interviewed together count as one voice, and so does one person in two places.
 - If more than three qualify, keep those raised by the most people, then those in the most pillars.
 - `name`: one general word, such as Family or Faith, in its plainest form: not The family or Families. Choose the word that says best what the sources say of this film, and never one because another pack has it: truth and honesty are two themes. Never the plot or the setting, such as The oil business, and never a conclusion, such as The failure of the American dream.
-- `links`: one line per pillar where people raise it, 25 words at most. Leave out a pillar nobody connects to it.
+- `links`: one line per pillar where people raise it, 25 words at most. Leave out a pillar nobody connects to it. The line has to say something about the theme: that an actor voices a "greedy sorceress" says nothing about greed.
 - `words`: words or short phrases that show a source is talking about the theme. Every source cited under it must contain at least one. Use specific words, never ones like film or scene.
 
 ## The other sections
@@ -97,7 +98,7 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 - **Facts:** what the app draws its pictures from. `frame` is the frame shape with a link to where it is published; open that link with `read-source.ts` too, under an id such as `frame`. `shotSeconds` is the average shot length and `musicMinutes` the minutes of music, each only if a source states it. Never estimate; leave a fact out instead.
 - **Facts, sound:** at most four words from `SOUND_WORDS` in `src/pack.ts` (`buzz`, `clash`, `build`, `quiet`, `pulse`, `pluck`, `groove`, `voices`, `unscored`) that at least two people use about the sound of this film. `voices` is for people who talk over each other, and `unscored` for a film with no score.
 - **Facts, acting:** at most two words from `ACTING_WORDS` (`still`, `deadpan`, `large`, `loose`, `wild`) that at least two people use about the acting in this film. Read the sentence, not only the word: “less deadpan than before” is not `deadpan`, and a wild story is not wild acting.
-- Leave either out when two people do not agree. The picture then follows the genre. Before you do, search for reviews that describe the sound or the acting.
+- Leave either out when no two people use the same word. That somebody else hears or sees it differently is no reason to. The picture then follows the genre. Before you do, search for reviews that describe the sound or the acting.
 - **Reading:** 3 to 5 items, with honest times and spoiler levels and one neutral line each. Prefer free ones; mark paywalled ones.
 - **Drew on:** only films the makers themselves say they worked from. A critic's comparison is not an influence.
 - **Terms:** words in the pack that lead a reader to the Guide. Aim for 3 to 6 in the whole pack. `PLAIN_TERMS` in `src/lessons.ts` are marked by the app itself, so leave those out. Go through your finished paragraphs once and list the other terms of the Guide that they use or describe. When the paragraph has other words for it, give those in `said`, exactly as they stand there: `"term": "Long take", "said": ["holding shots longer"]`. Only then do those words lead to it, and the name alone does not. The source must mean what the Guide means: a well-cut suit is no Cut, and to see things from someone's point of view is a Point-of-view shot only if the camera does it. When in doubt, leave it out.
@@ -137,13 +138,13 @@ Do not change `content/questions.json`.
 { "sound, after": { "searched": ["<film> sound designer interview ending", "<film> composer final scene"], "why": "The makers speak only of the opening." } }
 ```
 
-A gap that is accounted for is better than a line nobody said. Never fill one with a weaker source or a wider claim. The pull request shows this list.
+A gap that is accounted for is better than a line nobody said. Never fill one with a weaker source or a wider claim. The pull request shows this list by itself, so do not repeat it in `.pack/pr.md`.
 
 ## Before you finish
 
 1. Run `npm run validate`, `node scripts/check-sources.ts packs/<slug>.json`, and `node scripts/check-gaps.ts packs/<slug>.json`. Fix every problem.
 2. Read every line once more beside its passages in the saved text, part by part. Someone who has not seen your reasons does the same after you. The checks prove a passage exists; only you can tell whether the line says the same thing. Fix or delete whatever does not match.
 3. Check that the notes, cues, titles and theme names shown before the film give nothing away. Delete any sentence that is your opinion.
-4. Write `.pack/pr.md`, the pull request description: each theme with who raises it and in which pillars, themes that nearly qualified, sources read, what you left out and why, anything second-hand, and any line whose wording may not be faithful. Do not write `@` before a name.
+4. Write `.pack/pr.md`, the pull request description: each theme with who raises it and in which pillars, themes that nearly qualified, sources read, what you left out and why, and anything second-hand. If you doubt that a line is faithful, correct or cut it now, and do not leave it for others. Do not write `@` before a name.
 
 If you cannot read at least 10 good sources, including one maker of the film, an admirer and a dissenter, do not write a weaker pack. Write `.pack/stopped.md` instead: what you found, what was missing, and which refused sites would be worth reading by hand.

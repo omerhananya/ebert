@@ -32,12 +32,13 @@ The words are nearly always in the source. They have been put with the wrong thi
 - **Who said it.** The sentence is the reporter's, and the credit names the person interviewed. The text has the critic's thought first, and `sources` has it second.
 - **Whose thought it is.** The text never mentions a critic or a scholar, so read each paragraph for this: a critic's sentence can be taken for the words of the maker named before it, or two people who disagree have become one opinion. Begin a new sentence, name the maker again, or put an "Or" between the two.
 - **Pronouns.** "He" or "she" for a real person whom no saved source calls that.
-- **The lines.** Read each alone under the film's title, a line can be taken for something else than the person meant. You cannot change a line. Cut it if three are left without it, and otherwise say first thing in `.pack/review.md` that it needs another, and why.
+- **A theme link in name only.** The passage has the theme's word, and says nothing about the theme. Cut the link if the theme keeps three pillars without it, and otherwise put it under "For the repair".
+- **The lines.** Read each alone under the film's title, a line can be taken for something else than the person meant. You cannot change a line. Cut it if three are left without it, and otherwise put it under "For the repair", and say why.
 - **Too early.** A note, cue, title, or theme name shown before the film gives something away. Mark it higher, or cut it.
 
 ## The files
 
-Change only `packs/<slug>.json` and `.pack/evidence.json`. When you change a line or its sources, make its evidence match: exact passages, copied from the saved text.
+In the pack, change only `packs/<slug>.json` and `.pack/evidence.json`. When you change a line or its sources, make its evidence match: exact passages, copied from the saved text.
 
 Then run `node scripts/check-sources.ts packs/<slug>.json` and `npm run validate`, and fix what they report without adding anything.
 
@@ -45,6 +46,12 @@ Last, write `.pack/review.md`. It is shown in the pull request, to the person wh
 
 - How many statements you checked.
 - Each change: where it is, the words before, the words after, the passage that decided it, and why, in one line.
-- What you could not settle, and what you would look at by hand.
+- **For the repair**, a section with this name: what your cuts left open, and each doubt that reading more could settle. Someone else works through it next, and can search. So write what to look for, and where.
 
-If nothing was wrong, say so in one line and change nothing. Do not write `@` before a name.
+If nothing was wrong, say so in one line and change nothing.
+
+A fact stays if two people use its word. That a third hears it differently is no reason to cut it.
+
+In a second review you read only the parts you are told are new. Nobody repairs after you, so there is no such section: cut what does not hold. If a person has to decide something that no source can settle, write it as a short list in `.pack/decide.md`, and otherwise do not write that file.
+
+ Do not write `@` before a name.
