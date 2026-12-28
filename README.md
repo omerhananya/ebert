@@ -10,6 +10,7 @@ Needs Node 22.18 or later.
     npm run dev      # local app, with a placeholder pack called Fixture Film
     npm run validate # check packs and the question bank
     npm test
+    npm run posters  # choose the posters of new films in the Guide and the packs, by the rules in src/pick.ts
     npm run build    # static files in dist/
     npm run screens  # the built app in WebKit; once before it: npx playwright install webkit
 

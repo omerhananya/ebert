@@ -1,10 +1,11 @@
-import type { CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
+import { chooseAgain } from './details.ts';
 import { readExport } from './export.ts';
 import { memberName } from './feed.ts';
 import { fitted, onSheet } from './guide.tsx';
+import { choices, takeChoices } from './chosen.ts';
 import { isBehind, makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film, type Library } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
@@ -13,7 +14,7 @@ import { moving, Picture } from './picture.tsx';
 import { COOL, PALE, WARM } from './scene.ts';
 import { send } from './send.ts';
 import { TOUR } from './tour.tsx';
-import { edit, follow, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
+import { edit, follow, forgetMember, keep, setLibrary, setMotion, state, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
@@ -40,7 +41,7 @@ export function SettingsPage({ page }: { page: string }) {
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
     <>
-      <div class={page === 'pictures' ? 'manual' : 'manual fits'} style={{ '--needs': page === 'letterboxd' ? '348px' : page === 'backup' ? '300px' : '396px' } as CSSProperties}>
+      <div class="manual fits">
         <header class="pinned">
           <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, [WARM, PALE, COOL]); }} />
           <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>
@@ -199,12 +200,13 @@ function Letterboxd() {
 }
 
 function Keep() {
-  const { library } = useStore();
+  const { library, choosing } = useStore();
+  const [posters, setPosters] = useState('');
   const [backup, setBackup] = useState<Backup | null>(null);
   const [said, setSaid] = useState('');
   const save = async () => {
     const now = new Date().toISOString();
-    const text = JSON.stringify(makeBackup({ ...state.library, lastBackup: now }, now));
+    const text = JSON.stringify(makeBackup({ ...state.library, lastBackup: now }, now, choices()));
     try {
       if (await send(text, `ebert-backup-${today()}.json`, 'application/json')) await edit((l) => { l.lastBackup = now; });
       setSaid('');
@@ -215,6 +217,8 @@ function Keep() {
     try { setBackup(readBackup(await file.text())); setSaid(''); } catch (error) { setSaid(words(error)); }
   };
   const restore = async () => {
+    takeChoices(backup!.posters);
+    void keep({ choices: choices() });
     try { setSaid((await setLibrary(() => backup!.library)) ? 'Restored.' : ''); } catch { setSaid('This backup is damaged, so nothing was restored.'); }
     setBackup(null);
   };
@@ -233,6 +237,8 @@ function Keep() {
           <p class="caption soft">{lastBackup(library)}</p>
           <FilePick label="Restore" accept=".json,application/json" onFile={choose} />
           <Said text={said} />
+          <button class={choosing ? 'btn primary label wide' : 'btn label wide'} aria-busy={!!choosing} onClick={() => { setPosters(''); void chooseAgain().then((all) => setPosters(all ? 'All chosen again' : 'Try again when you are online'), () => setPosters('Try again later')); }}>New posters</button>
+          <p class="caption soft" role="status">{choosing ? `Choosing ${Math.min(choosing.done + 1, choosing.all)} of ${choosing.all}` : posters || 'Chooses every poster again'}</p>
         </div>
       )}
     </>

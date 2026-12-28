@@ -55,6 +55,8 @@ Sort what people said into five pillars. Each has the same parts.
 - **Camera:** framing, movement, shot length, cutting.
 - **Sound:** music, voices, noise, silence.
 
+An animated film has the same five. Its performances are made by the voices and by the animators, so how a character is drawn or moved to seem alive belongs to Acting. Its materials, drawn places, light, and colour belong to Staging. Its framing, its moves through the picture, its frames for each second, and its cutting belong to Camera.
+
 For each one write:
 
 - `title`: the idea people raise most, in plain words, 30 characters at most, without a full stop. It stands on one line of a phone.

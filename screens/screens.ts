@@ -12,7 +12,7 @@ import type { Pack } from '../src/pack.ts';
 
 const FILM = 'there-will-be-blood-2007';
 const POSTER = '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513"><rect width="342" height="513" fill="#10131c"/><circle cx="171" cy="180" r="110" fill="#d8622a"/><rect y="330" width="342" height="60" fill="#2f8f83"/></svg>';
-const META = { tmdbId: 7345, poster: '/drawnposter.jpg', others: [], runtime: 158, genres: ['Drama'], crew: [{ name: 'Paul Thomas Anderson', job: 'Director' }, { name: 'Paul Thomas Anderson', job: 'Screenplay' }, { name: 'Robert Elswit', job: 'Director of Photography' }, { name: 'Jack Fisk', job: 'Production Design' }, { name: 'Jonny Greenwood', job: 'Original Music Composer' }], cast: ['Daniel Day-Lewis', 'Paul Dano', 'Kevin J. O’Connor'], billed: [], ids: { 'Paul Thomas Anderson': 4762, 'Robert Elswit': 4, 'Jack Fisk': 5, 'Jonny Greenwood': 6, 'Daniel Day-Lewis': 11856, 'Paul Dano': 17142, 'Kevin J. O’Connor': 7 }, imdb: null, tomatoes: null, trailer: null };
+const META = { tmdbId: 7345, poster: '/drawnposter.jpg', others: [], runtime: 158, genres: ['Drama'], crew: [{ name: 'Paul Thomas Anderson', job: 'Director' }, { name: 'Paul Thomas Anderson', job: 'Screenplay' }, { name: 'Robert Elswit', job: 'Director of Photography' }, { name: 'Dylan Tichenor', job: 'Editor' }, { name: 'Jack Fisk', job: 'Production Design' }, { name: 'Jonny Greenwood', job: 'Original Music Composer' }], cast: ['Daniel Day-Lewis', 'Paul Dano', 'Kevin J. O’Connor'], billed: [], ids: { 'Paul Thomas Anderson': 4762, 'Robert Elswit': 4, 'Jack Fisk': 5, 'Jonny Greenwood': 6, 'Daniel Day-Lewis': 11856, 'Paul Dano': 17142, 'Kevin J. O’Connor': 7 }, imdb: null, tomatoes: null, trailer: null };
 
 let server: PreviewServer, browser: Browser, home = '';
 before(async () => {
@@ -109,6 +109,7 @@ test('the credits of one pillar never run into the next', async () => {
     const { page, phone: own, errors } = await phone(how);
     await visit(page, `film/${FILM}`);
     await page.locator('.part .who').getByText('Kevin').waitFor(); // everyone's name is there
+    assert.deepEqual(await page.locator('.part', { hasText: 'Camera' }).locator('.caption').allTextContents(), ['Shot by Robert Elswit', 'Edited by Dylan Tichenor']);
     const gaps = await page.evaluate(() => { const parts = [...document.querySelectorAll('.part')], foot = (part: Element) => Math.max(...[part, ...part.querySelectorAll('*')].map((e) => e.getBoundingClientRect().bottom)); return parts.slice(1).map((next, i) => next.getBoundingClientRect().top - foot(parts[i])); }); // the words, which can be taller than their part
     assert.equal(gaps.length, 4);
     assert.ok(gaps.every((gap) => gap >= 0), `${JSON.stringify(how)}: ${gaps.map(Math.round)}`);
@@ -234,15 +235,36 @@ test('the bar in the Guide has a full bead for the open chapter, and names only 
   await own.close();
 });
 
-test('Settings fits the screen, on a small one too', async () => {
-  for (const [width, height] of [[375, 553], [402, 714]]) {
+test('Settings fits the screen, on a small one too, and its picture stays where it is on every page under it', async () => {
+  for (const [width, height] of [[375, 553], [402, 714], [393, 852]]) {
     const { page, phone: own } = await phone({ width, height });
     for (const to of ['settings', 'settings/letterboxd', 'settings/backup']) {
       await visit(page, to);
       await until(`${to} fits ${width} by ${height}`, () => page.evaluate(() => document.documentElement.scrollHeight <= innerHeight));
     }
+    const tops: number[] = [];
+    for (const to of ['settings', 'settings/letterboxd', 'settings/backup', 'settings/pictures']) { await visit(page, to); tops.push((await page.locator('.pinned canvas').first().boundingBox())!.y); }
+    assert.deepEqual(tops, tops.map(() => tops[0]), `${width} by ${height}`);
     await own.close();
   }
+});
+
+test('Settings chooses every poster again, and what is shown changes without leaving the app', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}`);
+  await until('the film is known', async () => (await kept(page, `meta/${FILM}`))?.poster);
+  // An older version has left another poster, and pictures that are out of date.
+  await page.evaluate((id) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), store = all.objectStore('kv'), got = store.get(id); got.onsuccess = () => store.put({ ...got.result, poster: '/anolderposter.jpg' }, id); all.oncomplete = () => { asked.result.close(); done(); }; }; }), `meta/${FILM}`);
+  await page.evaluate(async () => { await (await caches.open('posters-2')).put('/old', new Response('old')); });
+  await visit(page, 'settings/backup');
+  const top = async () => (await page.getByRole('button', { name: 'New posters' }).boundingBox())!.y, was = await top();
+  await page.getByRole('button', { name: 'New posters' }).tap();
+  await page.getByText('All chosen again').waitFor();
+  assert.equal(await top(), was);
+  assert.notEqual((await kept(page, `meta/${FILM}`)).poster, '/anolderposter.jpg');
+  assert.equal(await page.evaluate(() => caches.has('posters-2')), false);
+  assert.deepEqual(errors, []);
+  await own.close();
 });
 
 test('a pillar’s page: a note is written from a bead on its ribbon, and stands on it afterwards', async () => {
@@ -786,6 +808,35 @@ test('at the foot of a film’s page every pillar and theme is either whole or g
     for (const word of words) assert.equal(word.strong, word.top >= name ? 1 : 0, `${height} high: ${JSON.stringify(word)}`);
     await own.close();
   }
+});
+
+test('on a film’s page nothing that is written ever runs through the name at the top', async () => {
+  const { page, phone: own, errors } = await phone();
+  for (const to of [`film/${FILM}`, 'film/heat-1995']) { // with a pack, and with the request for one
+    await visit(page, to);
+    await page.locator('.part').first().waitFor();
+    await page.addStyleTag({ content: '.screen { --top: 59px !important; }' });
+    const through = await page.evaluate(async () => {
+      const found: string[] = [], bar = document.querySelector<HTMLElement>('.top')!;
+      for (let y = 0; y < document.documentElement.scrollHeight - innerHeight; y += 12) {
+        scrollTo(0, y);
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        if (!bar.classList.contains('on')) continue;
+        const name = bar.querySelector('.called')!.getBoundingClientRect();
+        const strong = (e: Element | null): number => (e ? Number(getComputedStyle(e).opacity) * strong(e.parentElement) : 1);
+        const texts = document.createTreeWalker(document.querySelector('.opening')!, NodeFilter.SHOW_TEXT);
+        for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+          const range = document.createRange(); range.selectNodeContents(text);
+          const { top, bottom, width } = range.getBoundingClientRect();
+          if (width && text.textContent!.trim() && top < name.bottom - 6 && bottom > name.top && strong(text.parentElement) > 0.05) found.push(`${y}: ${text.textContent}`);
+        }
+      }
+      return found;
+    });
+    assert.deepEqual(through, [], to);
+  }
+  assert.deepEqual(errors, []);
+  await own.close();
 });
 
 test('on someone’s page a bead is full for a film seen, half full for one on the watchlist, and open otherwise', async () => {

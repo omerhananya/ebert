@@ -11,6 +11,7 @@
     "build": "npm run tokens && node scripts/packs.ts && tsc && vite build && node scripts/service-worker.ts",
     "preview": "vite preview",
     "test": "node --test",
+    "posters": "node scripts/posters.ts",
     "screens": "node --test screens/screens.ts",
     "schemas": "node scripts/schemas.ts",
     "validate": "node scripts/packs.ts --check"

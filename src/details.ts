@@ -1,8 +1,9 @@
 // What TMDB knows about films and the people who made them, and how their posters look. It is gathered as pages need it, and kept on this phone.
 import { READ, type Look } from './art.ts';
+import { choices, chosenFor, forgetChoices, isSettled, remember, withChosen, type Chosen } from './chosen.ts';
 import { one } from './db.ts';
 import { isSame, type Film } from './library.ts';
-import { choosePoster, readLook } from './look.ts';
+import { choosePoster, dropCopies, readLook } from './look.ts';
 import { changed, edit, keep, state } from './store.ts';
 import { fetchMeta, fetchPerson, isOld, isStale, posterUrl, type Meta } from './tmdb.ts';
 
@@ -62,9 +63,16 @@ async function work() {
       // Who made it need not wait for the poster to be settled.
       if (shown) { state.meta = { ...state.meta, [id]: { ...meta, shape: undefined, at } }; changed(); }
       // The poster is settled before it is shown, so it never changes in front of him. If it cannot be read now, that is tried again another day.
-      if (own) await choosePoster(own, others).then(({ poster, twin, settled }) => { if (poster !== own) Object.assign(meta, { own, twin, poster }); if (!settled) meta.shape = undefined; }, () => { meta.shape = undefined; });
+      const before = isSettled(meta.tmdbId);
+      if (before) Object.assign(meta, withChosen(meta));
+      else if (own) await choosePoster(own, others).then(({ poster, twin, settled }) => { if (poster !== own) Object.assign(meta, { own, twin, poster }); if (!settled) meta.shape = undefined; }, () => { meta.shape = undefined; });
       // Its colours are read before it is shown, so the two arrive together.
       const look = meta.poster ? await readLook(meta.poster, readAs(meta)).catch(() => null) : null;
+      if (!before && look && meta.poster && meta.shape) {
+        remember(meta.tmdbId, { poster: meta.poster, empty: look.place?.empty ?? 0, ...(meta.own && { own: meta.own, twin: meta.twin }) });
+        void keep({ choices: choices() });
+        void dropCopies(meta.poster, others).catch(() => {});
+      }
       if (shown && meta.poster !== own) {
         later.meta[id] = { ...meta, at };
         if (look) later.looks[id] = look;
@@ -98,6 +106,36 @@ export async function wantAll(films: Film[], wanted: () => boolean): Promise<voi
     if (!navigator.onLine || !tried.has(film.id)) break; // it could not be reached, and the rest wait until the page is opened again
   }
   gathering = false;
+}
+
+/**
+ * Forgets every poster that was chosen and every picture kept, and chooses them all again, one film after another, those waiting to be seen first.
+ * What is shown now stays until the new one is there. It goes on when its page is left, and what is not reached this time is chosen when it is next needed.
+ */
+export async function chooseAgain(): Promise<boolean> {
+  if (state.choosing) return true;
+  if (!navigator.onLine) return false;
+  const waiting = new Set(state.library.watchlist.map((w) => w.filmId)), films = [...state.library.films].sort((a, b) => Number(waiting.has(b.id)) - Number(waiting.has(a.id)));
+  state.choosing = { done: 0, all: films.length };
+  state.meta = Object.fromEntries(Object.entries(state.meta).map(([id, meta]) => [id, { ...meta, shape: undefined }]));
+  [state.named, state.shades] = [{}, {}];
+  forgetChoices();
+  gone.clear();
+  for (const known of [tried, fetched, strangers]) known.clear();
+  changed();
+  try {
+    await keep({ named: {}, shades: {}, choices: {}, ...Object.fromEntries(Object.entries(state.meta).map(([id, meta]) => [one('meta', id), meta])) });
+    if ('caches' in window) for (const name of await caches.keys()) if (name.startsWith('posters')) await caches.delete(name);
+    for (const film of films) {
+      if (!navigator.onLine) return false;
+      wantMeta(film);
+      while (working) await new Promise((next) => setTimeout(next, 50));
+      changeOver(); // it was asked for, so nobody has to leave the app first
+      state.choosing = { ...state.choosing, done: state.choosing.done + 1 };
+      changed();
+    }
+    return true;
+  } finally { state.choosing = null; changed(); }
 }
 
 /** Whether a film's poster has been read, by the rules of today. */
@@ -194,6 +232,47 @@ export async function wantNamed(films: { title: string; year: number; tmdbId?: n
   await keep({ named: state.named });
 }
 
+/** Chooses the poster of a film that is not on this phone, reads its colours, and keeps the choice. */
+async function decide(found: Meta): Promise<Chosen & { settled: boolean }> {
+  const before = isSettled(found.tmdbId) && chosenFor(found.tmdbId);
+  if (before) return { ...before, settled: true };
+  const own = found.poster!, others = found.others ?? [], { poster, twin, settled } = await choosePoster(own, others);
+  const look = await readLook(poster, { own: twin ? own : undefined, clean: poster !== own }), one = { poster, empty: look.place?.empty ?? 0, ...(poster !== own && { own, twin }) };
+  strangers.set(poster, look);
+  state.shades = { ...state.shades, [poster]: look.colours[0] };
+  if (settled) {
+    remember(found.tmdbId, one);
+    await keep({ choices: choices(), shades: state.shades });
+    await dropCopies(poster, [own, ...others]).catch(() => {});
+  }
+  return { ...one, settled };
+}
+/** Films whose poster was asked for since the app was opened, so that one that cannot be had is not asked for again and again. */
+const gone = new Set<number>();
+/** Three at a time, since most of it is waiting for pictures. */
+const lanes: Promise<unknown>[] = [Promise.resolve(), Promise.resolve(), Promise.resolve()];
+let lane = 0;
+/** Chooses the posters of films a page leads to, before they are opened: a few at a time, and only while the page is there and the phone has nothing else to do. */
+export async function wantChoices(films: { title: string; year: number | null; tmdbId?: number | null; poster?: string | null }[], wanted: () => boolean): Promise<void> {
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  const known = new Set(state.library.films.map((f) => f.tmdbId));
+  await Promise.all(films.map(({ title, year, tmdbId, poster }) => {
+    if (!tmdbId || !poster || known.has(tmdbId)) return;
+    const one = async () => {
+      while (wanted() && (working || document.hidden)) await new Promise((done) => setTimeout(done, 300));
+      if (!wanted() || !navigator.onLine || gone.has(tmdbId) || isSettled(tmdbId)) return;
+      gone.add(tmdbId);
+      const found = fetched.get(tmdbId) ?? await fetchMeta({ title, year, tmdbId }, true);
+      if (!found?.poster) return;
+      fetched.set(tmdbId, found);
+      await decide(found);
+      changed();
+    };
+    lane = (lane + 1) % lanes.length;
+    return lanes[lane] = lanes[lane].then(one).catch(() => {});
+  }));
+}
+
 const settling = new Set<string>();
 /** The poster a named film is shown with at full width, chosen as for its own page, and how much empty sky it begins with. */
 export async function wantLarge(film: { title: string; year: number; tmdbId?: number }): Promise<void> {
@@ -205,10 +284,7 @@ export async function wantLarge(film: { title: string; year: number; tmdbId?: nu
   try {
     const found = fetched.get(entry.tmdbId) ?? await fetchMeta({ title: film.title, year: film.year, tmdbId: entry.tmdbId }, true);
     if (found) fetched.set(entry.tmdbId, found);
-    const { poster, settled } = await choosePoster(own, found?.others ?? []), look = await readLook(poster, { clean: poster !== own });
-    large = { poster, empty: look.place?.empty ?? 0 };
-    strangers.set(poster, look);
-    sure = settled;
+    if (found) { const { settled, ...one } = await decide(found); large = { poster: one.poster, empty: one.empty }; sure = settled; }
   } catch { /* the film's own poster is shown from its top until the next visit */ }
   settling.delete(key);
   state.named = { ...state.named, [key]: { ...entry, large } };
