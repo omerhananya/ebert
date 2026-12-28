@@ -144,6 +144,7 @@ function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string |
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header'), closes = c.closest<HTMLElement>('.closes');
+    const spare = document.createElement('canvas');
     let again = 0, tries = 0;
     const draw = () => {
       const W = c.clientWidth, H = c.clientHeight, image = faceOf(path), scale = Math.min(2, devicePixelRatio);
@@ -162,12 +163,15 @@ function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string |
         if (less) { closes.style.setProperty('--less', less); void closes.offsetHeight; closes.style.transition = ''; }
         closes.style.setProperty('--less', `${Math.max(0, Math.round(low - end - CLOSE_BY))}px`);
       }
-      c.width = Math.round(W * scale); c.height = Math.round(H * scale);
-      const g = c.getContext('2d')!;
+      spare.width = Math.round(W * scale); spare.height = Math.round(H * scale);
+      const g = spare.getContext('2d')!;
       g.scale(scale, scale);
-      // A phone can say a picture is there and still draw nothing.
+      // A phone can say a picture is there and still draw nothing. Until it has, the fade that was there stays, or the poster would end in a sharp line.
       cancelAnimationFrame(again);
-      if (!drawSink(g, W, H, image, cover ? 'tonight' : 'film', end, fade) && tries++ < 60) again = requestAnimationFrame(draw);
+      if (!drawSink(g, W, H, image, cover ? 'tonight' : 'film', end, fade) && tries++ < 60) { again = requestAnimationFrame(draw); return; }
+      c.width = spare.width; c.height = spare.height;
+      c.getContext('2d')!.drawImage(spare, 0, 0);
+      c.dataset.drawn = '';
     };
     draw();
     const sized = new ResizeObserver(draw);

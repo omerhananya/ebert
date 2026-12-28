@@ -53,6 +53,7 @@ export function Card({ term, by, onto, slip, onClose }: { term: Term; by: Compon
       const lying = document.querySelector<HTMLElement>(`${slip} > .slip:not([aria-hidden="true"])`)!, at = lying.getBoundingClientRect(), { offsetTop, offsetHeight } = card.current!, name = card.current!.querySelector('h2')!, small = lying.querySelector('span')!, size = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize), k = size(small) / size(name);
       for (const [key, value] of [['--lies', at.top - offsetTop], ['--shut', Math.max(0, offsetHeight - at.height)], ['--rise', (at.height - size(small)) / 2 - name.offsetTop]] as const) dialog.style.setProperty(key, `${value}px`);
       dialog.style.setProperty('--small', String(k));
+      dialog.style.setProperty('--clear', `${document.querySelector('.stage')?.getBoundingClientRect().bottom ?? 0}px`);
     }
     void dialog.offsetWidth; // it has to be seen below before it can come up
     dialog.classList.add('on');

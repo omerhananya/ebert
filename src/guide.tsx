@@ -385,7 +385,7 @@ function Glossary() {
         }} />
       </div>
       <Stage list={list} now={on} rests={!!open || held} turnTo={setNow} step={step} />
-      <div class={open ? 'every-word steps-back' : 'every-word'}>
+      <div class="every-word">
         {list.map((m) => <button key={m.term} data-term={m.term} class={m.term === on ? 'on' : undefined} aria-haspopup="dialog" onClick={() => show(m.term)}><span>{m.term}</span></button>)}
       </div>
       <Live term={on} away={!!open && moving()} open={show} step={step} turnTo={setNow} hold={setHeld} />

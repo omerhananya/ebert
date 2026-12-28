@@ -232,6 +232,7 @@ test('back from another film leads to the very page it was opened from, where th
   /** As a touch on a link to it. */
   const open = async (to: string) => { await page.evaluate((to) => { const link = document.createElement('a'); link.href = `#/${to}`; document.body.append(link); link.click(); link.remove(); }, to); await until(to, async () => await at(page) === to); };
   for (const to of [`film/${FILM}`, `film/${FILM}/camera`]) await open(to);
+  await page.getByText('Shot by').first().waitFor(); // it comes in above the text and moves it down
   await page.evaluate(() => scrollTo(0, 260));
   await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
   for (const to of ['film/heat-1995', 'film/heat-1995/lineage', 'film/ran-1985']) await open(to);
@@ -312,6 +313,41 @@ test('after a longer way than a browser remembers, the bar and the way back stil
   await bar('Notebook', 'notebook');
   await bar('Films', 'films');
   await bar('Tonight', '');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a poster on Tonight never shows its bare edge, also when the phone draws nothing at first', async () => {
+  const { page, phone: own, errors } = await phone();
+  // Every film here has a poster of its own.
+  let ids = 9000;
+  await page.route((url) => url.href.startsWith(API) && !url.pathname.startsWith('/posters/'), (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: { ...META, tmdbId: ++ids, poster: `/drawn${ids}.jpg` }, person: null } }));
+  await page.addInitScript(() => {
+    const draw = CanvasRenderingContext2D.prototype.drawImage as (...all: unknown[]) => void, asked = new Map<string, number>();
+    // The first tries with every copy of a poster draw nothing, as on a phone.
+    CanvasRenderingContext2D.prototype.drawImage = function (this: CanvasRenderingContext2D, ...all: unknown[]) {
+      const image = all[0];
+      if (image instanceof HTMLImageElement) { const n = asked.get(image.src) ?? 0; asked.set(image.src, n + 1); if (n < 8) return; }
+      draw.apply(this, all);
+    } as typeof CanvasRenderingContext2D.prototype.drawImage;
+    const bare: string[] = (window as unknown as { bare: string[] }).bare = [];
+    const look = () => {
+      for (const poster of document.querySelectorAll<HTMLElement>('.cover .poster')) {
+        const sink = poster.querySelector<HTMLCanvasElement>('.sink-of'), image = poster.querySelector('img');
+        if (!sink || !image?.complete || getComputedStyle(poster).opacity === '0') continue;
+        (window as unknown as { seen: boolean }).seen = true;
+        if (!sink.width || !sink.getContext('2d')!.getImageData(sink.width >> 1, sink.height - 4, 1, 1).data[3]) bare.push(image.src);
+      }
+      requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+  });
+  await visit(page, '');
+  await page.locator('.shelf button').nth(1).waitFor();
+  await until('a poster is there', () => page.evaluate(() => (window as unknown as { seen?: boolean }).seen));
+  await page.locator('.shelf button').nth(1).tap();
+  await page.waitForTimeout(1200);
+  assert.deepEqual(await page.evaluate(() => (window as unknown as { bare: string[] }).bare), []);
   assert.deepEqual(errors, []);
   await own.close();
 });
