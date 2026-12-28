@@ -90,7 +90,7 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
     const dialog = box.current!, lies = inside.current!;
     hush(true);
     dialog.showModal();
-    const poster = lies.querySelector<HTMLElement>('.lifted'), high = lies.offsetHeight, top = Math.max(56, Math.min(y - 110, innerHeight - high - 44));
+    const poster = lies.querySelector<HTMLElement>('.lifted'), high = lies.offsetHeight, top = Math.max(56, Math.min(y + 16, innerHeight - high - 44)); // just below the finger, or as low as it fits
     lies.style.top = `${top}px`;
     if (poster && from) {
       const { left, top: over, width } = poster.getBoundingClientRect(); // still moved by what it starts from

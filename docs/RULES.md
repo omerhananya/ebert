@@ -56,6 +56,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 ## A long press
 
+- **Where it opens:** 16 px below the finger. Near the foot of the screen it moves up as far as it needs to be whole, with 44 px left under it.
 - **What it is:** a finger that rests for 450 ms on a film's name or poster, or on a note, and moves less than 9 px. A shorter touch opens the page, as always. Lifting the finger afterwards touches nothing.
 - **A film:** Tonight, Watchlist, and Watched, each with a full bead when it is true, and Request a pack when it has none and could be asked for. One touch changes one thing, the bead fills, and the menu goes. The page stays as it was.
 - **A film that was seen:** first its score, and Write a note. Watched can be emptied only where it was marked here.

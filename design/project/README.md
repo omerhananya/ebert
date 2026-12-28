@@ -323,7 +323,7 @@ What a touch does is part of the design, and is written down like a colour or a 
 
 And a finger that slides: along the beads of a bar, from one pillar or chapter to the next; over the slip in the Glossary, to another term; from the left edge, back.
 
-- **A long press on a film lifts its poster off the page** (board 300, chosen on 28 December 2026), wherever its name or poster stands: in a list, on the shelf, in the search, in the Guide. The page behind goes dark and out of focus, its pictures stand still, and under the poster are the few things to do: a word, a ribbon, and a bead, full when it is true. One touch, and the reader is back where they were. Tonight is one word, on or off, never two.
+- **A long press on a film lifts its poster off the page** (board 300, chosen on 28 December 2026), wherever its name or poster stands: in a list, on the shelf, in the search, in the Guide. The page behind goes dark and out of focus, its pictures stand still, and under the poster are the few things to do: a word, a ribbon, and a bead, full when it is true. One touch, and the reader is back where they were. Tonight is one word, on or off, never two. It opens just below the finger, and higher only where there is no room (Omer's note, 28 December 2026).
   - A film that was seen shows its score there too. A note is lifted as paper, with Edit, Copy, and Delete.
   - It holds only what is done often, in a few lines. Whatever a touch already does has no menu.
   - Turned down: a row that opens in its place (299), and a sheet from below (301). Anywhere else a long press does nothing. No selected words, and never the phone's own menu.

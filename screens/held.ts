@@ -102,3 +102,21 @@ test('a long press on a note offers to change it, and takes it away after asking
   assert.deepEqual(errors, []);
   await own.close();
 });
+
+test('the menu opens just below the finger, and is always whole', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, 'films');
+  const film = page.locator('.band[data-film="heat-1995"]');
+  const finger = (await film.boundingBox())!.y + 30;
+  await press(film);
+  await menu(page).waitFor();
+  const place = () => page.locator('.held').evaluate((el) => { const { top, bottom } = el.getBoundingClientRect(); return { top, below: innerHeight - bottom }; });
+  assert.ok(Math.abs((await place()).top - finger - 16) <= 1, `${(await place()).top} for a finger at ${finger}`);
+  await page.keyboard.press('Escape'); await gone(page);
+  await visit(page, '');
+  await page.locator('.shelf button').first().waitFor();
+  await press(page.locator('.shelf button')); // at the foot of the screen
+  await menu(page).waitFor();
+  assert.ok(Math.abs((await place()).below - 44) <= 1, `${(await place()).below} below`);
+  await own.close();
+});
