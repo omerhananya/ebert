@@ -137,6 +137,7 @@ test('the Glossary: the menu leaves only what was chosen, All brings the rest ba
     await until('the card has unfolded', () => page.evaluate(() => { const at = (one: string) => document.querySelector(one)!.getBoundingClientRect(), card = at('.term-card .card'); return Math.abs(card.bottom - at('.acted > .slip').bottom) < 1 && card.height > 150; }));
     assert.equal(await lies(), '0');
     assert.equal(await page.evaluate(() => scrollY), 1500);
+    assert.ok(await page.evaluate(() => parseFloat(document.querySelector<HTMLElement>('.term-card')!.style.getPropertyValue('--clear')) >= document.querySelector('.stage h1')!.getBoundingClientRect().bottom), 'the name and the drawing stay bright');
     await page.keyboard.press('Escape');
     await page.locator('.term-card').waitFor({ state: 'detached' });
     // A word in the list unfolds the same slip.

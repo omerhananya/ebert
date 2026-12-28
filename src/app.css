@@ -138,6 +138,9 @@ canvas { display: block; width: 100%; height: 100%; }
 /* The large copy lies over the small one only once all of it is there. */
 .poster .large-copy { transition: opacity .25s; }
 .poster .large-copy.coming { opacity: 0; }
+/* On Tonight a poster is not seen before its fade is. */
+.cover .poster:has(.sink-of:not([data-drawn])) { opacity: 0; }
+.cover .poster:has(.sink-of[data-drawn]) { transition: opacity .25s; }
 .sink-of { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(min(2.1rem, 13.5vw), min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
@@ -333,7 +336,9 @@ canvas { display: block; width: 100%; height: 100%; }
 /* Unfolding from a slip of paper: `--lies` is the way up to it, `--shut` what is still folded away, and `--small` and `--rise` bring the name to its size and place. */
 .off-pile > .card { bottom: calc(var(--foot) + 20px); transition: none; } /* its lower edge is the slip's and stays there, and it is there at once, folded */
 .off-pile .paper { max-height: calc(100dvh - var(--top) - var(--foot) - 90px); }
-.off-pile > .veil { background: linear-gradient(to top, var(--ground) var(--foot), transparent 0); } /* only the tabs grow dark, and what is acted out stays bright */
+/* The list goes dark behind it, from `--clear` down to the tabs, and what is acted out stays bright. The list itself is left alone: it is long, and a phone stumbles over fading it. */
+.off-pile > .veil { background: linear-gradient(transparent var(--clear), var(--ground) calc(var(--clear) + 24px) calc(100% - var(--foot)), color-mix(in srgb, var(--ground) 60%, transparent) 0); }
+.off-pile.on > .veil { opacity: 1; }
 .off-pile.leaves > .card, .off-pile.leaves .paper, .off-pile.leaves .paper h2, .off-pile.leaves > .card::before, .off-pile.leaves > .card::after { transition: all .34s cubic-bezier(.4, 0, .4, 1); }
 .off-pile.on > .card, .off-pile.on .paper, .off-pile.on .paper h2, .off-pile.on > .card::before, .off-pile.on > .card::after { transition: all .5s cubic-bezier(.3, .7, .2, 1); }
 .off-pile:not(.on) > .card { transform: translateY(var(--lies)); }
@@ -774,9 +779,6 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .shown-in .prose { margin: 7px 0; }
 .every-word button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 min(1.6875rem, 7vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color .5s; }
 .every-word button.on { color: var(--accent); }
-/* The list, between the stage and the slip of paper with its term. Behind an open card it steps back, so that no word is there twice. */
-.every-word.steps-back { opacity: .12; }
-.every-word.steps-back .on { visibility: hidden; }
 /* Its stage stays larger than the pictures of other pages, because the list below goes on with it. */
 .pinned.stage { top: calc(var(--top) + 106px + var(--page) * .375 - var(--tall)); }
 /* The slip lies at the foot of the page, right over the tabs, and the list fades out behind it. */
@@ -802,7 +804,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .narrower > span { padding: 6px 0 8px 14px; border-radius: 18px 0 0 18px; background: var(--ground); }
 .narrower .sort > button { border-radius: 50%; background: radial-gradient(circle, var(--ground) 60%, transparent 72%); }
 .narrower .sort .choices button { min-width: 10rem; min-height: 46px; }
-.every-word { display: grid; justify-items: start; padding: 18px var(--space-4) 100px; transition: opacity .3s; }
+.every-word { display: grid; justify-items: start; padding: 18px var(--space-4) 100px; }
 /* The chapters of a part, on ribbons that weave down beside their names. */
 .knots { position: relative; display: grid; gap: 34px; padding: 88px 122px 60px var(--space-4); }
 .knots > .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
