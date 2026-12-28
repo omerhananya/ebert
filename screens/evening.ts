@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Page } from 'playwright';
 import { fetchQuestions, QUESTIONS } from '../src/ask.ts';
-import { FILM, kept, until, phone, visit, move, at } from './help/phone.ts';
+import { FILM, kept, until, phone, press, visit, move, at } from './help/phone.ts';
 
 await fetchQuestions();
 
@@ -36,13 +36,13 @@ test('an evening: the primer, two moments, and what they were', async () => {
   await fitted(page, 'a page of the primer does not fit');
   await page.getByRole('link', { name: 'The film has started' }).tap();
   const ring = page.getByRole('button', { name: 'Keep this moment' });
-  await page.getByText('Touch when something strikes you.').waitFor();
+  await page.getByText('Touch when something strikes you.', { exact: false }).waitFor();
   await ring.tap();
   await page.getByText('Kept, 0:00').waitFor();
   await page.getByLabel('A word to remember it by').fill('The wind');
   await page.waitForTimeout(5300); // it does not go away while a word is being typed
   await page.getByRole('button', { name: 'Save' }).tap();
-  assert.equal(await page.getByText('Touch when something strikes you.').count(), 0);
+  assert.equal(await page.getByText('Touch when something strikes you.', { exact: false }).count(), 0);
   await ring.tap();
   await page.getByText('Kept, 0:00').waitFor({ state: 'detached', timeout: 7000 }); // left alone, it goes by itself
   await ring.tap();
@@ -299,6 +299,57 @@ test('impressions begun after a film and left are on its Notes, and a film marke
   await until('it is chosen', async () => (await kept(page, 'library')).pinned === 'no-country-for-old-men-2007');
   await page.getByRole('button', { name: 'Watched', exact: true }).tap();
   await until('Tonight is open again', async () => (await kept(page, 'library')).pinned === null);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a film is paused by holding the ring, and a pause that was forgotten is put right afterwards', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}/watch`);
+  const ring = page.getByRole('button', { name: 'Keep this moment' }), sitting = async () => (await kept(page, 'library')).sitting;
+  await press(ring, 750);
+  await page.getByText('Paused at 0:00').waitFor();
+  await page.getByText('Hold to go on.').waitFor();
+  assert.equal(await page.locator('.so-far i').count(), 0); // lifting the finger keeps nothing
+  await page.reload();
+  await page.getByText('Paused at 0:00').waitFor();
+  await press(ring, 200); // a slow touch is still a touch
+  await page.getByText('Kept, 0:00').waitFor();
+  await press(ring, 750); // it goes on, even while a word is waited for
+  await until('the film goes on', async () => !(await sitting()).paused);
+  await page.getByText('Kept, 0:00').waitFor({ state: 'detached', timeout: 7000 });
+  assert.equal(await page.getByText('Paused at').count(), 0);
+  // An hour later, with twenty minutes of it in the kitchen.
+  await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite').objectStore('kv'), got = all.get('library'); got.onsuccess = () => {
+    const library = got.result, note = library.notes[0];
+    library.notes.push({ ...note, id: 'later', text: 'The fire', at: 3600 }, { ...note, id: 'last', text: 'The bowling', at: 4200 });
+    all.put(library, 'library').onsuccess = () => { asked.result.close(); done(); };
+  }; }; }));
+  await visit(page, `film/${FILM}/moments`);
+  const times = () => page.locator('.moments li a .caption').allTextContents();
+  assert.deepEqual(await times(), ['0:00', '1:00', '1:10']);
+  await page.getByText('Forgot to pause?').tap();
+  await page.getByText('I paused here').first().tap();
+  await page.getByPlaceholder('Minutes, 60 at most').fill('61');
+  assert.equal(await page.getByRole('button', { name: 'Save' }).isDisabled(), true);
+  await page.getByLabel('For how many minutes').fill('20');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.getByText('Paused, 20 min').waitFor();
+  assert.deepEqual(await times(), ['0:00', '0:40', '0:50']);
+  // A moment's own page, which says its time, leads there too.
+  await visit(page, `film/${FILM}/edit-later`);
+  await page.getByRole('heading', { name: 'At 0:40' }).waitFor();
+  await page.getByRole('link', { name: 'Forgot to pause?' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/moments'));
+  await page.getByText('Forgot to pause?').tap();
+  await page.getByText('I paused here').nth(1).tap();
+  await page.getByLabel('For how many minutes').fill('5');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.getByText('Paused, 5 min').waitFor();
+  assert.deepEqual(await times(), ['0:00', '0:40', '0:45']);
+  await page.getByText('Paused, 5 min').tap();
+  await page.getByText('Paused, 5 min').waitFor({ state: 'detached' });
+  assert.deepEqual(await times(), ['0:00', '0:40', '0:50']);
   assert.deepEqual(errors, []);
   await own.close();
 });

@@ -1,10 +1,12 @@
 // An evening with one film: the primer before it, one ring to touch while it runs, and what was kept once it is over.
 import type { CSSProperties } from 'preact';
+import { Fragment } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawMarks, drawPrimer, legible, PRIMER } from './art.ts';
-import { begin, canBeOver, clockOf, finish, isImpression, keepMoment, momentsOf, ratingOf, type Film } from './library.ts';
+import { begin, canBeOver, clockOf, finish, gapsOf, isImpression, keepMoment, momentsOf, pause, pausedBefore, playedOf, ratingOf, type Film } from './library.ts';
 import { addNote, Paper, useDraft } from './notes.tsx';
 import { knownFrom, leadsOn, whereNext } from './next.ts';
+import { EACH, QUICK } from './motion.ts';
 import { pillarName, primerOf, type Pack, type Pillar } from './pack.ts';
 import { Backdrop, By, filmPath, Poster, runtimeOf, tint, today, Top, useLook, useScene, printed } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
@@ -77,9 +79,10 @@ function Swiped({ film, pack, name, parts, on }: { film: Film; pack?: Pack; name
   );
 }
 
-/** Keeps the screen on, and asks again when he returns to the app. */
-function useAwake() {
+/** Keeps the screen on while the film runs, and asks again when he returns to the app. */
+function useAwake(on: boolean) {
   useEffect(() => {
+    if (!on) return;
     let lock: WakeLockSentinel | undefined;
     let left = false;
     const ask = async () => {
@@ -93,15 +96,17 @@ function useAwake() {
     void ask();
     document.addEventListener('visibilitychange', ask);
     return () => { left = true; document.removeEventListener('visibilitychange', ask); void lock?.release(); };
-  }, []);
+  }, [on]);
 }
 
 const PATIENCE = 5000; // ms a word is waited for
-/** While the film runs: one ring. A touch keeps the moment at once, and a word can go with it. Nothing here comes from anyone else. */
+const HELD = QUICK + EACH; // ms a finger rests on the ring until the film is paused; app.css opens the ring in the same time
+/** While the film runs: one ring. A touch keeps the moment at once, and a word can go with it. Holding it pauses the film, or lets it go on. Nothing here comes from anyone else. */
 export function Watch({ film }: { film: Film }) {
-  useAwake();
-  const { library } = useStore(), [asked, setAsked] = useState<string | null>(null), asks = useRef<string | null>(null), wait = useRef(0), word = useRef('');
+  const { library } = useStore(), sitting = library.sitting?.filmId === film.id ? library.sitting : null, paused = !!sitting?.paused, [asked, setAsked] = useState<string | null>(null), asks = useRef<string | null>(null), wait = useRef(0), word = useRef('');
   const kept = momentsOf(library, film.id), now = kept.find((n) => n.id === asked), text = asked ? library.unsaved[asked] ?? '' : '';
+  const [goal, setGoal] = useState<boolean | null>(null), rest = useRef(0), turned = useRef(false);
+  useAwake(!paused);
   word.current = text;
   useLayoutEffect(() => { const at = new Date().toISOString(); void edit((l) => begin(l, film.id, at)); }, []);
   const ask = (id: string | null) => { clearTimeout(wait.current); asks.current = id; setAsked(id); };
@@ -113,7 +118,17 @@ export function Watch({ film }: { film: Film }) {
     else if (id) void draft((unsaved) => { delete unsaved[id]; });
   };
   useEffect(() => () => { if (asks.current) done(); }, []); // a word begun is not lost when the page is left
+  const letGo = () => { clearTimeout(rest.current); if (!turned.current) setGoal(null); };
+  const hold = (e: PointerEvent) => {
+    turned.current = false;
+    if (!e.isPrimary || e.button) return;
+    setGoal(!paused); // the ring opens or closes under the finger, and goes back if that is lifted too soon
+    clearTimeout(rest.current);
+    rest.current = window.setTimeout(() => { turned.current = true; const at = new Date().toISOString(); void edit((l) => pause(l, film.id, at)).then(() => setGoal(null)); }, HELD);
+  };
+  useEffect(() => () => clearTimeout(rest.current), []);
   const keep = () => {
+    if (turned.current) { turned.current = false; return; } // the finger that held it has only been lifted
     if (asks.current) return;
     const id = crypto.randomUUID(), at = new Date().toISOString();
     void edit((l) => keepMoment(l, film.id, id, at));
@@ -133,10 +148,11 @@ export function Watch({ film }: { film: Film }) {
       <button class="corner label" onClick={now ? undo : over}>{now ? 'Undo' : 'The film is over'}</button>
       <div class="ring-of">
         <div class="so-far" aria-hidden="true">{before.map((n) => <i key={n.id} />)}</div>
-        <button class={now ? 'hoop full' : 'hoop'} aria-label="Keep this moment" aria-disabled={!!now} onClick={keep} />
+        <button class={`hoop${now ? ' full' : ''}${moving() ? '' : ' still'}`} data-open={goal ?? paused ? 1 : undefined} aria-label="Keep this moment" aria-disabled={!!now} onClick={keep} onPointerDown={hold} onPointerUp={letGo} onPointerCancel={letGo} onPointerLeave={letGo} />
       </div>
       <div class="says">
-        <p role="status" class={now ? 'display' : 'idea'}>{now ? `Kept, ${clockOf(now.at)}` : !kept.length && !asked && 'Touch when something strikes you.'}</p>
+        <p role="status" class={now || paused ? 'display' : 'idea'}>{now ? `Kept, ${clockOf(now.at)}` : paused ? `Paused at ${clockOf(playedOf(sitting!, ''))}` : !kept.length && !asked && <>Touch when something strikes you.<br />Hold to pause.</>}</p>
+        {paused && !now && <p class="idea">Hold to go on.</p>}
         {now && (
           <form class="typed" onSubmit={(e) => { e.preventDefault(); done(); }}>
             <input class="field" aria-label="A word to remember it by" placeholder="A word, if you like" enterkeyhint="done" autocomplete="off" value={text} onFocus={() => clearTimeout(wait.current)}
@@ -164,21 +180,42 @@ export function Finished({ film }: { film: Film }) {
   );
 }
 
-/** The moments kept, in the order of the film. Each opens on paper, to say what it was. */
+/** A place between two moments where the film may have been paused: a touch, and for how many minutes. */
+function PausedHere({ most, onSay }: { most: number; onSay: (minutes: number) => void }) {
+  const [open, setOpen] = useState(false), [text, setText] = useState(''), minutes = Number(text), fits = Number.isInteger(minutes) && minutes > 0 && minutes <= most;
+  if (!open) return <li><button onClick={() => setOpen(true)}><i data-full={0} /><span class="title soft">I paused here</span></button></li>;
+  return (
+    <li><form class="typed" onSubmit={(e) => { e.preventDefault(); if (fits) onSay(minutes); }}>
+      <i data-full={0.5} />
+      <input class="field" ref={(field) => { if (field && !text) field.focus(); }} aria-label="For how many minutes" placeholder={`Minutes, ${most} at most`} inputMode="numeric" enterkeyhint="done" autocomplete="off" value={text} onInput={(e) => setText(e.currentTarget.value)} />
+      <button class="end" aria-label="Save" disabled={!fits} />
+    </form></li>
+  );
+}
+
+/** The moments kept, in the order of the film. Each opens on paper, to say what it was. The times after a pause that was forgotten can be put right. */
 export function Moments({ film }: { film: Film }) {
   const { library } = useStore(), look = useLook(film), kept = momentsOf(library, film.id), { box, beads } = useBeads(), colour = look.colours[0];
+  const [looks, setLooks] = useState(false), [told, setTold] = useState<Record<string, number>>({});
+  const gaps = gapsOf(kept);
+  const move = (id: string, minutes: number) => { void edit((l) => pausedBefore(l, film.id, id, minutes * 60)); };
+  const paused = (id: string, minutes: number) => { move(id, minutes); setTold({ ...told, [id]: minutes }); setLooks(false); };
+  const undo = (id: string) => { move(id, -told[id]); const { [id]: _, ...others } = told; setTold(others); };
   return (
     <main class="moments" tabIndex={-1} ref={box} style={tint(look)}>
       <Picture draw={(g, w, h, t) => drawMarks(g, w, h, t, colour, beads(g).map((bead) => ({ ...bead, colour })))} />
       <h1 class="display">What was it?</h1>
       <ol>
-        {kept.map((n) => (
-          <li key={n.id}><a href={filmPath(film, `edit-${n.id}`)}>
+        {kept.map((n, i) => <Fragment key={n.id}>
+          {told[n.id] ? <li><button onClick={() => undo(n.id)}><i data-full={1} /><span class="title">Paused, {told[n.id]} min</span><span class="caption soft">Touch to undo</span></button></li>
+            : looks && gaps[i] > 0 && <PausedHere most={gaps[i]} onSay={(minutes) => paused(n.id, minutes)} />}
+          <li><a href={filmPath(film, `edit-${n.id}`)}>
             <i data-full={n.text ? 1 : 0} />
             <span class="caption" style={{ color: legible(colour) }}>{clockOf(n.at)}</span>
             <span class={n.text ? 'title' : 'title soft'}>{n.text || 'Say what it was'}</span>
           </a></li>
-        ))}
+        </Fragment>)}
+        {!looks && gaps.some((most, i) => most > 0 && !told[kept[i].id]) && <li><button onClick={() => setLooks(true)}><i data-full={0} /><span class="title soft">Forgot to pause?</span></button></li>}
       </ol>
       <a class="btn primary label" href={filmPath(film, 'stayed')}>Impressions</a>
       <Top />

@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, scoredBefore, stars, watchedLatest, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
+import { gapsOf, momentsOf, bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, scoredBefore, stars, watchedLatest, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
 import { QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -149,7 +149,7 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
           }); }} />
         </div>
       )}
-      under={note && <Confirm ask="Delete" sure="Delete it for good" onYes={() => keep((notes) => { const i = notes.findIndex((n) => n.id === note.id); if (i >= 0) notes.splice(i, 1); })} />} />
+      under={note && <>{moment && gapsOf(momentsOf(library, film.id)).some((most) => most > 0) && momentsOf(library, film.id).some((n) => n.id === note.id) && <a class="btn label wide" href={filmPath(film, 'moments')}>Forgot to pause?</a>}<Confirm ask="Delete" sure="Delete it for good" onYes={() => keep((notes) => { const i = notes.findIndex((n) => n.id === note.id); if (i >= 0) notes.splice(i, 1); })} /></>} />
   );
 }
 

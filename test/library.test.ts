@@ -315,11 +315,55 @@ test('an evening: moments keep their time into the film, and the film that is ov
   assert.equal(library.sitting!.filmId, b);
 });
 
+test('a paused film stands still, and goes on from there', () => {
+  const library = imported(), a = library.films[0].id, at = (minutes: number) => new Date(Date.UTC(2026, 11, 24, 20, minutes)).toISOString(), clocks = () => lib.momentsOf(library, a, at(200)).map((n) => [n.id, lib.clockOf(n.at)]);
+  lib.begin(library, a, at(0));
+  lib.keepMoment(library, a, 'one', at(10));
+  lib.pause(library, a, at(20));
+  lib.keepMoment(library, a, 'while paused', at(35));
+  assert.equal(lib.canBeOver(library, 20, at(600)), true);
+  assert.equal(lib.canBeOver(library, 60, at(600)), false);
+  const back = lib.readBackup(JSON.stringify(lib.makeBackup(library, '2026-12-24'))).library;
+  assert.deepEqual([back.sitting, back.notes], [library.sitting, library.notes]);
+  lib.pause(library, a, at(50));
+  lib.keepMoment(library, a, 'two', at(60));
+  lib.pause(library, a, at(61));
+  lib.pause(library, a, at(71));
+  lib.keepMoment(library, a, 'three', at(80));
+  assert.deepEqual(clocks(), [['one', '0:10'], ['while paused', '0:20'], ['two', '0:30'], ['three', '0:40']]);
+  // Paused, it is still there the next evening, but not for ever.
+  lib.pause(library, a, at(90));
+  assert.equal(lib.isRunning(library, a, at(90 + 24 * 60)), true);
+  assert.equal(lib.isRunning(library, a, at(90 + 49 * 60)), false);
+  lib.pause(library, a, at(90 + 24 * 60));
+  lib.keepMoment(library, a, 'next day', at(95 + 24 * 60));
+  lib.finish(library, a, '2026-12-25');
+  assert.deepEqual(clocks().at(-1), ['next day', '0:55']);
+  assert.equal(clocks().length, 5);
+});
+
+test('a pause that was forgotten is taken out of the times after it, and can be put back', () => {
+  const library = imported(), a = library.films[0].id, at = (minutes: number) => new Date(Date.UTC(2026, 11, 24, 20, minutes, 0, 400)).toISOString(), clocks = (now = at(200)) => lib.momentsOf(library, a, now).map((n) => lib.clockOf(n.at));
+  lib.begin(library, a, at(0));
+  for (const [id, minute] of [['one', 10], ['two', 40], ['three', 50]] as const) lib.keepMoment(library, a, id, at(minute));
+  for (const note of library.notes) delete note.evening; // kept before the app knew of pauses
+  lib.pausedBefore(library, a, 'two', 15 * 60, at(55));
+  assert.deepEqual(clocks(at(55)), ['0:10', '0:25', '0:35']);
+  lib.keepMoment(library, a, 'four', at(60)); // what comes afterwards is right as well
+  lib.finish(library, a, '2026-12-24');
+  assert.deepEqual(clocks(), ['0:10', '0:25', '0:35', '0:45']);
+  lib.pausedBefore(library, a, 'two', -15 * 60);
+  assert.deepEqual(clocks(), ['0:10', '0:40', '0:50', '1:00']);
+  lib.pausedBefore(library, a, 'two', 900 * 60); // never before the one it follows
+  assert.deepEqual(clocks(), ['0:10', '0:10', '0:20', '0:30']);
+});
+
 test('a backup with a broken sitting or time is refused, and one from before there were any still opens', () => {
   const library = imported(), text = (change: (l: any) => void) => { const l = structuredClone(library) as any; change(l); return JSON.stringify(lib.makeBackup(l, '2026-12-24')); };
   assert.equal(lib.readBackup(text((l) => { delete l.sitting; })).library.sitting, null);
   assert.throws(() => lib.readBackup(text((l) => { l.sitting = { filmId: 'nowhere', from: '2026-12-24T20:00:00Z' }; })), /damaged/);
   assert.throws(() => lib.readBackup(text((l) => { l.sitting = { filmId: l.films[0].id, from: 'soon' }; })), /damaged/);
+  assert.throws(() => lib.readBackup(text((l) => { l.sitting = { filmId: l.films[0].id, from: '2026-12-24T20:00:00Z', paused: 'soon' }; })), /damaged/);
   assert.throws(() => lib.readBackup(text((l) => { l.notes.push({ id: 'n', filmId: l.films[0].id, text: '', createdAt: '', updatedAt: '', at: 'soon' }); })), /damaged/);
 });
 

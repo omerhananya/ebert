@@ -1,7 +1,7 @@
 // What the tests in screens/ share: the built app in the iPhone's browser engine, and a phone with some films on it.
 // Nothing is asked of the Worker: films and a drawn poster come from here.
 import { after, before } from 'node:test';
-import { webkit, type Browser, type BrowserContext, type Page } from 'playwright';
+import { webkit, type Browser, type BrowserContext, type Locator, type Page } from 'playwright';
 import { preview, type PreviewServer } from 'vite';
 import { API } from '../../src/api.ts';
 import type { Film, Library } from '../../src/library.ts';
@@ -61,3 +61,11 @@ export async function visit(page: Page, to: string) {
 /** Goes to another page of the app while it is open. */
 export const move = (page: Page, to: string) => page.evaluate((hash) => { location.hash = hash; }, `#/${to}`);
 export const at = (page: Page) => page.evaluate(() => location.hash.replace(/^#\/?/, ''));
+/** A finger that comes down on something, stays `long` ms, maybe slides a little, and is lifted. */
+export const press = (what: Locator, long = 600, slides = 0) => what.first().evaluate((el, [long, slides]) => new Promise<void>((done) => {
+  const box = el.getBoundingClientRect(), how = { bubbles: true, cancelable: true, clientX: box.left + 30, clientY: box.top + 30, pointerId: 7, isPrimary: true, pointerType: 'touch' };
+  el.setPointerCapture = () => {};
+  el.dispatchEvent(new PointerEvent('pointerdown', how));
+  if (slides) el.dispatchEvent(new PointerEvent('pointermove', { ...how, clientY: how.clientY + slides }));
+  setTimeout(() => { el.dispatchEvent(new PointerEvent('pointerup', how)); el.dispatchEvent(new MouseEvent('click', how)); done(); }, long);
+}), [long, slides]);

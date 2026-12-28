@@ -664,8 +664,13 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .so-far { position: absolute; left: 0; right: calc(50% + var(--ring) / 2 + 27px); top: calc(50% - 17px); display: flex; flex-direction: row-reverse; gap: 8px; }
 .so-far i { flex: none; width: 22px; height: 22px; border: 6px solid var(--watch-ground); border-radius: 50%; background: currentColor content-box; box-sizing: content-box; }
 .so-far i::before { content: ""; display: block; height: 100%; border-radius: 50%; background: currentColor; }
-.hoop { position: absolute; left: calc(50% - var(--ring) / 2); top: 0; width: var(--ring); height: var(--ring); padding: 0; border: 0; border-radius: 50%; color: inherit; cursor: pointer; background: radial-gradient(circle, var(--dot, #0000) 10.5px, #0000 11px), radial-gradient(closest-side, #0000 calc(100% - 9.500px), currentColor calc(100% - 9px) calc(100% - .5px), #0000); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
+/* The ring opens above and below while it is held, and stays open while the film is paused. */
+@property --open { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.hoop { touch-action: none; transition: --open var(--quick) var(--ease); position: absolute; left: calc(50% - var(--ring) / 2); top: 0; width: var(--ring); height: var(--ring); padding: 0; border: 0; border-radius: 50%; color: inherit; cursor: pointer; background: radial-gradient(circle, var(--dot, #0000) 10.5px, #0000 11px), conic-gradient(from calc(0deg - var(--open)), var(--watch-ground) calc(2 * var(--open)), #0000 0 180deg, var(--watch-ground) 0 calc(180deg + 2 * var(--open)), #0000 0), radial-gradient(closest-side, #0000 calc(100% - 9.500px), currentColor calc(100% - 9px) calc(100% - .5px), #0000); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
 .hoop.full { --dot: currentColor; }
+.hoop[data-open] { --open: 26deg; }
+.hoop:active { transition: --open var(--comes) var(--ease) var(--quick); }
+.hoop.still { transition: none; }
 .says { flex: 1; display: grid; align-content: start; gap: 26px; margin-top: clamp(20px, 6.500dvh, 56px); padding: 0 36px; text-align: center; }
 .says p { margin: 0; text-wrap: balance; }
 .says .typed { --accent: var(--watch-red); }
@@ -694,9 +699,12 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .moments > canvas { position: absolute; left: 0; top: calc(var(--top) + 86px); width: 74px; height: calc(100% - var(--top) - 86px); -webkit-mask-image: linear-gradient(transparent, #000 60px); mask-image: linear-gradient(transparent, #000 60px); }
 .moments h1 { font-size: min(3.25rem, 13vw); }
 .moments ol { display: grid; gap: 14px; margin: 20px 0 30px; padding: 0; list-style: none; }
-.moments li a { position: relative; display: grid; gap: 3px; min-height: 60px; padding: 8px 0; color: inherit; text-decoration: none; }
+.moments li :is(a, button) { position: relative; display: grid; gap: 3px; min-height: 60px; padding: 8px 0; color: inherit; text-decoration: none; }
 .moments li i { position: absolute; left: -34px; top: 29px; width: 1px; height: 1px; }
 .moments li .title { overflow-wrap: anywhere; }
+.moments li button:not(.end) { align-content: center; width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+.moments li .typed { display: flex; }
+.moments li .end { position: absolute; min-height: 48px; }
 /* The same line and beads inside a page of a film. */
 .yours { position: relative; padding-left: 48px; }
 .yours > canvas { position: absolute; left: calc(var(--space-4) * -1); top: 0; width: 74px; height: 100%; -webkit-mask-image: linear-gradient(transparent, #000 30px); mask-image: linear-gradient(transparent, #000 30px); }

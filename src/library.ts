@@ -51,6 +51,8 @@ export interface Note {
   moment?: 'during' | 'after';
   /** For a moment kept while the film ran: how many seconds in. It may have no words. */
   at?: number;
+  /** When the film of that evening was begun, which holds its moments together. Those from before there were pauses have none. */
+  evening?: string;
   /** What it is about. Without any, it is about the whole film. */
   pillars?: Pillar[];
   /** The same in notes from when there could only be one. */
@@ -79,8 +81,8 @@ export interface Library {
   /** What he marked to read later or as read, by link. */
   marks: Record<string, Mark>;
   pinned: string | null;
-  /** The film that is running now, and when it began. */
-  sitting: { filmId: string; from: string } | null;
+  /** The film that is running now. `from` is when it would have begun had it never been paused, `began` when it did if it was, and `paused` since when it stands still. */
+  sitting: { filmId: string; from: string; began?: string; paused?: string } | null;
   lastImport: string | null;
   lastBackup: string | null;
 }
@@ -287,28 +289,53 @@ export function moveOn(library: Library, done: string) {
 }
 export const tonight = (library: Library): Film | undefined => library.films.find((f) => f.id === library.pinned);
 
-const SAME_EVENING = 6 * 3600; // seconds
+const SAME_EVENING = 6 * 3600, NEXT_EVENING = 48 * 3600; // seconds a film can run, and stay paused
 const secondsIn = (from: string, now: string) => Math.max(0, Math.floor((Date.parse(now) - Date.parse(from)) / 1000));
-/** Whether this film is still running, so that opening it again goes on with it. */
-export const isRunning = (library: Library, filmId: string, now: string) => library.sitting?.filmId === filmId && secondsIn(library.sitting.from, now) < SAME_EVENING;
+/** How many seconds of the film have run. It stands still while it is paused. */
+export const playedOf = ({ from, paused }: NonNullable<Library['sitting']>, now: string) => secondsIn(from, paused ?? now);
+/** Whether this film is still running or paused, so that opening it again goes on with it. */
+export const isRunning = (library: Library, filmId: string, now: string) => {
+  const s = library.sitting;
+  return s?.filmId === filmId && playedOf(s, now) < SAME_EVENING && (!s.paused || secondsIn(s.paused, now) < NEXT_EVENING);
+};
+/** Pauses the film, or lets it go on from where it was. Changes `library`. */
+export function pause(library: Library, filmId: string, now: string) {
+  begin(library, filmId, now);
+  const s = library.sitting!;
+  if (!s.paused) { s.paused = now; return; }
+  s.began ??= s.from;
+  s.from = new Date(Date.parse(s.from) + Math.max(0, Date.parse(now) - Date.parse(s.paused))).toISOString();
+  delete s.paused;
+}
 /** The film begins, unless it is running already. Changes `library`. */
 export function begin(library: Library, filmId: string, now: string) { if (!isRunning(library, filmId, now)) library.sitting = { filmId, from: now }; }
 /** Keeps the moment something struck the reader. Changes `library`. */
 export function keepMoment(library: Library, filmId: string, id: string, now: string) {
   if (library.sitting?.filmId !== filmId) begin(library, filmId, now); // a film can be longer than an evening
-  library.notes.push({ id, filmId, text: '', createdAt: now, updatedAt: now, moment: 'during', at: secondsIn(library.sitting!.from, now) });
+  library.notes.push({ id, filmId, text: '', createdAt: now, updatedAt: now, moment: 'during', at: playedOf(library.sitting!, now), evening: library.sitting!.began ?? library.sitting!.from });
 }
+/** When the film of a moment's evening was begun. Without a pause that follows from the moment itself. */
+const began = (n: { createdAt: string; at: number; evening?: string }) => (n.evening ? Date.parse(n.evening) : Date.parse(n.createdAt) - n.at * 1000);
 /** The moments kept while this film runs, or else the last time it ran, in the order of the film. */
 export function momentsOf(library: Library, filmId: string, now = new Date().toISOString()): (Note & { at: number })[] {
   const kept = library.notes.filter((n): n is Note & { at: number } => n.filmId === filmId && n.at !== undefined);
-  const began = (n: { createdAt: string; at: number }) => Date.parse(n.createdAt) - n.at * 1000;
-  const of = (from: number) => kept.filter((n) => Math.abs(began(n) - from) < 1500), sitting = library.sitting?.filmId === filmId ? Date.parse(library.sitting.from) : null;
+  const of = (from: number) => kept.filter((n) => Math.abs(began(n) - from) < 1500), sitting = library.sitting?.filmId === filmId ? Date.parse(library.sitting.began ?? library.sitting.from) : null;
   // One that was opened, left, and has no moments does not hide those of the evening before it.
   const here = sitting !== null && (isRunning(library, filmId, now) || of(sitting).length > 0);
   return of(here ? sitting : Math.max(...kept.map(began))).sort((a, b) => a.at - b.at || a.createdAt.localeCompare(b.createdAt)); // whole seconds are kept, so a beginning can be one off
 }
+/** Before each moment, how many whole minutes a pause there can have lasted. */
+export const gapsOf = (kept: { at: number }[]) => kept.map((n, i) => Math.floor((n.at - (kept[i - 1]?.at ?? 0)) / 60));
+/** For a pause nobody told the app of: this moment of the latest evening and all after it come so much earlier in the film, though never before the one they follow. Less than nothing takes that back. Changes `library`. */
+export function pausedBefore(library: Library, filmId: string, id: string, seconds: number, now = new Date().toISOString()) {
+  const kept = momentsOf(library, filmId, now), i = kept.findIndex((n) => n.id === id);
+  if (i < 0) return;
+  const less = Math.min(seconds, kept[i].at - (kept[i - 1]?.at ?? 0)), evening = new Date(began(kept[0])).toISOString();
+  if (isRunning(library, filmId, now)) { const s = library.sitting!; s.began ??= s.from; s.from = new Date(Date.parse(s.from) + less * 1000).toISOString(); }
+  kept.forEach((n, at) => { n.evening = evening; if (at >= i) { n.at -= less; n.updatedAt = now; } });
+}
 /** Whether a film this long can be over by now. An unknown length says nothing. */
-export const canBeOver = (library: Library, minutes: number | null, now: string) => !!library.sitting && !!minutes && secondsIn(library.sitting.from, now) > minutes * 60 * 0.85;
+export const canBeOver = (library: Library, minutes: number | null, now: string) => !!library.sitting && !!minutes && playedOf(library.sitting, now) > minutes * 60 * 0.85;
 /** The film has been watched to its end. The day it was seen before is kept as a viewing, with the score it had then. Changes `library`. */
 export function finish(library: Library, filmId: string, day: string, now = new Date().toISOString()) {
   const film = library.films.find((f) => f.id === filmId)!, before = film.markedWatched;
@@ -623,6 +650,7 @@ export function readBackup(text: string): Backup {
   type Is = (value: unknown) => boolean;
   const isText = (value: unknown): value is string => typeof value === 'string', maybe = (is: Is): Is => (value) => value == null || is(value);
   const number = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
+  const time = (value: unknown) => isText(value) && !Number.isNaN(Date.parse(value));
   // Only addresses on the web are ever opened.
   const link = (value: unknown) => isText(value) && /^https:\/\//.test(value);
   const each = (list: unknown, parts: Record<string, Is>) => Array.isArray(list) && list.every((item) => item && typeof item === 'object' && Object.entries(parts).every(([name, is]) => is(fields(item)[name])));
@@ -631,8 +659,8 @@ export function readBackup(text: string): Backup {
     && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), markedAt: maybe(isText), rating: maybe(number), score: maybe((score) => number(score) && score > 0 && score <= 5), scoredAt: maybe(isText) })
     && each(all.viewings, { filmId: isText, date: maybe(isText), logged: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
     && each(all.watchlist, { filmId: isText, added: isText })
-    && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(fields(from)[name])) && link(fields(from).url)) })
-    && maybe((s) => { const { filmId, from } = fields(s); return isText(filmId) && isText(from) && !Number.isNaN(Date.parse(from)); })(all.sitting) && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));
+    && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, evening: maybe(time), question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(fields(from)[name])) && link(fields(from).url)) })
+    && maybe((s) => { const { filmId, from, began, paused } = fields(s); return isText(filmId) && time(from) && maybe(time)(began) && maybe(time)(paused); })(all.sitting) && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));
   if (!fine) throw damaged;
   const ids = new Set(all.films.map((f) => f.id));
   if (ids.size !== all.films.length || [...all.viewings, ...all.watchlist, ...all.notes, ...(all.sitting ? [all.sitting] : [])].some((item) => !ids.has(item.filmId))) throw damaged;
