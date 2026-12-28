@@ -503,7 +503,7 @@ test('the end of an evening leads on, and back again', async () => {
   await page.getByText('You, at 0:41').waitFor();
   await visit(page, 'guide/sound-off-screen');
   await page.getByText('Your moment, 0:41').tap();
-  await page.waitForFunction(() => location.hash === '#/film/no-country-for-old-men-2007/sound');
+  await page.waitForFunction(() => location.hash === '#/film/no-country-for-old-men-2007/edit-one');
   await visit(page, 'film/dog-day-afternoon-1975/theme-1');
   await page.getByRole('link', { name: 'You Can See Everything' }).tap(); // the ribbon of Truth leads there, and back
   await page.waitForFunction(() => location.hash === '#/film/you-can-see-everything-2026/theme-1');
@@ -762,7 +762,7 @@ test('back from another film leads to the very page it was opened from, where th
   await page.evaluate(() => scrollTo(0, 260));
   await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
   for (const to of ['film/heat-1995', 'film/heat-1995/lineage', 'film/ran-1985']) await open(to);
-  for (const [to, named] of [['film/heat-1995/lineage', 'Heat'], ['film/heat-1995', 'Heat'], [`film/${FILM}/camera`, 'There Will Be Blood'], [`film/${FILM}`, 'There Will Be Blood'], ['', 'Tonight']]) {
+  for (const [to, named] of [['film/heat-1995/lineage', 'Lineage'], ['film/heat-1995', 'Heat'], [`film/${FILM}/camera`, 'Camera'], [`film/${FILM}`, 'There Will Be Blood'], ['', 'Tonight']]) {
     await page.getByRole('link', { name: `Back to ${named}` }).evaluate((link: HTMLElement) => link.click()); // Playwright's mouse misses it on some machines
     await until(`back at ${to || 'Tonight'}`, async () => await at(page) === to);
     if (to.endsWith('/camera')) await until('it is where it was left', async () => await page.evaluate(() => scrollY) === 260);
@@ -1021,6 +1021,28 @@ test('a whole name in the search brings the person, whose page leads back to it'
   await press(page.getByRole('link', { name: 'Back to Films' }));
   await field.waitFor();
   assert.equal(await field.inputValue(), 'Al Pacino');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('in the Notebook a film’s name opens the film, and back goes to the Notebook as it was', async () => {
+  const { page, phone: own, errors } = await phone();
+  const now = '2026-12-02T20:00:00.000Z';
+  await page.evaluate((note) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), had = kv.get('library'); had.onsuccess = () => { had.result.notes.push(note); kv.put(had.result, 'library'); kv.put('with a note', 'version'); }; all.oncomplete = () => { asked.result.close(); done(); }; }; }), { id: 'one', filmId: FILM, text: 'The silence', pillars: ['sound'], createdAt: now, updatedAt: now });
+  await page.reload();
+  await visit(page, 'notebook');
+  const press = (where: ReturnType<Page['locator']>) => where.first().evaluate((el: HTMLElement) => el.click());
+  for (const way of ['Film', 'Pillar']) {
+    await press(page.locator('.sort > button'));
+    await press(page.locator('.sort button', { hasText: way }).last());
+    for (const [link, to] of [[way === 'Film' ? '.opening h1 a' : '.chapter-of', `film/${FILM}`], ['.words-of', `film/${FILM}/edit-one`]]) {
+      await press(page.locator(link));
+      await until(`${link} is open`, async () => await at(page) === to);
+      await press(page.getByRole('link', { name: 'Back to Notebook' }));
+      await until('the Notebook is back', async () => await at(page) === 'notebook');
+      await page.locator(link).first().waitFor(); // still sorted the same way
+    }
+  }
   assert.deepEqual(errors, []);
   await own.close();
 });

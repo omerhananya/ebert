@@ -18,8 +18,6 @@ import { moving, Picture, useBeads } from './picture.tsx';
 import { Score } from './score.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
-import { chapterAt } from './lessons.ts';
-import { wayUp } from './way.ts';
 
 /** The film's own page, in one of the two forms the research workflow can read. */
 const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null);
@@ -167,7 +165,7 @@ const Hush = () => <i class="hush" aria-hidden="true" />;
 
 /** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
 function Leave({ film }: { film: Film }) {
-  const bar = useRef<HTMLDivElement>(null), { people } = useStore(), [over, id] = wayUp().split('/');
+  const bar = useRef<HTMLDivElement>(null);
   useOpenTop();
   useLayoutEffect(() => {
     const follow = () => {
@@ -183,7 +181,7 @@ function Leave({ film }: { film: Film }) {
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
   }); // every time, because what arrives late moves the words without a scroll
-  return <Top back={{ films: 'Films', notebook: 'Notebook', guide: 'Guide' }[wayUp()] ?? chapterAt(wayUp())?.name ?? (over === 'person' ? people[Number(id)]?.name : undefined) ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
+  return <Top film={film} name={film.title} bar={bar} />;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {

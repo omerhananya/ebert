@@ -109,7 +109,7 @@ export function PersonPage({ film, id, work }: { film?: Film; id: number; work: 
           </ol>
         ) : <p class="body soft" role="status">{reached === null ? 'Looking for the films' : person ? 'TMDB lists no films for them.' : 'The films will show here once you are online.'}</p>}
       </article>
-      <Top back={film?.title ?? 'Films'} film={film} />
+      <Top film={film} />
     </>
   );
   // Without a film the page has the colours of the best known ones.

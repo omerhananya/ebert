@@ -263,7 +263,7 @@ export function PillarPage({ film, pack, scene, watched, pillar }: PageProps & {
           : <p class="body soft later">One more paragraph opens after the film.</p>)}
         {watched && <Yours film={film} pillar={pillar} />}
       </Unfolding>
-      <Top back={film.title} film={film} />
+      <Top film={film} />
     </>
   );
 }
@@ -300,7 +300,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
         </div>
         {others.length > 0 && <Hung theme={theme.name} colour={colour} ground={ground} films={others} />}
       </Unfolding>
-      <Top back={film.title} film={film} />
+      <Top film={film} />
     </div>
   );
 }
@@ -309,7 +309,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
 export function Plain({ title, film, pack, watched, page, children }: { title: string; film: Film; pack: Pack; watched: boolean; page: string; children: ComponentChildren }) {
   return (
     <div class="plain">
-      <Top back={film.title} film={film} />
+      <Top film={film} />
       <h1 class="display">{title}</h1>
       {children}
     </div>
@@ -347,7 +347,7 @@ export function Debate({ film, pack, scene }: PageProps) {
           </section>
         ))}
       </Unfolding>
-      <Top back={film.title} film={film} />
+      <Top film={film} />
     </>
   );
 }
@@ -492,7 +492,7 @@ export function Reading({ film, pack, scene }: PageProps) {
           <Picture class="marks" draw={(g, w, h, t) => drawMarks(g, w, h, t, scene.colours[0], beads(g).map((bead, i) => ({ ...bead, colour: items[i]?.colour ?? scene.colours[0] })))} />
         </div>
       </Unfolding>
-      <Top back={film.title} film={film} />
+      <Top film={film} />
     </>
   );
 }

@@ -86,13 +86,13 @@ test('guide: nothing with a spoiler is shown before the film has been watched', 
   assert.equal(passages({ words }, { ...emptyLibrary(), films: [{ ...film('a'), seen: true }] }, packs).length, 1);
 });
 
-test('guide: back from a chapter goes to its part, and from there to the Guide, however many were read', () => {
+test('guide: back from a chapter goes to the part it was opened from, and from there to the Guide, however many were read', () => {
   const path = ['', 'guide', 'guide/showing', 'guide/focus', 'guide/framing', 'guide/close-up'].reduce<string[]>((p, to) => plan(p, to).path, []);
   assert.deepEqual(path, ['guide', 'guide/showing', 'guide/close-up']);
   assert.equal(up(path), 'guide/showing');
   assert.equal(up(path.slice(0, 2)), 'guide');
   assert.deepEqual(plan(path, 'guide/joining').path, ['guide', 'guide/joining']);
-  assert.equal(up(plan(path, 'guide/cut').path), 'guide/joining', 'a chapter of another part goes back to its own');
+  assert.equal(up(plan(path, 'guide/cut').path), 'guide/showing', 'a chapter of another part goes back to where the reading began');
   assert.deepEqual(above('guide/glossary'), ['guide']);
   assert.deepEqual(above('guide'), []);
 });
