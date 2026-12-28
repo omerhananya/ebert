@@ -810,6 +810,21 @@ test('at the foot of a film’s page every pillar and theme is either whole or g
   }
 });
 
+test('a touch on Tonight fills Watchlist too, and a second one takes both back', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'film/no-country-for-old-men-2007'); // not seen, and on no list
+  const bead = (word: string) => page.locator('.own-bead', { hasText: word }), on = async () => [await bead('Tonight').getAttribute('aria-pressed'), await bead('Watchlist').getAttribute('aria-pressed')];
+  await bead('Watchlist').waitFor();
+  const before = await on();
+  await bead('Tonight').tap();
+  await until('both are full', async () => (await on()).join() === 'true,true');
+  await bead('Tonight').tap();
+  await until('both are as before', async () => (await on()).join() === before.join());
+  assert.equal(before.join(), 'false,false');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
 test('on a film’s page nothing that is written ever runs through the name at the top', async () => {
   const { page, phone: own, errors } = await phone();
   for (const to of [`film/${FILM}`, 'film/heat-1995']) { // with a pack, and with the request for one

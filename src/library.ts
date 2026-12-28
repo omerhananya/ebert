@@ -67,7 +67,8 @@ export interface Library {
   films: Film[];
   viewings: Viewing[];
   /** Newest first. `here` marks a film added in Ebert that is not known to be on Letterboxd yet. */
-  watchlist: { filmId: string; added: string; here?: boolean }[];
+  /** `tonight` while a film is on it only because it was chosen for tonight. */
+  watchlist: { filmId: string; added: string; here?: boolean; tonight?: boolean }[];
   notes: Note[];
   /** Unsaved text, by film. */
   unsaved: Record<string, string>;
@@ -258,11 +259,24 @@ export const stars = (rating: number) => `${Math.floor(rating) || ''}${rating % 
 
 export type Packs = Map<string, Pack>;
 
-/** Chooses a film for tonight, or none. Changes `library`. */
-export function choose(library: Library, film: string | null) { library.pinned = film; }
+/** Chooses a film for tonight. Whoever does that wants to see it, so it goes on the watchlist too, and stays there when another is chosen. Changes `library`. */
+export function choose(library: Library, filmId: string, today: string) {
+  if (library.pinned === filmId) return;
+  for (const entry of library.watchlist) delete entry.tonight;
+  library.pinned = filmId;
+  const film = library.films.find((f) => f.id === filmId);
+  if (!film || isWatched(library, film) || listedAs(library, film)) return;
+  addToWatchlist(library, filmId, today);
+  library.watchlist[0].tonight = true;
+}
+/** Takes the film off tonight. That may have been a slip of the finger, so it leaves the watchlist as well if only that had put it there. Changes `library`. */
+export function unchoose(library: Library) {
+  library.watchlist = library.watchlist.filter((w) => !(w.tonight && w.filmId === library.pinned));
+  library.pinned = null;
+}
 /** Once the film for tonight has been watched, tonight is open again. Changes `library`. */
 export function moveOn(library: Library, done: string) {
-  if (library.pinned === done) choose(library, null);
+  if (library.pinned === done) library.pinned = null;
 }
 export const tonight = (library: Library): Film | undefined => library.films.find((f) => f.id === library.pinned);
 
@@ -479,7 +493,7 @@ export function joinSame(before: Library): Library {
     const [id, ...rest] = key.split(' '), now = [to(id), ...rest].join(' ');
     library.unsaved[now] = [library.unsaved[now], text].filter(Boolean).join('\n\n');
   }
-  choose(library, library.pinned && to(library.pinned));
+  library.pinned &&= to(library.pinned);
   if (library.sitting) library.sitting.filmId = to(library.sitting.filmId);
   return library;
 }
