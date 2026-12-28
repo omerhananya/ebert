@@ -164,7 +164,7 @@ function OfNew({ named, leave }: { named: Named; leave: Leave }) {
       <Head title={title} says={String(year ?? '')}><span class="poster">{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" />}</span></Head>
       <Row on={chosen === 'Tonight'} onPick={() => take('Tonight', (l, film) => choose(l, film.id, today()))}>Tonight</Row>
       <Row on={chosen === 'Watchlist'} onPick={() => take('Watchlist', (l, film) => addToWatchlist(l, film.id, today()))}>Watchlist</Row>
-      <Row on={chosen === 'Watched'} onPick={() => take('Watched', (_, film) => { film.markedWatched = today(); })}>Watched</Row>
+      <Row on={chosen === 'Watched'} onPick={() => take('Watched', (_, film) => { Object.assign(film, { markedWatched: today(), markedAt: new Date().toISOString() }); })}>Watched</Row>
     </>
   );
 }

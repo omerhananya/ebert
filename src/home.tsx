@@ -6,7 +6,7 @@ import { lookUp, near } from './find.ts';
 import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, standsAs, type Stands, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
 import { EACH, EASE_COMES } from './motion.ts';
 import { leadOn, sharedNotes } from './order.ts';
-import { atOnce, Glass, day, filmPath, Poster, printed, today, toTop, useOpenTop, wasSeen } from './parts.tsx';
+import { atOnce, Glass, filmPath, Poster, printed, shortDay, today, toTop, useOpenTop, wasSeen } from './parts.tsx';
 import { allOf, rolesOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { forHold, openNew, Stand, useFace } from './person.tsx';
@@ -245,7 +245,7 @@ export function Library() {
   const shown = useMemo(() => {
     // Who two neighbours share is said in every order, and as soon as it is known.
     const seen = watched ? sortWatched(library, sort) : [], listed = watched ? seen.map((s) => s.film) : leads ? led : films, notes = sharedNotes(listed, meta);
-    if (watched) return seen.map(({ film, date, rating }, i) => bandOf(film, [date ? day(date) : film.year, rating !== null && `${rating}/5`, notes[i]]));
+    if (watched) return seen.map(({ film, date, rating }, i) => bandOf(film, [rating !== null && `${rating}/5`, date ? shortDay(date) : film.year, notes[i]]));
     return listed.map((film, i) => bandOf(film, [film.year, packs.has(film.id) && 'pack ready', notes[i]]));
   }, [library, packs, meta, looks, lost, sort, watched, films, led]);
 

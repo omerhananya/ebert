@@ -24,11 +24,11 @@ import type { Meta } from './tmdb.ts';
 const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letterboxd.com/tmdb/${film.tmdbId}/` : null);
 
 /** The day a film was marked before the bead was emptied, so that a slip can be put right. */
-const before = new Map<string, string>();
+const before = new Map<string, Pick<Film, 'markedWatched' | 'markedAt'>>();
 export const markWatched = (film: Film, on: boolean) => edit((l) => {
-  const date = on ? before.get(film.id) ?? today() : null;
-  if (!on && film.markedWatched) before.set(film.id, film.markedWatched);
-  l.films.find((f) => f.id === film.id)!.markedWatched = date;
+  const said = on ? before.get(film.id) ?? { markedWatched: today(), markedAt: new Date().toISOString() } : { markedWatched: null, markedAt: undefined };
+  if (!on && film.markedWatched) before.set(film.id, { markedWatched: film.markedWatched, markedAt: film.markedAt });
+  Object.assign(l.films.find((f) => f.id === film.id)!, said);
   if (on) moveOn(l, film.id);
 });
 

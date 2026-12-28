@@ -5,6 +5,8 @@ export interface FeedEntry {
   title: string;
   year: number | null;
   watchedDate: string | null;
+  /** The moment it was logged. */
+  logged?: string | null;
   rating: number | null;
   liked: boolean;
   rewatch: boolean;

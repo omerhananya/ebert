@@ -5,6 +5,8 @@ import { strToU8, zipSync } from 'fflate';
 import { parseCsv, readExport } from '../src/export.ts';
 import * as lib from '../src/library.ts';
 import type { Film } from '../src/library.ts';
+import type { FeedEntry } from '../src/feed.ts';
+import { evenings } from '../src/next.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 
@@ -509,4 +511,21 @@ test('the film shown large is not on the shelf, and the last one takes the place
   assert.deepEqual(lib.standing(next, films, 'a'), first, 'and the way back leaves the shelf as it was');
   assert.deepEqual(lib.standing(next, ['a', 'c', 'd', 'e'], 'c'), ['e', 'a', 'd'], 'a film that is gone leaves its place to a new one');
   assert.deepEqual(lib.standing(next, ['c', 'd'], 'c'), ['d']);
+});
+
+test('watched: films of one day stand in the order they were seen, whatever they are called', () => {
+  const library = lib.emptyLibrary(), day = '2026-12-27', add = (title: string) => lib.addFilm(library.films, { title, year: 2000 });
+  const late = add('The Darjeeling Limited'), early = add('Sicario'), at = (hour: number) => new Date(2026, 11, 27, hour).toISOString();
+  const order = () => lib.watchedLatest(library).map((s) => s.film.title);
+  lib.finish(library, early.id, day, at(1)); lib.finish(library, late.id, day, at(18));
+  assert.deepEqual(order(), ['The Darjeeling Limited', 'Sicario']);
+  assert.deepEqual(evenings(library).map((e) => e.film.title), ['The Darjeeling Limited', 'Sicario']);
+  // From Letterboxd alone, also when the moments come with a later reading of the same diary.
+  const entry = (title: string, id: string, logged?: string): FeedEntry => ({ id, title, year: 2000, watchedDate: day, rating: null, liked: false, rewatch: false, review: null, link: `https://letterboxd.com/a/film/${id}/`, filmLink: `https://letterboxd.com/film/${id}/`, tmdbId: null, logged });
+  const first = lib.mergeDiary(lib.emptyLibrary(), [entry('Sicario', 's'), entry('The Darjeeling Limited', 'd')], '2027-01-01');
+  assert.equal(lib.watchedLatest(first)[0].film.title, 'Sicario'); // the order of the diary is all there is
+  const then = lib.mergeDiary(first, [entry('Sicario', 's', at(2)), entry('The Darjeeling Limited', 'd', at(20))], '2027-01-01');
+  assert.equal(lib.watchedLatest(then)[0].film.title, 'The Darjeeling Limited');
+  assert.equal(then.viewings.length, 2);
+  assert.equal(lib.mergeDiary(then, [entry('Sicario', 's')], '2027-01-01'), then); // an answer without them takes nothing away
 });
