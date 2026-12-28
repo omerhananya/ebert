@@ -100,6 +100,46 @@ export async function alike(own: Pixels, clean: Pixels, rest: Rest = none, sizes
   return best;
 }
 const DETAIL = 0.045, SAME = 0.6;
+/**
+ * How much of what is drawn in a copy is also in the film's own poster, from 0 to 1, whatever is behind it: the same people on another background. Only
+ * pieces with something in them count, and only their shapes, not how light they are. 0 when too few of them are the same to tell. Both are 60 by 90.
+ */
+export async function drawn(own: Pixels, clean: Pixels, rest: Rest = none): Promise<number> {
+  const a = lights(own), b = lights(clean), pieces: { x: number; y: number; mean: number; spread: number }[] = [];
+  for (let y = 1; y < 89; y += 8) for (let x = 2; x < 58; x += 8) {
+    let sum = 0, squares = 0;
+    for (let j = y; j < y + 8; j++) for (let i = x; i < x + 8; i++) { const v = b[j * 60 + i]; sum += v; squares += v * v; }
+    const mean = sum / 64, spread = Math.sqrt(Math.max(0, squares / 64 - mean * mean));
+    if (spread > 0.07) pieces.push({ x, y, mean, spread });
+  }
+  let best = 0;
+  for (const size of [1, 0.92, 1.08, 0.85, 1.15]) {
+    for (let down = -10; down <= 10; down++) for (let across = -6; across <= 6; across++) {
+      let same = 0, all = 0;
+      for (const { x, y, mean, spread } of pieces) {
+        let n = 0, sum = 0, squares = 0, both = 0;
+        for (let j = y; j < y + 8; j++) {
+          const v = Math.round((j - 45) * size + 45 + down);
+          if (v < 0 || v > 89) continue;
+          for (let i = x; i < x + 8; i++) {
+            const u = Math.round((i - 30) * size + 30 + across);
+            if (u < 0 || u > 59) continue;
+            const p = a[v * 60 + u];
+            n++; sum += p; squares += p * p; both += p * b[j * 60 + i];
+          }
+        }
+        if (n < 50) continue;
+        const here = sum / n;
+        all++;
+        if ((both / n - here * mean) / (Math.sqrt(Math.max(0, squares / n - here * here)) * spread + 1e-6) > 0.8) same++;
+      }
+      if (all >= 12 && (same >= 10 || (same >= 7 && same >= all / 2))) best = Math.max(best, same / all);
+    }
+    await rest();
+  }
+  return best;
+}
+const DRAWN = 0.37;
 
 type Rest = () => Promise<unknown>;
 const none: Rest = async () => {};
@@ -414,6 +454,17 @@ export async function pickPoster(own: string, others: string[], eyes: Eyes, rest
     }
     if (!bad || !isPoor(small, CALM)) return { poster, twin: true };
     twins.push(poster);
+  }
+  // The same people or things on another background, before the film's own poster has to stay with its title.
+  if (!bad) {
+    const again: { poster: string; how: number }[] = [], muted = vivid(mine);
+    // One that somebody has dyed is left out: much more colourful than the film's own.
+    const dyed = (small: Pixels) => vivid(small) > Math.max(0.15, muted * 2);
+    for (const { poster, small } of seen) if (!isPoor(small) && !framed(small) && !dyed(small)) { const how = await drawn(mine, small, rest); if (how >= DRAWN) again.push({ poster, how }); }
+    for (const { poster } of again.sort((a, b) => b.how - a.how)) {
+      const large = await eyes.large(poster).catch(() => null);
+      if (large && !(await hasLetters(large, rest)) && !(await lettering(large, true, rest)).length) return { poster, twin: false };
+    }
   }
   // A film's own poster has its title somewhere, even where none was found, so a picture in its colours without one may stand in for it.
   const coloured = vivid(mine) > 0.12, edged = framed(mine), left: { poster: string; how: number; score: number }[] = [];

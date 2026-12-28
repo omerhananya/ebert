@@ -137,15 +137,20 @@ export function useTitleCard(box: Ref<HTMLElement> & { current: HTMLElement | nu
 
 /** The row at which a large poster has to be gone, because its title begins. One that was not found on a film's own poster is taken to stand low. A title in the middle cannot be hidden without most of the picture. */
 const titleOn = (stop: number | null | undefined, own: boolean) => (stop == null ? (own ? 76 : null) : stop < 50 ? null : stop);
+/** How much dark is left between a poster that ends sooner and the film's name, in px. */
+const CLOSE_BY = 14;
 /** The fade over a large poster, drawn into a copy of the poster's lower part. It lies on the poster and goes wherever that goes. */
 function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string | null; loads: number; empty: number; stop: number | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
-    const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header');
+    const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header'), closes = c.closest<HTMLElement>('.closes');
     let again = 0, tries = 0;
     const draw = () => {
       const W = c.clientWidth, H = c.clientHeight, image = faceOf(path), scale = Math.min(2, devicePixelRatio);
       if (!W || !H || !image) return;
+      // Where the name would stand under a whole poster. It is measured without the glide.
+      const less = closes?.style.getPropertyValue('--less') ?? '';
+      if (closes && less) { closes.style.transition = 'none'; closes.style.removeProperty('--less'); }
       const page = cover ? cover.clientHeight : header && over ? header.offsetTop - over.offsetTop : H;
       // Empty sky at its top goes up behind the edge of the screen, as far as the poster still reaches down to the dark behind the name.
       const up = c.closest('.book') ? 0 : Math.round(Math.max(0, Math.min((empty / 90) * H, H - page * (cover ? 0.88 : 1))));
@@ -153,6 +158,10 @@ function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string |
       const low = up && cover ? Math.min(page + up, H + 50) : page + up;
       // A title that the poster has low down is gone in the dark, so the fade ends sooner over one that stands higher.
       const end = stop ? Math.min(low, (stop / 90) * H + sunk(cover ? 'tonight' : 'film', fade, low)) : low;
+      if (closes) {
+        if (less) { closes.style.setProperty('--less', less); void closes.offsetHeight; closes.style.transition = ''; }
+        closes.style.setProperty('--less', `${Math.max(0, Math.round(low - end - CLOSE_BY))}px`);
+      }
       c.width = Math.round(W * scale); c.height = Math.round(H * scale);
       const g = c.getContext('2d')!;
       g.scale(scale, scale);

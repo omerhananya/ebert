@@ -266,10 +266,12 @@ export async function wantChoices(films: { title: string; year: number | null; t
       if (!found?.poster) return;
       fetched.set(tmdbId, found);
       await decide(found);
+      gone.delete(tmdbId); // a choice that was made is known by itself
       changed();
     };
     lane = (lane + 1) % lanes.length;
-    return lanes[lane] = lanes[lane].then(one).catch(() => {});
+    // What could not be reached is asked for again when a page next leads to it.
+    return lanes[lane] = lanes[lane].then(one).catch(() => { gone.delete(tmdbId); });
   }));
 }
 

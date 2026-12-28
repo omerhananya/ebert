@@ -89,6 +89,8 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const foot = pack ? ribbons.map(({ colour, people }) => ({ colour, width: widthOf(people) })) : [scene.dim, ...scene.rest].map((colour) => ({ colour, width: 6.6 }));
   const look = useLook(film), head = useRef<HTMLElement>(null), { weave, rows, end } = useRows();
   useTitleCard(head, useMissing(film));
+  // What is known from the start is in its place at once. Later the name glides there.
+  useEffect(() => { const box = head.current!.parentElement!, wait = setTimeout(() => box.classList.toggle('glides', moving()), 120); return () => clearTimeout(wait); }, [film.id]);
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), seen = lastSeen(library, film);
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
@@ -97,7 +99,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   return (
     <>
       <Leave film={film} />
-      <div class="opening">
+      <div class="opening closes">
         <Backdrop film={film} />
         <header ref={head}>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{printed(film.title).split(' ').map((word, i) => [i > 0 && ' ', <span key={i}>{word}</span>])}</h1>

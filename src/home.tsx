@@ -296,15 +296,6 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
     return () => { current = false; clearTimeout(timer); };
   }, [query]);
 
-  // The posters of the first few are chosen before one of them is opened, once the typing has stopped.
-  const found = answer.query === query ? answer.films.map((f) => f.tmdbId).join() : '';
-  useEffect(() => {
-    if (!found) return;
-    let here = true;
-    const wait = setTimeout(() => void wantChoices(answer.films.slice(0, 6), () => here), 400);
-    return () => { here = false; clearTimeout(wait); };
-  }, [found]);
-
   // Someone in a film on this phone is known by their whole name before TMDB has answered.
   const ours = useMemo(() => { for (const about of Object.values(meta)) for (const [name, id] of Object.entries(about?.ids ?? {})) if (plain(name) === plain(query)) return { id, name }; }, [meta, query]);
   const answered = answer.query === query, someone = (answered ? answer.people.find((p) => plain(p.name) === plain(query)) : undefined) ?? ours, person = someone && known[someone.id];
@@ -323,6 +314,14 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
         : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note, stands: '' }];
     });
   }, [answered, person, here, library, looks, meta, packs, ...answer.films.map((f) => strangerLook(shownWith(f))), strangersRead(person?.films)]);
+  // The best poster of each is chosen, from the top, once the typing has stopped.
+  const strange = more.flatMap((b) => b.found ?? []), which = strange.map((f) => f.tmdbId).join();
+  useEffect(() => {
+    if (!which) return;
+    let current = true;
+    const wait = setTimeout(() => void wantChoices(strange, () => current), 400);
+    return () => { current = false; clearTimeout(wait); };
+  }, [which]);
   // Where their posters are cut is found out one after another, from the top.
   const unread = more.filter((b) => !b.film && b.poster && !b.look).map((b) => b.poster!).slice(0, 24).join();
   useEffect(() => {
