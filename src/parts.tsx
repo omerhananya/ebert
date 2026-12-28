@@ -88,6 +88,7 @@ export function useScene(film: Film, pack?: Pack): Scene {
 /** Posters whose small copy has been on screen. On a film's page they are shown at once, and nothing is waited for. */
 const small = new Set<string>();
 export const wasShown = (poster: string) => { small.add(poster); };
+export const wasSeen = (poster: string) => small.has(poster) || largeSeen.has(poster);
 
 /** Whether a large poster came, for each one that was tried. */
 const came = new Map<string, boolean>(), waiting = new Set<() => void>();

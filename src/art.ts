@@ -371,6 +371,23 @@ export function drawSeam(g: Pen, W: number, H: number, t: number, down: number) 
   }
 }
 
+/**
+ * A film on the Films page while its poster cannot be shown: three worn ribbons cross the band above the name, in the film's colours. How they
+ * cross comes from the film's own `name`, so each one is different and always the same. `foot` is where the name begins.
+ */
+export function drawUnseen(g: Pen, W: number, H: number, t: number, name: string, colours: string[], foot: number) {
+  let n = 7;
+  for (const c of name) n = (n * 31 + c.charCodeAt(0)) % 9973;
+  const k = W / 390, top = (BEGINS + 26) * k, room = max(20 * k, foot - top), mid = top + room * 0.46, wide = room * (0.3 + (n % 5) * 0.03), long = 74 + (n % 7) * 8;
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  for (let i = 2; i >= 0; i--) {
+    const points: number[][] = [], turn = n * 0.37 + i * 2.09;
+    for (let x = -12; x <= W + 12; x += 5) points.push([x, mid + wide * sin(x / (long * k) + turn + sin(t * 0.21 + i) * 0.35) * (0.72 + 0.28 * sin(x / (160 * k) + n)) + (i - 1) * 5 * k]);
+    stroke(g, points, [15, 11, 8][i] * k + 6 * k, GROUND); stroke(g, points, [15, 11, 8][i] * k, colours[i]);
+  }
+  wear(g, W, H, 128 * k);
+}
+
 /** Darkens what goes on above a poster's first row, so that it is no more than a glow behind the seam. */
 export function drawSoften(g: Pen, W: number) {
   const k = W / 390, dark = g.createLinearGradient(0, 8 * k, 0, (BEGINS + 1) * k);

@@ -13,10 +13,10 @@ import { TOUR, TourPage, TourRail } from './tour.tsx';
 import { SettingsPage } from './settings.tsx';
 import { Rail, trail } from './pages.tsx';
 import { Notebook, Write, WRITES } from './notes.tsx';
-import { changeOver } from './details.ts';
+import { changeOver, saveAhead } from './details.ts';
 import { comeBack, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
-import { isWatched } from './library.ts';
+import { isWatched, watchlist } from './library.ts';
 import { PersonPage } from './person.tsx';
 import { Tonight } from './tonight.tsx';
 import { LongPress } from './held.tsx';
@@ -144,11 +144,14 @@ render(<LongPress />, document.body.appendChild(document.createElement('div')));
 start().then(() => {
   void navigator.storage?.persist?.();
   void refresh();
+  // Once the page that was opened has what it needs.
+  const ahead = () => setTimeout(() => void saveAhead(() => watchlist(state.library, state.packs)), 8000);
+  ahead();
   let since = 0;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { since = Date.now(); changeOver(); return; }
     if (since && Date.now() - since >= AWAY) comeBack();
-    void refresh();
+    void refresh(); ahead();
   });
 }, () => {
   document.getElementById('app')!.textContent = 'Ebert could not open its storage on this phone. Close it and open it again.';

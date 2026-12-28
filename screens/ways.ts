@@ -394,3 +394,41 @@ test('without a connection the names on the shelf stand clear of the dark at its
   for (const one of seen) assert.ok(one.high < 0.15 && one.low < 0.75 && one.fits, JSON.stringify(one));
   await own.close();
 });
+
+test('without a connection ribbons cross the films whose posters are not there, and with one the posters are', async () => {
+  for (const online of [false, true]) {
+    const { page, phone: own, errors } = await phone({ online });
+    await visit(page, 'films');
+    if (online) { await page.getByRole('button', { name: 'Watched', exact: true }).tap(); await page.locator('.band .put img').first().waitFor(); await page.waitForTimeout(900); assert.equal(await page.locator('.band:has(.put img) > .crossing').count(), 0); } else {
+      await page.locator('.band > .crossing').first().waitFor();
+      const drawn = () => page.locator('.band > .crossing').evaluateAll((all) => (all as HTMLCanvasElement[]).slice(0, 2).map((c) => c.toDataURL()));
+      await until('they are drawn', async () => { const [a, b] = await drawn(); return a && b && a !== b; }); // no two films are the same
+    }
+    assert.deepEqual(errors, []);
+    await own.close();
+  }
+});
+
+test('an empty Notebook leads to a first note, on the last film seen', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, 'notebook');
+  const write = page.getByRole('link', { name: 'Write a note' });
+  const box = (await write.boundingBox())!, bar = (await page.locator('.tabs').boundingBox())!;
+  assert.ok(box.height >= 44 && box.y + box.height < bar.y);
+  await write.tap();
+  await page.locator('textarea').waitFor();
+  assert.equal(await at(page), `film/${FILM}/write`);
+  await own.close();
+});
+
+test('the director and the genre are as large as a finger, and so is a source that stands alone', async () => {
+  const { page, phone: own } = await phone();
+  const high = (which: string) => page.locator(which).evaluateAll((all) => all.map((one) => Math.min(...[...one.getClientRects()].map((r) => r.height))));
+  await visit(page, `film/${FILM}`);
+  await page.locator('.opening .facts .who').nth(1).waitFor();
+  for (const h of await high('.opening .facts .who')) assert.ok(h >= 44, `${h}`);
+  await visit(page, `film/${FILM}/story`);
+  await page.locator('.by > span:only-child a').first().waitFor();
+  for (const h of await high('.by > span:only-child a')) assert.ok(h >= 43, `${h}`);
+  await own.close();
+});

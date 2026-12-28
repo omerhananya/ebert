@@ -2,11 +2,11 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, scoredBefore, stars, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
+import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, scoredBefore, stars, watchedLatest, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
 import { QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
-import { atOnce, Glass, Backdrop, Confirm, day, filmPath, Poster, tint, Top, toTop, useLook, useMissing, useOpenTop, useScene, useTitleCard, printed } from './parts.tsx';
+import { atOnce, Glass, Backdrop, Confirm, day, Facts, filmPath, Poster, tint, Top, toTop, useLook, useMissing, useOpenTop, useScene, useTitleCard, printed } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { Score } from './score.tsx';
 import { BLANK, Sheets, type Asked } from './sheets.tsx';
@@ -224,8 +224,15 @@ export function Notebook() {
 }
 /** What the Notebook's own picture is written in: lines of words that say nothing, in the Guide's colours. The tour has the same. */
 export const BLOBS = [[2, 5, 4, 7], [3, 6, 2, 8, 4], [5, 3, 9, 2, 6], [4, 7, 3, 5], [6, 2, 4, 10, 3], [3, 8, 5, 2]], BLOB_SCENE = sceneOf(null, { ...UNKNOWN, colours: [WARM, PALE, COOL] }, []);
-/** Before anything is written. */
-const Waiting = () => <Unfolding name="Notebook" idea="Your notes go here." draw={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t)} near={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t, true)}>{null}</Unfolding>;
+/** Before anything is written. The last film seen is the one to begin with. */
+const Waiting = () => {
+  const { library } = useStore(), last = watchedLatest(library)[0], film = last?.film, about = film && `${printed(film.title)}${last.date ? ', the last one you saw' : ''}`;
+  return <Unfolding name="Notebook" idea="Your notes go here." draw={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t)} near={(g, _w, _h, t) => drawNotes(g, BLOB_SCENE, BLOBS, t, true)}>
+    <div class="first-note">
+      {film ? <><a class="btn primary label" href={filmPath(film, 'write')}>Write a note</a><Facts text={about!} /></> : <a class="btn primary label" href="#/films">Find a film</a>}
+    </div>
+  </Unfolding>;
+};
 interface Open { all: Words[]; turn: (to: Partial<typeof left>) => void }
 
 function Find({ all, query, turn }: Open & { query: string }) {

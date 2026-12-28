@@ -1,11 +1,11 @@
 // Films: every film a band as wide as the screen, under a curtain in their colours.
 import type { CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, PRINT, UNKNOWN, type Look } from './art.ts';
+import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, drawUnseen, FOLDS, foldsOf, PRINT, UNKNOWN, type Look } from './art.ts';
 import { lookUp } from './find.ts';
 import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, standsAs, type Stands, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
-import { atOnce, Glass, day, filmPath, Poster, today, toTop, useOpenTop } from './parts.tsx';
+import { atOnce, Glass, day, filmPath, Poster, printed, today, toTop, useOpenTop, wasSeen } from './parts.tsx';
 import { allOf, rolesOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { forHold, openNew, Stand, useFace } from './person.tsx';
@@ -49,7 +49,7 @@ function lay(bands: Band[], from = 0): Placed[] {
   return bands.map((band) => {
     const sizes = band.packed ? [46, 40, 34, 28] : [36, 32, 28], size = sizes.find((s) => linesOf(band.title, s) <= 2) ?? sizes.at(-1)!;
     const text = linesOf(band.title, size) * size * 1.02, bare = band.poster === null, place = band.look?.place;
-    const zoom = place ? 1 / (1 - place.left - place.right) : 1, tall = Math.round((bare ? 16 : place?.rows ?? 48) * ROW * zoom + 8 + text);
+    const zoom = place ? 1 / (1 - place.left - place.right) : 1, tall = Math.round((bare ? 26 : place?.rows ?? 48) * ROW * zoom + 8 + text);
     const placed = { ...band, top, tall, size, text, bare };
     top += tall;
     return placed;
@@ -85,6 +85,12 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   const read = bare || (film ? isRead(film) : !!look);
   const [late, setLate] = useState(false);
   useEffect(() => { if (read || !near || !poster) return; const wait = setTimeout(() => setLate(true), 4000); return () => clearTimeout(wait); }, [read, near, poster]);
+  // Without a connection it is known almost at once that no poster comes. Then ribbons cross the band, until one does.
+  const path = film ? state.meta[film.id]?.poster : poster;
+  const [came, setCame] = useState<string | null>(null), here = !!path && (came === path || wasSeen(path)), [waited, setWaited] = useState(false);
+  useEffect(() => { if (here || !near) return; const wait = setTimeout(() => setWaited(true), navigator.onLine ? 4000 : 400); return () => clearTimeout(wait); }, [here, near]);
+  const unseen = near && !here && (bare || waited), arrived = () => setCame(path ?? null);
+  const none = useCallback((g: CanvasRenderingContext2D, W: number, H: number, t: number) => drawUnseen(g, W, H, t, title, (look ?? UNKNOWN).colours, H - ((text + (note ? 62 : 38)) * W) / WIDE), [title, note, look, text]);
   // The picture is gone before its lettering begins, and before it ends.
   const ends = Math.min(place?.stop ?? 90, 90) * ROW * zoom - from + BEGINS, room = tall + BEGINS;
   const deep = Math.min(tall * 0.78, 138 + text), full = (text + 52) / deep;
@@ -105,16 +111,17 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   }, [top, extend, place, zoom]);
   const inside = (
     <>
+      {unseen && <Picture class="crossing" draw={none} />}
       {near && !bare && (
-        <span class={read || late ? 'shown' : 'shown waiting'} ref={box}>
+        <span class={(read || late) && !unseen ? 'shown' : 'shown waiting'} ref={box}>
           <span class="put" style={{ left: px(-(place?.left ?? 0) * WIDE * zoom), top: px(BEGINS - from), width: px(WIDE * zoom), height: px(high) }}>
-            {film ? <Poster film={film} size={780} /> : <span class="poster">{poster && <img src={posterUrl(poster, 780)} alt="" crossOrigin="anonymous" />}</span>}
+            {film ? <Poster film={film} size={780} onSeen={arrived} /> : <span class="poster">{poster && <img src={posterUrl(poster, 780)} alt="" crossOrigin="anonymous" onLoad={arrived} />}</span>}
           </span>
           <span class="dims" style={{ background: shade }} />
         </span>
       )}
       {near && <Picture class="seam" draw={seam} />}
-      <span class="band-name" style={{ '--size': size } as CSSProperties}><span>{title}</span>{note && <span class="caption">{note}</span>}{stands && <Stand of={stands} />}</span>
+      <span class="band-name" style={{ '--size': size } as CSSProperties}><span>{printed(title)}</span>{note && <span class="caption">{note}</span>}{stands && <Stand of={stands} />}</span>
       {near && stands !== undefined && <Reach stands={stands} colour={look?.colours[0] ?? PRINT} />}
     </>
   );
