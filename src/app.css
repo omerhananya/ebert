@@ -805,3 +805,9 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .lost-page h1 { font: 400 2.25rem/1.05 var(--font-voice); letter-spacing: -.03em; text-wrap: balance; }
 main:focus { outline: none; } /* it only gives a screen reader its place */
 :is(.writing, .watch-mode, .dark-step, .primer, .moments) ~ .trouble { bottom: calc(var(--base) + 10px); } /* these have no tabs */
+
+/* Over the page while a phone lies on its side. */
+.waits { visibility: hidden; }
+.turn { position: fixed; inset: 0; z-index: 99; background: var(--ground); }
+.turn canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.turn p { position: absolute; left: 46%; top: 50%; translate: 0 -50%; margin: 0; font: 400 min(2.4rem, 5vw)/1.1 var(--font-voice); letter-spacing: -.02em; white-space: nowrap; }
