@@ -553,6 +553,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .stays { position: sticky; z-index: 3; top: calc(-134 * var(--u)); height: calc(318 * var(--u) + var(--more)); background: var(--ground); }
 /* While searching only the foot of the curtain is left, so that the first film stands above the keyboard. */
 .finds .stays { margin-top: calc(-134 * var(--u)); }
+.finds .stays::after { display: none; }
 .draws .stays { transition: margin-top var(--comes) var(--ease); }
 .stays::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(var(--ground), transparent); pointer-events: none; }
 .curtain { position: absolute; left: 0; top: 0; }
@@ -565,8 +566,11 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .two .cross { display: grid; place-items: center end; width: 44px; }
 .two input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; outline: 0; border-radius: 0; background: none; color: var(--ink); font: 400 min(26px, calc(26 * var(--u)))/1.2 var(--font-voice); letter-spacing: -.02em; }
 .two input::placeholder { color: var(--ink-soft); opacity: 1; }
-.rule { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; position: absolute; left: 0; right: 0; bottom: -2px; height: 6px; background: linear-gradient(90deg, var(--bar-colour) 70%, transparent); }
+.rule { -webkit-mask: var(--wear) 0 0 / 128px; mask: var(--wear) 0 0 / 128px; position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bar-colour); } /* the top edge of the first film */
+.draws .rule { animation: drawn var(--comes) var(--ease-comes); }
+@keyframes drawn { from { clip-path: inset(0 100% 0 0); } }
 .bands { position: relative; margin-top: 8px; }
+.bands.topmost, .someone.topmost { margin-top: 0; }
 .band { position: absolute; left: 0; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: none; color: var(--ink); text-align: left; cursor: pointer; }
 .band:active { opacity: 1; }
 .shown { position: absolute; inset: 0; overflow: hidden; clip-path: inset(3px 0 0); /* or a hair of it shows above the seam */ background: var(--ground); transition: opacity var(--comes) var(--ease-comes); }

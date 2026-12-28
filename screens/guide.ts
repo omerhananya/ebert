@@ -227,7 +227,7 @@ test('a touch on what stays at the top leads to the top of the page, and never t
   await page.waitForFunction(() => location.hash.endsWith('/notes'));
   for (const [to, open, x, y] of [['films', 'Watched', 60, 60], ['notebook', 'Find in your notes', 60, 34]] as const) {
     await visit(page, to);
-    await page.evaluate(() => { document.body.style.minHeight = '3000px'; });
+    await page.addStyleTag({ content: 'body, .library { min-height: 3000px }' }); // the list itself is long, so its top stays as it does on a phone
     await down(700);
     await page.getByRole('button', { name: open }).tap();
     await page.waitForTimeout(500);
@@ -238,7 +238,6 @@ test('a touch on what stays at the top leads to the top of the page, and never t
     await isUp();
     assert.equal(await at(page), to);
   }
-  await page.evaluate(() => { document.body.style.minHeight = ''; });
   await visit(page, 'guide/glossary');
   await down(500);
   const word = (await page.locator('.pinned h1 span').boundingBox())!, card = page.locator('dialog[open]');

@@ -238,10 +238,10 @@ function Toggle({ on, fixed, onFlip, children }: { on: boolean; fixed?: boolean;
   );
 }
 
-/** Asking for a pack. It can be asked for once anyone could have seen the film: before that there is nothing to collect. */
-export function useRequest(film: Film) {
+/** Asking for a pack. It can be asked for once anyone could have seen the film: before that there is nothing to collect. `released` is for a film whose details are not on this phone. */
+export function useRequest(film: Film, released?: string | null) {
   const { member, requested, meta } = useStore(), [sending, setSending] = useState(false), [failed, setFailed] = useState('');
-  const link = filmPage(film), done = !!requested[film.id], out = isOut(film, meta[film.id]?.released, today());
+  const link = filmPage(film), done = !!requested[film.id], out = isOut(film, meta[film.id]?.released ?? released, today());
   const send = async (): Promise<boolean> => {
     if (sending || done || !link) return false;
     setSending(true); setFailed('');

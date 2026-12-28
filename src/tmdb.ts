@@ -38,6 +38,8 @@ export interface Meta {
 export interface Found extends FilmRef {
   tmdbId: number;
   poster: string | null;
+  /** The day it came out, where the answer has it. */
+  released?: string;
 }
 
 /** An answer that never comes would hold up everything after it. In ms. */

@@ -150,7 +150,7 @@ test('worker: finds a film and its details, asks TMDB once, and never shows the 
   assert.equal(asked.length, 3);
   assert.ok(!asked[2].includes(KEY)); // Wikidata is never sent it
   const searched = await (await call('/films?search=heat')).json();
-  assert.equal(searched.films[0].tmdbId, 949);
+  assert.deepEqual([searched.films[0].tmdbId, searched.films[0].released], [949, '1995-12-15']);
   assert.deepEqual(searched.people, [{ id: 638, name: 'Michael Mann', known: ['Heat'] }]); // not a namesake without a film
   assert.equal((await (await call('/films?title=Nothing&year=1995')).json()).film, null);
 });

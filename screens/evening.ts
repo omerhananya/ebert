@@ -92,6 +92,7 @@ test('a film that has been seen is scored on its page, and the score is there on
   await tap(); await is('5');
   await tap(); await is('4.5');
   assert.equal(await score.getAttribute('aria-valuetext'), '4½ of 5');
+  await until('the score is saved', async () => (await kept(page, 'library')).films.some((f: { id: string; score?: number | null }) => f.id === 'sicario-2015' && f.score === 4.5)); // it is shown a moment before
   await visit(page, 'film/sicario-2015/notes');
   await is('4.5');
   await page.getByRole('link', { name: 'Say what you thought' }).tap();

@@ -134,7 +134,7 @@ export function useHasLineage(film: Film, pack?: Pack): boolean {
     || seriesOf(details, today(), (f) => onPhone(f) === film).length > 0 || lineageOf(details, people, today(), (f) => !!onPhone(f), (f) => onPhone(f) === film).length > 0, [pack, details, people, onPhone]);
 }
 
-export interface Ref { title: string; year: number | null; tmdbId?: number | null; poster?: string | null }
+export interface Ref { title: string; year: number | null; tmdbId?: number | null; poster?: string | null; released?: string | null }
 /** Finds a film among those on this phone. The one the reader came from is known even when its number is not. */
 export function useOnPhone(film?: Film): (f: Ref) => Film | undefined {
   const { library } = useStore();
@@ -153,7 +153,7 @@ export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | u
 }
 
 /** What a long press has to know of a film that is not on this phone yet. */
-export const forHold = ({ title, year, tmdbId, poster }: Ref) => JSON.stringify({ title, year, tmdbId, poster });
+export const forHold = ({ title, year, tmdbId, poster, released }: Ref) => JSON.stringify({ title, year, tmdbId, poster, released: released || undefined });
 /** Opens a film that is not on this phone yet. */
 export async function openNew({ title, year, tmdbId = null, ...ref }: Ref) {
   const poster = shownWith({ tmdbId, poster: ref.poster });
