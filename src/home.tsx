@@ -217,7 +217,7 @@ export function Library() {
   useEffect(() => { const keep = () => { if (stays.current?.isConnected) left = scrollY; }; addEventListener('scroll', keep, { passive: true }); return () => removeEventListener('scroll', keep); }, []);
   const open = useRef(true);
   useEffect(() => () => { open.current = false; }, []);
-  useEffect(() => { void wantAll([...sortWatchlist(library, packs, '', requested), ...library.films], () => open.current); }, [library]);
+  useEffect(() => { const waiting = sortWatchlist(library, packs, '', requested), seen = sortWatched(library, sorted.Watched ?? '').map((s) => s.film); void wantAll([...waiting.slice(0, FOLDS), ...seen.slice(0, FOLDS), ...waiting, ...library.films], () => open.current); }, [library]);
 
   const watched = list === 'Watched', sorts = watched ? WATCHED_SORTS : WATCHLIST_SORTS, sort = sorted[list] ?? '', chosen = orderOf(sorts, sort), leads = !watched && !chosen.by;
   const order = watched && !chosen.by ? { by: Object.keys(sorts)[0], back: false } : chosen;

@@ -302,11 +302,18 @@ export function drawCurtain(g: Pen, W: number, H: number, t: number, folds: stri
   wear(g, W, H, 128);
 }
 export const FOLDS = 17;
-/** The colours of the folds: those of the films on the page, in turn, each darkened by its own amount. */
-export const foldsOf = (films: string[][]) => Array.from({ length: FOLDS }, (_, i) => {
-  const colours = films[i % films.length] ?? UNKNOWN.colours;
-  return mix(colours[Math.floor(i / Math.max(1, films.length)) % colours.length], GROUND, [0.72, 0.5, 0.63, 0.4][i % 4]);
-});
+/**
+ * The colours of the folds: those of the films on the page, in turn, each darkened by its own amount. Where a film has only greys, or is not
+ * known yet, the fold takes a colour of the others. All of them are grey only while there is no colour at all.
+ */
+export const foldsOf = (films: string[][]) => {
+  const own = films.map((colours) => colours.filter((c) => toHsv(rgb(c))[1] >= 0.2)), all = own.flat();
+  return Array.from({ length: FOLDS }, (_, i) => {
+    const colours = own[i % own.length], turn = Math.floor(i / Math.max(1, own.length));
+    const colour = colours?.length ? colours[turn % colours.length] : all.length ? all[i % all.length] : UNKNOWN.colours[i % 3];
+    return mix(colour, GROUND, [0.72, 0.5, 0.63, 0.4][i % 4]);
+  });
+};
 
 /** How far down a band its seam reaches, and where in it the picture begins, in pixels at a width of 390. */
 export const SEAM = 54;

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { apart, bandOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { apart, bandOf, foldsOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { ACTING_WORDS, PILLARS, SOUND_WORDS, type Pack } from '../src/pack.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -245,4 +245,11 @@ test('a theme: pale lines are darker where they pass the name, and strong ones a
   };
   for (const pale of ['#ffffff', '#e6dcc8', '#e9b32f']) { assert.ok(nearest(pale, 312, 395) > 2.3, pale); assert.ok(nearest(pale, 0, 200) < 2, pale); }
   assert.ok(Math.abs(nearest('#3c80b6', 312, 395) - nearest('#3c80b6', 0, 200)) < 0.2);
+});
+
+test('the curtain has no grey fold while any film on the page has a colour', () => {
+  const grey = ['#e6e6e4', '#b4afab', '#6c6661'], tint = (c: string) => { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return (Math.max(...v) - Math.min(...v)) / Math.max(...v); };
+  assert.ok(foldsOf([['#d8262c', '#e6e6e4', '#b4afab'], grey, ['#3581bf', '#d89158', '#e6e6e4'], grey]).every((c) => tint(c) > 0.2));
+  assert.ok(foldsOf([grey]).every((c) => tint(c) < 0.2));
+  assert.equal(foldsOf([]).length, 17);
 });
