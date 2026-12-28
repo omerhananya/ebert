@@ -41,8 +41,8 @@ export function Marked({ parts, by, onto }: { parts: ReturnType<typeof withTerms
 }
 
 const AWAY = 340; // ms. app.css has the same.
-/** It comes up from below, or unfolds from the slip of paper that was touched, and goes back the same way. A tap anywhere, a flick down or Escape sends it away. */
-export function Card({ term, by, onto, slip, onClose }: { term: Term; by: ComponentChildren; onto?: string; slip?: HTMLElement; onClose: () => void }) {
+/** It comes up from below, or unfolds from the slip of paper at the foot of the Glossary, and goes back the same way. A tap anywhere, a flick down or Escape sends it away. */
+export function Card({ term, by, onto, slip, onClose }: { term: Term; by: ComponentChildren; onto?: string; slip?: string; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null), card = useRef<HTMLDivElement>(null), start = useRef<number | null>(null), leaving = useRef(0), pulled = useRef(false);
   const still = !moving();
   useLayoutEffect(() => {
@@ -50,10 +50,9 @@ export function Card({ term, by, onto, slip, onClose }: { term: Term; by: Compon
     dialog.showModal();
     if (slip) {
       // At first the card is as high as the slip and lies where that lies, with its name as large.
-      const at = slip.querySelector('.slip')!.getBoundingClientRect(), { offsetTop, offsetHeight } = card.current!, name = card.current!.querySelector('h2')!, small = slip.querySelector<HTMLElement>('.slip > span')!, size = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize), k = size(small) / size(name);
+      const lying = document.querySelector<HTMLElement>(`${slip} > .slip:not([aria-hidden="true"])`)!, at = lying.getBoundingClientRect(), { offsetTop, offsetHeight } = card.current!, name = card.current!.querySelector('h2')!, small = lying.querySelector('span')!, size = (el: HTMLElement) => parseFloat(getComputedStyle(el).fontSize), k = size(small) / size(name);
       for (const [key, value] of [['--lies', at.top - offsetTop], ['--shut', Math.max(0, offsetHeight - at.height)], ['--rise', (at.height - size(small)) / 2 - name.offsetTop]] as const) dialog.style.setProperty(key, `${value}px`);
       dialog.style.setProperty('--small', String(k));
-      dialog.classList.add('off-pile');
     }
     void dialog.offsetWidth; // it has to be seen below before it can come up
     dialog.classList.add('on');
@@ -67,7 +66,7 @@ export function Card({ term, by, onto, slip, onClose }: { term: Term; by: Compon
   };
   const pull = (y: number) => { const by = Math.max(0, y - start.current!); if (by > 6) pulled.current = true; return by; };
   return (
-    <dialog class={still ? 'term-card still' : 'term-card'} ref={box} aria-label={term.term} onWheel={(e) => { if (!(e.target as HTMLElement).closest('.paper')) e.preventDefault(); }} onCancel={(e) => { e.preventDefault(); leave(); }}
+    <dialog class={`term-card${still ? ' still' : ''}${slip ? ' off-pile' : ''}`} ref={box} aria-label={term.term} onWheel={(e) => { if (!(e.target as HTMLElement).closest('.paper')) e.preventDefault(); }} onCancel={(e) => { e.preventDefault(); leave(); }}
       onClick={(e) => { if (!pulled.current && !(e.target as HTMLElement).closest('a')) leave(); }}
       onPointerDown={(e) => { pulled.current = false; start.current = e.isPrimary && !still ? e.clientY : null; }}
       onPointerMove={(e) => { if (start.current !== null && !leaving.current && pull(e.clientY)) card.current!.style.cssText = `transform: translateY(${pull(e.clientY)}px); transition: none`; }}

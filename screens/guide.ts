@@ -115,12 +115,12 @@ test('the Glossary: the menu leaves only what was chosen, All brings the rest ba
     const lines = await until('one slip goes and the next one lies there', () => page.evaluate(() => { const both = [...document.querySelectorAll<HTMLElement>('.acted > .slip')]; return both.length === 2 ? both.map((slip) => slip.offsetTop) : null; }));
     assert.equal(new Set(lines).size, 1);
     assert.equal(await top(), stood);
-    // Further down the slip stays under the page's name, and what it names is acted out.
+    // Further down the slip stays at the foot, right over the tabs, and most of the page is left for the list.
     await page.evaluate(() => scrollTo(0, 1500));
     await page.waitForTimeout(100);
-    const kept = await page.evaluate(() => { const at = (one: string) => document.querySelector(one)!.getBoundingClientRect(), slip = at('.acted > .slip'); return { gap: slip.top - at('.stage h1').bottom, foot: slip.bottom, bar: at('.tabs').top, hit: document.elementFromPoint(slip.left + 40, slip.top + slip.height / 2)!.closest('.acted') !== null }; });
-    assert.ok(kept.gap > -10 && kept.gap < 40 && kept.hit, JSON.stringify(kept));
-    assert.ok(kept.bar - kept.foot > 150, `only ${kept.bar - kept.foot} are left for the list`);
+    const kept = await page.evaluate(() => { const at = (one: string) => document.querySelector(one)!.getBoundingClientRect(), slip = at('.acted > .slip'); return { gap: at('.tabs').top - slip.bottom, list: slip.top - at('.stage h1').bottom, hit: document.elementFromPoint(slip.left + 40, slip.top + slip.height / 2)!.closest('.acted') !== null }; });
+    assert.ok(kept.gap > 8 && kept.gap < 40 && kept.hit, JSON.stringify(kept));
+    assert.ok(kept.list > 150, `only ${kept.list} are left for the list`);
     // The card begins where the slip lies, as high as the slip, and can be seen from the first moment.
     const begins = await page.locator('.acted').evaluate(async (el) => {
       const lay = el.querySelector('.slip')!.getBoundingClientRect(); (el as HTMLElement).click(); await new Promise((r) => setTimeout(r));
@@ -132,6 +132,20 @@ test('the Glossary: the menu leaves only what was chosen, All brings the rest ba
     });
     assert.ok(begins.top < 1 && begins.foot < 1, JSON.stringify(begins));
     assert.deepEqual(begins.seen, ['1', '1']);
+    // Open, it is the only card there, its lower edge is where the slip's was, and the page has not moved.
+    const lies = () => page.locator('.acted > .slip').first().evaluate((slip) => getComputedStyle(slip).opacity);
+    await until('the card has unfolded', () => page.evaluate(() => { const at = (one: string) => document.querySelector(one)!.getBoundingClientRect(), card = at('.term-card .card'); return Math.abs(card.bottom - at('.acted > .slip').bottom) < 1 && card.height > 150; }));
+    assert.equal(await lies(), '0');
+    assert.equal(await page.evaluate(() => scrollY), 1500);
+    await page.keyboard.press('Escape');
+    await page.locator('.term-card').waitFor({ state: 'detached' });
+    // A word in the list unfolds the same slip.
+    const bridge = page.locator('.every-word button[data-term="Sound bridge"]');
+    await bridge.evaluate((el) => scrollTo(0, scrollY + el.getBoundingClientRect().top - 420));
+    await bridge.tap();
+    await page.locator('.term-card.off-pile.on').waitFor();
+    assert.equal(await page.locator('.acted').getAttribute('aria-label'), 'Sound bridge');
+    assert.equal(await lies(), '0');
     await page.keyboard.press('Escape');
     await page.locator('.term-card').waitFor({ state: 'detached' });
     for (let i = 0; i < 3; i++) { await visit(page, 'guide/glossary'); await listed.first().waitFor(); await page.waitForTimeout(300); await move(page, 'guide'); await page.locator('.every-word').waitFor({ state: 'detached' }); await page.waitForTimeout(300); }
