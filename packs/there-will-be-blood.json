@@ -359,7 +359,14 @@
             "elswit-moviemaker"
           ]
         }
-      ]
+      ],
+      "after": {
+        "text": "For the accident that takes H.W.’s hearing, Tichenor wanted static shots, then a long handheld walk in, and then for it to snap up. He had fewer angles than he wanted, so he made some by punching in on different takes. As H.W. is blown back, the same footage repeats.",
+        "spoiler": "full",
+        "sources": [
+          "tichenor-panel"
+        ]
+      }
     },
     "sound": {
       "title": "A score close to noise",

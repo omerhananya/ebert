@@ -372,7 +372,16 @@
             "dong"
           ]
         }
-      ]
+      ],
+      "after": {
+        "text": "In the corridor the Protagonist is fighting himself, moving through time the other way. Washington did the hand-to-hand fighting frontwards and backwards, and once kicked van Hoytema, who told him to keep going. To another writer, Neil’s warmth when they first meet suggests they have met before.",
+        "spoiler": "full",
+        "sources": [
+          "washington-fight",
+          "nussbaum",
+          "dong"
+        ]
+      }
     },
     "staging": {
       "title": "As real as possible",
@@ -480,7 +489,15 @@
             "king"
           ]
         }
-      ]
+      ],
+      "after": {
+        "text": "The breathing that represents Sator is Nolan’s own. Göransson had recorded himself, but it was not raspy enough. In the last battle King made the sounds of the two sides as different as he could, and sonic hints show which direction of time we are meant to follow.",
+        "spoiler": "full",
+        "sources": [
+          "goransson",
+          "king"
+        ]
+      }
     }
   },
   "themes": [
