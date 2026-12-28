@@ -7,7 +7,7 @@ import { CHAPTERS, PARTS } from './lessons.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type Pillar } from './pack.ts';
 import { isRead, readAt, wantLook, wantLooks, wantMeta } from './details.ts';
 import { state, useStore } from './store.ts';
-import { EACH, EASE } from './motion.ts';
+import { EACH, EASE, EASE_COMES } from './motion.ts';
 import { moving } from './picture.tsx';
 import { isStale, posterUrl } from './tmdb.ts';
 import { partsOf, wayUp } from './way.ts';
@@ -130,7 +130,7 @@ export function useTitleCard(box: Ref<HTMLElement> & { current: HTMLElement | nu
     let here = true;
     void document.fonts.ready.then(() => { if (here) fit(); });
     addEventListener('resize', fit);
-    if (was.current !== missing && moving()) name.animate({ opacity: [0, 1] }, { duration: 420, easing: 'ease-out' });
+    if (was.current !== missing && moving()) name.animate({ opacity: [0, 1] }, { duration: EACH, easing: EASE_COMES });
     was.current = missing;
     return () => { here = false; removeEventListener('resize', fit); };
   });

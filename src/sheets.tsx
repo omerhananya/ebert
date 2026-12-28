@@ -1,13 +1,12 @@
 // The paper a note is written on, with a question on it. The next question is the sheet behind.
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 import { placeOf, type Question } from './ask.ts';
+import { EACH } from './motion.ts';
 import { moving } from './picture.tsx';
 
 /** What one sheet asks. A blank one asks nothing. */
 export interface Asked { id: string; text: string; from?: Question }
 export const BLANK: Asked = { id: '', text: '' };
-
-const AWAY = 340; // ms for a sheet to leave
 
 const Mark = ({ cross }: { cross: boolean }) => <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">{cross ? <path d="M3 3l12 12M15 3L3 15" /> : <><path d="M5 6.2C5 3.6 6.8 2.2 9 2.2s4 1.4 4 3.7c0 2.9-4 3.1-4 6" /><path d="M9 15.7v.1" stroke-width="2.4" /></>}</svg>;
 const Asks = ({ sheet }: { sheet: Asked }) => sheet.text ? <><p class="paper-question">{sheet.text}</p>{sheet.from && <p class="caption from-book">{placeOf(sheet.from)}</p>}</> : null;
@@ -32,7 +31,7 @@ export function Sheets({ now, before, after, turn, corner, text, write }: { now:
     show(0);
     if (turned && moving()) {
       const began = performance.now(), out = () => {
-        const done = Math.min(1, (performance.now() - began) / AWAY);
+        const done = Math.min(1, (performance.now() - began) / EACH);
         under.current?.style.setProperty('--come', String((1 - done) ** 3));
         if (done < 1) hand.current.frame = requestAnimationFrame(out);
       };
@@ -45,7 +44,7 @@ export function Sheets({ now, before, after, turn, corner, text, write }: { now:
   const settle = (to: -1 | 0 | 1) => {
     cancelAnimationFrame(hand.current.frame);
     hand.current.turns = to !== 0;
-    const from = hand.current.now, began = performance.now(), time = moving() ? Math.max(1, AWAY * Math.abs(to - from)) : 1;
+    const from = hand.current.now, began = performance.now(), time = moving() ? Math.max(1, EACH * Math.abs(to - from)) : 1;
     const step = () => {
       const done = Math.min(1, (performance.now() - began) / time);
       show(from + (to - from) * (1 - (1 - done) ** 3));

@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BOOKS, chapterOf, termsFor, withLines, type Cited } from './lessons.ts';
 import { sourcesFor, type Pack, type Term, withTerms } from './pack.ts';
 import { By, Outside } from './parts.tsx';
+import { GOES } from './motion.ts';
 import { moving } from './picture.tsx';
 import { route } from './way.ts';
 
@@ -40,7 +41,6 @@ export function Marked({ parts, by, onto }: { parts: ReturnType<typeof withTerms
   );
 }
 
-const AWAY = 340; // ms. app.css has the same.
 /** It comes up from below, or unfolds from the slip of paper at the foot of the Glossary, and goes back the same way. A tap anywhere, a flick down or Escape sends it away. */
 export function Card({ term, by, onto, slip, onClose }: { term: Term; by: ComponentChildren; onto?: string; slip?: string; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null), card = useRef<HTMLDivElement>(null), start = useRef<number | null>(null), leaving = useRef(0), pulled = useRef(false);
@@ -63,7 +63,7 @@ export function Card({ term, by, onto, slip, onClose }: { term: Term; by: Compon
     if (leaving.current) return;
     card.current!.style.cssText = '';
     box.current!.classList.add('leaves'); box.current!.classList.remove('on');
-    leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); }, still ? 0 : AWAY);
+    leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); }, still ? 0 : GOES);
   };
   const pull = (y: number) => { const by = Math.max(0, y - start.current!); if (by > 6) pulled.current = true; return by; };
   return (
