@@ -5,7 +5,7 @@ import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, PR
 import { lookUp } from './find.ts';
 import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, standsAs, type Stands, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
-import { atOnce, Glass, day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
+import { atOnce, Glass, day, filmPath, Poster, today, toTop, useOpenTop } from './parts.tsx';
 import { allOf, rolesOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { openNew, Stand, useFace } from './person.tsx';
@@ -241,7 +241,7 @@ export function Library() {
   const settle = () => { const down = (HEADER - STAYS) * (stays.current!.offsetWidth / WIDE); if (scrollY > down) scrollTo(0, down); };
   return (
     <div class="library">
-      <header class="stays" ref={stays}>
+      <header class="stays" ref={stays} onClick={toTop}>
         <Curtain films={dyes} up={finding} />
         <h1>Films</h1>
         {finding ? (

@@ -4,7 +4,7 @@ import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'prea
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
 import { drawIdea, drawScene, follower, ideaOf, stage, weigh } from './drawings.ts';
-import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, TOPICS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Told } from './lessons.ts';
+import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, TOPICS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Passing, type Told } from './lessons.ts';
 import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
 import { type Pillar, type Term } from './pack.ts';
@@ -207,8 +207,19 @@ function Films({ films, pillar }: { films: (Named & { text?: string })[]; pillar
   );
 }
 
-/** Whole films that were opened without having been seen, until the app is closed. */
+/** What was opened although it gives away a film that has not been seen, until the app is closed. */
 const opened = new Set<string>();
+const Warning = ({ open }: { open: () => void }) => <div class="warned"><p class="body soft">This has spoilers.</p><button class="btn primary label" onClick={open}>Read it anyway</button></div>;
+/** Whether something that gives this film away has to wait, and how to open it all the same. */
+function useSealed(id: string, film: Named | undefined): [boolean, () => void] {
+  const { library } = useStore(), [, look] = useState(0), known = film && findFilm(library.films, film);
+  return [!!film && !opened.has(id) && !(known && isWatched(library, known)), () => { opened.add(id); look((n) => n + 1); }];
+}
+/** A section of a chapter. The text of one that gives a film away waits until that has been seen. */
+function Passed({ of, passing: { name, text, spoils }, tell, children }: { of: string; passing: Passing; tell: Tell; children?: ComponentChildren }) {
+  const [sealed, open] = useSealed(`${of}/${name}`, spoils);
+  return <section><h2>{name}</h2>{children}{sealed ? <Warning open={open} /> : <Prose text={text} tell={tell} />}</section>;
+}
 
 function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
   const { id, name, when, ask, is, does, drawing, ways, more = [], films, after, at, source } = chapter, { library, packs } = useStore();
@@ -218,7 +229,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
   const onto: Leads = (term) => { const to = chapterOf(term); return to && to !== chapter ? `#/guide/${to.id}${tail}` : undefined; };
   const idea = (by: Chapter['drawing']['by']) => drawing.by === by && <Idea id={id} says={drawing.says} />;
   // A chapter on a whole film gives the film away, so it waits until that has been seen.
-  const whole = part.id === 'whole-films' ? films![0] : undefined, known = whole && findFilm(library.films, whole), [, look] = useState(0), sealed = !!whole && !opened.has(id) && !(known && isWatched(library, known));
+  const whole = part.id === 'whole-films' ? films![0] : undefined, [sealed, open] = useSealed(id, whole);
   const onward = next && <a class="onward label hot" href={`#/guide/${next.id + tail}`}>Next: {next.name}</a>;
   const last = at.lastIndexOf(' '), [told, setTold] = useState<Meaning | null>(null), tell: Tell = (term) => setTold(meaning(term));
   if (sealed) return (
@@ -226,8 +237,8 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
       <Head name={name} scene={id} inside calms />
       <div class="idea"><p>{ask}</p></div>
       <section class="lesson sealed">
-        <div class="warned"><p class="body soft">This has spoilers.</p><button class="btn primary label" onClick={() => { opened.add(id); look((n) => n + 1); }}>Read it anyway</button></div>
-        <Films films={[{ ...whole, text: undefined }]} />
+        <Warning open={open} />
+        <Films films={[{ ...whole!, text: undefined }]} />
       </section>
       {onward}
     </>
@@ -246,7 +257,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
       <div class="lesson after-wave">
         <Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, 2, LIFT)} />
         {idea('does')}
-        {more.map((m, i) => <section key={m.name}><h2>{m.name}</h2>{!i && idea('more')}<Prose text={m.text} tell={tell} /></section>)}
+        {more.map((m, i) => <Passed key={m.name} of={id} passing={m} tell={tell}>{!i && idea('more')}</Passed>)}
         {films && <section><h2>What to look for</h2><Films films={films} pillar={chapter.pillar} /></section>}
         {after && <section><Section {...after} tell={tell} /></section>}
         <p class="caption all-from">{book.title}, {at.slice(0, last)}{'\u00a0'}{at.slice(last + 1)}</p>

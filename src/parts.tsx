@@ -295,8 +295,8 @@ function nameOf(to: string): string {
  * The way back, at the top of every page under a tab. A ribbon runs in from the edge to an arrow, and to the film's poster once `film` is given
  * and shows, with `name` beside it. It goes to the page this one was opened from, and says so to a screen reader.
  */
-/** A touch on what stays at the top of a page that has been moved leads back to its beginning, as at the top of any app. */
-export const toTop = () => scrollTo({ top: 0, behavior: moving() ? 'smooth' : 'auto' });
+/** A touch on what stays at the top of a page that has been moved leads back to its beginning, as at the top of any app. A button, a link, or a field that stands there keeps its own touch. */
+export const toTop = (e: { target: EventTarget | null }) => (e.target as Element).closest('a, button, input') || scrollTo({ top: 0, behavior: moving() ? 'smooth' : 'auto' });
 
 export function Top({ film, name, bar }: { film?: Film; name?: string; bar?: Ref<HTMLDivElement> }) {
   const { meta } = useStore(), poster = film && meta[film.id]?.poster;

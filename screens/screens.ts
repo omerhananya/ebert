@@ -1170,6 +1170,25 @@ test('a touch on what stays at the top leads to the top of the page, and never t
       assert.equal(await at(page), to);
     }
   }
+  // The lists of films, and the Notebook, where the buttons beside the name keep their own touch.
+  await visit(page, `film/${FILM}/write`); // the Notebook has a search once something is written
+  await page.locator('textarea').fill('Oil, and milk.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  for (const [to, open, x, y] of [['films', 'Watched', 60, 60], ['notebook', 'Find in your notes', 60, 34]] as const) {
+    await visit(page, to);
+    await page.evaluate(() => { document.body.style.minHeight = '3000px'; });
+    await down(700);
+    await page.getByRole('button', { name: open }).tap();
+    await page.waitForTimeout(500);
+    if (to === 'films') assert.ok(await page.evaluate(() => scrollY) > 0, 'a button there does its own work');
+    else await page.getByRole('button', { name: 'Leave the search' }).tap();
+    await down(700);
+    await page.touchscreen.tap(x, y);
+    await isUp();
+    assert.equal(await at(page), to);
+  }
+  await page.evaluate(() => { document.body.style.minHeight = ''; });
   await visit(page, 'guide/glossary');
   await down(500);
   const word = (await page.locator('.pinned h1 span').boundingBox())!, card = page.locator('dialog[open]');
@@ -1180,6 +1199,21 @@ test('a touch on what stays at the top leads to the top of the page, and never t
   const slip = (await page.locator('.acted .slip:not([aria-hidden="true"])').boundingBox())!;
   await page.touchscreen.tap(slip.x + slip.width / 2, slip.y + slip.height / 2);
   await card.waitFor();
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a passage that gives a film away waits for that film, and the rest of its chapter does not', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'guide/speed');
+  const passage = page.locator('section, .told, div').filter({ has: page.getByRole('heading', { name: 'The last picture' }) }).last();
+  await passage.getByText('This has spoilers.').waitFor();
+  assert.equal(await page.getByText('This has spoilers.').count(), 1);
+  await page.getByRole('heading', { name: 'Slow, then fast' }).waitFor();
+  const before = (await page.locator('main').innerText()).length;
+  await page.getByRole('button', { name: 'Read it anyway' }).tap();
+  await until('it is open', async () => await page.getByText('This has spoilers.').count() === 0);
+  assert.ok((await page.locator('main').innerText()).length > before + 100);
   assert.deepEqual(errors, []);
   await own.close();
 });

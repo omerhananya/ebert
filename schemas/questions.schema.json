@@ -53,6 +53,10 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "part": {
+            "type": "string",
+            "pattern": "\\S"
+          },
           "url": {
             "type": "string",
             "pattern": "^https://[^\\s]+$"
@@ -62,6 +66,11 @@
           {
             "required": [
               "page"
+            ]
+          },
+          {
+            "required": [
+              "part"
             ]
           },
           {

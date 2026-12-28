@@ -9,6 +9,121 @@ const { sin, cos, min, max, abs, floor, exp, sqrt, PI } = Math, TAU = PI * 2;
 const swing = (t: number) => 0.5 + 0.5 * min(1, max(-1, 1.6 * sin(t * 0.38)));
 
 export const CRAFT: Record<string, Drawing> = {
+  // A ball on its way to a light. Whatever stands in between gets higher and higher.
+  'goals-and-obstacles'(g, t, near) {
+    if (near) return;
+    const F = 236, gap = 150, go = turn(t * 62, gap * 4), X = 118, highs = [38, 66, 96, 128], x = (n: number) => X + n * gap - go, glow = 0.86 + 0.14 * sin(t * 2);
+    for (let i = 9; i > 0; i--) disc(g, 322, 74, 24 + i * (11 + 4 * (go / gap / 4)), mix(WARM, GROUND, (0.26 - i * 0.026) * glow)); disc(g, 322, 74, 23, WARM); disc(g, 322, 74, 12, INK);
+    for (let j = 0; j < 4; j++) line(g, across((u) => [u, 168 + j * 16 + sin((u + go * (0.2 + j * 0.1)) * 0.02 + j * 1.7) * 9]), mix(COOL, GROUND, 0.5 - j * 0.07), 2.6);
+    line(g, [[-10, F], [400, F]], mix(PALE, GROUND, 0.8), 6);
+    for (let n = -1; n < 6; n++) { const h = highs[turn(n - 1, 4)], u = x(n + 0.5); if (u < -40 || u > 430) continue; shape(g, [[u - 15, F], [u - 15, F - h], [u + 15, F - h], [u + 15, F]], mix(COOL, GROUND, 0.35)); line(g, [[u - 15, F], [u - 15, F - h], [u + 15, F - h], [u + 15, F]], COOL, 6); for (let k = 1; k * 21 < h; k++) line(g, [[u - 13, F - k * 21], [u + 13, F - k * 21]], mix(COOL, GROUND, 0.7), 3); }
+    const part = turn(go, gap) / gap, high = highs[turn(floor(go / gap) - 1, 4)] + 30, jump = (q: number) => sin(min(1, max(0, q)) * PI) ** 0.8 * high, y = F - 22 - jump(part);
+    for (let i = 5; i > 0; i--) { const q = part - i * 0.05; if (q > 0) disc(g, X - i * 9, F - 22 - jump(q), 17 - i * 2, PALE, 0.26 - i * 0.04); }
+    disc(g, X, y, 19, INK); line(g, steps(9, (q) => { const a = go * 0.05 + q * 2.2; return [X + cos(a) * 12, y + sin(a) * 12]; }), GROUND, 4);
+    sink(g, 262, 424);
+  },
+  // A farm, and under it the same places in another country.
+  parallels(g, t, near) {
+    if (near) return;
+    const H = 140, turnBy = t * 0.7;
+    for (let i = 0; i < 5; i++) { line(g, across((x) => [x, H - 34 - i * 25 - sin(x * 0.014 + i + t * 0.1) * 9]), mix(PALE, GROUND, 0.27 - i * 0.04), 2.4); line(g, across((x) => [x, H + 34 + i * 25 + sin(x * 0.014 + i + t * 0.1) * 9]), mix(COOL, GROUND, 0.5 - i * 0.07), 2.4); }
+    // A barn, and a castle.
+    const barn = [[34, H], [34, H - 56], [50, H - 82], [76, H - 94], [102, H - 82], [118, H - 56], [118, H]]; shape(g, barn, mix(WARM, GROUND, 0.42)); line(g, barn, WARM, 6); line(g, [[60, H], [60, H - 38], [92, H - 38], [92, H], [60, H - 38]], WARM, 4); line(g, [[92, H - 38], [60, H]], WARM, 4);
+    const castle = [[34, H], [34, H + 90], [28, H + 90], [42, H + 114], [56, H + 90], [50, H + 90], [50, H + 58], [68, H + 58], [68, H + 98], [62, H + 98], [76, H + 126], [90, H + 98], [84, H + 98], [84, H + 58], [102, H + 58], [102, H + 90], [96, H + 90], [110, H + 114], [124, H + 90], [118, H + 90], [118, H]]; shape(g, castle, mix(COOL, GROUND, 0.42)); line(g, castle, COOL, 5); for (const [x, y, w, h] of [[42, 88, 17, 26], [76, 97, 17, 31], [110, 88, 17, 26]]) shape(g, [[x - w, H + y], [x, H + y + h], [x + w, H + y]], WARM); line(g, [[62, H + 6], [62, H + 26], [76, H + 36], [90, H + 26], [90, H + 6]], PALE, 4); for (const x of [42, 76, 110]) disc(g, x, H + 78, 3.6, WARM, 0.75 + 0.25 * sin(t * 2 + x));
+    // A windmill, and a flower as large.
+    line(g, [[184, H], [195, H - 92], [206, H]], PALE, 5); line(g, [[189, H - 40], [201, H - 40]], PALE, 4); for (let i = 0; i < 8; i++) { const a = turnBy + (i / 8) * TAU; line(g, [[195 + cos(a) * 8, H - 94 + sin(a) * 8], [195 + cos(a) * 34, H - 94 + sin(a) * 34]], PALE, 7); } disc(g, 195, H - 94, 5, WARM);
+    line(g, steps(13, (q) => [195 + sin(q * 3) * 7, H + q * 86]), COOL, 6); for (let i = 0; i < 8; i++) { const a = -turnBy + (i / 8) * TAU; disc(g, 195 + cos(a) * 22, H + 94 + sin(a) * 22, 11, WARM); } disc(g, 195, H + 94, 11, INK);
+    // A tree with leaves, and one with stars.
+    const sway = sin(t * 0.8) * 3; tree(g, 312, H, 1.02, WARM, PALE); for (const [x, y] of [[300, 78], [322, 66], [314, 90]]) disc(g, x + sway, y - 8, 4, GROUND);
+    line(g, [[312, H], [312, H + 62]], COOL, 8); for (let i = 0; i < 5; i++) { const a = PI * (0.12 + i * 0.19), x = 312 + cos(a) * 44 + sway, y = H + 46 + sin(a) * 50; line(g, [[312, H + 44], [x, y]], COOL, 5); const s = 7 + 2 * sin(t * 2.4 + i * 1.3); for (let k = 0; k < 3; k++) { const b = (k / 3) * PI + t * 0.3; line(g, [[x - cos(b) * s, y - sin(b) * s], [x + cos(b) * s, y + sin(b) * s]], PALE, 3.4); } }
+    line(g, [[-10, H], [400, H]], GROUND, 13); line(g, [[-10, H], [400, H]], INK, 6);
+    sink(g, 268, 424);
+  },
+  // One picture. The grains it is made of find their places in a grid, and lose them again.
+  'film-or-digital'(g, t, near) {
+    if (near) return;
+    const cell = 11.6, cols = 34, rows = 25, still = floor(t * 7), edge = 195 + 330 * sin(t * 0.42);
+    const seen = (x: number, y: number): [string, number] => { const sun = Math.hypot(x - 262, y - 92), hill = 196 - 46 * sin(x * 0.016 + 0.5) - 12 * sin(x * 0.045), low = 236 - 20 * sin(x * 0.012 + 2.4); return y > low ? [PALE, 0.55 + 0.3 * sin(x * 0.09 + y * 0.2)] : y > hill ? [COOL, 0.95 - (y - hill) / 170] : sun < 46 ? [WARM, 1] : [WARM, max(0.1, 0.62 - sun / 330)]; };
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x0 = i * cell + 3, y0 = j * cell + 2, k = ease((edge - x0) / 90 + 0.5), n = turn(sin(i * 127.1 + j * 311.7 + still * 0.37) * 43758.5, 1), m = turn(sin(i * 269.5 + j * 183.3 + still * 0.61) * 24634.6, 1), x = x0 + (n - 0.5) * 13 * (1 - k), y = y0 + (m - 0.5) * 13 * (1 - k), [tone, much] = seen(x0, y0);
+      const size = between(2.2 + 3.6 * much * (0.55 + n * 0.75), 4.9, k), c = mix(tone, GROUND, min(1, much * between(0.7 + m * 0.5, 1, k)));
+      if (k > 0.5) shape(g, [[x - size, y - size], [x + size, y - size], [x + size, y + size], [x - size, y + size]], c); else disc(g, x, y, size, c);
+    }
+    sink(g, 236, 424);
+  },
+  // Windows at night, and binoculars that go from one to the next.
+  'through-a-look'(g, t, near) {
+    if (near) return;
+    const stops: Point[] = [[104, 82], [282, 82], [282, 190], [104, 190]], now = turn(t / 3.2, 4), n = floor(now), q = ease((now - n - 0.5) / 0.42), from = stops[n], to = stops[(n + 1) % 4], X = between(from[0], to[0], q) + sin(t * 1.3) * 3, Y = between(from[1], to[1], q) + cos(t * 1.1) * 3, R = 57;
+    const wall = (much: number) => {
+      g.fillStyle = mix(COOL, GROUND, 0.12 * much + 0.03); g.fillRect(-10, -10, 410, 440);
+      for (let i = 0; i < 21; i++) line(g, [[-10, i * 20 + 4], [400, i * 20 + 4]], mix(COOL, GROUND, 0.3 * much), 2);
+      stops.forEach(([x, y], i) => {
+        g.save(); g.beginPath(); g.rect(x - 32, y - 38, 64, 76); g.clip(); g.fillStyle = mix(i === 2 ? COOL : WARM, GROUND, (i === 2 ? 0.45 : 0.8) * much); g.fillRect(x - 32, y - 38, 64, 76); const c = mix(INK, GROUND, 0.35 + 0.65 * much), d = mix(GROUND, WARM, 0.08);
+        if (i === 0) { line(g, [[x, y - 40], [x + sin(t * 1.6) * 9, y - 6]], d, 4); shape(g, [[x + sin(t * 1.6) * 9 - 15, y + 8], [x + sin(t * 1.6) * 9 - 7, y - 8], [x + sin(t * 1.6) * 9 + 7, y - 8], [x + sin(t * 1.6) * 9 + 15, y + 8]], d); }
+        if (i === 1) { shape(g, [[x - 20, y + 38], [x - 14, y + 14], [x + 10, y + 14], [x + 16, y + 38]], d); line(g, steps(9, (u) => [x - 2 + sin(u * 4 + t) * 7 * u, y + 14 - u * 32]), d, 5); for (const [a, b] of [[-10, -12], [9, -20], [3, -4]]) disc(g, x + a + sin(t) * 3, y + b, 7, d); }
+        if (i === 2) { shape(g, [[x - 26, y + 38], [x - 26, y + 6], [x + 4, y + 6], [x + 4, y + 38]], mix(GROUND, COOL, 0.1)); line(g, [[x - 18, y + 6], [x - 18, y - 2], [x - 4, y - 2], [x - 4, y + 6]], mix(GROUND, COOL, 0.1), 5); const w = turn(t * 0.45, 1); disc(g, x + 18, y - 20, 7 + 3 * w, c, 0.75); }
+        if (i === 3) { for (let k = 0; k < 5; k++) line(g, [[x - 32, y - 34 + k * 15], [x + 32, y - 34 + k * 15]], d, 9 - 4 * abs(sin(t * 0.4))); }
+        g.restore(); line(g, [[x - 32, y - 38], [x + 32, y - 38], [x + 32, y + 38], [x - 32, y + 38], [x - 32, y - 38]], mix(PALE, GROUND, 0.25 + 0.7 * much), 5); line(g, [[x - 40, y + 44], [x + 40, y + 44]], mix(PALE, GROUND, 0.25 + 0.7 * much), 6);
+      });
+    };
+    wall(0.42);
+    const rim = [...steps(41, (q) => { const a = PI * 0.255 + q * PI * 1.49; return [X - 40 + cos(a) * R, Y + sin(a) * R]; }), ...steps(41, (q) => { const a = -PI * 0.745 + q * PI * 1.49; return [X + 40 + cos(a) * R, Y + sin(a) * R]; })];
+    g.save(); g.beginPath(); for (const [x, y] of rim) g.lineTo(x, y); g.clip(); wall(1); g.restore();
+    line(g, [...rim, rim[0]], GROUND, 17); line(g, [...rim, rim[0]], INK, 7);
+    sink(g, 258, 424);
+  },
+  // A curtain opens on an old picture, with its scratches and its unsteady light.
+  'watching-old-films'(g, t, near) {
+    if (near) return;
+    const open = ease((sin(t * 0.36) + 0.72) / 0.9), n = floor(t * 9), jump = (sin(n * 12.9) > 0.8 ? 3 : 0) + sin(n * 4.1) * 0.8, bright = 0.86 + 0.1 * sin(n * 7.7), tone = (much: number) => mix(PALE, GROUND, much * bright);
+    g.save(); g.beginPath(); g.rect(62, 34, 266, 196); g.clip(); g.fillStyle = tone(0.5); g.fillRect(62, 34, 266, 196); g.translate(0, jump);
+    disc(g, 250, 86, 24, tone(1)); for (let i = 0; i < 6; i++) line(g, across((x) => [x, 172 + i * 13 + sin(x * 0.05 + t * 1.2 + i * 1.4) * 4]), tone(i % 2 ? 0.2 : 0.75), 5);
+    boat(g, 150 + sin(t * 0.3) * 26, 178, 0.92, tone(0.08), sin(t * 0.9) * 0.06);
+    g.translate(0, -jump); for (let i = 0; i < 3; i++) { const x = 62 + turn(sin((floor(n / 5) + i) * 78.2) * 4375, 266); line(g, [[x, 30], [x + sin(n) * 2, 236]], tone(i ? 1 : 0.12), 1.6); } for (let i = 0; i < 4; i++) disc(g, 62 + turn(sin((n + i) * 91.7) * 8713, 266), 34 + turn(sin((n + i) * 37.3) * 5417, 196), 1.6 + i * 0.6, tone(i % 2 ? 0.08 : 1));
+    const vignette = g.createLinearGradient(62, 0, 328, 0); vignette.addColorStop(0, GROUND); vignette.addColorStop(0.2, GROUND + '00'); vignette.addColorStop(0.8, GROUND + '00'); vignette.addColorStop(1, GROUND); g.fillStyle = vignette; g.fillRect(62, 34, 266, 196); g.restore();
+    for (const s of [-1, 1]) for (let i = 0; i < 11; i++) {
+      const wide = between(212, 66, open), u = i / 10, x = s < 0 ? wide * u - 8 : 398 - wide * u;
+      line(g, steps(25, (q) => [x + sin(q * 5 + t * 0.9 + i * 0.7) * 3.4 + s * q * q * 5 * open, 14 + q * 252]), mix(WARM, GROUND, 0.42 + 0.5 * abs(sin(i * 1.35))), wide / 10 + 2.4);
+    }
+    for (let i = 0; i < 9; i++) line(g, steps(13, (q) => [i * 48 - 20 + q * 48, 16 + sin(q * PI) * 25 + sin(t * 0.7 + i) * 1.6]), mix(WARM, GROUND, 0.9), 11); for (let i = 0; i < 9; i++) line(g, steps(13, (q) => [i * 48 - 20 + q * 48, 26 + sin(q * PI) * 27 + sin(t * 0.7 + i) * 1.6]), PALE, 4);
+    sink(g, 252, 424);
+  },
+  // A nib, and the line that comes out of it.
+  'writing-about-a-film'(g, t, near) {
+    if (near) return;
+    const long = 9, now = turn(t, long * 1.35) / long, q = min(1, now), gone = 1 - ease((now - 1.22) / 0.12), at = (u: number): Point => { const row = min(2, floor(u * 3)), v = u * 3 - row, a = v * 44; return [36 + v * 306 + cos(a) * 9, 92 + row * 62 + sin(a) * (12 + 9 * sin(v * 23 + row * 2)) - sin(v * 9 + row) * 5]; };
+    for (let i = 0; i < 3; i++) line(g, [[20, 118 + i * 62], [370, 118 + i * 62]], mix(COOL, GROUND, 0.5), 2.4);
+    for (let row = 0; row < 3; row++) { const end = min(1, max(0, q * 3 - row)); if (end > 0.004) { g.globalAlpha = max(0, gone); line(g, steps(floor(end * 200) + 2, (v) => at((row + v * end * 0.9999) / 3)), [PALE, WARM, PALE][row], 5.5); g.globalAlpha = 1; } }
+    const [x, y] = at(q * 0.9999), lift = now > 1 ? ease((now - 1) / 0.12) * 16 : 0, a = 0.62 + sin(t * 9) * 0.02, put = (points: number[][]) => points.map(([u, v]) => [x + u * cos(a) - v * sin(a) + lift, y + u * sin(a) + v * cos(a) - lift]);
+    shape(g, put([[-17, -64], [-15, -32], [0, 0], [15, -32], [17, -64]]), GROUND); shape(g, put([[-14, -64], [-12, -33], [0, -2], [12, -33], [14, -64]]), INK); line(g, put([[0, -6], [0, -36]]), GROUND, 2.6); disc(g, put([[0, -40]])[0][0], put([[0, -40]])[0][1], 4, GROUND);
+    shape(g, put([[-18, -64], [18, -64], [21, -300], [-21, -300]]), GROUND); shape(g, put([[-15, -67], [15, -67], [18, -300], [-18, -300]]), COOL); line(g, put([[-15, -76], [15, -76]]), WARM, 7); line(g, put([[-7, -90], [-9, -300]]), mix(INK, COOL, 0.5), 4);
+    sink(g, 268, 424);
+  },
+  // A book is opened, and what it tells of stands up from its pages.
+  adaptation(g, t, near) {
+    if (near) return;
+    const up = ease((sin(t * 0.45) + 0.62) / 0.95), X = 195, F = 218, wind = sin(t * 1.4) * 0.03;
+    for (let i = 6; i > 0; i--) disc(g, X, F - 70 * up, 40 + i * 19 * up, mix(WARM, GROUND, (0.17 - i * 0.022) * up));
+    const stand = (x: number, y: number, draw: (put: (u: number, v: number) => Point) => void, late: number) => { const k = ease((up - late) / (1 - late)); if (k > 0.02) draw((u, v) => [x + u + wind * v, y - v * k]); };
+    stand(X, F - 34, (p) => { disc(g, p(0, 128)[0] + 70, p(0, 128)[1], 17, INK); for (let i = 0; i < 3; i++) line(g, steps(31, (q) => p(-150 + q * 300, 46 + i * 15 + sin(q * 9 + i * 2 + t * 0.2) * 9)), mix(COOL, GROUND, 0.75 - i * 0.16), 5); }, 0);
+    stand(X - 6, F - 16, (p) => { const w = [p(-34, 0), p(-34, 66), p(0, 104), p(34, 66), p(34, 0)]; shape(g, w, mix(WARM, GROUND, 0.35)); line(g, [...w, w[0]], WARM, 6); shape(g, [p(-11, 24), p(11, 24), p(11, 50), p(-11, 50)], INK); }, 0.12);
+    for (const [x, h, late] of [[-92, 82, 0.2], [76, 94, 0.28], [116, 66, 0.36]]) stand(X + x, F - 6, (p) => { line(g, [p(0, 0), p(0, h)], PALE, 6); for (let i = 0; i < 3; i++) line(g, [p(-24 + i * 6, h * (0.34 + i * 0.24)), p(0, h * (0.62 + i * 0.24)), p(24 - i * 6, h * (0.34 + i * 0.24))], COOL, 7); }, late);
+    // The book itself, seen from in front.
+    for (const s of [-1, 1]) { for (let i = 4; i >= 0; i--) { const page = steps(17, (q) => [X + s * q * (166 + i * 2), F + 24 + i * 4 - sin(q * PI) * 15 - q * 7]); if (!i) { shape(g, [...page, ...[...page].reverse().map(([x, y]) => [X + (x - X) * 0.86, y - 24])], mix(PALE, GROUND, 0.9)); for (let j = 0; j < 3; j++) line(g, steps(13, (q) => [X + s * (22 + q * (118 - j * 8)), F + 15 - j * 7 - sin((0.13 + q * 0.7) * PI) * 15 - q * 5]), mix(GROUND, PALE, 0.45), 2.6); } line(g, page, i ? mix(PALE, GROUND, 0.75 - i * 0.1) : INK, 4); } line(g, steps(17, (q) => [X + s * q * 176, F + 46 - sin(q * PI) * 13 - q * 6]), WARM, 8); }
+    line(g, [[X, F - 2], [X, F + 46]], GROUND, 4);
+    sink(g, 268, 424);
+  },
+  // A tape goes round, and what is on it gets a little clearer.
+  'the-conversation'(g, t, near) {
+    if (near) return;
+    const reels = [[104, 92, WARM], [286, 92, PALE]] as const, spin = t * 1.1, clear = ease((sin(t * 0.4) + 0.55) / 1.1), n = floor(t * 12);
+    reels.forEach(([x, y, tone], k) => { const full = 62 - k * 9 + sin(t * 0.1) * 3; shape(g, ring(x, y, 74), mix(tone, GROUND, 0.12)); for (let r = 26; r < full; r += 5.5) line(g, ring(x, y, r), mix(tone, GROUND, 0.42), 2.6); for (let i = 0; i < 3; i++) { const a = spin + (i / 3) * TAU, hole = steps(25, (q) => { const b = a - 0.42 + q * 0.84; return [x + cos(b) * 64, y + sin(b) * 64]; }); shape(g, [...hole, [x + cos(a) * 27, y + sin(a) * 27]], GROUND); line(g, [...hole, [x + cos(a) * 27, y + sin(a) * 27], hole[0]], tone, 4); } line(g, ring(x, y, 74), tone, 6); disc(g, x, y, 14, GROUND); line(g, ring(x, y, 13), INK, 5); for (let i = 0; i < 3; i++) { const a = spin + (i / 3) * TAU; line(g, [[x + cos(a) * 4, y + sin(a) * 4], [x + cos(a) * 12, y + sin(a) * 12]], INK, 4); } });
+    line(g, [[40, 130], [92, 196], [160, 206], [230, 206], [298, 196], [350, 130]], mix(COOL, GROUND, 0.9), 5); for (const x of [92, 298]) { disc(g, x, 190, 10, GROUND); disc(g, x, 190, 7, INK); }
+    shape(g, [[166, 176], [224, 176], [224, 212], [166, 212]], GROUND); shape(g, [[170, 180], [220, 180], [220, 208], [170, 208]], INK); disc(g, 195, 194, 5, WARM);
+    line(g, across((x) => { const talk = sin(x * 0.17 + t * 4) * 15 * abs(sin(x * 0.026 + t * 0.7)), noise = (turn(sin(x * 91.7 + n * 7.3) * 43758, 1) - 0.5) * 44; return [x, 246 + talk + noise * (1 - clear)]; }), mix(WARM, INK, 1 - clear), 4);
+    sink(g, 262, 424);
+  },
   // Two eyes that hold a look, slide away, come back, and blink once.
   acting(g, t, near) {
     const now = turn(t, 14), away = ease((now - 7) / 0.7) - ease((now - 9.6) / 0.7), blink = 1 - 0.94 * max(0, 1 - abs(now - 11.6) / 0.32), up = away * 9 + sin(t * 0.5) * 1.5;

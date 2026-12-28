@@ -6,7 +6,7 @@ import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, rati
 import { QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
-import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, useLook, useMissing, useOpenTop, useScene, useTitleCard, printed } from './parts.tsx';
+import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, toTop, useLook, useMissing, useOpenTop, useScene, useTitleCard, printed } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { Score } from './score.tsx';
 import { BLANK, Sheets, type Asked } from './sheets.tsx';
@@ -268,7 +268,7 @@ function Book({ all, now, turn }: Open & { now: typeof left }) {
   return (
     <div class="book" ref={box}>
       <div class="shade" ref={shade} />
-      <div class="turns">
+      <div class="turns" onClick={toTop}>
         <p>Notebook</p>
         <Sort sorts={WAYS} order={{ by: now.way, back: false }} sorted={now.way !== 'Date'} choose={(way) => { turn({ way: way as Way }); scrollTo(0, 0); }} />
         <button class="find" aria-label="Find in your notes" onClick={() => atOnce(() => turn({ query: '' }))}><Glass /></button>

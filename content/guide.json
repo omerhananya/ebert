@@ -16,11 +16,13 @@
         "suspense",
         "expectation",
         "cause-and-effect",
+        "goals-and-obstacles",
         "time",
         "openings-and-endings",
         "through-their-eyes",
         "narrators",
-        "motifs"
+        "motifs",
+        "parallels"
       ]
     },
     {
@@ -48,6 +50,7 @@
         "focus",
         "lenses",
         "screen-shape",
+        "film-or-digital",
         "moving-camera",
         "long-takes",
         "speed"
@@ -60,6 +63,7 @@
       "chapters": [
         "cut",
         "continuity",
+        "through-a-look",
         "crosscutting",
         "jump-cuts",
         "shots-that-match",
@@ -104,6 +108,7 @@
       "name": "Movements",
       "idea": "How films changed, and where.",
       "chapters": [
+        "watching-old-films",
         "early-cinema",
         "studio-years",
         "expressionism",
@@ -121,6 +126,8 @@
       "name": "Meaning",
       "idea": "What a film says.",
       "chapters": [
+        "writing-about-a-film",
+        "adaptation",
         "interpretation",
         "style",
         "good-or-bad",
@@ -140,6 +147,7 @@
         "breathless",
         "do-the-right-thing",
         "chungking-express",
+        "the-conversation",
         "moonrise-kingdom",
         "man-with-a-movie-camera",
         "the-thin-blue-line"
@@ -224,7 +232,7 @@
         "viewers looked"
       ],
       "is": [
-        "A lens {keeps some distances sharp|Depth of field} and lets the rest blur. Often one person is kept sharp, and everything around them goes soft. The {focus can also move|Racking focus} during a shot, from what is near to what is far.",
+        "A lens {keeps some distances sharp|Depth of field} and lets the rest blur. Often {one person is kept sharp|Focus}, and everything around them goes soft. The {focus can also move|Racking focus} during a shot, from what is near to what is far.",
         "In {deep focus|Deep focus}, near and far are both sharp. It spread through Hollywood in the 1940s, partly because of *Citizen Kane*."
       ],
       "does": "We tend to look at what is sharpest, so a single sharp thing takes us straight to it. Deep focus makes several things as clear as each other, and then it is sound, light, and where people stand that guide our eyes.",
@@ -297,7 +305,7 @@
         "high angle"
       ],
       "is": [
-        "{Framing|Framing} uses the edges of the picture to choose what we see, and what we do not. The camera can look down at someone, up at them, or straight at them. It can be near or far, high or low, or {tipped to one side|Canted framing}."
+        "{Framing|Framing} uses the edges of the picture to choose what we see, and what we do not. The camera can {look down at someone|High angle}, {up at them|Low angle}, or straight at them. It can be near or far, high or low, or {tipped to one side|Canted framing}."
       ],
       "does": "As {the camera moves in|Tracking shot}, more is left out, and we feel that we are coming closer. But what is left out is still there for us. A look past the edge, or a shadow that falls into the picture, is enough to make us imagine the rest.",
       "drawing": {
@@ -360,7 +368,7 @@
         "A {close-up|Close-up} shows just a head, hands, feet, or something small. It brings out the look on a face, or the detail of a gesture.",
         "What counts is how large a thing is in the picture, not how near the camera stands. From the same place, a camera could film all of a person, or King Kong’s elbow."
       ],
-      "does": "What a face is {cut together|Constructive editing} with changes what we see in it. Lev Kuleshov put the same calm shot of an actor beside a bowl of soup, and viewers reportedly said that he looked hungry. Beside a dead woman, they found him mournful. This is called the Kuleshov effect.",
+      "does": "What a face is {cut together|Constructive editing} with changes what we see in it. Lev Kuleshov put the same calm shot of an actor beside a bowl of soup, and viewers reportedly said that he looked hungry. Beside a dead woman, they found him mournful. This is called the {Kuleshov effect|Kuleshov effect}.",
       "drawing": {
         "by": "does",
         "says": [
@@ -409,7 +417,7 @@
       "ask": "When would you cut?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 217, 218, 220, 224, 225, 251, 252, and 273",
+      "at": "pages 217, 218, 220, 224, 225, 228, 229, 251, 252, and 273",
       "words": [
         "cut",
         "editing"
@@ -443,6 +451,13 @@
           "text": [
             "{Editing|Editing} can also make neighbours of two places. In *The Birds* Melanie looks out at a burning petrol station across the street. There was no petrol station opposite that window, and most of the fire was filmed at a studio."
           ]
+        },
+        {
+          "name": "How time is skipped",
+          "text": [
+            "Someone wants to go upstairs. We see them start, and then we see them at the top. If that is too abrupt, they can walk out of one picture and into the next. Or we look at {something else for a moment|Cutaway}, and when we come back they have arrived.",
+            "*2001: A Space Odyssey* makes one of the boldest leaps. A bone spins in the air, and the next thing we see is out in space. Millions of years are gone in a single cut."
+          ]
         }
       ],
       "films": [
@@ -463,6 +478,12 @@
           "year": 1954,
           "tmdbId": 346,
           "text": "The alarm in the village. Six samurai run, one after another, in shots that look alike."
+        },
+        {
+          "title": "2001: A Space Odyssey",
+          "year": 1968,
+          "tmdbId": 62,
+          "text": "The bone, and what comes right after it."
         }
       ]
     },
@@ -669,7 +690,7 @@
       ],
       "is": [
         "Genre is French for “kind”. A Western, a comedy, a musical: these names grew up among the people who make films, sell them, and watch them. No single rule says what belongs. A science fiction film is known by what it is about, a musical by its songs and dances, and a comedy by how it makes us feel.",
-        "Every kind has its habits: turns of the story, sounds, light, and things. Show a tommy gun and a Ford from the 1920s, and we know that we are among gangsters. Show a long curved sword and a kimono, and we are among samurai."
+        "Every kind has its habits: turns of the story, sounds, light, and {things that always mean the same|Iconography}. Show a tommy gun and a Ford from the 1920s, and we know that we are among gangsters. Show a long curved sword and a kimono, and we are among samurai."
       ],
       "does": "We know where we are, so the film can be brief. When we meet a weak sheriff, we guess that he will not stand up to the outlaws. But we also want something new. Each film of its kind has to give us what we expect, and then not quite.",
       "drawing": {
@@ -690,7 +711,7 @@
         {
           "name": "How they come and go",
           "text": [
-            "After a great success come the imitations, for a few years. That is called a cycle. But a kind of film never quite dies. The ones set in ancient times were as good as gone until *Gladiator*, in 2000."
+            "After a great success come the imitations, for a few years. That is called a cycle. Others last, and become {kinds within a kind|Subgenre}, such as films about invasions from space. But a kind of film never quite dies. The ones set in ancient times were as good as gone until *Gladiator*, in 2000."
           ]
         },
         {
@@ -703,6 +724,12 @@
           "name": "Real lives",
           "text": [
             "A film about someone who really lived picks out the moments that mattered most. Nearly all of these films make something up as well. In *Selma*, Martin Luther King speaks other words than he did, because of the rights to his speeches."
+          ]
+        },
+        {
+          "name": "The same again",
+          "text": [
+            "Some compare these films to a holiday, which we also keep in the same way each time. It is a comfort to see love win, or a crime punished. And before the gangster gets what he deserves, we have enjoyed his swagger."
           ]
         }
       ],
@@ -807,7 +834,7 @@
         {
           "name": "Jokes for the ear",
           "text": [
-            "A sound that does not fit is funny too. In *Monsieur Hulot’s Holiday* a door twangs like a string each time it swings. In *Le Million* people fight over a coat, and we hear a football match."
+            "A sound that does not fit is funny too. In *Mr. Hulot’s Holiday* a door twangs like a string each time it swings. In *Le Million* people fight over a coat, and we hear a football match."
           ]
         },
         {
@@ -956,7 +983,7 @@
         "An action film promises chases, fights, and cars that crash. We mostly know how it will end. So what counts is how it gets there, and whether it can still surprise us.",
         "Two things are typical of it, and they are opposites. Fast cutting makes a moment rush past. Slow motion stretches it, so that we can see all of its force."
       ],
-      "does": "The shots get shorter and shorter, and we get more and more excited. A film from Hollywood has between 1,000 and 2,000 shots today, and an action film can have 3,000 or more. Then one moment is slowed down, and we have time to be amazed.",
+      "does": "The shots get shorter and shorter, and we get more and more excited. A film from Hollywood has between 1,000 and 2,000 shots today, and an action film often has far more. Then one moment is slowed down, and we have time to be amazed.",
       "drawing": {
         "by": "is",
         "says": [
@@ -1551,7 +1578,7 @@
       "name": "Horror",
       "ask": "What should we be afraid of?",
       "source": "film-art",
-      "at": "pages 332, 335, and 341 to 344",
+      "at": "pages 332, 335, 337 to 339, and 341 to 344",
       "words": [
         "horror",
         "monster"
@@ -1587,6 +1614,12 @@
           "text": [
             "*The Exorcist* and *Poltergeist* are horror films about families. Many link them to a worry of their time, that American families were breaking up."
           ]
+        },
+        {
+          "name": "A fright from real life",
+          "text": [
+            "*Get Out* uses the habits of horror to speak about race in America. Chris goes with his white girlfriend to meet her parents. They are friendly, and the unease is in small things, such as a spoon going round in a teacup. Jordan Peele wanted everyone to see through the eyes of a Black person for an hour and a half. It was a success in Italy and South Korea too, so perhaps the fear in it is even wider: to lose oneself."
+          ]
         }
       ],
       "films": [
@@ -1619,6 +1652,12 @@
           "year": 2007,
           "tmdbId": 23827,
           "text": "The clock in the picture, while someone stands still."
+        },
+        {
+          "title": "Get Out",
+          "year": 2017,
+          "tmdbId": 419430,
+          "text": "The teacup and the spoon."
         }
       ]
     },
@@ -1627,7 +1666,7 @@
       "name": "Musicals",
       "ask": "Why do they start to sing?",
       "source": "film-art",
-      "at": "pages 338, and 344 to 348",
+      "at": "pages 8, 338, and 344 to 348",
       "words": [
         "musical",
         "musicals",
@@ -1646,7 +1685,7 @@
         {
           "name": "How they are filmed",
           "text": [
-            "In bright light, so that every step can be seen. {Cranes|Crane shot} and high angles show the pattern that the dancers make. The older ones use {long takes|Long take}, and newer ones are cut fast. The singers only move their lips, to a recording made before, so that they can move freely."
+            "In bright light, so that every step can be seen. {Cranes|Crane shot} and high angles show the pattern that the dancers make. The older ones use {long takes|Long take}, and newer ones are cut fast. The singers mostly just move their lips, to a recording made before, so that they can move freely. A few films, such as *Les Misérables*, let them sing while the camera runs."
           ]
         },
         {
@@ -1780,7 +1819,7 @@
       "name": "Documentary",
       "ask": "How do we know it is true?",
       "source": "film-art",
-      "at": "pages 352 to 359, 364, and 365",
+      "at": "pages 352 to 359, and 364 to 371",
       "words": [
         "documentary",
         "documentaries"
@@ -1830,6 +1869,18 @@
           "text": [
             "*This Is Spinal Tap* looks like a documentary, and the band is made up. *The Thin Blue Line* is one, but lets actors play what each witness says. It is so carefully lit that we never take it for the event itself."
           ]
+        },
+        {
+          "name": "How it wins us over",
+          "text": [
+            "An argument can leave out what it takes for granted. One strong example is not proof, because it may be the only one. And a sad face can cover a weak reason. So ask what is missing, and who never gets to speak."
+          ]
+        },
+        {
+          "name": "A river, and a voice",
+          "text": [
+            "*The River*, from 1937, was made for the American government, which was building dams. It begins as if it only told of a great river. {A deep, warm voice|Voice-over} lists the names of the streams like a poem, and says “we”. Then trees turn into stumps, and the water takes the soil. Dams are the answer. The film does not say that some 15,000 people had to move for them, or that anyone had other plans."
+          ]
         }
       ],
       "films": [
@@ -1868,6 +1919,12 @@
           "year": 2007,
           "tmdbId": 13348,
           "text": "A whole film about one typeface. Those who love it and those who hate it often see modern life differently too."
+        },
+        {
+          "title": "The River",
+          "year": 1938,
+          "tmdbId": 119767,
+          "text": "The voice. When does it stop telling, and start to persuade?"
         }
       ]
     },
@@ -1876,7 +1933,7 @@
       "name": "Experimental film",
       "ask": "What if nobody tells a story?",
       "source": "film-art",
-      "at": "pages 371 to 382, and 390",
+      "at": "pages 371 to 388, and 390",
       "words": [
         "experimental",
         "avant-garde"
@@ -1904,6 +1961,12 @@
           "name": "Out of other films",
           "text": [
             "*A Movie* is put together from other people’s shots: cowboys, a charging elephant, a locomotive, racing cars. All of them rush. After a while it looks as if they rush towards a disaster. Nobody says so. We make the link ourselves. *The Clock* lasts 24 hours. It is made of shots from fiction films, put in order by the time of day."
+          ]
+        },
+        {
+          "name": "One picture, then another",
+          "text": [
+            "*Koyaanisqatsi* has no story, and nobody speaks. Clouds pour over mountains as water does. At night, traffic runs through a city like a stream. People crowd onto escalators, and then a machine pushes out sausages. Nothing says that they are alike. The music of Philip Glass carries us on, and the rest is left to us. Only at the very end are we told what the title means."
           ]
         }
       ],
@@ -1942,7 +2005,7 @@
           "title": "Print Generation",
           "year": 1974,
           "tmdbId": 163897,
-          "text": "Home movies, copied again and again until they are only blobs of colour. When can you tell what they show?"
+          "text": "Short bits of a home movie, over and over. First they are only blobs of colour. When can you tell what they show, and when can you no longer?"
         }
       ],
       "after": {
@@ -1957,7 +2020,7 @@
       "name": "Animation",
       "ask": "How do still things move?",
       "source": "film-art",
-      "at": "pages 389 to 395",
+      "at": "pages 389 to 395, and the appendix with books and films",
       "words": [
         "animation",
         "animated",
@@ -2006,6 +2069,12 @@
           "text": [
             "Animation can be done without a camera. Norman McLaren scratched *Blinkety Blank* straight into the film, one image after another, with knives, needles, and razor blades. And it can be a documentary. *Waltz with Bashir* draws what soldiers remember of a war."
           ]
+        },
+        {
+          "name": "Anime",
+          "text": [
+            "From the 1970s on, small companies in Japan made animated films of nearly every kind. They had less money than Hollywood, and learned to do more with less. A picture may stand almost still, and only the hair moves in the wind. Or the light changes, or water runs. *Akira* is a story of a wild future. *My Neighbor Totoro* has a quiet charm."
+          ]
         }
       ],
       "films": [
@@ -2013,7 +2082,7 @@
           "title": "Princess Mononoke",
           "year": 1997,
           "tmdbId": 128,
-          "text": "The Demon God. Five parts of the picture, some drawn and some made on a computer, become one."
+          "text": "The demon’s attack. Five parts of the picture, some drawn and some made on a computer, become one."
         },
         {
           "title": "Toy Story",
@@ -2044,6 +2113,12 @@
           "year": 2009,
           "tmdbId": 10315,
           "text": "A puppet who cannot stop stealing."
+        },
+        {
+          "title": "My Neighbor Totoro",
+          "year": 1988,
+          "tmdbId": 8392,
+          "text": "What moves in a quiet picture, and what does not."
         }
       ]
     },
@@ -2119,7 +2194,7 @@
       "ask": "How did Hollywood take shape?",
       "when": "Hollywood, 1908 to 1950",
       "source": "film-art",
-      "at": "pages 462 to 464 and 476 to 479",
+      "at": "pages 163, 462 to 464, and 476 to 479",
       "words": [
         "studio system",
         "Technicolor",
@@ -2143,7 +2218,7 @@
         {
           "name": "Films begin to talk",
           "text": [
-            "In the first years of sound, the camera stood in a closed booth so that the microphone would not hear it. It could hardly move, and the actors had to stay near the microphone. Quieter cameras and microphones on poles soon set them free again."
+            "In the first years of sound, the camera stood in a closed booth so that the microphone would not hear it. It could hardly move, and the actors had to stay near the microphone. Soon a padded case round the camera took the place of the booth, and the microphone hung from a long pole. That set them free again."
           ]
         },
         {
@@ -2155,7 +2230,7 @@
         {
           "name": "Colour",
           "text": [
-            "A few films had scenes in colour in the 1920s. The colour was mixed from only two colours, leaned towards greenish blue and pink, and cost a lot. By the early 1930s it was mixed from three, and many more shades were possible. *Becky Sharp*, from 1935, was the first feature made that way."
+            "Silent films were often dyed, scene by scene. A few films had scenes in real colour in the 1920s. The colour was mixed from only two colours, leaned towards greenish blue and pink, and cost a lot. By the early 1930s it was mixed from three, and many more shades were possible. *Becky Sharp*, from 1935, was the first feature made that way."
           ]
         },
         {
@@ -2277,7 +2352,7 @@
       "ask": "What do two shots add up to?",
       "when": "Soviet Union, 1924 to 1930",
       "source": "film-art",
-      "at": "pages 226, 229, 259 to 262, 436, and 472 to 475",
+      "at": "pages 226, 229, 257 to 262, 436, and 472 to 475",
       "words": [
         "montage",
         "Eisenstein",
@@ -2313,6 +2388,17 @@
           "text": [
             "A cut can also {show part of a movement again|Overlapping editing}, so that it takes longer than it would. Eisenstein did this better than anyone."
           ]
+        },
+        {
+          "name": "Workers, and a bull",
+          "text": [
+            "At the end of *Strike* soldiers kill the workers. Eisenstein cuts to a butcher who kills a bull. {The bull has no place in the story|Nondiegetic insert}. We have to see for ourselves what the one says about the other."
+          ],
+          "spoils": {
+            "title": "Strike",
+            "year": 1925,
+            "tmdbId": 44967
+          }
         }
       ],
       "films": [
@@ -2332,7 +2418,7 @@
           "title": "Man with a Movie Camera",
           "year": 1929,
           "tmdbId": 26317,
-          "text": "No story and no actors. Four cities, cut together as if they were one place on one day."
+          "text": "No story and no actors. Three cities, cut together as if they were one place on one day."
         },
         {
           "title": "Storm Over Asia",
@@ -2380,6 +2466,23 @@
           "text": [
             "These were not beginners. Nearly all of them had made films before, and had learned from Hollywood and the rest of Europe. They also added the voices later, as Italian films had long done. That let them work with few people, and move the camera freely."
           ]
+        },
+        {
+          "name": "Nothing much happens",
+          "text": [
+            "In *Umberto D.* a maid gets up in the morning, and grinds the coffee. Nothing comes of it, and the film gives it all the time it takes."
+          ]
+        },
+        {
+          "name": "In the street",
+          "text": [
+            "In *Rome, Open City* soldiers take Pina’s fiancé away in a truck. She runs after him, and is shot. We see part of it from the truck, in a rough, shaking picture, as if someone had happened to be there."
+          ],
+          "spoils": {
+            "title": "Rome, Open City",
+            "year": 1945,
+            "tmdbId": 307
+          }
         }
       ],
       "films": [
@@ -2492,7 +2595,7 @@
       "ask": "What if students took over?",
       "when": "United States, 1970 to 1989",
       "source": "film-art",
-      "at": "pages 484 to 488",
+      "at": "pages 85, and 484 to 490",
       "words": [
         "New Hollywood",
         "film school",
@@ -2520,6 +2623,12 @@
           "name": "The small films",
           "text": [
             "By the late 1980s, 200 or more independent films came out every year. Joel and Ethan Coen, Spike Lee, and Jim Jarmusch were among those who made them. *She’s Gotta Have It* was Lee’s way into the studios, which then paid for *Do the Right Thing*."
+          ]
+        },
+        {
+          "name": "Since 1990",
+          "text": [
+            "Large series stand on one side, and small films on the other. Many of the small ones play with time. *Memento* runs backwards. In *Babel* lives cross that are far apart. *Moonlight* tells one life in three stories, and in *A Ghost Story* days go by in a single shot of 29 seconds. Many ambitious stories are now told on television instead."
           ]
         }
       ],
@@ -2752,7 +2861,7 @@
         {
           "name": "One person, or a whole group",
           "text": [
-            "Now and then a film does have one author. Stan Brakhage made more than 350, and did nearly everything himself. Others go the opposite way. One of the people who made *Atanarjuat: The Fast Runner* said that they had no director, only a team."
+            "Now and then a film does have one author. Stan Brakhage made more than 150, and did nearly everything himself. Others go the opposite way. One of the people who made *Atanarjuat: The Fast Runner* said that they had no director, only a team."
           ]
         }
       ],
@@ -2822,6 +2931,17 @@
           "text": [
             "Look at the year, too. *Meet Me in St. Louis* came out in 1944. Many men were away at war, and many women worked in factories and offices. The film looked back to a time when families were together. It could comfort people, and it also told women where they belonged."
           ]
+        },
+        {
+          "name": "The people made of snow",
+          "text": [
+            "In *Meet Me in St. Louis* little Tootie cannot bear to move away. In the night she runs out and smashes the snow people that the family has built. Her father sees it, and they stay. It is the darkest moment in a cheerful film, and it shows how much the film needs that home."
+          ],
+          "spoils": {
+            "title": "Meet Me in St. Louis",
+            "year": 1944,
+            "tmdbId": 909
+          }
         }
       ],
       "films": [
@@ -2923,7 +3043,7 @@
       ],
       "is": [
         "{The story|Story} is everything that happened, in the order in which it happened. {The plot|Plot} is what the film shows us, in the order that it chose.",
-        "A plot can change the {order|Order}, and go back, which is a flashback, or {ahead for a moment|Flashforward}. It can change {how long things take|Duration}: skip whole years, or stretch a few moments into minutes. And it can change {how often we see them|Frequency}."
+        "A plot can change the {order|Order}, and go back, which is a {flashback|Flashback}, or {ahead for a moment|Flashforward}. It can change {how long things take|Duration}: skip whole years, or stretch a few moments into minutes. And it can change {how often we see them|Frequency}."
       ],
       "does": "In *D.O.A.* a man walks into a police station to report a murder. It is his own. Then the film goes back to the days before, when nothing much was wrong. Told in order, those scenes might seem dull. But now we know, and with everyone he meets we wonder whether this is what will kill him.",
       "drawing": {
@@ -2980,7 +3100,7 @@
       "ask": "When does a film begin?",
       "pillar": "story",
       "source": "film-art",
-      "at": "pages 86 to 88, 95, and 96",
+      "at": "pages 56, 86 to 88, 95, 96, and 471",
       "words": [
         "opening",
         "climax",
@@ -2990,8 +3110,8 @@
         "opening credits"
       ],
       "is": [
-        "The opening tells us what kind of thing can happen here. About the first quarter of a film often goes into this. Some films begin by {telling us who everyone is|Narration}. Others throw us into the middle of something, and explain it later.",
-        "Then things narrow. At the climax only a few outcomes are left, and sometimes just two."
+        "The opening tells us what kind of thing can happen here. About the first quarter of a film often goes into this. Some films begin by {telling us who everyone is|Exposition}. Others throw us into the middle of something, and explain it later.",
+        "Then things narrow. {At the climax|Climax} only a few outcomes are left, and sometimes just two."
       ],
       "does": "At the start many things could happen, and we are curious. At the climax few still can, and we are tense. We know by then exactly what to hope for. That is why the relief of the people in a film can be ours as well.",
       "drawing": {
@@ -3013,6 +3133,12 @@
           "text": [
             "Most films answer their questions at the climax. After it there is often an epilogue, a short look at how people live now. It may even run beside the names at the end.",
             "Other films leave the end open, and we don’t learn what became of everyone. Then we may imagine what might happen next, or how else it could have gone."
+          ]
+        },
+        {
+          "name": "Two pictures in one",
+          "text": [
+            "*Apocalypse Now* begins with a burning jungle, a man’s face, and a fan on a ceiling, laid over one another. The blades of the fan sound like a helicopter. Before anyone has said a word, we know that he has not left the war."
           ]
         }
       ],
@@ -3065,8 +3191,8 @@
         "point-of-view shot"
       ],
       "is": [
-        "Most of the time a film watches people from outside. We see what they do, and hear what they say. It can also come closer, and let us {see and hear just what they do|Point-of-view shot}.",
-        "And it can {go into their heads|Narration}, to a memory, a dream, or a wish. When someone is drunk or drugged, the picture may blur or slow down."
+        "Most of the time a film watches people from outside. We see what they do, and hear what they say. It can also come closer, and let us {see and hear just what they do|Point-of-view shot}. When someone is drunk or drugged, the picture may blur or slow down.",
+        "And it can {go into their heads|Narration}, to a memory, a dream, or a wish."
       ],
       "does": "Being inside someone’s head can make us feel more for them, and it tells us what they might do next. Staying outside keeps a secret. In *The Big Sleep* we are always with the detective, but we never hear what he thinks, and so he stays ahead of us.",
       "drawing": {
@@ -3130,7 +3256,7 @@
       "ask": "Who is telling you this?",
       "pillar": "story",
       "source": "film-art",
-      "at": "pages 77, 94, 97, 98, and 133",
+      "at": "pages 77, 88, 94, 97, 98, and 133",
       "words": [
         "narrator",
         "narrates",
@@ -3140,7 +3266,7 @@
         "narration"
       ],
       "is": [
-        "Some films have someone who tells the story. It can be a person in it, such as the dying man in *D.O.A.*, who talks to the police. Or it is {a voice that belongs to no one we meet|Nondiegetic sound}, as in many documentaries.",
+        "Some films have {someone who tells the story|Voice-over}. It can be a person in it, such as the dying man in *D.O.A.*, who talks to the police. Or it is {a voice that belongs to no one we meet|Nondiegetic sound}, as in many documentaries.",
         "Someone in the story may tell us things that they never saw. And a voice from outside does not have to know everything. It may know only what one person knows."
       ],
       "does": "A voice sets us to work. We take what it says, expect something, and build the story from it. So what we believe depends on {what the teller tells us|Narration}, and on what they leave out.",
@@ -3270,7 +3396,7 @@
         "candlelight"
       ],
       "is": [
-        "Light tells us where to look. A bright spot draws the eye, and a shadow can keep something from it. Light can be hard, as from the sun at noon, or soft, as on a cloudy day.",
+        "Light tells us where to look. A bright spot draws the eye, and a shadow can keep something from it. Light can be {hard|Hard light}, as from the sun at noon, or {soft|Soft light}, as on a cloudy day.",
         "It also comes from somewhere. A ball that is {lit from the front|Frontal lighting} looks round. {From the side|Side lighting}, the same ball looks like half a circle."
       ],
       "does": "Soft light with {pale shadows|High-key lighting} suits most comedies. Take the softer lamps away, and the shadows turn {deep and hard|Low-key lighting}. Now the same room looks sad, dangerous, or full of secrets. {Light from below|Underlighting} bends a face out of shape, which is why horror films like it.",
@@ -3348,7 +3474,7 @@
       "is": [
         "Someone chooses the colours of a film: those {of the walls, of the clothes|Mise-en-scène}, and sometimes of the light. A bright dress in a pale room stands out. Clothes {in the colour of the room|Monochromatic colour design} almost vanish into it."
       ],
-      "does": "The eye goes to what is different. Red, orange, and yellow pull it harder than green and purple do. Warm, strong colours seem to come towards us, and cool, pale ones to lie further back. So a film can tell us where to look without a word.",
+      "does": "The eye goes to what is different. Among colours that are equally bright, red, orange, and yellow pull it harder than green and purple do. Warm, strong colours seem to come towards us, and cool, pale ones to lie further back. So a film can tell us where to look without a word.",
       "drawing": {
         "by": "does",
         "says": [
@@ -3469,7 +3595,7 @@
       "ask": "Who is moving, you or it?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 194 to 202",
+      "at": "pages 194 to 209",
       "words": [
         "tracking shot",
         "camera movement",
@@ -3505,7 +3631,13 @@
         {
           "name": "Smooth or shaky",
           "text": [
-            "A {dolly|Dolly}, which is a heavy cart on wheels or rails, keeps the picture steady. So do cranes, and the Steadicam, which is worn on the body. In the late 1950s many documentaries began to carry the camera on the shoulder instead. Some films choose that look when they could have a smooth one."
+            "A {dolly|Dolly}, which is a heavy cart on wheels or rails, keeps the picture steady. So do cranes, and {the Steadicam|Steadicam}, which is worn on the body. In the late 1950s many documentaries began to carry the camera on the shoulder instead. Some films choose that look when they could have a smooth one."
+          ]
+        },
+        {
+          "name": "One idea for a whole film",
+          "text": [
+            "In *Grand Illusion* the camera has a will of its own. A tin falls down, as an alarm, because a man is choking in a tunnel. Nobody in the room notices, and the camera makes sure that we do. Often it starts on some small thing, such as a squirrel in a cage, and draws back to the people around it. Again and again it ties together what the war keeps apart. *Citizen Kane* has a different idea. There the camera keeps moving in, as if it wanted to get behind something."
           ]
         }
       ],
@@ -3533,6 +3665,12 @@
           "year": 1998,
           "tmdbId": 8741,
           "text": "The camera glides over the tall grass of the hills."
+        },
+        {
+          "title": "Grand Illusion",
+          "year": 1937,
+          "tmdbId": 777,
+          "text": "When the camera leaves the people, and what it finds."
         }
       ]
     },
@@ -3542,7 +3680,7 @@
       "ask": "What if nobody cuts?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 209 to 215",
+      "at": "pages 209 to 215, 323, and 324",
       "words": [
         "long take",
         "long takes",
@@ -3556,7 +3694,7 @@
         "A {long take|Long take} is a shot that lasts much longer than usual, sometimes for minutes. It is not a long shot, which is a view from far away.",
         "Some films are made of them. *Rope* has only 11 shots. *Russian Ark* has one, and it lasts almost 90 minutes. *Birdman* only seems to have one, because software has hidden the joins."
       ],
-      "does": "{No cut|Cut} tells us where to look, so we look around for ourselves. We start to ask how it will go on, and when it will end. If something cruel happens, there is no cut to let us off, and we have to stay.",
+      "does": "{No cut|Cut} tells us where to look, so we have more time to look around for ourselves. But people can still be placed, and the camera moved, so that our eyes go where they should. We start to ask how it will go on, and when it will end. If something cruel happens, there is no cut to let us off, and we have to stay.",
       "drawing": {
         "by": "is",
         "says": [
@@ -3569,6 +3707,12 @@
           "name": "A story in one shot",
           "text": [
             "*Touch of Evil* begins with a bomb, set to go off, in a car. Then the camera rises, and goes along through the streets. It loses the car, and finds it again. There is no cut, and all that time we wait."
+          ]
+        },
+        {
+          "name": "Thirteen minutes in space",
+          "text": [
+            "*Gravity* has only 206 shots, and the first of them lasts 13 minutes. In space there is no up or down, so the camera can float anywhere. There is no sound either, and the music makes the noise of the crashes. The actors worked inside a box of lights, and nearly everything around them was made on a computer."
           ]
         }
       ],
@@ -3602,6 +3746,12 @@
           "year": 1999,
           "tmdbId": 509,
           "text": "One walk along a street market, without a cut. Watch the weather."
+        },
+        {
+          "title": "Gravity",
+          "year": 2013,
+          "tmdbId": 49047,
+          "text": "The first shot. Where would another film have cut?"
         }
       ]
     },
@@ -3611,7 +3761,7 @@
       "ask": "Why didn’t you notice the cut?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 230 to 235, 239, 246, 247, 254, and 255",
+      "at": "pages 230 to 235, 239, 246 to 250, 254, 255, and 262",
       "words": [
         "continuity",
         "180-degree",
@@ -3651,7 +3801,14 @@
         {
           "name": "More and more cuts",
           "text": [
-            "Between 1930 and 1960 a film mostly had 300 to 800 shots. Today a film of two hours may have 3,000 or more. One reason is television, which liked close views and fast cuts."
+            "Between 1930 and 1960 a film mostly had 300 to 800 shots. Today most Hollywood films have 1,800 or more, and a few have over 3,000. One reason is television, which liked close views and fast cuts."
+          ]
+        },
+        {
+          "name": "The same, only more",
+          "text": [
+            "The rules are still there, but today’s films {push them harder|Intensified continuity}. They have more cuts, more faces from close by, longer lenses, and a camera that seldom rests. In *Unstoppable* a talk of 28 seconds takes 15 shots.",
+            "*L.A. Confidential* has part of an interrogation in less than a minute, and in nine shots. The glass shows us the men behind it as reflections. The focus goes from one face to another, and nearly all of the acting is done by faces."
           ]
         }
       ],
@@ -3679,8 +3836,20 @@
           "year": 1967,
           "tmdbId": 10227,
           "text": "The same event, seen from nearly every side."
+        },
+        {
+          "title": "L.A. Confidential",
+          "year": 1997,
+          "tmdbId": 2118,
+          "text": "The interrogation. Who is in the glass?"
         }
-      ]
+      ],
+      "after": {
+        "name": "Learn to see them",
+        "text": [
+          "We miss most cuts. Try tapping the table at each one. Then go back, and watch for a single thing: where people stand, the shapes, or how much time is left out. It is easier with the sound off. In an American film from the 1930s or 1940s, try to guess the next shot. You will often be right."
+        ]
+      }
     },
     {
       "id": "crosscutting",
@@ -3812,7 +3981,7 @@
       "ask": "What do you hear but not see?",
       "pillar": "sound",
       "source": "film-art",
-      "at": "pages 286 to 291, and 298",
+      "at": "pages 263, 286 to 295, and 298",
       "words": [
         "offscreen sound",
         "off-screen sound",
@@ -3839,6 +4008,29 @@
           "text": [
             "*Jackie Brown* shows what happens in one shop three times, each time with someone else. We hear the same words and the same phone again, {now near and now far|Sound perspective}, and so we know where we are."
           ]
+        },
+        {
+          "name": "On the telephone",
+          "text": [
+            "Jim rings Amanda. A film can show us both of them. It can stay with Jim, and let us hear her. Or it can stay with Jim, and leave us to guess what she says. Each time we get a little less, and wonder a little more. In *Chungking Express* a young man rings women he hardly remembers, and we hear only him."
+          ]
+        },
+        {
+          "name": "Where the music comes from",
+          "text": [
+            "We hear {music that is there only for us|Nondiegetic sound}. Then it turns out to be in the story. In *Blazing Saddles* a cowboy rides through the desert to the sound of a big band, and then he rides past Count Basie and his orchestra. In *Magnolia* people in different places all sing the same song."
+          ]
+        },
+        {
+          "name": "A bugle",
+          "text": [
+            "Near the end of *Stagecoach* the coach is under attack, and the music has bugles in it. All seems lost. Then there is a bugle that the people in the coach can hear as well. The camera stays inside with them, so the sound tells them, and us, that the cavalry is coming."
+          ],
+          "spoils": {
+            "title": "Stagecoach",
+            "year": 1939,
+            "tmdbId": 995
+          }
         }
       ],
       "films": [
@@ -4133,7 +4325,7 @@
       "ask": "What makes you look there?",
       "pillar": "staging",
       "source": "film-art",
-      "at": "pages 140 to 153",
+      "at": "pages 140 to 156, and 468",
       "words": [
         "visual composition",
         "foreground",
@@ -4172,6 +4364,18 @@
           "name": "It takes time",
           "text": [
             "A picture changes while we look at it. In *Jeanne Dielman* a woman peels potatoes in the middle of the picture, and nothing else moves. It is so quiet that we would notice the smallest change. *Playtime* does the opposite. So much moves at once, and at different speeds, that our attention is divided."
+          ]
+        },
+        {
+          "name": "Flat, or deep",
+          "text": [
+            "Lines that {run together in the distance|Linear perspective} pull us into a picture. Warm, strong colours come forward in it, and pale, cool ones fall back. But a film can also want it flat. In *Persepolis* a crowd of schoolgirls dressed in black becomes one dark shape, and nobody in it is anyone in particular."
+          ]
+        },
+        {
+          "name": "What waits behind",
+          "text": [
+            "The background can tell us something before the people in front know it. In *Our Hospitality* the engine driver notices nothing, while behind him his own carriages roll past. A doorway that is kept in view makes us ready for whoever will come through it. And in *M* a man looks into a shop window, and the knives on show frame his face."
           ]
         }
       ],
@@ -4231,8 +4435,8 @@
       ],
       "is": [
         "A {lens|Lens} gathers light, much as an eye does. But the lens of a camera can be changed, and {each kind|Focal length} shows near and far in its own way.",
-        "A wide lens takes in a lot. What is near looks very large, and what is far looks very far away. Straight lines close to the edge of the picture tend to bulge outwards.",
-        "A long lens takes in little, and makes distant things large. It squeezes near and far together, as binoculars do. A normal lens lies in between, and tries not to bend or squeeze anything."
+        "A {wide lens|Wide-angle lens} takes in a lot. What is near looks very large, and what is far looks very far away. Straight lines close to the edge of the picture tend to bulge outwards.",
+        "A {long lens|Telephoto lens} takes in little, and makes distant things large. It squeezes near and far together, as binoculars do. A normal lens lies in between, and tries not to bend or squeeze anything."
       ],
       "does": "We feel close to people, or far from them, and it may only be the lens. With a wide one, people in a small part of a room can seem far apart, and a hand more of a threat. With a long one, someone can walk and walk, and hardly seem to come nearer.",
       "drawing": {
@@ -4307,7 +4511,7 @@
       "ask": "Why are there black bars?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 45 to 47, and 181 to 185",
+      "at": "pages 45 to 47, 179 to 185, and the appendix on the picture and sound at home",
       "words": [
         "aspect ratio",
         "widescreen",
@@ -4319,7 +4523,7 @@
       "is": [
         "A painting can be oval, or a triangle. A film has to be a rectangle, but the rectangle can be nearly square, or more than twice as wide as it is high. {This shape|Aspect ratio} is written as two numbers: 2:1 is twice as wide as high.",
         "The first films were about four by three. Then sound came, and needed room on the strip of film. In the early 1930s Hollywood settled on {1.37:1|Academy ratio}, and much of the world used it until the mid-1950s. Since then there have been many wide shapes.",
-        "If a film is wider than your screen, black bars above and below let you see all of it. Without them, parts of the picture are cut off."
+        "If a film is wider than your screen, {black bars above and below|Letterboxing} let you see all of it. Without them, parts of the picture are cut off."
       ],
       "does": "A wide picture is like a band, and we notice what lies side by side. There is more to look at, and a film can send our eyes across it. If someone stands to one side, the empty part can make us expect something beyond the edge. A narrower picture can be packed more tightly.",
       "drawing": {
@@ -4345,7 +4549,20 @@
         {
           "name": "Shapes inside the shape",
           "text": [
-            "Silent films often {covered part of the picture|Mask}, so that we looked through a circle or an oval. In {an iris|Iris} the circle moves: it opens on a scene, or closes on it. Or the screen is split, and we watch several things at the same moment. That can build suspense, because we see more than anyone in the story."
+            "Silent films often {covered part of the picture|Mask}, so that we looked through a circle or an oval. In {an iris|Iris} the circle moves: it opens on a scene, or closes on it. Or {the screen is split|Split screen}, and we watch several things at the same moment. That can build suspense, because we see more than anyone in the story."
+          ]
+        },
+        {
+          "name": "Two pictures at once",
+          "text": [
+            "3D shows each eye a slightly different picture, much as our own eyes see the world. In the 1950s things were thrown at us. Later films use it more like a window that we look into. In *Life of Pi* some of what lies behind is left soft. The glasses also make the picture darker."
+          ]
+        },
+        {
+          "name": "At home",
+          "text": [
+            "Older films are nearly square, and some televisions pull them out until they fill the screen. Then everybody is too wide. Change the setting, so that there are bars at the sides.",
+            "If a film is in another language, you may be able to choose. Subtitles keep the actors’ own voices. With {other voices|Dubbing}, spoken in a studio, a large part of the acting is gone."
           ]
         }
       ],
@@ -4394,7 +4611,7 @@
       "ask": "Why does it slow down?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 164, and 166 to 168",
+      "at": "pages 79, 164, and 166 to 168",
       "words": [
         "slow motion",
         "slow-motion",
@@ -4405,7 +4622,7 @@
       ],
       "is": [
         "A film is a row of still pictures. As a rule 24 are taken each second, and 24 are shown, so that things move as fast as they really did. {If the two numbers differ|Rate}, the speed changes.",
-        "Take more pictures in a second than you show, and everything becomes slow. Take fewer, and it becomes fast. The speed can also change {in the middle of a shot|Ramping}."
+        "Take more pictures in a second than you show, and {everything becomes slow|Slow motion}. Take fewer, and it becomes fast. The speed can also change {in the middle of a shot|Ramping}."
       ],
       "does": "Slow motion lets us stay with a moment. It can feel like a dream, or suggest enormous strength, or show us exactly what an athlete does. Fast motion can be funny, but it can also seem uncanny. It can give us the rush of a city, or hurry us to where things happen.",
       "drawing": {
@@ -4425,7 +4642,7 @@
         {
           "name": "Much faster, much slower",
           "text": [
-            "With one picture a minute, or an hour, or even a day, the sun can set in seconds, and a flower can come up and open in a minute. The other way round, hundreds or thousands of pictures a second can show how a bullet shatters glass."
+            "With {one picture a minute|Time-lapse}, or an hour, or even a day, the sun can set in seconds, and a flower can come up and open in a minute. The other way round, hundreds or thousands of pictures a second can show how a bullet shatters glass."
           ]
         },
         {
@@ -4437,8 +4654,19 @@
         {
           "name": "Standing still",
           "text": [
-            "A film can also stop, when one picture is repeated over and over. That can stress something that is done or said, or hint that someone remembers it. At the end of a film it can leave us with the feeling that not everything is settled."
+            "A film can also stop, when one picture is repeated over and over. {Such a stop|Freeze-frame} can stress something that is done or said, or hint that someone remembers it. At the end of a film it can leave us with the feeling that not everything is settled."
           ]
+        },
+        {
+          "name": "The last picture",
+          "text": [
+            "At the end of *The 400 Blows* Antoine has run away, and comes to the sea. He turns, the camera closes in on his face, and the picture stops. We are never told where he will go."
+          ],
+          "spoils": {
+            "title": "The 400 Blows",
+            "year": 1959,
+            "tmdbId": 147
+          }
         }
       ],
       "films": [
@@ -4480,7 +4708,7 @@
       "ask": "What comes next?",
       "pillar": "story",
       "source": "film-art",
-      "at": "pages 50 to 57, and 70",
+      "at": "pages 50 to 58, and 70",
       "words": [
         "expectation",
         "expectations",
@@ -4519,6 +4747,12 @@
           "name": "What is left open",
           "text": [
             "When everything in a film has its place, and there are no gaps, it has {unity|Unity}. Very few films are perfect in that, and a gap can be useful. *Pulp Fiction* never tells us what is in the briefcase, so we notice how people behave when they see it."
+          ]
+        },
+        {
+          "name": "Their feelings, and ours",
+          "text": [
+            "People in a film do not always feel what we feel. In a comedy somebody pulls a face in pain, and we laugh. King Kong frightens us, but we don’t run away. We may be afraid together with someone. Or we worry about someone who has no idea that there is anything to worry about. We can even enjoy a man like Hannibal Lecter."
           ]
         }
       ],
@@ -4593,7 +4827,7 @@
         {
           "name": "Made afterwards",
           "text": [
-            "Most sound effects, and most music, are added after the filming. Actors often speak their lines again in a studio. A sound can also be made out of others. The roar of the Tyrannosaurus in *Jurassic Park* comes from a tiger, a baby elephant, and an alligator."
+            "Most sound effects, and most music, are added after the filming. For {steps, clothes, and poured drinks|Foley}, people make the noises in a studio while they watch the picture. Actors often speak their lines again in a studio. A sound can also be made out of others. The roar of the Tyrannosaurus in *Jurassic Park* comes from a tiger, a baby elephant, and an alligator."
           ]
         },
         {
@@ -4822,7 +5056,7 @@
       "ask": "How did they do that?",
       "pillar": "camera",
       "source": "film-art",
-      "at": "pages 26, 67, 165, and 174 to 177",
+      "at": "pages 23, 24, 26, 67, 138, 139, 165, and 174 to 177",
       "words": [
         "special effects",
         "visual effects",
@@ -4862,6 +5096,12 @@
           "name": "Not meant to look real",
           "text": [
             "*The Mill and the Cross* joins actors to a painting by Bruegel. We look at real people and at a painted world, both at once, and it tricks the eye."
+          ]
+        },
+        {
+          "name": "Someone inside the creature",
+          "text": [
+            "A creature can move like a living person, because there was one. {Small sensors on the body|Motion capture} tell a computer how an actor moves, and the figure is built on top of that. Tiny cameras near the face can catch its expressions as well. That is how Gollum was made in *The Two Towers*. James Cameron, who directed *Avatar*, says that it replaces five hours in the make-up chair, and not the actor."
           ]
         }
       ],
@@ -5024,6 +5264,12 @@
           ]
         },
         {
+          "name": "Faster and faster",
+          "text": [
+            "*La Roue* was the first film we know of to cut like that. A train rushes towards a crash, and the shots shrink from thirteen frames to two. As a man falls to his death, his last thoughts last one frame each. That is too fast to see, and we feel it all the same."
+          ]
+        },
+        {
           "name": "Not with crooked walls",
           "text": [
             "A German film had already shown what goes on in a mind. *The Cabinet of Dr. Caligari* did it with what stands in front of the camera. The French did it more with the camera itself, and with the cuts."
@@ -5086,7 +5332,7 @@
       "name": "Citizen Kane",
       "ask": "Who was he, really?",
       "source": "film-art",
-      "at": "pages 101, 103 to 109, 253, 313, 314, 316 to 318, 320, and 322",
+      "at": "pages 101, 103 to 109, 253, 313, 314, 316 to 318, and 320 to 322",
       "words": [
         "citizen kane",
         "charles foster kane",
@@ -5110,7 +5356,7 @@
         {
           "name": "Story",
           "text": [
-            "The first memories jump about in Kane’s life. The later ones run more in order. The reporter goes first to Kane’s second wife, but she is drunk and angry, and won’t talk. So we get to know the young Kane before she tells us about the old one."
+            "The first memories jump about in Kane’s life. The later ones run more in order. The reporter goes first to Kane’s second wife, but she is drunk and angry, and won’t talk. So we get to know the young Kane before she tells us about the old one. A whole marriage passes in a few breakfasts, one after another. A waltz grows colder each time, and in the end the two sit far apart."
           ]
         },
         {
@@ -5346,7 +5592,7 @@
         {
           "name": "Story",
           "text": [
-            "Many here have no clear plan. Mookie wants to be paid, and we can’t be sure what for. One of the main quarrels is about pictures. On Sal’s wall hang famous Italian Americans, and he won’t add any Black heroes."
+            "Many here have no clear plan. Mookie wants to be paid, and we can’t be sure what for. One of the main quarrels is about pictures. On Sal’s wall hang famous Italian Americans, and he won’t add any Black heroes. The film ends with two quotations that contradict each other, and leaves us with both."
           ]
         },
         {
@@ -5556,7 +5802,7 @@
         "Michel steals a car, shoots a policeman, and hides in Paris. He needs money to get to Italy, and he wants Patricia to come. Hollywood had told that kind of story many times. Jean-Luc Godard tells it as if he were making it up on the way.",
         "Michel himself has seen those films. He stops at a cinema to look at a photo of Humphrey Bogart, and rubs his thumb across his lips, as Bogart does. But he is only a small thief who would like to be one of them."
       ],
-      "does": "We have to be quick, and then we have to wait. The shooting is over before we have quite seen it. Soon after, two people sit in a bedroom and talk about nothing much. We are never told why they do what they do, so we go on wondering.",
+      "does": "We have to be quick, and then we have to wait. The shooting is over before we have quite seen it. And in the middle of the film, two people sit in a bedroom for a long time and talk about nothing much. We are never told why they do what they do, so we go on wondering.",
       "drawing": {
         "by": "more",
         "says": [
@@ -5646,7 +5892,7 @@
         {
           "name": "Story",
           "text": [
-            "First we are with Suzy, who gets a letter. We are not told what it says. Then the scouts find that Sam is gone. Only after that does the film {go back to the morning|Order}, and show us how he left and where the two meet."
+            "First we are with Suzy, who gets a letter. We are not told what it says. A Narrator knows what is going to happen, and yet he stands on the island and joins in. Then the scouts find that Sam is gone. Only after that does the film {go back to the morning|Order}, and show us how he left and where the two meet."
           ]
         },
         {
@@ -5701,7 +5947,7 @@
       ],
       "is": [
         "A city wakes up, goes to work, and goes out to play. In the 1920s there were several films like that. This one also shows us the man who films it. He sets out with his camera in the morning, like everyone else who has a job.",
-        "It isn’t even one city. Dziga Vertov filmed in Moscow, Kyiv, Kharkiv, and Odesa, and put them together as if they were one place on one day. There is no story, and nobody explains anything."
+        "It isn’t even one city. Dziga Vertov filmed in Moscow, Kyiv, and Odesa, and put them together as if they were one place on one day. There is no story, and nobody explains anything."
       ],
       "does": "We see things we could never see for ourselves, and we see how it was done. A shot is filmed, then cut, and then shown to people in a cinema, who watch it with us. We enjoy the trick, and are told that it is one.",
       "drawing": {
@@ -6087,6 +6333,655 @@
           "text": "It holds hints for a video game, and the games hold parts of the story."
         }
       ]
+    },
+    {
+      "id": "goals-and-obstacles",
+      "name": "Goals and obstacles",
+      "ask": "What do they want?",
+      "pillar": "story",
+      "source": "film-art",
+      "at": "pages 63, 77 to 79, 86, 87, and 98 to 100",
+      "words": [
+        "goal",
+        "goals",
+        "obstacle",
+        "obstacles",
+        "deadline",
+        "deadlines"
+      ],
+      "is": [
+        "Somebody wants something, and something is in the way. Most popular films are built on that. In *The Wizard of Oz*, Dorothy wants to go home, and the Witch wants the slippers. If nobody stood against her, nothing would hold her up.",
+        "A goal can be a thing, such as the Ark in *Raiders of the Lost Ark*. It can be an answer, when somebody looks into a crime. And on the way to a large goal there are small ones, one after another."
+      ],
+      "does": "Once we know what someone wants, we can hope, and we can worry. Every scene brings it nearer, or pushes it away. A deadline makes that stronger. In *Back to the Future* the lightning will strike at one known moment, so every small delay hurts.",
+      "drawing": {
+        "by": "does"
+      },
+      "more": [
+        {
+          "name": "What the middle is for",
+          "text": [
+            "The middle mostly holds things up. Dorothy gets to the Wizard, and we think that she has made it. But first he wants the Witch’s broom. More gets in the way, plans change, and there are fewer and fewer ways out."
+          ]
+        },
+        {
+          "name": "A reason for everything",
+          "text": [
+            "{Whatever is there needs a reason|Motivation}. Dorothy has to run away from home, so she is given one: she loves her dog Toto, and a neighbour wants to take him away. Such films also skip what is dull, let people make appointments, so that we know what comes next, and tie up the loose ends."
+          ]
+        },
+        {
+          "name": "Someone changes",
+          "text": [
+            "Often it is not only the situation that changes. In *Mad Max 2* Max begins by caring for nobody. What he has to find is loyalty."
+          ]
+        },
+        {
+          "name": "One way among others",
+          "text": [
+            "Hollywood has told most of its stories like this since about 1920, and many others do too. *Mad Max 2* is Australian. But it is a habit, and not a law. No single person is the hero of *Battleship Potemkin*. In *L’Avventura* people drift, and hardly act. *Mr. Hulot’s Holiday* is one week by the sea, with its daily routines. These films are not broken. They are after something else."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Back to the Future",
+          "year": 1985,
+          "tmdbId": 105,
+          "text": "The clock tower. How many things go wrong before the lightning?"
+        },
+        {
+          "title": "Raiders of the Lost Ark",
+          "year": 1981,
+          "tmdbId": 85,
+          "text": "How each small goal leads to the next."
+        },
+        {
+          "title": "Jerry Maguire",
+          "year": 1996,
+          "tmdbId": 9390,
+          "text": "What he wants at the start, and what he wants later."
+        },
+        {
+          "title": "The Wizard of Oz",
+          "year": 1939,
+          "tmdbId": 630,
+          "text": "Everyone she meets wants something too."
+        },
+        {
+          "title": "L’Avventura",
+          "year": 1960,
+          "tmdbId": 5165,
+          "text": "Two people look for someone. How much do they still want to find her?"
+        }
+      ]
+    },
+    {
+      "id": "parallels",
+      "name": "Parallels",
+      "ask": "What is like what?",
+      "pillar": "story",
+      "source": "film-art",
+      "at": "pages 66, 67, 73, 74, and 204 to 207",
+      "words": [
+        "parallel",
+        "parallels",
+        "counterpart",
+        "counterparts",
+        "mirror image",
+        "mirror images"
+      ],
+      "is": [
+        "{A parallel|Parallelism} puts two things side by side: two people, two places, or two scenes. A film shows us that they are alike, and leaves us to see where they differ.",
+        "In *The Wizard of Oz* three men work on the farm in Kansas. In Oz, Dorothy meets a Scarecrow, a Tin Man, and a Lion, and feels that she has known them before. A neighbour’s bicycle has turned into the Witch’s broom."
+      ],
+      "does": "We compare them, though nobody has told us to. It works a little like a rhyme: the second brings back the first. And because so much is the same, whatever is different stands out.",
+      "drawing": {
+        "by": "does"
+      },
+      "more": [
+        {
+          "name": "Looser than a motif",
+          "text": [
+            "{A motif|Motif} is much the same thing again. A parallel can be as wide as a whole life. But a motif can lead us to one. Each time Dorothy has met someone new, the same song comes, and so we think of those meetings together."
+          ]
+        },
+        {
+          "name": "Lives side by side",
+          "text": [
+            "*Julie & Julia* goes between two women who love to cook, in two different times. *Something Different* goes between a housewife and a gymnast, and nothing that one of them does touches the other. *Hoop Dreams* follows two boys who both dream of playing basketball. We weigh the choices of one against those of the other."
+          ]
+        },
+        {
+          "name": "With the camera",
+          "text": [
+            "Two scenes can also be filmed alike. In *Grand Illusion* we visit a bar of French officers, and then one of German officers. The camera moves through both in the same way, and enemies turn out to live much alike."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Killer",
+          "year": 1989,
+          "tmdbId": 10835,
+          "text": "A policeman and a killer. How often is one of them placed just as the other was?"
+        },
+        {
+          "title": "The Wizard of Oz",
+          "year": 1939,
+          "tmdbId": 630,
+          "text": "Kansas, and then Oz. Who comes back, and as whom?"
+        },
+        {
+          "title": "Julie & Julia",
+          "year": 2009,
+          "tmdbId": 24803,
+          "text": "Two kitchens, and two marriages."
+        },
+        {
+          "title": "Hoop Dreams",
+          "year": 1994,
+          "tmdbId": 14275,
+          "text": "Two boys, two schools, two families."
+        },
+        {
+          "title": "Something Different",
+          "year": 1963,
+          "tmdbId": 171295,
+          "text": "Two women who never cross each other’s paths."
+        }
+      ]
+    },
+    {
+      "id": "film-or-digital",
+      "name": "Film or digital",
+      "ask": "What is the picture made of?",
+      "pillar": "camera",
+      "source": "film-art",
+      "at": "pages 9 to 16, 26, and 159 to 166",
+      "words": [
+        "16mm",
+        "35mm",
+        "65mm",
+        "70mm",
+        "super 16",
+        "film grain",
+        "grainy",
+        "film stock",
+        "digital cameras",
+        "shot digitally",
+        "shot on film"
+      ],
+      "is": [
+        "A strip of film holds its picture in tiny grains. A digital camera holds it in a grid of tiny points, called pixels. By the middle of the 2010s nearly all cinemas had gone over to digital, but some people still shoot on film.",
+        "Each has a look of its own, and there are many kinds of both. Filmmakers choose among them, much as a painter chooses oil or watercolour."
+      ],
+      "does": "Grain can make a story look as if it had been caught as it happened. *The Hurt Locker* was shot on a narrow strip of film, as many documentaries used to be. Early digital video was rough in another way. *28 Days Later* made use of that, for a London without people.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Grains",
+          "Points in a grid"
+        ]
+      },
+      "more": [
+        {
+          "name": "Which one is copied",
+          "text": [
+            "Many people work to make digital pictures look like film. Hardly anyone tries it the other way round. *Tangerine* was shot on phones. The same director made *The Florida Project* on film, and went back to a phone for the very end."
+          ]
+        },
+        {
+          "name": "Colour, changed later",
+          "text": [
+            "After the shooting, {someone goes over the colours|Colour grading}. They make shots match, or change only one part, such as a face in *The Fellowship of the Ring*. For a night on a pond, *Winter’s Bone* joined shots taken by day, at dusk, and at night."
+          ]
+        },
+        {
+          "name": "Colour before colour film",
+          "text": [
+            "Silent films were often coloured. {A bath of dye|Tinting} could make a night blue, a fire red, and a lit room amber. Toning coloured the dark parts instead. Some films were even coloured by hand, with stencils. *Daisies* played with such old colours again in the 1960s."
+          ]
+        },
+        {
+          "name": "Every strip its own",
+          "text": [
+            "Technicolor was bright and rich, as in *Meet Me in St. Louis*. The film that was used for *Stalker* gives a murky green and brown. And long after colour had become common, *Who’s Afraid of Virginia Woolf?* was still made in black and white."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Tangerine",
+          "year": 2015,
+          "tmdbId": 308084,
+          "text": "Los Angeles, through the camera of a phone."
+        },
+        {
+          "title": "Black Swan",
+          "year": 2010,
+          "tmdbId": 44214,
+          "text": "How rough the picture is, for something as polished as ballet."
+        },
+        {
+          "title": "28 Days Later",
+          "year": 2002,
+          "tmdbId": 170,
+          "text": "The empty city. The picture looks a little broken too."
+        },
+        {
+          "title": "Stalker",
+          "year": 1979,
+          "tmdbId": 1398,
+          "text": "When the colour changes, and what has changed with it."
+        },
+        {
+          "title": "Daisies",
+          "year": 1966,
+          "tmdbId": 46919,
+          "text": "How often the colour changes, sometimes in the middle of things."
+        }
+      ]
+    },
+    {
+      "id": "through-a-look",
+      "name": "Through a look",
+      "ask": "Who is looking, and at what?",
+      "pillar": "camera",
+      "source": "film-art",
+      "at": "pages 225 to 227, 240 to 243, 257, and 258",
+      "words": [
+        "voyeur",
+        "voyeurism",
+        "voyeuristic",
+        "reaction shot",
+        "reaction shots"
+      ],
+      "is": [
+        "Someone looks. We see what they see. Then we see them again. It takes only three shots, and a whole film can be built on it.",
+        "In *Rear Window* a photographer sits at home with a broken leg, and watches the windows across the yard. We see him, then {the view from his chair|Point-of-view shot}, and then {what it does to him|Reaction shot}. No shot shows both sides of the yard with him in it. {We put them together ourselves|Kuleshov effect}."
+      ],
+      "does": "We know what he knows, and hardly anything else. So we lean forward too, and try to make out what goes on over there. He reaches for his binoculars, and then for a long lens, and the windows come nearer for us as well.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Someone looks",
+          "What they see",
+          "What it does"
+        ]
+      },
+      "more": [
+        {
+          "name": "Without the first step",
+          "text": [
+            "*Winter’s Bone* shows us a girl in her classroom, and we think nothing of it. Then she looks straight at us. Only now does a cut show who has been watching her: Ree, her older sister."
+          ]
+        },
+        {
+          "name": "Was it there?",
+          "text": [
+            "In *Halloween* Laurie looks out of her window. A masked man is standing by the washing. We see her again, and then the yard, and he is gone. We have only her eyes to go by, so perhaps she imagined him."
+          ]
+        },
+        {
+          "name": "Not always their eyes",
+          "text": [
+            "When someone looks, a film usually shows {what they look at|Eyeline match}, but not from their own place. So a view through their eyes is a choice. It can also be a trick. *Caché* joins a building and a boy at a window, as *Rear Window* would, and later we find out that the two do not belong together."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Rear Window",
+          "year": 1954,
+          "tmdbId": 567,
+          "text": "His face, after each window. What do you see before he does?"
+        },
+        {
+          "title": "Halloween",
+          "year": 1978,
+          "tmdbId": 948,
+          "text": "Laurie at her window."
+        },
+        {
+          "title": "Winter’s Bone",
+          "year": 2010,
+          "tmdbId": 39013,
+          "text": "Ree at the school. Whose eyes are we looking through?"
+        },
+        {
+          "title": "Caché",
+          "year": 2005,
+          "tmdbId": 445,
+          "text": "Who is watching? The film makes us ask it again and again."
+        }
+      ]
+    },
+    {
+      "id": "watching-old-films",
+      "name": "Watching old films",
+      "ask": "Why do they seem so odd?",
+      "source": "film-art",
+      "at": "pages 56, 57, 135, 185, 246, and 454 to 457",
+      "words": [
+        "old hollywood",
+        "silent film",
+        "silent films",
+        "censors",
+        "censorship",
+        "production code"
+      ],
+      "is": [
+        "People in old films were no simpler than we are. They had other habits. How to act, how to cut, what to show, and what only to hint at: {that is agreed on|Convention}, and it changes.",
+        "And much could not be done yet. Before about 1930 most films had no sound. Before 1960 most filmmakers could not afford colour. They chose from what there was, as filmmakers do now."
+      ],
+      "does": "At first we notice only what is missing. Once we know what a film had to choose from, we see what it did with it. Then black and white is no lack. We see light, sets, and clothes that were made for it.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "What is missing",
+          "What was done with it"
+        ]
+      },
+      "more": [
+        {
+          "name": "Large gestures",
+          "text": [
+            "Silent actors spoke with the whole body. In *Tigre reale*, from 1916, Pina Menichelli seizes her own hair, almost as in a dance. Then she plays the rest of the scene more quietly. People at that time knew how to read both."
+          ]
+        },
+        {
+          "name": "What had to be hinted",
+          "text": [
+            "Censors did not let films show much, so films learned to say it another way. In *Trouble in Paradise* two shadows fall across a bed. That was enough."
+          ]
+        },
+        {
+          "name": "What we had to learn",
+          "text": [
+            "When one shot melted into the next, people knew that time had passed. Our own films would have been strange to them. A look back that lasts only a second is common now, and was unusual in the 1930s."
+          ]
+        },
+        {
+          "name": "What comes back",
+          "text": [
+            "*Suspense*, from 1913, shows a telephone call with everyone in one picture, {side by side|Split screen}. Fifty years later *Bye Bye Birdie* did it again, and *Down with Love* did in 2003. *The Artist* is a silent film from 2011."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Trouble in Paradise",
+          "year": 1932,
+          "tmdbId": 195,
+          "text": "What you understand without being shown it."
+        },
+        {
+          "title": "Our Hospitality",
+          "year": 1923,
+          "tmdbId": 701,
+          "text": "How much is told with no word at all."
+        },
+        {
+          "title": "Suspense",
+          "year": 1913,
+          "tmdbId": 105408,
+          "text": "The picture with three corners."
+        },
+        {
+          "title": "The Artist",
+          "year": 2011,
+          "tmdbId": 74643,
+          "text": "An old way of telling, chosen on purpose."
+        }
+      ]
+    },
+    {
+      "id": "writing-about-a-film",
+      "name": "Writing about a film",
+      "ask": "One thought, and the proof",
+      "source": "film-art",
+      "at": "pages 68, 310, and the appendix on writing",
+      "words": [
+        "analysis",
+        "close reading"
+      ],
+      "is": [
+        "A film stays with you, and you would like to know why. Writing is a way to find out. It takes three things: one thought about the film, a reason to believe it, and a moment that shows the reason.",
+        "Think of a sad song. We can say what it is about: someone who wants to leave. We can judge it: it is too sentimental. Or we can ask how the words, the tune, and the instruments make it sad together. The last is what helps others to hear it."
+      ],
+      "does": "We find out where our pleasure came from, and then we can share it. “It was tense” tells others how we felt. “It was tense because we knew of the trap, and he did not” lets them see it for themselves.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "One thought",
+          "The reasons",
+          "The moments"
+        ]
+      },
+      "more": [
+        {
+          "name": "Where to begin",
+          "text": [
+            "With what intrigued you, or disturbed you. Did the film do something to you that films seldom do? Was one thing unusually clear in it, such as its light? The first answer does not have to be the last. It may change once you look closer."
+          ]
+        },
+        {
+          "name": "The film in parts",
+          "text": [
+            "We walk through a building, and notice a doorway or a staircase, but not the plan. Films come without a plan, so make one: {a list of the scenes|Segmentation}, a few words for each. Then you can see what comes back, and what changes. In *The Thin Blue Line* the murder is shown many times. Listed one under the other, those times turned out to have a pattern."
+          ]
+        },
+        {
+          "name": "Only what helps",
+          "text": [
+            "At any moment a film does so many things that we could drown in them. Nobody needs every coat, cut, and camera movement. The one thought decides. If it is about the suspense in *North by Northwest*, then what matters is who knows what. The lamps can wait.",
+            "And not everything has a hidden meaning. Imagine it done another way. What would be lost?"
+          ]
+        },
+        {
+          "name": "In what order",
+          "text": [
+            "There is no need to retell the story, or to follow the film from start to end. You can open with a scene, a detail, or a question. Put the plain reasons first, and the strongest or finest last. It can help to set another film beside this one, or to look very closely at one scene, often the last. A line or a picture from the film makes a good ending."
+          ]
+        },
+        {
+          "name": "One example",
+          "text": [
+            "The thought: *The King of Comedy* makes it harder and harder to tell what Rupert dreams from what happens. A reason: at first the two are still easy to tell apart. A moment: he has lunch with his idol, a famous comedian. In between we see him in his mother’s basement, in other clothes, and hear her shouting at him.",
+            "For the next reason, go on to a later dream, and look for what keeps them apart there. You will find less."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The King of Comedy",
+          "year": 1982,
+          "tmdbId": 262,
+          "text": "Rupert’s dreams. How do you know, each time, that it is one?"
+        },
+        {
+          "title": "North by Northwest",
+          "year": 1959,
+          "tmdbId": 213,
+          "text": "One scene. What do you know in it that he does not?"
+        },
+        {
+          "title": "Chungking Express",
+          "year": 1994,
+          "tmdbId": 11104,
+          "text": "Two stories that hardly touch. Why are they in one film?"
+        },
+        {
+          "title": "Breathless",
+          "year": 1960,
+          "tmdbId": 269,
+          "text": "What it takes from crime films, and what it leaves out."
+        }
+      ]
+    },
+    {
+      "id": "adaptation",
+      "name": "Adaptation",
+      "ask": "What changed, and why?",
+      "source": "film-art",
+      "at": "the appendix on film adaptations",
+      "words": [
+        "adaptation",
+        "adaptations",
+        "adapted",
+        "source novel",
+        "the novel",
+        "stage play"
+      ],
+      "is": [
+        "Close to half of all American films come from something that was there before: mostly novels and plays, but also comics, games, songs, and television series.",
+        "A film can keep to the letter, or {stay true|Fidelity} to the spirit. *West Side Story* puts Romeo and Juliet among the gangs of New York, and lets them sing. The two hostile sides are still there, and so is the choice between love and duty."
+      ],
+      "does": "If we know the book, we compare all the time. A book says “a brown jacket”, and each of us sees another one. A film has to show one jacket, to everyone. It is easy to say that the book was better. We see more when we ask what changed, and what the change does.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "What each reader sees",
+          "What the film shows"
+        ]
+      },
+      "more": [
+        {
+          "name": "Too long, or too short",
+          "text": [
+            "A page of a script makes about a minute of film. Most novels are far longer than that, so people and scenes have to go. *Field of Dreams* makes one brother-in-law out of three people in its book. The *Harry Potter* films leave out about a dozen. A short story has to grow. *The Curious Case of Benjamin Button* has fewer than 30 pages, and the film lasts nearly three hours."
+          ]
+        },
+        {
+          "name": "Said in another way",
+          "text": [
+            "What a book does with words, a film may have to do with something else. The novel *The French Lieutenant’s Woman* has three endings. The film also follows the two actors who play the lovers, and so the story can end in more than one way.",
+            "And in *One Flew Over the Cuckoo’s Nest* the man in the book is big, with red hair. Jack Nicholson is neither. But he has the same rebellious spirit."
+          ]
+        },
+        {
+          "name": "From the stage",
+          "text": [
+            "In a theatre each seat has a view of its own. In a film everyone has the same one, and it can come close, or go outside. So many films take a play out of its room. In *Doubt* a talk in an office becomes a walk along the street. Others stay in. *Death and the Maiden* hardly leaves one house, and that makes it more tense."
+          ]
+        },
+        {
+          "name": "Shakespeare, four ways",
+          "text": [
+            "Kenneth Branagh’s *Hamlet* keeps every word, and lasts four hours. *Romeo + Juliet* keeps the words, but not the world around them. *Throne of Blood* keeps the story of Macbeth, but none of the words, and sets it in Japan. *10 Things I Hate About You* keeps little more than the situation."
+          ]
+        },
+        {
+          "name": "Great books",
+          "text": [
+            "Many directors stay away from the greatest books. A film of one is seldom as great. It works more often with lesser ones, like those behind *The Godfather* and *The Magnificent Ambersons*. And a television series has something that no film has: many hours, in which people can change slowly."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Throne of Blood",
+          "year": 1957,
+          "tmdbId": 3777,
+          "text": "Macbeth without his words. What says it instead?"
+        },
+        {
+          "title": "Fences",
+          "year": 2016,
+          "tmdbId": 393457,
+          "text": "A play in a back yard. When does the film leave it?"
+        },
+        {
+          "title": "Scott Pilgrim vs. the World",
+          "year": 2010,
+          "tmdbId": 22538,
+          "text": "Sounds that are written into the picture, as in the comic."
+        },
+        {
+          "title": "Romeo + Juliet",
+          "year": 1996,
+          "tmdbId": 454,
+          "text": "Old words in a new city."
+        },
+        {
+          "title": "The Godfather",
+          "year": 1972,
+          "tmdbId": 238,
+          "text": "A film that grew larger than its book."
+        }
+      ]
+    },
+    {
+      "id": "the-conversation",
+      "name": "The Conversation",
+      "ask": "What did he really hear?",
+      "source": "film-art",
+      "at": "pages 73, and 299 to 302",
+      "words": [
+        "harry caul",
+        "walter murch",
+        "surveillance"
+      ],
+      "is": [
+        "Harry Caul listens in on people for money. In a busy square he has a young couple recorded as they walk and talk. Then he plays the tapes over and over, and cleans away the noise. He begins to think that the two are in danger.",
+        "Francis Ford Coppola directed it, and Walter Murch designed its sound. It is a film about listening, and it makes us listen as Harry does."
+      ],
+      "does": "A sentence comes out of the noise, a little clearer each time. It fits what we see, so we are sure that we understand it. Then the film shows us that we were wrong. Murch said that the strongest filter of all is not on the tape. It is in Harry’s head. It was in ours as well.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "What was recorded",
+          "What was heard"
+        ]
+      },
+      "more": [
+        {
+          "name": "Story",
+          "text": [
+            "We are with Harry in every scene, and learn things when he does. When he telephones, we may hear only him. Or we hear the other voice, and are not shown who is speaking. So we never find out how far the plot against his client goes. Harry fears for the couple, and the one in danger is somebody else."
+          ]
+        },
+        {
+          "name": "Camera",
+          "text": [
+            "It begins high above the square, and closes in very slowly {with a zoom|Zoom lens}. When Harry plays his tapes, we see the couple in the square again. The picture belongs to the past, and the sound to now. We believe the picture, and so we believe the sound too."
+          ]
+        },
+        {
+          "name": "Sound",
+          "text": [
+            "While a band plays in the square, its music begins to warp. Then we see a man on a roof, who points a microphone at the couple. {What we heard was in his headphones|Internal diegetic sound}. As the man in the square says the line that matters, drums drown it out.",
+            "A lonely piano tells us how sad Harry is. He hides it from everyone else. In his dream there is a misty park, but no wind, no birds, and no footsteps."
+          ]
+        },
+        {
+          "name": "Near the end",
+          "text": [
+            "Harry likes to play the saxophone along with records. Once the telephone rings, and out of it comes his own music, thin and dull. Now somebody is listening to him."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Conversation",
+          "year": 1974,
+          "tmdbId": 592,
+          "text": "The one sentence. How is it said the first time, and the last?"
+        },
+        {
+          "title": "Blow Out",
+          "year": 1981,
+          "tmdbId": 11644,
+          "text": "Another man with a recording. He has photographs as well."
+        },
+        {
+          "title": "The Sixth Sense",
+          "year": 1999,
+          "tmdbId": 745,
+          "text": "Another film that many people went to see again, once they knew the end."
+        }
+      ]
     }
   ],
   "terms": [
@@ -6217,11 +7112,25 @@
       "topic": "Frame"
     },
     {
+      "term": "Climax",
+      "text": "The high point of the plot, where only a few outcomes are still possible.",
+      "source": "film-art",
+      "at": "page 87",
+      "topic": "Story"
+    },
+    {
       "term": "Close-up",
       "text": "A framing that shows something large, most often a person’s head from the neck up, or a thing of about that size.",
       "source": "film-art",
       "at": "glossary, page G-1",
       "topic": "Frame"
+    },
+    {
+      "term": "Colour grading",
+      "text": "The colours and the brightness of a film are changed after the shooting, in a whole shot or a part of it.",
+      "source": "film-art",
+      "at": "page 26",
+      "topic": "Light"
     },
     {
       "term": "Computer-generated imagery",
@@ -6252,6 +7161,13 @@
       "topic": "Light"
     },
     {
+      "term": "Convention",
+      "text": "Something that many films do, and that viewers know how to read, such as singing in a musical.",
+      "source": "film-art",
+      "at": "page 56",
+      "topic": "Ideas"
+    },
+    {
       "term": "Crane shot",
       "text": "The camera is above the ground, and moves through the air in any direction.",
       "source": "film-art",
@@ -6273,6 +7189,13 @@
       "topic": "Cutting"
     },
     {
+      "term": "Cutaway",
+      "text": "A shot of something else for a moment. When the film comes back, time has been skipped.",
+      "source": "film-art",
+      "at": "page 229",
+      "topic": "Cutting"
+    },
+    {
       "term": "Deep focus",
       "text": "A use of the lens and the light that keeps both what is close and what is far away sharp.",
       "source": "film-art",
@@ -6281,7 +7204,7 @@
     },
     {
       "term": "Deep space",
-      "text": "What is in the picture is arranged so that the nearest plane and the farthest are a long way apart.",
+      "text": "What is in the picture is arranged so that the nearest plane and the farthest are a long way apart, whether both are sharp or not.",
       "source": "film-art",
       "at": "glossary, page G-1",
       "topic": "Frame"
@@ -6322,8 +7245,15 @@
       "topic": "Moving"
     },
     {
+      "term": "Dubbing",
+      "text": "Talk that is recorded afterwards in a studio, by the same actors or in another language.",
+      "source": "film-art",
+      "at": "page 27",
+      "topic": "Sound"
+    },
+    {
       "term": "Duration",
-      "text": "How long the story lasts, and how much of that time the plot shows.",
+      "text": "How long the story lasts, how much of that the plot shows, and how long that takes on the screen.",
       "source": "film-art",
       "at": "glossary, page G-2",
       "topic": "Story"
@@ -6348,6 +7278,13 @@
       "source": "film-art",
       "at": "glossary, page G-2",
       "topic": "Cutting"
+    },
+    {
+      "term": "Exposition",
+      "text": "What we are told about the people, and about what happened before, so that we can follow. It mostly comes early.",
+      "source": "film-art",
+      "at": "pages 56 and 86",
+      "topic": "Story"
     },
     {
       "term": "Exposure",
@@ -6379,7 +7316,7 @@
     },
     {
       "term": "Eyeline match",
-      "text": "The first shot shows someone looking off to one side. The second shows what they see.",
+      "text": "The first shot shows someone looking off to one side. The second shows what they see, usually with them no longer in it.",
       "source": "film-art",
       "at": "glossary, page G-2",
       "topic": "Cutting"
@@ -6400,9 +7337,9 @@
     },
     {
       "term": "Fidelity",
-      "text": "How well a sound fits what we see it come from: a dog that barks, and does not meow.",
+      "text": "How well a sound fits what we see it come from: a dog that barks, and does not meow. Of a film from a book, it means how true the film stays to it.",
       "source": "film-art",
-      "at": "page 284",
+      "at": "page 284, and the appendix on film adaptations",
       "topic": "Sound"
     },
     {
@@ -6427,6 +7364,13 @@
       "topic": "Light"
     },
     {
+      "term": "Flashback",
+      "text": "The plot goes back to something that happened earlier, and then usually returns.",
+      "source": "film-art",
+      "at": "page 80",
+      "topic": "Story"
+    },
+    {
       "term": "Flashforward",
       "text": "The film jumps ahead to what will happen, and then comes back to the present.",
       "source": "film-art",
@@ -6441,6 +7385,20 @@
       "topic": "Frame"
     },
     {
+      "term": "Focus",
+      "text": "How sharp something looks. It is sharp where the light that comes from it meets again in one point.",
+      "source": "film-art",
+      "at": "glossary, page G-2",
+      "topic": "Frame"
+    },
+    {
+      "term": "Foley",
+      "text": "Everyday noises, such as footsteps or a poured drink, that are made in a studio to fit the picture.",
+      "source": "film-art",
+      "at": "page 271",
+      "topic": "Sound"
+    },
+    {
       "term": "Form",
       "text": "How all the parts of a film hang together.",
       "source": "film-art",
@@ -6453,6 +7411,13 @@
       "source": "film-art",
       "at": "glossary, page G-2",
       "topic": "Frame"
+    },
+    {
+      "term": "Freeze-frame",
+      "text": "The picture stops, because one frame is repeated over and over.",
+      "source": "film-art",
+      "at": "pages 164 and 167",
+      "topic": "Moving"
     },
     {
       "term": "Frequency",
@@ -6490,6 +7455,20 @@
       "topic": "Moving"
     },
     {
+      "term": "Hard light",
+      "text": "Light that makes clear, sharp shadows, like the sun at noon.",
+      "source": "film-art",
+      "at": "page 125",
+      "topic": "Light"
+    },
+    {
+      "term": "High angle",
+      "text": "The camera looks down at something. That does not always make it seem weak.",
+      "source": "film-art",
+      "at": "pages 188 and 190",
+      "topic": "Frame"
+    },
+    {
       "term": "High-key lighting",
       "text": "Light with little contrast between bright and dark. The shadows are soft enough to see into.",
       "source": "film-art",
@@ -6497,11 +7476,25 @@
       "topic": "Light"
     },
     {
+      "term": "Iconography",
+      "text": "Things and places that come back in one kind of film, and tell us which kind it is.",
+      "source": "film-art",
+      "at": "page 332",
+      "topic": "Ideas"
+    },
+    {
       "term": "Ideology",
       "text": "Values and beliefs that a group of people share, and often take to be simply natural or true.",
       "source": "film-art",
       "at": "glossary, page G-2",
       "topic": "Ideas"
+    },
+    {
+      "term": "Intensified continuity",
+      "text": "The usual way of cutting, pushed harder: more cuts, closer views, longer lenses, and a camera that keeps moving.",
+      "source": "film-art",
+      "at": "pages 246 and 247",
+      "topic": "Cutting"
     },
     {
       "term": "Internal diegetic sound",
@@ -6526,7 +7519,7 @@
     },
     {
       "term": "Jump cut",
-      "text": "A cut that seems to interrupt a single shot. The people change in an instant and the background does not, or the other way round.",
+      "text": "A cut that seems to interrupt a single shot. The people jump and the background does not, or the other way round, as if a moment had been cut out.",
       "source": "film-art",
       "at": "glossary, page G-2",
       "topic": "Cutting"
@@ -6539,10 +7532,31 @@
       "topic": "Light"
     },
     {
+      "term": "Kuleshov effect",
+      "text": "Shots are joined so that viewers see one place, or one feeling, that no single shot shows.",
+      "source": "film-art",
+      "at": "pages 225 and 226",
+      "topic": "Cutting"
+    },
+    {
       "term": "Lens",
       "text": "Curved glass that gathers the light into a sharp picture. Most lenses for cameras are several in one tube.",
       "source": "film-art",
       "at": "glossary, page G-3",
+      "topic": "Frame"
+    },
+    {
+      "term": "Letterboxing",
+      "text": "Dark bands above and below a wide picture, so that all of it fits on a narrower screen.",
+      "source": "film-art",
+      "at": "page 46",
+      "topic": "Frame"
+    },
+    {
+      "term": "Linear perspective",
+      "text": "Lines that run side by side seem to meet far away, and give a picture depth.",
+      "source": "film-art",
+      "at": "page 147",
       "topic": "Frame"
     },
     {
@@ -6558,6 +7572,13 @@
       "source": "film-art",
       "at": "glossary, page G-3",
       "topic": "Moving"
+    },
+    {
+      "term": "Low angle",
+      "text": "The camera looks up at something. That does not always make it seem powerful.",
+      "source": "film-art",
+      "at": "pages 188 and 190",
+      "topic": "Frame"
     },
     {
       "term": "Low-key lighting",
@@ -6645,7 +7666,7 @@
     },
     {
       "term": "Montage sequence",
-      "text": "A part of a film that sums up a subject, or a stretch of time, in a few short pictures.",
+      "text": "A part of a film that sums up a subject, or a stretch of time, in a few short pictures, often joined by dissolves and music.",
       "source": "film-art",
       "at": "glossary, page G-3",
       "topic": "Cutting"
@@ -6655,6 +7676,20 @@
       "text": "Something in a film that comes back in a way that matters.",
       "source": "film-art",
       "at": "glossary, page G-3",
+      "topic": "Story"
+    },
+    {
+      "term": "Motion capture",
+      "text": "Sensors on a body tell a computer how it moves, so that a made figure can move in the same way.",
+      "source": "film-art",
+      "at": "page 23",
+      "topic": "Making"
+    },
+    {
+      "term": "Motivation",
+      "text": "The reason that a film gives for anything in it. A man in rags at a ball needs one: it may be a game.",
+      "source": "film-art",
+      "at": "page 63",
       "topic": "Story"
     },
     {
@@ -6721,6 +7756,13 @@
       "topic": "Moving"
     },
     {
+      "term": "Parallelism",
+      "text": "Two or more people, places, or scenes are made alike, so that we compare them.",
+      "source": "film-art",
+      "at": "pages 66 and 73",
+      "topic": "Story"
+    },
+    {
       "term": "Pixillation",
       "text": "Objects, and often people, are filmed one picture at a time, so that they move in jerks.",
       "source": "film-art",
@@ -6736,7 +7778,7 @@
     },
     {
       "term": "Point-of-view shot",
-      "text": "A shot from about where someone’s eyes would be, showing what they would see.",
+      "text": "A shot from about where someone’s eyes would be, showing what they would see. We mostly see them looking just before it, or just after.",
       "source": "film-art",
       "at": "glossary, page G-3",
       "topic": "Frame"
@@ -6771,10 +7813,17 @@
     },
     {
       "term": "Rate",
-      "text": "How many frames are shot, or shown, in a second. When the two differ, the action looks slow or fast.",
+      "text": "How many frames are shot, or shown, in a second. The usual number is 24. When the two differ, the action looks slow or fast.",
       "source": "film-art",
       "at": "glossary, page G-3",
       "topic": "Moving"
+    },
+    {
+      "term": "Reaction shot",
+      "text": "A shot of someone as they take in what has been said or done.",
+      "source": "film-art",
+      "at": "pages 217 and 451",
+      "topic": "Cutting"
     },
     {
       "term": "Rear projection",
@@ -6812,6 +7861,13 @@
       "topic": "Cutting"
     },
     {
+      "term": "Segmentation",
+      "text": "A film written out as a list of its scenes, so that its shape can be seen.",
+      "source": "film-art",
+      "at": "page 68",
+      "topic": "Ideas"
+    },
+    {
       "term": "Shallow space",
       "text": "The action is staged in few planes of depth. It is the opposite of deep space.",
       "source": "film-art",
@@ -6820,7 +7876,7 @@
     },
     {
       "term": "Shot/reverse shot",
-      "text": "Shots that go back and forth between people, most often while they talk.",
+      "text": "Shots that go back and forth between people, most often while they talk. In each we often look past the shoulder of one at the other.",
       "source": "film-art",
       "at": "glossary, page G-4",
       "topic": "Cutting"
@@ -6847,6 +7903,20 @@
       "topic": "Frame"
     },
     {
+      "term": "Slow motion",
+      "text": "More frames are shot in a second than are shown, so that everything takes longer.",
+      "source": "film-art",
+      "at": "pages 166 and 167",
+      "topic": "Moving"
+    },
+    {
+      "term": "Soft light",
+      "text": "Light that is spread out, with pale shadows and gentle edges, like a cloudy day.",
+      "source": "film-art",
+      "at": "page 125",
+      "topic": "Light"
+    },
+    {
       "term": "Sound bridge",
       "text": "The sound of one scene goes on for a moment into the next, or the sound of the next is heard before it begins.",
       "source": "film-art",
@@ -6866,6 +7936,20 @@
       "source": "film-art",
       "at": "glossary, page G-4",
       "topic": "Making"
+    },
+    {
+      "term": "Split screen",
+      "text": "Two or more pictures on the screen at once, each in a frame of its own.",
+      "source": "film-art",
+      "at": "page 185",
+      "topic": "Frame"
+    },
+    {
+      "term": "Steadicam",
+      "text": "A mount that is worn on the body. The operator can walk and climb stairs, and the picture seems to float.",
+      "source": "film-art",
+      "at": "pages 196 and 197",
+      "topic": "Moving"
     },
     {
       "term": "Story",
@@ -6889,6 +7973,13 @@
       "topic": "Ideas"
     },
     {
+      "term": "Subgenre",
+      "text": "A kind of film within a larger kind, with habits of its own that last. Alien invasions are one within science fiction.",
+      "source": "film-art",
+      "at": "page 331",
+      "topic": "Ideas"
+    },
+    {
       "term": "Superimposition",
       "text": "More than one picture, one over the other, in the same shot.",
       "source": "film-art",
@@ -6903,6 +7994,13 @@
       "topic": "Sound"
     },
     {
+      "term": "Telephoto lens",
+      "text": "A long lens, which makes distant things large. It squeezes near and far together.",
+      "source": "film-art",
+      "at": "page 169",
+      "topic": "Frame"
+    },
+    {
       "term": "Three-point lighting",
       "text": "A common way to light a scene from three directions: from behind, a bright main light, and a weaker one to balance it.",
       "source": "film-art",
@@ -6915,6 +8013,20 @@
       "source": "film-art",
       "at": "glossary, page G-4",
       "topic": "Moving"
+    },
+    {
+      "term": "Time-lapse",
+      "text": "One frame is shot every minute, every hour, or even every day. A flower opens in a moment.",
+      "source": "film-art",
+      "at": "page 167",
+      "topic": "Moving"
+    },
+    {
+      "term": "Tinting",
+      "text": "A finished film is put into dye. The bright parts take on its colour, such as blue for a night.",
+      "source": "film-art",
+      "at": "page 163",
+      "topic": "Light"
     },
     {
       "term": "Top lighting",
@@ -6959,11 +8071,25 @@
       "topic": "Story"
     },
     {
+      "term": "Voice-over",
+      "text": "A voice that speaks over the pictures. It can be someone in the story, thinking or remembering, or someone we never meet.",
+      "source": "film-art",
+      "at": "pages 88 and 265",
+      "topic": "Sound"
+    },
+    {
       "term": "Whip pan",
       "text": "The camera turns to the side so fast that the picture blurs into streaks. It can hide a cut from one scene to the next.",
       "source": "film-art",
       "at": "glossary, page G-4",
       "topic": "Moving"
+    },
+    {
+      "term": "Wide-angle lens",
+      "text": "A lens that takes in a lot. It makes near and far seem further apart, and bends straight lines near the edges.",
+      "source": "film-art",
+      "at": "page 168",
+      "topic": "Frame"
     },
     {
       "term": "Wipe",
@@ -6974,7 +8100,7 @@
     },
     {
       "term": "Zoom lens",
-      "text": "A lens that can be changed during a shot. One way it enlarges the picture and flattens it, and the other way it does the opposite.",
+      "text": "A lens that can be changed during a shot. Towards long it enlarges the picture and flattens it. Towards wide it does the opposite.",
       "source": "film-art",
       "at": "glossary, page G-4",
       "topic": "Frame"
