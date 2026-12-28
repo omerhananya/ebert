@@ -941,3 +941,54 @@ test('a phone turned on its side is asked to stand, and then the page is where i
   assert.deepEqual(errors, []);
   await own.close();
 });
+
+test('a chapter on a whole film opens once the film has been seen, or when it is asked to', async () => {
+  const { page, phone: own, errors } = await phone();
+  const told = page.getByRole('heading', { name: 'What it does to you' }), waits = page.getByText('This has spoilers.');
+  await visit(page, 'guide/tokyo-story');
+  await waits.waitFor();
+  assert.equal(await told.count(), 0);
+  assert.equal(await page.getByText('The shots between the scenes.').count(), 0);
+  await page.getByRole('button', { name: 'Read it anyway' }).evaluate((b: HTMLElement) => b.click());
+  await told.waitFor();
+  assert.equal(await waits.count(), 0);
+  await visit(page, 'guide/suspense'); // an idea gives no film away
+  await told.waitFor();
+  // Once it is watched, nothing waits.
+  await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    got.result.films.push({ ...got.result.films[0], id: 'tokyo-story-1953', title: 'Tokyo Story', year: 1953, shortLink: 'https://boxd.it/ts', seen: true });
+    kv.put(got.result, 'library'); kv.put('from the chapter test', 'version');
+  }; all.oncomplete = () => { asked.result.close(); done(); }; }; }));
+  await visit(page, 'guide/tokyo-story');
+  await told.waitFor();
+  assert.equal(await waits.count(), 0);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('back from a chapter leads to the term it was opened from, in the Glossary as it was left', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'guide/glossary');
+  const row = page.locator('.every-word button[data-term="Long take"]');
+  await row.waitFor();
+  await page.evaluate(() => scrollTo(0, 900));
+  await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 900);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const press = (where: ReturnType<Page['locator']>) => where.evaluate((el: HTMLElement) => el.click());
+  await press(row);
+  await press(page.locator('.term-card .onto'));
+  await until('the chapter is open', async () => /^guide\/(?!glossary)/.test(await at(page)));
+  await press(page.getByRole('link', { name: 'Back to Glossary' }));
+  await until('the Glossary is back', async () => await at(page) === 'guide/glossary');
+  await until('it is where it was left', async () => await page.evaluate(() => scrollY) === 900);
+  // From one chapter to another, and back to the first.
+  await visit(page, 'guide/moonrise-kingdom');
+  await press(page.getByRole('button', { name: 'Read it anyway' }));
+  await press(page.locator('.lesson [aria-haspopup="dialog"]').filter({ hasText: 'shoulder' }).first());
+  await press(page.locator('.term-card .onto'));
+  await until('the other chapter is open', async () => await at(page) !== 'guide/moonrise-kingdom');
+  await press(page.getByRole('link', { name: 'Back to Moonrise Kingdom' }));
+  await until('the first is back', async () => await at(page) === 'guide/moonrise-kingdom');
+  assert.deepEqual(errors, []);
+  await own.close();
+});

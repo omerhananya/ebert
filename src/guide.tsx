@@ -1,5 +1,5 @@
 // The Guide: how films work, and what that does to someone watching. It has parts, and each part has chapters. Everything drawn in it explains something, and plays by itself.
-import { partsOf } from './way.ts';
+import { isBack, partsOf, wayUp } from './way.ts';
 import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
@@ -12,7 +12,7 @@ import { Beads } from './pages.tsx';
 import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown, printed } from './parts.tsx';
 import { openNew } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
-import { namedAs, shownAs, wantNamed, wantStrangers } from './details.ts';
+import { isRead, namedAs, shownAs, wantLarge, wantNamed, wantStrangers } from './details.ts';
 import { between, COOL, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { useStore } from './store.ts';
 import { Sort } from './sort.tsx';
@@ -23,11 +23,11 @@ import { posterUrl } from './tmdb.ts';
 export function GuidePage({ page, from }: { page: string; from: string }) {
   useOpenTop();
   const { library } = useStore(), film = library.films.find((f) => f.id === partsOf(from)[0]), look = useLook(film);
-  const chapter = CHAPTERS.find((c) => c.id === page), part = PARTS.find((p) => p.id === page), tail = film ? `/${from}` : '';
+  const chapter = CHAPTERS.find((c) => c.id === page), part = PARTS.find((p) => p.id === page), [over, on] = partsOf(wayUp()), under = over === 'guide' ? CHAPTERS.find((c) => c.id === on)?.name ?? (on === 'glossary' ? 'Glossary' : undefined) : undefined, tail = film ? `/${from}` : '';
   return (
     <>
       <div class="manual">{chapter ? <Lesson key={page} chapter={chapter} tail={tail} /> : part ? <Chapters key={page} part={part} /> : page === 'glossary' ? <Glossary /> : <Front />}</div>
-      {page && <div class="manual-top" style={film && tint(look)}><Top back={film?.title ?? (chapter ? partOf(page)!.name : 'Guide')} film={film} /></div>}
+      {page && <div class="manual-top" style={film && tint(look)}><Top back={under ?? film?.title ?? (chapter ? partOf(page)!.name : 'Guide')} film={under ? undefined : film} /></div>}
     </>
   );
 }
@@ -79,7 +79,7 @@ function useClears(box: RefObject<HTMLElement | null>, names: string) {
   useLayoutEffect(() => {
     const follow = () => {
       const end = box.current!.parentElement!.querySelector('.pinned')!.getBoundingClientRect().bottom;
-      clear(box.current!.querySelectorAll<HTMLElement>(names), end - 4);
+      clear(box.current!.querySelectorAll<HTMLElement>(names), end - 4, 30);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });
@@ -114,7 +114,7 @@ const onLines = (name: string) => {
 /** Names on three ribbons, as the pillars are on a film's page: the chapters of a part. All are as large as the longest allows. */
 function Knots({ to }: { to: { id: string; name: string; says: string }[] }) {
   const { box, beads } = useBeads(), longest = Math.max(...to.flatMap((o) => onLines(o.name).map((l) => l.length)));
-  useClears(box, 'a');
+  useClears(box, '.word > span, .caption'); // line by line, as on a film's page
   return (
     <div class="knots" ref={box as Ref<HTMLDivElement>}>
       <Picture class="threads" draw={(g, w, h, t) => drawKnots(g, w, h, t, [WARM, PALE, COOL], beads(g).map((b) => b.y))} />
@@ -175,24 +175,29 @@ function Idea({ id, says = [] }: { id: string; says?: string[] }) {
   );
 }
 
+const HIDDEN = 0.45; // how far a large poster can move up, as a part of the page's width: its foot is then still in the dark under the film's name
 /** Films with their posters, and what to look for in them. A touch opens one. The first of them is large. */
 function Films({ films, pillar }: { films: (Named & { text?: string })[]; pillar?: Pillar }) {
-  const { library, meta, named } = useStore();
-  const rows = films.map((film) => { const known = findFilm(library.films, film); return { film, known, poster: (known && meta[known.id]?.poster) || named[namedAs(film)]?.poster || null }; });
+  const { library, meta, looks, named } = useStore();
+  const rows = films.map((film, i) => {
+    const known = findFilm(library.films, film), own = known && meta[known.id]?.poster, other = named[namedAs(film)];
+    // The large one is the poster of the film's own page. Until that is chosen its place is dark, so that no other one shows first.
+    return { film, known, poster: own || (i ? other?.poster : other?.large?.poster) || null, waits: !own && !!other?.poster, empty: own ? isRead(known) ? looks[known.id].place?.empty ?? 0 : 0 : other?.large?.empty ?? 0 };
+  });
   const which = films.map(namedAs).join(), unread = rows.filter((r) => r.poster && !(r.known && meta[r.known.id])).map((r) => r.poster!).join();
-  useEffect(() => { void wantNamed(films); }, [which]);
+  useEffect(() => { void wantNamed(films).then(() => wantLarge(films[0])); }, [which]);
   // Their colours are read ahead, so that their pages open with them.
   useEffect(() => { let here = true; if (unread) void wantStrangers(unread.split(','), () => here); return () => { here = false; }; }, [unread]);
   return (
     <>
-      {rows.map(({ film, known, poster }, i) => {
+      {rows.map(({ film, known, poster, waits, empty }, i) => {
         const large = !i, title = known?.title ?? film.title, open = known && { href: filmPath(known), onClick: () => shownAs(known, poster) };
-        const picture = poster && <img src={posterUrl(poster, large ? 780 : 342)} alt="" crossOrigin="anonymous" onLoad={() => wasShown(poster)} />;
+        const picture = poster && <img src={posterUrl(poster, large ? 780 : 342)} alt="" style={large && empty ? { objectPosition: `50% calc(var(--page) * ${-Math.min(HIDDEN, (empty / 90) * 1.5)})` } : undefined} crossOrigin="anonymous" onLoad={() => wasShown(poster)} />;
         const inside = <>
           {large ? picture : <span class="poster">{picture}</span>}
           <span class="said-of"><span class="film-name">{title}</span><span class="caption">{film.year}{known && isWatched(library, known) && '. Seen'}</span>{film.text && <span class="prose">{film.text}</span>}</span>
         </>;
-        const look = large ? (poster ? 'star' : 'star bare') : 'told-of';
+        const look = large ? (poster || waits ? 'star' : 'star bare') : 'told-of';
         // What the reader kept there stays on the film's page. Here is only the way to it.
         const kept = known && pillar && isWatched(library, known) ? momentsAbout(library, known.id, pillar)[0] : undefined;
         return open ? <Fragment key={film.tmdbId}><a class={kept ? `${look} with-moment` : look} {...open}>{inside}</a>{kept && <a class={large ? 'your-moment' : 'your-moment beside'} href={filmPath(known!, pillar)}><i />Your moment, {clockOf(kept.at)}</a>}</Fragment> : <button key={film.tmdbId} class={look} onClick={() => openNew({ ...film, poster })}>{inside}</button>;
@@ -201,6 +206,9 @@ function Films({ films, pillar }: { films: (Named & { text?: string })[]; pillar
   );
 }
 
+/** Whole films that were opened without having been seen, until the app is closed. */
+const opened = new Set<string>();
+
 function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
   const { id, name, when, ask, is, does, drawing, ways, more = [], films, after, at, source } = chapter, { library, packs } = useStore();
   const book = BOOKS.find((b) => b.id === source)!, found = passages(chapter, library, packs), tone = WAVES[1];
@@ -208,7 +216,22 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
   const part = partOf(id)!, then = part.chapters.at(-1) === id ? PARTS[PARTS.indexOf(part) + 1] : undefined, next = then && tail ? named(then.chapters[0]) : then;
   const onto: Leads = (term) => { const to = chapterOf(term); return to && to !== chapter ? `#/guide/${to.id}${tail}` : undefined; };
   const idea = (by: Chapter['drawing']['by']) => drawing.by === by && <Idea id={id} says={drawing.says} />;
+  // A chapter on a whole film gives the film away, so it waits until that has been seen.
+  const whole = part.id === 'whole-films' ? films![0] : undefined, known = whole && findFilm(library.films, whole), [, look] = useState(0), sealed = !!whole && !opened.has(id) && !(known && isWatched(library, known));
+  const onward = next && <a class="onward label hot" href={`#/guide/${next.id + tail}`}>Next: {next.name}</a>;
   const last = at.lastIndexOf(' '), [told, setTold] = useState<Meaning | null>(null), tell: Tell = (term) => setTold(meaning(term));
+  if (sealed) return (
+    <>
+      <Head name={name} scene={id} inside calms />
+      <div class="idea"><p>{ask}</p></div>
+      <section class="lesson sealed">
+        <p class="prose">This has spoilers.</p>
+        <Films films={[{ ...whole, text: undefined }]} />
+        <button class="btn label wide" onClick={() => { opened.add(id); look((n) => n + 1); }}>Read it anyway</button>
+      </section>
+      {onward}
+    </>
+  );
   return (
     <>
       <Head name={name} scene={id} inside calms />
@@ -230,7 +253,7 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
         {found.length > 0 && <section><h2>In your films</h2>{found.map((p) => <Shown key={p.film.id} {...p} />)}</section>}
       </div>
       {told && <Card term={asTerm(told)} by={<From cited={told} />} onto={onto(told.term)} onClose={() => setTold(null)} />}
-      {next && <a class="onward label hot" href={`#/guide/${next.id + tail}`}>Next: {next.name}</a>}
+      {onward}
     </>
   );
 }
@@ -326,8 +349,12 @@ function Live({ term, away, open, step, turnTo, hold }: { term: string; away: bo
 
 /** Every term the Guide knows, and those that only a pack explains, with a menu in the corner to choose what they are about. */
 const ABOUT = Object.fromEntries(['All', ...TOPICS].map((name) => [name, null]));
+/** How the Glossary was left, for whoever comes back to it from a chapter. */
+let left: { topic: Meaning['topic'] | null; now: string } | undefined;
+
 function Glossary() {
-  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), [held, setHeld] = useState(false), [slip, setSlip] = useState<HTMLElement>(), step = useRef<Step>({ peek: () => '', back: () => {} });
+  const [was] = useState(() => (isBack() ? left : undefined));
+  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(was?.topic ?? null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => was?.now ?? (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), [held, setHeld] = useState(false), [slip, setSlip] = useState<HTMLElement>(), step = useRef<Step>({ peek: () => '', back: () => {} });
   const all = useMemo(() => {
     const known = new Set(TERMS.map((m) => m.term.toLowerCase()));
     const others = [...packs.values()].flatMap((pack) => pack.terms.map((term) => ({ term, pack }))).filter(({ term }) => !known.has(term.term.toLowerCase()) && known.add(term.term.toLowerCase()));
@@ -335,6 +362,7 @@ function Glossary() {
   }, [packs]);
   const list = topic ? all.filter((m) => m.topic === topic) : all, on = list.some((m) => m.term === now) ? now : list[0].term;
   const chosen = all.find((m) => m === open), chapter = open && chapterOf(open.term);
+  left = { topic, now: on };
   return (
     <>
       <div class="narrower">

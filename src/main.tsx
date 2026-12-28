@@ -85,8 +85,8 @@ function App() {
   useLayoutEffect(() => {
     // A tab, a part of the Guide seen from one of its chapters, a chapter seen from a film it names, or a film's page seen from one of its own pages or from the Guide, is found again where it was left.
     const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !EVENING.test(partsOf(last.current)[2] ?? '')) || page === 'guide' && !isTab && !mode && (last.current.startsWith('film/') || above(last.current).at(-1) === path);
-    // So is any page that another film was opened from.
-    const back = isBack() && last.current.startsWith('film/') && !(film && last.current.startsWith(`film/${film.id}/`));
+    // So is any page that another film, or a chapter of the Guide, was opened from.
+    const back = isBack() && /^(film|guide)\//.test(last.current) && !(film && last.current.startsWith(`film/${film.id}/`));
     last.current = path;
     scrollTo(0, isTab || inside || back ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen

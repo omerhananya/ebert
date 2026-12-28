@@ -12,7 +12,11 @@ import { isPast, type Meta } from './tmdb.ts';
 interface PackFile { slug: string; hash: string; pack: Pack }
 
 /** The number and poster of a film that need not be on this phone. */
-export interface Named { tmdbId: number; poster: string | null; at: string }
+export interface Named {
+  tmdbId: number; poster: string | null; at: string;
+  /** The one it is shown with at full width, by the rules for a film's own page, and how many of its 90 rows are empty at the top. */
+  large?: { poster: string; empty: number };
+}
 
 export const state = {
   ready: false,
