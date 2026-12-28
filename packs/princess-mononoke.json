@@ -201,6 +201,17 @@
       "year": 2020,
       "url": "https://search.worldcat.org/isbn/9781260056082",
       "access": "first-hand"
+    },
+    {
+      "id": "dotline",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "director and writer",
+      "outlet": "1995 project proposal, quoted at The Dot and Line",
+      "year": 2017,
+      "access": "second-hand",
+      "url": "https://dotandline.net/princess-mononoke-quote-hayao-miyazaki-1d68ffdd5a2a/",
+      "quotedBy": "The Dot and Line"
     }
   ],
   "lines": [
@@ -218,6 +229,16 @@
       "text": "dialogue that didn’t sound like Saturday morning cartoons",
       "person": "Neil Gaiman",
       "source": "gaiman-cast"
+    },
+    {
+      "text": "It’s a war between the gods and mankind and Ashitaka is trying to mediate",
+      "person": "Atsushi Okui",
+      "source": "okui"
+    },
+    {
+      "text": "even in the middle of hatred and killings, there are things worth living for",
+      "person": "Hayao Miyazaki",
+      "source": "dotline"
     }
   ],
   "pillars": {
