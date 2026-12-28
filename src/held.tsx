@@ -17,7 +17,7 @@ import { go, partsOf } from './way.ts';
 
 const LONG = 450; // ms a finger has to rest before it counts as a long press
 const SLIPS = 9; // px it may move in the meantime
-const SEEN = 420; // ms for which a bead that was just filled can be seen, before it all goes away
+const SEEN = 520; // ms for which a bead that was just filled can be seen, before it all goes away
 
 /** What lies under the finger: a film on this phone, one that is not on it yet, or a note. */
 type Held = { film: string } | { named: Named } | { note: string };
@@ -120,8 +120,8 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
 type Leave = (after?: number, then?: () => void) => void;
 
 /** What is true of it, with a full bead, or what can be done, with an open one. */
-const Row = ({ on, fixed, waits, onPick, children }: { on?: boolean; fixed?: boolean; waits?: boolean; onPick: () => void; children: string }) => (
-  <button class="held-row" aria-pressed={on} disabled={fixed} aria-busy={waits} onClick={onPick}><span>{children}</span><span class={on ? 'reach full' : waits ? 'reach half' : 'reach'} aria-hidden="true" /></button>
+const Row = ({ on, fixed, waits, onPick, children }: { on?: boolean; fixed?: boolean; waits?: boolean; onPick: () => void; children: ComponentChildren }) => (
+  <button class="held-row" aria-pressed={on} disabled={fixed} aria-busy={waits} data-sent={on ? 'yes' : waits ? 'going' : 'no'} onClick={onPick}><span>{children}</span><i class="fills" aria-hidden="true" /></button>
 );
 
 const Head = ({ title, says, children }: { title: string; says: string; children: ComponentChildren }) => (
@@ -142,7 +142,7 @@ function OfFilm({ film, leave }: { film: Film; leave: Leave }) {
       <Row on={pinned} onPick={() => change(() => (pinned ? passOver(film) : edit((l) => choose(l, film.id, today()))))}>Tonight</Row>
       {had.lists && <Row on={onList} onPick={() => change(() => edit((l) => list(l, film.id, !onList)))}>Watchlist</Row>}
       {had.undone && <Row on={watched} onPick={() => change(() => markWatched(film, !watched))}>Watched</Row>}
-      {had.asks && <Row on={request.done} waits={request.sending} onPick={() => { if (!request.sending && !request.done) void request.send().then((sent) => { if (sent) leave(SEEN * 2); }); }}>{request.done ? 'Pack requested' : 'Request a pack'}</Row>}
+      {had.asks && <Row on={request.done} waits={request.sending} onPick={() => { if (!request.sending && !request.done) void request.send().then((sent) => { if (sent) leave(SEEN * 2); }); }}><span aria-hidden={request.done}>Request a pack</span><span aria-hidden={!request.done}>Pack requested</span></Row>}
       {request.failed && <p class="caption soft" role="alert">{request.failed}</p>}
     </div>
   );

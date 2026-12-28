@@ -261,7 +261,7 @@ function NoPack({ film }: { film: Film }) {
   return (
     <div class="requesting">
       <button class={moving() ? 'btn label request' : 'btn label request at-once'} data-sent={done ? 'yes' : sending ? 'going' : 'no'} aria-disabled={sending || done} onClick={send}>
-        <span><span aria-hidden={done}>Request a pack</span><span aria-hidden={!done}>Pack requested</span></span><i />
+        <span><span aria-hidden={done}>Request a pack</span><span aria-hidden={!done}>Pack requested</span></span><i class="fills" />
       </button>
       <p class="body soft" role="alert">{failed}</p>
     </div>

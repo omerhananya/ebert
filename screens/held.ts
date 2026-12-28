@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Locator, Page } from 'playwright';
-import { at, FILM, kept, phone, until, visit } from './help/phone.ts';
+import { API } from '../src/api.ts';
+import { at, FILM, kept, META, phone, until, visit } from './help/phone.ts';
 
 /** A finger that comes down on something, stays `long` ms, maybe slides a little, and is lifted. */
 const press = (what: Locator, long = 600, slides = 0) => what.first().evaluate((el, [long, slides]) => new Promise<void>((done) => {
@@ -118,5 +119,31 @@ test('the menu opens just below the finger, and is always whole', async () => {
   await press(page.locator('.shelf button')); // at the foot of the screen
   await menu(page).waitFor();
   assert.ok(Math.abs((await place()).below - 44) <= 1, `${(await place()).below} below`);
+  await own.close();
+});
+
+test('asking for a pack in the menu fills the same ribbon as on the page of the film', async () => {
+  const { page, phone: own } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const open = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
+  await page.route(`${API}/films**`, (route) => route.fulfill({ headers: open, json: { film: { ...META, tmdbId: 949 } } }));
+  let free = () => {}, asked = 0;
+  await page.route(`${API}/requests`, async (route) => { asked++; await new Promise<void>((done) => { free = done; }); await route.fulfill({ headers: open, json: { url: 'https://example.com/1' } }); });
+  const ribbon = (of: string) => page.locator(`${of} > .fills`).evaluate((el) => { const { clipPath, transitionDuration, transitionTimingFunction } = getComputedStyle(el, '::after'); return { open: clipPath, transitionDuration, transitionTimingFunction }; });
+  await visit(page, 'film/heat-1995');
+  await page.locator('.request').waitFor();
+  const there = await ribbon('.request');
+  await visit(page, 'films');
+  await press(page.locator('.band[data-film="heat-1995"]'));
+  const ask = menu(page).locator('.held-row', { hasText: 'Request a pack' });
+  await ask.waitFor();
+  assert.deepEqual(await ribbon('.held-row[data-sent=no]:last-of-type'), there);
+  await ask.tap();
+  await until('it is on its way', async () => asked === 1 && await ask.getAttribute('data-sent') === 'going');
+  const part = () => ask.locator('.fills').evaluate((el) => Number(/([\d.]+)%/.exec(getComputedStyle(el, '::after').clipPath)?.[1] ?? 0));
+  const early = await part(); await page.waitForTimeout(300);
+  assert.ok(await part() < early, 'it does not fill'); // what is still cut off on the right
+  free();
+  await gone(page);
   await own.close();
 });

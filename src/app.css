@@ -163,17 +163,19 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening .btn { margin-top: 6px; }
 /* Request a pack: an open bead, a ribbon that fills while it is sent, and a full bead. Both sayings take one place, so nothing moves. */
 .request { width: 100%; min-height: 56px; font-size: min(2rem, 11.5vw); letter-spacing: -.02em; text-decoration: none; }
-.request > span { display: grid; white-space: nowrap; }
-.request > span > span { grid-area: 1 / 1; transition: opacity var(--comes) var(--ease); }
-.request > span > [aria-hidden=true] { opacity: 0; }
-.request i { position: relative; flex: 1; min-width: 40px; height: 24px; -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
-.request i::before, .request i::after { content: ""; position: absolute; inset: 0; }
-.request i::before { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--ground) 8.5px, var(--accent) 9px 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 22px) 3px no-repeat; }
-.request i::after { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--accent) 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 12px) 8px no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path var(--comes) var(--ease-comes); }
-.request[data-sent=going] i::after { clip-path: inset(0 26px 0 0); transition: clip-path 1.6s var(--ease-comes); }
-.request[data-sent=yes] i::after { clip-path: inset(0); }
+/* What it says before and after lies in one place, and the old words are gone before the new ones come. */
+:is(.request, .held-row) > span { display: grid; white-space: nowrap; }
+:is(.request, .held-row) > span > span { grid-area: 1 / 1; transition: opacity var(--goes) var(--quick) var(--ease-comes); }
+:is(.request, .held-row) > span > [aria-hidden=true] { opacity: 0; transition: opacity var(--quick) var(--ease-goes); }
+/* An open ribbon and bead that fills along its length, with each touch or while something is being sent. */
+.fills { position: relative; flex: 1; min-width: 40px; height: 24px; -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
+.fills::before, .fills::after { content: ""; position: absolute; inset: 0; }
+.fills::before { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--ground) 8.5px, var(--accent) 9px 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 22px) 3px no-repeat; }
+.fills::after { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--accent) 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 12px) 8px no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path var(--comes) var(--ease-comes); }
+[data-sent=going] > .fills::after { clip-path: inset(0 26px 0 0); transition: clip-path 1.6s var(--ease-comes); }
+[data-sent=yes] > .fills::after { clip-path: inset(0); }
 .request[data-sent=yes] { cursor: default; }
-.request.at-once *,.request.at-once i::after { transition: none; }
+.request.at-once *, .request.at-once .fills::after { transition: none !important; }
 .requesting { width: 100%; }
 .requesting p:empty { display: none; }
 .weave { position: relative; display: grid; gap: 26px; padding: 66px 112px 32px var(--space-4); }
@@ -865,7 +867,7 @@ main:focus { outline: none; } /* it only gives a screen reader its place */
 .held-head p { margin: 0; }
 .held-row { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 54px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(1.5625rem, 7.4vw)/1.1 var(--font-voice); letter-spacing: -.01em; text-align: left; white-space: nowrap; cursor: pointer; }
 .held-row[aria-pressed=true] { color: var(--ink); }
-.held-row .reach { flex: 0 1 148px; min-width: 44px; margin-left: auto; }
+.held-row .fills { flex: 0 1 148px; min-width: 44px; margin: 0 2px 0 auto; --accent: var(--own); }
 .held-note { box-sizing: border-box; margin-bottom: 14px; padding: 22px; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); color: var(--print); transform: rotate(-.6deg); }
 .held-note p { margin: 0; font: 400 1.5rem/1.25 var(--font-voice); overflow-wrap: anywhere; }
 .held-note .caption { margin-top: 6px; font: 400 .875rem/1.3 var(--font-app); opacity: .7; }
@@ -876,4 +878,4 @@ main:focus { outline: none; } /* it only gives a screen reader its place */
 .long-press.on .haze { transition: opacity var(--comes) var(--ease); }
 /* The words are whole as the poster lands. */
 .long-press.on :is(.held-head > div, .held-row, .score, .held-note) { transition: opacity var(--goes) calc(var(--comes) - var(--goes)) var(--ease-comes); }
-.long-press.still * { transition: none; }
+.long-press.still *, .long-press.still .fills::after { transition: none !important; }

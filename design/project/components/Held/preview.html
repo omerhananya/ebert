@@ -1,9 +1,9 @@
 <!-- @dsCard group="Controls" height=560 width=390 subtitle="What a long press on a film brings up" -->
 <link rel="stylesheet" href="../app.css">
 <main style="position:relative;height:560px;--own:#e0965f"><div class="long-press on" style="position:absolute;height:560px"><div class="haze"></div><div class="held" style="top:70px"><div class="held-head"><span class="lifted"><canvas style="width:118px;height:177px;border-radius:10px"></canvas></span><div><h2 style="--long:9">A film</h2><p class="caption soft">Its director, 1972</p></div></div>
-<button class="held-row" aria-pressed="false"><span>Tonight</span><span class="reach"></span></button><button class="held-row" aria-pressed="true"><span>Watchlist</span><span class="reach full"></span></button><button class="held-row" aria-pressed="false"><span>Watched</span><span class="reach"></span></button><button class="held-row" aria-pressed="false"><span>Request a pack</span><span class="reach"></span></button></div></div></main>
+<button class="held-row" aria-pressed="false" data-sent="no"><span>Tonight</span><i class="fills"></i></button><button class="held-row" aria-pressed="true" data-sent="yes"><span>Watchlist</span><i class="fills"></i></button><button class="held-row" aria-pressed="false" data-sent="no"><span>Watched</span><i class="fills"></i></button><button class="held-row" aria-pressed="false" data-sent="no"><span>Request a pack</span><i class="fills"></i></button></div></div></main>
 <script>
 const g = document.querySelector('canvas').getContext('2d'), c = g.canvas; c.width = 236; c.height = 354;
 g.fillStyle = '#1c1416'; g.fillRect(0, 0, 236, 354); g.fillStyle = '#e0965f'; g.beginPath(); g.arc(118, 130, 62, 0, 7); g.fill(); g.fillStyle = '#5d2f2a'; g.fillRect(0, 236, 236, 118);
-document.querySelectorAll('.held-row').forEach((b) => { b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.lastChild.className = on ? 'reach full' : 'reach'; }; });
+document.querySelectorAll('.held-row').forEach((b) => { b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.dataset.sent = on ? 'yes' : 'no'; }; });
 </script>
