@@ -320,24 +320,28 @@ export function drawSink(g: Pen, W: number, H: number, image: CanvasImageSource 
   return drawn;
 }
 
-/** The curtain over the Films page, 390 by 318 at its own size. Each fold takes a colour of its own, and `lift` from 0 to 1 draws it up. */
-export function drawCurtain(g: Pen, W: number, H: number, t: number, folds: string[], lift: number) {
-  const k = W / 390, wide = folds.map((_, i) => 1 + 0.42 * sin(i * 2.4) + 0.2 * sin(i * 5.1)), sum = wide.reduce((a, b) => a + b, 0);
+/** Cloth that hangs from `top` at a width of 390, a strip for each colour. `hem` says how far down each one ends, and `n` sets one cloth apart from another. */
+function hang(g: Pen, t: number, folds: string[], top: number, hem: (i: number) => number, n = 0) {
+  const wide = folds.map((_, i) => 1 + 0.42 * sin(i * 2.4 + n) + 0.2 * sin(i * 5.1 + n)), sum = wide.reduce((a, b) => a + b, 0);
   // It sways more the lower it hangs. Neighbours share an edge, so the cloth never tears.
-  const edge = (x: number, y: number, i: number) => x + (y / 220) ** 1.6 * (sin(t * 0.55 + i * 0.5) * 7 + sin(t * 0.31 + i * 1.1) * 4);
-  g.save(); g.scale(k, k);
+  const edge = (x: number, y: number, i: number) => x + (max(0, y - top) / 220) ** 1.6 * (sin(t * 0.55 + i * 0.5 + n) * 7 + sin(t * 0.31 + i * 1.1 + n) * 4);
   let x = -12;
   folds.forEach((colour, i) => {
-    const w = (wide[i] / sum) * 414, hem = 196 + sin(i * 1.3 + t * 0.5) * 9 + sin(i * 0.55 - t * 0.33) * 13 - lift * 88;
-    g.beginPath(); g.moveTo(edge(x, 0, i), -2);
-    for (let y = 8; y <= hem; y += 8) g.lineTo(edge(x, y, i), y);
-    const a = edge(x, hem, i), b = edge(x + w, hem, i + 1);
-    g.lineTo(a, hem); g.quadraticCurveTo((a + b) / 2, hem + 15, b, hem);
-    for (let y = hem; y >= 0; y -= 8) g.lineTo(edge(x + w, y, i + 1), y);
-    g.lineTo(edge(x + w, 0, i + 1), -2); g.closePath();
+    const w = (wide[i] / sum) * 414, foot = hem(i);
+    g.beginPath(); g.moveTo(edge(x, top, i), top - 2);
+    for (let y = top + 8; y <= foot; y += 8) g.lineTo(edge(x, y, i), y);
+    const a = edge(x, foot, i), b = edge(x + w, foot, i + 1);
+    g.lineTo(a, foot); g.quadraticCurveTo((a + b) / 2, foot + 15, b, foot);
+    for (let y = foot; y >= top; y -= 8) g.lineTo(edge(x + w, y, i + 1), y);
+    g.lineTo(edge(x + w, top, i + 1), top - 2); g.closePath();
     g.fillStyle = colour; g.fill(); g.lineWidth = 2.5; g.strokeStyle = GROUND; g.stroke();
     x += w;
   });
+}
+/** The curtain over the Films page, 390 by 318 at its own size. Each fold takes a colour of its own, and `lift` from 0 to 1 draws it up. */
+export function drawCurtain(g: Pen, W: number, H: number, t: number, folds: string[], lift: number) {
+  g.save(); g.scale(W / 390, W / 390);
+  hang(g, t, folds, 0, (i) => 196 + sin(i * 1.3 + t * 0.5) * 9 + sin(i * 0.55 - t * 0.33) * 13 - lift * 88);
   g.restore();
   wear(g, W, H, 128);
 }
@@ -372,20 +376,17 @@ export function drawSeam(g: Pen, W: number, H: number, t: number, down: number) 
 }
 
 /**
- * A film on the Films page while its poster cannot be shown: three worn ribbons cross the band above the name, in the film's colours. How they
- * cross comes from the film's own `name`, so each one is different and always the same. `foot` is where the name begins.
+ * A film on the Films page while its poster cannot be shown: the curtain over the page hangs on into its band, in the film's own colours. How
+ * the strips fall comes from its `name`, so each film has its own and always the same. `foot` is where the name begins, and they end above it.
  */
 export function drawUnseen(g: Pen, W: number, H: number, t: number, name: string, colours: string[], foot: number) {
   let n = 7;
   for (const c of name) n = (n * 31 + c.charCodeAt(0)) % 9973;
-  const k = W / 390, top = (BEGINS + 26) * k, room = max(20 * k, foot - top), mid = top + room * 0.46, wide = room * (0.3 + (n % 5) * 0.03), long = 74 + (n % 7) * 8;
-  g.lineCap = 'butt'; g.lineJoin = 'round';
-  for (let i = 2; i >= 0; i--) {
-    const points: number[][] = [], turn = n * 0.37 + i * 2.09;
-    for (let x = -12; x <= W + 12; x += 5) points.push([x, mid + wide * sin(x / (long * k) + turn + sin(t * 0.21 + i) * 0.35) * (0.72 + 0.28 * sin(x / (160 * k) + n)) + (i - 1) * 5 * k]);
-    stroke(g, points, [15, 11, 8][i] * k + 6 * k, GROUND); stroke(g, points, [15, 11, 8][i] * k, colours[i]);
-  }
-  wear(g, W, H, 128 * k);
+  const k = W / 390, low = foot / k - 24, high = low - BEGINS;
+  g.save(); g.scale(k, k);
+  hang(g, t, foldsOf([colours]), 0, (i) => max(BEGINS + 12, low - high * (0.16 + 0.12 * sin(i * 1.3 + n + t * 0.4) + 0.1 * sin(i * 0.55 + n * 2 - t * 0.27))), n);
+  g.restore();
+  wear(g, W, H, 128);
 }
 
 /** Darkens what goes on above a poster's first row, so that it is no more than a glow behind the seam. */

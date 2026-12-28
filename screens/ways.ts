@@ -395,13 +395,13 @@ test('without a connection the names on the shelf stand clear of the dark at its
   await own.close();
 });
 
-test('without a connection ribbons cross the films whose posters are not there, and with one the posters are', async () => {
+test('without a connection the curtain hangs on over the films whose posters are not there, and with one the posters are', async () => {
   for (const online of [false, true]) {
     const { page, phone: own, errors } = await phone({ online });
     await visit(page, 'films');
-    if (online) { await page.getByRole('button', { name: 'Watched', exact: true }).tap(); await page.locator('.band .put img').first().waitFor(); await page.waitForTimeout(900); assert.equal(await page.locator('.band:has(.put img) > .crossing').count(), 0); } else {
-      await page.locator('.band > .crossing').first().waitFor();
-      const drawn = () => page.locator('.band > .crossing').evaluateAll((all) => (all as HTMLCanvasElement[]).slice(0, 2).map((c) => c.toDataURL()));
+    if (online) { await page.getByRole('button', { name: 'Watched', exact: true }).tap(); await page.locator('.band .put img').first().waitFor(); await page.waitForTimeout(900); assert.equal(await page.locator('.band:has(.put img) > .hanging').count(), 0); } else {
+      await page.locator('.band > .hanging').first().waitFor();
+      const drawn = () => page.locator('.band > .hanging').evaluateAll((all) => (all as HTMLCanvasElement[]).slice(0, 2).map((c) => c.toDataURL()));
       await until('they are drawn', async () => { const [a, b] = await drawn(); return a && b && a !== b; }); // no two films are the same
     }
     assert.deepEqual(errors, []);

@@ -21,7 +21,7 @@ for (const [name, note, size, tall, colours] of films) {
 {
   const band = document.createElement('div');
   band.className = 'band'; band.style.cssText = `top:${down - E.BEGINS}px;height:${260 + E.BEGINS}px`;
-  band.innerHTML = '<canvas class="crossing"></canvas><span class="band-name" style="--size:36">Without a connection<span class="caption">1999</span></span>';
+  band.innerHTML = '<canvas class="hanging"></canvas><span class="band-name" style="--size:36">Without a connection<span class="caption">1999</span></span>';
   const all = document.getElementById('bands');
   all.append(band); all.style.height = `${down + 260}px`;
   E.play(band.querySelector('canvas'), (g, w, h, t) => E.drawUnseen(g, w, h, t, 'Without a connection', ['#f18a4f', '#eada5d', '#6cb0e9'], h - 100));

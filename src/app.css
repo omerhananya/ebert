@@ -567,13 +567,13 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .band:active { opacity: 1; }
 .shown { position: absolute; inset: 0; overflow: hidden; clip-path: inset(3px 0 0); /* or a hair of it shows above the seam */ background: var(--ground); transition: opacity var(--comes) var(--ease-comes); }
 .shown.waiting { opacity: 0; }
-.crossing { position: absolute; inset: 0; }
+.hanging { position: absolute; inset: 0; }
 .put { position: absolute; }
 .put .poster { width: 100%; height: 100%; border-radius: 0; }
 .put .poster .voice { display: none; } /* its name is right below */
 .dims { position: absolute; inset: 0; }
 .bare, .unread { background: linear-gradient(to top, var(--ground) calc(27 * var(--u)), transparent calc(74 * var(--u))), var(--surface-raised); }
-:is(.band, .bare, .unread):has(> .crossing) { background: var(--ground); }
+:is(.band, .bare, .unread):has(> .hanging) { background: var(--ground); }
 .seam { position: absolute; left: 0; top: 0; height: calc(54 * var(--u)); }
 .band-name { position: absolute; left: var(--space-4); right: calc(52 * var(--u)); bottom: calc(31 * var(--u)); font: 400 calc(var(--size) * var(--u))/1.02 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }
 .band-name .caption { display: block; margin-top: 6px; color: #cbbfb3; }

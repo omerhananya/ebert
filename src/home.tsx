@@ -85,7 +85,7 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   const read = bare || (film ? isRead(film) : !!look);
   const [late, setLate] = useState(false);
   useEffect(() => { if (read || !near || !poster) return; const wait = setTimeout(() => setLate(true), 4000); return () => clearTimeout(wait); }, [read, near, poster]);
-  // Without a connection it is known almost at once that no poster comes. Then ribbons cross the band, until one does.
+  // Without a connection it is known almost at once that no poster comes. Then the curtain hangs on into the band, until one does.
   const path = film ? state.meta[film.id]?.poster : poster;
   const [came, setCame] = useState<string | null>(null), here = !!path && (came === path || wasSeen(path)), [waited, setWaited] = useState(false);
   useEffect(() => { if (here || !near) return; const wait = setTimeout(() => setWaited(true), navigator.onLine ? 4000 : 400); return () => clearTimeout(wait); }, [here, near]);
@@ -111,7 +111,7 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   }, [top, extend, place, zoom]);
   const inside = (
     <>
-      {unseen && <Picture class="crossing" draw={none} />}
+      {unseen && <Picture class="hanging" draw={none} />}
       {near && !bare && (
         <span class={(read || late) && !unseen ? 'shown' : 'shown waiting'} ref={box}>
           <span class="put" style={{ left: px(-(place?.left ?? 0) * WIDE * zoom), top: px(BEGINS - from), width: px(WIDE * zoom), height: px(high) }}>
