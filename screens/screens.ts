@@ -914,6 +914,7 @@ test('a phone turned on its side is asked to stand, and then the page is where i
     await page.setViewportSize(side ? { width: 852, height: 393 } : { width: 393, height: 852 });
   };
   await visit(page, `film/${FILM}/camera`);
+  await page.getByText('Shot by').first().waitFor(); // it comes in above the text, which then stays in its place and is further down the page
   await page.evaluate(() => scrollTo(0, 260));
   await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))); // so that the app has heard of it
