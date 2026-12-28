@@ -9,6 +9,93 @@ const dim = (colour: string, much: number) => mix(colour, GROUND, much);
 const beat = (t: number, each: number, at: number, long: number) => { const k = turn(t, each) - at; return ease(k / 0.35) * (1 - ease((k - long) / 0.35)); };
 
 export const CRAFT_IDEAS: Record<string, Idea> = {
+  // Three walls on the way to a light, each one higher, while a fuse burns down.
+  'goals-and-obstacles': {
+    high: 196,
+    draw(g, t) {
+      const now = turn(t + 2, 9) / 9, q = min(1, now / 0.86), walls = [96, 178, 260], highs = [30, 52, 78], F = 168, X = 24 + q * 310, y = walls.reduce((v, w, i) => { const d = (X - w) / 36; return abs(d) < 1 ? max(v, (highs[i] + 26) * (1 - d * d)) : v; }, 0);
+      line(g, [[20, 26], [370, 26]], dim(PALE, 0.3), 4); const end = 20 + 350 * q; line(g, [[min(369, end), 26], [370, 26]], PALE, 6); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU + t * 3, r = 8 + 5 * abs(sin(t * 11 + i * 2.3)); line(g, [[end + cos(a) * 4, 26 + sin(a) * 4], [end + cos(a) * r, 26 + sin(a) * r]], WARM, 3.4); }
+      const lit = X > 318 ? 1 : 0.55; for (let i = 5; i > 0; i--) disc(g, 350, F - 24, 14 + i * 7, dim(WARM, 0.2 * lit - i * 0.02)); 
+      line(g, [[10, F], [380, F]], dim(PALE, 0.8), 5); walls.forEach((x, i) => { const w = box(x - 9, F - highs[i], 18, highs[i]); shape(g, w, dim(COOL, 0.45)); line(g, w, COOL, 5); });
+      disc(g, 350, F - 24, 14, dim(WARM, 0.45 + 0.55 * lit)); line(g, [[350, F], [350, F - 12]], PALE, 6);
+      disc(g, X, F - 15 - y, 13, INK);
+    },
+  },
+  // Two rows. Because everything else is the same, the one thing that is not stands out.
+  parallels: {
+    high: 206,
+    draw(g, t) {
+      const now = floor(turn(t / 1.3 + 0.2, 5));
+      for (const [row, y] of [[0, 56], [1, 150]]) for (let i = 0; i < 5; i++) {
+        const x = 50 + i * 72.5, on = now === i, odd = i === 3 && row === 1, tone = odd ? WARM : row ? COOL : PALE, k = on ? 1 : odd ? 0.9 : 0.62, s = on ? 1.08 : 1, up = (a: number, b: number) => [x + a * s, y + b * s];
+        if (!row) line(g, [[x, y + 34], [x, 116]], dim(INK, on ? 0.9 : 0.25), on ? 4 : 2.6);
+        if (i === 0) disc(g, x, y, 22 * s, dim(tone, k)); if (i === 1) shape(g, [up(-24, 20), up(0, -24), up(24, 20)], dim(tone, k)); if (i === 2) shape(g, box(x - 20 * s, y - 20 * s, 40 * s, 40 * s), dim(tone, k)); if (i === 4) line(g, ring(x, y, 18 * s), dim(tone, k), 8);
+        if (i === 3) { if (odd) shape(g, steps(11, (_, j) => { const a = -PI / 2 + (j / 10) * TAU + sin(t * 1.3) * 0.12, r = (j % 2 ? 12 : 29) * s; return [x + cos(a) * r, y + sin(a) * r]; }), tone); else for (const a of [0, PI / 2]) line(g, [[x - cos(a) * 21 * s, y - sin(a) * 21 * s], [x + cos(a) * 21 * s, y + sin(a) * 21 * s]], dim(tone, k), 13); }
+      }
+    },
+  },
+  // The same pear, of grains that are never twice the same, and of points in a grid.
+  'film-or-digital': {
+    high: 226, says: [[20, 192], [205, 192]],
+    draw(g, t) {
+      const n = floor(t * 7), pear = (u: number, v: number) => { const y = v / 60, wide = y < -0.95 || y > 0.95 ? 0 : y < 0 ? 19 + 24 * (1 + y) ** 2 : 43 * Math.sqrt(1 - (y * 0.95) ** 2) + 2; return abs(u) < wide ? 0.42 + 0.58 * ease((22 - u - v * 0.25) / 58) : 0; };
+      [20, 205].forEach((x, k) => {
+        shape(g, box(x, 20, 165, 160), dim(COOL, 0.13)); g.save(); g.beginPath(); g.rect(x, 20, 165, 160); g.clip();
+        for (let j = 0; j < 20; j++) for (let i = 0; i < 21; i++) { const u = i * 8.25 + 4, v = j * 8.25 + 2, a = turn(sin(i * 127.1 + j * 311.7 + n * 3.7) * 43758.5, 1), b = turn(sin(i * 269.5 + j * 183.3 + n * 6.1) * 24634.6, 1), much = pear(u - 82, v - 88), tone = much ? WARM : COOL, c = much || 0.3; if (k) { g.fillStyle = dim(tone, c); g.fillRect(x + u - 3.6, 20 + v - 3.6, 7.2, 7.2); } else disc(g, x + u + (a - 0.5) * 9, 20 + v + (b - 0.5) * 9, 1.8 + 3.1 * a, dim(tone, min(1, c * (0.65 + b * 0.6)))); }
+        g.restore(); line(g, [[x + 82, 52], [x + 90, 34]], dim(PALE, 1), 5); line(g, box(x, 20, 165, 160), dim(PALE, 0.8), 4);
+      });
+    },
+  },
+  // An eye, the window it looks at, and the eye again.
+  'through-a-look': {
+    high: 172, says: [[20, 126], [146, 126], [272, 126]],
+    draw(g, t) {
+      const now = floor(turn(t / 1.7, 3)), dark = 0.5 + 0.5 * sin(t * 1.8);
+      [20, 146, 272].forEach((x, i) => { const on = now === i, k = on ? 1 : 0.55, X = x + 49, Y = 68; shape(g, box(x, 26, 98, 86), dim(COOL, 0.14 * k));
+        if (i === 1) { const w = box(X - 24, Y - 30, 48, 60); shape(g, w, dim(WARM, 0.9 * k)); g.save(); g.beginPath(); g.rect(X - 24, Y - 30, 48, 60); g.clip(); shape(g, box(X - 24 + 48 * dark, Y - 30, 48, 60), dim(COOL, 0.35 * k)); g.restore(); line(g, w, dim(INK, k), 5); line(g, [[X, Y - 30], [X, Y + 30]], dim(INK, k), 4); }
+        else { const open = i ? 1.15 + 0.12 * sin(t * 5) : 0.72, lid = (s: number) => steps(25, (q) => [X - 36 + q * 72, Y + s * sin(q * PI) * 21 * open]); shape(g, [...lid(-1), ...lid(1).reverse()], dim(INK, k)); disc(g, X + (i ? 0 : 9), Y, 13, dim(COOL, k)); disc(g, X + (i ? 0 : 9), Y, i ? 4.5 : 7, GROUND); line(g, lid(-1), dim(WARM, k), 6); line(g, lid(1), dim(WARM, k), 4); if (i) line(g, steps(13, (q) => [X - 34 + q * 68, Y - 30 - sin(q * PI) * 7]), dim(WARM, k), 6); }
+        line(g, box(x, 26, 98, 86), on ? INK : dim(PALE, 0.7), on ? 5.5 : 4); });
+    },
+  },
+  // On the left the colours that were not to be had. On the right what light alone can do.
+  'watching-old-films': {
+    high: 222, says: [[20, 190], [205, 190]],
+    draw(g, t) {
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const x = 48 + i * 54, y = 48 + j * 52; for (let k = 0; k < 14; k += 2) line(g, steps(5, (q) => { const a = ((k + q) / 14) * TAU + t * 0.25 * (j % 2 ? 1 : -1); return [x + cos(a) * 18, y + sin(a) * 18]; }), dim(PALE, 0.6), 3.4); }
+      const x = 205, lamp = 0.5 + 0.5 * sin(t * 0.8), X = x + between(34, 128, lamp), J = x + 82, side = between(1, -1, lamp); shape(g, box(x, 20, 165, 158), dim(INK, 0.1)); g.save(); g.beginPath(); g.rect(x, 20, 165, 158); g.clip();
+      shape(g, [[X, 30], [J - 70, 180], [J + 70, 180]], dim(INK, 0.3)); shape(g, [[J - 26, 152], [J + 26, 152], [J + side * 96, 176], [J + side * 40, 176]], GROUND); line(g, [[x, 152], [x + 165, 152]], dim(INK, 0.5), 4);
+      const jug = steps(33, (q) => { const v = q * 88, w = 10 + 22 * sin(min(1, max(0, (v - 14) / 74)) * PI) ** 0.8 + (v > 74 ? 5 : 0) + (v < 12 ? 6 : 0); return [w, 66 + v]; }); shape(g, [...jug.map(([w, y]) => [J - w, y]), ...[...jug].reverse().map(([w, y]) => [J + w, y])], dim(INK, 0.24)); for (let i = 0; i < 17; i++) { const u = -0.94 + i * 0.1175; line(g, jug.map(([w, y]) => [J + u * w, y]), dim(INK, max(0.16, 1 - abs(u + side * 0.8) * 0.72)), 5.5); }
+      disc(g, X, 32, 11, INK); g.restore(); line(g, box(x, 20, 165, 158), INK, 5);
+    },
+  },
+  // One thought rests on its reasons, and each reason on moments from the film.
+  'writing-about-a-film': {
+    high: 316, says: [[232, 42], [20, 86], [20, 288]],
+    draw(g, t) {
+      const now = turn(t + 7, 12), k = (from: number) => ease((now - from) / 0.6) * (1 - ease((now - 11.4) / 0.5)), tones = [WARM, PALE, COOL], X = (i: number) => 74 + i * 121;
+      tones.forEach((tone, i) => { const r = k(4 + i * 0.7); if (r) line(g, [[X(i), 122], [between(X(i), 195, r), between(122, 52, r)]], dim(tone, 0.8), 4);
+        for (const s of [-1, 1]) { const m = k(0.4 + i * 1.1 + (s > 0 ? 0.5 : 0)), x = X(i) + s * 28, b = box(x - 23, 222, 46, 54); if (m) line(g, [[x, 222], [between(x, X(i), m), between(222, 146, m)]], dim(tone, 0.8), 4); shape(g, b, dim(tone, 0.12 + 0.2 * m)); line(g, b, dim(tone, 0.35 + 0.65 * m), 4.5); const f = i * 2 + (s > 0 ? 1 : 0), c = dim(INK, 0.3 + 0.7 * m); if (f === 0) disc(g, x, 246, 9, c); if (f === 1) line(g, [[x - 12, 264], [x - 12, 244], [x, 232], [x + 12, 244], [x + 12, 264]], c, 4); if (f === 2) for (let j = 0; j < 3; j++) line(g, steps(9, (q) => [x - 15 + q * 30, 238 + j * 11 + sin(q * 6 + t * 2) * 3]), c, 4); if (f === 3) { line(g, [[x, 266], [x, 240]], c, 4); disc(g, x, 240, 10, c); } if (f === 4) { shape(g, [[x - 7, 262], [x - 7, 236], [x + 9, 249]], c); } if (f === 5) line(g, ring(x, 249, 11), c, 5); } });
+      tones.forEach((tone, i) => { const r = k(2.2 + i * 0.7); shape(g, box(X(i) - 42, 118, 84, 28), dim(tone, 0.25 + 0.75 * r)); }); const o = k(6.6); for (let i = 4; i > 0; i--) disc(g, 195, 50, 24 + i * 8, dim(WARM, (0.18 - i * 0.03) * o)); disc(g, 195, 50, 24, dim(INK, 0.35 + 0.65 * o));
+    },
+  },
+  // Three coats as three readers see them, and the one that the film has to choose.
+  adaptation: {
+    high: 214, says: [[20, 180], [238, 180]],
+    draw(g, t) {
+      const coat = (x: number, y: number, s: number, tone: string, long: number, collar: number, buttons: number) => { const p = (a: number, b: number) => [x + a * s, y + b * s], body = [p(-12, -40), p(-30, -30), p(-42, 14), p(-29, 18), p(-22, -8), p(-23 - long * 5, 34 + long * 16), p(23 + long * 5, 34 + long * 16), p(22, -8), p(29, 18), p(42, 14), p(30, -30), p(12, -40)]; shape(g, body, dim(tone, 0.55)); line(g, [...body, body[0]], tone, 4 * s); line(g, [p(-12, -40), p(0, -40 + collar), p(12, -40)], tone, 4 * s); line(g, [p(0, -40 + collar), p(0, 34 + long * 16)], tone, 3.4 * s); for (let i = 0; i < buttons; i++) disc(g, x + 8 * s, y + (-8 + i * 15) * s, 2.8 * s, INK); };
+      const now = turn(t / 1.6, 3); [[56, 62, WARM, 0, 14, 3], [130, 62, PALE, 1, 26, 2], [92, 142, COOL, 0.4, 8, 4]].forEach(([x, y, tone, long, collar, buttons], i) => { const on = 1 - min(1, abs(turn(now - i + 1.5, 3) - 1.5)) , bob = sin(t * 0.9 + i * 2) * 3; g.globalAlpha = 0.6 + 0.4 * on; coat(x as number, (y as number) + bob, 0.72 + 0.06 * on, tone as string, long as number, collar as number, buttons as number); g.globalAlpha = 1; });
+      const B = box(214, 26, 156, 136); shape(g, B, dim(WARM, 0.12)); shape(g, [[292, 26], [236, 162], [348, 162]], dim(PALE, 0.13 + 0.03 * sin(t * 2))); coat(292, 92, 1.12, mix(WARM, PALE, 0.55), 0.5, 20, 3); line(g, B, INK, 5.5);
+    },
+  },
+  // What the tape holds, and the one line that is picked out of it.
+  'the-conversation': {
+    high: 236, says: [[20, 94], [20, 204]],
+    draw(g, t) {
+      const n = floor(t * 12), talk = (x: number) => sin(x * 0.16 + t * 3) * 17 * abs(sin(x * 0.021 + 0.4)), rough = (x: number, i: number) => (turn(sin(x * 57.3 + n * 5.1 + i * 71) * 43758, 1) - 0.5) * 52, S = turn(t, 8) / 8, X = 20 + min(1, S * 1.25) * 350;
+      for (let i = 0; i < 3; i++) line(g, steps(71, (q) => [20 + q * 350, 52 + rough(20 + q * 350, i) * (0.5 + 0.5 * abs(sin(q * 9 + i)))]), dim([COOL, PALE, COOL][i], 0.75 - i * 0.14), 2.6); line(g, steps(71, (q) => [20 + q * 350, 52 + talk(20 + q * 350)]), dim(WARM, 0.75), 3);
+      line(g, [[20, 164], [370, 164]], dim(WARM, 0.3), 3); const many = max(2, floor((X - 20) / 5)); line(g, steps(many, (q) => [20 + q * (X - 20), 164 + talk(20 + q * (X - 20)) * 1.15]), WARM, 6); disc(g, X, 164 + talk(X) * 1.15, 8, INK); line(g, [[X, 22], [X, 84]], INK, 3.4);
+    },
+  },
   // Far away a whole arm has to swing. Very near, the corner of a mouth is enough.
   acting: {
     high: 214, says: [[20, 184], [205, 184]],

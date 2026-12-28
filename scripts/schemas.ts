@@ -67,7 +67,7 @@ const questions = {
   title: 'Question bank',
   ...list(object({
     id, text, phase: { enum: ['before', 'after', 'rewatch'] },
-    source: { ...object({ author: text, title: text, year }, { page: text, url: https }), anyOf: [{ required: ['page'] }, { required: ['url'] }] },
+    source: { ...object({ author: text, title: text, year }, { page: text, part: text, url: https }), anyOf: [{ required: ['page'] }, { required: ['part'] }, { required: ['url'] }] },
   }, { pillar })), // without a pillar it is about the whole film
 };
 const told = object({ name: text, text: list(text, 1) }), shown = { title: text, year, tmdbId: { type: 'integer', minimum: 1 } };
@@ -79,7 +79,7 @@ const guide = {
     parts: list(object({ id, name: text, idea: oneLine, chapters: cited }), 1),
     chapters: list(object({ id, name: text, ask: oneLine, source: id, at: text, words: { ...list(text, 1), uniqueItems: true }, is: list(text, 1), does: text, drawing: object({ by: { enum: ['is', 'does', 'more'] } }, { says: list(text, 1) }) }, {
       when: text, pillar, ways: object({ each: list(object({ name: text, text }), 2) }, { film: object(shown) }),
-      more: list(told, 1), films: list(object({ ...shown, text }), 1), after: told,
+      more: list(object({ name: text, text: list(text, 1) }, { spoils: object(shown) }), 1), films: list(object({ ...shown, text }), 1), after: told,
     }), 1),
     terms: list(object({ term: text, text, source: id, at: text, topic: { enum: TOPICS } }), 1),
   }),

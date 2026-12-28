@@ -255,6 +255,30 @@
                     "pattern": "\\S"
                   },
                   "minItems": 1
+                },
+                "spoils": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "title",
+                    "year",
+                    "tmdbId"
+                  ],
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "year": {
+                      "type": "integer",
+                      "minimum": 1800,
+                      "maximum": 2200
+                    },
+                    "tmdbId": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
                 }
               }
             },

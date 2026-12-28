@@ -6,7 +6,7 @@ import { PILLARS } from '../src/pack.ts';
 
 test('questions: every pillar and the whole film have some, each with its page', () => {
   for (const about of [...PILLARS.map((p) => [p]), []]) assert.ok(questionsFor('heat-1995', about, []).length >= 12, about.join());
-  for (const q of QUESTIONS) { assert.match(q.text, /\?$/); assert.match(placeOf(q), /^Film Art, page \d+$/); }
+  for (const q of QUESTIONS) { assert.match(q.text, /\?$/); assert.match(placeOf(q), /^Film Art, (page \d+|Writing a Critical Analysis of a Film|Film Adaptations)$/); }
 });
 
 test('questions: the same order every time for a film, another for the next, and those answered last', () => {

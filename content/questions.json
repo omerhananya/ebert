@@ -1,85 +1,1116 @@
 [
-  {"id": "worked-out", "text": "What do you have to work out for yourself, because the film never shows it?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "110"}},
-  {"id": "who-knows", "text": "Do you know more than the people in it, or only as much as they do?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "110"}},
-  {"id": "comes-back", "text": "What from the beginning comes back at the end?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "110"}},
-  {"id": "left-open", "text": "Is anything left open at the end?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "110"}},
-  {"id": "first-known", "text": "What is the first thing you learn, and what does it lead to?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "110"}},
-  {"id": "time-order", "text": "Is it told in the order it happened? What does that order do to you?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "110"}},
-  {"id": "all-of-them", "text": "Do you stay with one of them, or go wherever the story goes?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "110"}},
-  {"id": "inside-head", "text": "How far into their thoughts does the film let you go?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "94"}},
-  {"id": "other-side", "text": "Whose side do you see it from, and how would it look from another’s?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "88"}},
-  {"id": "twice", "text": "Is anything shown or told more than once? What is new the second time?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "82"}},
-  {"id": "makes-happen", "text": "What makes things happen here: people, or something larger than them?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "77"}},
-  {"id": "drops-in", "text": "Does the beginning explain things first, or drop you in the middle?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "86"}},
-  {"id": "what-next", "text": "When it is over, what do you imagine happens next?", "pillar": "story", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "88"}},
-  {"id": "suits", "text": "Does the acting suit the kind of film this is?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "133"}},
-  {"id": "little", "text": "When a face shows little, is it empty, or is it hiding something?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "139"}},
-  {"id": "helped", "text": "What else helps the actor: the light, the camera, or the cutting?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "139"}},
-  {"id": "eyes", "text": "What do someone’s eyes tell you that their words do not?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "134"}},
-  {"id": "hands", "text": "Watch the hands. What do they give away?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "136"}},
-  {"id": "stands", "text": "What does the way someone stands or walks tell you about them?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "135"}},
-  {"id": "changes-face", "text": "Two people face each other. Who has the upper hand, and what in their faces shows it?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "135"}},
-  {"id": "masked", "text": "Who is covering what they feel, and what lets you see it?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "137"}},
-  {"id": "type-or-one", "text": "Is this a kind of person you know from other films, or someone new?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "137"}},
-  {"id": "big-small", "text": "Is the acting close to everyday life, or larger than it? What does that bring?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "137"}},
-  {"id": "two-ways", "text": "Do two actors play in very different ways? What does that say about the two?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "137"}},
-  {"id": "no-words", "text": "Remember a moment without words. What did the actor do?", "pillar": "acting", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "134"}},
-  {"id": "follow-light", "text": "Follow the light or the clothes through one scene. What changes?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "158"}},
-  {"id": "first-look", "text": "In one picture you remember, what do you look at first, and what leads you there?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "158"}},
-  {"id": "again", "text": "Which thing or place keeps coming back?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "158"}},
-  {"id": "curious", "text": "Where does the setting make you curious, or afraid of what comes?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "158"}},
-  {"id": "place-acts", "text": "Does a place in the film do something, as a person would?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "115"}},
-  {"id": "opening-place", "text": "What did the first place you saw make you expect?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "115"}},
-  {"id": "thing-changes", "text": "Which object means more at the end than when you first saw it?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "119"}},
-  {"id": "wears", "text": "What do someone’s clothes tell you, and when do they change?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "119"}},
-  {"id": "colour-shift", "text": "Do the colours change as the story does?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "117"}},
-  {"id": "stands-out", "text": "What stands out from the colours around it, and why that?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "144"}},
-  {"id": "dark", "text": "What does the dark hide, and what do you imagine there?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "125"}},
-  {"id": "face-light", "text": "How is the light on a face you remember, and what does it do to that face?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "125"}},
-  {"id": "uneven", "text": "Is there a picture that feels out of balance? What does it make you wait for?", "pillar": "staging", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "144"}},
-  {"id": "long", "text": "Where does a shot go on for a long time, and what does that do to you?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "215"}},
-  {"id": "near", "text": "Follow how near the camera is through one scene. When does it change?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "215"}},
-  {"id": "moves", "text": "When the camera moves, what is it following?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "215"}},
-  {"id": "keeps", "text": "What does the cutting keep from you?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "262"}},
-  {"id": "outside", "text": "What is just outside the picture, and how do you know?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "186"}},
-  {"id": "from-below", "text": "Where do you look up or down at someone? What does it do here?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "190"}},
-  {"id": "empty-side", "text": "Where is part of the picture left empty, and what do you expect to fill it?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "184"}},
-  {"id": "shows-hides", "text": "When the camera moves, what does it show you, and what does it leave behind?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "202"}},
-  {"id": "on-its-own", "text": "Does the camera ever move without anyone to follow? Where does it take you?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "202"}},
-  {"id": "slowly-in", "text": "Does the camera ever move in slowly? What are you waiting for?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "202"}},
-  {"id": "shaky", "text": "Is the camera ever unsteady, and how does that make you feel?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "199"}},
-  {"id": "slowed", "text": "Is anything slowed down? Why that moment?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "167"}},
-  {"id": "two-places", "text": "Does it cut between two places at once? What do you know that they do not?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "244"}},
-  {"id": "fast-slow", "text": "Where does the cutting speed up or slow down, and what do you feel?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "224"}},
-  {"id": "jumped", "text": "What time is skipped, and how did you know?", "pillar": "camera", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "229"}},
-  {"id": "unseen", "text": "What do you hear that you do not see, and what does it do to you?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "302"}},
-  {"id": "full-bare", "text": "Is the sound full or bare, and where does that change?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "302"}},
-  {"id": "in-time", "text": "Does the sound move in time with the picture?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "302"}},
-  {"id": "whose", "text": "Is this sound in their world, or only for you?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "302"}},
-  {"id": "quiet", "text": "Where does it go quiet, and what does the quiet do?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "265"}},
-  {"id": "other-sound", "text": "Think of one scene with other sounds or music. What would it become?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "265"}},
-  {"id": "look-there", "text": "When does a sound make you look at something?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "265"}},
-  {"id": "tune-back", "text": "Does a tune come back? What has changed since you last heard it?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "278"}},
-  {"id": "tune-whose", "text": "Does any music belong to one person or place?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "278"}},
-  {"id": "in-head", "text": "Do you hear what someone is thinking? What does it tell you that a face could not?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "291"}},
-  {"id": "early-sound", "text": "Does the sound of one scene run into the next? What did you expect to see?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "298"}},
-  {"id": "not-match", "text": "Does any sound not fit the thing that makes it? What does that do?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "302"}},
-  {"id": "about-them", "text": "Does the music or a noise change how you feel about someone?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "309"}},
-  {"id": "sound-pattern", "text": "Which sound keeps coming back, and when?", "pillar": "sound", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "302"}},
-  {"id": "one-thing", "text": "Choose one thing in the film. What is it doing there?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "62"}},
-  {"id": "first-last", "text": "Put the first scene beside the last. What has changed?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "71"}},
-  {"id": "leans", "text": "What does the film lean on most: light, framing, cutting, or sound?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "308"}},
-  {"id": "comes-again", "text": "What is repeated through the film, and is it ever quite the same?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "71"}},
-  {"id": "set-against", "text": "Which two people, places, or things does the film set against each other?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "71"}},
-  {"id": "two-alike", "text": "Which two things does the film ask you to compare?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "71"}},
-  {"id": "whole", "text": "Does everything belong together, or does something stand apart?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "71"}},
-  {"id": "one-line-said", "text": "Does someone say what the film is about? Does the film agree?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "59"}},
-  {"id": "several", "text": "What different things could it mean, and how do they fit together?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "59"}},
-  {"id": "time-made", "text": "What does it show of the time and place it was made in?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "60"}},
-  {"id": "like-good", "text": "Did you like it, and do you think it is good? Are those two different?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "61"}},
-  {"id": "possible", "text": "Did anything seem hard to believe, and did that matter in this film’s world?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "61"}},
-  {"id": "kind", "text": "What kind of film did you think it would be, and what told you?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "351"}},
-  {"id": "kind-breaks", "text": "Where did it do something you did not expect from this kind of film?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "351"}},
-  {"id": "mixed", "text": "Is it more than one kind of film? How do they go together?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "351"}},
-  {"id": "feeling", "text": "Which feelings did it raise, and when did it make you wait for something?", "phase": "after", "source": {"author": "David Bordwell, Kristin Thompson, and Jeff Smith", "title": "Film Art: An Introduction, 12th ed.", "year": 2020, "page": "71"}}
+  {
+    "id": "worked-out",
+    "text": "What do you have to work out for yourself, because the film never shows it?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "110"
+    }
+  },
+  {
+    "id": "who-knows",
+    "text": "Do you know more than the people in it, or only as much as they do?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "110"
+    }
+  },
+  {
+    "id": "comes-back",
+    "text": "What from the beginning comes back at the end?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "110"
+    }
+  },
+  {
+    "id": "left-open",
+    "text": "Is anything left open at the end?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "110"
+    }
+  },
+  {
+    "id": "first-known",
+    "text": "What is the first thing you learn, and what does it lead to?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "110"
+    }
+  },
+  {
+    "id": "time-order",
+    "text": "Is it told in the order it happened? What does that order do to you?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "110"
+    }
+  },
+  {
+    "id": "all-of-them",
+    "text": "Do you stay with one of them, or go wherever the story goes?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "110"
+    }
+  },
+  {
+    "id": "inside-head",
+    "text": "How far into their thoughts does the film let you go?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "94"
+    }
+  },
+  {
+    "id": "other-side",
+    "text": "Whose side do you see it from, and how would it look from another’s?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "88"
+    }
+  },
+  {
+    "id": "twice",
+    "text": "Is anything shown or told more than once? What is new the second time?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "82"
+    }
+  },
+  {
+    "id": "makes-happen",
+    "text": "What makes things happen here: people, or something larger than them?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "77"
+    }
+  },
+  {
+    "id": "drops-in",
+    "text": "Does the beginning explain things first, or drop you in the middle?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "86"
+    }
+  },
+  {
+    "id": "what-next",
+    "text": "When it is over, what do you imagine happens next?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "88"
+    }
+  },
+  {
+    "id": "suits",
+    "text": "Does the acting suit the kind of film this is?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "133"
+    }
+  },
+  {
+    "id": "little",
+    "text": "When a face shows little, is it empty, or is it hiding something?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "139"
+    }
+  },
+  {
+    "id": "helped",
+    "text": "What else helps the actor: the light, the camera, or the cutting?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "139"
+    }
+  },
+  {
+    "id": "eyes",
+    "text": "What do someone’s eyes tell you that their words do not?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "134"
+    }
+  },
+  {
+    "id": "hands",
+    "text": "Watch the hands. What do they give away?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "136"
+    }
+  },
+  {
+    "id": "stands",
+    "text": "What does the way someone stands or walks tell you about them?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "135"
+    }
+  },
+  {
+    "id": "changes-face",
+    "text": "Two people face each other. Who has the upper hand, and what in their faces shows it?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "135"
+    }
+  },
+  {
+    "id": "masked",
+    "text": "Who is covering what they feel, and what lets you see it?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "137"
+    }
+  },
+  {
+    "id": "type-or-one",
+    "text": "Is this a kind of person you know from other films, or someone new?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "137"
+    }
+  },
+  {
+    "id": "big-small",
+    "text": "Is the acting close to everyday life, or larger than it? What does that bring?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "137"
+    }
+  },
+  {
+    "id": "two-ways",
+    "text": "Do two actors play in very different ways? What does that say about the two?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "137"
+    }
+  },
+  {
+    "id": "no-words",
+    "text": "Remember a moment without words. What did the actor do?",
+    "pillar": "acting",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "134"
+    }
+  },
+  {
+    "id": "follow-light",
+    "text": "Follow the light or the clothes through one scene. What changes?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "158"
+    }
+  },
+  {
+    "id": "first-look",
+    "text": "In one picture you remember, what do you look at first, and what leads you there?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "158"
+    }
+  },
+  {
+    "id": "again",
+    "text": "Which thing or place keeps coming back?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "158"
+    }
+  },
+  {
+    "id": "curious",
+    "text": "Where does the setting make you curious, or afraid of what comes?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "158"
+    }
+  },
+  {
+    "id": "place-acts",
+    "text": "Does a place in the film do something, as a person would?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "115"
+    }
+  },
+  {
+    "id": "opening-place",
+    "text": "What did the first place you saw make you expect?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "115"
+    }
+  },
+  {
+    "id": "thing-changes",
+    "text": "Which object means more at the end than when you first saw it?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "119"
+    }
+  },
+  {
+    "id": "wears",
+    "text": "What do someone’s clothes tell you, and when do they change?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "119"
+    }
+  },
+  {
+    "id": "colour-shift",
+    "text": "Do the colours change as the story does?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "117"
+    }
+  },
+  {
+    "id": "stands-out",
+    "text": "What stands out from the colours around it, and why that?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "144"
+    }
+  },
+  {
+    "id": "dark",
+    "text": "What does the dark hide, and what do you imagine there?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "125"
+    }
+  },
+  {
+    "id": "face-light",
+    "text": "How is the light on a face you remember, and what does it do to that face?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "125"
+    }
+  },
+  {
+    "id": "uneven",
+    "text": "Is there a picture that feels out of balance? What does it make you wait for?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "144"
+    }
+  },
+  {
+    "id": "long",
+    "text": "Where does a shot go on for a long time, and what does that do to you?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "215"
+    }
+  },
+  {
+    "id": "near",
+    "text": "Follow how near the camera is through one scene. When does it change?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "215"
+    }
+  },
+  {
+    "id": "moves",
+    "text": "When the camera moves, what is it following?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "215"
+    }
+  },
+  {
+    "id": "keeps",
+    "text": "What does the cutting keep from you?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "262"
+    }
+  },
+  {
+    "id": "outside",
+    "text": "What is just outside the picture, and how do you know?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "186"
+    }
+  },
+  {
+    "id": "from-below",
+    "text": "Where do you look up or down at someone? What does it do here?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "190"
+    }
+  },
+  {
+    "id": "empty-side",
+    "text": "Where is part of the picture left empty, and what do you expect to fill it?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "184"
+    }
+  },
+  {
+    "id": "shows-hides",
+    "text": "When the camera moves, what does it show you, and what does it leave behind?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "202"
+    }
+  },
+  {
+    "id": "on-its-own",
+    "text": "Does the camera ever move without anyone to follow? Where does it take you?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "202"
+    }
+  },
+  {
+    "id": "slowly-in",
+    "text": "Does the camera ever move in slowly? What are you waiting for?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "202"
+    }
+  },
+  {
+    "id": "shaky",
+    "text": "Is the camera ever unsteady, and how does that make you feel?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "199"
+    }
+  },
+  {
+    "id": "slowed",
+    "text": "Is anything slowed down? Why that moment?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "167"
+    }
+  },
+  {
+    "id": "two-places",
+    "text": "Does it cut between two places at once? What do you know that they do not?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "244"
+    }
+  },
+  {
+    "id": "fast-slow",
+    "text": "Where does the cutting speed up or slow down, and what do you feel?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "224"
+    }
+  },
+  {
+    "id": "jumped",
+    "text": "What time is skipped, and how did you know?",
+    "pillar": "camera",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "229"
+    }
+  },
+  {
+    "id": "unseen",
+    "text": "What do you hear that you do not see, and what does it do to you?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "302"
+    }
+  },
+  {
+    "id": "full-bare",
+    "text": "Is the sound full or bare, and where does that change?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "302"
+    }
+  },
+  {
+    "id": "in-time",
+    "text": "Does the sound move in time with the picture?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "302"
+    }
+  },
+  {
+    "id": "whose",
+    "text": "Is this sound in their world, or only for you?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "302"
+    }
+  },
+  {
+    "id": "quiet",
+    "text": "Where does it go quiet, and what does the quiet do?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "265"
+    }
+  },
+  {
+    "id": "other-sound",
+    "text": "Think of one scene with other sounds or music. What would it become?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "265"
+    }
+  },
+  {
+    "id": "look-there",
+    "text": "When does a sound make you look at something?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "265"
+    }
+  },
+  {
+    "id": "tune-back",
+    "text": "Does a tune come back? What has changed since you last heard it?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "278"
+    }
+  },
+  {
+    "id": "tune-whose",
+    "text": "Does any music belong to one person or place?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "278"
+    }
+  },
+  {
+    "id": "in-head",
+    "text": "Do you hear what someone is thinking? What does it tell you that a face could not?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "291"
+    }
+  },
+  {
+    "id": "early-sound",
+    "text": "Does the sound of one scene run into the next? What did you expect to see?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "298"
+    }
+  },
+  {
+    "id": "not-match",
+    "text": "Does any sound not fit the thing that makes it? What does that do?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "302"
+    }
+  },
+  {
+    "id": "about-them",
+    "text": "Does the music or a noise change how you feel about someone?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "309"
+    }
+  },
+  {
+    "id": "sound-pattern",
+    "text": "Which sound keeps coming back, and when?",
+    "pillar": "sound",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "302"
+    }
+  },
+  {
+    "id": "one-thing",
+    "text": "Choose one thing in the film. What is it doing there?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "62"
+    }
+  },
+  {
+    "id": "first-last",
+    "text": "Put the first scene beside the last. What has changed?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "71"
+    }
+  },
+  {
+    "id": "leans",
+    "text": "What does the film lean on most: light, framing, cutting, or sound?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "308"
+    }
+  },
+  {
+    "id": "comes-again",
+    "text": "What is repeated through the film, and is it ever quite the same?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "71"
+    }
+  },
+  {
+    "id": "set-against",
+    "text": "Which two people, places, or things does the film set against each other?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "71"
+    }
+  },
+  {
+    "id": "two-alike",
+    "text": "Which two things does the film ask you to compare?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "71"
+    }
+  },
+  {
+    "id": "whole",
+    "text": "Does everything belong together, or does something stand apart?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "71"
+    }
+  },
+  {
+    "id": "one-line-said",
+    "text": "Does someone say what the film is about? Does the film agree?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "59"
+    }
+  },
+  {
+    "id": "several",
+    "text": "What different things could it mean, and how do they fit together?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "59"
+    }
+  },
+  {
+    "id": "time-made",
+    "text": "What does it show of the time and place it was made in?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "60"
+    }
+  },
+  {
+    "id": "like-good",
+    "text": "Did you like it, and do you think it is good? Are those two different?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "61"
+    }
+  },
+  {
+    "id": "possible",
+    "text": "Did anything seem hard to believe, and did that matter in this film’s world?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "61"
+    }
+  },
+  {
+    "id": "kind",
+    "text": "What kind of film did you think it would be, and what told you?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "351"
+    }
+  },
+  {
+    "id": "kind-breaks",
+    "text": "Where did it do something you did not expect from this kind of film?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "351"
+    }
+  },
+  {
+    "id": "mixed",
+    "text": "Is it more than one kind of film? How do they go together?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "351"
+    }
+  },
+  {
+    "id": "feeling",
+    "text": "Which feelings did it raise, and when did it make you wait for something?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "71"
+    }
+  },
+  {
+    "id": "intrigued",
+    "text": "What intrigued or disturbed you?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "part": "Writing a Critical Analysis of a Film"
+    }
+  },
+  {
+    "id": "seldom",
+    "text": "What did it do to you that films seldom do?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "part": "Writing a Critical Analysis of a Film"
+    }
+  },
+  {
+    "id": "wants",
+    "text": "When did you understand what someone wants, and did that change?",
+    "pillar": "story",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "part": "Writing a Critical Analysis of a Film"
+    }
+  },
+  {
+    "id": "sums-up",
+    "text": "Which line or picture holds the whole film for you?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "part": "Writing a Critical Analysis of a Film"
+    }
+  },
+  {
+    "id": "beside",
+    "text": "Which other film did it bring to mind, and where do the two part?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "part": "Writing a Critical Analysis of a Film"
+    }
+  },
+  {
+    "id": "from-book",
+    "text": "If you know the book or the play it comes from: what was kept, and what was changed?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "part": "Film Adaptations"
+    }
+  },
+  {
+    "id": "from-stage",
+    "text": "Could you tell that it was once a play? How does the film leave the stage, or stay on it?",
+    "pillar": "staging",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "part": "Film Adaptations"
+    }
+  },
+  {
+    "id": "theirs-or-yours",
+    "text": "Did you feel what they felt, or something else?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "57"
+    }
+  },
+  {
+    "id": "argues",
+    "text": "If it wants to convince you: what are its reasons, and what does it leave out?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "365"
+    }
+  },
+  {
+    "id": "sorts",
+    "text": "If it is a documentary: how did it sort what it shows, and could you have sorted it differently?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "358"
+    }
+  },
+  {
+    "id": "links",
+    "text": "If it has no story: what leads from one picture to the next?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "380"
+    }
+  },
+  {
+    "id": "drawn-free",
+    "text": "If it is animated: what does it do that a camera could not have filmed?",
+    "phase": "after",
+    "source": {
+      "author": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "title": "Film Art: An Introduction, 12th ed.",
+      "year": 2020,
+      "page": "389"
+    }
+  }
 ]

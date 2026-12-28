@@ -138,10 +138,12 @@ For learning how films work, and what that does to someone watching. Chosen on 2
 - **What scrolls up in the Guide goes under one soft shade,** as on a film's page. The first chapter of a part stands close under the bend of the ribbons (28 December 2026).
 - **The way back from a term** goes to the page the term was on, the Glossary or a chapter, where it was left (28 December 2026).
 - **A chapter on a whole film waits for the film** (28 December 2026). Until it has been seen, there is its picture, its question, “This has spoilers.”, the film itself, and “Read it anyway” with its ribbon and bead, beside the warning and never under the film.
-- **Seventy-seven chapters,** in ten parts: Telling, Looking, Showing, Joining, Kinds of film, Beyond genres, Movements, Meaning, Whole films, and Making. Every genre the book says enough about has one (28 December 2026). Adventure, family, romance, superheroes, and history have none, since it does not. A part has at most as many chapters as its bar can hold with room between the beads. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
+- **A single passage that gives a film away waits too** (28 December 2026). It keeps its place in the chapter and its name, with “This has spoilers.” and “Read it anyway”, until that film has been seen. The rest of the chapter is open.
+- **Eighty-five chapters,** in ten parts: Telling, Looking, Showing, Joining, Kinds of film, Beyond genres, Movements, Meaning, Whole films, and Making. Every genre the book says enough about has one (28 December 2026). Adventure, family, romance, superheroes, and history have none, since it does not. A part has at most as many chapters as its bar can hold with room between the beads. Each opens with a question. Names are plain words, and no chapter has the name of a pillar: Score, not Sound.
 - **Turned down for the Guide:** a ribbon for each part with every chapter on it (board 164), as crowded; chapters with too much happening (166 and 167), as style over substance; and chapters with too little (168 to 170), as empty.
-- **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages, the terms from its glossary. They are told in short, plain words. What the book does not say is not shown.
+- **Its words come from one book,** *Film Art*, 12th edition: the chapters from its pages and its appendices, the terms from its glossary and its text. They are told in short, plain words. What the book does not say is not shown.
 - **The way in from a film:** the card of a term leads on to the chapter about it. **The way back:** the film's poster beside the arrow, in the film's colours. It goes to the page the reader came from, also after going on to other chapters.
+- **What it takes from the book** was settled on 28 December 2026, after the whole of it had been read. In: everything that helps someone watch, talk, or write about a film, down to its appendices on writing and on adaptation. Left out: how films are paid for, sold, and shown; job titles; how projectors and sensors work; how long an essay should be; games, songs, and series made from films; lists of books and discs; and examples that show nothing new.
 
 - **The Glossary** is board 273 (decided on 27 December 2026), and has that name wherever it is named. On the Guide's first page its picture is a drawer of cards with plain coloured tabs. One after another comes up with its word, its picture, and its lines, and goes back into its place. On its own page the picture is a stage on which every term is acted out, one after another, about four seconds each. **Each has a drawing of its own, and each grows out of the one before:** lines bend into the next ones, and nothing is cut. They come in no order, since going down the list felt like a machine (Omer's note, 27 December 2026): each is followed by one that it turns into easily, chosen by chance from the nearest few. The term on the stage is orange in the list. It is also the first row of the list, right under the page's name, on **a slip of paper** that lies on a pile, with the orange and the blue sheet of the term cards behind it (board 279, decided on 27 December 2026, because it is a small version of the card that it opens). When the stage goes on, the slip is taken away to the left and the next one lies under it, while the list below never moves. A finger can swipe it too: to the left for another term, to the right to bring back the one before. A touch unfolds the slip into the card of its term, from where it lies, and closing folds it back. Turned down: a line under the name, a broad orange banner, the bare name (277), the ribbon that parts (278), and a brush stroke (280). While a card is open the stage stays with its term. **What the terms are about** is chosen from a menu in the corner, across from the way back, the same one that sorts Films (board 281, decided on 27 December 2026). It can be reached from anywhere in the list. The chosen word stands beside its icon, both in orange, and `All` brings the rest back. Turned down: beads under the name, beads at the foot in the place of the tabs, which looked like a way to other pages, words in a row (282), and tabs on the cards (283). Further down the stage grows smaller, and the slip stays right under the page's name, so that it is always clear what is acted out (Omer's note, 28 December 2026). The list fades out behind it, and the stage shows only terms that can be seen in the list. A touch puts a term on the stage and brings up its card.
 - **A ribbon with eight beads chooses what the terms are about:** Story, Light, Frame, Moving, Cutting, Sound, Making, and Ideas. One is chosen at a time, and a second touch lets all of them back in. With animations off the stage stands still.
@@ -300,6 +302,24 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
 
 ## Behaves like an app
 
+What a touch does is part of the design, and is written down like a colour or a size (Omer's note, 28 December 2026). In short:
+
+| A touch on | does |
+| --- | --- |
+| What stays at the top: a picture, a banner, a large name, the word Films or Notebook | goes back up to the beginning of the page. What has gone behind it cannot be touched |
+| A button, a list, or the search that stands up there | only its own work |
+| The way back | the page before, as it was left |
+| The open tab in the bar | the top of that page, and leaves a search |
+| A film's name or poster | the film's own page |
+| A person's name or photo | their page |
+| Words the reader wrote | those words |
+| Words with a line under them | the card of that term, over the page |
+| The genre in the line under a film's name | its chapter in the Guide |
+| A ribbon with a bead | what its words say. No button is only underlined words, and only Cancel and Skip are plain |
+| A moving picture | nothing, except as the top of its page |
+
+And a finger that slides: along the beads of a bar, from one pillar or chapter to the next; over the slip in the Glossary, to another term; from the left edge, back.
+
 - A long press does nothing, except in a text field. No selected words, no link menus.
 - The page only scrolls. No pinch, no double-tap zoom, no stretching past an edge, no scroll bar.
 - **A film's name or poster opens the film's own page**, wherever it stands, and words the reader wrote open those words (28 December 2026). A touch never leads to a page beside the one it names.
@@ -307,7 +327,6 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
 - The swipe back is the app's own. The page goes with the finger, and the one it came from is already there under it, a little darker and moving more slowly. No picture jumps when it lands.
 - A list of choices is the app's own, and a finger can slide along it. Never the phone's own menu.
 - **Someone found in the search has a band of their own** above their films (28 December 2026): their photo in the soft grey of all photos, as wide as the screen, the name as large as a film's, what they are called, and a ribbon to a bead. It leads to their page. The face stays in the light, and only the name lies in the dark. **Every film in the search has its bead too** (board 295): a ribbon in the poster's colour from the end of the name to a bead, full once it has been seen, half full on the watchlist, and open otherwise, as on a person's page. A name that leaves no room for the ribbon keeps the bead. The lists Watchlist and Watched have none, because there every bead would be the same.
-- Tapping the open tab goes to its top and leaves a search.
 - A large poster never loses its fade on the way from one page to another. The fade is drawn into the poster itself, never blended over it by the page. It keeps it between two large posters, and going back to a small one the fade goes along and clears.
 - No large word is left standing half hidden behind the film's name at the top. The shade takes it, and gives it back the same way: its strength follows from where it is, never from a clock, so nothing appears all at once on the way back up (Omer's note, 27 December 2026). A word that comes to rest below the name, at the foot of the page, stays whole. A moving picture goes on for 320px beyond the screen, for the same reason.
 - Everything already seen works without a connection, and nothing waits on the network to appear.
