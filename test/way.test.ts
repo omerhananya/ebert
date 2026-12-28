@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { above, plan, up } from '../src/way.ts';
+import { fetchGuide } from '../src/lessons.ts';
+
+await fetchGuide(); // a chapter lies under its part
 
 const walk = (...to: string[]) => to.reduce<string[]>((path, next) => plan(path, next).path, []);
 

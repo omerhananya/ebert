@@ -42,7 +42,7 @@ export interface Found extends FilmRef {
 
 /** An answer that never comes would hold up everything after it. In ms. */
 const PATIENCE = 25_000;
-async function get(query: Record<string, string>): Promise<any> {
+async function get<T>(query: Record<string, string>): Promise<T> {
   // The app keeps the details itself, so the browser's own copy could only be an older one.
   const response = await fetch(`${API}/films?${new URLSearchParams(query)}`, { cache: 'no-store', signal: AbortSignal.timeout(PATIENCE) });
   if (!response.ok) throw new Error(`The film details could not be read: ${response.status}`);
@@ -55,10 +55,11 @@ export interface Part extends Found { released: string }
 /** Someone TMDB finds by name, with up to two of the films they are known for. */
 export interface Someone { id: number; name: string; known: string[] }
 export async function searchFilms(text: string): Promise<{ films: Found[]; people: Someone[] }> {
-  const { films, people = [] } = await get({ search: text });
+  const { films, people = [] } = await get<{ films: Found[]; people?: Someone[] }>({ search: text });
   return { films, people };
 }
 
+interface Answer { film: Meta | null }
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
 export const SHAPE = 10;
 
@@ -66,8 +67,8 @@ export const SHAPE = 10;
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
   const byTitle = { title: film.title, ...(film.year && { year: String(film.year) }) };
   const guessed = !sure && !film.filmLink && !!film.shortLink && film.year !== null;
-  let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
-  if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
+  let found: Meta | null = !film.tmdbId || guessed ? (await get<Answer>(byTitle)).film : null;
+  if (!found && film.tmdbId) found = (await get<Answer>({ id: String(film.tmdbId) })).film;
   // A Worker from before this version sends no series, and is asked again another day.
   return found && { ...found, shape: found.series !== undefined ? SHAPE : undefined };
 }

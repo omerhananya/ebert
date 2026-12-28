@@ -13,14 +13,15 @@ function open(): Promise<IDBDatabase> {
   }));
 }
 
-export async function load(keys: string[]): Promise<Record<string, any>> {
+/** What is kept under these names. Nothing is checked here: only the app writes to it. */
+export async function load<T extends object>(keys: (keyof T & string)[]): Promise<Partial<T>> {
   const store = (await open()).transaction('kv').objectStore('kv');
   const values = await Promise.all(keys.map((key) => new Promise((resolve, reject) => {
     const request = store.get(key);
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   })));
-  return Object.fromEntries(keys.map((key, i) => [key, values[i]]));
+  return Object.fromEntries(keys.map((key, i) => [key, values[i]])) as Partial<T>;
 }
 
 /** Runs `work` in one change of the store. iPhones sometimes drop the connection, so a change that fails is tried once more on a new one. */
@@ -62,18 +63,18 @@ export async function saveLibrary<T>(seen: string | undefined, rebase: (saved: T
 export const one = (kind: string, id: string | number) => `${kind}/${id}`;
 
 /** Everything kept of each kind, by id. Older versions kept all of a kind together, and that is taken apart the first time. */
-export async function loadEach(kinds: string[]): Promise<Record<string, Record<string, any>>> {
+export async function loadEach<T extends Record<string, object>>(kinds: (keyof T & string)[]): Promise<T> {
   const store = (await open()).transaction('kv').objectStore('kv');
-  const got = await Promise.all(kinds.map((kind) => new Promise<Record<string, any>>((resolve, reject) => {
+  const got = await Promise.all(kinds.map((kind) => new Promise<Record<string, unknown>>((resolve, reject) => {
     const those = IDBKeyRange.bound(`${kind}/`, `${kind}0`, false, true), keys = store.getAllKeys(those), values = store.getAll(those); // "0" comes right after "/"
     values.onsuccess = () => resolve(Object.fromEntries(keys.result.map((key, i) => [String(key).slice(kind.length + 1), values.result[i]])));
     values.onerror = () => reject(values.error);
   })));
-  const together = await load(kinds), old = kinds.filter((kind) => together[kind]);
+  const together = await load<Record<string, Record<string, unknown>>>(kinds), old = kinds.filter((kind) => together[kind]);
   kinds.forEach((kind, i) => { got[i] = { ...together[kind], ...got[i] }; });
   // If there is no room for it now, nothing has changed, and it is tried again the next time.
-  if (old.length) await change((all) => { for (const kind of old) { for (const [id, value] of Object.entries(together[kind])) all.put(got[kinds.indexOf(kind)][id] ?? value, one(kind, id)); all.delete(kind); } }).catch(() => {});
-  return Object.fromEntries(kinds.map((kind, i) => [kind, got[i]]));
+  if (old.length) await change((all) => { for (const kind of old) { for (const [id, value] of Object.entries(together[kind]!)) all.put(got[kinds.indexOf(kind)][id] ?? value, one(kind, id)); all.delete(kind); } }).catch(() => {});
+  return Object.fromEntries(kinds.map((kind, i) => [kind, got[i]])) as T;
 }
 
 export const remove = (keys: string[]): Promise<void> => change((store) => { for (const key of keys) store.delete(key); });

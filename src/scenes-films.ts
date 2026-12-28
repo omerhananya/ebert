@@ -3,7 +3,7 @@ import { GROUND, mix } from './art.ts';
 import { across, between, COOL, disc, ease, INK, line, PALE, shape, steps, turn, WARM } from './scene.ts';
 import { box, car, ring, sink, type Drawing, type Point } from './scene-parts.ts';
 
-const { sin, cos, min, max, abs, floor, exp, sqrt, PI } = Math, TAU = PI * 2;
+const { sin, cos, min, max, abs, floor, exp, PI } = Math, TAU = PI * 2;
 
 export const WHOLE: Record<string, Drawing> = {
   // The front of a house falls on something small, and its one open window comes down just there.

@@ -1,4 +1,7 @@
 // What is gathered about films and people: asked for once, kept each by itself, and never in front of the reader.
+import type { Look } from '../src/art.ts';
+import type { Person } from '../src/people.ts';
+import type { Meta } from '../src/tmdb.ts';
 import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import { after, beforeEach, test } from 'node:test';
@@ -52,7 +55,7 @@ after(() => fake({ document: undefined }));
 test('what an older version kept together is taken apart, and what is not needed goes', async () => {
   assert.equal(state.meta.kept.poster, '/kept.jpg');
   assert.deepEqual(Object.keys(state.people), ['7']);
-  await until('the rest is gone', async () => !('gone' in (await loadEach(['meta'])).meta));
+  await until('the rest is gone', async () => !('gone' in (await loadEach<{ meta: Record<string, Meta> }>(['meta'])).meta));
   assert.deepEqual(await load(['meta', 'looks', 'people']), { meta: undefined, looks: undefined, people: undefined });
   const { meta, looks, people } = await loadEach(['meta', 'looks', 'people']);
   assert.deepEqual([Object.keys(meta), Object.keys(looks), Object.keys(people)], [['kept'], ['kept'], ['7']]);
@@ -80,7 +83,7 @@ test('a film is asked for once, arrives with its colours, and only it is saved',
   } finally { IDBObjectStore.prototype.put = put; }
   assert.equal(asked.length, 1);
   assert.deepEqual(saved.filter((key) => key.includes('/')).sort(), ['looks/heat', 'meta/heat']);
-  assert.equal((await loadEach(['meta'])).meta.heat.runtime, 170);
+  assert.equal((await loadEach<{ meta: Record<string, Meta> }>(['meta'])).meta.heat.runtime, 170);
 });
 
 test('a film TMDB does not know is lost, and one that could not be reached is asked for again', async () => {
@@ -112,7 +115,7 @@ test('a poster that cannot be read leaves what is known, and is read another day
   broken.clear();
   await details.wantLook(film('Dim'));
   assert.ok(details.isRead(film('Dim')));
-  assert.equal((await loadEach(['looks'])).looks.dim.poster, '/dim.jpg');
+  assert.equal((await loadEach<{ looks: Record<string, Look> }>(['looks'])).looks.dim.poster, '/dim.jpg');
 });
 
 test('a film opened from a list keeps the poster it had there', async () => {
@@ -131,7 +134,7 @@ test('a film opened from a list keeps the poster it had there', async () => {
 test('a person is asked for once, and one who is not known is no failure of the app', async () => {
   assert.deepEqual(await Promise.all([details.wantPerson(1), details.wantPerson(1)]), [true, true]);
   assert.equal(asked.length, 1);
-  assert.equal((await loadEach(['people'])).people[1].name, 'Michael Mann');
+  assert.equal((await loadEach<{ people: Record<string, Person> }>(['people'])).people[1].name, 'Michael Mann');
   assert.equal(await details.wantPerson(2), false);
   fail = true;
   assert.equal(await details.wantPerson(3), false);

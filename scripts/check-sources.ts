@@ -1,8 +1,10 @@
 // Checks a new pack against the source texts saved by read-source.ts.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { TERMS } from '../src/lessons.ts';
+import { fetchGuide, TERMS } from '../src/lessons.ts';
 import { ACTING_WORDS, SOUND_WORDS, type Pack } from '../src/pack.ts';
 import { parts } from './check-pack.ts';
+
+await fetchGuide();
 
 /** For each thing the pack says, the exact passages it rests on in each source it cites. */
 export type Evidence = Record<string, Record<string, string | string[]>>;

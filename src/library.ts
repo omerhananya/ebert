@@ -1,7 +1,7 @@
 // Omer's film library: pure functions over plain data. Each rule is described in docs/RULES.md.
 import type { Choices } from './chosen.ts';
 import type { FeedEntry } from './feed.ts';
-import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
+import { PILLARS, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
 
 export interface Film {
@@ -578,30 +578,33 @@ export const isBehind = ({ lastBackup, notes, films }: Library) => !!lastBackup 
 export const makeBackup = (library: Library, savedAt: string, posters?: Choices): Backup => ({ app: 'ebert', version: 1, savedAt, library, ...(posters && { posters }) });
 
 export function readBackup(text: string): Backup {
-  let data: any;
+  let file: unknown;
   try {
-    data = JSON.parse(text);
+    file = JSON.parse(text);
   } catch {
     throw new Error('This file is not an Ebert backup.');
   }
-  if (data?.app !== 'ebert' || !data.library) throw new Error('This file is not an Ebert backup.');
+  // Until all of it has been looked at below, it can be anything.
+  const fields = (of: unknown) => (of && typeof of === 'object' ? of : {}) as Record<string, unknown>, data = fields(file), given = fields(data.library);
+  if (data.app !== 'ebert' || !data.library) throw new Error('This file is not an Ebert backup.');
   if (data.version !== 1) throw new Error('This backup was made by a newer version of Ebert.');
   const damaged = new Error('This backup is damaged, so nothing was restored.');
-  const all = { ...emptyLibrary(), ...data.library };
-  const isText = (value: unknown) => typeof value === 'string', maybe = (is: (value: any) => boolean) => (value: unknown) => value == null || is(value);
-  const number = (value: unknown) => typeof value === 'number' && Number.isFinite(value);
+  const all = { ...emptyLibrary(), ...given } as Library;
+  type Is = (value: unknown) => boolean;
+  const isText = (value: unknown): value is string => typeof value === 'string', maybe = (is: Is): Is => (value) => value == null || is(value);
+  const number = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
   // Only addresses on the web are ever opened.
-  const link = (value: unknown) => isText(value) && /^https:\/\//.test(value as string);
-  const each = (list: unknown, parts: Record<string, (value: any) => boolean>) => Array.isArray(list) && list.every((item) => item && typeof item === 'object' && Object.entries(parts).every(([name, is]) => is(item[name])));
+  const link = (value: unknown) => isText(value) && /^https:\/\//.test(value);
+  const each = (list: unknown, parts: Record<string, Is>) => Array.isArray(list) && list.every((item) => item && typeof item === 'object' && Object.entries(parts).every(([name, is]) => is(fields(item)[name])));
   const words = (of: unknown) => !!of && typeof of === 'object' && !Array.isArray(of) && Object.values(of).every(isText);
-  const fine = ['films', 'viewings', 'watchlist', 'notes'].every((name) => Array.isArray(data.library[name]))
+  const fine = ['films', 'viewings', 'watchlist', 'notes'].every((name) => Array.isArray(given[name]))
     && each(all.films, { id: isText, title: isText, year: maybe(number), filmLink: maybe(link), shortLink: maybe(link), tmdbId: maybe(number), markedWatched: maybe(isText), rating: maybe(number), score: maybe((score) => number(score) && score > 0 && score <= 5), scoredAt: maybe(isText) })
     && each(all.viewings, { filmId: isText, date: maybe(isText), rating: maybe(number), review: maybe(isText), entryLink: maybe(link), exportLink: maybe(link) })
     && each(all.watchlist, { filmId: isText, added: isText })
-    && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(from[name])) && link(from.url)) })
-    && maybe((s) => typeof s === 'object' && isText(s.filmId) && isText(s.from) && !Number.isNaN(Date.parse(s.from)))(all.sitting) && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));
+    && each(all.notes, { id: isText, filmId: isText, text: isText, createdAt: isText, updatedAt: isText, at: (at) => at === undefined || number(at) && at >= 0, question: maybe(isText), from: maybe((from) => ['title', 'author', 'outlet'].every((name) => isText(fields(from)[name])) && link(fields(from).url)) })
+    && maybe((s) => { const { filmId, from } = fields(s); return isText(filmId) && isText(from) && !Number.isNaN(Date.parse(from)); })(all.sitting) && words(all.unsaved) && words(all.marks) && [all.pinned, all.lastImport, all.lastBackup].every(maybe(isText));
   if (!fine) throw damaged;
-  const ids = new Set(all.films.map((f: Film) => f.id));
+  const ids = new Set(all.films.map((f) => f.id));
   if (ids.size !== all.films.length || [...all.viewings, ...all.watchlist, ...all.notes, ...(all.sitting ? [all.sitting] : [])].some((item) => !ids.has(item.filmId))) throw damaged;
-  return { ...data, library: all };
+  return { ...data, library: all } as Backup;
 }

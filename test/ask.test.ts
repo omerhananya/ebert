@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { placeOf, QUESTIONS, questionsFor } from '../src/ask.ts';
+import { fetchQuestions, placeOf, QUESTIONS, questionsFor } from '../src/ask.ts';
 import * as lib from '../src/library.ts';
 import { PILLARS } from '../src/pack.ts';
+
+await fetchQuestions();
 
 test('questions: every pillar and the whole film have some, each with its page', () => {
   for (const about of [...PILLARS.map((p) => [p]), []]) assert.ok(questionsFor('heat-1995', about, []).length >= 12, about.join());

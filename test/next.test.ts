@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as lib from '../src/library.ts';
-import { chaptersOn, CHAPTERS } from '../src/lessons.ts';
+import { chaptersOn, CHAPTERS, fetchGuide } from '../src/lessons.ts';
 import { alsoAbout, between, evenings, knownFrom, ledTo, whereNext } from '../src/next.ts';
 import { type Pack } from '../src/pack.ts';
 import type { Meta } from '../src/tmdb.ts';
+
+await fetchGuide();
 
 const packOf = (name: string): Pack => JSON.parse(readFileSync(new URL(`../packs/${name}.json`, import.meta.url), 'utf8'));
 const meta = (job: string, name: string) => ({ crew: [{ name, job }], cast: [] }) as unknown as Meta;

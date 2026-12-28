@@ -1,5 +1,4 @@
 // The Guide's own text, and where the packs talk about the same things.
-import guide from '../content/guide.json' with { type: 'json' };
 import { isWatched, plain, type Film, type Library } from './library.ts';
 import { PILLARS, sourcesFor, withTerms, type Pack, type PackNote, type Pillar, type Term } from './pack.ts';
 
@@ -35,9 +34,17 @@ export const TOPICS = ['Story', 'Light', 'Frame', 'Moving', 'Cutting', 'Sound', 
 export interface Meaning extends Cited { term: string; topic: (typeof TOPICS)[number] }
 export interface Guide { sources: Book[]; parts: Part[]; chapters: Chapter[]; terms: Meaning[] }
 
-export const { sources: BOOKS, parts: PARTS, terms: TERMS } = guide as Guide;
+// The text is half of the app's size, and Tonight and Films do without it. So the app starts first, and then fetches it. Until it is there, all of these are empty.
+export let BOOKS: Book[] = [], PARTS: Part[] = [], TERMS: Meaning[] = [];
 /** In the order of the parts. */
-export const CHAPTERS = PARTS.flatMap((part) => part.chapters.map((id) => (guide as Guide).chapters.find((c) => c.id === id)!));
+export let CHAPTERS: Chapter[] = [];
+let asked: Promise<void> | undefined;
+/** Fetches the text once. If it cannot be had, whoever asks next tries again. */
+export const fetchGuide = (): Promise<void> => (asked ??= import('../content/guide.json', { with: { type: 'json' } }).then(({ default: file }) => {
+  const guide = file as Guide;
+  ({ sources: BOOKS, parts: PARTS, terms: TERMS } = guide);
+  CHAPTERS = PARTS.flatMap((part) => part.chapters.map((id) => guide.chapters.find((c) => c.id === id)!));
+}, (error) => { asked = undefined; throw error; }));
 /** The chapter at an address in the app. */
 export const chapterAt = (to: string) => CHAPTERS.find((c) => to === `guide/${c.id}`);
 export const partOf = (chapter: string) => PARTS.find((part) => part.chapters.includes(chapter));

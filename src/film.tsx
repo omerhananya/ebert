@@ -1,6 +1,6 @@
 import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { BAND, bandOf, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
+import { BAND, bandOf, drawFoot, drawWeave, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
 import { addToWatchlist, choose, isOut, isWatched, lastSeen, listedAs, moveOn, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
@@ -89,7 +89,8 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   useEffect(() => { if (watched) opened.add(film.id); }, [watched]);
   const ribbons = pack ? ribbonsOf(pack, scene) : [], { box, beads } = useBeads();
   const foot = pack ? ribbons.map(({ colour, people }) => ({ colour, width: widthOf(people) })) : [scene.dim, ...scene.rest].map((colour) => ({ colour, width: 6.6 }));
-  const look = useLook(film), head = useRef<HTMLElement>(null), { weave, rows, end } = useRows();
+  useLook(film); // asks for its colours, which the parts of the page then take
+  const head = useRef<HTMLElement>(null), { weave, rows, end } = useRows();
   useTitleCard(head, useMissing(film));
   // What is known from the start is in its place at once. Later the name glides there.
   useEffect(() => { const box = head.current!.parentElement!, wait = setTimeout(() => box.classList.toggle('glides', moving()), 120); return () => clearTimeout(wait); }, [film.id]);

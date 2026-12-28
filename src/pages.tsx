@@ -306,7 +306,7 @@ export function ThemePage({ film, pack, scene, watched, index }: PageProps & { i
 }
 
 /** An ordinary page: its name, what is on it, and the way on. */
-export function Plain({ title, film, pack, watched, page, children }: { title: string; film: Film; pack: Pack; watched: boolean; page: string; children: ComponentChildren }) {
+export function Plain({ title, film, children }: { title: string; film: Film; children: ComponentChildren }) {
   return (
     <div class="plain">
       <Top film={film} />
@@ -355,7 +355,7 @@ export function Debate({ film, pack, scene }: PageProps) {
 const TURN = 460; // ms
 
 /** Stories on cards. A card turns over under the finger, and the next story is on its back. */
-export function Stories({ film, pack, watched }: PageProps) {
+export function Stories({ film, pack }: PageProps) {
   const [at, setAt] = useState(0);
   const stories = pack.anecdotes.filter((a) => sourcesFor(pack, a).length), many = stories.length > 1;
   const around = (i: number) => (i + stories.length) % stories.length;
@@ -442,7 +442,7 @@ export function Stories({ film, pack, watched }: PageProps) {
     settle(to);
   };
   return (
-    <Plain title="Anecdotes" page="stories" {...{ film, pack, watched }}>
+    <Plain title="Anecdotes" film={film}>
       <div class="stack-of" {...drag} {...(many && { tabIndex: 0, role: 'group', 'aria-roledescription': 'cards', 'aria-label': `Anecdote ${at + 1} of ${stories.length}`, onKeyDown: keys })}>
         {stories.map((story, i) => (
           <article key={i} ref={(el) => { cards.current[i] = el; }} aria-hidden={i !== at}>
