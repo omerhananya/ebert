@@ -2,7 +2,7 @@
 import type { CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, PRINT, UNKNOWN, type Look } from './art.ts';
-import { lookUp } from './find.ts';
+import { lookUp, near } from './find.ts';
 import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, standsAs, type Stands, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
 import { EACH, EASE_COMES } from './motion.ts';
 import { leadOn, sharedNotes } from './order.ts';
@@ -32,6 +32,8 @@ interface Band {
   film?: Film; poster?: string | null; found?: Found; packed?: boolean;
   /** In a search, where the reader stands with it. The lists say so by themselves. */
   stands?: Stands;
+  /** In a search, whether its own name is why it was found. */
+  named?: boolean;
 }
 interface Placed extends Band { top: number; tall: number; size: number; text: number; bare: boolean }
 
@@ -248,21 +250,23 @@ export function Library() {
   }, [library, packs, meta, looks, lost, sort, watched, films, led]);
 
   const searching = finding && !!plain(query);
-  const { hits, people } = useMemo(() => (searching ? lookUp(library.films, meta, query) : { hits: [], people: [] }), [library, meta, query, searching]);
-  const found = useMemo(() => hits.map(({ film, why }) => ({ ...bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready']), stands: standsAs(library, film) })), [library, hits, packs, meta, looks, lost]);
+  const { hits, people } = useMemo(() => (searching ? lookUp(library.films, meta, query, (film) => !!listedAs(library, film)) : { hits: [], people: [] }), [library, meta, query, searching]);
+  const found = useMemo(() => hits.map(({ film, why }) => ({ ...bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready']), stands: standsAs(library, film), named: !why })), [library, hits, packs, meta, looks, lost]);
   const now = searching && found.length ? found : shown, dyes = now.slice(0, FOLDS).map((b) => b.look?.colours ?? UNKNOWN.colours);
 
   /** Back up to where the row with the lists has just come to stand. */
-  const settle = () => { const down = (HEADER - STAYS) * (stays.current!.offsetWidth / WIDE); if (scrollY > down) scrollTo(0, down); };
+  const settle = () => { const down = finding ? 0 : (HEADER - STAYS) * (stays.current!.offsetWidth / WIDE); if (scrollY > down) scrollTo(0, down); };
+  // As in any app of the phone, the keyboard goes once the results are scrolled.
+  const from = useRef(0), typing = () => document.activeElement === field.current;
   return (
-    <div class="library">
+    <div class={`library${finding ? ' finds' : ''}${moving() ? ' draws' : ''}`} onTouchStart={(e) => { from.current = e.touches[0].clientY; }} onTouchMove={(e) => { if (finding && typing() && Math.abs(e.touches[0].clientY - from.current) > 10) field.current!.blur(); }}>
       <header class="stays" ref={stays} onClick={toTop}>
         <Curtain films={dyes} up={finding} />
         <h1>Films</h1>
         {finding ? (
           <div class="two">
             <input ref={field} type="search" placeholder="A film, actor, or director" aria-label="Find a film, an actor, or a director" autocomplete="off" autocorrect="off" spellcheck={false}
-              value={query} onInput={(e) => { view({ query: e.currentTarget.value }); settle(); }} />
+              enterkeyhint="search" value={query} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} onInput={(e) => { view({ query: e.currentTarget.value }); settle(); }} />
             <button class="cross" aria-label="Leave the search" onClick={leave}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
             <i class="rule" />
           </div>
@@ -274,7 +278,7 @@ export function Library() {
           </div>
         )}
       </header>
-      {searching ? <Results key="results" query={query.trim()} here={found} people={people} open={openNew} choose={(name) => view({ query: name })} /> : (
+      {searching ? <Results key="results" query={query.trim()} here={found} people={people} open={openNew} /> : (
         <>
           <Bands key={list + sort} bands={shown} open={openNew} />
           {!shown.length && (watched
@@ -289,8 +293,8 @@ export function Library() {
 // The last answer is kept, so coming back from a film shows the same results at once.
 let answer: { query: string; films: Found[]; people: Someone[] } = { query: '', films: [], people: [] };
 
-/** What was found on this phone, and under it what TMDB has. Someone's whole name brings all of their films. A film joins the library only when it is opened. */
-function Results({ query, here, people, open, choose }: { query: string; here: Band[]; people: string[]; open: (found: Found) => void; choose: (name: string) => void }) {
+/** What was found on this phone, and under it what TMDB has. What is found on the phone is there at once, and nothing that comes later moves it. Someone's name brings all of their films. A film joins the library only when it is opened. */
+function Results({ query, here, people, open }: { query: string; here: Band[]; people: string[]; open: (found: Found) => void }) {
   const { library, meta, looks, packs, people: known } = useStore();
   const [, redraw] = useState(0);
   const [problem, setProblem] = useState('');
@@ -311,9 +315,11 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
     return () => { current = false; clearTimeout(timer); };
   }, [query]);
 
-  // Someone in a film on this phone is known by their whole name before TMDB has answered.
-  const ours = useMemo(() => { for (const about of Object.values(meta)) for (const [name, id] of Object.entries(about?.ids ?? {})) if (plain(name) === plain(query)) return { id, name }; return undefined; }, [meta, query]);
-  const answered = answer.query === query, someone = (answered ? answer.people.find((p) => plain(p.name) === plain(query)) : undefined) ?? ours, person = someone && known[someone.id];
+  // Someone in a film on this phone is known before TMDB has answered: by their whole name, or as the only one who fits when no film has such a name.
+  const only = people.length === 1 && plain(query).length > 2 && !here.some((b) => b.named) ? people[0] : query;
+  const ours = useMemo(() => { for (const about of Object.values(meta)) for (const [name, id] of Object.entries(about?.ids ?? {})) if (plain(name) === plain(only)) return { id, name }; return undefined; }, [meta, only]);
+  const answered = answer.query === query, fits = (name: string) => plain(name) === plain(query) || ((!here.length || plain(query).includes(' ')) && near(query, name) === 0);
+  const someone = ours ?? (answered ? answer.people.find((p) => plain(p.name) === plain(query)) ?? answer.people.find((p) => fits(p.name)) : undefined), person = someone && known[someone.id];
   useEffect(() => { if (someone) void wantPerson(someone.id); }, [someone?.id]);
   const more = useMemo((): Band[] => {
     if (!answered) return [];
@@ -346,19 +352,15 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
     return () => { current = false; };
   }, [unread]);
 
-  const names = [...new Map([...people.map((name) => ({ name, known: [] as string[] })), ...(answered ? answer.people : [])].filter((p) => plain(p.name) !== plain(query)).reverse().map((p) => [plain(p.name), p])).values()].reverse().slice(0, 4);
+  const theirs = someone && <PersonBand key={someone.id} id={someone.id} name={someone.name} />;
   return (
     <>
-      <div class="persons">
-        {names.map((p) => (
-          <button key={p.name} onClick={() => choose(p.name)}><span class="heading">{p.name}{p.known.length > 0 && <span class="caption soft">{p.known.join(', ')}</span>}</span><i class="reach-of" /><i class="ring" /></button>
-        ))}
-      </div>
-      {someone && <PersonBand key={someone.id} id={someone.id} name={someone.name} />}
+      {ours && theirs}
       <Bands key="here" bands={here} open={open} />
+      {!ours && theirs}
       {more.length > 0 && <>{here.length > 0 && <h2 class="heading beyond">More films</h2>}<Bands key="more" bands={more} open={open} /></>}
       {problem ? <p class="body soft" role="status">{problem}</p> : !answered ? <p class="body soft" role="status">Searching all films</p>
-        : !here.length && !more.length && !names.length && <p class="body soft" role="status">Nothing by that name.</p>}
+        : !here.length && !more.length && !someone && <p class="body soft" role="status">Nothing by that name.</p>}
     </>
   );
 }

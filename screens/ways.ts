@@ -436,3 +436,28 @@ test('the director and the genre are as large as a finger, and so is a source th
   for (const h of await high('.by > span:only-child a')) assert.ok(h >= 43, `${h}`);
   await own.close();
 });
+
+test('in a search what is found on the phone stands high and never moves, and scrolling puts the keyboard away', async () => {
+  const { page, phone: own, errors } = await phone();
+  let free = () => {}, asked = 0;
+  await page.route(`${API}/films?search**`, async (route) => { asked++; await new Promise<void>((done) => { free = done; }); await route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { films: [{ tmdbId: 1, title: 'Heat Wave', year: 1990, poster: null }], people: [{ id: 5, name: 'Heat Someone', known: ['A Film'] }, { id: 6, name: 'Another Heat', known: ['A Film'] }] } }); });
+  await visit(page, 'films');
+  await page.locator('button.find').tap();
+  await page.getByRole('searchbox').fill('heat');
+  const film = page.locator('.band[data-film="heat-1995"]'), top = async () => (await film.boundingBox())!.y;
+  await film.waitFor();
+  await until('it is asked for', () => asked);
+  const before = await top();
+  assert.ok(before < 200, `it begins at ${before}`);
+  free();
+  await page.getByText('Heat Wave').waitFor();
+  assert.equal(await top(), before);
+  const focused = () => page.evaluate(() => document.activeElement?.tagName);
+  assert.equal(await focused(), 'INPUT');
+  await film.evaluate((el) => { const touch = (kind: string, y: number) => { const e = new Event(kind, { bubbles: true }); Object.defineProperty(e, 'touches', { value: [{ clientY: y }] }); el.dispatchEvent(e); }; touch('touchstart', 300); touch('touchmove', 296); });
+  assert.equal(await focused(), 'INPUT'); // a finger that only strays
+  await film.evaluate((el) => { const e = new Event('touchmove', { bubbles: true }); Object.defineProperty(e, 'touches', { value: [{ clientY: 260 }] }); el.dispatchEvent(e); });
+  assert.notEqual(await focused(), 'INPUT');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
