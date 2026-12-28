@@ -1,7 +1,7 @@
 import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, bandOf, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
-import { addToWatchlist, choose, isOut, isWatched, lastSeen, listedAs, viewingsOf, wordsOf, type Film } from './library.ts';
+import { addToWatchlist, choose, isOut, isWatched, lastSeen, listedAs, moveOn, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
@@ -15,6 +15,7 @@ import { NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
 import { creditedFor, Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
+import { kindOf } from './lessons.ts';
 import { Score } from './score.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -28,6 +29,7 @@ const markWatched = (film: Film, on: boolean) => edit((l) => {
   const date = on ? before.get(film.id) ?? today() : null;
   if (!on && film.markedWatched) before.set(film.id, film.markedWatched);
   l.films.find((f) => f.id === film.id)!.markedWatched = date;
+  if (on) moveOn(l, film.id);
 });
 
 export function FilmPage({ film, page }: { film: Film; page: string }) {
@@ -94,6 +96,8 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), seen = lastSeen(library, film);
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
+  // A line that would become too small to read goes without its genre.
+  const genre = kindOf(meta[film.id]?.genres), kind = facts && genre && facts.length + genre.name.length + 2 <= 54 ? genre : null;
   const notes = watched || wordsOf(library, film.id).length > 0, kin = useHasLineage(film, pack);
   const pages = [pack && watched && 'debate', pack && watched && 'stories', kin && 'lineage', pack && 'reading', notes && 'notes'].filter((p): p is keyof typeof MARKS => !!p);
   return (
@@ -103,7 +107,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         <Backdrop film={film} />
         <header ref={head}>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{printed(film.title).split(' ').map((word, i) => [i > 0 && ' ', <span key={i}>{word}</span>])}</h1>
-          <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
+          <Facts text={kind ? `${facts}, ${kind.name}` : facts}><Credits film={film} text={facts} work="directing" />{kind && <>, <a class="who" href={`#/guide/${kind.chapter}/${film.id}`}>{kind.name}</a></>}</Facts>
           {watched && <p class="label hot">{seen ? `Watched ${day(seen)}` : 'Watched'}</p>}
           {watched && <Score film={film} />}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => choose(l, film.id, today())); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
@@ -112,7 +116,6 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       </div>
       <div class="earlier">
         <Returning film={film} />
-        <Hush />
       </div>
       <div class="hung">
       {/* With a pack this begins at the bead of the first theme. */}
@@ -132,14 +135,12 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
             </div>
           );
         })}
-        <Hush />
       </div>
       {pack && (
         <nav class="bands-of" aria-label="Themes">
           {pack.themes.map((theme, i) => (
             <a key={theme.name} href={filmPath(film, `theme-${i + 1}`)} style={{ height: `${BAND}px`, fontSize: `min(36px, 9.2vw, ${116 / theme.name.length}vw)`, '--ground': bandOf(ribbons[i].colour) } as CSSProperties}>
               <span data-part={`theme-${i + 1}`}>{theme.name}</span>
-              <Hush />
             </a>
           ))}
         </nav>
@@ -151,18 +152,11 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           </nav>
         )}
         <Actions film={film} box={box} />
-        <Hush />
       </div>
       </div>
     </>
   );
 }
-
-/**
- * Hides the words of the part it is in while they pass behind the film's name at the top. It is as high as that and in the part's own colour,
- * so only words are seen to go, and what is drawn runs on over it. It holds itself in place, with no script that could lag behind a finger.
- */
-const Hush = () => <i class="hush" aria-hidden="true" />;
 
 /** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
 function Leave({ film }: { film: Film }) {
@@ -176,7 +170,7 @@ function Leave({ film }: { film: Film }) {
       here.classList.toggle('on', large.getBoundingClientRect().top < here.offsetHeight);
       // The words of the title go line by line, and a pillar and its credit one after the other, each only just before it would reach the film's name, so no empty place is left below that.
       const end = here.offsetHeight - 44;
-      clear(document.querySelectorAll<HTMLElement>('.opening h1 > span, .opening header > :not(h1), .earlier > :not(.hush), .part > *, .bands-of a > span, .marks-of a'), end, 30);
+      clear(document.querySelectorAll<HTMLElement>('.opening h1 > span, .opening header > :not(h1), .earlier > *, .part > *, .bands-of a > span, .marks-of a'), end, 30);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });

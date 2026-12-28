@@ -75,11 +75,25 @@
       "idea": "What we expect, and get.",
       "chapters": [
         "genre",
+        "comedy",
+        "drama",
+        "action",
         "thrillers",
+        "mystery",
+        "science-fiction",
+        "fantasy",
         "westerns",
+        "war",
         "horror",
         "musicals",
-        "sports-films",
+        "sports-films"
+      ]
+    },
+    {
+      "id": "beyond",
+      "name": "Beyond genres",
+      "idea": "Real, strange, and drawn.",
+      "chapters": [
         "documentary",
         "experimental-film",
         "animation"
@@ -427,7 +441,7 @@
         {
           "name": "Two places made one",
           "text": [
-            "{Editing|Editing} can also make neighbours of two places. In *The Birds* Melanie looks out at a burning gas station across the street. There was no gas station opposite that window, and most of the fire was filmed at a studio."
+            "{Editing|Editing} can also make neighbours of two places. In *The Birds* Melanie looks out at a burning petrol station across the street. There was no petrol station opposite that window, and most of the fire was filmed at a studio."
           ]
         }
       ],
@@ -500,7 +514,7 @@
           "title": "Breakfast at Tiffany’s",
           "year": 1961,
           "tmdbId": 164,
-          "text": "The beginning. Holly looks into the windows of a jeweler in New York, and we hear a guitar and a harmonica."
+          "text": "The beginning. Holly looks into the windows of a jeweller in New York, and we hear a guitar and a harmonica."
         },
         {
           "title": "Local Hero",
@@ -648,13 +662,13 @@
       "name": "Genre",
       "ask": "What do we expect?",
       "source": "film-art",
-      "at": "pages 328 to 338",
+      "at": "pages 328 to 338, and 355",
       "words": [
         "genre",
         "genres"
       ],
       "is": [
-        "Genre is French for “kind.” A Western, a comedy, a musical: these names grew up among the people who make films, sell them, and watch them. No single rule says what belongs. A science fiction film is known by what it is about, a musical by its songs and dances, and a comedy by how it makes us feel.",
+        "Genre is French for “kind”. A Western, a comedy, a musical: these names grew up among the people who make films, sell them, and watch them. No single rule says what belongs. A science fiction film is known by what it is about, a musical by its songs and dances, and a comedy by how it makes us feel.",
         "Every kind has its habits: turns of the story, sounds, light, and things. Show a tommy gun and a Ford from the 1920s, and we know that we are among gangsters. Show a long curved sword and a kimono, and we are among samurai."
       ],
       "does": "We know where we are, so the film can be brief. When we meet a weak sheriff, we guess that he will not stand up to the outlaws. But we also want something new. Each film of its kind has to give us what we expect, and then not quite.",
@@ -683,6 +697,12 @@
           "name": "How they travel",
           "text": [
             "A story can move to another country, and to another kind of film. The Japanese film *Yojimbo*, by Akira Kurosawa, was the loose model for the Western *A Fistful of Dollars*, and his *Seven Samurai* became *The Magnificent Seven*."
+          ]
+        },
+        {
+          "name": "Real lives",
+          "text": [
+            "A film about someone who really lived picks out the moments that mattered most. Nearly all of these films make something up as well. In *Selma*, Martin Luther King speaks other words than he did, because of the rights to his speeches."
           ]
         }
       ],
@@ -726,11 +746,295 @@
       }
     },
     {
+      "id": "comedy",
+      "name": "Comedy",
+      "ask": "What makes us laugh?",
+      "source": "film-art",
+      "at": "pages 133, 155 to 158, 192 to 194, 284 to 285, 292, 310, 328 to 333, 337, and 344",
+      "words": [
+        "comedy",
+        "comic",
+        "joke",
+        "jokes",
+        "funny"
+      ],
+      "is": [
+        "A comedy is known by what it does to us: it makes us laugh. For that it seldom has to look like real life. In *All of Me*, a woman who has died takes over the right half of a man’s body, and Steve Martin plays both halves at once.",
+        "There are many sorts, and each has habits of its own."
+      ],
+      "does": "In *Our Hospitality* the engine and its carriages have come apart. The driver sits there calmly while the carriages pass him on the track beside. Buster Keaton shows both in one picture, so we look to and fro between them, and we know more than the driver does. In two pictures, one after the other, it would come step by step, and feel different.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "Both in one picture",
+          "One after the other"
+        ]
+      },
+      "ways": {
+        "each": [
+          {
+            "name": "Slapstick",
+            "text": "Falls, chases, and things that hit people. *Home Alone* belongs here."
+          },
+          {
+            "name": "Romantic comedy",
+            "text": "Two people who belong together, and everything that gets in their way, as in *The Big Sick*."
+          },
+          {
+            "name": "Screwball comedy",
+            "text": "Stiff and snobbish people on one side. On the other, someone who wants to be free, and a little mad."
+          },
+          {
+            "name": "Parody",
+            "text": "It makes fun of another kind of film. *Shaun of the Dead* does it with horror, and the *Austin Powers* films with spies."
+          }
+        ]
+      },
+      "more": [
+        {
+          "name": "How two people meet",
+          "text": [
+            "In a romantic comedy the first meeting should be funny, and perhaps embarrassing. In *Trouble in Paradise* two thieves have dinner, and find out that they have robbed each other.",
+            "Then something has to keep them apart. Often it is a misunderstanding. In *Tootsie* a man is dressed as a woman, so he cannot say whom he loves."
+          ]
+        },
+        {
+          "name": "The same joke again",
+          "text": [
+            "A good joke can come back, a little different each time. In *Our Hospitality* Keaton catches a tiny fish. Then a huge one pulls him into the water. Later he hangs from a rope himself, like a fish on a line."
+          ]
+        },
+        {
+          "name": "Jokes for the ear",
+          "text": [
+            "A sound that does not fit is funny too. In *Monsieur Hulot’s Holiday* a door twangs like a string each time it swings. In *Le Million* people fight over a coat, and we hear a football match."
+          ]
+        },
+        {
+          "name": "It goes with everything",
+          "text": [
+            "Any other kind of film can be made into a comedy. Mel Brooks did it with the Western in *Blazing Saddles*, and with science fiction in *Spaceballs*."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Our Hospitality",
+          "year": 1923,
+          "tmdbId": 701,
+          "text": "The rope that ties two men together, and what follows when one of them falls."
+        },
+        {
+          "title": "Tootsie",
+          "year": 1982,
+          "tmdbId": 9576,
+          "text": "How one lie leads to the next."
+        },
+        {
+          "title": "Playtime",
+          "year": 1967,
+          "tmdbId": 10227,
+          "text": "The guard at the glass door. From where we stand, its handles look like his horns."
+        },
+        {
+          "title": "Blazing Saddles",
+          "year": 1974,
+          "tmdbId": 11072,
+          "text": "Where the music in the desert comes from."
+        },
+        {
+          "title": "Bringing Up Baby",
+          "year": 1938,
+          "tmdbId": 900,
+          "text": "The drawings at the very beginning. Some of them show what is to come."
+        },
+        {
+          "title": "Sleepless in Seattle",
+          "year": 1993,
+          "tmdbId": 858,
+          "text": "How long it takes until the two of them meet."
+        }
+      ]
+    },
+    {
+      "id": "drama",
+      "name": "Drama",
+      "ask": "What stands in their way?",
+      "source": "film-art",
+      "at": "pages 133, 331 to 333, 337, 450 to 452, and 486 to 487",
+      "words": [
+        "melodrama",
+        "melodramas",
+        "melodramatic"
+      ],
+      "is": [
+        "Drama is a wide word. The part of it with the clearest habits is melodrama: stories of families that hurt each other, and of love that is not allowed to last. It came to film from the stage and from novels.",
+        "Often two people love each other who are very different. One is poor and one is not, or one is much older. The film is about whether they can get past that."
+      ],
+      "does": "Everything around them helps us to feel it. The rooms, the colours, and the light are rich. When the story takes a turn, the music may rise all at once. The same music in a horror film would be out of place.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "What happens",
+          "How it feels"
+        ]
+      },
+      "more": [
+        {
+          "name": "The quiet way",
+          "text": [
+            "Rainer Werner Fassbinder admired the melodramas that Douglas Sirk made in Hollywood. He told a story like theirs in *Ali: Fear Eats the Soul*, but took away the riches. People stand still and speak flatly. So we notice a small movement of a hand or a face."
+          ]
+        },
+        {
+          "name": "Ordinary people",
+          "text": [
+            "In the 1970s there were many small American dramas about ordinary lives, such as *Five Easy Pieces* and *A Woman Under the Influence*. What happens in them is what could happen on any day."
+          ]
+        },
+        {
+          "name": "With jokes in it",
+          "text": [
+            "A few jokes make a drama lighter. When there is as much of one as of the other, some call it a dramedy. In *Barbershop* a son has to decide whether to keep his father’s shop, and much of it is very funny."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Manchester by the Sea",
+          "year": 2016,
+          "tmdbId": 334541,
+          "text": "The acting. It is close to how people really behave."
+        },
+        {
+          "title": "All That Heaven Allows",
+          "year": 1955,
+          "tmdbId": 43316,
+          "text": "The television set, and why her children give it to her."
+        },
+        {
+          "title": "Ali: Fear Eats the Soul",
+          "year": 1974,
+          "tmdbId": 216,
+          "text": "How still everyone is when Emmi first comes into the bar."
+        },
+        {
+          "title": "Stella Dallas",
+          "year": 1937,
+          "tmdbId": 43865,
+          "text": "How far apart husband and wife are, because of where they come from."
+        },
+        {
+          "title": "The Last Picture Show",
+          "year": 1971,
+          "tmdbId": 25188,
+          "text": "How small the troubles are, and how much they matter."
+        },
+        {
+          "title": "Barbershop",
+          "year": 2002,
+          "tmdbId": 10611,
+          "text": "How the jokes and the worries take turns."
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "name": "Action",
+      "ask": "Why do we hold our breath?",
+      "source": "film-art",
+      "at": "pages 55 to 56, 133, 167, 216, 224 to 225, 229 to 230, 239, 270 to 272, 282 to 283, and 332",
+      "words": [
+        "action film",
+        "action films",
+        "action movie",
+        "chase",
+        "stunt",
+        "stunts"
+      ],
+      "is": [
+        "An action film promises chases, fights, and cars that crash. We mostly know how it will end. So what counts is how it gets there, and whether it can still surprise us.",
+        "Two things are typical of it, and they are opposites. Fast cutting makes a moment rush past. Slow motion stretches it, so that we can see all of its force."
+      ],
+      "does": "The shots get shorter and shorter, and we get more and more excited. A film from Hollywood has between 1,000 and 2,000 shots today, and an action film can have 3,000 or more. Then one moment is slowed down, and we have time to be amazed.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Cut fast",
+          "Slowed down"
+        ]
+      },
+      "more": [
+        {
+          "name": "Straight at us",
+          "text": [
+            "In a chase the camera often stands right in the way. Whatever comes, comes towards us, or races away from us. The last chase of *The Road Warrior* is full of shots like that."
+          ]
+        },
+        {
+          "name": "Once more",
+          "text": [
+            "Jackie Chan likes to show his most dangerous stunts three or four times in a row, each time from another side. In *Police Story* he leaps onto a pole in a shopping mall, and then we see him do it again."
+          ]
+        },
+        {
+          "name": "What it sounds like",
+          "text": [
+            "In most scenes the words matter most. Here it is the noises. They need to be very different from each other, like the whine of a bullet over the rumble of a car, or else we would hear only one of them."
+          ]
+        },
+        {
+          "name": "Larger than life",
+          "text": [
+            "Nobody expects the acting to be like real life. That it is too much is part of the fun."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Die Hard",
+          "year": 1988,
+          "tmdbId": 562,
+          "text": "The ball of fire in the lift shaft. It begins slowly and then gets faster."
+        },
+        {
+          "title": "Mad Max 2",
+          "year": 1981,
+          "tmdbId": 8810,
+          "text": "The last chase, and where the camera stands. It is also called *The Road Warrior*."
+        },
+        {
+          "title": "Police Story",
+          "year": 1985,
+          "tmdbId": 9056,
+          "text": "The leap onto the pole, and what comes right after it."
+        },
+        {
+          "title": "Baby Driver",
+          "year": 2017,
+          "tmdbId": 339403,
+          "text": "The shots that are fired. They keep time with the music."
+        },
+        {
+          "title": "Sherlock Holmes",
+          "year": 2009,
+          "tmdbId": 10528,
+          "text": "How a fight slows down, and then goes on at full speed."
+        },
+        {
+          "title": "Atomic Blonde",
+          "year": 2017,
+          "tmdbId": 341013,
+          "text": "How early the first car crash comes."
+        }
+      ]
+    },
+    {
       "id": "thrillers",
       "name": "Thrillers",
       "ask": "Who are we afraid for?",
       "source": "film-art",
-      "at": "pages 334 to 336",
+      "at": "pages 332 and 334 to 336",
       "words": [
         "thriller",
         "thrillers"
@@ -776,6 +1080,12 @@
           ]
         },
         {
+          "name": "Gangsters",
+          "text": [
+            "A gangster film mostly follows one man on his way up and on his way down, with the police and other gangs against him. The higher he gets, the harder and colder he becomes. That is the price of his success."
+          ]
+        },
+        {
           "name": "Not the same as horror",
           "text": [
             "Both want to startle us and keep us tense. But horror wants to disgust us as well, and has a monster. The villain of a thriller can be charming."
@@ -818,6 +1128,268 @@
           "year": 2002,
           "tmdbId": 4547,
           "text": "Where the camera is. It is an unusual place for a scene that we know well."
+        }
+      ]
+    },
+    {
+      "id": "mystery",
+      "name": "Mystery",
+      "ask": "What happened before?",
+      "source": "film-art",
+      "at": "pages 79, 89, 94, 100, 106, 128 to 130, 330, 406, 420, and 478 to 479",
+      "words": [
+        "mystery",
+        "mysteries",
+        "detective",
+        "noir"
+      ],
+      "is": [
+        "Someone has been killed. We see that it happened, but not who did it, or why, or how. Those parts of the story are missing, and a detective looks for them. At the end we find out what came before the beginning."
+      ],
+      "does": "It makes us curious. In most films we ask what will happen. Here we ask what has already happened. We go through it all again in our heads, and put it in order together with the detective.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "What happened",
+          "What we find out"
+        ]
+      },
+      "more": [
+        {
+          "name": "At the detective’s side",
+          "text": [
+            "In *The Big Sleep* the detective Philip Marlowe is in every scene. What he does not see, we do not see. If we met the villain on his own, half of the mystery would be gone.",
+            "What Marlowe thinks is kept from us too. He tells us only at the end."
+          ]
+        },
+        {
+          "name": "Film noir",
+          "text": [
+            "The words are French for “dark film”. In the 1940s and 1950s, Hollywood made many of them, about hardened detectives, gangsters, and ordinary people who are tempted into a crime. There is little light in them, and a lot of shadow. The look came back in *Blade Runner* and in *Se7en*."
+          ]
+        },
+        {
+          "name": "Not the same as a thriller",
+          "text": [
+            "Alfred Hitchcock said that he made thrillers, and not mysteries. He cared less about a puzzle than about how tense we are."
+          ]
+        },
+        {
+          "name": "When it is about a person",
+          "text": [
+            "There need not be a crime. In *Citizen Kane* a reporter goes from one person to the next like a detective. But he wants to know who somebody was."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Big Sleep",
+          "year": 1946,
+          "tmdbId": 910,
+          "text": "Whether you ever know something that the detective does not."
+        },
+        {
+          "title": "The Maltese Falcon",
+          "year": 1941,
+          "tmdbId": 963,
+          "text": "How a woman draws him into something dangerous."
+        },
+        {
+          "title": "Laura",
+          "year": 1944,
+          "tmdbId": 1939,
+          "text": "The light on her face."
+        },
+        {
+          "title": "The Usual Suspects",
+          "year": 1995,
+          "tmdbId": 629,
+          "text": "How it borrows the look of the 1940s."
+        },
+        {
+          "title": "Se7en",
+          "year": 1995,
+          "tmdbId": 807,
+          "text": "How little light there is."
+        }
+      ]
+    },
+    {
+      "id": "science-fiction",
+      "name": "Science fiction",
+      "ask": "What if the world changed?",
+      "source": "film-art",
+      "at": "pages 54 to 55, 328, 331 to 333, and 337",
+      "words": [
+        "science fiction"
+      ],
+      "is": [
+        "Science fiction is known by what it is about. Something is possible that is not possible yet, and the film shows what comes of it. We recognise it by its spaceships and its distant planets. Four sorts are very common."
+      ],
+      "does": "We come with expectations, and a film can play with them. *2001: A Space Odyssey* begins long before history, sets its spaceships to old music, and ends with a picture that nobody explains. So we have to find out for ourselves what we are watching.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "Into space",
+          "They come to us",
+          "The experiment",
+          "The future"
+        ]
+      },
+      "ways": {
+        "each": [
+          {
+            "name": "Into space",
+            "text": "A journey between the planets. People have made fun of these films as “space operas”."
+          },
+          {
+            "name": "They come to us",
+            "text": "Others arrive on Earth, and mostly they want to have it."
+          },
+          {
+            "name": "The experiment",
+            "text": "Someone changes a living thing, and cannot change it back. *Rise of the Planet of the Apes* begins like that."
+          },
+          {
+            "name": "The future",
+            "text": "How people might live one day. When it is a bleak life, as in *Elysium*, it is called a dystopia."
+          }
+        ]
+      },
+      "more": [
+        {
+          "name": "What computers changed",
+          "text": [
+            "With digital effects, filmmakers can show creatures and countries that do not exist. That is one reason why there are so many of these films now."
+          ]
+        },
+        {
+          "name": "Mixed with other kinds",
+          "text": [
+            "*Back to the Future* looks like a comedy about a boy at school, until his friend shows him a time machine. *The Matrix* put the fights of Hong Kong films into a world of computers.",
+            "It began early. *Just Imagine*, from 1930, is one of the first with sound, and somebody sings a funny song in it."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Close Encounters of the Third Kind",
+          "year": 1977,
+          "tmdbId": 840,
+          "text": "The beginning. It gives us hints, and explains nothing."
+        },
+        {
+          "title": "The Matrix",
+          "year": 1999,
+          "tmdbId": 603,
+          "text": "How they fight. It comes from Hong Kong."
+        },
+        {
+          "title": "2001: A Space Odyssey",
+          "year": 1968,
+          "tmdbId": 62,
+          "text": "What the spaceships do while the music plays."
+        },
+        {
+          "title": "THX 1138",
+          "year": 1971,
+          "tmdbId": 636,
+          "text": "How empty its future looks."
+        },
+        {
+          "title": "Rise of the Planet of the Apes",
+          "year": 2011,
+          "tmdbId": 61791,
+          "text": "Whose side we are on."
+        },
+        {
+          "title": "Back to the Future",
+          "year": 1985,
+          "tmdbId": 105,
+          "text": "The moment when it turns into another kind of film."
+        }
+      ]
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasy",
+      "ask": "What if there were magic?",
+      "source": "film-art",
+      "at": "pages 59, 82, 114, 133, 165, 291, 330, 333, and 461",
+      "words": [
+        "fantasy",
+        "magic",
+        "fairy tale",
+        "fairy tales"
+      ],
+      "is": [
+        "In fantasy there is magic, and there are creatures that nature does not know. That is the difference from science fiction. There it takes a machine that nobody has built yet, and here it takes a spell."
+      ],
+      "does": "We look at two worlds at once. In *The Wizard of Oz* one of them is wonderful and dangerous, and the other is home. The longer we are away, the better we see what the first one was like.",
+      "drawing": {
+        "by": "does",
+        "says": [
+          "The world we know",
+          "The other one"
+        ]
+      },
+      "more": [
+        {
+          "name": "The first magician",
+          "text": [
+            "Georges Méliès had worked in the theatre. He built one of the first film studios, full of trapdoors and painted scenery, and made hundreds of short films there. He drew every picture before he filmed it, and acted in them himself."
+          ]
+        },
+        {
+          "name": "Rules of their own",
+          "text": [
+            "Every such world has its own rules, and then keeps to them. In *Wings of Desire* there are angels in Berlin whom nobody sees. They hear what people think. In other films nobody can do that."
+          ]
+        },
+        {
+          "name": "How a witch behaves",
+          "text": [
+            "Nobody knows how a real witch would move or speak. So the actors may do more than they could in other films."
+          ]
+        },
+        {
+          "name": "How it is built",
+          "text": [
+            "For *The Lord of the Rings*, 68 small models were built. Computers joined them to real places and painted skies. In the battles only a few of the soldiers are actors. The rest are drawn, and each of them can tell a friend from an enemy.",
+            "Since films can do that, there have been many more like it."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "The Wizard of Oz",
+          "year": 1939,
+          "tmdbId": 630,
+          "text": "What is different when Dorothy opens the door."
+        },
+        {
+          "title": "The Lord of the Rings: The Fellowship of the Ring",
+          "year": 2001,
+          "tmdbId": 120,
+          "text": "What is real, what is a model, and what is painted."
+        },
+        {
+          "title": "Wings of Desire",
+          "year": 1987,
+          "tmdbId": 144,
+          "text": "The library, and all that the angels hear there."
+        },
+        {
+          "title": "Harry Potter and the Prisoner of Azkaban",
+          "year": 2004,
+          "tmdbId": 673,
+          "text": "How we see the same evening twice."
+        },
+        {
+          "title": "A Trip to the Moon",
+          "year": 1902,
+          "tmdbId": 775,
+          "text": "The scenery. All of it is painted."
         }
       ]
     },
@@ -886,7 +1458,7 @@
           "title": "Little Big Man",
           "year": 1970,
           "tmdbId": 11040,
-          "text": "Whose way of life looks civilized here."
+          "text": "Whose way of life looks civilised here."
         }
       ],
       "after": {
@@ -895,6 +1467,84 @@
           "Books about the West were popular before there were any films. But the Western needs landscape, and only took hold after 1908, when films got longer and more of them were made outdoors."
         ]
       }
+    },
+    {
+      "id": "war",
+      "name": "War",
+      "ask": "How close can we get?",
+      "source": "film-art",
+      "at": "pages 11, 82, 203 to 206, 295, 304, 332, and 338",
+      "words": [
+        "war film",
+        "war films",
+        "battle",
+        "battlefield"
+      ],
+      "is": [
+        "A war film has its own country: ruins, mud, and burnt trees. Most of them have a brave attack, and a troop that is lost.",
+        "Each has to choose how much of a war it shows. *Dunkirk* tells of three groups at once, and each gets a different stretch of time: a week, a day, and an hour."
+      ],
+      "does": "It is terrible, and still many of these films comfort us. At the end of *Saving Private Ryan* somebody has given everything for the others. We leave with the feeling that this counts for something.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "A week on the beach",
+          "A day at sea",
+          "An hour in the air"
+        ]
+      },
+      "more": [
+        {
+          "name": "The war we do not see",
+          "text": [
+            "Jean Renoir’s *Grand Illusion* takes place in a prison camp, and shows hardly any of the war. A French nobleman there has more in common with the German officer than with the mechanic from his own army."
+          ]
+        },
+        {
+          "name": "Over one shoulder",
+          "text": [
+            "*Son of Saul* never leaves one prisoner in a death camp. The camera stays close to him. The horrors around him are blurred and far away, so we have to imagine them."
+          ]
+        },
+        {
+          "name": "Almost silent",
+          "text": [
+            "In *Saving Private Ryan* two snipers look for each other. All that we hear is dripping water. On one side it falls on a window, and on the other on metal, so we always know where we are."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Dunkirk",
+          "year": 2017,
+          "tmdbId": 374720,
+          "text": "How the week, the day, and the hour meet."
+        },
+        {
+          "title": "Saving Private Ryan",
+          "year": 1998,
+          "tmdbId": 857,
+          "text": "The two snipers, and the water."
+        },
+        {
+          "title": "Grand Illusion",
+          "year": 1937,
+          "tmdbId": 777,
+          "text": "Who understands whom, on both sides."
+        },
+        {
+          "title": "Son of Saul",
+          "year": 2015,
+          "tmdbId": 336050,
+          "text": "All that is out of focus."
+        },
+        {
+          "title": "The Hurt Locker",
+          "year": 2008,
+          "tmdbId": 12162,
+          "text": "How rough the picture is. It looks as if someone had really been there."
+        }
+      ]
     },
     {
       "id": "horror",
@@ -1002,7 +1652,7 @@
         {
           "name": "Not always cheerful",
           "text": [
-            "Most of them look on the bright side: hard work leads to a hit, and love to a duet. But *West Side Story* is about a love across ethnic lines, and *Pennies from Heaven* about the bleak 1930s. *Gold Diggers of 1933* was made in the middle of those years, and one of its songs is about a war veteran without work."
+            "Most of them look on the bright side: hard work leads to a hit, and love to a duet. But *West Side Story* is about a love across ethnic lines, and *Pennies from Heaven* about the bleak 1930s. *Gold Diggers of 1933* was made during those years, and one of its songs is about a war veteran without work."
           ]
         }
       ],
@@ -1036,6 +1686,92 @@
           "year": 2001,
           "tmdbId": 824,
           "text": "Two lovers who sing to each other on the stage, and off it."
+        }
+      ]
+    },
+    {
+      "id": "sports-films",
+      "name": "Sports films",
+      "ask": "Can they still win?",
+      "source": "film-art",
+      "at": "pages 348 to 350",
+      "words": [
+        "sports film",
+        "sports films",
+        "sports movie",
+        "sports movies",
+        "underdog",
+        "underdogs"
+      ],
+      "is": [
+        "A match has a story in it already. Two sides are against each other, nobody knows who will win, and one big last game can settle everything. People were already going to see boxing on film in Edison’s time.",
+        "Three stories come back often. Somebody with very little chance gets to the top, or close to it. Somebody at their best is stopped, by an illness, an injury, a scandal, or an unfair court. Or somebody has failed through their own faults, and fights to come back."
+      ],
+      "does": "We feel for people who put everything into a dream, and are unlikely to get it. Such things do happen in real sport, and some of these films tell a true story, which makes them easier to believe. Those about a comeback say that skill and passion can make up for almost any mistake.",
+      "drawing": {
+        "by": "is",
+        "says": [
+          "From nowhere",
+          "Cut short",
+          "Back again"
+        ]
+      },
+      "more": [
+        {
+          "name": "The people around them",
+          "text": [
+            "There is often a tough coach, a rival who will do anything, and a husband, wife, or lover who has had enough of a partner obsessed with winning. A few films turn to people who do not play. *Moneyball* follows a manager who takes risks to put a good team together."
+          ]
+        },
+        {
+          "name": "More than a game",
+          "text": [
+            "Sport can bring money and power to people who had neither, and these films can be about that. They can put one person first, or the whole team. *Remember the Titans* is about race as well, and *Bend It Like Beckham* about what matters to women."
+          ]
+        },
+        {
+          "name": "Not always a hero",
+          "text": [
+            "Usually we want the athlete to win. *Raging Bull* makes that less simple. Its boxer seems to be driven by jealousy, and accepts that the sport is brutal. *Cobb* is about a great baseball player who was also a racist and a bully."
+          ]
+        }
+      ],
+      "films": [
+        {
+          "title": "Rocky",
+          "year": 1976,
+          "tmdbId": 1366,
+          "text": "One person against long odds, and how the film gets us onto that person’s side."
+        },
+        {
+          "title": "A League of Their Own",
+          "year": 1992,
+          "tmdbId": 11287,
+          "text": "A mixed bunch of players, who first have to become a team."
+        },
+        {
+          "title": "The World’s Fastest Indian",
+          "year": 2005,
+          "tmdbId": 9912,
+          "text": "A racer in his sixties, and a motorcycle from 1920, altered by its own rider. It is a true story."
+        },
+        {
+          "title": "Raging Bull",
+          "year": 1980,
+          "tmdbId": 1578,
+          "text": "Whether you are on the boxer’s side, and when."
+        },
+        {
+          "title": "Fever Pitch",
+          "year": 2005,
+          "tmdbId": 11431,
+          "text": "The fan in the stands. How much room does his team leave for anybody else?"
+        },
+        {
+          "title": "Offside",
+          "year": 2006,
+          "tmdbId": 13209,
+          "text": "Girls in Iran dress as men to get into the stadium. We hear the match, and do not see it."
         }
       ]
     },
@@ -1252,7 +1988,7 @@
           },
           {
             "name": "Cut paper",
-            "text": "Flat figures with joints. Lotte Reiniger lit hers so that only their dark outlines are seen. Her film from 1926 was the first animated feature."
+            "text": "Flat figures with joints. Lotte Reiniger lit hers so that only their dark outlines are seen. Her film from 1926 is the oldest animated feature that survives."
           },
           {
             "name": "Real people",
@@ -1325,7 +2061,7 @@
         "Méliès"
       ],
       "is": [
-        "The first films were one shot each, and ran for a few minutes at most. Thomas Edison showed his to one person at a time, through a peephole. On December 28, 1895, the Lumière brothers showed theirs on a screen, in a café in Paris, to a whole room.",
+        "The first films were one shot each, and ran for a few minutes at most. Thomas Edison showed his to one person at a time, through a peephole. On 28 December 1895 the Lumière brothers showed theirs on a screen, in a café in Paris, to a whole room.",
         "The Lumières took their camera to parks, beaches, and stations. So did Georges Méliès, a stage magician. One day, the story goes, his camera jammed in the street as a bus went by. When it ran again, a hearse stood there. On the screen the bus turned into a hearse. Soon he had a studio of his own, with trapdoors."
       ],
       "does": "We see something happen that never did. Nothing on the screen shows that the camera had stopped, so our eyes tell us it was magic. A plain street or a train coming in could hold people just as well.",
@@ -1596,7 +2332,7 @@
           "title": "Man with a Movie Camera",
           "year": 1929,
           "tmdbId": 26317,
-          "text": "No story and no actors. Three cities, cut together as if they were one place on one day."
+          "text": "No story and no actors. Four cities, cut together as if they were one place on one day."
         },
         {
           "title": "Storm Over Asia",
@@ -2016,7 +2752,7 @@
         {
           "name": "One person, or a whole group",
           "text": [
-            "Now and then a film does have one author. Stan Brakhage made over 150, and did nearly everything himself. Others go the opposite way. One of the people who made *Atanarjuat: The Fast Runner* said that they had no director, only a team."
+            "Now and then a film does have one author. Stan Brakhage made more than 350, and did nearly everything himself. Others go the opposite way. One of the people who made *Atanarjuat: The Fast Runner* said that they had no director, only a team."
           ]
         }
       ],
@@ -3342,7 +4078,7 @@
         {
           "name": "Cloth that moves",
           "text": [
-            "Clothes can be there for how they look and move. In *Ivan the Terrible* a priest’s robe is thin and flowing, and the czar’s furs beside it are heavy. *Freak Orlando* puts clothes in very strong colours in front of a grey lake."
+            "Clothes can be there for how they look and move. In *Ivan the Terrible* a priest’s robe is thin and flowing, and the tsar’s furs beside it are heavy. *Freak Orlando* puts clothes in very strong colours in front of a grey lake."
           ]
         },
         {
@@ -3357,7 +4093,7 @@
           "title": "Ivan the Terrible, Part I",
           "year": 1944,
           "tmdbId": 9797,
-          "text": "The czar’s stare. Makeup shapes the brows, and makes the eyes lie deeper."
+          "text": "The tsar’s stare. Makeup shapes the brows, and makes the eyes lie deeper."
         },
         {
           "title": "Speed",
@@ -4253,92 +4989,6 @@
       ]
     },
     {
-      "id": "sports-films",
-      "name": "Sports films",
-      "ask": "Can they still win?",
-      "source": "film-art",
-      "at": "pages 348 to 350",
-      "words": [
-        "sports film",
-        "sports films",
-        "sports movie",
-        "sports movies",
-        "underdog",
-        "underdogs"
-      ],
-      "is": [
-        "A match has a story in it already. Two sides are against each other, nobody knows who will win, and one big last game can settle everything. People were already going to see boxing on film in Edison’s time.",
-        "Three stories come back often. Somebody with very little chance gets to the top, or close to it. Somebody at their best is stopped, by an illness, an injury, a scandal, or an unfair court. Or somebody has failed through their own faults, and fights to come back."
-      ],
-      "does": "We feel for people who put everything into a dream, and are unlikely to get it. Such things do happen in real sport, and some of these films tell a true story, which makes them easier to believe. Those about a comeback say that skill and passion can make up for almost any mistake.",
-      "drawing": {
-        "by": "is",
-        "says": [
-          "From nowhere",
-          "Cut short",
-          "Back again"
-        ]
-      },
-      "more": [
-        {
-          "name": "The people around them",
-          "text": [
-            "There is often a tough coach, a rival who will do anything, and a husband, wife, or lover who has had enough of a partner obsessed with winning. A few films turn to people who do not play. *Moneyball* follows a manager who takes risks to put a good team together."
-          ]
-        },
-        {
-          "name": "More than a game",
-          "text": [
-            "Sport can bring money and power to people who had neither, and these films can be about that. They can put one person first, or the whole team. *Remember the Titans* is about race as well, and *Bend It Like Beckham* about what matters to women."
-          ]
-        },
-        {
-          "name": "Not always a hero",
-          "text": [
-            "Usually we want the athlete to win. *Raging Bull* makes that less simple. Its boxer seems to be driven by jealousy, and accepts that the sport is brutal. *Cobb* is about a great baseball player who was also a racist and a bully."
-          ]
-        }
-      ],
-      "films": [
-        {
-          "title": "Rocky",
-          "year": 1976,
-          "tmdbId": 1366,
-          "text": "One person against long odds, and how the film gets us onto that person’s side."
-        },
-        {
-          "title": "A League of Their Own",
-          "year": 1992,
-          "tmdbId": 11287,
-          "text": "A mixed bunch of players, who first have to become a team."
-        },
-        {
-          "title": "The World’s Fastest Indian",
-          "year": 2005,
-          "tmdbId": 9912,
-          "text": "A racer of 67, and a motorcycle from 1920, altered by its own rider. It is a true story."
-        },
-        {
-          "title": "Raging Bull",
-          "year": 1980,
-          "tmdbId": 1578,
-          "text": "Whether you are on the boxer’s side, and when."
-        },
-        {
-          "title": "Fever Pitch",
-          "year": 2005,
-          "tmdbId": 11431,
-          "text": "The fan in the stands. How much room does his team leave for anybody else?"
-        },
-        {
-          "title": "Offside",
-          "year": 2006,
-          "tmdbId": 13209,
-          "text": "Girls in Iran dress as men to get into the stadium. We hear the match, and do not see it."
-        }
-      ]
-    },
-    {
       "id": "french-impressionism",
       "name": "French Impressionism",
       "ask": "Can a camera feel dizzy?",
@@ -5051,7 +5701,7 @@
       ],
       "is": [
         "A city wakes up, goes to work, and goes out to play. In the 1920s there were several films like that. This one also shows us the man who films it. He sets out with his camera in the morning, like everyone else who has a job.",
-        "It isn’t even one city. Dziga Vertov filmed in Moscow, Kiev, and Odessa, and put them together as if they were one place on one day. There is no story, and nobody explains anything."
+        "It isn’t even one city. Dziga Vertov filmed in Moscow, Kyiv, Kharkiv, and Odesa, and put them together as if they were one place on one day. There is no story, and nobody explains anything."
       ],
       "does": "We see things we could never see for ourselves, and we see how it was done. A shot is filmed, then cut, and then shown to people in a cinema, who watch it with us. We enjoy the trick, and are told that it is one.",
       "drawing": {
@@ -6275,7 +6925,7 @@
     },
     {
       "term": "Tracking shot",
-      "text": "The frame travels through space: forward, backward, or to the side.",
+      "text": "The frame travels through space: forwards, backwards, or to the side.",
       "source": "film-art",
       "at": "glossary, page G-4",
       "topic": "Moving"

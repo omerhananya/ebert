@@ -303,7 +303,8 @@ test('an evening: moments keep their time into the film, and the film that is ov
   assert.equal(lib.momentsOf(library, a).length, 2);
   // Another evening with it begins from nothing, and only its own moments are shown.
   lib.begin(library, a, at(3000));
-  assert.deepEqual(lib.momentsOf(library, a), []);
+  assert.deepEqual(lib.momentsOf(library, a, at(3001)), []);
+  assert.equal(lib.momentsOf(library, a, at(3000 + 24 * 60)).length, 2); // one that was only opened hides nothing for long
   lib.keepMoment(library, a, 'three', at(3010));
   assert.deepEqual(lib.momentsOf(library, a).map((n) => n.id), ['three']);
   // One left running is not taken up again the next day.
@@ -476,4 +477,26 @@ test('Tonight has only films that are out, or that were chosen for it', () => {
   library.pinned = later;
   assert.deepEqual(shelf(), ['Later', 'Out']);
   assert.equal(lib.watchlist(library, new Map()).length, 2); // it stays on the watchlist
+});
+
+test('an evening: a film longer than six hours keeps its clock, and one that Letterboxd has already is not kept twice', () => {
+  const library = imported(), a = library.films[0].id, at = (hours: number) => new Date(Date.UTC(2026, 11, 24, hours)).toISOString();
+  lib.begin(library, a, at(10));
+  lib.keepMoment(library, a, 'one', at(11));
+  lib.keepMoment(library, a, 'late', at(17));
+  assert.deepEqual(lib.momentsOf(library, a).map((n) => lib.clockOf(n.at)), ['1:00', '7:00']);
+  library.viewings = [];
+  lib.finish(library, a, '2026-12-01');
+  lib.rate(library, a, 4.5);
+  library.viewings.push({ filmId: a, date: '2026-12-01', rating: 4, liked: false, rewatch: false, review: null, feedId: 'x', entryLink: null, exportLink: null });
+  lib.finish(library, a, '2026-12-27');
+  assert.deepEqual(library.viewings.map((v) => [v.date, v.rating]), [['2026-12-01', 4.5]]);
+});
+
+test('diary: its number for a film wins over one that was found by title', () => {
+  const library = lib.emptyLibrary(), film = lib.addFilm(library.films, { title: 'Twins', year: 1990, tmdbId: 6 });
+  film.shortLink = 'https://boxd.it/x';
+  const entry = { id: 'e', link: 'https://letterboxd.com/me/film/twins/', title: 'Twins', year: 1990, filmLink: 'https://letterboxd.com/film/twins/', tmdbId: 5, watchedDate: '2026-12-01', rating: 4, liked: false, rewatch: false, review: null } as Parameters<typeof lib.mergeDiary>[1][number];
+  const after = lib.mergeDiary(library, [entry], '2026-12-01');
+  assert.deepEqual(after.films.map((f) => [f.tmdbId, f.filmLink]), [[5, entry.filmLink]]);
 });

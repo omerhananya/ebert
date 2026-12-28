@@ -47,11 +47,13 @@ export async function requestPack(input: { title: string; year: number; tmdbId: 
   const { id } = await call(`/repos/${REPO}/installation`, app);
   const { token } = await call(`/app/installations/${id}/access_tokens`, app, { repositories: [REPO.split('/')[1]], permissions: { issues: 'write' } });
 
-  const waiting: { html_url: string; body: string | null; created_at: string }[] = await call(`/repos/${REPO}/issues?state=open&labels=pack-request&per_page=100`, token);
+  const waiting: { html_url: string; body: string | null; created_at: string; user?: { type: string } }[] = await call(`/repos/${REPO}/issues?state=open&labels=pack-request&per_page=100`, token);
   const same = waiting.find((issue) => { try { return sameFilm(readRequest(issue.body ?? ''), wanted); } catch { return false; } });
   if (same) return { url: same.html_url, already: true };
-  if (waiting.length >= MOST_WAITING) throw new BadRequest('Many requests are already waiting. Try again another day.');
-  if (waiting.filter((issue) => Date.now() - Date.parse(issue.created_at) < 24 * 3600 * 1000).length >= MOST_A_DAY) throw new BadRequest('Many requests came in today. Try again tomorrow.');
+  // Anyone on GitHub can open one by hand. Those wait too, but never use up what the app may send.
+  const sent = waiting.filter((issue) => issue.user?.type === 'Bot');
+  if (sent.length >= MOST_WAITING) throw new BadRequest('Many requests are already waiting. Try again another day.');
+  if (sent.filter((issue) => Date.now() - Date.parse(issue.created_at) < 24 * 3600 * 1000).length >= MOST_A_DAY) throw new BadRequest('Many requests came in today. Try again tomorrow.');
   const issue = await call(`/repos/${REPO}/issues`, token, { title: `Pack request: ${film}`, body, labels: ['pack-request'] });
   return { url: issue.html_url, already: false };
 }

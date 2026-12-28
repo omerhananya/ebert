@@ -166,6 +166,12 @@ export async function start() {
   state.turns = offered = saved.turns ?? {};
   seen = saved.version;
   onPhone = saved.library ?? emptyLibrary();
+  // Impressions begun right after a film were once kept apart from those on its Notes.
+  for (const [key, text] of Object.entries(onPhone.unsaved ?? {})) if (key.endsWith(' stayed')) {
+    const to = key.replace(/stayed$/, 'review');
+    onPhone.unsaved[to] = [onPhone.unsaved[to], text].filter(Boolean).join('\n\n');
+    delete onPhone.unsaved[key];
+  }
   take(onPhone);
   // Before anything is shown, so that a film never changes while it is looked at.
   if (joinSame(state.library) !== state.library) void setLibrary(joinSame);

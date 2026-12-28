@@ -15,8 +15,11 @@ const tried = new Set<string>();
 const queue: Film[] = [];
 let working = 0;
 
+const isOther = (film: Film, known: Meta) => !!film.filmLink && !!film.tmdbId && !!known.tmdbId && known.tmdbId !== film.tmdbId;
 export function wantMeta(film: Film) {
-  if ((state.meta[film.id] && !isStale(state.meta[film.id])) || tried.has(film.id) || !navigator.onLine) return;
+  const known = state.meta[film.id];
+  // What was found by title goes when the diary has said which film it is.
+  if ((known && !isStale(known) && !isOther(film, known)) || tried.has(film.id) || !navigator.onLine) return;
   tried.add(film.id);
   queue.push(film);
   if (working < 3) void work();
@@ -50,6 +53,8 @@ export function shownAs(film: Film, poster: string | null | undefined) {
   changed();
 }
 
+/** Films that could not be reached the last time they were asked for, or whose posters could not. */
+const failed = new Set<string>();
 const lose = (id: string) => { state.lost = new Set([...state.lost, id]); changed(); };
 
 async function work() {
@@ -65,7 +70,7 @@ async function work() {
       // The poster is settled before it is shown, so it never changes in front of him. If it cannot be read now, that is tried again another day.
       const before = isSettled(meta.tmdbId);
       if (before) Object.assign(meta, withChosen(meta));
-      else if (own) await choosePoster(own, others).then(({ poster, twin, settled }) => { if (poster !== own) Object.assign(meta, { own, twin, poster }); if (!settled) meta.shape = undefined; }, () => { meta.shape = undefined; });
+      else if (own) await choosePoster(own, others).then(({ poster, twin, settled }) => { if (poster !== own) Object.assign(meta, { own, twin, poster }); if (!settled) { meta.shape = undefined; failed.add(id); } }, () => { meta.shape = undefined; failed.add(id); });
       // Its colours are read before it is shown, so the two arrive together.
       const look = meta.poster ? await readLook(meta.poster, readAs(meta)).catch(() => null) : null;
       if (!before && look && meta.poster && meta.shape) {
@@ -86,33 +91,39 @@ async function work() {
       // Another entry with this number is the same film, and the two are joined when the app is next opened. If it cannot be, this one stays without.
       if (state.library.films.some((f) => f.id === id && f.tmdbId !== meta.tmdbId && !state.library.films.some((other) => other.tmdbId === meta.tmdbId && !isSame(other, f, meta.tmdbId))))
         await edit((library) => { library.films.find((f) => f.id === id)!.tmdbId = meta.tmdbId; });
-    } catch { tried.delete(film.id); if (!state.meta[film.id]) { lose(film.id); } }
+    } catch { failed.add(film.id); tried.delete(film.id); if (!state.meta[film.id]) { lose(film.id); } }
   }
   working--;
 }
 
 let gathering = false;
+/** Asked for by the page that was opened while the one before was still gathering. */
+let after: { films: Film[]; wanted: () => boolean } | null = null;
 /** Gathers what is missing for every film on this phone, one after another with a rest between, so that they can be ordered and found by the people who made them. */
 export async function wantAll(films: Film[], wanted: () => boolean): Promise<void> {
-  if (gathering || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  if (gathering) { after = { films, wanted }; return; }
   gathering = true;
   for (const film of films) {
     if (!wanted()) break;
     const known = state.meta[film.id];
-    if ((known && !isStale(known)) || tried.has(film.id)) continue;
+    if ((known && !isStale(known) && !isOther(film, known)) || tried.has(film.id)) continue;
     wantMeta(film);
     // Each film needs several requests, and the Worker takes only so many a minute.
     do await new Promise((done) => setTimeout(done, 1500)); while (wanted() && (working || document.hidden));
     if (!navigator.onLine || !tried.has(film.id)) break; // it could not be reached, and the rest wait until the page is opened again
   }
   gathering = false;
+  const then = after;
+  after = null;
+  if (then?.wanted()) await wantAll(then.films, then.wanted);
 }
 
 /**
  * Forgets every poster that was chosen and every picture kept, and chooses them all again, one film after another, those waiting to be seen first.
  * What is shown now stays until the new one is there. It goes on when its page is left, and what is not reached this time is chosen when it is next needed.
  */
-export async function chooseAgain(): Promise<boolean> {
+export async function chooseAgain(rest = 20_000): Promise<boolean> {
   if (state.choosing) return true;
   if (!navigator.onLine) return false;
   const waiting = new Set(state.library.watchlist.map((w) => w.filmId)), films = [...state.library.films].sort((a, b) => Number(waiting.has(b.id)) - Number(waiting.has(a.id)));
@@ -125,16 +136,18 @@ export async function chooseAgain(): Promise<boolean> {
   changed();
   try {
     await keep({ named: {}, shades: {}, choices: {}, ...Object.fromEntries(Object.entries(state.meta).map(([id, meta]) => [one('meta', id), meta])) });
-    if ('caches' in window) for (const name of await caches.keys()) if (name.startsWith('posters')) await caches.delete(name);
+    if ('caches' in globalThis) for (const name of await caches.keys()) if (name.startsWith('posters')) await caches.delete(name);
+    let missed = 0;
     for (const film of films) {
       if (!navigator.onLine) return false;
-      wantMeta(film);
-      while (working) await new Promise((next) => setTimeout(next, 50));
+      const ask = async () => { failed.delete(film.id); wantMeta(film); while (working) await new Promise((next) => setTimeout(next, 50)); return !failed.has(film.id); };
+      // The Worker takes only so many requests a minute, so one that was turned down is asked for once more, later.
+      if (!await ask()) { await new Promise((next) => setTimeout(next, missed ? rest / 20 : rest)); tried.delete(film.id); if (!await ask()) missed++; }
       changeOver(); // it was asked for, so nobody has to leave the app first
       state.choosing = { ...state.choosing, done: state.choosing.done + 1 };
       changed();
     }
-    return true;
+    return !missed;
   } finally { state.choosing = null; changed(); }
 }
 

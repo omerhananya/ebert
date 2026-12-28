@@ -15,7 +15,7 @@ function setup(reply: (url: string) => Response, allowed = true) {
   const cache = { match: async (key: any) => kept.get(key)?.clone(), put: async (key: any, value: Response) => { kept.set(key, value); } };
   const get = async (url: any) => { asked.push(String(url)); return reply(String(url)); };
   const call = (path: string, method = 'GET') =>
-    answer(new Request(`https://api.test${path}`, { method }), { DIARIES: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY: '', TMDB_KEY: KEY }, { waitUntil() {} }, cache, get as typeof fetch);
+    answer(new Request(`https://api.test${path}`, { method }), { DIARIES: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), POSTERS: limit(allowed), GITHUB_APP_KEY: '', TMDB_KEY: KEY }, { waitUntil() {} }, cache, get as typeof fetch);
   return { call, asked };
 }
 
@@ -58,7 +58,7 @@ const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 20
 const GITHUB_APP_KEY = privateKey.export({ type: 'pkcs8', format: 'pem' }) as string;
 const heat = { title: 'Heat', year: 1995, link: 'https://letterboxd.com/tmdb/949/', tmdbId: 949, member: 'oh16' };
 
-function github(waiting: { html_url: string; body: string; created_at?: string }[]) {
+function github(waiting: { html_url: string; body: string; created_at?: string; user?: { type: string } }[]) {
   const opened: any[] = [], soon = (days: number) => new Date(Date.now() + days * 86400e3).toISOString().slice(0, 10);
   const get = async (url: any, init: any) => {
     if (new URL(String(url)).origin === 'https://api.themoviedb.org') return String(url).includes('/movie/949') ? Response.json({ id: 949, title: 'Heat', release_date: '1995-12-15' }) : String(url).includes('/movie/950') ? Response.json({ id: 950, title: 'Later', release_date: soon(-9), release_dates: { results: [{ release_dates: [{ type: 1, release_date: soon(-9) }, { type: 3, release_date: soon(9) }] }] } }) : String(url).includes('/search/') ? Response.json({ results: [] }) : new Response('', { status: 404 });
@@ -79,7 +79,7 @@ function github(waiting: { html_url: string; body: string; created_at?: string }
   };
   const send = (body: unknown, { origin = 'https://omerhananya.github.io', method = 'POST', allowed = true } = {}) =>
     answer(new Request('https://api.test/requests', { method, headers: { origin }, ...(method === 'POST' && { body: JSON.stringify(body) }) }),
-      { DIARIES: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), GITHUB_APP_KEY, TMDB_KEY: KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
+      { DIARIES: limit(allowed), REQUESTS: limit(allowed), FILMS: limit(allowed), POSTERS: limit(allowed), GITHUB_APP_KEY, TMDB_KEY: KEY }, { waitUntil() {} }, {} as Cache, get as typeof fetch);
   return { send, opened };
 }
 
@@ -113,9 +113,12 @@ test('requests: a stranger cannot choose the words', async () => {
   await send({ ...heat, link: 'https://letterboxd.com/film/heat-1995/' });
   assert.match(opened[1].body, /film\/heat-1995\//);
   // A day's worth for everyone together.
-  const busy = github(Array.from({ length: 10 }, () => ({ html_url: '', body: '', created_at: new Date().toISOString() })));
+  const today = (type: string) => github(Array.from({ length: 10 }, () => ({ html_url: '', body: '', created_at: new Date().toISOString(), user: { type } })));
+  const busy = today('Bot'), byHand = today('User');
   assert.equal((await busy.send(heat)).status, 400);
   assert.equal(busy.opened.length, 0);
+  // Those opened by hand on GitHub cannot keep the app from sending one.
+  assert.equal((await byHand.send(heat)).status, 200);
 });
 
 test('requests: refuses other sites, floods, bad text and a full queue', async () => {
@@ -129,7 +132,7 @@ test('requests: refuses other sites, floods, bad text and a full queue', async (
   assert.equal((await send({ ...heat, title: 'x'.repeat(3000) })).status, 400);
   await send({ ...heat, member: '@someone' });
   assert.ok(!opened[0].body.includes('someone'));
-  const full = github(Array.from({ length: 50 }, () => ({ html_url: '', body: '' })));
+  const full = github(Array.from({ length: 50 }, () => ({ html_url: '', body: '', user: { type: 'Bot' } })));
   assert.equal((await full.send(heat)).status, 400);
   assert.equal(full.opened.length, 0);
 });

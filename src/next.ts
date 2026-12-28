@@ -71,12 +71,12 @@ export function between(a: Film, b: Film, meta: Record<string, Meta>, packs: Map
   return says ? { says: says[0].toUpperCase() + says.slice(1) } : null;
 }
 
-/** The other films whose packs have this theme, three at most: first those in which the most people raise it. `page` is the theme's page there. */
-export function alsoAbout(theme: string, filmId: string, library: Library, packs: Map<string, Pack>): { film: Film; page: string }[] {
+/** The other films whose packs have this theme, three at most: first those in which the most people raise it. */
+export function alsoAbout(theme: string, filmId: string, library: Library, packs: Map<string, Pack>): Film[] {
   return library.films.flatMap((film) => {
     const pack = film.id === filmId ? undefined : packs.get(film.id), i = pack?.themes.findIndex((t) => plain(t.name) === plain(theme)) ?? -1;
-    return pack && i >= 0 ? [{ film, page: `theme-${i + 1}`, people: voices(pack, pack.themes[i].links.flatMap((l) => l.sources)) }] : [];
-  }).sort((a, b) => b.people - a.people || a.film.title.localeCompare(b.film.title, 'en')).slice(0, 3).map(({ film, page }) => ({ film, page }));
+    return pack && i >= 0 ? [{ film, people: voices(pack, pack.themes[i].links.flatMap((l) => l.sources)) }] : [];
+  }).sort((a, b) => b.people - a.people || a.film.title.localeCompare(b.film.title, 'en')).slice(0, 3).map(({ film }) => film);
 }
 
 type Role = [jobs: string[], made: string, too: string];

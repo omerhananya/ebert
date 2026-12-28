@@ -226,12 +226,12 @@
       "title": "Simple, but out of order",
       "notes": [
         {
-          "text": "Leonard Shelby cannot make new memories. He wants revenge on the man who murdered his wife, and he keeps track with notes, Polaroids and tattoos.",
+          "text": "Leonard Shelby cannot make new memories. He wants revenge on the man who murdered his wife, and he keeps track with notes, Polaroids, and tattoos.",
           "spoiler": "light",
           "sources": ["klein", "tobias"]
         },
         {
-          "text": "Scenes in colour move backward, and scenes in black and white go forward between them. Nolan wanted to withhold from the audience what is withheld from Leonard. It is “a very simple story”, he says, told in an incredibly complicated way.",
+          "text": "Scenes in colour move backwards, and scenes in black and white go forward between them. Nolan wanted to withhold from the audience what is withheld from Leonard. It is “a very simple story”, he says, told in an incredibly complicated way.",
           "quote": { "text": "a very simple story", "source": "nolan-filmthreat" },
           "spoiler": "none",
           "sources": ["tobias", "nolan-press", "nolan-filmthreat"]
@@ -243,7 +243,7 @@
         }
       ],
       "after": {
-        "text": "Leonard lies to himself, and to one critic that is the most telling revelation at the end. Another, after five viewings, still could not say what happened before the film begins. To a third the solution feels like a cheat, because the mystery evaporates.",
+        "text": "Leonard lies to himself, the most telling revelation at the end. Even after five viewings, you may not be able to say what happened before the film begins. The solution can feel like a cheat, because the mystery evaporates.",
         "spoiler": "full",
         "sources": ["tobias", "klein", "taylor"]
       }
@@ -257,7 +257,7 @@
           "sources": ["tobolowsky", "pearce-darkhorizons"]
         },
         {
-          "text": "“Leonard operates almost like a synapse really”, says Pearce, responding to everything around him. One critic finds him so affectless that being a blank seems to be what he aspires to. A scholar counts Pearce among the actors who put some flesh on Nolan’s somewhat schematic situations.",
+          "text": "“Leonard operates almost like a synapse really”, says Pearce, responding to everything around him. He is so affectless that being a blank seems to be what he aspires to. Pearce is among the actors who put some flesh on Nolan’s somewhat schematic situations.",
           "quote": { "text": "Leonard operates almost like a synapse really", "source": "pearce-darkhorizons" },
           "spoiler": "none",
           "sources": ["pearce-darkhorizons", "taylor", "bordwell"]
@@ -269,7 +269,7 @@
         }
       ],
       "after": {
-        "text": "See the film a second time, Nolan says, and you can come up with a very different interpretation of Natalie, which Carrie-Anne Moss played beautifully. One critic says the shocks around Natalie reduce the role to a noir cliché, the cunning femme fatale.",
+        "text": "See the film a second time, Nolan says, and you can come up with a very different interpretation of Natalie, which Carrie-Anne Moss played beautifully. The shocks around Natalie reduce the role to a noir cliché, the cunning femme fatale.",
         "spoiler": "full",
         "sources": ["nolan-filmthreat", "taylor"]
       }
@@ -278,12 +278,12 @@
       "title": "Motels on the edge of L.A.",
       "notes": [
         {
-          "text": "Most of the action takes place indoors, in motel rooms, and the film keeps to the outskirts of Los Angeles. Nolan wanted ordinary, anonymous places, a scholar reports, to evoke the dead-end feeling of classic film noir, where a flawed hero seeks some justice in an unjust world.",
+          "text": "Most of the action takes place indoors, in motel rooms, and the film keeps to the outskirts of Los Angeles. Nolan wanted ordinary, anonymous places, to evoke the dead-end feeling of classic film noir, where a flawed hero seeks some justice in an unjust world.",
           "spoiler": "none",
           "sources": ["interiors", "yeo", "klein"]
         },
         {
-          "text": "Room 21 is where most of the black-and-white scenes are set, and two writers on architecture call it nondescript. Nolan likens being confined there to being a rat in a box, according to a scholar.",
+          "text": "Room 21 is where most of the black-and-white scenes are set, and it is nondescript. Nolan likens being confined there to being a rat in a box.",
           "spoiler": "none",
           "sources": ["interiors", "yeo"]
         },
@@ -303,23 +303,23 @@
       "title": "Two ways to see Leonard",
       "notes": [
         {
-          "text": "There are no establishing shots, Nolan says. Each scene begins inside, to share the experience of someone who doesn’t know how he got into the room. A scholar finds remarkably few such shots, and almost everything seen from Leonard’s point of view.",
+          "text": "There are no establishing shots, Nolan says. Each scene begins inside, to share the experience of someone who doesn’t know how he got into the room. By another count there are remarkably few, and almost everything is seen from Leonard’s point of view.",
           "spoiler": "none",
           "sources": ["nolan-cinephilia", "gillard"]
         },
         {
-          "text": "In colour we see the world from Leonard’s eyes, and in black and white we observe him from a distance, say two writers on architecture. A scholar likens the black and white to documentary photography, shot from a high angle that helps to distance the audience.",
+          "text": "In colour we see the world from Leonard’s eyes, and in black and white we observe him from a distance. The black and white is like documentary photography, shot from a high angle that helps to distance the audience.",
           "spoiler": "none",
           "sources": ["interiors", "yeo"]
         },
         {
-          "text": "Dorn, the editor, used the script as a very literal blueprint, and made banners to show where in the film she was. The start and end of each backward segment had to be carefully shaped, a scholar notes, because they come round again.",
+          "text": "Dorn, the editor, used the script as a very literal blueprint, and made banners to show where in the film she was. The start and end of each backward segment had to be carefully shaped, because they come round again.",
           "spoiler": "none",
           "sources": ["dorn", "bordwell"]
         }
       ],
       "after": {
-        "text": "Near the end a Polaroid develops, the black and white turns into colour with it, and the two strands become one. Very few viewers notice the switch, says one critic.",
+        "text": "Near the end a Polaroid develops, the black and white turns into colour with it, and the two strands become one. Very few viewers notice the switch.",
         "spoiler": "full",
         "sources": ["gillard", "klein"]
       }
@@ -328,7 +328,7 @@
       "title": "Mostly Leonard’s voice",
       "notes": [
         {
-          "text": "Leonard narrates almost constantly, a scholar writes, repeating his thoughts and what he writes on his Polaroids and his skin. Another hears him ramble in the black-and-white scenes, uncertain and hesitant.",
+          "text": "Leonard narrates almost constantly, repeating his thoughts and what he writes on his Polaroids and his skin. He rambles in the black-and-white scenes, uncertain and hesitant.",
           "spoiler": "none",
           "sources": ["bordwell", "yeo"]
         },
@@ -358,7 +358,7 @@
       "links": [
         {
           "pillar": "story",
-          "text": "Memory defines identity, says one critic, and yet is terribly unreliable. Nolan points to everyday arguments over what was said five minutes earlier.",
+          "text": "Memory defines identity, and yet is terribly unreliable. Nolan points to everyday arguments over what was said five minutes earlier.",
           "spoiler": "none",
           "sources": ["klein", "nolan-filmthreat"]
         },
@@ -370,13 +370,13 @@
         },
         {
           "pillar": "staging",
-          "text": "Leonard hangs a map of Polaroids on the wall. To a scholar they are like the neurons in his brain.",
+          "text": "Leonard hangs a map of Polaroids on the wall. They are like the neurons in his brain.",
           "spoiler": "none",
           "sources": ["yeo"]
         },
         {
           "pillar": "camera",
-          "text": "Leonard’s flashbacks are rapid and handheld, a scholar notes. Pantoliano says black and white is really grey, and so is Leonard’s memory.",
+          "text": "Leonard’s flashbacks are rapid and handheld. Pantoliano says black and white is really grey, and so is Leonard’s memory.",
           "spoiler": "light",
           "sources": ["bordwell", "pantoliano"]
         }
@@ -388,7 +388,7 @@
       "links": [
         {
           "pillar": "story",
-          "text": "Leonard knows everything about himself, says Nolan, but can’t connect it with his present self. Uncertain identity becomes explicit here, a scholar writes.",
+          "text": "Leonard knows everything about himself, says Nolan, but can’t connect it with his present self. Uncertain identity becomes explicit here.",
           "spoiler": "none",
           "sources": ["nolan-cinephilia", "bordwell"]
         },
@@ -400,7 +400,7 @@
         },
         {
           "pillar": "staging",
-          "text": "Leonard discovers his tattoos in a mirror, which a scholar reads as a reflection of identity.",
+          "text": "Leonard discovers his tattoos in a mirror, which can be read as a reflection of identity.",
           "spoiler": "light",
           "sources": ["yeo"]
         },
@@ -418,25 +418,25 @@
       "links": [
         {
           "pillar": "story",
-          "text": "Nolan wanted to reawaken some of film noir’s paranoia. The most unnerving effect, says one critic, is doubt: you can’t trust your own assumptions.",
+          "text": "Nolan wanted to reawaken some of film noir’s paranoia. The most unnerving effect is doubt: you can’t trust your own assumptions.",
           "spoiler": "none",
           "sources": ["nolan-press", "fuchs"]
         },
         {
           "pillar": "acting",
-          "text": "Pantoliano’s Teddy is suspiciously gregarious, says one critic, and Natalie’s true motives are papered over in Leonard’s notes.",
+          "text": "Pantoliano’s Teddy is suspiciously gregarious, and Natalie’s true motives are papered over in Leonard’s notes.",
           "spoiler": "light",
           "sources": ["tobias"]
         },
         {
           "pillar": "staging",
-          "text": "Leonard takes whatever he has written down as gospel, says one critic, and can’t process anything he learns later that might contradict it.",
+          "text": "Leonard takes whatever he has written down as gospel, and can’t process anything he learns later that might contradict it.",
           "spoiler": "light",
           "sources": ["taylor"]
         },
         {
           "pillar": "sound",
-          "text": "For part of the film, says one critic, the narrator is exceedingly unreliable.",
+          "text": "For part of the film the narrator is exceedingly unreliable.",
           "spoiler": "light",
           "sources": ["klein"]
         }
@@ -446,7 +446,7 @@
   "during": [
     {
       "trigger": "The Polaroid at the start",
-      "notice": "The photo fades instead of developing. This is the only scene that literally runs backward.",
+      "notice": "The photo fades instead of developing. This is the only scene that literally runs backwards.",
       "pillar": "camera",
       "spoiler": "none",
       "sources": ["klein", "gillard"]
@@ -475,7 +475,7 @@
   ],
   "reactions": [
     {
-      "question": "Does telling it backward work?",
+      "question": "Does it work told backwards?",
       "views": [
         {
           "text": "Probably the cleverest use yet of an essentially stupid device. Both your comprehension of the story and your interest in it shrink as it goes on.",
@@ -484,7 +484,7 @@
           "sources": ["taylor"]
         },
         {
-          "text": "Calling it merely backward is a terrible insult. Its mechanics are far more sophisticated, and the film gives insight into how the human mind works.",
+          "text": "Calling it merely backwards is a terrible insult. Its mechanics are far more sophisticated, and the film gives insight into how the human mind works.",
           "quote": { "text": "a hugely entertaining movie", "source": "tobias" },
           "spoiler": "full",
           "sources": ["tobias"]
@@ -558,7 +558,7 @@
       "minutes": 9,
       "spoiler": "full",
       "url": "https://www.denofgeek.com/movies/memento-sammy-jankis-stephen-tobolowsky/",
-      "covers": "Stephen Tobolowsky on the script, meeting Nolan and playing Sammy.",
+      "covers": "Stephen Tobolowsky on the script, meeting Nolan, and playing Sammy.",
       "sources": ["tobolowsky"]
     },
     {

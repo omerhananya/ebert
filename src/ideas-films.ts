@@ -1,4 +1,4 @@
-// The drawings beside whole films, how films are made, and two chapters more. ideas.ts has the others, and says how they are shown.
+// The drawings beside whole films, how films are made, and nine chapters more. ideas.ts has the others, and says how they are shown.
 import { GROUND, mix } from './art.ts';
 import type { Idea } from './ideas.ts';
 import { between, COOL, disc, ease, INK, line, PALE, shape, steps, turn, WARM, type Pen } from './scene.ts';
@@ -14,6 +14,106 @@ function drawn(g: Pen, points: number[][], q: number, tone: string, wide: number
 }
 
 export const FILM_IDEAS: Record<string, Idea> = {
+  // An engine whose carriages have come loose. Above, both are in one picture. Below, one picture comes after the other.
+  comedy: {
+    high: 306, says: [[20, 134], [20, 290]],
+    draw(g, t) {
+      const now = turn(t, 9) / 9, wheels = (x: number, y: number, n: number, tone: string, gap = 22) => { for (let i = 0; i < n; i++) { const u = x + i * gap; line(g, ring(u, y, 7), tone, 3.4); line(g, [[u, y], [u + cos(t * 5) * 6, y + sin(t * 5) * 6]], tone, 2.4); } };
+      const engine = (x: number, y: number, k: number) => { const c = dim(WARM, k); shape(g, [[x, y - 10], [x, y - 46], [x + 30, y - 46], [x + 30, y - 30], [x + 74, y - 30], [x + 80, y - 10]], c); shape(g, [[x + 7, y - 39], [x + 22, y - 39], [x + 22, y - 28], [x + 7, y - 28]], GROUND); shape(g, [[x + 56, y - 30], [x + 53, y - 50], [x + 71, y - 50], [x + 68, y - 30]], c); wheels(x + 14, y - 7, 3, dim(INK, k), 25); for (let i = 0; i < 4; i++) { const s = turn(t * 0.8 + i / 4, 1); disc(g, x + 62 - s * 46, y - 56 - s * 20, 4 + s * 7, dim(PALE, k * 0.6 * (1 - s))); } };
+      const carriages = (x: number, y: number, k: number) => { for (let i = 0; i < 2; i++) { const u = x + i * 74; shape(g, [[u, y - 10], [u, y - 42], [u + 66, y - 42], [u + 66, y - 10]], dim(COOL, k)); for (let j = 0; j < 3; j++) shape(g, box(u + 8 + j * 19, y - 35, 12, 12), GROUND); wheels(u + 15, y - 7, 2, dim(INK, k), 36); } line(g, [[x - 8, y - 14], [x + 148, y - 14]], dim(COOL, k), 4); };
+      const rail = (y: number, from: number, to: number) => { line(g, [[from, y], [to, y]], dim(PALE, 0.6), 3); for (let u = from + 6 - turn(t * 46, 18); u < to; u += 18) if (u > from) line(g, [[u, y + 5], [Math.min(to, u + 8), y + 5]], dim(PALE, 0.34), 3); };
+      const inside = (x: number, w: number, y: number, h: number, paint: () => void) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = dim(COOL, 0.1); g.fillRect(x, y, w, h); paint(); g.restore(); };
+      inside(20, 350, 8, 118, () => { rail(62, 0, 390); carriages(-170 + now * 580, 60, 1); rail(114, 0, 390); engine(150 + sin(t * 0.6) * 8, 112, 1); });
+      line(g, box(20, 8, 350, 118), INK, 4);
+      const first = 1 - ease((now - 0.46) / 0.05) + ease((now - 0.96) / 0.04), second = 1 - first;
+      inside(20, 166, 176, 106, () => { rail(258, 0, 390); engine(62, 256, 0.35 + 0.65 * first); }); line(g, box(20, 176, 166, 106), dim(INK, 0.35 + 0.65 * first), 4);
+      inside(204, 166, 176, 106, () => { rail(258, 0, 390); carriages(214, 256, 0.35 + 0.65 * second); }); line(g, box(204, 176, 166, 106), dim(INK, 0.35 + 0.65 * second), 4);
+    },
+  },
+  // One small turn in a day, and what the film makes of it.
+  drama: {
+    high: 290, says: [[20, 84], [20, 274]],
+    draw(g, t) {
+      const q = min(1, turn(t, 9) / 7.4), X = 20 + q * 350, turnOf = (x: number) => exp(-(((x - 236) / 34) ** 2)), after = (x: number) => ease((x - 236) / 70), small = (x: number) => 40 + 2 * sin(x * 0.09) - 15 * turnOf(x) + 9 * after(x);
+      const way = (f: (x: number) => number) => steps(121, (u) => [20 + u * 350, f(20 + u * 350)]), until = (all: number[][]) => all.filter(([x]) => x <= X);
+      line(g, way(small), dim(PALE, 0.34), 3); line(g, until(way(small)), PALE, 5);
+      for (let i = 6; i >= 0; i--) for (const s of i ? [-1, 1] : [1]) {
+        const tone = [WARM, PALE, COOL][i % 3], big = (x: number) => 190 + 5 * sin(x * 0.05) - 62 * turnOf(x) * (1 - i * 0.03) + 30 * after(x) + s * i * (2 + 12 * exp(-(((x - 236) / 62) ** 2))) * (1 + 0.12 * sin(t * 1.6 + i));
+        line(g, way(big), dim(tone, 0.2 - i * 0.015), i ? 2.4 : 4); line(g, until(way(big)), dim(tone, 1 - i * 0.1), i ? 3.6 : 7.5);
+      }
+      const swell = turnOf(X); disc(g, X, small(X), 12, GROUND); disc(g, X, small(X), 8.5, INK);
+      const Y = 190 + 5 * sin(X * 0.05) - 62 * turnOf(X) + 30 * after(X); disc(g, X, Y, 15 + 9 * swell, GROUND); disc(g, X, Y, 11 + 9 * swell, INK);
+    },
+  },
+  // A leap. Above, in pieces that get shorter and shorter. Below, it hangs in the air.
+  action: {
+    high: 306, says: [[20, 118], [20, 290]],
+    draw(g, t) {
+      const now = turn(t, 8), cuts = [0, 0.27, 0.47, 0.62, 0.73, 0.81, 0.87, 0.92, 0.96, 1], q = min(1, now / 3.4), X = 20 + q * 350, lit = cuts.findIndex((c, i) => q >= c && q < (cuts[i + 1] ?? 9));
+      const leap = (u: number) => [between(0.04, 0.96, u), 4 * u * (1 - u)];
+      for (let i = 0; i < 9; i++) {
+        const a = 20 + cuts[i] * 350, w = (cuts[i + 1] - cuts[i]) * 350 - 4, on = i === lit && q < 1; g.save(); g.beginPath(); g.rect(a, 12, w, 90); g.clip(); g.fillStyle = dim([WARM, COOL, PALE][i % 3], on ? 0.42 : 0.17); g.fillRect(a, 12, w, 90);
+        for (let j = 0; j < 7; j++) { const y = 20 + j * 13, s = turn(j * 71 + t * 190, w + 60) - 40; line(g, [[a + s, y], [a + s + 24, y]], dim([WARM, COOL, PALE][i % 3], on ? 0.95 : 0.36), 3); }
+        const [, high] = leap((i + 0.5) / 9); disc(g, a + w / 2, 86 - high * 52, min(10, w * 0.42), on ? INK : dim(INK, 0.5)); g.restore(); line(g, box(a, 12, w, 90), on ? INK : dim(PALE, 0.42), on ? 4 : 2.4);
+      }
+      if (q < 1) { line(g, [[X, 4], [X, 110]], GROUND, 10); line(g, [[X, 4], [X, 110]], INK, 4); }
+      const s = ease((now - 3.3) / 4.4), u = 0.18 + 0.64 * s, put = (v: number) => { const [x, h] = leap(v); return [20 + x * 350, 262 - h * 78]; };
+      g.save(); g.beginPath(); g.rect(20, 164, 350, 110); g.clip(); g.fillStyle = dim(COOL, 0.14); g.fillRect(20, 164, 350, 110); line(g, steps(61, put), dim(PALE, 0.45), 2.6);
+      for (let i = 1; i < 9; i++) { const [x, y] = put(max(0, u - i * 0.032)); disc(g, x, y, 13 - i, dim(WARM, 0.55 - i * 0.05)); }
+      for (let i = 0; i < 22; i++) { const [x, y] = put(0.18), a = -0.2 - ((i * 37) % 100) / 100 * 2.7, far = (18 + ((i * 53) % 70)) * (0.4 + s), S = 2 + (i % 3); disc(g, x + cos(a) * far, y + sin(a) * far + s * s * 34, S, dim(i % 2 ? PALE : WARM, 0.9 - 0.4 * s)); }
+      const [x, y] = put(u); disc(g, x, y, 17, GROUND); disc(g, x, y, 13, INK); g.restore(); line(g, box(20, 164, 350, 110), INK, 4);
+    },
+  },
+  // A ship by a planet, visitors, something that divides, and a city.
+  'science-fiction': {
+    high: 340, says: [[20, 148], [205, 148], [20, 322], [205, 322]],
+    draw(g, t) {
+      const frame = (x: number, y: number, tone: string, paint: () => void) => { g.save(); g.beginPath(); g.rect(x, y, 165, 118); g.clip(); g.fillStyle = dim(tone, 0.13); g.fillRect(x, y, 165, 118); paint(); g.restore(); line(g, box(x, y, 165, 118), dim(tone, 0.75), 3.6); };
+      frame(20, 12, WARM, () => { for (let i = 0; i < 16; i++) disc(g, 20 + turn(i * 61 - t * 5, 165), 18 + ((i * 37) % 106), i % 3 ? 1.5 : 2.5, dim(PALE, 0.8)); const band = (from: number, to: number) => line(g, steps(31, (q) => { const a = between(from, to, q); return [106 + cos(a) * 52, 74 + sin(a) * 13 - cos(a) * 12]; }), PALE, 4.5); band(PI, TAU); disc(g, 106, 74, 31, GROUND); disc(g, 106, 74, 28, WARM); band(0, PI); const a = t * 0.8, x = 106 + cos(a) * 68, y = 70 - sin(a) * 42; line(g, steps(12, (q) => [106 + cos(a - q * 0.7) * 68, 70 - sin(a - q * 0.7) * 42]), dim(INK, 0.4), 2.6); disc(g, x, y, 5, INK); });
+      frame(205, 12, COOL, () => { line(g, steps(30, (q) => [205 + q * 165, 118 - 9 * sin(q * 5)]), dim(PALE, 0.9), 4); [[252, 0, 0.8], [326, 1.6, 0.62], [290, 3.1, 1]].forEach(([x, late, size]) => { const y = 38 + size * 18 + sin(t * 1.3 + late) * 5, w = 25 * size, on = 0.18 + 0.14 * sin(t * 2.2 + late); shape(g, [[x - w * 0.4, y], [x + w * 0.4, y], [x + w * 1.05, 126], [x - w * 1.05, 126]], dim(COOL, on)); shape(g, ring(x, y, w, w * 0.32), INK); shape(g, steps(21, (q) => [x + cos(PI + q * PI) * w * 0.5, y - w * 0.12 + sin(PI + q * PI) * w * 0.52]), COOL); }); });
+      frame(20, 186, PALE, () => { const k = 0.5 - 0.5 * cos(t * 0.75), X = 102, Y = 245; for (const s of [-1, 1]) for (let i = 0; i < 1 + (k > 0.5 ? 1 : 0); i++) { const x = X + s * k * 31, y = Y + (i ? 1 : k > 0.5 ? -1 : 0) * ease((k - 0.5) / 0.5) * 24, r = 30 - k * 11; disc(g, x, y, r, dim(PALE, 0.42)); line(g, ring(x, y, r), PALE, 4); disc(g, x, y, r * 0.36, WARM); } });
+      frame(205, 186, WARM, () => { for (let i = 0; i < 9; i++) { const x = 209 + i * 18, h = 42 + ((i * 53) % 58), tone = [COOL, WARM, PALE][i % 3]; shape(g, box(x, 304 - h, 15, h), dim(tone, 0.55)); for (let y = 304 - h + 7; y < 300; y += 9) if ((floor(t * 1.4 + i * 2.7) + floor(y)) % 3) disc(g, x + 7.5, y, 2.1, INK); } for (let i = 0; i < 3; i++) { const x = 205 + turn(t * (26 + i * 11) + i * 60, 185) - 10, y = 204 + i * 13; line(g, [[x - 15, y], [x, y]], dim(COOL, 0.7), 2.6); disc(g, x, y, 3.6, INK); } });
+    },
+  },
+  // One line of things that happened, of which only the last is known. Whoever looks finds them one by one.
+  mystery: {
+    high: 262, says: [[20, 98], [20, 246]],
+    draw(g, t) {
+      const now = turn(t, 13), at = [44, 118, 192, 266, 340], order = [2, 0, 3, 1], X = (i: number) => at[i], found = (i: number) => (i === 4 ? 1 : ease((now - 1.6 - order.indexOf(i) * 2) / 0.7) * (1 - ease((now - 12.2) / 0.7))), low = [74, 162, 250, 338], tones = [COOL, WARM, PALE, COOL];
+      line(g, [[20, 48], [370, 48]], dim(PALE, 0.36), 3); for (let i = 0; i < 4; i++) { const k = min(found(i), found(i + 1)); if (k > 0.02) line(g, [[X(i), 48], [between(X(i), X(i + 1), k), 48]], dim(PALE, 0.95), 6); }
+      low.forEach((x, n) => { const i = order[n], k = found(i); line(g, steps(31, (q) => [between(x, X(i), ease(q)), between(200, 48, q)]).slice(0, max(2, floor(k * 31))), dim(tones[i], k * 0.7), 3); disc(g, x, 200, 13, dim(tones[i], 0.22 + 0.78 * k)); });
+      at.forEach((x, i) => { const k = found(i); disc(g, x, 48, 21, GROUND); line(g, ring(x, 48, 15), dim(i === 4 ? INK : tones[i], 0.45 + 0.55 * k), 3.6); if (k > 0.02) disc(g, x, 48, 14 * k, i === 4 ? INK : tones[i]); });
+      const n = min(3, max(0, (now - 1.2) / 2)), i = min(2, floor(n)), x = between(low[i], low[i + 1], ease((n - i - 0.45) / 0.5)); line(g, ring(x, 200, 25), GROUND, 11); line(g, ring(x, 200, 25), INK, 5); line(g, [[x + 18, 218], [x + 34, 234]], INK, 8);
+    },
+  },
+  // A house on a plain. Below, the same house where nothing has to stay on the ground.
+  fantasy: {
+    high: 316, says: [[20, 116], [20, 300]],
+    draw(g, t) {
+      const house = (x: number, y: number, k: number, tone: string, lit: string) => { shape(g, box(x - 21 * k, y - 30 * k, 42 * k, 30 * k), tone); shape(g, [[x - 28 * k, y - 29 * k], [x, y - 54 * k], [x + 28 * k, y - 29 * k]], tone); shape(g, box(x - 6 * k, y - 21 * k, 12 * k, 12 * k), lit); };
+      const plain = dim(PALE, 0.55); line(g, [[20, 88], [370, 88]], plain, 4); for (let i = 0; i < 4; i++) line(g, [[20, 22 + i * 13], [370, 22 + i * 13]], dim(PALE, 0.14), 2); house(195, 87, 1, plain, GROUND); for (const x of [58, 90, 122, 286, 318, 350]) line(g, [[x, 88], [x, 72]], plain, 3.4); line(g, [[50, 78], [130, 78]], plain, 2.6); line(g, [[278, 78], [358, 78]], plain, 2.6);
+      g.save(); g.beginPath(); g.rect(20, 146, 350, 138); g.clip(); g.fillStyle = dim(COOL, 0.13); g.fillRect(20, 146, 350, 138);
+      disc(g, 320, 176, 19, WARM); disc(g, 292, 168, 7, PALE); for (let i = 0; i < 22; i++) disc(g, 20 + turn(i * 83, 350), 150 + turn(i * 47, 100), i % 4 ? 1.5 : 2.6, dim(PALE, 0.5 + 0.5 * sin(t * 1.6 + i)));
+      [[78, 212, 0.62, COOL], [195, 224, 1, WARM], [304, 238, 0.7, PALE]].forEach(([x, y, k, tone], i) => { const X = x as number, Y = (y as number) + 7 * sin(t * 0.9 + i * 2), K = k as number, c = tone as string; shape(g, [[X - 50 * K, Y], [X + 50 * K, Y], [X + 26 * K, Y + 24 * K], [X + 4 * K, Y + 46 * K], [X - 20 * K, Y + 22 * K]], dim(c, 0.5)); line(g, [[X - 50 * K, Y], [X + 50 * K, Y]], c, 5); if (i === 1) house(X, Y, 0.92, c, INK); else { line(g, [[X, Y], [X, Y - 22 * K]], c, 4); for (let r = 13; r > 2; r -= 5) line(g, ring(X, Y - 32 * K, r), c, 3); } });
+      line(g, steps(61, (q) => [20 + q * 350, 268 + 5 * sin(q * 17 + t)]), dim(COOL, 0.85), 4); g.restore(); line(g, box(20, 146, 350, 138), INK, 4);
+    },
+  },
+  // Three stories that take a week, a day, and an hour. All of them arrive together.
+  war: {
+    high: 340, says: [[20, 92], [20, 208], [20, 324]],
+    draw(g, t) {
+      const q = min(1, turn(t, 11) / 9.4), end = 350, rows: [number, string, number][] = [[14, PALE, 7], [130, COOL, 3], [246, WARM, 1]];
+      rows.forEach(([y, tone, parts], k) => {
+        g.save(); g.beginPath(); g.rect(20, y, 350, 62); g.clip(); g.fillStyle = dim(tone, 0.13); g.fillRect(20, y, 350, 62); const X = 20 + q * end;
+        g.fillStyle = dim(tone, 0.2); g.fillRect(20, y, X - 20, 62);
+        for (let i = 1; i < parts; i++) line(g, [[20 + (i * 350) / parts, y], [20 + (i * 350) / parts, y + 62]], dim(tone, 0.5), 2.4);
+        if (k === 0) { line(g, [[20, y + 50], [370, y + 50]], dim(PALE, 0.7), 4); for (let i = 0; i < 26; i++) line(g, [[28 + i * 13.4, y + 48], [28 + i * 13.4, y + 34 - (i * 7) % 5]], 28 + i * 13.4 < X ? PALE : dim(PALE, 0.34), 4.6); }
+        if (k === 1) { line(g, steps(61, (u) => [20 + u * 350, y + 46 + 3.4 * sin(u * 40 + t * 2.4)]), COOL, 4); const b = X - 26, bob = 2.5 * sin(t * 2); shape(g, [[b - 24, y + 34 + bob], [b + 24, y + 34 + bob], [b + 15, y + 45 + bob], [b - 16, y + 45 + bob]], INK); shape(g, [[b - 1, y + 30 + bob], [b - 1, y + 9 + bob], [b + 15, y + 30 + bob]], INK); }
+        if (k === 2) { const a = X - 24, v = y + 30 + 7 * sin(t * 1.4); for (let i = 0; i < 6; i++) { const u = 20 + turn(i * 67 - t * 90, 350); line(g, [[u, y + 9 + i * 9], [u + 28, y + 9 + i * 9]], dim(WARM, 0.5), 2.6); } shape(g, [[a - 23, v - 3], [a + 17, v - 5], [a + 24, v], [a + 17, v + 4], [a - 23, v + 2]], INK); shape(g, [[a - 2, v], [a - 13, v + 17], [a - 5, v + 17], [a + 9, v]], INK); shape(g, [[a - 22, v - 2], [a - 27, v - 12], [a - 21, v - 12], [a - 13, v - 3]], INK); }
+        g.restore(); line(g, box(20, y, 350, 62), dim(tone, 0.95), 4);
+      });
+    },
+  },
   // The three stories, as they go up and down.
   'sports-films': {
     high: 352, says: [[20, 94], [20, 208], [20, 322]],

@@ -40,9 +40,11 @@ export interface Found extends FilmRef {
   poster: string | null;
 }
 
+/** An answer that never comes would hold up everything after it. In ms. */
+const PATIENCE = 25_000;
 async function get(query: Record<string, string>): Promise<any> {
   // The app keeps the details itself, so the browser's own copy could only be an older one.
-  const response = await fetch(`${API}/films?${new URLSearchParams(query)}`, { cache: 'no-store' });
+  const response = await fetch(`${API}/films?${new URLSearchParams(query)}`, { cache: 'no-store', signal: AbortSignal.timeout(PATIENCE) });
   if (!response.ok) throw new Error(`The film details could not be read: ${response.status}`);
   return response.json();
 }
@@ -60,10 +62,10 @@ export async function searchFilms(text: string): Promise<{ films: Found[]; peopl
 /** Raise this when the details gain a part or films are matched better, and every film is asked for again. */
 export const SHAPE = 10;
 
-/** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. */
+/** Letterboxd's export has no TMDB numbers, so the number on a film from there was itself found by title, and is looked up again. Its diary has them, and a film's own link with them. */
 export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, sure: boolean): Promise<Meta | null> {
   const byTitle = { title: film.title, ...(film.year && { year: String(film.year) }) };
-  const guessed = !sure && !!(film.filmLink ?? film.shortLink) && film.year !== null;
+  const guessed = !sure && !film.filmLink && !!film.shortLink && film.year !== null;
   let found: Meta | null = !film.tmdbId || guessed ? (await get(byTitle)).film : null;
   if (!found && film.tmdbId) found = (await get({ id: String(film.tmdbId) })).film;
   // A Worker from before this version sends no series, and is asked again another day.
@@ -71,7 +73,7 @@ export async function fetchMeta(film: FilmRef & { shortLink?: string | null }, s
 }
 
 export async function fetchPerson(id: number): Promise<Person | null> {
-  const response = await fetch(`${API}/people?${new URLSearchParams({ id: String(id) })}`, { cache: 'no-store' });
+  const response = await fetch(`${API}/people?${new URLSearchParams({ id: String(id) })}`, { cache: 'no-store', signal: AbortSignal.timeout(PATIENCE) });
   if (!response.ok) throw new Error(`The details could not be read: ${response.status}`);
   return (await response.json()).person;
 }

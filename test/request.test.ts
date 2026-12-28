@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parts } from '../scripts/check-pack.ts';
-import { checkSources } from '../scripts/check-sources.ts';
+import { checkLinks, checkSources } from '../scripts/check-sources.ts';
 import { TERMS } from '../src/lessons.ts';
 import { readRequest, sameFilm, writeRequest } from '../src/request.ts';
 import type { Pack } from '../src/pack.ts';
@@ -59,4 +59,13 @@ test('sources: every claim must rest on a passage in the text it cites', () => {
   const vague = { ...evidence, 'facts, quiet': { admirer: 'a short fixture quote', dissenter: 'fixture a short fixture quote, near-silent' } };
   assert.deepEqual(checkSources(pack, vague, () => text), ['sound "quiet": none of its words are in the passage from "admirer"']);
   assert.equal(checkSources(pack, evidence, () => null).filter((p) => p.startsWith('sources:')).length, pack.sources.length);
+});
+
+test('sources: a link in a pack is one that was opened, and a source keeps its own', () => {
+  const pack: Pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
+  const opened = new Map(pack.sources.map((s) => [s.id, [`${s.url}/`]]));
+  opened.set('more', [...pack.reading.map((r) => r.url), pack.facts.frame?.url ?? '']);
+  assert.deepEqual(checkLinks(pack, opened), []);
+  assert.match(checkLinks({ ...pack, reading: [{ ...pack.reading[0], url: 'https://elsewhere.example/' }] }, opened).join(), /reading 1: .* was never opened/);
+  assert.match(checkLinks({ ...pack, sources: [{ ...pack.sources[0], url: pack.sources[1].url }] }, opened).join(), /is not the one its text was read from/);
 });

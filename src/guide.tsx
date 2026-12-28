@@ -9,7 +9,7 @@ import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
 import { type Pillar, type Term } from './pack.ts';
 import { Beads } from './pages.tsx';
-import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown, printed } from './parts.tsx';
+import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown, printed, toTop } from './parts.tsx';
 import { openNew } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { chosenFor, isSettled } from './chosen.ts';
@@ -64,7 +64,7 @@ function Head({ name, scene, inside, calms }: { name: string; scene: string; ins
   };
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
-    <header class="pinned">
+    <header class="pinned" onClick={toTop}>
       <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawScene(scene, g, time(t)); }} />
       <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>
       <Picture class="nearer" draw={(g, w, _h, t) => { onSheet(g, w); drawScene(scene, g, time(t), true); }} />
@@ -226,9 +226,8 @@ function Lesson({ chapter, tail }: { chapter: Chapter; tail: string }) {
       <Head name={name} scene={id} inside calms />
       <div class="idea"><p>{ask}</p></div>
       <section class="lesson sealed">
-        <p class="prose">This has spoilers.</p>
+        <div class="warned"><p class="body soft">This has spoilers.</p><button class="btn primary label" onClick={() => { opened.add(id); look((n) => n + 1); }}>Read it anyway</button></div>
         <Films films={[{ ...whole, text: undefined }]} />
-        <button class="btn label wide" onClick={() => { opened.add(id); look((n) => n + 1); }}>Read it anyway</button>
       </section>
       {onward}
     </>
@@ -285,7 +284,7 @@ function Stage({ list, now, rests, turnTo, step }: { list: Meaning[]; now: strin
     back: (to) => { const { past } = own.current; past.length = Math.max(0, past.lastIndexOf(to)); },
   };
   return (
-    <header class="pinned stage">
+    <header class="pinned stage" onClick={toTop}>
       <Picture draw={(g, w, _h, t) => {
         const o = own.current;
         if (!word.current) return; // the page has just been left

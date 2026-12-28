@@ -18,12 +18,13 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 
 - For each thing you write, save the exact passages it rests on in `.pack/evidence.json`, copied from the saved text, for every source it cites. Every part of the sentence needs a passage: a number, a name and a feeling are three parts. The checks refuse anything without one.
 - Do not go beyond the passage. No added reason, consequence, emphasis or summary of a mood. If someone says a scene is long, do not write that it is slow.
-- Name the people who made the film in the text. Never name a critic or a scholar there: write "one critic", "another" or "a scholar", and the credit underneath names them, in the same order. Someone credited as a scholar is "a scholar" and not "a critic". An opinion must still read as someone's opinion, never as a fact.
+- Name the people who made the film in the text. Never name a critic or a scholar there, and never mention one either: no "says one critic", "to another", "a scholar finds", or "in one review". Write what they said as a sentence of its own. The credit underneath names them, in the order in which the text has them.
+- Since the text does not say whose thought it is, keep two things clear. What a critic said may never read as the words of the maker named before it: keep the maker's name with the maker's own words, and begin a new sentence for the critic's. And where people disagree, the text disagrees too: "Is the banter charming, or strangely flabby?" or "The score works well on its own. Or it is surprisingly ordinary." Never blend them into one opinion.
+- Where a person was careful, stay careful: "may", "can seem", "could be read as". What only one person felt is not what everyone feels.
 - Spell the British way (colour, realise, grey). Words in quotation marks stay as they were printed.
-- Never open a note or a theme link with "One critic" or the like. Open with the idea, and vary how it is attributed: "says one critic" later in the sentence, a question someone asks, or "may" and "could be read as" where that is how they put it.
 - Never guess a real person's pronouns from their name or a photograph. Use "he" or "she" only if a source you read uses it for them. Otherwise write "they" or repeat the name.
 - Watch who and what the words are about. "Viewers looked at Daniel" is not "viewers looked at his hand". This is what goes wrong most: the words are in the source, and are put with the wrong thing.
-  - Source: the shock of a sudden death is like the Nazis' arrival. Wrong: "The film turns black and white. The Nazis came as suddenly." Right: "Gustave is shot. The Nazis, says a scholar, caught people off guard this way."
+  - Source: the shock of a sudden death is like the Nazis' arrival. Wrong: "The film turns black and white. The Nazis came as suddenly." Right: "Gustave is shot. The Nazis caught people off guard this way."
   - Source: a zoom shows the brothers, before following them. Wrong: "A zoom follows the brothers." Right: "A zoom shows the brothers, then the camera follows them."
   - Never join two remarks with a "but", "so", or "because" that the source does not have.
 - Keep every word that limits a statement: "may", "seems", "helps to", "nearly", "early in the film", "in one scene", "most". Without it, the line claims more than the person did. "The angle helps to distance the audience" is not "the angle distances the audience".
@@ -40,7 +41,7 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 ## Research
 
 - Read 10 to 15 sources of three kinds. **Filmmakers:** director, cinematographer, composer, editor, designer, lead actors. **Critics:** at least one strong admirer and one strong dissenter. **Scholars:** close analysis of a scene or technique. Most packs cite 8 to 12 of them.
-- Find them by searching. Then save each with `node scripts/read-source.ts <source-id> <link>`, using the id it will have in the pack, and read the whole saved file. Never attribute from a search result, a summary or memory.
+- Find them by searching. Then save each with `node scripts/read-source.ts <source-id> <link>`, using the id it will have in the pack, and read the whole saved file. The checks refuse a link that was not opened this way, so a source keeps the link its text came from, and so does everything under Reading. Never attribute from a search result, a summary or memory.
 - If a site refuses, use another source and list it under `leftOut`. Never try to get around a refusal.
 - If a statement is only reachable through another outlet, mark it `second-hand` and name that outlet in `quotedBy`.
 - No anonymous aggregators, user reviews or AI-written text. Use a video essay only if you can check it against a transcript or published text.
@@ -91,9 +92,9 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 ## The other sections
 
 - **During:** 4 to 6 cues over at least three pillars. Each trigger is a heading of 30 characters at most, such as "A hotel going quiet", that can be seen or heard without knowing the story and is never a plot event. One thing to notice, in 22 words at most. Give a timestamp only if a source states it.
-- **Reactions:** 1 to 3 questions people really answer differently, of 30 characters at most so that each stands on one line, each with 2 to 4 people. Give each person's position in 32 words at most, without "one critic says", since their name stands under it, with their own short words in `quote` if you have not used that source's quote yet. Include someone the film did not work for.
+- **Reactions:** 1 to 3 questions people really answer differently, of 30 characters at most so that each stands on one line, each with 2 to 4 people. Give each person's position in 32 words at most, with their own short words in `quote` if you have not used that source's quote yet. Include someone the film did not work for.
 - **Anecdotes:** 2 to 4 stories from the making of the film, 40 words at most. This is the only place for trivia. Take the ones the makers tell themselves.
-- **Facts:** what the app draws its pictures from. `frame` is the frame shape with a link to where it is published. `shotSeconds` is the average shot length and `musicMinutes` the minutes of music, each only if a source states it. Never estimate; leave a fact out instead.
+- **Facts:** what the app draws its pictures from. `frame` is the frame shape with a link to where it is published; open that link with `read-source.ts` too, under an id such as `frame`. `shotSeconds` is the average shot length and `musicMinutes` the minutes of music, each only if a source states it. Never estimate; leave a fact out instead.
 - **Facts, sound:** at most four words from `SOUND_WORDS` in `src/pack.ts` (`buzz`, `clash`, `build`, `quiet`, `pulse`, `pluck`, `groove`, `voices`, `unscored`) that at least two people use about the sound of this film. `voices` is for people who talk over each other, and `unscored` for a film with no score.
 - **Facts, acting:** at most two words from `ACTING_WORDS` (`still`, `deadpan`, `large`, `loose`, `wild`) that at least two people use about the acting in this film. Read the sentence, not only the word: “less deadpan than before” is not `deadpan`, and a wild story is not wild acting.
 - Leave either out when two people do not agree. The picture then follows the genre. Before you do, search for reviews that describe the sound or the acting.

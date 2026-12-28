@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { checkPack, checkQuestions } from '../scripts/check-pack.ts';
+import { UNNAMED, checkPack, checkQuestions } from '../scripts/check-pack.ts';
 import { PILLARS, primerOf, sourcesFor, voices, withTerms, type Pack } from '../src/pack.ts';
 
 const fixture = () => JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
@@ -94,13 +94,11 @@ test('a maker of the film may be named in the text', () => {
   Object.assign(pack.pillars.story.notes[1], { text: `${maker.person} wanted it dark.`, sources: [maker.id, 'admirer'] });
   assert.ok(!checkPack(pack, 'fixture-film').some((p) => p.includes('names')));
 });
-broken('a note that opens with who said it', (p) => { p.pillars.story.notes[0].text = 'One critic finds it moving.'; }, /story, note 1: open with what was said/);
-
-test('who a line calls a critic or a scholar is credited as one, and in that order', () => {
-  const told = (text: string, sources: string[]) => { const pack = fixture(); pack.sources.push({ ...pack.sources.find((s: any) => s.id === 'admirer'), id: 'scholar', person: 'Fixture Scholar', role: 'scholar' }); Object.assign(pack.pillars.story.notes[0], { text, sources }); return checkPack(pack, 'fixture-film').filter((p) => /says "|credit that source first/.test(p)); };
-  assert.deepEqual(told('It is moving, says one critic. It is cold, says a scholar.', ['admirer', 'scholar']), []);
-  assert.match(told('It is moving, says one critic.', ['scholar'])[0], /says "critic", and none of its sources is one/);
-  assert.match(told('It is cold, says a scholar. It is moving, says one critic.', ['admirer', 'scholar'])[0], /names a scholar first/);
+for (const text of ['One critic finds it moving.', 'It is moving, says one critic.', 'It is cold, a film scholar notes.', 'It is moving. To another it is cold.', 'It is long, says another.', 'As two reviewers saw it, it is long.'])
+  broken(`a line that mentions someone without a name: ${text}`, (p) => { p.pillars.story.notes[0].text = text; }, /story, note 1: “.+” belongs in the credit/);
+broken('a theme link that does', (p) => { p.themes[0].links[0].text = 'It is moving, says one critic.'; }, /belongs in the credit/);
+test('a line may disagree with itself, and speak of one thing and another', () => {
+  for (const text of ['Is it moving, or cold?', 'It is moving. Or it is cold.', 'They talk over one another.', 'They meet a critic, and the critic is cruel.']) assert.ok(!UNNAMED.test(text), text);
 });
 
 broken('a term nothing uses', (p) => { p.terms[0].term = 'Dolly zoom'; }, /"Dolly zoom" is not used/);

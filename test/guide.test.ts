@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
 import { ACTS, effort, follower, newStage } from '../src/acts.ts';
 import { drawIdea, IDEAS } from '../src/ideas.ts';
-import { asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide } from '../src/lessons.ts';
+import { asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide, kindOf } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
 import { COOL, PALE, WARM } from '../src/scene.ts';
@@ -174,4 +174,15 @@ test('terms: those marked in every pack are in the Guide, and one a pack explain
   assert.deepEqual(PLAIN_TERMS.filter((t) => !TERMS.some((m) => m.term === t)), []);
   const at = new URL('../packs/', import.meta.url);
   for (const file of readdirSync(at).filter((name) => name.endsWith('.json'))) { const pack = JSON.parse(readFileSync(new URL(file, at), 'utf8')); const names = termsFor(pack).map((t) => t.term); assert.equal(new Set(names).size, names.length); }
+});
+
+test('the kind of a film leads to its own chapter, or to the one on genres', () => {
+  assert.deepEqual(kindOf(['Adventure', 'Thriller', 'Crime']), { name: 'thriller', chapter: 'thrillers' });
+  assert.deepEqual(kindOf(['Drama', 'Crime']), { name: 'crime', chapter: 'thrillers' });
+  assert.deepEqual(kindOf(['Drama', 'Romance']), { name: 'romance', chapter: 'drama' });
+  assert.deepEqual(kindOf(['Drama', 'Music']), { name: 'drama', chapter: 'drama' });
+  assert.deepEqual(kindOf(['History', 'War']), { name: 'war', chapter: 'war' });
+  assert.deepEqual(kindOf(['Family', 'Adventure']), { name: 'family', chapter: 'genre' });
+  assert.equal(kindOf([]), null);
+  for (const g of ['Comedy', 'Action', 'Thriller', 'Crime', 'Mystery', 'Science Fiction', 'Fantasy', 'Western', 'War', 'Horror', 'Documentary', 'Animation', 'Romance', 'Drama', 'Adventure']) assert.ok(CHAPTERS.some((c) => c.id === kindOf([g])!.chapter), g);
 });
