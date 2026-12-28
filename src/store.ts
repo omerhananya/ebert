@@ -4,7 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { load, loadEach, one, remove, save, saveLibrary } from './db.ts';
 import { API } from './api.ts';
 import { readDiary, type FeedEntry } from './feed.ts';
-import { choose, emptyLibrary, joinSame, mergeDiary, mergePacks, type Film, type Library, type Packs, type Turns } from './library.ts';
+import { unchoose, emptyLibrary, joinSame, mergeDiary, mergePacks, type Film, type Library, type Packs, type Turns } from './library.ts';
 import type { Pack } from './pack.ts';
 import type { Look } from './art.ts';
 import type { Person } from './people.ts';
@@ -279,5 +279,5 @@ export function comeBack() {
 /** Takes a film off tonight. It goes to the end of the shelf there until the app is reopened. */
 export function passOver(film: Film) {
   state.passed.add(film.id);
-  return edit((l) => choose(l, null));
+  return edit(unchoose);
 }

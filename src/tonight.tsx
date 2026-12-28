@@ -101,7 +101,7 @@ function Act({ film }: { film: Film }) {
     <div class={moving() ? 'act' : 'act at-once'} style={tint(look)}>
       {chosen
         ? <a class="btn primary label" href={filmPath(film, running || !hasPrimer(library, film, meta, packs.get(film.id)) ? 'watch' : 'before')}>{inside}</a>
-        : <button class="btn primary label" onClick={() => { left = null; void edit((l) => choose(l, film.id)); }}>{inside}</button>}
+        : <button class="btn primary label" onClick={() => { left = null; void edit((l) => choose(l, film.id, today())); }}>{inside}</button>}
     </div>
   );
 }
