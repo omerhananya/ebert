@@ -40,6 +40,17 @@
       "quotedBy": "Directors Guild of America"
     },
     {
+      "id": "kemper",
+      "person": "Victor J. Kemper",
+      "role": "filmmaker",
+      "job": "Cinematographer",
+      "outlet": "American Cinematographer",
+      "year": 1998,
+      "url": "https://theasc.com/article/victor-j-kemper-fitting-candidate-for-kudos/",
+      "access": "second-hand",
+      "quotedBy": "Bob Fisher"
+    },
+    {
       "id": "lumet-score",
       "person": "Sidney Lumet",
       "role": "filmmaker",
@@ -319,9 +330,9 @@
       "title": "Made to feel like a newsreel",
       "notes": [
         {
-          "text": "Lumet wanted you to feel you were watching a newsreel. He spoke of recording events, with no fake climaxes. A scholar says we are made secure in an illusion: that the camera is witnessing everything exactly as it happened.",
+          "text": "Lumet wanted you to feel you were watching a newsreel. He and the producers told Kemper, the cinematographer, to make it look as if it was happening right then in Brooklyn. A scholar says we are made secure in an illusion: that the camera is witnessing everything exactly as it happened.",
           "spoiler": "none",
-          "sources": ["eggert", "lumet-dga", "jameson"]
+          "sources": ["eggert", "kemper", "jameson"]
         },
         {
           "text": "Tight shots and close-ups are favoured indoors, and many exteriors use wide shots, a contrast one critic thinks works brilliantly. In the street scenes, says another, Dede Allen’s editing gives us both a news event and a personal drama.",

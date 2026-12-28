@@ -30,6 +30,7 @@
     { "id": "mathewes-green", "person": "Frederica Mathewes-Green", "role": "critic", "outlet": "Books & Culture, Christianity Today", "year": 2014, "url": "https://www.christianitytoday.com/?p=97409", "access": "first-hand" },
     { "id": "mccarthy", "person": "John P. McCarthy", "role": "critic", "outlet": "America", "year": 2014, "url": "https://www.americamagazine.org/issue/art-hospitality", "access": "first-hand" },
     { "id": "broxton", "person": "Jonathan Broxton", "role": "critic", "job": "Film music critic", "outlet": "Movie Music UK", "year": 2014, "url": "https://moviemusicuk.us/2014/03/26/the-grand-budapest-hotel-alexandre-desplat/", "access": "first-hand" },
+    { "id": "clemmensen", "person": "Christian Clemmensen", "role": "critic", "job": "Film music critic", "outlet": "Filmtracks", "year": 2015, "url": "https://www.filmtracks.com/titles/grand_budapest.html", "access": "first-hand" },
     { "id": "bordwell", "person": "David Bordwell", "role": "scholar", "job": "Film historian", "outlet": "Observations on Film Art", "year": 2014, "url": "https://www.davidbordwell.net/blog/2014/03/26/the-grand-budapest-hotel-wes-anderson-takes-the-43-challenge/", "access": "first-hand" },
     { "id": "li", "person": "Ziyan Li", "role": "scholar", "outlet": "Proceedings of SDMC 2021, Atlantis Press", "year": 2022, "url": "https://www.atlantis-press.com/article/125968607.pdf", "access": "first-hand" },
     { "id": "film-art", "person": "David Bordwell, Kristin Thompson, and Jeff Smith", "role": "scholar", "outlet": "Film Art: An Introduction, 12th ed., glossary", "year": 2020, "url": "https://search.worldcat.org/isbn/9781260056082", "access": "first-hand" }
@@ -178,7 +179,15 @@
           "spoiler": "none",
           "sources": ["desplat-npr", "broxton"]
         }
-      ]
+      ],
+      "after": {
+        "text": "Two long pieces near the end carry the monastery and then the war. One critic hears the main themes at their fullest there, with a frenzied cimbalom solo and a rare moment of genuine danger. Another notes that they grow out of the music for the journeys.",
+        "spoiler": "full",
+        "sources": [
+          "broxton",
+          "clemmensen"
+        ]
+      }
     }
   },
   "themes": [
