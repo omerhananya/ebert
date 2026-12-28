@@ -1002,6 +1002,12 @@ test('a whole name in the search brings the person, whose page leads back to it'
   const press = (where: ReturnType<Page['locator']>) => where.evaluate((el: HTMLElement) => el.click());
   await press(page.locator('button.find'));
   const field = page.getByRole('searchbox');
+  // In a search a film shows where the reader stands with it, and in the lists it does not.
+  assert.equal(await page.locator('.band > .reach').count(), 0);
+  for (const [name, id, stands] of [['blood', FILM, 'full'], ['heat', 'heat-1995', 'half']]) {
+    await field.fill(name);
+    await page.locator(`.band[data-film="${id}"] > .reach.${stands}`).waitFor();
+  }
   await field.fill('pacino');
   await press(page.getByRole('button', { name: 'Al Pacino' })); // the name first, and then the person
   await press(page.getByRole('link', { name: /^Al Pacino/ }));

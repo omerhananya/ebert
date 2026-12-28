@@ -557,12 +557,14 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .someone .band-name { right: var(--space-4); }
 .leads { display: flex; align-items: center; gap: 12px; }
 .leads > span { flex: none; max-width: 82%; }
+.band > .reach { position: absolute; right: var(--space-4); margin: 0; }
+.leads .reach { margin: 0; }
 .persons { padding: 12px var(--space-4) 10px; }
 .persons button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
 .persons .caption { display: block; }
 .reach-of { flex: 1; min-width: 24px; height: 6px; background: linear-gradient(90deg, transparent, var(--bar-colour) 45%); }
 .ring { box-sizing: border-box; flex: none; width: 18px; height: 18px; margin-left: -14px; border: 3px solid var(--bar-colour); border-radius: 50%; }
-.beyond { padding: 26px var(--space-4) 6px; }
+.beyond { padding: 26px var(--space-4) calc(5px + 27 * var(--u)); } /* the first band begins that much above its place */
 .sort > button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
 .search { position: relative; }
 .search .field { --accent: var(--bar-colour); width: 100%; padding-right: 52px; }

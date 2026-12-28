@@ -1,14 +1,14 @@
 // Films: every film a band as wide as the screen, under a curtain in their colours.
 import type { CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, type Look } from './art.ts';
+import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, PRINT, UNKNOWN, type Look } from './art.ts';
 import { lookUp } from './find.ts';
-import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
+import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, standsAs, type Stands, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
 import { atOnce, Glass, day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
 import { allOf, rolesOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
-import { openNew, useFace } from './person.tsx';
+import { openNew, Stand, useFace } from './person.tsx';
 import { Sort } from './sort.tsx';
 import { isRead, strangerLook, wantAll, wantLook, wantPerson, wantStrangers } from './details.ts';
 import { setSort, state, useStore } from './store.ts';
@@ -28,6 +28,8 @@ interface Band {
   key: string; title: string; note: string; look?: Look;
   /** The film, when it is on this phone. Otherwise `poster` is what TMDB has. */
   film?: Film; poster?: string | null; found?: Found; packed?: boolean;
+  /** In a search, where the reader stands with it. The lists say so by themselves. */
+  stands?: Stands;
 }
 interface Placed extends Band { top: number; tall: number; size: number; text: number; bare: boolean }
 
@@ -55,9 +57,28 @@ function lay(bands: Band[], from = 0): Placed[] {
 
 const px = (n: number) => `calc(${n.toFixed(2)} * var(--u))`;
 
+/** A ribbon from the end of a band's name to its bead. Only the page knows where the last line ends. */
+function Reach({ stands, colour }: { stands: Stands; colour: string }) {
+  const reach = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    let here = true;
+    const fit = () => {
+      const own = reach.current, name = own?.parentElement?.querySelector('.band-name > span');
+      if (!here || !own || !name) return;
+      const last = [...name.getClientRects()].at(-1)!, box = own.parentElement!.getBoundingClientRect();
+      own.style.left = `${last.right - box.left + 12}px`; own.style.top = `${last.top - box.top + last.height / 2 - 10}px`;
+    };
+    fit();
+    void document.fonts.ready.then(fit);
+    addEventListener('resize', fit);
+    return () => { here = false; removeEventListener('resize', fit); };
+  });
+  return <span ref={reach} class={`reach ${stands}`.trim()} style={{ '--own': colour } as CSSProperties} aria-hidden="true" />;
+}
+
 /** One film. Its poster is there only while the band is `near` the screen. */
 function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (found: Found) => void }) {
-  const { title, note, look, film, poster, found, top, tall, size, text, bare } = band;
+  const { title, note, look, film, poster, found, top, tall, size, text, bare, stands } = band;
   const place = look?.place, zoom = place ? 1 / (1 - place.left - place.right) : 1, from = (place?.from ?? 0) * ROW * zoom, high = 90 * ROW * zoom;
   // It waits a moment for where it is cut, and is then shown from its top.
   const read = bare || (film ? isRead(film) : !!look);
@@ -92,7 +113,8 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
         </span>
       )}
       {near && <Picture class="seam" draw={seam} />}
-      <span class="band-name" style={{ '--size': size } as CSSProperties}>{title}{note && <span class="caption">{note}</span>}</span>
+      <span class="band-name" style={{ '--size': size } as CSSProperties}><span>{title}</span>{note && <span class="caption">{note}</span>}{stands && <Stand of={stands} />}</span>
+      {near && stands !== undefined && <Reach stands={stands} colour={look?.colours[0] ?? PRINT} />}
     </>
   );
   const how = { class: bare ? 'band bare' : read || late ? 'band' : 'band unread', // grey until something is known
@@ -115,7 +137,7 @@ function PersonBand({ id, name }: { id: number; name: string }) {
         <span class="dims" style={{ background: `linear-gradient(to top, var(--ground) ${px(BEGINS)}, #0d090ae0 ${px(BEGINS + 0.4 * deep)}, #0d090a78 ${px(BEGINS + 0.7 * deep)}, transparent ${px(BEGINS + deep)})` }} />
       </>}
       <Picture class="seam" draw={(g, w, h, t) => drawSeam(g, w, h, t, 0)} />
-      <span class="band-name" style={{ '--size': size } as CSSProperties}><span class="leads"><span>{name}</span><i class="reach-of" /><i class="ring" /></span><span class="caption">{listed(roles.map((r, i) => (i ? r.toLowerCase() : r)))}{'\u00a0'}</span></span>
+      <span class="band-name" style={{ '--size': size } as CSSProperties}><span class="leads"><span>{name}</span><i class="reach" style={{ '--own': PRINT } as CSSProperties} /></span><span class="caption">{listed(roles.map((r, i) => (i ? r.toLowerCase() : r)))}{'\u00a0'}</span></span>
     </a>
   );
 }
@@ -211,7 +233,7 @@ export function Library() {
 
   const searching = finding && !!plain(query);
   const { hits, people } = useMemo(() => (searching ? lookUp(library.films, meta, query) : { hits: [], people: [] }), [library, meta, query, searching]);
-  const found = useMemo(() => hits.map(({ film, why }) => bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready'])), [hits, packs, meta, looks, lost]);
+  const found = useMemo(() => hits.map(({ film, why }) => ({ ...bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready']), stands: standsAs(library, film) })), [library, hits, packs, meta, looks, lost]);
   const now = searching && found.length ? found : shown, dyes = now.slice(0, FOLDS).map((b) => b.look?.colours ?? UNKNOWN.colours);
 
   /** Back up to where the row with the lists has just come to stand. */
@@ -287,8 +309,8 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
       if (numbers.has(found.tmdbId) || (film && done.has(film.id))) return [];
       numbers.add(found.tmdbId);
       const note = [found.year, found.why?.toLowerCase()].filter(Boolean).join(', ');
-      return [film ? { key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note }
-        : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note }];
+      return [film ? { key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note, stands: standsAs(library, film) }
+        : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note, stands: '' }];
     });
   }, [answered, person, here, library, looks, meta, packs, ...answer.films.map((f) => strangerLook(f.poster)), strangersRead(person?.films)]);
   // Where their posters are cut is found out one after another, from the top.
