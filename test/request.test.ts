@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parts } from '../scripts/check-pack.ts';
 import { checkLinks, checkSources } from '../scripts/check-sources.ts';
-import { TERMS } from '../src/lessons.ts';
+import { fetchGuide, TERMS } from '../src/lessons.ts';
 import { readRequest, sameFilm, writeRequest } from '../src/request.ts';
 import type { Pack } from '../src/pack.ts';
 import { toText } from '../scripts/read-source.ts';
+
+await fetchGuide();
 
 const body = (film: string, link: string, tmdb = '_No response_') => `### Film\r\n\r\n${film}\r\n\r\n### Letterboxd link\r\n\r\n${link}\r\n\r\n### TMDB id\r\n\r\n${tmdb}\r\n\r\n### Requested by\r\n\r\n_No response_`;
 const heat = 'https://letterboxd.com/film/heat-1995/';

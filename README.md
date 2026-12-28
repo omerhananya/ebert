@@ -1,6 +1,19 @@
 # Ebert
 
-A quiet companion for watching films closely. A home-screen web app for iPhone, hosted on GitHub Pages.
+A quiet companion for watching films closely: something to read before a film, a place for what you notice during it, and what critics and filmmakers have said about it afterwards. It comes with a guide to how films work.
+
+**[Open Ebert](https://omerhananya.github.io/ebert/)**, best on an iPhone, added to the home screen.
+
+![Four pages of the Guide: its first page, the part on telling, a chapter, and the Glossary](docs/screens.jpg)
+
+> **This is a personal project.** I made it for myself. It is not a product or a service: there is no support, and it can change, close, or limit who may use it at any time. It is public to be looked at. There is no licence, so all rights are reserved.
+
+- Films, notes, and scores stay on the phone. There is no account and no tracking.
+- Everything said about a film has a named person and a source under it.
+- The moving pictures around a film are drawn by code, in the colours of its poster.
+- The code is written with Claude.
+
+How it is built: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Its rules: [docs/RULES.md](docs/RULES.md). Its design: [design/project/README.md](design/project/README.md).
 
 ## Run
 
@@ -48,4 +61,6 @@ In the app, open Settings, then **Backup**. Press **Back up** to save one file t
 
 `design/project/` holds the design system. The app's colours, type and spacing are generated from its `tokens.json`. Its previews are drawn with the app's own styles and pictures, which `npm run tokens` copies there. Newsreader and Figtree are used under the SIL Open Font License.
 
-The app's rules are in `docs/RULES.md`.
+## Credits
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. The Guide is told in the app's own words after *Film Art: An Introduction*, 12th edition, by David Bordwell, Kristin Thompson, and Jeff Smith. Quotations in the packs belong to the people they name. Ebert has no connection with Letterboxd, or with Roger Ebert's estate.

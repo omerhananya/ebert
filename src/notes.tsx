@@ -6,14 +6,13 @@ import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, rati
 import { QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
-import { atOnce, Glass, Backdrop, Confirm, day, filmPath, letterboxd, Poster, tint, today, Top, toTop, useLook, useMissing, useOpenTop, useScene, useTitleCard, printed } from './parts.tsx';
+import { atOnce, Glass, Backdrop, Confirm, day, filmPath, Poster, tint, Top, toTop, useLook, useMissing, useOpenTop, useScene, useTitleCard, printed } from './parts.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { Score } from './score.tsx';
 import { BLANK, Sheets, type Asked } from './sheets.tsx';
 import { Sort } from './sort.tsx';
 import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
-import { wantLook } from './details.ts';
 import { draft, edit, useStore } from './store.ts';
 import { AGAIN, go, wayUp } from './way.ts';
 

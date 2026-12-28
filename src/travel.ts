@@ -16,16 +16,17 @@ function shared(showing: string, other: string): { kind: 'poster' | 'name'; el: 
   const [page, id, part = ''] = parts(showing), [otherPage, otherId, otherPart = ''] = parts(other);
   const as = (kind: 'poster' | 'name', el: HTMLElement | undefined) => el && { kind, el };
   if (page === 'film' && otherPage === 'film') {
-    if (id !== otherId) return;
+    if (id !== otherId) return undefined;
     // A name on a pillar's page grows into the page of that person.
     if (part && otherPart) return as('name', find(otherPart.startsWith('person-') ? `[data-part="${CSS.escape(otherPart)}"]` : part.startsWith('person-') ? '[data-here]' : ':not(*)'));
-    if (!part === !otherPart) return;
+    if (!part === !otherPart) return undefined;
     return as('name', find(part ? '[data-here]' : `[data-part="${CSS.escape(otherPart)}"]`));
   }
   // The name of a part or a chapter of the Guide grows into its page, and so does that of a setting. From one chapter to the next nothing is shared.
   if (page === otherPage && (page === 'guide' || page === 'settings')) return as('name', find(above(showing).at(-1) === other ? '[data-here]' : above(other).at(-1) === showing ? `[data-part="${CSS.escape(otherId)}"]` : ':not(*)'));
   if (page === 'film' && !part) return as('poster', document.querySelector('.top.on') ? find('.top.on .tile') : find('.over .poster'));
   if (otherPage === 'film' && !otherPart) return as('poster', find(page ? `[data-film="${CSS.escape(otherId)}"] .poster` : '.cover:last-child .poster'));
+  return undefined;
 }
 
 /** A copy of the fade on a large poster, to go along with it to its next place, where it lies on it at any size. */

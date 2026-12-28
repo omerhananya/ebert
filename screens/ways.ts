@@ -1,0 +1,317 @@
+// The built app in the iPhone's browser engine. Going from page to page, Tonight, and the lists. Run with `npm run screens`, after a build.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { API } from '../src/api.ts';
+import type { Film } from '../src/library.ts';
+import { FILM, META, kept, until, phone, visit, move, at } from './help/phone.ts';
+
+test('sorting sits before the search, fits on a narrow phone, and says what is chosen', async () => {
+  const { page, phone: own } = await phone({ width: 320, height: 568 });
+  await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    Object.assign(got.result.films.find((f: Film) => f.id === 'ran-1985'), { markedWatched: '2026-12-21', seen: true }); // two watched films, so that they have an order
+    kv.put(got.result, 'library'); kv.put('from the sorting test', 'version');
+  }; all.oncomplete = () => { asked.result.close(); done(); }; }; }));
+  await visit(page, 'films');
+  const sort = page.locator('.sort > button'), find = page.getByRole('button', { name: 'Find a film, an actor, or a director' });
+  await sort.waitFor();
+  const [watched, a, b] = await Promise.all([page.getByRole('button', { name: 'Watched', exact: true }), sort, find].map(async (one) => (await one.boundingBox())!));
+  assert.ok(watched.x + watched.width <= a.x && a.x + a.width <= b.x && b.x + b.width <= 320, 'the row does not fit');
+  assert.ok(Math.abs(a.y + a.height / 2 - b.y - b.height / 2) <= 1, 'the icons are not on one line');
+  assert.ok(await page.evaluate(() => [...document.querySelectorAll('.two > button')].slice(0, 2).every((b) => { const line = document.createRange(); line.selectNodeContents(b); return line.getClientRects().length === 1; })), 'a list is not on one line');
+  await sort.tap();
+  assert.equal(await page.getByRole('menuitemradio', { checked: true }).count(), 0); // each film leads to the next, and that is not in the menu
+  await page.waitForTimeout(350); // it unfolds
+  const menu = (await page.getByRole('menu').boundingBox())!, bar = (await page.locator('.tabs').boundingBox())!;
+  assert.ok(menu.x >= 0 && menu.x + menu.width <= 320 && menu.y + menu.height <= bar.y, 'the menu does not fit');
+  const films = () => page.locator('.band-name').evaluateAll((all) => all.map((one) => one.firstChild!.textContent));
+  const title = page.locator('.choices [data-name="Title"]'), own1 = await films();
+  await title.tap(); await page.getByRole('menuitemradio', { name: 'Title, A to Z', checked: true }).waitFor();
+  const first = await films();
+  await title.tap(); await page.getByRole('menuitemradio', { name: 'Title, Z to A', checked: true }).waitFor(); // the menu stays open
+  const second = await films();
+  assert.ok(first[0]! < second[0]!, `${first[0]} comes before ${second[0]}`);
+  await title.tap(); await page.getByRole('menuitemradio', { checked: true }).waitFor({ state: 'detached' });
+  assert.deepEqual(await films(), own1);
+  await page.touchscreen.tap(8, 400); // beside the menu, on a film
+  await page.getByRole('menu').waitFor({ state: 'detached' });
+  assert.equal(await at(page), 'films'); // it only closed the menu
+  // No choice is cut off, in either list, with either way beside it.
+  const cut = () => page.evaluate(() => [...document.querySelectorAll('.choices button, .choices small')].filter((one) => { const { left, right } = one.getBoundingClientRect(); return left < 0 || right > innerWidth || one.scrollWidth > one.clientWidth + 1 && getComputedStyle(one).display !== 'inline'; }).map((one) => one.textContent));
+  for (const list of ['Watchlist', 'Watched']) {
+    await page.getByRole('button', { name: list, exact: true }).tap();
+    if (!await sort.count()) continue; // one film needs no order
+    await sort.tap();
+    for (const choice of await page.getByRole('menuitemradio').all()) for (let i = 0; i < 2; i++) { await choice.tap(); await page.waitForTimeout(60); assert.deepEqual(await cut(), []); }
+    await page.touchscreen.tap(8, 400);
+  }
+  await own.close();
+});
+
+test('Tonight never scrolls', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, '');
+  assert.ok(await page.evaluate(() => { scrollTo(0, 500); return scrollY === 0 && document.querySelector('.tonight')!.scrollHeight <= document.querySelector('.tonight')!.clientHeight + 1; }));
+  await own.close();
+});
+
+test('Tonight says something else each time a film comes round', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, '');
+  const shelf = page.locator('.shelf button'), said = page.locator('.words-of:not([inert]) .line-of span:first-child');
+  await said.waitFor();
+  const at = await page.evaluate(() => [...document.querySelectorAll('.shelf button')].findIndex((b) => b.getAttribute('aria-current')));
+  const heard = [await said.textContent()], beside = shelf.nth(at === 0 ? 1 : 0), name = (await shelf.nth(at).getAttribute('aria-label'))!;
+  for (let i = 0; i < 2; i++) {
+    await beside.evaluate((b) => (b as HTMLElement).click());
+    await until('the other film is shown', async () => (await beside.getAttribute('aria-current')) === 'true');
+    await page.getByRole('button', { name, exact: true }).evaluate((b) => (b as HTMLElement).click());
+    await until('the film is back', async () => (await shelf.nth(at).getAttribute('aria-current')) === 'true');
+    await said.waitFor();
+    heard.push(await said.textContent());
+  }
+  assert.equal(new Set(heard).size, 3, heard.join(' '));
+  await own.close();
+});
+
+test('Tonight waits with a film until it is out, and finds out by itself', async () => {
+  const { page, phone: own } = await phone();
+  const year = new Date().getFullYear() + 1; // to the end of a year that has not ended
+  await page.route(`${API}/films**`, (route) => {
+    const asked = new URL(route.request().url()).searchParams, early = asked.get('title') === 'Early' || asked.get('id') === '1', later = asked.get('title') === 'Later' || asked.get('id') === '2';
+    return route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: early || later ? { ...META, tmdbId: early ? 1 : 2, released: early ? '2020-01-01' : `${year + 1}-01-01` } : null } });
+  });
+  await page.evaluate((year) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    for (const title of ['Early', 'Later']) { const id = `${title.toLowerCase()}-${year}`; got.result.films.push({ id, title, year, filmLink: null, tmdbId: null, shortLink: null, seen: false, markedWatched: null, rating: null }); got.result.watchlist.push({ filmId: id, added: '2026-12-02' }); }
+    kv.put(got.result, 'library'); kv.put('from the test of days', 'version');
+  }; all.oncomplete = () => { asked.result.close(); done(); }; }; }), year);
+  await visit(page, '');
+  const there = () => page.evaluate(() => document.querySelector('main')!.innerHTML);
+  await until('the film that is out is there', async () => (await there()).includes('Early'));
+  await until('the day of the other is known', async () => (await kept(page, `meta/later-${year}`))?.released);
+  assert.ok(!(await there()).includes('Later'));
+  await visit(page, 'films');
+  await page.locator('.band-name', { hasText: 'Later' }).waitFor({ state: 'attached' }); // it stays on the watchlist
+  await own.close();
+});
+
+test('back goes up one level, by the ribbon and by the phone', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, 'films');
+  const go = async (to: string) => { await page.evaluate((to) => { const link = document.createElement('a'); link.href = `#/${to}`; document.body.append(link); link.click(); link.remove(); }, to); await page.waitForFunction((to) => location.hash === `#/${to}`, to); };
+  await go(`film/${FILM}`);
+  await page.locator('a[data-part="story"], a:has([data-part="story"])').first().tap();
+  await page.waitForFunction(() => location.hash.endsWith('/story'));
+  await go(`film/${FILM}/sound`); // from pillar to pillar is the same level
+  await page.locator('.top .back').first().tap();
+  await page.waitForFunction((film) => location.hash === `#/film/${film}`, FILM);
+  await go(`film/${FILM}/camera`);
+  await page.goBack();
+  await page.waitForFunction((film) => location.hash === `#/film/${film}`, FILM);
+  await page.goBack();
+  await page.waitForFunction(() => location.hash === '#/films');
+  await own.close();
+});
+
+test('on the way back up a name comes back with the page, and a picture does not jump', async () => {
+  const { page, phone: own } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, `film/${FILM}`);
+  await page.locator('.weave .threads').waitFor();
+  const seen = await page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame), name = document.querySelectorAll<HTMLElement>('.part .word')[2], ribbons = document.querySelector<HTMLCanvasElement>('.threads')!;
+    document.body.style.paddingBottom = '2000px';
+    const foot = () => ribbons.getBoundingClientRect().bottom + scrollY, end = document.querySelector<HTMLElement>('.top')!.offsetHeight - 44, steps: { goal: number; is: number }[] = [];
+    // Every step is looked at in the very next frame, so nothing that needs time can have finished.
+    for (const above of [-10, 8, 15, 22, 60]) {
+      scrollBy(0, name.getBoundingClientRect().top - end - above); await frame(); await frame();
+      steps.push({ goal: Math.max(0, Math.min(1, (name.getBoundingClientRect().top - end) / 30)), is: Number(getComputedStyle(name).opacity) });
+    }
+    const pen = ribbons.getContext('2d')!, look = () => pen.getImageData(0, 0, ribbons.width, ribbons.height).data.join();
+    scrollTo(0, foot() + 200); await new Promise((done) => setTimeout(done, 400));
+    const was = look(); await new Promise((done) => setTimeout(done, 400));
+    return { steps, goesOn: look() !== was };
+  });
+  assert.ok(seen.steps.every(({ goal, is }) => Math.abs(goal - is) < 0.03) && seen.steps.some(({ is }) => is > 0.1 && is < 0.9), JSON.stringify(seen.steps));
+  assert.ok(seen.goesOn); // it is still off the screen, and up to date when it comes back
+  await own.close();
+});
+
+test('on Tonight the button stays from film to film, and its colour goes over', async () => {
+  const { page, phone: own } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, '');
+  await page.locator('.shelf button').nth(1).waitFor();
+  const seen = await page.evaluate(async () => {
+    const act = document.querySelector<HTMLElement>('.act')!, button = act.querySelector('.btn')!, { top, left } = button.getBoundingClientRect(), wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+    const colours = () => [getComputedStyle(button, '::after').backgroundColor, getComputedStyle(button.querySelector('i')!).backgroundColor].join(' ');
+    act.style.setProperty('--accent', '#ff0000'); await wait(900);
+    const before = colours(), name = document.querySelector('.tonight h1')!.textContent;
+    act.style.setProperty('--accent', '#0000ff'); await wait(200);
+    const between = colours(); await wait(900);
+    const after = colours();
+    document.querySelectorAll<HTMLElement>('.shelf button')[1].click();
+    let least = 1, moved = 0;
+    for (let i = 0; i < 20; i++) { await wait(50); least = Math.min(least, Number(getComputedStyle(button).opacity)); const now = button.getBoundingClientRect(); moved = Math.max(moved, Math.abs(now.top - top), Math.abs(now.left - left)); }
+    return { before, between, after, name, now: [...document.querySelectorAll('.tonight h1')].at(-1)!.textContent, same: document.querySelector('.act .btn') === button, buttons: document.querySelectorAll('.tonight section .btn').length, least, moved };
+  });
+  assert.notEqual(seen.now, seen.name);
+  assert.ok(seen.same && seen.buttons === 1 && seen.least === 1 && seen.moved < 1, JSON.stringify(seen));
+  assert.ok(seen.between !== seen.before && seen.between !== seen.after, JSON.stringify(seen)); // on its way
+  await own.close();
+});
+
+test('a touch on a search can be typed after at once, in Films and in the Notebook', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, `film/${FILM}/write`); // the Notebook has a search once something is written
+  await page.locator('textarea').fill('Oil, and milk.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await page.waitForFunction(() => location.hash.endsWith('/notes'));
+  for (const to of ['films', 'notebook']) {
+    await move(page, to);
+    await page.locator('.find').waitFor();
+    // The iPhone brings its keyboard only for a box that gets the cursor while the touch is still being answered.
+    assert.equal(await page.evaluate(() => { document.querySelector<HTMLElement>('.find')!.click(); return (document.activeElement as HTMLInputElement).type; }), 'search', to);
+    await page.keyboard.type('oil');
+    assert.equal(await page.locator('input[type=search]').inputValue(), 'oil');
+  }
+  await own.close();
+});
+
+test('every touch counts: twice on the shelf, a finger that strays, the words, and a card that still turns', async () => {
+  const { page, phone: own, errors } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  /** A finger on whatever is at the middle of `what`, with the click that a phone adds. */
+  const touch = (what: string, strays = 0) => page.evaluate(async ([what, strays]) => {
+    Element.prototype.setPointerCapture = () => {}; Element.prototype.hasPointerCapture = () => true;
+    const box = document.querySelector(what as string)!.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2, to = x + Number(strays), on = document.elementFromPoint(x, y)!;
+    const how = (clientX: number) => ({ bubbles: true, clientX, clientY: y, pointerId: 1, isPrimary: true, pointerType: 'touch' });
+    on.dispatchEvent(new PointerEvent('pointerdown', how(x)));
+    await new Promise((done) => setTimeout(done, 40));
+    if (strays) on.dispatchEvent(new PointerEvent('pointermove', how(to)));
+    on.dispatchEvent(new PointerEvent('pointerup', how(to)));
+    if (Math.abs(Number(strays)) < 10) on.dispatchEvent(new MouseEvent('click', { ...how(to), detail: 1, cancelable: true }));
+  }, [what, strays]);
+  const tonight = async () => { await visit(page, ''); await page.locator('.shelf button').nth(1).waitFor(); };
+  for (const rest of [0, 150, 500]) {
+    await tonight();
+    const name = await page.locator('.shelf button').nth(1).getAttribute('aria-label');
+    await touch('.shelf button:nth-child(2)');
+    await page.waitForTimeout(rest);
+    await touch('.shelf button:nth-child(2)');
+    await until(`the film opens after ${rest} ms`, async () => /^film\/[^/]+$/.test(await at(page)));
+    await page.locator('main h1', { hasText: name! }).first().waitFor();
+  }
+  for (const strays of [0, 12, 20]) { await tonight(); await touch('.large', strays); await until(`the film opens though the finger strayed ${strays}`, async () => (await at(page)).startsWith('film/')); }
+  // As far as this it is a swipe, and one that was too short: nothing opens.
+  await tonight(); await touch('.large', 28); await page.waitForTimeout(400);
+  assert.equal(await at(page), '');
+  await tonight(); await touch('.tonight .words-of'); await until('the film opens from its words', async () => (await at(page)).startsWith('film/'));
+  // Two quick touches on the anecdotes turn two cards, and on the paper two sheets.
+  await visit(page, `film/${FILM}/stories`);
+  const card = async () => Number(/\d+/.exec(await page.locator('.stack-of').getAttribute('aria-label') ?? '')![0]);
+  assert.equal(await card(), 1);
+  /** Two touches in one breath, before anything has been drawn. */
+  const twice = (what: string) => page.evaluate((what) => { const on = document.querySelector<HTMLElement>(what)!; on.click(); on.click(); }, what);
+  await twice('.stack-of');
+  await until('two cards are turned', async () => await card() === 3);
+  await visit(page, `film/${FILM}/write`);
+  await page.locator('.next-sheet').waitFor();
+  await page.evaluate(() => { const on = document.querySelector('.top-sheet [aria-live]')!, seen = ((window as any).asked = [on.textContent]); new MutationObserver(() => { if (seen.at(-1) !== on.textContent) seen.push(on.textContent); }).observe(on, { subtree: true, childList: true, characterData: true }); });
+  await twice('.next-sheet');
+  await until('two sheets are turned', async () => await page.evaluate(() => (window as any).asked.length) === 3);
+  await page.waitForTimeout(600);
+  await touch('.next-sheet'); await page.waitForTimeout(150); await touch('.next-sheet'); // and while it turns
+  await until('two more are turned', async () => await page.evaluate(() => (window as any).asked.length) === 5);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('back from another film leads to the very page it was opened from, where that was left', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, '');
+  /** As a touch on a link to it. */
+  const open = async (to: string) => { await page.evaluate((to) => { const link = document.createElement('a'); link.href = `#/${to}`; document.body.append(link); link.click(); link.remove(); }, to); await until(to, async () => await at(page) === to); };
+  for (const to of [`film/${FILM}`, `film/${FILM}/camera`]) await open(to);
+  await page.evaluate(() => scrollTo(0, 260));
+  await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
+  for (const to of ['film/heat-1995', 'film/heat-1995/lineage', 'film/ran-1985']) await open(to);
+  for (const [to, named] of [['film/heat-1995/lineage', 'Lineage'], ['film/heat-1995', 'Heat'], [`film/${FILM}/camera`, 'Camera'], [`film/${FILM}`, 'There Will Be Blood'], ['', 'Tonight']]) {
+    await page.getByRole('link', { name: `Back to ${named}` }).evaluate((link: HTMLElement) => link.click()); // Playwright's mouse misses it on some machines
+    await until(`back at ${to || 'Tonight'}`, async () => await at(page) === to);
+    if (to.endsWith('/camera')) await until('it is where it was left', async () => await page.evaluate(() => scrollY) === 260);
+  }
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a touch on Tonight fills Watchlist too, and a second one takes both back', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'film/no-country-for-old-men-2007'); // not seen, and on no list
+  const bead = (word: string) => page.locator('.own-bead', { hasText: word }), on = async () => [await bead('Tonight').getAttribute('aria-pressed'), await bead('Watchlist').getAttribute('aria-pressed')];
+  await bead('Watchlist').waitFor();
+  const before = await on();
+  await bead('Tonight').tap();
+  await until('both are full', async () => (await on()).join() === 'true,true');
+  await bead('Tonight').tap();
+  await until('both are as before', async () => (await on()).join() === before.join());
+  assert.equal(before.join(), 'false,false');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a phone turned on its side is asked to stand, and then the page is where it was', async () => {
+  const { page, phone: own, errors } = await phone();
+  /** The browser turns by itself when it is wider than high; the side is only told for the other way round. */
+  const turn = async (side: number) => {
+    await page.evaluate((side) => Object.defineProperty(window, 'orientation', { value: side, configurable: true }), side);
+    await page.setViewportSize(side ? { width: 852, height: 393 } : { width: 393, height: 852 });
+  };
+  await visit(page, `film/${FILM}/camera`);
+  await page.getByText('Shot by').first().waitFor(); // it comes in above the text, which then stays in its place and is further down the page
+  await page.evaluate(() => scrollTo(0, 260));
+  await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))); // so that the app has heard of it
+  for (const side of [90, -90]) {
+    await turn(side);
+    const asks = page.getByText('Turn your phone upright');
+    await asks.waitFor();
+    const box = (await asks.boundingBox())!;
+    assert.ok(box.x > 0 && box.x + box.width < 852 && box.height < 60, 'the words stand on one line');
+    assert.equal(await page.locator('main h1').first().isVisible(), false);
+    await turn(0);
+    await asks.waitFor({ state: 'detached' });
+    await until('the page is where it was', async () => await page.evaluate(() => scrollY) === 260);
+    assert.ok(await page.locator('main h1').first().isVisible());
+  }
+  // Even a turn that nothing tells of ends the layer.
+  await turn(90);
+  await page.locator('.turn').waitFor();
+  await page.evaluate(() => Object.defineProperty(window, 'orientation', { value: 0, configurable: true }));
+  await page.locator('.turn').waitFor({ state: 'detached' });
+  await turn(0);
+  // A keyboard leaves less height than width too, but nothing was turned.
+  await page.setViewportSize({ width: 393, height: 340 });
+  assert.equal(await page.locator('.turn').count(), 0);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('after a longer way than a browser remembers, the bar and the way back still lead on', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, '');
+  // From film to film, each a step further, more of them than WebKit keeps.
+  await page.evaluate(async () => {
+    for (let i = 0; i < 115; i++) {
+      const link = document.createElement('a');
+      link.href = `#/film/${i % 2 ? 'heat-1995' : 'ran-1985'}`;
+      document.body.append(link); link.click(); link.remove();
+      await new Promise((done) => setTimeout(done, 12));
+    }
+  });
+  const bar = async (name: string, to: string) => { await page.getByRole('link', { name, exact: true }).first().evaluate((link: HTMLElement) => link.click()); await until(name, async () => await at(page) === to); };
+  await bar('Notebook', 'notebook');
+  await bar('Films', 'films');
+  await bar('Tonight', '');
+  assert.deepEqual(errors, []);
+  await own.close();
+});

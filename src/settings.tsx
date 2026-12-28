@@ -2,14 +2,13 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
 import { chooseAgain } from './details.ts';
-import { readExport } from './export.ts';
 import { memberName } from './feed.ts';
 import { fitted, onSheet } from './guide.tsx';
 import { choices, takeChoices } from './chosen.ts';
 import { isBehind, makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film, type Library } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
-import { Confirm, day, Outside, ribbonsOf, tint, today, Top, useLook, useOpenTop, useScene } from './parts.tsx';
+import { Confirm, day, Outside, ribbonsOf, today, Top, useOpenTop, useScene } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { COOL, PALE, WARM } from './scene.ts';
 import { send } from './send.ts';
@@ -173,6 +172,7 @@ function Letterboxd() {
   const run = async (file: File) => {
     setSaid('Reading the export');
     try {
+      const { readExport } = await import('./export.ts'); // only here, and with a library of its own
       const data = readExport(new Uint8Array(await file.arrayBuffer()));
       setSaid((await setLibrary((library) => mergeExport(library, data, today()))) ? 'Imported.' : '');
     } catch (error) { setSaid(words(error)); }

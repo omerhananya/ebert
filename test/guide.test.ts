@@ -4,12 +4,14 @@ import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
 import { ACTS, effort, follower, newStage } from '../src/acts.ts';
 import { drawIdea, IDEAS } from '../src/ideas.ts';
-import { asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide, kindOf } from '../src/lessons.ts';
+import { fetchGuide, asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide, kindOf } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
 import { COOL, PALE, WARM } from '../src/scene.ts';
 import { drawScene, onScreen, SHOWN } from '../src/scenes.ts';
 import { above, plan, up } from '../src/way.ts';
+
+await fetchGuide();
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const guide = (): Guide => read('../content/guide.json');

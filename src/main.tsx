@@ -4,7 +4,7 @@ import './tokens.css';
 import '../design/project/components/bundle.css';
 import './app.css';
 import { grain, wearMask } from './art.ts';
-import { fetchDrawings, isWaiting } from './drawings.ts';
+import { fetchRest, hasTexts, isWaiting, lacksTexts } from './drawings.ts';
 import { FilmPage } from './film.tsx';
 import { ChapterRail, GuidePage } from './guide.tsx';
 import { Library } from './home.tsx';
@@ -44,27 +44,33 @@ const by = (touch: boolean) => () => document.documentElement.classList.toggle('
 addEventListener('pointerdown', by(true), true);
 addEventListener('keydown', by(false), true);
 
+const Unopened = () => <><h1>It did not open.</h1><a class="btn primary label" href="#/">Tonight</a></>;
 /** One page that cannot be drawn must not take the whole app with it. */
 class Safe extends Component<{ children: ComponentChildren }, { broken: boolean }> {
   state = { broken: false };
   componentDidMount() { addEventListener('hashchange', () => { if (this.state.broken) this.setState({ broken: false }); }); }
   componentDidCatch(error: unknown) { console.error(error); this.setState({ broken: true }); }
   render() {
-    return this.state.broken ? <main class="screen lost-page"><h1>It did not open.</h1><a class="btn primary label" href="#/">Tonight</a></main> : this.props.children;
+    return this.state.broken ? <main class="screen lost-page"><Unopened /></main> : this.props.children;
   }
 }
 
 function App() {
   const { ready, library, packs, meta, problem } = useStore();
   const [path, setPath] = useState(route), [waits, setWaits] = useState(() => isWaiting(route()));
-  useEffect(() => { if (waits) void fetchDrawings().then(() => setWaits(false)); }, []);
+  // The last evening can lead to a film that a chapter names too. That film stands first on Tonight, so it is found before anything is shown there.
+  const [, redraw] = useState(false), late = !path && lacksTexts() && library.films.some((f) => f.markedWatched), wait = waits || late;
+  useEffect(() => { if (ready) void fetchRest().then(() => redraw(true)); }, [ready]);
   const last = useRef('');
 
   useEffect(() => {
     let at = route();
-    const go = () => { if (isWaiting(route())) { void fetchDrawings().then(() => { if (route() !== at) go(); }); return; } const from = at, to = route(); scrolls[from] = scrollY; at = to; moved = true; leaveBehind(from, to); changeOver(); travel(from, to, () => setPath(to)); };
+    const go = () => { if (isWaiting(route())) { void fetchRest().then(() => { if (route() !== at) go(); }); return; } const from = at, to = route(); scrolls[from] = scrollY; at = to; moved = true; leaveBehind(from, to); changeOver(); travel(from, to, () => setPath(to)); };
     const scroll = () => { if (route() === at) scrolls[at] = scrollY; };
-    const leave = keepWay(go), rest = keepSwipe();
+    let leave = () => {};
+    // The way back from a chapter leads to its part, which only the texts know. So where a page waits for them, its way does too.
+    if (waits) void fetchRest().then(() => { leave = keepWay(go); setWaits(false); }); else leave = keepWay(go);
+    const rest = keepSwipe();
     addEventListener('scroll', scroll, { passive: true });
     return () => { leave(); rest(); removeEventListener('scroll', scroll); };
   }, []);
@@ -96,9 +102,9 @@ function App() {
     document.title = called && called !== 'Ebert' ? `${called} | Ebert` : 'Ebert';
     if (called) main?.setAttribute('aria-label', called);
     if (moved) main?.focus({ preventScroll: true });
-  }, [path, ready, waits]);
+  }, [path, ready, wait]);
 
-  if (!ready || waits) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
+  if (!ready || wait) return problem ? <main class="screen"><p class="body">{problem}</p></main> : null;
   if (begins) return null;
   const trouble = problem && <p class="trouble body" role="alert">{problem}</p>;
   const alone = !film || !mode ? null : mode === 'before' ? <Primer film={film} pack={pack} /> : mode === 'watch' ? <Watch film={film} /> : mode === 'finished' ? <Finished film={film} /> : mode === 'moments' ? <Moments film={film} /> : mode === 'stayed' ? <Stayed film={film} /> : pack && mode === 'noticed' ? <Noticed film={film} pack={pack} /> : mode === 'next' ? <WhereNext film={film} /> : WRITES.test(mode) ? <Write key={mode} film={film} pack={pack} page={mode} /> : null;
@@ -109,7 +115,7 @@ function App() {
     <>
     <main class="screen" tabIndex={-1}>
       {trouble}
-      {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'person' && Number(id) ? <PersonPage key={id} id={Number(id)} work="acting" /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight key={state.visit} />}
+      {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' && !hasTexts() ? <div class="lost-page"><Unopened /></div> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'person' && Number(id) ? <PersonPage key={id} id={Number(id)} work="acting" /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight key={state.visit} />}
     </main>
     <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}
@@ -136,7 +142,6 @@ render(<Upright />, document.body.appendChild(document.createElement('div')));
 start().then(() => {
   void navigator.storage?.persist?.();
   void refresh();
-  void fetchDrawings();
   let since = 0;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { since = Date.now(); changeOver(); return; }

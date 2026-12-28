@@ -92,7 +92,7 @@ async function takeRequest(request: Request, env: Env, get: typeof fetch): Promi
   if (request.method !== 'POST') return refuse(405, 'Only POST works here.');
   const { success } = await env.REQUESTS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });
   if (!success) return refuse(429, 'That is a lot of requests at once. Try again in a minute.');
-  let input: any;
+  let input: { title?: unknown; year?: unknown; tmdbId?: unknown; link?: unknown; member?: unknown } | null;
   try {
     if (Number(request.headers.get('content-length')) > LONGEST) throw new Error(); // not even read
     const text = await request.text();

@@ -14,7 +14,7 @@ import { shownWith } from './chosen.ts';
 import { isRead, strangerLook, wantAll, wantChoices, wantLook, wantPerson, wantStrangers } from './details.ts';
 import { setSort, state, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
-import { AGAIN, go } from './way.ts';
+import { AGAIN } from './way.ts';
 
 // Kept while the app is open, so coming back from a film finds the same list.
 let kept = { query: '', list: 'Watchlist', finding: false };
@@ -297,7 +297,7 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
   }, [query]);
 
   // Someone in a film on this phone is known by their whole name before TMDB has answered.
-  const ours = useMemo(() => { for (const about of Object.values(meta)) for (const [name, id] of Object.entries(about?.ids ?? {})) if (plain(name) === plain(query)) return { id, name }; }, [meta, query]);
+  const ours = useMemo(() => { for (const about of Object.values(meta)) for (const [name, id] of Object.entries(about?.ids ?? {})) if (plain(name) === plain(query)) return { id, name }; return undefined; }, [meta, query]);
   const answered = answer.query === query, someone = (answered ? answer.people.find((p) => plain(p.name) === plain(query)) : undefined) ?? ours, person = someone && known[someone.id];
   useEffect(() => { if (someone) void wantPerson(someone.id); }, [someone?.id]);
   const more = useMemo((): Band[] => {

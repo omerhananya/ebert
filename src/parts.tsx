@@ -55,7 +55,7 @@ export function useLook(film: Film | undefined): Look {
   useEffect(() => { if (film) { wantMeta(film); void wantLook(film); } }, [film?.id, poster]);
   // Colours that are found while the page is open come up out of the grey.
   const [, redraw] = useState(0), look = film && looks[film.id], since = film && look && moving() ? (performance.now() - (readAt.get(film.id) ?? -Infinity)) / COMES : 1;
-  useEffect(() => { if (since < 1) { const next = setTimeout(() => redraw((n) => n + 1), 33); return () => clearTimeout(next); } });
+  useEffect(() => { if (since < 1) { const next = setTimeout(() => redraw((n) => n + 1), 33); return () => clearTimeout(next); } return undefined; });
   if (!look) return UNKNOWN;
   return since < 1 ? { ...look, colours: look.colours.map((c, i) => mix(c, UNKNOWN.colours[i], Math.max(0, since))) } : look;
 }

@@ -64,7 +64,7 @@ Up to three films from the watchlist, picked in this order:
 
 ## An evening with one film
 
-Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `screens/screens.ts`.
+Tested in `test/library.test.ts`, `test/next.test.ts`, `test/pack.test.ts` and `screens/`.
 
 - **Start watching:** on Tonight, for the film chosen for it. A film opens on its primer if there is anything in it, and otherwise on the ring. While a film is running, the same button is called Back to the film.
 - **The primer:** one page for each pillar, in their order. Each has the shortest of the pack's notes on that pillar that spoil nothing, with who said it and where. A pillar without such a note is left out. Nothing asks what to watch for.

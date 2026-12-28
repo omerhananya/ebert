@@ -4,12 +4,12 @@ import { Fragment, type ComponentChildren, type Ref, type RefObject } from 'prea
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { contrast, drawKnots, drawVoice, GROUND, ON_DEEP, ON_LIGHT } from './art.ts';
 import { drawIdea, drawScene, follower, ideaOf, stage, weigh } from './drawings.ts';
-import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, TOPICS, type Chapter, type Cited, type Meaning, type Named, type Part, type Passage, type Passing, type Told } from './lessons.ts';
+import { asTerm, BOOKS, chapterOf, CHAPTERS, partOf, PARTS, passages, pieces, TERMS, TOPICS, type Chapter, type Meaning, type Named, type Part, type Passage, type Passing, type Told } from './lessons.ts';
 import { clockOf, findFilm, isWatched } from './library.ts';
 import { momentsAbout } from './next.ts';
-import { type Pillar, type Term } from './pack.ts';
+import type { Pillar } from './pack.ts';
 import { Beads } from './pages.tsx';
-import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown, printed, toTop } from './parts.tsx';
+import { By, clear, filmPath, Poster, tint, Top, useLook, useOpenTop, wasShown, printed, toTop } from './parts.tsx';
 import { openNew } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { chosenFor, isSettled } from './chosen.ts';
@@ -126,14 +126,13 @@ function Knots({ to }: { to: { id: string; name: string; says: string }[] }) {
 
 const named = (chapter: string) => CHAPTERS.find((c) => c.id === chapter)!;
 
-const SORTED = [...TERMS].sort((a, b) => a.term.localeCompare(b.term, 'en'));
-
-const Front = () => (
-  <>
+const Front = () => {
+  const sorted = [...TERMS].sort((a, b) => a.term.localeCompare(b.term, 'en'));
+  return <>
     <Head name="Guide" scene="guide" />
-    <Ways to={[...PARTS.map(({ id, name, chapters }) => ({ id, name, says: chapters.map((c) => named(c).name).join(', ') })), { id: 'glossary', name: 'Glossary', says: `From ${SORTED[0].term} to ${SORTED.at(-1)!.term}` }]} />
-  </>
-);
+    <Ways to={[...PARTS.map(({ id, name, chapters }) => ({ id, name, says: chapters.map((c) => named(c).name).join(', ') })), { id: 'glossary', name: 'Glossary', says: `From ${sorted[0].term} to ${sorted.at(-1)!.term}` }]} />
+  </>;
+};
 
 const Chapters = ({ part }: { part: Part }) => (
   <>

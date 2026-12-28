@@ -143,7 +143,7 @@ function Nothing() {
 }
 
 function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: Film) => void }) {
-  const { library, packs, meta } = useStore();
+  const { meta } = useStore();
   const [peek, setPeek] = useState<string | null>(null);
   const film = films[at], many = films.length;
   const start = useStart(), stack = useStack(film, films.find((f) => f.id === peek) ?? null);

@@ -10,6 +10,10 @@ import type { Look } from './art.ts';
 import type { Person } from './people.ts';
 import { isPast, SHAPE, type Meta } from './tmdb.ts';
 
+/** What this phone keeps under a name each. */
+interface Kept { library: Library; version: string; packFiles: PackFile[]; member: string; requested: Record<string, string>; sorted: Record<string, string>; motion: boolean | null; shades: Record<string, string>; named: Record<string, Named>; turns: Turns; choices: unknown }
+/** What it keeps one by one, by number or name. */
+type Many = { meta: Record<string, Meta>; looks: Record<string, Look>; people: Record<string, Person> };
 interface PackFile { slug: string; hash: string; pack: Pack }
 
 /** The number and poster of a film that need not be on this phone. */
@@ -138,7 +142,7 @@ export const draft = (change: (unsaved: Library['unsaved']) => void): Promise<bo
 /** Takes over what another tab saved. */
 async function catchUp() {
   if (waiting.length || saving) return; // the next save finds out by itself
-  const saved = await load(['library', 'version']).catch(() => null);
+  const saved = await load<Kept>(['library', 'version']).catch(() => null);
   if (!saved?.library || saved.version === seen || waiting.length || saving) return;
   seen = saved.version;
   onPhone = saved.library;
@@ -147,22 +151,22 @@ async function catchUp() {
 tabs?.addEventListener('message', () => void catchUp());
 
 export async function start() {
-  const saved = await load(['library', 'version', 'packFiles', 'member', 'requested', 'sorted', 'motion', 'shades', 'named', 'turns', 'choices']);
-  const { meta, looks, people } = await loadEach(['meta', 'looks', 'people']);
+  const saved = await load<Kept>(['library', 'version', 'packFiles', 'member', 'requested', 'sorted', 'motion', 'shades', 'named', 'turns', 'choices']);
+  const { meta, looks, people } = await loadEach<Many>(['meta', 'looks', 'people']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
-  state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
+  state.packFiles = (saved.packFiles ?? []).filter((f) => f.pack.pillars);
   takeChoices(saved.choices);
   // What was chosen before choices were kept by number.
-  for (const [id, one] of Object.entries(meta as Record<string, Meta>)) if (one.poster && one.shape === SHAPE && !isSettled(one.tmdbId)) remember(one.tmdbId, { poster: one.poster, empty: (looks as typeof state.looks)[id]?.place?.empty ?? 0, ...(one.own && { own: one.own, twin: one.twin }) }, one.at);
-  state.meta = Object.fromEntries(Object.entries(meta as Record<string, Meta>).map(([id, one]) => [id, withChosen(one)]));
+  for (const [id, one] of Object.entries(meta)) if (one.poster && one.shape === SHAPE && !isSettled(one.tmdbId)) remember(one.tmdbId, { poster: one.poster, empty: looks[id]?.place?.empty ?? 0, ...(one.own && { own: one.own, twin: one.twin }) }, one.at);
+  state.meta = Object.fromEntries(Object.entries(meta).map(([id, one]) => [id, withChosen(one)]));
   state.member = saved.member ?? '';
   state.requested = saved.requested ?? {};
   state.sorted = saved.sorted ?? {};
   state.motion = saved.motion ?? null;
   state.looks = looks;
-  state.people = Object.fromEntries(Object.entries(people as Record<string, Person>).filter(([, person]) => !isPast(person.at)));
+  state.people = Object.fromEntries(Object.entries(people).filter(([, person]) => !isPast(person.at)));
   state.shades = saved.shades ?? {};
-  state.named = Object.fromEntries(Object.entries((saved.named ?? {}) as Record<string, Named>).filter(([, film]) => !isPast(film.at)));
+  state.named = Object.fromEntries(Object.entries(saved.named ?? {}).filter(([, film]) => !isPast(film.at)));
   state.turns = offered = saved.turns ?? {};
   seen = saved.version;
   onPhone = saved.library ?? emptyLibrary();
