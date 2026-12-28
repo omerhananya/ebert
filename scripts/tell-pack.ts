@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Pack } from '../src/pack.ts';
+import { thinIn } from './check-full.ts';
 import { tellGaps, type Gaps } from './check-gaps.ts';
 import type { Judged, Question } from './draft.ts';
 
@@ -40,7 +41,7 @@ export function tellPack(pack: Pack, told: Told): string {
   const outside = (pack as unknown as { leftOut: { what: string; why: string }[] }).leftOut;
   return [
     CAME[told.came] + (told.reason ? ` Reason: ${plain(told.reason)}` : ''),
-    `## What is missing\n\n${lines.map((l) => l.replace(/ Searched: .*$/s, '')).join('\n') || 'Nothing.'}`,
+    `## What is missing\n\n${[...lines.map((l) => l.replace(/ Searched: .*$/s, '')), ...thinIn(pack).map((t) => `- **Thin:** ${t}.`)].join('\n') || 'Nothing.'}`,
     `## For you to decide\n\n${decide.join('\n') || 'Nothing.'}`,
     ...folded('Themes, and who raises them', [
       ...pack.themes.map((t) => `- **${t.name}:** ${t.links.map((l) => `${l.pillar} (${l.sources.map(name).join(', ')})`).join('; ')}`),

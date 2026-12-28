@@ -19,7 +19,7 @@ When the format changes in a way older versions of the app cannot read, raise th
 
 ## Requests
 
-"Request a pack" on a film's page asks the Worker, which opens an issue as a GitHub App that can only touch this repository's issues. The issue form on GitHub works too. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_AUTHOR.md`. Then the pack goes through three more hands, below. A pull request opens if it passes every check, and begins with what is missing and what the owner has to decide. If there are too few sources, it says so on the issue instead. It never merges. If the owner closes the pull request instead, `.github/workflows/pack-closed.yml` takes the label off the request, and adding it again starts a new run.
+"Request a pack" on a film's page asks the Worker, which opens an issue as a GitHub App that can only touch this repository's issues. The issue form on GitHub works too. Nothing runs until the owner adds the `approved` label to it. That starts `.github/workflows/pack.yml`: Claude researches the film by following `docs/PACK_GATHERER.md` and `docs/PACK_AUTHOR.md`. Then the pack goes through three more hands, below. A pull request opens if it passes every check, and begins with what is missing and what the owner has to decide. If there are too few sources, it says so on the issue instead. It never merges. If the owner closes the pull request instead, `.github/workflows/pack-closed.yml` takes the label off the request, and adding it again starts a new run.
 
 ### The pipeline
 
@@ -27,9 +27,10 @@ The agents decide only which words to hand in. Everything else is code, and runs
 
 | Stage | Gets | May use | Hands over |
 |---|---|---|---|
-| 1. Author, `research/run.ts` | The request | Web search, `open_source`, `cite_source`, `write_…` | Pack, evidence, `gaps.json`, `author.json` |
+| 1a. Gatherer, `research/run.ts` | The request | Web search, `open_source`, `cite_source`, `keep_passages` | Cited sources, and exact passages from them |
+| 1b. Author, `research/run.ts` | Only those passages | `write_…`, reading | Pack, evidence, `gaps.json`, `author.json` |
 | 2. Reviewer, `research/review.ts` | Pack, credits, saved texts | Reading, `judge` | Pack with the verdicts carried out, `review.json` |
-| 3. Repairer, `research/repair.ts` | Pack, work list, saved texts | As the author, but only in the openings of the work list | Pack, `repair.json` |
+| 3. Repairer, `research/repair.ts` | Pack, work list, saved texts | Web search and `write_…`, but only in the openings of the work list | Pack, `repair.json` |
 | 4. Second reviewer, `research/review.ts` | Only the parts that changed | Reading, `judge` | Pack, `again.json` |
 
 - **Closed boxes.** No agent has a shell or can open or write a file. `research/tools.ts` holds the tools each one has, with the exact shape of what goes in, and there are no others.
@@ -57,4 +58,4 @@ No API key is stored. The run signs in to Claude with [workload identity federat
 - Audience: `https://api.anthropic.com`
 - Claim `workflow_ref`: `omerhananya/ebert/.github/workflows/pack.yml@refs/heads/main`
 
-It needs the repository variables `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_WORKSPACE_ID`, and the repository setting that lets Actions open pull requests. One pack costs at most 10 US dollars, all four stages together. `scripts/purse.ts` gives each stage what is left, less what the stages after it need, and tells an agent when its money runs low. The variable `PACK_MOST_USD` changes the limit. The author and the repairer are Claude Sonnet, and both reviewers are Claude Opus: code holds the first two to exact passages, and only a reviewer sees whether they mean the same. The pull request says what each stage cost.
+It needs the repository variables `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and `ANTHROPIC_WORKSPACE_ID`, and the repository setting that lets Actions open pull requests. One pack costs at most 10 US dollars, all stages together. `scripts/purse.ts` gives each stage what is left, less what the stages after it need, and tells an agent when its money runs low. The variable `PACK_MOST_USD` changes the limit. The gatherer and the repairer are Claude Sonnet, and the author and both reviewers are Claude Opus. A pack also has to be as full as the approved ones: `scripts/check-full.ts` holds the measure, and `scripts/notebook.ts` counts whether there are enough passages to reach it. The pull request says what each stage cost.

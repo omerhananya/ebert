@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { tellPack, type Told } from '../scripts/tell-pack.ts';
 
-const pack = () => JSON.parse(readFileSync(new URL('../packs/there-will-be-blood.json', import.meta.url), 'utf8'));
+const pack = () => JSON.parse(readFileSync(new URL('../packs/no-country-for-old-men.json', import.meta.url), 'utf8'));
 const told: Told = { came: 'repaired', gaps: {}, author: { near: [{ name: 'Oil', why: 'Only </details> two pillars.' }], cost: 5 } };
 
 test('pull request: what is missing and what to decide come first, and the rest is folded', () => {
