@@ -204,10 +204,11 @@ export class Draft {
     return open.length ? open : this.replace(label, now, claims);
   }
 
-  /** Better passages for a part that stays as it is. */
-  prove(label: string, proof: Passage[]) {
+  /** Better passages for a part that stays as it is. They are held to the same rules as the first ones: a word about the sound, for one, has to be in them. */
+  prove(label: string, proof: Passage[]): string[] {
     const at = itemsOf(this.pack).find((i) => i.label === label);
-    if (at) this.#prove(at.item, proof);
+    if (!at) return [`there is no “${label}”`];
+    return this.#attempt(() => { const had = this.#proof.get(at.item); this.#prove(at.item, proof); return () => { if (had) this.#proof.set(at.item, had); else this.#proof.delete(at.item); }; });
   }
 
   /** Takes parts out: all at once, so no label moves in between. Also a whole theme or question. */
@@ -290,7 +291,6 @@ export class Review {
   readonly due: Set<string>;
   readonly judged = new Map<string, Judged>();
   readonly questions: Question[] = [];
-  readonly #claims = new Map<string, Claim[]>();
 
   /** `only` holds the labels to judge in a second review. */
   constructor(draft: Draft, only?: string[]) {
@@ -335,8 +335,8 @@ export class Review {
     const idle = had.filter((id) => !ids.includes(id)), other = ids.filter((id) => !had.includes(id));
     if (idle.length) return [`no passage from ${idle.join(', ')}. If the line owes them nothing, correct it so that it stands without them`];
     if (other.length) return [`${other.join(', ')} is not credited for this part`];
-    this.#claims.set(where, claims);
-    return done();
+    const weak = this.draft.prove(where, claims);
+    return weak.length ? weak : done();
   }
 
   raise(where: string, ask: string, look: string) {
@@ -349,7 +349,6 @@ export class Review {
   finish(): { open: string[] } | { fell: string[] } {
     const open = [...this.due].filter((where) => !this.judged.has(where));
     if (open.length) return { open };
-    for (const [where, claims] of this.#claims) if (this.judged.get(where)?.verdict === 'keep') this.draft.prove(where, claims);
     // The cuts move labels, and a question has to go on naming the part it is about.
     const about = this.questions.map((q) => itemsOf(this.draft.pack).find((i) => i.label === q.where)?.item);
     this.draft.cut([...this.judged.values()].filter((j) => j.verdict === 'cut').map((j) => j.where));

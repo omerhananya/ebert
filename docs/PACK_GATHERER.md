@@ -45,7 +45,7 @@ Everything else. You write nothing of your own: no summary, no thought, no trans
 - What people disagree about, from both sides.
 - `ending` for whatever gives away what happens, also beside another word, such as `sound` and `ending`. Every pillar needs a few of those: music, camera, acting, and places late in the film.
 - `anecdote` for stories from the making, told by those who were there.
-- Words that two people share about the sound or the acting, such as quiet, buzzing, pulsing, still, deadpan, wild, or loose.
+- The words you are given for the sound and the acting. Two people have to use words of the same kind, so when one critic calls the voices theatrical, look for a second who says so in that word or another of its kind.
 - As much as is good. Most pages have 4 to 10 passages worth keeping, and a long interview more.
 
 ## What you hand over

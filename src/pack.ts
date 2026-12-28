@@ -5,9 +5,9 @@ export const pillarName = (pillar: Pillar) => pillar[0].toUpperCase() + pillar.s
 /** How people describe the sound of a film, sorted by the movement each kind of word gives the Sound picture. */
 export const SOUND_WORDS = {
   buzz: ['buzz', 'locust', 'cicada', 'swarm', 'insect', 'drone', 'droning', 'hum ', 'humming'],
-  clash: ['discordant', 'dissonant', 'dissonance', 'atonal', 'jarring'],
+  clash: ['clash', 'discordant', 'dissonant', 'dissonance', 'atonal', 'jarring'],
   build: ['crescendo', 'swell', 'mounting', 'builds'],
-  quiet: ['silence', 'silent', 'near-silent', 'sparse', 'featureless'],
+  quiet: ['quiet', 'silence', 'silent', 'near-silent', 'sparse', 'featureless'],
   pulse: ['pulse', 'pulsing', 'pulsating', 'throb', 'heartbeat'],
   pluck: ['pluck', 'banjo', 'zither', 'cimbalom', 'balalaika', 'mandolin'],
   groove: ['groove', 'funk', 'jazzy'],
@@ -19,8 +19,8 @@ export const ACTING_WORDS = {
   still: ['still', 'silent', 'silence', 'minimalist', 'unblinking', 'understated', 'restrained'],
   deadpan: ['deadpan', 'expressionless', 'affectless'],
   large: ['larger than life', 'over the top', 'operatic', 'theatrical', 'caricature', 'dominates the film'],
-  loose: ['improvis', 'natural', 'spontan', 'casual', 'instinct'],
-  wild: ['lunatic', 'manic', 'frenzied', 'hysterical', 'explosive'],
+  loose: ['loose', 'improvis', 'natural', 'spontan', 'casual', 'instinct'],
+  wild: ['wild', 'lunatic', 'manic', 'frenzied', 'hysterical', 'explosive'],
 };
 
 export type Spoiler = 'none' | 'light' | 'full';

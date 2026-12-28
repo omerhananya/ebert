@@ -44,6 +44,10 @@ const spoiler = z.enum(['none', 'light', 'full']);
 const claims = z.array(z.object({ says: z.string().describe('A stretch of the line, word for word, 25 words at most'), source: id, passage })).describe('The whole line, stretch by stretch, each with the passage in which that person says it. Every word that means something has to be in one of them');
 const quote = z.object({ text: z.string().describe('Exactly as printed, under 15 words'), source: id }).optional().describe('Only if the same words stand in the text in curly quotation marks');
 
+const told = (words: Record<string, string[]>) => Object.entries(words).map(([word, of]) => `${word} (${of.map((w) => w.trim()).join(', ')})`).join('; ');
+/** The words both boxes look for. The gatherer has to find them, since the author sees only what it kept. */
+export const LISTENED = `Sound: ${told(SOUND_WORDS)}. Acting: ${told(ACTING_WORDS)}.`;
+
 const PART = 18_000;
 /** Reading what was saved. Every agent has these. `seen` remembers what has been read to the end. */
 function reading(seen: Map<string, Set<number>>) {
@@ -126,7 +130,7 @@ function writing(draft: Draft, at: Desk, gaps: Gaps, may: May) {
         return closed('frame') ?? answer(draft.set('frame', { ratio: a.ratio, url: link }));
       }),
       tool('write_measure', 'The average length of a shot in seconds, or the minutes of music, only if a source states it.', { what: z.enum(['shotSeconds', 'musicMinutes']), value: z.number(), source: id, passage }, async (a) => closed(a.what) ?? answer(draft.set(a.what, { value: a.value, sources: [a.source] }, [a]))),
-      tool('write_word', 'A word that at least two people use about the sound or the acting of this film.', { kind: z.enum(['sound', 'acting']), word: z.enum([...Object.keys(SOUND_WORDS), ...Object.keys(ACTING_WORDS)] as [string, ...string[]]), passages: z.array(z.object({ source: id, passage })).min(2) }, async (a) =>
+      tool('write_word', `What at least two people say about the sound or the acting of this film. Each word stands for all those behind it, and two people may use different ones: ${told({ ...SOUND_WORDS, ...ACTING_WORDS })}. Each passage has to hold one of them, said of the sound or the acting and of nothing else.`, { kind: z.enum(['sound', 'acting']), word: z.enum([...Object.keys(SOUND_WORDS), ...Object.keys(ACTING_WORDS)] as [string, ...string[]]), passages: z.array(z.object({ source: id, passage })).min(2) }, async (a) =>
         closed(a.kind) ?? answer(draft.add(a.kind, { word: a.word, sources: [...new Set(a.passages.map((p) => p.source))] }, a.passages))),
       tool('write_reading', 'Something worth reading, from an opened page.', { opened: id, title: z.string(), author: z.string(), outlet: z.string(), year: z.number().int(), kind: z.enum(['interview', 'review', 'essay', 'book chapter', 'talk']), minutes: z.number().int(), spoiler, covers: z.string().describe('One neutral line'), paywalled: z.boolean().optional(), source: id.describe('The cited source it belongs to') }, async ({ opened, source, ...a }) => {
         const link = texts.opened().get(opened)?.[0];
