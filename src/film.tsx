@@ -13,7 +13,7 @@ import { Backdrop, clear, day, directorOf, filmPath, Facts, letterboxd, useOpenT
 import { Lineage } from './lineage.tsx';
 import { NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
-import { Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
+import { creditedFor, Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { Score } from './score.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
@@ -127,7 +127,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           return (
             <div class="part" key={p}>
               {pack ? <a class="word" data-part={p} href={filmPath(film, p)}>{pillarName(p)}</a> : <span class="word">{pillarName(p)}</span>}
-              {credits[p] && <span class="caption soft"><Credits film={film} text={credits[p]} work={workOf(p, credits[p])} /></span>}
+              {creditedFor(p, credits).map((work) => <span key={work} class="caption soft"><Credits film={film} text={credits[work]} work={workOf(work, credits[work])} /></span>)}
             </div>
           );
         })}

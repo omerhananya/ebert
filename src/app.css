@@ -242,7 +242,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .who { margin: -10px -4px; padding: 10px 4px; color: var(--ink); text-decoration: none; }
 /* On two lines each name keeps to its own. The last one has the free space below it too. */
 .part .who { margin: -5px -4px; padding: 5px 4px; white-space: nowrap; }
-.part .caption > .who:only-child, .part .last .who { margin-bottom: -21px; padding-bottom: 21px; }
+.part .caption + .caption { margin-top: 0; }
+.part .caption:last-child > .who:only-child, .part .caption:last-child .last .who { margin-bottom: -21px; padding-bottom: 21px; }
 
 /* A pillar or a theme. The picture, the name and the line under it scroll with the page until the name is just under the way back, and stay there; see Unfolding. */
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 0 var(--space-4); }
@@ -598,8 +599,8 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .typed:has(.field:not(:placeholder-shown))::after { --thick: 8px; --bead: var(--accent) 0; }
 .typed:has(.btn)::after { background: linear-gradient(var(--accent), var(--accent)) 0 50%/100% var(--thick) no-repeat; }
 .end { position: absolute; z-index: 1; right: -12px; bottom: -12px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-/* A page that fits the screen. On a short one its picture stands higher, so that nothing has to scroll. */
-.fits { margin-top: min(0px, 100dvh - var(--foot) - var(--page) * 424 / 390 - var(--needs)); }
+/* A page that fits the screen. On a short one its picture stands higher, so that nothing has to scroll. The page of settings needs the most, and those under it keep its place, so that nothing moves between them. */
+.fits { margin-top: min(0px, 100dvh - var(--foot) - var(--page) * 424 / 390 - 396px); }
 .setting form { width: 100%; margin-bottom: 10px; }
 .setting .caption a { text-decoration: underline 1.5px var(--accent); text-underline-offset: 4px; }
 .setting .wide { min-height: 60px; font-size: min(2.375rem, 14.5vw); letter-spacing: -.025em; }

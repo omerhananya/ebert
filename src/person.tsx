@@ -47,10 +47,13 @@ export function creditsOf(film: Film, meta: Meta | undefined): Record<Pillar | '
   };
 }
 
-/** On a pillar's page, who made that part of the film. Someone who edited it belongs to no pillar, and is named with the camera. */
+/** The credits of one pillar, those there are. Whoever edited the film stands with the camera, since cutting is part of that pillar. */
+export const creditedFor = (pillar: Pillar, credits: Record<Pillar | 'editing', string>) => (pillar === 'camera' ? ['camera', 'editing'] as const : [pillar]).filter((work) => credits[work]);
+
+/** On a pillar's page, who made that part of the film. */
 export function MadeBy({ film, pillar }: { film: Film; pillar: Pillar }) {
   const { meta } = useStore(), credits = creditsOf(film, meta[film.id]);
-  const lines = (pillar === 'camera' ? ['camera', 'editing'] as const : [pillar]).filter((work) => credits[work]);
+  const lines = creditedFor(pillar, credits);
   if (!lines.length) return null;
   return <div class="made-by">{lines.map((work) => <p key={work} class="body soft"><Credits film={film} text={credits[work]} work={workOf(work, credits[work])} /></p>)}</div>;
 }

@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
@@ -40,7 +39,7 @@ export function SettingsPage({ page }: { page: string }) {
   useLayoutEffect(() => fitted(() => (word.current ? [word.current] : []), 0.313), []);
   return (
     <>
-      <div class={page === 'pictures' ? 'manual' : 'manual fits'} style={{ '--needs': page === 'letterboxd' ? '348px' : page === 'backup' ? '300px' : '396px' } as CSSProperties}>
+      <div class="manual fits">
         <header class="pinned">
           <Picture draw={(g, w, _h, t) => { onSheet(g, w); drawSliders(g, t, [WARM, PALE, COOL]); }} />
           <h1><span ref={word} {...(inside && { 'data-here': '' })}>{name}</span></h1>
