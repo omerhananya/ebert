@@ -6,8 +6,8 @@ import type { Pack } from '../src/pack.ts';
 
 const filler = 'Nothing of note stands here, only words to fill the page. '.repeat(20);
 const pages: Record<string, string> = {
-  maker: `Interview with Ada Stone, who shot the film. “We kept the lamp low,” Stone says. “In one scene the lamp goes out.” ${filler}`,
-  admirer: `A review by Ben Hale. The light is warm and close to the faces. The end feels cold. ${filler}`,
+  maker: `Interview with Ada Stone, who shot the film. “We kept the lamp low,” Stone says. “In one scene the lamp goes out. It is quiet all through.” ${filler}`,
+  admirer: `A review by Ben Hale. The light is warm and close to the faces. The end feels cold. A quiet score plays under it. ${filler}`,
   bot: `By Carl Webb. This article was generated with the help of AI. The light is warm and close. ${filler}`,
 };
 const texts: Texts = { read: (id) => pages[id] ?? null, opened: () => new Map(Object.keys(pages).map((id) => [id, [`https://example.com/${id}`]])) };
@@ -73,6 +73,13 @@ test('review: the code corrects and cuts, and a question goes on naming its part
   assert.deepEqual(review.draft.pack.pillars.camera.notes.map((n) => n.text), ['In one scene, the lamp goes out.']);
   assert.equal(review.questions[0].where, 'camera, note 1');
   assert.deepEqual(review.draft.pack.sources.map((s) => s.id), ['maker'], 'a source nothing rests on goes too');
+});
+test('review: better passages are held to the same rules as those they take the place of', () => {
+  const draft = start(), quiet = [{ source: 'maker', passage: 'It is quiet all through' }, { source: 'admirer', passage: 'A quiet score plays under it' }];
+  assert.equal(refused(draft.add('sound', { word: 'quiet', sources: ['maker', 'admirer'] }, quiet)), '');
+  const review = new Review(draft), claims = quiet.map((q) => ({ says: 'quiet', ...q }));
+  assert.match(refused(review.judge('facts, quiet', { verdict: 'keep', claims: [claims[0], { ...claims[1], passage: 'The end feels cold' }] })), /none of its words/);
+  assert.deepEqual(review.judge('facts, quiet', { verdict: 'keep', claims }), []);
 });
 test('repair: it may write only where something was cut, is asked about, or is missing', () => {
   const whole = JSON.parse(JSON.stringify(start().pack)) as Pack;

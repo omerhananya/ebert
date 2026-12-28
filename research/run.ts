@@ -6,7 +6,7 @@ import { Draft, emptyPack } from '../scripts/draft.ts';
 import { Notebook } from '../scripts/notebook.ts';
 import { TERMS } from '../src/lessons.ts';
 import { ask, need, packFile, roleOf, root, save, step } from './claude.ts';
-import { authorTools, desk, gathererTools, texts, type AuthorNotes, type GatherNotes } from './tools.ts';
+import { authorTools, desk, gathererTools, LISTENED, texts, type AuthorNotes, type GatherNotes } from './tools.ts';
 
 await step(async () => {
   const slug = need('SLUG'), film = `The film: ${need('TITLE')} (${need('YEAR')}).`, tmdbId = Number(process.env.TMDB_ID) || 0;
@@ -15,7 +15,7 @@ await step(async () => {
 
   const book = new Notebook(texts), found = desk(), end: GatherNotes = {};
   found.holds = () => draft.pack.film.runtime > 0 && draft.pack.sources.length >= 10;
-  const gathered = await ask({ role: roleOf('PACK_GATHERER'), web: true, stage: 'gather', at: found, tools: gathererTools(draft, book, found, end, tmdbId > 0), input: film });
+  const gathered = await ask({ role: roleOf('PACK_GATHERER'), web: true, stage: 'gather', at: found, tools: gathererTools(draft, book, found, end, tmdbId > 0), input: `${film}\n\nWords to look for, said of the sound or the acting of this film. Two people using words of one kind make a fact, so keep every such passage:\n${LISTENED}` });
   if (end.stopped) return writeFileSync(join(root, '.pack', 'stopped.md'), `There are too few good sources for a pack.\n\n- **Found:** ${end.stopped.found}\n- **Missing:** ${end.stopped.missing}\n- **Worth reading by hand:** ${end.stopped.byHand}\n`);
   console.log(`Kept ${book.kept.length} passages from ${draft.pack.sources.length} sources. Too little: ${book.lacks(draft.pack).join('; ') || 'nothing'}.`);
 
