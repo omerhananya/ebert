@@ -32,6 +32,7 @@ export interface Box { role: string; input: string; tools: McpSdkServerConfigWit
 /** Gives back what it cost, in dollars. */
 async function work({ role, input, tools, web, stage, at }: Box): Promise<number> {
   let reminded = 0;
+  const inherited = at.searched.length;
   const purse = join(need('RUNNER_TEMP'), 'spent.json'), spent = existsSync(purse) ? Number(readFileSync(purse, 'utf8')) : 0;
   const model = MODEL[stage], most = limitFor(stage, spent, Number(process.env.PACK_MOST_USD) || undefined), answers = new Map<string, number>();
   console.log(`${stage}: ${model}, up to $${most.toFixed(2)}. Spent so far: $${spent.toFixed(2)}.`);
@@ -56,6 +57,7 @@ async function work({ role, input, tools, web, stage, at }: Box): Promise<number
       env: {
         PATH: need('PATH'),
         HOME: need('HOME'),
+        CLAUDE_CODE_PROMPT_CACHE_TTL: '5m', // the turns follow each other closely, and keeping text for an hour costs 60% more
         ANTHROPIC_CONFIG_DIR: signIn,
         ANTHROPIC_PROFILE: 'default',
         ANTHROPIC_IDENTITY_TOKEN_FILE: tokenFile,
@@ -76,7 +78,7 @@ async function work({ role, input, tools, web, stage, at }: Box): Promise<number
       // One answer can come in several messages, so each is counted once, at its largest.
       const { id, usage, content } = message.message;
       answers.set(id, Math.max(answers.get(id) ?? 0, costOf(model, usage, JSON.stringify(content).length)));
-      at.used = ([...answers.values()].reduce((a, b) => a + b, 0) + at.searched.length * 0.01) / most;
+      at.used = ([...answers.values()].reduce((a, b) => a + b, 0) + (at.searched.length - inherited) * 0.01) / most;
       writeFileSync(purse, String(spent + at.used * most)); // about, in case the step is stopped before the exact sum is known
     }
     if (message.type !== 'result') continue;

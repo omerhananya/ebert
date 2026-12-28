@@ -5,7 +5,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { gapsOf, type Gaps } from '../scripts/check-gaps.ts';
+import { thinIn } from '../scripts/check-full.ts';
 import { REASONS, uncarried, type Claim, type Draft, type Question, type Review, type Texts } from '../scripts/draft.ts';
+import { ABOUT, type Notebook } from '../scripts/notebook.ts';
 import { openSource } from '../scripts/read-source.ts';
 import { ACTING_WORDS, PILLARS, SOUND_WORDS, type Pillar } from '../src/pack.ts';
 import { root } from './claude.ts';
@@ -141,7 +143,7 @@ function writing(draft: Draft, at: Desk, gaps: Gaps, may: May) {
         gaps[a.gap] = { searched: [...new Set([...gaps[a.gap]?.searched ?? [], ...a.searches])], why: a.why };
         return say('Noted.');
       }),
-      tool('show_pack', 'The pack so far, what is still wrong with it, and what it goes without.', {}, async () => say(`${overview()}\n\nStill wrong:\n${draft.check().join('\n') || 'nothing'}\n\nGaps not accounted for:\n${openGaps().join('\n') || 'none'}`)),
+      tool('show_pack', 'The pack so far, what is still wrong with it, and what it goes without.', {}, async () => say(`${overview()}\n\nStill wrong:\n${draft.check().join('\n') || 'nothing'}\n\nGaps not accounted for:\n${openGaps().join('\n') || 'none'}\n\nThinner than an approved pack in:\n${thinIn(draft.pack).join('\n') || 'nothing'}`)),
     ],
   };
   function openGaps() { return gapsOf(draft.pack).filter((g) => !gaps[g]); }
@@ -156,23 +158,29 @@ const server = (at: Desk, tools: NonNullable<Parameters<typeof createSdkMcpServe
   } })),
 });
 
-export interface AuthorNotes { near: { name: string; why: string }[]; stopped?: { found: string; missing: string; byHand: string } }
-/** The author gathers, and hands over a pack that passes every check, or says why there is none. */
-export function authorTools(draft: Draft, at: Desk, gaps: Gaps, notes: AuthorNotes, hasId: boolean) {
-  const { tools } = writing(draft, at, gaps, () => true);
+export interface AuthorNotes { near: { name: string; why: string }[] }
+export interface GatherNotes { stopped?: { found: string; missing: string; byHand: string } }
+/** Past this many different searches, or this much of its money, an agent may hand over less than was asked for. */
+const enough = (at: Desk) => at.used >= 0.85 || new Set(at.searched).size >= 45;
+
+/** The gatherer finds pages and keeps exact passages from them. It writes no line of the pack. */
+export function gathererTools(draft: Draft, book: Notebook, at: Desk, notes: GatherNotes, hasId: boolean) {
+  const { tools } = writing(draft, at, {}, () => true), mine = ['read_source', 'find_in_sources', 'open_source', 'cite_source', 'write_frame', 'write_measure', 'note_left_out'];
   return server(at, [
-    ...tools,
+    ...tools.filter((t) => mine.includes(t.name)),
+    tool('keep_passages', 'Keeps exact passages from an opened page for whoever writes the pack. They see nothing else of it.', { source: id, passages: z.array(z.object({ passage: z.string().describe('Letter for letter, a whole thought, 120 words at most'), about: z.array(z.enum(ABOUT)).min(1) })).min(1) }, async (a) => {
+      const wrong = a.passages.flatMap((p) => book.keep({ source: a.source, ...p }) ?? []);
+      return say(`Kept ${a.passages.length - wrong.length} of ${a.passages.length}.${wrong.length ? `\nRefused:\n${wrong.map((w) => `- ${w}`).join('\n')}` : ''}${draft.pack.sources.some((s) => s.id === a.source) ? '' : `\nThey count once "${a.source}" is cited.`}`);
+    }),
     tool('write_film', 'Who directed the film, and how many minutes it runs.', { director: z.string(), runtime: z.number().int(), source: id, passage: passage.describe('The passage with the running time'), ...(hasId ? {} : { tmdb_id: z.number().int() }) }, async (a) => {
       if (!(texts.read(a.source) ?? '').includes(a.passage) || !a.passage.match(/\d/)) return say('Refused. Open a page that states the running time, and give that passage, letter for letter.');
       draft.pack.film.director = a.director; draft.pack.film.runtime = a.runtime;
       if ('tmdb_id' in a) draft.pack.film.tmdbId = Number(a.tmdb_id);
       return say('Kept.');
     }),
-    tool('cut_part', 'Takes a part out again, by its label. A whole theme is “theme Name”, a whole question “reaction 1”.', { label: z.string() }, async (a) => { draft.cut([a.label]); return say('It is out. Parts after it have moved up by one.'); }),
-    tool('report_theme', 'A theme that nearly qualified.', { name: z.string(), why: z.string() }, async (a) => { notes.near.push(a); return say('Noted.'); }),
-    tool('finish', 'Hands the pack over. Refused while anything is wrong or unaccounted for.', {}, async () => {
-      const wrong = [...draft.check(), ...gapsOf(draft.pack).filter((g) => !gaps[g]).map((g) => `gap not accounted for: ${g}`)];
-      if (wrong.length) return say(`Refused:\n${wrong.map((w) => `- ${w}`).join('\n')}`);
+    tool('finish', 'Hands the passages over. Refused while there is too little to write a full pack from.', {}, async () => {
+      const { film } = draft.pack, wrong = film.runtime ? [] : ['the director and the running time are not recorded'], lacks = book.lacks(draft.pack);
+      if (wrong.length || (lacks.length && !enough(at))) return say(`Refused. Still too little:\n${[...wrong, ...lacks].map((l) => `- ${l}`).join('\n')}\nFirst go back to the pages you have, then search for more.`);
       at.done = true;
       return say('Handed over. You are done.');
     }),
@@ -182,6 +190,29 @@ export function authorTools(draft: Draft, at: Desk, gaps: Gaps, notes: AuthorNot
       notes.stopped = { found: a.found, missing: a.missing, byHand: a.by_hand };
       at.done = true;
       return say('Noted. You are done.');
+    }),
+  ]);
+}
+
+/** The author writes from the passages, and hands over a pack that passes every check. It cannot go to the web. */
+export function authorTools(draft: Draft, at: Desk, gaps: Gaps, notes: AuthorNotes) {
+  const { tools } = writing(draft, at, gaps, () => true), others = ['open_source', 'cite_source'];
+  let refused = 0;
+  return server(at, [
+    ...tools.filter((t) => !others.includes(t.name)),
+    tool('cut_part', 'Takes a part out again, by its label. A whole theme is “theme Name”, a whole question “reaction 1”.', { label: z.string() }, async (a) => { draft.cut([a.label]); return say('It is out. Parts after it have moved up by one.'); }),
+    tool('report_theme', 'A theme that nearly qualified.', { name: z.string(), why: z.string() }, async (a) => { notes.near.push(a); return say('Noted.'); }),
+    tool('finish', 'Hands the pack over. Refused while anything is wrong or unaccounted for.', {}, async () => {
+      // A source nothing rests on is left out by itself, but only at the end: until then it may still be used.
+      const all = draft.pack.sources, unused = () => new Set(draft.check().flatMap((p) => /^sources: "(.+?)" is not used/.exec(p)?.[1] ?? [])), idle = unused();
+      draft.pack.sources = all.filter((s) => !idle.has(s.id));
+      const wrong = [...draft.check(), ...gapsOf(draft.pack).filter((g) => !gaps[g]).map((g) => `gap not accounted for: ${g}`)], thin = thinIn(draft.pack);
+      if (wrong.length || (thin.length && refused++ < 3 && at.used < 0.85)) {
+        draft.pack.sources = all;
+        return say(`Refused.${wrong.length ? `\nWrong:\n${wrong.map((w) => `- ${w}`).join('\n')}` : ''}${thin.length ? `\nThinner than an approved pack:\n${thin.map((t) => `- ${t}`).join('\n')}\nFill it with passages you have not used yet. Never with padding.` : ''}`);
+      }
+      at.done = true;
+      return say('Handed over. You are done.');
     }),
   ]);
 }
