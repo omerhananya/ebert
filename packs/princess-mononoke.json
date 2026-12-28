@@ -1,0 +1,817 @@
+{
+  "film": {
+    "title": "Princess Mononoke",
+    "year": 1997,
+    "director": "Hayao Miyazaki",
+    "runtime": 133,
+    "letterboxd": "https://letterboxd.com/film/princess-mononoke/",
+    "tmdbId": 128
+  },
+  "sources": [
+    {
+      "id": "miyazaki-program",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Theatre programme, translated by Ryoko Toyama for Nausicaa.net",
+      "year": 1997,
+      "url": "https://nausicaa.net/miyazaki/interviews/m_on_mh.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "miyazaki-proposal",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Project proposal, translated by Ryoko Toyama for Nausicaa.net",
+      "year": 1995,
+      "url": "https://nausicaa.net/wiki/Princess_Mononoke_(project_proposal)",
+      "access": "first-hand"
+    },
+    {
+      "id": "miyazaki-ebert",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director",
+      "outlet": "Chicago Sun-Times, reprinted by The Anime Cafe",
+      "year": 1999,
+      "url": "https://abcb.com/newspaper/1999-10-24_ebert.htm",
+      "access": "first-hand"
+    },
+    {
+      "id": "okui",
+      "person": "Atsushi Okui",
+      "role": "filmmaker",
+      "job": "Director of photography",
+      "outlet": "Gizmodo",
+      "year": 2025,
+      "url": "https://gizmodo.com/princess-mononoke-4k-interview-atsushi-okui-2000579990",
+      "access": "first-hand"
+    },
+    {
+      "id": "driver",
+      "person": "Minnie Driver",
+      "role": "filmmaker",
+      "job": "English voice of Lady Eboshi",
+      "outlet": "Hollywood.com",
+      "year": 1999,
+      "url": "https://www.hollywood.com/general/princess-mononoke-cast-interview-57162883",
+      "access": "first-hand"
+    },
+    {
+      "id": "gaiman-hollywood",
+      "person": "Neil Gaiman",
+      "role": "filmmaker",
+      "job": "Writer of the English script",
+      "outlet": "Hollywood.com",
+      "year": 1999,
+      "url": "https://www.hollywood.com/general/princess-mononoke-cast-interview-57162883",
+      "access": "first-hand"
+    },
+    {
+      "id": "hisaishi",
+      "person": "Joe Hisaishi",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "The New York Times",
+      "year": 2022,
+      "url": "https://www.bso.org/works/hisaishi-symphonic-suite-from-princess-mononoke",
+      "access": "second-hand",
+      "quotedBy": "Benjamin Pesetsky, Boston Symphony Orchestra"
+    },
+    {
+      "id": "ishida",
+      "person": "Yuriko Ishida",
+      "role": "filmmaker",
+      "job": "Japanese voice of San",
+      "outlet": "Oricon",
+      "year": 2025,
+      "url": "https://www.cbr.com/princess-mononoke-hayao-miyazaki-voice-actor-type/",
+      "access": "second-hand",
+      "quotedBy": "Ami Nazru, CBR"
+    },
+    {
+      "id": "miwa",
+      "person": "Akihiro Miwa and Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Japanese voice of Moro, and director",
+      "outlet": "How Princess Mononoke Was Born",
+      "year": 1998,
+      "url": "https://nextshark.com/princess-mononoke-laugh",
+      "access": "second-hand",
+      "quotedBy": "Chandler Treon, NextShark"
+    },
+    {
+      "id": "denison-scope",
+      "person": "Rayna Denison",
+      "role": "scholar",
+      "outlet": "Scope",
+      "year": 2005,
+      "url": "https://www.nottingham.ac.uk/scope/documents/2005/october-2005/denison.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "yale",
+      "person": "Archer Neilson",
+      "role": "scholar",
+      "outlet": "Yale Film Archive",
+      "year": 2015,
+      "url": "https://web.library.yale.edu/film/notes/fn00016",
+      "access": "first-hand"
+    },
+    {
+      "id": "edelstein-slate",
+      "person": "David Edelstein",
+      "role": "critic",
+      "outlet": "Slate",
+      "year": 1999,
+      "url": "https://slate.com/culture/1999/10/machines-in-the-garden.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "ohehir",
+      "person": "Andrew O’Hehir",
+      "role": "critic",
+      "outlet": "Salon",
+      "year": 1999,
+      "url": "https://www.salon.com/1999/10/27/mononoke/",
+      "access": "first-hand"
+    },
+    {
+      "id": "ebert",
+      "person": "Roger Ebert",
+      "role": "critic",
+      "outlet": "Chicago Sun-Times",
+      "year": 1999,
+      "url": "https://people.willamette.edu/~rloftus/jfilm/mononoke.html",
+      "access": "second-hand",
+      "quotedBy": "Willamette University"
+    },
+    {
+      "id": "maslin",
+      "person": "Janet Maslin",
+      "role": "critic",
+      "outlet": "The New York Times",
+      "year": 1999,
+      "url": "https://people.willamette.edu/~rloftus/jfilm/mononoke.html",
+      "access": "second-hand",
+      "quotedBy": "Willamette University"
+    },
+    {
+      "id": "vera",
+      "person": "Noel Vera",
+      "role": "critic",
+      "outlet": "BusinessWorld and Critic After Dark",
+      "year": 2018,
+      "url": "https://criticafterdark.blogspot.com/2018/08/princess-mononoke-hayao-miyazaki-1997.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "eggert",
+      "person": "Brian Eggert",
+      "role": "critic",
+      "outlet": "Deep Focus Review",
+      "year": 2010,
+      "url": "https://deepfocusreview.com/definitives/princess-mononoke/",
+      "access": "first-hand"
+    },
+    {
+      "id": "blackwelder",
+      "person": "Rob Blackwelder",
+      "role": "critic",
+      "outlet": "SPLICEDwire",
+      "year": 1999,
+      "url": "https://splicedwire.com/99reviews/mononoke.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "hewitt",
+      "person": "Chris Hewitt",
+      "role": "critic",
+      "outlet": "Saint Paul Pioneer Press",
+      "year": 1999,
+      "url": "https://nausicaa.net/wiki/Princess_Mononoke_(US_reviews_-_page_4)",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "neman",
+      "person": "Daniel Neman",
+      "role": "critic",
+      "outlet": "Richmond Times-Dispatch",
+      "year": 1999,
+      "url": "https://nausicaa.net/miyazaki/mh/reviews7.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "lothery",
+      "person": "Todd Lothery",
+      "role": "critic",
+      "outlet": "The News & Observer",
+      "year": 1999,
+      "url": "https://nausicaa.net/miyazaki/mh/reviews7.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "gerow",
+      "person": "Aaron Gerow",
+      "role": "critic",
+      "outlet": "The Daily Yomiuri",
+      "year": 1997,
+      "url": "https://nausicaa.net/miyazaki/mh/reviews.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "brunette",
+      "person": "Peter Brunette",
+      "role": "critic",
+      "outlet": "Film.com",
+      "year": 1999,
+      "url": "https://nausicaa.net/miyazaki/mh/reviews5.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "filmtracks",
+      "person": "Christian Clemmensen",
+      "role": "critic",
+      "job": "Film music critic",
+      "outlet": "Filmtracks",
+      "year": 1999,
+      "url": "https://www.filmtracks.com/titles/princess_mononoke.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "broxton",
+      "person": "Jonathan Broxton",
+      "role": "critic",
+      "job": "Film music critic",
+      "outlet": "Movie Music UK",
+      "year": 1999,
+      "url": "https://moviemusicuk.us/1999/10/29/princess-mononoke-joe-hisaishi/",
+      "access": "first-hand"
+    },
+    {
+      "id": "pesetsky",
+      "person": "Benjamin Pesetsky",
+      "role": "critic",
+      "job": "Composer and writer on music",
+      "outlet": "Boston Symphony Orchestra",
+      "year": 2026,
+      "url": "https://www.bso.org/works/hisaishi-symphonic-suite-from-princess-mononoke",
+      "access": "first-hand"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "lines": [
+    {
+      "text": "He is a melancholy boy who has a fate.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-program"
+    },
+    {
+      "text": "We depict a curse, to depict the joy of liberation.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-proposal"
+    },
+    {
+      "text": "It’s a war between the gods and mankind",
+      "person": "Atsushi Okui",
+      "source": "okui"
+    },
+    {
+      "text": "You’re really being asked to question yourself, as there is no villain.",
+      "person": "Minnie Driver",
+      "source": "driver"
+    },
+    {
+      "text": "rage and violent aggression are essential parts of us as human beings",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-ebert"
+    },
+    {
+      "text": "an early word Miyazaki-san mentioned was tension, as in an arrow’s tension",
+      "person": "Joe Hisaishi",
+      "source": "hisaishi"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "No simple good and evil",
+      "notes": [
+        {
+          "text": "Hayao Miyazaki did not want a story about a bad guy. Minnie Driver, the English voice of Lady Eboshi, says there is no villain. It is not a simplistic tale of good and evil. Or it boils down to nature being good and guns being bad.",
+          "spoiler": "none",
+          "sources": ["miyazaki-program", "driver", "ebert", "hewitt"]
+        },
+        {
+          "text": "Miyazaki wanted the hero, Ashitaka, to be a boy and not a samurai boy. He says that Ashitaka was cursed for a very absurd reason. Ashitaka refuses to take sides, and has no angle other than peaceful coexistence.",
+          "spoiler": "light",
+          "sources": ["miyazaki-program", "eggert"]
+        },
+        {
+          "text": "Lady Eboshi, who rules Iron Town, wants to kill the god of the forest and cut down its trees. Her aim is prosperity and not cruelty, and she hires lepers and prostitutes. Miyazaki says that she is trying to build a paradise as she thinks of it.",
+          "spoiler": "light",
+          "sources": ["ohehir", "miyazaki-program"]
+        }
+      ],
+      "after": {
+        "text": "Nature regenerates. Miyazaki says it has become a tame forest, of the kind we are used to seeing. He calls San’s last words a thorn stuck in Ashitaka, who is willing to live with it. San and Ashitaka must grant each other freedom, and only meet occasionally.",
+        "spoiler": "full",
+        "sources": ["miyazaki-program", "ebert"]
+      }
+    },
+    "acting": {
+      "title": "Voices and drawn movement",
+      "notes": [
+        {
+          "text": "An early demon, a wild boar, is a furious tangle of wormlike strands that moves like a huge spider. Miyazaki says that when he is enraged he feels like black insects crawl out of his pores. His staff found it difficult to imagine such uncontrollable rage.",
+          "spoiler": "light",
+          "sources": ["maslin", "miyazaki-ebert"]
+        },
+        {
+          "text": "The characters’ movements are flat and jerky. Or one blink of San’s distils a thought and an emotion. The great white wolves are drawn with grace, and not sentimentalised. The little human touches of most animated animals are notably absent.",
+          "spoiler": "none",
+          "sources": ["neman", "vera", "ebert", "maslin"]
+        },
+        {
+          "text": "In the English version, Claire Danes seems to have tried to keep a sharp, growling edge to San’s words. Minnie Driver’s English accent marks Lady Eboshi as a figure of difference. Driver’s tones are chilly.",
+          "spoiler": "none",
+          "sources": ["denison-scope", "ohehir"]
+        }
+      ],
+      "after": {
+        "text": "San asks the wounded Ashitaka if he is going to die. Miyazaki wanted Yuriko Ishida, the Japanese voice of San, to say it as casually as a question about pants. Sleepily, San asks if Ashitaka is all right, blinks, and sleeps again. They behave like longtime lovers.",
+        "spoiler": "full",
+        "sources": ["ishida", "vera"]
+      }
+    },
+    "staging": {
+      "title": "Deep forest, smoking fortress",
+      "notes": [
+        {
+          "text": "Miyazaki planned to set most of the story in two places: a deep forest of gods that refuses humans, and an ironworks that looks like a fort. Iron Town is a dark, smoke-belching fortress. Trees there have been stripped to feed the furnaces.",
+          "spoiler": "none",
+          "sources": ["miyazaki-proposal", "ohehir", "ebert"]
+        },
+        {
+          "text": "Miyazaki wanted to recreate the scenery of Japan in the time when there was no dam and forests were deep. He and a team of artists visited the Yakushima rainforest. They paid particular attention to colour, shadow, and the effects of light on water.",
+          "spoiler": "none",
+          "sources": ["miyazaki-proposal", "yale"]
+        },
+        {
+          "text": "The images seem to begin with the curve of the earth and work inwards, to mossy hills, the whorls on the wood, and the carvings on a teacup. The backgrounds are astonishingly detailed and beautiful. The characters are simply drawn.",
+          "spoiler": "none",
+          "sources": ["edelstein-slate", "neman"]
+        }
+      ],
+      "after": {
+        "text": "A lush, living forest becomes a skeletal jungle in a swift wave. The giant drops a thick, tarlike gel that recalls the black rain after Hiroshima. At the end the old trees are gone, and bright green buds pop out of the ground everywhere.",
+        "spoiler": "full",
+        "sources": ["eggert", "edelstein-slate", "vera"]
+      }
+    },
+    "camera": {
+      "title": "Moving through landscapes",
+      "notes": [
+        {
+          "text": "The camera travels over landscapes with a clear, steady gaze. The drawings imitate a camera’s pans and zooms. Short but exciting digital shots move through space, as when an arrow zooms toward its target.",
+          "spoiler": "none",
+          "sources": ["edelstein-slate", "lothery", "gerow"]
+        },
+        {
+          "text": "The film is contemplative in long shots, and ferocious in close-ups. Long takes capture coherently staged action. The characters move at perhaps 10 or 12 frames per second, and at least 16 are needed to seem fluid.",
+          "spoiler": "none",
+          "sources": ["edelstein-slate", "vera", "neman"]
+        },
+        {
+          "text": "The film blends hand-drawn cels with fluid motion made by computer. The computer animation disappears into the hand-drawn animation. There are five minutes of digital imagery, such as the demon’s snakes, which were added to a hand-drawn Ashitaka.",
+          "spoiler": "light",
+          "sources": ["maslin", "eggert", "yale"]
+        }
+      ],
+      "after": {
+        "text": "When San and Eboshi fight in Iron Town, the blades streak and lose definition. It is almost subliminal. Ashitaka’s arrow usually ends up taking off an arm or a head. In the final scenes, computer animation brings the plants back from death.",
+        "spoiler": "full",
+        "sources": ["edelstein-slate", "gerow", "eggert"]
+      }
+    },
+    "sound": {
+      "title": "Silence beside the score",
+      "notes": [
+        {
+          "text": "Joe Hisaishi’s score is used sparingly, and silence is occasionally left to speak for itself. Relatively long sequences of stillness and quiet typically build tension, or create a sense of pathos. When it is not stating its themes, the score is surprisingly moody and restrained for extended passages.",
+          "spoiler": "none",
+          "sources": ["denison-scope", "filmtracks"]
+        },
+        {
+          "text": "Hisaishi says that an early word from Miyazaki was tension, as in the tension of an arrow. A full orchestra plays with Japanese instruments, most importantly Taiko drums. The action music is disappointingly sparse in attitude and complexity. Or some of it is excellent.",
+          "spoiler": "none",
+          "sources": ["hisaishi", "filmtracks", "broxton"]
+        },
+        {
+          "text": "The kodama, or tree spirits, sound like hundreds of baby rattles being shaken at once. They click, and then their heads pop back with a rattle. Kazuhiro Wakabayashi, the audio director, designed sounds to give characters a voice, such as the chime of San’s earrings.",
+          "spoiler": "none",
+          "sources": ["denison-scope", "edelstein-slate"]
+        }
+      ],
+      "after": {
+        "text": "San’s shoes tap over the rooftops of Iron Town, and Eboshi and her army stare in silence. After the Forest Spirit is beheaded, eerie synthesisers score the pollution of the land. Many vocal and electronic effects help to raise the intensity near the end.",
+        "spoiler": "full",
+        "sources": ["edelstein-slate", "pesetsky", "filmtracks"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Nature",
+      "words": ["nature", "forest"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Miyazaki calls the complex relationship between humans and nature a big theme. Some men live in harmony with nature, and others try to tame it.",
+          "spoiler": "none",
+          "sources": ["miyazaki-program", "ebert"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Miyazaki set out to recreate pure nature, with deep mountains and rich streams. The forests have a stirring, forthright sense of natural beauty.",
+          "spoiler": "none",
+          "sources": ["miyazaki-proposal", "maslin"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Hand-drawn animation signifies nature, and computer animation embodies industry.",
+          "spoiler": "none",
+          "sources": ["eggert"]
+        },
+        {
+          "pillar": "sound",
+          "text": "The forest has its own theme, played on violins and a glockenspiel. Woodblocks and marimba evoke a healthy forest in the concert version.",
+          "spoiler": "none",
+          "sources": ["denison-scope", "pesetsky"]
+        }
+      ]
+    },
+    {
+      "name": "Rage",
+      "words": ["rage", "furious", "angrily", "angers"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Miyazaki believes rage is an essential part of us, and the issue is how to control it. Ashitaka is destined to be consumed by rage.",
+          "spoiler": "light",
+          "sources": ["miyazaki-ebert", "edelstein-slate"]
+        },
+        {
+          "pillar": "acting",
+          "text": "The demon boar is drawn as a furious tangle. Asked if it is based on himself, Miyazaki says perhaps.",
+          "spoiler": "light",
+          "sources": ["maslin", "miyazaki-ebert"]
+        },
+        {
+          "pillar": "camera",
+          "text": "One battle is so furious that the blades streak and lose definition.",
+          "spoiler": "light",
+          "sources": ["edelstein-slate"]
+        },
+        {
+          "pillar": "sound",
+          "text": "When the wolf god Moro speaks angrily in one scene, Gillian Anderson quickens the pace, not the volume. A growl overlays the English voice.",
+          "spoiler": "light",
+          "sources": ["denison-scope"]
+        }
+      ]
+    },
+    {
+      "name": "Industry",
+      "words": ["industry", "industrial"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Power shifts from a natural world to one shaped by human technology. Lady Eboshi is an enthusiastic proponent of technology.",
+          "spoiler": "none",
+          "sources": ["edelstein-slate", "vera"]
+        },
+        {
+          "pillar": "staging",
+          "text": "Iron Town is a dark, smoke-belching fortress. Its ironworks are stinking, and nevertheless effective.",
+          "spoiler": "none",
+          "sources": ["ohehir", "vera"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Computer animation embodies industry, and comes together with drawing by hand in a seamless marriage.",
+          "spoiler": "none",
+          "sources": ["eggert"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "An arrow in flight",
+      "notice": "It zooms toward its target, in a short shot that was made digitally.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["gerow"]
+    },
+    {
+      "trigger": "A bubbling, gurgling sound",
+      "notice": "It is the sound of Ashitaka’s curse, and often comes with a writhing movement along his right arm.",
+      "pillar": "sound",
+      "spoiler": "light",
+      "sources": ["denison-scope"]
+    },
+    {
+      "trigger": "Rain on a rock",
+      "notice": "The picture stays on the rock, and the rain swells into a downpour. The colours turn from shining to dampened.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["eggert"]
+    },
+    {
+      "trigger": "Wolves baring their fangs",
+      "notice": "You can see that they are not friendly comic pals, and that they can and will kill.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["ebert"]
+    },
+    {
+      "trigger": "The Forest Spirit walking",
+      "notice": "Plants and flowers spring to life beneath the hooves. The face is unnervingly human.",
+      "pillar": "staging",
+      "spoiler": "light",
+      "sources": ["maslin", "vera"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Do the English voices work?",
+      "views": [
+        {
+          "text": "The cast gives characterisations with “as much range and subtlety as the animation itself”.",
+          "quote": {
+            "text": "as much range and subtlety as the animation itself",
+            "source": "ohehir"
+          },
+          "spoiler": "none",
+          "sources": ["ohehir"]
+        },
+        {
+          "text": "Claire Danes’s voice does not help: “San needs a more ragged voice”. Minnie Driver provides a voice that the animators deserve.",
+          "quote": {
+            "text": "San needs a more ragged voice",
+            "source": "edelstein-slate"
+          },
+          "spoiler": "none",
+          "sources": ["edelstein-slate"]
+        },
+        {
+          "text": "The film sounds silly in English. The translations are leaden, and Claire Danes and Billy Bob Thornton are miscast. The dialogue of the animals seems oddly out of place.",
+          "spoiler": "none",
+          "sources": ["blackwelder"]
+        }
+      ]
+    },
+    {
+      "question": "Is its message too heavy?",
+      "views": [
+        {
+          "text": "Miyazaki’s deep humanism lies under the drama, and avoids easy moral simplifications.",
+          "spoiler": "none",
+          "sources": ["ebert"]
+        },
+        {
+          "text": "The message of living in harmony with nature is sometimes heavy-handed. The film is magnificently animated.",
+          "spoiler": "none",
+          "sources": ["lothery"]
+        },
+        {
+          "text": "In English, it comes off like a “heavy-handed sermon first and an elegant fable second”.",
+          "quote": {
+            "text": "heavy-handed sermon first and an elegant fable second",
+            "source": "blackwelder"
+          },
+          "spoiler": "none",
+          "sources": ["blackwelder"]
+        },
+        {
+          "text": "The film “dawdles big time”. The reeds rustling in a morning rainstorm are more interesting than the story, an ecological plea that could be made in two seconds.",
+          "quote": {
+            "text": "dawdles big time",
+            "source": "hewitt"
+          },
+          "spoiler": "none",
+          "sources": ["hewitt"]
+        }
+      ]
+    },
+    {
+      "question": "Is it a grown-up film?",
+      "views": [
+        {
+          "text": "The story is childish, and only marginally less black-and-white than Disney’s films. The film is still most definitely not for children.",
+          "spoiler": "none",
+          "sources": ["neman"]
+        },
+        {
+          "text": "Its magic and wonder are flavoured with enough adult sadness and realism that its world comes very close to ours.",
+          "spoiler": "none",
+          "sources": ["ohehir"]
+        },
+        {
+          "text": "Miyazaki knows that small children will watch it, and intentionally chose not to shield them from the reality of human rage and violence.",
+          "spoiler": "none",
+          "sources": ["miyazaki-ebert"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "The computer was first given the boar monster. Miyazaki says it did not work out at all, so everyone joined forces and created the monster.",
+      "spoiler": "light",
+      "sources": ["miyazaki-ebert"]
+    },
+    {
+      "text": "Yuriko Ishida, the Japanese voice of San, often had to stay behind after the other actors had finished recording. Ishida laughed: “I was completely in ‘after-school detention’ mode”.",
+      "quote": {
+        "text": "I was completely in ‘after-school detention’ mode",
+        "source": "ishida"
+      },
+      "spoiler": "none",
+      "sources": ["ishida"]
+    },
+    {
+      "text": "Miyazaki asked Akihiro Miwa, the voice of the wolf god Moro, for a laugh with a strong impression. Miwa had plenty to choose from. On the third attempt, Miyazaki sat up straight and said that he loved it.",
+      "spoiler": "none",
+      "sources": ["miwa"]
+    },
+    {
+      "text": "Neil Gaiman was given essentially the subtitles, in very literal translations. The job was to turn them into English dialogue that did not sound like Saturday morning cartoons, and that carried “some of the resonance, some of the poetry”.",
+      "quote": {
+        "text": "some of the resonance, some of the poetry",
+        "source": "gaiman-hollywood"
+      },
+      "spoiler": "none",
+      "sources": ["gaiman-hollywood"]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://www.wikidata.org/wiki/Q186572"
+    },
+    "sound": [
+      {
+        "word": "quiet",
+        "sources": ["denison-scope", "edelstein-slate", "brunette"]
+      }
+    ]
+  },
+  "reading": [
+    {
+      "title": "Miyazaki on Mononoke-hime",
+      "author": "Hayao Miyazaki",
+      "outlet": "Theatre programme, on Nausicaa.net",
+      "year": 1997,
+      "kind": "interview",
+      "minutes": 16,
+      "spoiler": "full",
+      "url": "https://nausicaa.net/miyazaki/interviews/m_on_mh.html",
+      "covers": "The characters one by one, the history behind Iron Town, and the ending.",
+      "sources": ["miyazaki-program"]
+    },
+    {
+      "title": "Director Miyazaki draws American attention",
+      "author": "Roger Ebert",
+      "outlet": "Chicago Sun-Times, on The Anime Cafe",
+      "year": 1999,
+      "kind": "interview",
+      "minutes": 7,
+      "spoiler": "light",
+      "url": "https://abcb.com/newspaper/1999-10-24_ebert.htm",
+      "covers": "Miyazaki on the boar monster, rage, and children in the audience.",
+      "sources": ["miyazaki-ebert"]
+    },
+    {
+      "title": "Machines in the Garden",
+      "author": "David Edelstein",
+      "outlet": "Slate",
+      "year": 1999,
+      "kind": "review",
+      "minutes": 8,
+      "spoiler": "full",
+      "url": "https://slate.com/culture/1999/10/machines-in-the-garden.html",
+      "covers": "The landscapes, the silence, and the English voices. Two other films follow.",
+      "sources": ["edelstein-slate"]
+    },
+    {
+      "title": "Gods and monsters",
+      "author": "Noel Vera",
+      "outlet": "Critic After Dark",
+      "year": 2018,
+      "kind": "essay",
+      "minutes": 9,
+      "spoiler": "full",
+      "url": "https://criticafterdark.blogspot.com/2018/08/princess-mononoke-hayao-miyazaki-1997.html",
+      "covers": "Lady Eboshi, the shifting alliances, and the small moments between San and Ashitaka.",
+      "sources": ["vera"]
+    },
+    {
+      "title": "Disembodied Stars and the Cultural Meanings of Princess Mononoke’s Soundscape",
+      "author": "Rayna Denison",
+      "outlet": "Scope",
+      "year": 2005,
+      "kind": "essay",
+      "minutes": 40,
+      "spoiler": "full",
+      "url": "https://www.nottingham.ac.uk/scope/documents/2005/october-2005/denison.pdf",
+      "covers": "The music, the sound effects, and each of the English-speaking actors.",
+      "sources": ["denison-scope"]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Pan",
+      "said": ["pans"],
+      "definition": "The camera turns to the right or the left, and the frame scans the space from side to side.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Long shot",
+      "said": ["long shots"],
+      "definition": "A framing that shows things small. Someone standing would be nearly as tall as the screen.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Cel animation",
+      "said": ["hand-drawn cels"],
+      "definition": "Drawings on clear sheets, each a little different from the last, which together seem to move.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Computer-generated imagery",
+      "said": ["motion made by computer"],
+      "definition": "People, places, or anything else in the picture that were made with a computer.",
+      "sources": ["film-art"]
+    },
+    {
+      "term": "Dubbing",
+      "said": ["In the English version"],
+      "definition": "Talk that is recorded afterwards in a studio, by the same actors or in another language.",
+      "sources": ["film-art"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Reviews at rogerebert.com, The New York Times, The Guardian, ReelViews, The Austin Chronicle and The Michigan Daily",
+      "why": "The sites refused, or the page was gone. The reviews by Ebert and Maslin were read in full on a university page."
+    },
+    {
+      "what": "The book on the film edited by Rayna Denison in 2018, a Springer chapter, and theses on ecofeminism",
+      "why": "The sites refused or timed out."
+    },
+    {
+      "what": "Animation World Network, Oricon, The Paris Review, and a 1999 online chat with Miyazaki",
+      "why": "The sites refused or could not be reached. Oricon’s report is cited second-hand, through CBR."
+    },
+    {
+      "what": "Nausicaa.net’s own FAQ and its page on the computer shots",
+      "why": "They are written by fans, and the page on the computer shots is unsigned."
+    },
+    {
+      "what": "The Snow Queen, and The King and the Mockingbird",
+      "why": "Okui names them as inspirations that Miyazaki and Studio Ghibli have stated in the past, and not clearly for this film."
+    },
+    {
+      "what": "How Miyazaki starts from a storyboard, with no script",
+      "why": "Okui describes the way Miyazaki makes his films in general."
+    },
+    {
+      "what": "Westerns by John Ford, and comparisons with Kurosawa, Star Wars and Disney’s stories",
+      "why": "No maker of the film was found saying so."
+    },
+    {
+      "what": "Average shot length and minutes of music",
+      "why": "No source states them."
+    },
+    {
+      "what": "Box office, awards, and the sword sent to Miramax",
+      "why": "Box office and awards are always dropped. In the interview read here, only the interviewer tells the story of the sword."
+    }
+  ]
+}
