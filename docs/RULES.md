@@ -61,6 +61,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 
 - **Whose menu it is:** that of the film or note the finger came down on, whatever comes to stand there in the meantime. On Tonight the film shown stays while the finger rests, and while the menu is open.
 - **Where it opens:** 16 px below the finger. Near the foot of the screen it moves up as far as it needs to be whole, with 44 px left under it.
+- **How it closes:** with a touch beside it, or a swipe in any direction. It goes with the finger, and is gone once that is let go 56 px away, or sooner when it is fast. Otherwise it returns. A swipe never picks anything, and one on the score gives the score.
 - **What it is:** a finger that rests for 450 ms on a film's name or poster, or on a note, and moves less than 9 px. A shorter touch opens the page, as always. Lifting the finger afterwards touches nothing.
 - **A film:** Tonight, Watchlist, and Watched, each with a full bead when it is true, and Request a pack when it has none and could be asked for. One touch changes one thing, the bead fills, and the menu goes. The page stays as it was.
 - **A film that was seen:** first its score, and Write a note. Watched can be emptied only where it was marked here.

@@ -872,6 +872,8 @@ main:focus { outline: none; } /* it only gives a screen reader its place */
 .long-press:not(.on) .lifted { opacity: 0; }
 .long-press.on :is(.haze, .lifted, .held-head > div, .held-row, .score, .held-note) { opacity: 1; }
 .long-press.on .lifted { transform: none; transition: transform var(--comes) var(--ease), opacity .1s; }
+/* Swiped away, the poster goes on with the finger and not back to its place. */
+.long-press.thrown .lifted { transform: none; }
 .long-press.on .haze { transition: opacity var(--comes) var(--ease); }
 /* The words are whole as the poster lands. */
 .long-press.on :is(.held-head > div, .held-row, .score, .held-note) { transition: opacity var(--goes) calc(var(--comes) - var(--goes)) var(--ease-comes); }

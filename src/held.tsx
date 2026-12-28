@@ -17,6 +17,7 @@ import { go, partsOf } from './way.ts';
 
 const LONG = 450; // ms a finger has to rest before it counts as a long press
 const SLIPS = 9; // px it may move in the meantime
+const FAR = 56, FAST = 0.4; // px after which the menu is swiped away, and px per ms with which a shorter swipe does it too
 const SEEN = 520; // ms for which a bead that was just filled can be seen, before it all goes away
 
 /** What lies under the finger: a film on this phone, one that is not on it yet, or a note. */
@@ -109,8 +110,38 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
       leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); then?.(); }, still ? 0 : GOES);
     }, after);
   };
+  // It goes with a finger in any direction, and is gone once that has gone far or fast enough.
+  const pull = useRef<{ x: number; y: number; by: [number, number]; at: number; speed: number; on: boolean } | null>(null), swiped = useRef(false);
+  const put = (x: number, y: number, clear: number, soft: boolean) => {
+    const lies = inside.current!, haze = lies.previousElementSibling as HTMLElement;
+    Object.assign(lies.style, { transform: `translate(${x}px, ${y}px)`, transition: soft ? 'transform var(--goes) var(--ease-comes)' : 'none' });
+    Object.assign(haze.style, { opacity: String(clear), transition: soft ? '' : 'none' });
+  };
+  const down = (e: PointerEvent) => {
+    swiped.current = false;
+    pull.current = e.isPrimary && !leaving.current && !(e.target as Element).closest('.score') ? { x: e.clientX, y: e.clientY, by: [0, 0], at: e.timeStamp, speed: 0, on: false } : null;
+  };
+  const move = (e: PointerEvent) => {
+    const p = pull.current;
+    if (!p || leaving.current) return;
+    const by: [number, number] = [e.clientX - p.x, e.clientY - p.y], far = Math.hypot(...by);
+    if (!p.on) { if (far < SLIPS) return; p.on = swiped.current = true; box.current!.setPointerCapture(e.pointerId); }
+    p.speed = (far - Math.hypot(...p.by)) / Math.max(1, e.timeStamp - p.at);
+    p.by = by; p.at = e.timeStamp;
+    if (!still) put(...by, Math.max(.4, 1 - far / 400), false);
+  };
+  const up = (e: PointerEvent) => {
+    const p = pull.current;
+    pull.current = null;
+    if (!p?.on || leaving.current) return;
+    const [x, y] = p.by, far = Math.hypot(x, y), fast = e.timeStamp - p.at < 80 ? p.speed : 0;
+    if (e.type === 'pointercancel' || fast < -.2 || (far < FAR && fast < FAST)) { if (!still) put(0, 0, 1, true); return; }
+    if (!still) { box.current!.classList.add('thrown'); put(x + 120 * x / far, y + 120 * y / far, 0, true); }
+    leave();
+  };
   return (
     <dialog class={still ? 'long-press still' : 'long-press'} ref={box} aria-label={note ? 'Your note' : film?.title ?? ('named' in held ? held.named.title : '')} style={{ '--own': colour } as CSSProperties}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClickCapture={(e) => { if (swiped.current) { swiped.current = false; e.preventDefault(); e.stopPropagation(); } }}
       onCancel={(e) => { e.preventDefault(); leave(); }} onClick={(e) => { if (!(e.target as Element).closest('button, .score, .held-note')) leave(); }}>
       <div class="haze" tabIndex={-1} autofocus />
       <div class="held" ref={inside}>

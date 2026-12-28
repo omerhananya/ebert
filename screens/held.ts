@@ -168,3 +168,28 @@ test('resting on a film in the row of Tonight brings up its own menu, and the fi
   assert.deepEqual(errors, []);
   await own.close();
 });
+
+test('the menu is swiped away in any direction, a small pull brings it back, and nothing is picked', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'films');
+  await page.evaluate(() => { Element.prototype.setPointerCapture = () => {}; }); // the finger here is made up
+  const film = page.locator('.band[data-film="heat-1995"]'), before = await kept(page, 'library');
+  const swipe = (x: number, y: number) => row(page, 'Tonight').evaluate(async (el, [x, y]) => {
+    const how = (part: number) => ({ bubbles: true, cancelable: true, clientX: 200 + x * part, clientY: 500 + y * part, pointerId: 9, isPrimary: true, pointerType: 'touch' });
+    el.dispatchEvent(new PointerEvent('pointerdown', how(0)));
+    for (const part of [.3, .6, 1]) { await new Promise((next) => setTimeout(next, 30)); el.dispatchEvent(new PointerEvent('pointermove', how(part))); }
+    await new Promise((next) => setTimeout(next, 120)); // it rests before it is let go
+    el.dispatchEvent(new PointerEvent('pointerup', how(1)));
+    el.dispatchEvent(new MouseEvent('click', how(1)));
+  }, [x, y]);
+  for (const [x, y] of [[0, 90], [0, -90], [90, 0], [-90, 0]]) {
+    await press(film); await menu(page).waitFor();
+    await swipe(x / 3, y / 3);
+    await page.waitForTimeout(300);
+    assert.equal(await menu(page).count(), 1);
+    await swipe(x, y); await gone(page);
+  }
+  assert.deepEqual(await kept(page, 'library'), before);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
