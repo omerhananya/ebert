@@ -26,7 +26,7 @@ jobs:
       ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
     outputs:
       problem: ${{ steps.request.outputs.problem }}
-      reason: ${{ steps.research.outputs.reason }}
+      reason: ${{ steps.research.outputs.reason || steps.hand.outputs.reason }}
       slug: ${{ steps.request.outputs.slug }}
       title: ${{ steps.request.outputs.title }}
       year: ${{ steps.request.outputs.year }}
@@ -71,7 +71,7 @@ jobs:
           npm run validate
           # The reviewer gets the pack, the sources, and the evidence, and nothing else the author wrote. `told` is what the pull request is made of.
           mkdir "$RUNNER_TEMP/told" "$RUNNER_TEMP/kept"
-          for name in pr.md gaps.json; do if [ -f ".pack/$name" ]; then mv ".pack/$name" "$RUNNER_TEMP/told/"; fi; done
+          for name in author.json gaps.json; do if [ -f ".pack/$name" ]; then mv ".pack/$name" "$RUNNER_TEMP/told/"; fi; done
           find .pack -mindepth 1 -maxdepth 1 ! -name sources ! -name evidence.json -exec rm -r {} +
           cp "packs/$SLUG.json" "$RUNNER_TEMP/kept/pack.json"
           cp .pack/evidence.json "$RUNNER_TEMP/kept/"
@@ -92,8 +92,7 @@ jobs:
         run: |
           cp "packs/$SLUG.json" "$RUNNER_TEMP/kept/pack.json"
           cp .pack/evidence.json "$RUNNER_TEMP/kept/"
-          cp .pack/review.md "$RUNNER_TEMP/told/"
-          rm -f .pack/decide.md
+          cp .pack/review.json "$RUNNER_TEMP/told/"
           if [ -f "$RUNNER_TEMP/told/gaps.json" ]; then cp "$RUNNER_TEMP/told/gaps.json" .pack/; fi
       - id: repair
         if: ${{ steps.review.outcome == 'success' }}
@@ -108,7 +107,7 @@ jobs:
         name: Take the notes away
         run: |
           mkdir "$RUNNER_TEMP/repaired"
-          for name in repair.md decide.md gaps.json; do if [ -f ".pack/$name" ]; then mv ".pack/$name" "$RUNNER_TEMP/repaired/"; fi; done
+          mv .pack/repair.json .pack/gaps.json "$RUNNER_TEMP/repaired/"
           find .pack -mindepth 1 -maxdepth 1 ! -name sources ! -name evidence.json -exec rm -r {} +
       - id: again
         if: ${{ steps.repair.outcome == 'success' && steps.repair.outputs.changed }}
@@ -121,6 +120,7 @@ jobs:
           SLUG: ${{ steps.request.outputs.slug }}
         run: node research/review.ts
       - if: ${{ steps.written.outputs.pack }}
+        id: hand
         name: Hand over the pack
         env:
           SLUG: ${{ steps.request.outputs.slug }}
@@ -128,16 +128,17 @@ jobs:
           REPAIR: ${{ steps.repair.outcome }}
           CHANGED: ${{ steps.repair.outputs.changed }}
           AGAIN: ${{ steps.again.outcome }}
+          WHOLE: ${{ steps.review.outputs.whole }}
           REASON: ${{ steps.review.outputs.reason || steps.repair.outputs.reason || steps.again.outputs.reason }}
         run: |
           told="$RUNNER_TEMP/told"
           if [ "$REPAIR" = success ] && { [ -z "$CHANGED" ] || [ "$AGAIN" = success ]; }; then
             export CAME=repaired
             cp "$RUNNER_TEMP"/repaired/* "$told/"
-            if [ -n "$CHANGED" ]; then
-              cp .pack/review.md "$told/again.md"
-              if [ -f .pack/decide.md ]; then cp .pack/decide.md "$told/decide-again.md"; fi
-            fi
+            if [ -n "$CHANGED" ]; then cp .pack/review.json "$told/again.json"; fi
+          elif [ "$REVIEW" = success ] && [ -z "$WHOLE" ]; then
+            echo "reason=The review cut more than the repair could fill. ${REASON}" >> "$GITHUB_OUTPUT"
+            exit 1
           else
             # Back to the last pack that every check and every reader so far let through.
             cp "$RUNNER_TEMP/kept/pack.json" "packs/$SLUG.json"
