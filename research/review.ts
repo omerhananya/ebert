@@ -15,7 +15,7 @@ await step(async () => {
   const draft = new Draft(read(), load<Evidence>('evidence.json', {}), texts), review = new Review(draft, again), decide: { where: string; point: string }[] = [];
   let fell: string[] = [];
   const cost = await ask({
-    role: roleOf('PACK_REVIEWER'), web: false, most: Number(process.env.PACK_REVIEW_USD) || 8, at, tools: reviewerTools(review, at, again ? decide : null, (f) => { fell = f; }),
+    role: roleOf('PACK_REVIEWER'), web: false, stage: again ? 'again' : 'review', at, tools: reviewerTools(review, at, again ? decide : null, (f) => { fell = f; }),
     input: [
       `The film: ${before.film.title} (${before.film.year}), directed by ${before.film.director}.`,
       ...again ? ['This is a second review, of what was changed after the first. Nobody works on the pack after you.'] : [],

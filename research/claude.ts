@@ -2,6 +2,7 @@
 import { query, type McpSdkServerConfigWithInstance } from '@anthropic-ai/claude-agent-sdk';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { costOf, limitFor, MODEL, type Stage } from '../scripts/purse.ts';
 import type { Desk } from './tools.ts';
 
 export const need = (name: string) => {
@@ -26,16 +27,19 @@ async function saveIdentity() {
 }
 
 /** One closed box: what it is told, the tools it has, and when it is over. It has no shell and no files. */
-export interface Box { role: string; input: string; tools: McpSdkServerConfigWithInstance; web: boolean; most: number; at: Desk }
+export interface Box { role: string; input: string; tools: McpSdkServerConfigWithInstance; web: boolean; stage: Stage; at: Desk }
 
 /** Gives back what it cost, in dollars. */
-async function work({ role, input, tools, web, most, at }: Box): Promise<number> {
+async function work({ role, input, tools, web, stage, at }: Box): Promise<number> {
   let reminded = 0;
+  const purse = join(need('RUNNER_TEMP'), 'spent.json'), spent = existsSync(purse) ? Number(readFileSync(purse, 'utf8')) : 0;
+  const model = MODEL[stage], most = limitFor(stage, spent, Number(process.env.PACK_MOST_USD) || undefined), answers = new Map<string, number>();
+  console.log(`${stage}: ${model}, up to $${most.toFixed(2)}. Spent so far: $${spent.toFixed(2)}.`);
   const run = query({
     prompt: input,
     options: {
       cwd: root,
-      model: 'claude-opus-5-6',
+      model,
       maxBudgetUsd: most,
       systemPrompt: role,
       settingSources: [],
@@ -69,9 +73,16 @@ async function work({ role, input, tools, web, most, at }: Box): Promise<number>
         console.log(`> ${part.name} ${oneLine(JSON.stringify(part.input), 200)}`);
         if (part.name === 'WebSearch') at.searched.push(String((part.input as { query?: string }).query ?? ''));
       }
+      // One answer can come in several messages, so each is counted once, at its largest.
+      const { id, usage, content } = message.message;
+      answers.set(id, Math.max(answers.get(id) ?? 0, costOf(model, usage, JSON.stringify(content).length)));
+      at.used = ([...answers.values()].reduce((a, b) => a + b, 0) + at.searched.length * 0.01) / most;
+      writeFileSync(purse, String(spent + at.used * most)); // about, in case the step is stopped before the exact sum is known
     }
     if (message.type !== 'result') continue;
+    writeFileSync(purse, String(spent + message.total_cost_usd)); // also of a run that failed
     console.log(`Finished: ${message.subtype}, ${message.num_turns} turns, about $${message.total_cost_usd.toFixed(2)}, ${message.permission_denials.length} refused tool calls.`);
+    if (message.subtype === 'error_max_budget_usd' && at.holds?.()) { at.done = true; return message.total_cost_usd; }
     if (message.subtype !== 'success') throw new Error(message.subtype === 'error_max_budget_usd' ? 'The run reached its spending limit.' : message.errors.join(' ') || message.subtype);
     if (message.is_error) throw new Error(message.result);
     if (!at.done) throw new Error('Claude stopped before the work was finished.');

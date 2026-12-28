@@ -12,8 +12,9 @@ await step(async () => {
   mkdirSync(join(root, '.pack'), { recursive: true });
   const draft = new Draft(emptyPack({ title: need('TITLE'), year: Number(need('YEAR')), director: '', runtime: 0, letterboxd: `https://letterboxd.com/film/${slug}/`, tmdbId }), {}, texts);
   const { pillars, themes, during, reactions } = JSON.parse(readFileSync(packFile('there-will-be-blood'), 'utf8'));
+  at.holds = () => draft.check().length === 0;
   const cost = await ask({
-    role: roleOf('PACK_AUTHOR'), web: true, most: Number(process.env.PACK_BUDGET_USD) || 14, at, tools: authorTools(draft, at, gaps, notes, tmdbId > 0),
+    role: roleOf('PACK_AUTHOR'), web: true, stage: 'author', at, tools: authorTools(draft, at, gaps, notes, tmdbId > 0),
     input: [
       `The film: ${need('TITLE')} (${need('YEAR')}).`,
       `Terms of the Guide: ${TERMS.map((t) => t.term).join(', ')}.`,

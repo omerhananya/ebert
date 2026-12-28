@@ -15,7 +15,7 @@ await step(async () => {
   const gaps = load<Gaps>('gaps.json', {}), notes: RepairNotes = { settled: [], decide: [] }, draft = new Draft(read(), load<Evidence>('evidence.json', {}), texts);
   const cuts = judged.filter((j) => j.verdict === 'cut'), openings = openingsIn(before, [...cuts.map((c) => c.where), ...fell], questions.map((q) => q.where));
   const cost = await ask({
-    role: roleOf('PACK_AUTHOR', 'PACK_REPAIRER'), web: true, most: Number(process.env.PACK_REPAIR_USD) || 6, at,
+    role: roleOf('PACK_AUTHOR', 'PACK_REPAIRER'), web: true, stage: 'repair', at,
     tools: repairerTools(draft, at, gaps, notes, questions, (kind, where) => openings.some((o) => o.kind === kind && (o.where === undefined || o.where === String(where ?? '')))),
     input: [
       `The film: ${before.film.title} (${before.film.year}).`,

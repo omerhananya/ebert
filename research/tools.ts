@@ -17,8 +17,15 @@ export const texts: Texts = {
 };
 
 /** What one agent has done so far. `searched` is filled from what it really searched for, not from what it says. */
-export interface Desk { done: boolean; searched: string[] }
-export const desk = (): Desk => ({ done: false, searched: [] });
+export interface Desk {
+  done: boolean;
+  searched: string[];
+  /** How much of its money is gone, from 0 to 1. */
+  used: number;
+  /** Whether what there is can stand, if the money runs out before it is handed over. */
+  holds?: () => boolean;
+}
+export const desk = (): Desk => ({ done: false, searched: [], used: 0 });
 
 const say = (text: string) => ({ content: [{ type: 'text' as const, text }] });
 const answer = (result: { label: string } | { problems: string[] } | string[], kept = 'Kept.') => {
@@ -140,13 +147,20 @@ function writing(draft: Draft, at: Desk, gaps: Gaps, may: May) {
   function openGaps() { return gapsOf(draft.pack).filter((g) => !gaps[g]); }
 }
 
-const server = (tools: Parameters<typeof createSdkMcpServer>[0]['tools']) => createSdkMcpServer({ name: 'pack', version: '1.0.0', alwaysLoad: true, tools });
+/** Every answer says when the money runs low, so that the work is brought to an end and not cut off. */
+const server = (at: Desk, tools: NonNullable<Parameters<typeof createSdkMcpServer>[0]['tools']>) => createSdkMcpServer({
+  name: 'pack', version: '1.0.0', alwaysLoad: true,
+  tools: tools.map((one) => ({ ...one, handler: async (...asked: Parameters<typeof one.handler>) => {
+    const told = await one.handler(...asked), low = at.used > 0.9 ? 'Nearly all of the money is spent. Finish now.' : at.used > 0.7 ? 'Most of the money is spent. Open nothing new, complete what is needed, and finish.' : '';
+    return low ? { ...told, content: [...told.content, { type: 'text' as const, text: low }] } : told;
+  } })),
+});
 
 export interface AuthorNotes { near: { name: string; why: string }[]; stopped?: { found: string; missing: string; byHand: string } }
 /** The author gathers, and hands over a pack that passes every check, or says why there is none. */
 export function authorTools(draft: Draft, at: Desk, gaps: Gaps, notes: AuthorNotes, hasId: boolean) {
   const { tools } = writing(draft, at, gaps, () => true);
-  return server([
+  return server(at, [
     ...tools,
     tool('write_film', 'Who directed the film, and how many minutes it runs.', { director: z.string(), runtime: z.number().int(), source: id, passage: passage.describe('The passage with the running time'), ...(hasId ? {} : { tmdb_id: z.number().int() }) }, async (a) => {
       if (!(texts.read(a.source) ?? '').includes(a.passage) || !a.passage.match(/\d/)) return say('Refused. Open a page that states the running time, and give that passage, letter for letter.');
@@ -162,7 +176,9 @@ export function authorTools(draft: Draft, at: Desk, gaps: Gaps, notes: AuthorNot
       at.done = true;
       return say('Handed over. You are done.');
     }),
-    tool('stop', 'Ends without a pack: fewer than ten good sources, or no maker, no admirer, or no dissenter among them.', { found: z.string(), missing: z.string(), by_hand: z.string().describe('Refused sites worth reading by hand') }, async (a) => {
+    tool('stop', 'Ends without a pack: fewer than ten good sources, or no maker, no admirer, or no dissenter among them. Refused before twelve different searches. Never a reason: the money', { found: z.string(), missing: z.string(), by_hand: z.string().describe('Refused sites worth reading by hand') }, async (a) => {
+      const made = new Set(at.searched).size;
+      if (made < 12) return say(`Refused. You made ${made} different searches, and twelve are the least before anyone can say that the sources are not there. Go on. There is enough money for a pack.`);
       notes.stopped = { found: a.found, missing: a.missing, byHand: a.by_hand };
       at.done = true;
       return say('Noted. You are done.');
@@ -172,7 +188,7 @@ export function authorTools(draft: Draft, at: Desk, gaps: Gaps, notes: AuthorNot
 
 /** A reviewer gives a verdict on every part. The code carries the verdicts out, so nothing can be added. */
 export function reviewerTools(review: Review, at: Desk, decide: { where: string; point: string }[] | null, repairable: (fell: string[]) => void) {
-  return server([
+  return server(at, [
     ...reading(new Map()).tools,
     tool('judge', 'Your verdict on one part. To keep or correct it, show for every stretch of it the passage in which a credited person says it.', {
       where: z.string().describe('The label of the part'), verdict: z.enum(['keep', 'correct', 'cut']), claims: claims.default([]).describe('For keep and correct: the whole line as it will stand, stretch by stretch, each with its passage. For a cue the line is its heading and what to notice. Titles, themes, questions, and readings need none'),
@@ -199,7 +215,7 @@ export interface RepairNotes { settled: Settled[]; decide: { where: string; poin
 export function repairerTools(draft: Draft, at: Desk, gaps: Gaps, notes: RepairNotes, questions: Question[], may: May) {
   const { tools } = writing(draft, at, gaps, may), before = structuredClone(gaps), out = new Set<string>();
   const asked = (label: string) => questions.some((q) => q.where === label);
-  return server([
+  return server(at, [
     ...tools,
     tool('correct_part', 'Puts other words in the place of a part that a question is about.', { label: z.string(), text: z.string(), heading: z.string().optional(), spoiler: spoiler.optional(), claims }, async (a) => {
       if (!asked(a.label)) return say('Refused. No question is about it.');

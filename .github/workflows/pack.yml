@@ -52,7 +52,7 @@ jobs:
         if: ${{ !steps.request.outputs.problem }}
         name: Research the film
         env:
-          PACK_BUDGET_USD: ${{ vars.PACK_BUDGET_USD }}
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
           SLUG: ${{ steps.request.outputs.slug }}
           TITLE: ${{ steps.request.outputs.title }}
           YEAR: ${{ steps.request.outputs.year }}
@@ -82,7 +82,7 @@ jobs:
         continue-on-error: true # the pack then goes on as its author left it, and the pull request says so
         timeout-minutes: 25
         env:
-          PACK_REVIEW_USD: ${{ vars.PACK_REVIEW_USD }}
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
           SLUG: ${{ steps.request.outputs.slug }}
         run: node research/review.ts
       - if: ${{ steps.review.outcome == 'success' }}
@@ -100,7 +100,7 @@ jobs:
         continue-on-error: true # the pack then goes on as the review left it
         timeout-minutes: 25
         env:
-          PACK_REPAIR_USD: ${{ vars.PACK_REPAIR_USD }}
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
           SLUG: ${{ steps.request.outputs.slug }}
         run: node research/repair.ts
       - if: ${{ steps.repair.outcome == 'success' }}
@@ -115,7 +115,7 @@ jobs:
         continue-on-error: true # nothing the repair wrote is then used
         timeout-minutes: 20
         env:
-          PACK_REVIEW_USD: ${{ vars.PACK_REVIEW_USD }}
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
           REVIEWED: ${{ runner.temp }}/kept/pack.json
           SLUG: ${{ steps.request.outputs.slug }}
         run: node research/review.ts

@@ -24,6 +24,8 @@ The three verdicts:
 
 The code carries your verdicts out when you finish. Whatever cannot stand without what you cut falls with it.
 
+Every turn costs money, and there is only so much. So use several tools in one turn wherever none has to wait for another: open three pages together, judge ten parts together. Never read the same text twice.
+
 ## What you may not do
 
 Everything else. You add no statement, source, quote, theme, or term, and no better idea of your own. You do not search the web. Another way to say what is right is no reason for a change.
