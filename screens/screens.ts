@@ -290,6 +290,7 @@ test('in Debate the question that goes passes behind the name, never over it', a
     const banner = document.querySelector<HTMLElement>('.banner')!, question = document.querySelector<HTMLElement>('.asked .idea')!, frame = () => new Promise(requestAnimationFrame);
     let met = 0, wrong = 0;
     for (const part of document.querySelectorAll<HTMLElement>('.banner, .banner *')) part.style.pointerEvents = 'auto'; // so that it can be asked what lies on top
+    document.querySelector<HTMLElement>('.top > i')!.style.pointerEvents = 'none'; // it takes touches there, and shows nothing
     for (let y = 0; y < document.documentElement.scrollHeight; y += 20) {
       scrollTo(0, y); await frame();
       const edge = banner.getBoundingClientRect().bottom, { top, bottom } = question.getBoundingClientRect(), at = Math.min(edge, bottom) - 6;
@@ -527,9 +528,10 @@ test('the end of an evening leads on, and back again', async () => {
   await page.getByText('Your moment, 0:41').tap();
   await page.waitForFunction(() => location.hash === '#/film/no-country-for-old-men-2007/edit-one');
   await visit(page, 'film/dog-day-afternoon-1975/theme-1');
-  await page.getByRole('link', { name: 'You Can See Everything' }).tap(); // the ribbon of Truth leads there, and back
-  await page.waitForFunction(() => location.hash === '#/film/you-can-see-everything-2026/theme-1');
-  await page.getByRole('link', { name: 'Dog Day Afternoon', exact: true }).waitFor();
+  await page.getByRole('link', { name: 'You Can See Everything' }).tap(); // the ribbon of Truth leads to its own page, and back is the theme
+  await page.waitForFunction(() => location.hash === '#/film/you-can-see-everything-2026');
+  await page.goBack();
+  await page.waitForFunction(() => location.hash === '#/film/dog-day-afternoon-1975/theme-1');
   await visit(page, '');
   assert.equal(await page.locator('.tonight h1').first().textContent(), 'Zodiac'); // it stands first tonight
   assert.deepEqual(errors, []);
@@ -1110,6 +1112,86 @@ test('in the Notebook a film’s name opens the film, and back goes to the Noteb
       await page.locator(link).first().waitFor(); // still sorted the same way
     }
   }
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('after a longer way than a browser remembers, the bar and the way back still lead on', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, '');
+  // From film to film, each a step further, more of them than WebKit keeps.
+  await page.evaluate(async () => {
+    for (let i = 0; i < 115; i++) {
+      const link = document.createElement('a');
+      link.href = `#/film/${i % 2 ? 'heat-1995' : 'ran-1985'}`;
+      document.body.append(link); link.click(); link.remove();
+      await new Promise((done) => setTimeout(done, 12));
+    }
+  });
+  const bar = async (name: string, to: string) => { await page.getByRole('link', { name, exact: true }).first().evaluate((link: HTMLElement) => link.click()); await until(name, async () => await at(page) === to); };
+  await bar('Notebook', 'notebook');
+  await bar('Films', 'films');
+  await bar('Tonight', '');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('impressions begun after a film and left are on its Notes, and a film marked as watched leaves Tonight', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}/stayed`);
+  await page.locator('textarea').fill('It never lets go');
+  await until('it is kept', async () => Object.values((await kept(page, 'library')).unsaved).includes('It never lets go'));
+  await visit(page, `film/${FILM}/review`);
+  assert.equal(await page.locator('textarea').inputValue(), 'It never lets go');
+  // An older version kept them apart.
+  await page.evaluate((film) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), store = all.objectStore('kv'), got = store.get('library'); got.onsuccess = () => store.put({ ...got.result, unsaved: { [`${film} stayed`]: 'From before' } }, 'library'); all.oncomplete = () => { asked.result.close(); done(); }; }; }), FILM);
+  await page.reload();
+  await until('the older ones are there', async () => await page.locator('textarea').inputValue() === 'From before');
+  await visit(page, 'film/no-country-for-old-men-2007');
+  await page.getByRole('button', { name: 'Tonight', exact: true }).tap();
+  await until('it is chosen', async () => (await kept(page, 'library')).pinned === 'no-country-for-old-men-2007');
+  await page.getByRole('button', { name: 'Watched', exact: true }).tap();
+  await until('Tonight is open again', async () => (await kept(page, 'library')).pinned === null);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a touch on what stays at the top leads to the top of the page, and never through it', async () => {
+  const { page, phone: own, errors } = await phone();
+  const down = async (by: number) => { await page.evaluate((by) => scrollTo(0, by), by); await until('it is scrolled', async () => await page.evaluate(() => scrollY) > 200); await page.waitForTimeout(150); };
+  const isUp = () => until('it is at the top', async () => await page.evaluate(() => scrollY) === 0);
+  for (const to of ['guide', 'guide/looking', 'guide/close-up', `film/${FILM}`, `film/${FILM}/camera`, `film/${FILM}/reading`]) {
+    await visit(page, to);
+    await until('the page is long enough', async () => await page.evaluate(() => document.documentElement.scrollHeight - innerHeight) > 250);
+    for (const y of to.startsWith('film') ? [30] : [30, 120]) {
+      await down(700);
+      await page.touchscreen.tap(230, y);
+      await isUp();
+      assert.equal(await at(page), to);
+    }
+  }
+  await visit(page, 'guide/glossary');
+  await down(500);
+  const word = (await page.locator('.pinned h1 span').boundingBox())!, card = page.locator('dialog[open]');
+  await page.touchscreen.tap(word.x + word.width / 2, word.y + word.height * 0.75); // its foot, right over the slip
+  await isUp();
+  assert.equal(await card.count(), 0);
+  await down(500);
+  const slip = (await page.locator('.acted .slip:not([aria-hidden="true"])').boundingBox())!;
+  await page.touchscreen.tap(slip.x + slip.width / 2, slip.y + slip.height / 2);
+  await card.waitFor();
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('the genre in the line under a film’s name leads to the Guide, and back to the film', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}`);
+  await page.getByRole('link', { name: 'drama', exact: true }).tap();
+  await until('the chapter is open', async () => await at(page) === `guide/drama/${FILM}`);
+  await page.getByRole('heading', { name: 'Drama', exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Back to There Will Be Blood' }).tap();
+  await until('it is back at the film', async () => await at(page) === `film/${FILM}`);
   assert.deepEqual(errors, []);
   await own.close();
 });

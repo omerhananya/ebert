@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { allOf, around, calledOn, filmsOf, lineageOf, seriesOf, linked, makers, personPage, readPersonPage, rolesOf, twoLines, type Credit, type Person, mainWork, writesToo } from '../src/people.ts';
+import { allOf, around, calledOn, filmsOf, lineageOf, seriesOf, linked, makers, personPage, readPersonPage, rolesOf, twoLines, type Credit, type Person, mainWork, writesToo, otherJob } from '../src/people.ts';
 
 const credit = (title: string, released: string, votes: number, works: Credit['works'] = ['camera']): Credit => ({ title, year: Number(released.slice(0, 4)) || null, tmdbId: votes, poster: null, works, released, votes });
 const person = (films: Credit[]): Person => ({ id: 2950, name: 'Robert Elswit', photo: null, films });
@@ -129,4 +129,11 @@ test('people: every film on this phone is shown, however many there are', () => 
   const films = Array.from({ length: 40 }, (_, i) => credit(`Film ${i}`, `${1980 + i}-01-01`, 100 + i)), here = (f: Credit) => f.votes < 130;
   assert.equal(filmsOf(person(films), 'camera', '2026-12-26', here).length, 30);
   assert.equal(filmsOf(person(films), 'camera', '2026-12-26', (f) => f.votes < 110).length, 24);
+});
+
+test('lineage: a film says what someone did on it when that was another job', () => {
+  const credit = (called: string[]) => ({ title: '', year: 2000, tmdbId: 1, poster: null, works: ['staging' as const], released: '2000-01-01', votes: 1, called });
+  assert.equal(otherJob(credit(['Production designer']), 'staging'), null);
+  assert.equal(otherJob(credit(['Art director', 'Actor']), 'staging'), 'as art director');
+  assert.equal(otherJob(credit(['Director']), 'directing'), null);
 });

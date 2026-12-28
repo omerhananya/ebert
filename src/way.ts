@@ -61,6 +61,8 @@ export const route = () => location.hash.replace(/^#\/?/, '');
 let path: string[] = [], returned = false;
 let next: string[] | null = null; // set while the browser steps back to make room for it
 let tell = () => {};
+let late: ReturnType<typeof setTimeout> | undefined;
+const LATE = 700; // ms
 
 const walk = (to: string[]) => { returned = to.length < path.length && to.every((page, i) => page === path[i]); path = to; };
 const put = (how: 'pushState' | 'replaceState', to: string[]) => {
@@ -81,7 +83,13 @@ export function go(href: string, onward = false) {
   const to = href.replace(/^#\/?/, '');
   if (next || to === path.at(-1)) return;
   const { back, add, path: then } = plan(path, to, onward);
-  if (back) { next = then; history.go(-back); return; }
+  if (back) {
+    next = then;
+    history.go(-back);
+    // A browser keeps only so many steps, and says nothing when asked to go back further than that. Then the page takes the place of this one.
+    late = setTimeout(() => { if (next !== then) return; next = null; put('replaceState', then); tell(); }, LATE);
+    return;
+  }
   put(add ? 'pushState' : 'replaceState', then);
   tell();
 }
@@ -100,6 +108,7 @@ export function keepWay(changed: () => void) {
   const pop = () => {
     const then = next;
     next = null;
+    clearTimeout(late);
     walk(kept() ?? []);
     if (then) { if (then.at(-1) !== route() || !kept()) put('replaceState', then); } else if (path.at(-1) !== route()) settle();
     tell();

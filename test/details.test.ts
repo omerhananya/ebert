@@ -177,3 +177,35 @@ test('the poster of a film a page leads to is chosen ahead, once, and the film o
   assert.equal(state.meta.ahead.poster, '/ahead.jpg');
   assert.equal(state.looks.ahead.poster, '/ahead.jpg');
 });
+
+test('all of them again: it says so when some could not be reached', async () => {
+  fail = true;
+  assert.equal(await details.chooseAgain(20), false);
+  fail = false;
+  assert.equal(await details.chooseAgain(20), true);
+});
+
+test('a page opened while another still gathers has its films gathered after it', async () => {
+  const some = [film('First'), film('Second')];
+  FILMS.First = { tmdbId: 21, poster: null, others: [], runtime: 90, genres: [], crew, series: null };
+  FILMS.Second = { tmdbId: 22, poster: null, others: [], runtime: 90, genres: [], crew, series: null };
+  let open = true;
+  const one = details.wantAll([some[0], film('Never')], () => open);
+  await details.wantAll([some[1]], () => true);
+  open = false;
+  await one;
+  assert.deepEqual([state.meta.first?.tmdbId, state.meta.second?.tmdbId, state.meta.never], [21, 22, undefined]);
+});
+
+test('a number from the diary replaces what was found by title', async () => {
+  FILMS.Twins = { tmdbId: 6, poster: null, others: [], runtime: 90, genres: [], crew, series: null };
+  FILMS.Other = { tmdbId: 5, poster: null, others: [], runtime: 91, genres: [], crew, series: null };
+  const twins = { ...film('Twins'), shortLink: 'https://boxd.it/t' };
+  details.wantMeta(twins);
+  await until('it is found by title', () => state.meta.twins?.tmdbId === 6);
+  // The next time the app is opened.
+  const now = { ...twins, filmLink: 'https://letterboxd.com/film/twins/', tmdbId: 5 };
+  await details.chooseAgain(20);
+  details.wantMeta(now);
+  await until('it is the one from the diary', () => state.meta.twins?.tmdbId === 5);
+});

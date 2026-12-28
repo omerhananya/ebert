@@ -43,5 +43,6 @@ if (import.meta.main) {
     : toText(bytes.toString('utf8'));
   mkdirSync('.pack/sources', { recursive: true });
   writeFileSync(`.pack/sources/${id}.txt`, text);
+  writeFileSync(`.pack/sources/${id}.links`, [...new Set([link, response.url])].join('\n') + '\n'); // what check-sources.ts compares the pack's links with
   console.log(`Saved .pack/sources/${id}.txt, ${text.split(/\s+/).length} words. Read all of it before using it.`);
 }

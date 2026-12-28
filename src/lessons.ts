@@ -102,3 +102,11 @@ export function passages({ words }: Pick<Chapter, 'words'>, library: Library, pa
     return found.sort((a, b) => b.hits - a.hits).slice(0, 1);
   }).sort((a, b) => b.hits - a.hits || a.film.title.localeCompare(b.film.title)).slice(0, 2);
 }
+
+/** TMDB's genres that have a chapter, or part of one: that on thrillers begins with crimes, and that on drama is about love too. Its “Music” has none, since a film about a band need not be a musical. */
+const KINDS: Record<string, string> = { Comedy: 'comedy', Action: 'action', Thriller: 'thrillers', Crime: 'thrillers', Mystery: 'mystery', 'Science Fiction': 'science-fiction', Fantasy: 'fantasy', Western: 'westerns', War: 'war', Horror: 'horror', Documentary: 'documentary', Animation: 'animation', Romance: 'drama', Drama: 'drama' };
+/** The kind of film, as its page names it, and the chapter that explains it: the first of its genres that has one, and drama, which nearly every film is, only when there is no other. Without any it is its first genre, with the chapter on genres. */
+export function kindOf(genres: string[] = []): { name: string; chapter: string } | null {
+  const all = genres.filter((g) => g !== 'TV Movie'), own = all.find((g) => KINDS[g] && g !== 'Drama') ?? all.find((g) => KINDS[g]) ?? all[0];
+  return own ? { name: own.toLowerCase(), chapter: KINDS[own] ?? 'genre' } : null;
+}

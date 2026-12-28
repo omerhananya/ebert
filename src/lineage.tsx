@@ -5,7 +5,7 @@ import { ratingOf, stars, type Film } from './library.ts';
 import { sourcesFor, type Pack } from './pack.ts';
 import { Unfolding } from './pages.tsx';
 import { By, filmPath, today, Top } from './parts.tsx';
-import { around, lineageOf, personPage, relatives, seriesOf, type Kin } from './people.ts';
+import { around, lineageOf, otherJob, personPage, relatives, seriesOf, type Kin } from './people.ts';
 import { easing, Made, tone, useOnPhone, useRows, type Ref } from './person.tsx';
 import { moving } from './picture.tsx';
 import { namedAs, wantChoices, wantNamed, wantPerson } from './details.ts';
@@ -14,8 +14,8 @@ import { useStore } from './store.ts';
 const LINES = 12;
 /** The open space over the foot of the L: how far from the middle of the name, when the screen is as wide as the picture. */
 const GAP = -80;
-/** What is said after a name. Only shooting and editing are one job each at TMDB, so nothing more exact is claimed of the others. */
-const ALSO: Partial<Record<Kin['work'], string>> = { camera: ' also shot', editing: ' also edited', staging: ' also worked on', sound: ' also worked on' };
+/** What is said after a name: what they did on this film, and on the others below it. Where it was another job, that film says which. */
+const DID: Partial<Record<Kin['work'], string>> = { directing: ' directed', camera: ' also shot', editing: ' also edited', staging: ' also designed', sound: ' also scored' };
 
 export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
   const { library, meta, people, named } = useStore();
@@ -81,11 +81,11 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
         )}
         {kin.map(({ work, who: makers, films }) => (
           <section class="kin" key={`${work}-${makers[0].id}`}>
-            <h2 class="big">{makers.map((p, i) => <span key={p.id}>{i > 0 && ' and '}<a class="who" data-part={personPage(p.id, work)} href={filmPath(film, personPage(p.id, work))}>{p.name}</a></span>)}{ALSO[work]}</h2>
+            <h2 class="big">{makers.map((p, i) => <span key={p.id}>{i > 0 && ' and '}<a class="who" data-part={personPage(p.id, work)} href={filmPath(film, personPage(p.id, work))}>{p.name}</a></span>)}{DID[work]}</h2>
             <ol class="made">
               {films.map(({ credit, by }) => {
                 const row = rows[at++], own = row.known === film;
-                return <Made key={credit.tmdbId} {...row} here={own} note={[own ? 'this film' : said(row.known), by && `directed by ${by.join(' and ')}`].filter(Boolean).join(', ')} />;
+                return <Made key={credit.tmdbId} {...row} here={own} note={[own ? 'this film' : said(row.known), by && `directed by ${by.join(' and ')}`, otherJob(credit, work)].filter(Boolean).join(', ')} />;
               })}
             </ol>
           </section>

@@ -6,7 +6,7 @@ import { chaptersOn } from './lessons.ts';
 import { begun, clockOf, inOrder, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { alsoAbout } from './next.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type ACTING_WORDS, type Pack, type PackNote, type Pillar, type SOUND_WORDS } from './pack.ts';
-import { By, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop, printed } from './parts.tsx';
+import { By, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop, printed, toTop } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { WAVES } from './scene.ts';
@@ -218,7 +218,7 @@ export function Unfolding({ name, idea, up, deep, draw, near, children }: { name
   const whole = (paint: Draw): Draw => (g, w, h, t) => { g.scale(w / SHEET.width, w / SHEET.width); paint(g, w, h, t); };
   return (
     <article class="pillar" style={{ '--pin': `${pin}px` } as CSSProperties}>
-      <div class="banner">
+      <div class="banner" onClick={toTop}>
         <div class={up === undefined ? 'view solid' : deep ? 'view deep' : 'view'} ref={view}>
           <div class="sheet" style={place}><Picture draw={whole(draw)} /></div>
           <div class="fade" />
@@ -275,13 +275,13 @@ function Hung({ theme, colour, ground, films }: { theme: string; colour: string;
     <section class={`also-in of-${films.length}`} ref={box} aria-label={`${theme} is also in`}>
       <Picture draw={(g, w, h, t) => { const [words, ...ends] = beads(g); if (words) drawHung(g, w, h, t, colour, ground, words.y, ends); }} />
       <h2><i data-full={1} />Also in</h2>
-      <ol>{films.map(({ film, page }) => <Hanging key={film.id} film={film} page={page} />)}</ol>
+      <ol>{films.map((film) => <Hanging key={film.id} film={film} />)}</ol>
     </section>
   );
 }
-function Hanging({ film, page }: { film: Film; page: string }) {
+function Hanging({ film }: { film: Film }) {
   const missing = useMissing(film); // a poster that is not there has the name on it
-  return <li style={{ '--long': Math.max(...film.title.split(' ').map((word) => word.length)) } as CSSProperties}><i data-full={1} /><a href={filmPath(film, page)} aria-label={film.title}><Poster film={film} />{!missing && <span>{printed(film.title)}</span>}</a></li>;
+  return <li style={{ '--long': Math.max(...film.title.split(' ').map((word) => word.length)) } as CSSProperties}><i data-full={1} /><a href={filmPath(film)} aria-label={film.title}><Poster film={film} />{!missing && <span>{printed(film.title)}</span>}</a></li>;
 }
 
 export function ThemePage({ film, pack, scene, watched, index }: PageProps & { index: number }) {

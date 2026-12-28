@@ -4,7 +4,7 @@ import { BadRequest, requestPack } from './github.ts';
 import { details, named, person, search } from './tmdb.ts';
 
 interface Limit { limit(options: { key: string }): Promise<{ success: boolean }> }
-export interface Env { DIARIES: Limit; REQUESTS: Limit; FILMS: Limit; GITHUB_APP_KEY: string; TMDB_KEY: string }
+export interface Env { DIARIES: Limit; REQUESTS: Limit; FILMS: Limit; POSTERS: Limit; GITHUB_APP_KEY: string; TMDB_KEY: string }
 interface Context { waitUntil(work: Promise<unknown>): void }
 
 const APP = 'https://omerhananya.github.io';
@@ -58,7 +58,7 @@ async function films(request: Request, env: Env, context: Context, cache: Pick<C
   const key = new URL(poster ? url.pathname : `${url.pathname}?${new URLSearchParams({ ...asked, shape: SHAPE })}`, request.url).href;
   const saved = await cache.match(key);
   if (saved) return saved;
-  const { success } = await env.FILMS.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });
+  const { success } = await (poster ? env.POSTERS : env.FILMS).limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });
   if (!success) return refuse(429, 'Too many requests. Try again in a minute.');
 
   let response: Response;

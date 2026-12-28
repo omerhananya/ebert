@@ -313,7 +313,7 @@
         }
       ],
       "after": {
-        "text": "The screenplay was built to destroy Kate emotionally, says Sheridan. One critic finds the late shift to Alejandro inexplicable, almost as if the film had nowhere else to go with her. Another calls pushing her aside a more potent feminist statement than letting her kick ass.",
+        "text": "The screenplay was built to destroy Kate emotionally, says Sheridan. The late shift to Alejandro can seem inexplicable, almost as if the film had nowhere else to go with her. Or pushing her aside is a more potent feminist statement than letting her kick ass.",
         "spoiler": "full",
         "sources": ["sheridan", "kaye", "dangelo"]
       }
@@ -322,13 +322,13 @@
       "title": "Del Toro asked to say less",
       "notes": [
         {
-          "text": "Del Toro got rid of a huge chunk of his dialogue. Nobody opens up like that, he says, to somebody they have just met: “Let the silences say more.” One critic finds that the performances often convey more by what is not said.",
+          "text": "Del Toro got rid of a huge chunk of his dialogue. Nobody opens up like that, he says, to somebody they have just met: “Let the silences say more.” The performances often convey more by what is not said.",
           "quote": { "text": "Let the silences say more.", "source": "cast-rs" },
           "spoiler": "none",
           "sources": ["cast-rs", "baumgarten"]
         },
         {
-          "text": "Blunt wanted to show different layers in Kate: “Nobody is just tough, and nobody is just vulnerable”. One critic sees both toughness and fragility in her. Another finds little urgency in the role or the performance.",
+          "text": "Blunt wanted to show different layers in Kate: “Nobody is just tough, and nobody is just vulnerable”. There is both toughness and fragility in her. Or there is little urgency in the role or the performance.",
           "quote": { "text": "Nobody is just tough, and nobody is just vulnerable", "source": "blunt-npr" },
           "spoiler": "none",
           "sources": ["blunt-npr", "kaye", "nayman"]
@@ -346,10 +346,10 @@
       }
     },
     "staging": {
-      "title": "A border in a parking lot",
+      "title": "A border in a car park",
       "notes": [
         {
-          "text": "There was no way to shoot at a real border, says Vermette, the production designer. His crossing was about 800 feet long, with about 250 cars on it. Deakins, the cinematographer, says it stood on a parking lot in Albuquerque.",
+          "text": "There was no way to shoot at a real border, says Vermette, the production designer. His crossing was about 800 feet long, with about 250 cars on it. Deakins, the cinematographer, says it stood in a car park in Albuquerque.",
           "spoiler": "none",
           "sources": ["vermette", "deakins-dog"]
         },
@@ -359,13 +359,13 @@
           "sources": ["moviemaker-1", "deakins-dog"]
         },
         {
-          "text": "Villeneuve scouted in Juárez, but found it far too dangerous to bring a crew there. The driving shots were made in Mexico City. To one critic Juárez is mainly an exotic, dystopian backdrop here, and to another a catch-all foreign bogeyman.",
+          "text": "Villeneuve scouted in Juárez, but found it far too dangerous to bring a crew there. The driving shots were made in Mexico City. Juárez is mainly an exotic, dystopian backdrop here, or a catch-all foreign bogeyman.",
           "spoiler": "light",
           "sources": ["moviemaker-1", "deakins-dog", "camia", "andrews"]
         }
       ],
       "after": {
-        "text": "The inside of the Arizona house was built as a set. With the explosions and the bodies in the walls, says Vermette, a real location would have been very painful. One critic finds the gap between unassuming surfaces and concealed horrors startling.",
+        "text": "The inside of the Arizona house was built as a set. With the explosions and the bodies in the walls, says Vermette, a real location would have been very painful. The gap between unassuming surfaces and concealed horrors is startling.",
         "spoiler": "full",
         "sources": ["vermette", "nayman"]
       }
@@ -379,7 +379,7 @@
           "sources": ["walker-yahoo", "deakins-hazlitt"]
         },
         {
-          "text": "The film opens on a quiet housing development. One critic takes from it not to trust the frame, because you don’t know what is lurking just beyond its borders. Another sees a view so wide that it points toward some larger social reality.",
+          "text": "The film opens on a quiet housing development. It may tell you not to trust the frame, because you don’t know what is lurking just beyond its borders. The view is so wide that it points towards some larger social reality.",
           "spoiler": "none",
           "sources": ["weinkam", "nayman"]
         },
@@ -390,7 +390,7 @@
         }
       ],
       "after": {
-        "text": "As the men vanish into the dark, the shot holds on with nobody in it, and one critic finds it piercingly eloquent. Kate confronts Matt in a single long shot. Villeneuve says it makes Blunt look more vulnerable, so much smaller in the landscape.",
+        "text": "As the men vanish into the dark, the shot holds on with nobody in it, and it is piercingly eloquent. Kate confronts Matt in a single long shot. Villeneuve says it makes Blunt look more vulnerable, so much smaller in the landscape.",
         "spoiler": "full",
         "sources": ["deakins-hazlitt", "nayman", "moviemaker-2"]
       }
@@ -399,7 +399,7 @@
       "title": "Felt before it is heard",
       "notes": [
         {
-          "text": "Villeneuve wanted music that the audience would feel before they hear it. He also used a phrase that Jóhannsson, the composer, liked a lot: “subtle war music”. A scholar compares the sound to a heavy heartbeat.",
+          "text": "Villeneuve wanted music that the audience would feel before they hear it. He also used a phrase that Jóhannsson, the composer, liked a lot: “subtle war music”. The sound is like a heavy heartbeat.",
           "quote": { "text": "subtle war music", "source": "johannsson-moviemom" },
           "spoiler": "none",
           "sources": ["villeneuve-laist", "johannsson-moviemom", "kniaz"]
@@ -411,7 +411,7 @@
           "sources": ["moviemaker-1", "murray"]
         },
         {
-          "text": "Strings that lurk and attack, drums that pound and pounce: one critic admires how well the score works on its own. Another finds it surprisingly ordinary, with little purpose on an album.",
+          "text": "Strings that lurk and attack, drums that pound and pounce: the score works well on its own. Or it is surprisingly ordinary, with little purpose on an album.",
           "spoiler": "none",
           "sources": ["allen", "clemmensen"]
         }
@@ -430,19 +430,19 @@
       "links": [
         {
           "pillar": "story",
-          "text": "Kate learns that her compass will not move, says Sheridan. One critic sees a slow descent into the moral ooze of an unwinnable war.",
+          "text": "Kate learns that her compass will not move, says Sheridan. The film is a slow descent into the moral ooze of an unwinnable war.",
           "spoiler": "full",
           "sources": ["sheridan", "dangelo"]
         },
         {
           "pillar": "acting",
-          "text": "Kate is the closest thing to a moral centre, Blunt agrees. Alejandro’s moral underpinnings seem so ambiguous, says one critic.",
+          "text": "Kate is the closest thing to a moral centre, Blunt agrees. Alejandro’s moral underpinnings seem ambiguous.",
           "spoiler": "light",
           "sources": ["blunt-npr", "kaye"]
         },
         {
           "pillar": "camera",
-          "text": "The uneasy frame could be read with a story about crossing legal and moral lines. Frames, lines and borders all cause conflict, says one critic.",
+          "text": "The uneasy frame could be read with a story about crossing legal and moral lines. Frames, lines, and borders all cause conflict.",
           "spoiler": "light",
           "sources": ["weinkam"]
         },
@@ -466,19 +466,19 @@
         },
         {
           "pillar": "staging",
-          "text": "The tunnels were built on a stage, with lengths of black fabric. One critic sees Kate’s journey as a descent into literal and figurative darkness.",
+          "text": "The tunnels were built on a stage, with lengths of black fabric. Kate’s journey can be seen as a descent into literal and figurative darkness.",
           "spoiler": "light",
           "sources": ["vermette", "nayman"]
         },
         {
           "pillar": "camera",
-          "text": "Deakins links one long-held shot to the idea of the darkness. With night vision, says one critic, Kate is in the dark quite literally.",
+          "text": "Deakins links one long-held shot to the idea of the darkness. With night vision Kate is in the dark quite literally.",
           "spoiler": "light",
           "sources": ["deakins-hazlitt", "andrews"]
         },
         {
           "pillar": "sound",
-          "text": "Villeneuve’s example was Jaws, a barbaric, powerful, dark sound. A scholar hears a dark ambient drone, unpleasant to the human ear.",
+          "text": "Villeneuve’s example was Jaws, a barbaric, powerful, dark sound. The music is a dark ambient drone, unpleasant to the human ear.",
           "spoiler": "none",
           "sources": ["villeneuve-laist", "kniaz"]
         }
@@ -490,13 +490,13 @@
       "links": [
         {
           "pillar": "story",
-          "text": "Fear was alive in the screenplay from the start, says Villeneuve. One critic places his films near horror, which preys on fear and paranoia.",
+          "text": "Fear was alive in the screenplay from the start, says Villeneuve. His films stand near horror, which preys on fear and paranoia.",
           "spoiler": "none",
           "sources": ["villeneuve-laist", "teodoro"]
         },
         {
           "pillar": "staging",
-          "text": "Villeneuve felt an enormous sense of fear in Juárez. The ride through it on screen evokes impending dread, says one critic.",
+          "text": "Villeneuve felt an enormous sense of fear in Juárez. The ride through it on screen evokes impending dread.",
           "spoiler": "light",
           "sources": ["moviemaker-1", "baumgarten"]
         },
@@ -508,7 +508,7 @@
         },
         {
           "pillar": "sound",
-          "text": "The music had to uphold the tension and the sense of dread, says Jóhannsson. One critic hears perpetual menace.",
+          "text": "The music had to uphold the tension and the sense of dread, says Jóhannsson. It holds perpetual menace.",
           "spoiler": "none",
           "sources": ["johannsson-moviemom", "baumgarten"]
         }
@@ -664,7 +664,7 @@
       "minutes": 8,
       "spoiler": "full",
       "url": "https://hazlitt.net/node/10611811",
-      "covers": "The cinematographer on held shots, storm clouds, dust and night vision.",
+      "covers": "The cinematographer on held shots, storm clouds, dust, and night vision.",
       "sources": ["deakins-hazlitt"]
     },
     {
@@ -676,7 +676,7 @@
       "minutes": 12,
       "spoiler": "full",
       "url": "https://www.moviemaker.com/kings-of-the-underworld-sicario-denis-villeneuve-benicio-del-toro-emily-blunt/",
-      "covers": "Villeneuve, Del Toro and Blunt on research, Juárez and silence, over two pages.",
+      "covers": "Villeneuve, Del Toro, and Blunt on research, Juárez, and silence, over two pages.",
       "sources": ["moviemaker-1"]
     },
     {

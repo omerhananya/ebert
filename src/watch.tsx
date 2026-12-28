@@ -186,11 +186,11 @@ export function Moments({ film }: { film: Film }) {
   );
 }
 
-/** The whole of it: the score and the reader's impressions. Those written tonight are opened again. */
+/** The whole of it: the score and the reader's impressions. Those written tonight are opened again. Words not saved yet are the ones on the film's Notes. */
 export function Stayed({ film }: { film: Film }) {
   const { library } = useStore(), to = useAfter(film), scored = ratingOf(library, film) !== null;
   const mine = library.notes.find((n) => n.filmId === film.id && isImpression(n) && Date.now() - Date.parse(n.createdAt) < 12 * 3600e3);
-  const { text, write, save } = useDraft(`${film.id} stayed`, mine?.text);
+  const { text, write, save } = useDraft(mine?.id ?? `${film.id} review`, mine?.text);
   const done = async () => {
     if (!text.trim() || await save((notes) => {
       const old = mine && notes.find((n) => n.id === mine.id);

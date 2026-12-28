@@ -5,7 +5,7 @@ import { drawPerson, mix, PERSON, PRINT, UNKNOWN } from './art.ts';
 import { addFilm, findFilm, listed, standsAs, type Film, type Stands } from './library.ts';
 import { sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { type Credit, allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, seriesOf, rolesOf, twoLines, writesToo, type Work } from './people.ts';
-import { directorOf, filmPath, Names, tint, today, Top, useOpenTop } from './parts.tsx';
+import { directorOf, filmPath, Names, tint, today, Top, useOpenTop, toTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { loadPhoto, readyPhoto, wantChoices, wantPeople, wantPerson, wantShades, shownAs } from './details.ts';
 import { edit, state, useStore } from './store.ts';
@@ -244,7 +244,7 @@ function Head({ name, called, work, colours, face, coming, wrote }: { name: stri
   };
   const deep = PERSON.foot * scale;
   return (
-    <div class="banner" ref={banner} style={{ '--deep': `${deep}px`, top: `${PINNED - deep}px` } as CSSProperties}>
+    <div class="banner" onClick={toTop} ref={banner} style={{ '--deep': `${deep}px`, top: `${PINNED - deep}px` } as CSSProperties}>
       <div class="picture"><Picture draw={layer('behind')} /><Picture draw={layer('photo')} /><Picture draw={layer('front')} /><div class="fade" /></div>
       <h1 class="woven" ref={title} aria-label={name}><span class="whole" data-here>{lines.map((line, i) => <Fragment key={line}>{i > 0 && ' '}<span>{line}</span></Fragment>)}</span></h1>
       <p class="label">{called}</p>

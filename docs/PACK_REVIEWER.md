@@ -29,7 +29,8 @@ The words are nearly always in the source. They have been put with the wrong thi
 - **A small word is gone.** The source says "may", "seems", "helps to", "nearly", "early in the film", or "in one scene", and the pack says it without. Put it back.
 - **Stronger or wider.** "Breakneck" for rapid, or the ending for the entire film.
 - **Who did it.** In an anecdote, who asked, who offered, and who decided. In a talk among several people, who of them said it.
-- **Who said it.** The sentence is the reporter's, and the credit names the person interviewed. "One critic" comes first in the text and second in `sources`.
+- **Who said it.** The sentence is the reporter's, and the credit names the person interviewed. The text has the critic's thought first, and `sources` has it second.
+- **Whose thought it is.** The text never mentions a critic or a scholar, so read each paragraph for this: a critic's sentence can be taken for the words of the maker named before it, or two people who disagree have become one opinion. Begin a new sentence, name the maker again, or put an "Or" between the two.
 - **Pronouns.** "He" or "she" for a real person whom no saved source calls that.
 - **The lines.** Read each alone under the film's title, a line can be taken for something else than the person meant. You cannot change a line. Cut it if three are left without it, and otherwise say first thing in `.pack/review.md` that it needs another, and why.
 - **Too early.** A note, cue, title, or theme name shown before the film gives something away. Mark it higher, or cut it.

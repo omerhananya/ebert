@@ -109,7 +109,7 @@ test('the end of a theme: other films with the same word, those most people rais
   for (const title of ['D', 'C', 'B', 'A']) packs.set(lib.addFilm(library.films, { title, year: 2000 }).id, structuredClone(raised));
   const few = packs.get(library.films.find((f) => f.title === 'A')!.id)!;
   few.themes[0].links = few.themes[0].links.slice(0, 1);
-  assert.deepEqual(alsoAbout('Truth', dog.id, library, packs).map((a) => [a.film.title, a.page]), [['B', 'theme-1'], ['C', 'theme-1'], ['D', 'theme-1']]);
+  assert.deepEqual(alsoAbout('Truth', dog.id, library, packs).map((f) => f.title), ['B', 'C', 'D']);
   assert.deepEqual(alsoAbout('Honesty', dog.id, library, packs), []);
 });
 

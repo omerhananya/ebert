@@ -150,7 +150,7 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
           }); }} />
         </div>
       )}
-      under={note && <Confirm ask="Delete" sure="Delete it for good" onYes={() => keep((notes) => { notes.splice(notes.findIndex((n) => n.id === note.id), 1); })} />} />
+      under={note && <Confirm ask="Delete" sure="Delete it for good" onYes={() => keep((notes) => { const i = notes.findIndex((n) => n.id === note.id); if (i >= 0) notes.splice(i, 1); })} />} />
   );
 }
 

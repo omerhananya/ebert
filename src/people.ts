@@ -126,6 +126,11 @@ export interface Kin {
 /** Whose other films stand on the page Lineage, after the director's, and in which order. */
 const CREW: Work[] = ['camera', 'editing', 'staging', 'sound'];
 const CALLED = ['Cinematographer', 'Editor', 'Production designer', 'Composer'];
+/** What someone did on a film of their kin when it was not the job of that name: “as art director” for a production designer. */
+export function otherJob(credit: Credit, work: Work): string | null {
+  const jobs = Object.values(JOBS).filter((j) => j.work === work), did = (credit.called ?? []).filter((c) => jobs.some((j) => j.called === c));
+  return !CREW.includes(work) || !did.length || did.includes(CALLED[CREW.indexOf(work)]) ? null : `as ${did[0].toLowerCase()}`;
+}
 /** Everyone whose films Lineage asks for: the directors, then the crew, two for each kind of work at most. */
 export function relatives(meta: Meta | undefined): { work: Work; who: { name: string; id: number }[] }[] {
   const crew = CREW.map((work) => ({ work, who: makers(meta, work).filter((p) => CALLED.includes(calledOn(meta, p.name, work))).slice(0, 2) }));

@@ -173,12 +173,15 @@ jobs:
       - if: ${{ needs.check.outputs.stopped }}
         name: Say so if there were too few sources
         run: |
+          sed -i 's/@/@\xe2\x80\x8b/g' out/stopped.md
           gh issue comment "$ISSUE" --body-file out/stopped.md
           gh issue edit "$ISSUE" --remove-label approved
       - if: ${{ !needs.check.outputs.stopped }}
         name: Open the pull request
         run: |
           cp out/pack.json "packs/$SLUG.json"
+          # Written by an agent that read the open web: it can call nobody by name, and close no other issue.
+          sed -i -E 's/@/@\xe2\x80\x8b/g; s/(clos(e[sd]?|ing)|fix(e[sd]|ing)?|resolv(e[sd]?|ing))([: ]+)(#|[a-z0-9_.-]+\/[a-z0-9_.-]+#|https:\/\/github)/\1\5\xe2\x80\x8b\6/gI' out/pr.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # New for every attempt, so a branch left by an earlier pack cannot block this one.

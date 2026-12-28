@@ -137,6 +137,9 @@ export function addFilm(films: Film[], ref: FilmRef): Film {
 export function mergeDiary(before: Library, entries: FeedEntry[], since: string): Library {
   const library = copy(before);
   for (const e of [...entries].reverse()) { // oldest first, as they happened
+    const same = findFilm(library.films, e) ?? (e.tmdbId ? library.films.find((f) => f.shortLink && !f.filmLink && plain(f.title) === plain(e.title) && f.year === e.year) : undefined);
+    // The diary says which film it is. A number found by its title was a guess.
+    if (same && e.tmdbId && (!same.filmLink || same.filmLink === e.filmLink)) same.tmdbId = e.tmdbId;
     const { id: filmId } = addFilm(library.films, e);
     const said = { filmId, date: e.watchedDate, rating: e.rating, liked: e.liked, rewatch: e.rewatch, review: e.review, feedId: e.id, entryLink: e.link };
     const known = library.viewings.find((v) => v.feedId === e.id) ?? library.viewings.find((v) => !v.feedId && v.filmId === filmId && v.date === e.watchedDate);
@@ -288,15 +291,17 @@ export const isRunning = (library: Library, filmId: string, now: string) => libr
 export function begin(library: Library, filmId: string, now: string) { if (!isRunning(library, filmId, now)) library.sitting = { filmId, from: now }; }
 /** Keeps the moment something struck the reader. Changes `library`. */
 export function keepMoment(library: Library, filmId: string, id: string, now: string) {
-  begin(library, filmId, now);
+  if (library.sitting?.filmId !== filmId) begin(library, filmId, now); // a film can be longer than an evening
   library.notes.push({ id, filmId, text: '', createdAt: now, updatedAt: now, moment: 'during', at: secondsIn(library.sitting!.from, now) });
 }
 /** The moments kept while this film runs, or else the last time it ran, in the order of the film. */
-export function momentsOf(library: Library, filmId: string): (Note & { at: number })[] {
+export function momentsOf(library: Library, filmId: string, now = new Date().toISOString()): (Note & { at: number })[] {
   const kept = library.notes.filter((n): n is Note & { at: number } => n.filmId === filmId && n.at !== undefined);
   const began = (n: { createdAt: string; at: number }) => Date.parse(n.createdAt) - n.at * 1000;
-  const from = library.sitting?.filmId === filmId ? Date.parse(library.sitting.from) : Math.max(...kept.map(began));
-  return kept.filter((n) => Math.abs(began(n) - from) < 1500).sort((a, b) => a.at - b.at || a.createdAt.localeCompare(b.createdAt)); // whole seconds are kept, so a beginning can be one off
+  const of = (from: number) => kept.filter((n) => Math.abs(began(n) - from) < 1500), sitting = library.sitting?.filmId === filmId ? Date.parse(library.sitting.from) : null;
+  // One that was opened, left, and has no moments does not hide those of the evening before it.
+  const here = sitting !== null && (isRunning(library, filmId, now) || of(sitting).length > 0);
+  return of(here ? sitting : Math.max(...kept.map(began))).sort((a, b) => a.at - b.at || a.createdAt.localeCompare(b.createdAt)); // whole seconds are kept, so a beginning can be one off
 }
 /** Whether a film this long can be over by now. An unknown length says nothing. */
 export const canBeOver = (library: Library, minutes: number | null, now: string) => !!library.sitting && !!minutes && secondsIn(library.sitting.from, now) > minutes * 60 * 0.85;
@@ -304,7 +309,9 @@ export const canBeOver = (library: Library, minutes: number | null, now: string)
 export function finish(library: Library, filmId: string, day: string) {
   const film = library.films.find((f) => f.id === filmId)!, before = film.markedWatched;
   const last = viewingsOf(library, filmId)[0];
-  if (before && before !== day) library.viewings.push({ filmId, date: before, rating: ratingOf(library, film), liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
+  const there = library.viewings.find((v) => v.filmId === filmId && v.date === before);
+  if (before && before !== day && there) there.rating = ratingOf(library, film); // Letterboxd has that evening already
+  else if (before && before !== day) library.viewings.push({ filmId, date: before, rating: ratingOf(library, film), liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
   else if (!before && last && last.date !== day && film.score !== undefined) last.rating = film.score;
   film.markedWatched = day;
   if (library.sitting?.filmId === filmId) library.sitting = null;

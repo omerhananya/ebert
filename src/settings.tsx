@@ -193,7 +193,7 @@ function Letterboxd() {
         <FilePick label="Choose export" accept=".zip,application/zip" onFile={run} />
         <p class="caption soft">Everything from before, out of <Outside href="https://letterboxd.com/settings/data/">your Letterboxd data</Outside></p>
         <Said text={said || (last ? `Last done ${day(last)}` : '')} />
-        {member && <><Confirm wide ask="Stop following" sure="Yes, stop" onYes={() => forgetMember()} /><p class="caption soft">Pack requests show this name too</p></>}
+        {member && <><Confirm wide ask="Stop following" sure="Yes, stop" onYes={() => forgetMember()} /><p class="caption soft">Pack requests are public, and show this name</p></>}
       </div>
     </>
   );
@@ -237,7 +237,7 @@ function Keep() {
           <p class="caption soft">{lastBackup(library)}</p>
           <FilePick label="Restore" accept=".json,application/json" onFile={choose} />
           <Said text={said} />
-          <button class={choosing ? 'btn primary label wide' : 'btn label wide'} aria-busy={!!choosing} onClick={() => { setPosters(''); void chooseAgain().then((all) => setPosters(all ? 'All chosen again' : 'Try again when you are online'), () => setPosters('Try again later')); }}>New posters</button>
+          <button class={choosing ? 'btn primary label wide' : 'btn label wide'} aria-busy={!!choosing} onClick={() => { setPosters(''); void chooseAgain().then((all) => setPosters(all ? 'All chosen again' : 'Not all could be reached'), () => setPosters('Try again later')); }}>New posters</button>
           <p class="caption soft" role="status">{choosing ? `Choosing ${Math.min(choosing.done + 1, choosing.all)} of ${choosing.all}` : posters || 'Chooses every poster again'}</p>
         </div>
       )}

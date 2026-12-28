@@ -1,5 +1,5 @@
 // Checks a new pack against the source texts saved by read-source.ts.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { TERMS } from '../src/lessons.ts';
 import { ACTING_WORDS, SOUND_WORDS, type Pack } from '../src/pack.ts';
 import { parts } from './check-pack.ts';
@@ -8,6 +8,16 @@ import { parts } from './check-pack.ts';
 export type Evidence = Record<string, Record<string, string | string[]>>;
 
 const flat = (text: string) => text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+
+const plainLink = (link: string) => link.replace(/#.*$/, '').replace(/\/$/, '');
+
+/** A link in a pack leads readers somewhere, so it has to be one that was opened, and a source's own link the one its text came from. `opened` holds the links behind each saved text. */
+export function checkLinks(pack: Pack, opened: Map<string, string[]>): string[] {
+  const all = new Set([...opened.values()].flat().map(plainLink)), problems: string[] = [];
+  for (const s of pack.sources) if (s.url && opened.has(s.id) && !opened.get(s.id)!.map(plainLink).includes(plainLink(s.url))) problems.push(`sources: the link of "${s.id}" is not the one its text was read from`);
+  for (const [where, link] of [...pack.reading.map((r, i) => [`reading ${i + 1}`, r.url]), ...(pack.facts.frame ? [['facts, frame', pack.facts.frame.url]] : [])]) if (!all.has(plainLink(link))) problems.push(`${where}: ${link} was never opened`);
+  return problems;
+}
 
 /** `read` gives a source's saved text, or null if it was never opened. */
 export function checkSources(pack: Pack, evidence: Evidence, read: (id: string) => string | null): string[] {
@@ -40,6 +50,8 @@ if (import.meta.main) {
   const saved = '.pack/evidence.json';
   const evidence = existsSync(saved) ? JSON.parse(readFileSync(saved, 'utf8')) as Evidence : {};
   const problems = checkSources(pack, evidence, (id) => { const file = `.pack/sources/${id}.txt`; return existsSync(file) ? readFileSync(file, 'utf8') : null; });
-  console.log(problems.join('\n') || 'Every source was opened, every claim has its passage, every quote matches, and every source speaks to its themes.');
+  const links = existsSync('.pack/sources') ? readdirSync('.pack/sources').filter((name) => name.endsWith('.links')) : [];
+  problems.push(...checkLinks(pack, new Map(links.map((name) => [name.slice(0, -6), readFileSync(`.pack/sources/${name}`, 'utf8').trim().split('\n')]))));
+  console.log(problems.join('\n') || 'Every source was opened, every claim has its passage, every quote matches, every link was opened, and every source speaks to its themes.');
   process.exitCode = problems.length ? 1 : 0;
 }

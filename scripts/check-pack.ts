@@ -15,6 +15,9 @@ const repeated = (items: string[]) => [...new Set(items.filter((x, i) => items.i
 
 const NOBODY = /^(the )?(guide|app|staff|editors?|anonymous|anon|unknown|various|no ?one|n\/?a|none)\.?$/i;
 const AMERICAN = /(?<!\p{L})(?:mustache|marvelous|jewelry|gray|center|theater|humor|color|favorite|behavior|neighbor|flavor|honor|rumor|labor|traveled|traveling|\p{Ll}{3,}(?:[lntsm]iz|yz)(?:e|es|ed|ing))(?:s|ed|ful|less|hood)?(?!\p{L})/gu;
+// Someone who is spoken of without a name: "one critic", "another scholar", "in one review", "to another it is".
+const JUDGE = '( [\\w-]+)? (critic|reviewer|scholar|essayist|psychologist|historian|academic)s?\\b', SAID = '(says?|writes?|notes?|finds?|sees|hears|calls|asks|argues|thinks|describes|counts|likens|compares|reads)';
+export const UNNAMED = new RegExp(`\\b(one|two|three|some|many|most|several|another|other)${JUDGE}|\\b(to|for|as|${SAID}) (an?|the)${JUDGE}|\\ban?${JUDGE} ${SAID}\\b|\\b${SAID} another\\b|\\b(one|another) (review|essay)\\b|\\b(to|for) (one|another)(?=,| it\\b)`, 'i');
 const VOICELESS = /\b(according to (the|this) (guide|app)|(the|this) (guide|app) (says|notes|suggests|argues|believes|thinks|recommends))\b/i;
 
 /** Everything a pack says, each under a label a person can find it by, and all it cites. */
@@ -88,17 +91,11 @@ export function checkPack(pack: Pack, slug: string): string[] {
     for (const [where, text, ids] of said) if (names(text, person) || (!shared && ids.includes(s.id) && names(text, last))) problems.push(`${where}: names ${person} in the text; credit critics and scholars only in "sources"`);
   }
 
-  // The credit under a line names its people in the order in which the text has them, and as what the text calls them.
-  const roleOf = new Map(pack.sources.map((s) => [s.id, s.role]));
-  for (const [where, text, ids] of said) {
-    const called = [...new Set([...text.matchAll(/\b(critic|scholar)s?\b/gi)].map(([, who]) => who.toLowerCase()))], roles = ids.map((id) => roleOf.get(id) as string);
-    for (const who of called) if (!roles.includes(who)) problems.push(`${where}: says "${who}", and none of its sources is one`);
-    if (called.length > 1 && called.every((who) => roles.includes(who)) && roles.indexOf(called[0]) > roles.indexOf(called[1])) problems.push(`${where}: names a ${called[0]} first, so credit that source first`);
+  // The credit under a line says who thought it, so the line itself never mentions a critic or a scholar.
+  for (const [where, text] of [...said, ...views.map(([where, n]): [string, string, string[]] => [where, n.text, n.sources])]) {
+    const who = text.match(UNNAMED);
+    if (who) problems.push(`${where}: “${who[0]}” belongs in the credit; write what was said as a sentence of its own`);
   }
-
-  // A page where every line opens with "One critic" reads like a list of reviews.
-  for (const [where, { text }] of [...pillarNotes, ...links])
-    if (/^(One|Two|A|An|Another|Some)( film)? (critic|writer|reviewer|scholar|psychologist)s?\b/.test(text)) problems.push(`${where}: open with what was said, not with who said it`);
 
   const tooLong = (where: string, text: string, most: number) => { if (words(text) > most) problems.push(`${where}: ${words(text)} words, and ${most} is the most`); };
   for (const [where, n] of pillarNotes) tooLong(where, n.text, 50);
