@@ -9,7 +9,7 @@ await fetchGuide();
 /** For each thing the pack says, the exact passages it rests on in each source it cites. */
 export type Evidence = Record<string, Record<string, string | string[]>>;
 
-const flat = (text: string) => text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+export const flat = (text: string) => text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 
 const plainLink = (link: string) => link.replace(/#.*$/, '').replace(/\/$/, '');
 

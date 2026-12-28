@@ -1,0 +1,29 @@
+name: Pack turned down
+# A pack's pull request that is closed without a merge takes the "approved" label off its request, so adding it again starts a new run.
+# `pull_request_target` runs this file as it is on main, also when the branch has conflicts. Nothing of the branch is checked out or run.
+on:
+  pull_request_target:
+    types: [closed]
+permissions: {}
+jobs:
+  unapprove:
+    if: >-
+      !github.event.pull_request.merged &&
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'pack/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BODY: ${{ github.event.pull_request.body }}
+    steps:
+      - run: |
+          # pack.yml writes this line last, and takes every other one out of the text.
+          issue=$(printf '%s' "$BODY" | tr -d '\r' | sed -nE 's/^Closes #([0-9]+)$/\1/p' | tail -1)
+          if [ -z "$issue" ]; then echo "It names no request."; exit 0; fi
+          labels=$(gh issue view "$issue" --json labels --jq '.labels[].name')
+          if grep -qx pack-request <<< "$labels" && grep -qx approved <<< "$labels"; then gh issue edit "$issue" --remove-label approved; fi

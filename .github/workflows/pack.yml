@@ -14,7 +14,7 @@ jobs:
       github.event.sender.login == github.repository_owner &&
       contains(github.event.issue.labels.*.name, 'pack-request')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: read
       id-token: write # proves to Claude which workflow this is, in place of an API key
@@ -26,7 +26,7 @@ jobs:
       ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
     outputs:
       problem: ${{ steps.request.outputs.problem }}
-      reason: ${{ steps.research.outputs.reason }}
+      reason: ${{ steps.research.outputs.reason || steps.hand.outputs.reason }}
       slug: ${{ steps.request.outputs.slug }}
       title: ${{ steps.request.outputs.title }}
       year: ${{ steps.request.outputs.year }}
@@ -52,7 +52,7 @@ jobs:
         if: ${{ !steps.request.outputs.problem }}
         name: Research the film
         env:
-          PACK_BUDGET_USD: ${{ vars.PACK_BUDGET_USD }}
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
           SLUG: ${{ steps.request.outputs.slug }}
           TITLE: ${{ steps.request.outputs.title }}
           YEAR: ${{ steps.request.outputs.year }}
@@ -69,12 +69,12 @@ jobs:
           git diff --exit-code -- . ':!packs'
           node scripts/check-sources.ts "packs/$SLUG.json"
           npm run validate
-          # The reviewer gets the pack, the sources, and the evidence, and nothing else the author wrote.
-          mkdir "$RUNNER_TEMP/author"
-          mv .pack "$RUNNER_TEMP/author/pack"
-          mkdir .pack
-          cp -R "$RUNNER_TEMP/author/pack/sources" "$RUNNER_TEMP/author/pack/evidence.json" .pack/
-          cp "packs/$SLUG.json" "$RUNNER_TEMP/author/pack.json"
+          # The reviewer gets the pack, the sources, and the evidence, and nothing else the author wrote. `told` is what the pull request is made of.
+          mkdir "$RUNNER_TEMP/told" "$RUNNER_TEMP/kept"
+          for name in author.json gaps.json; do if [ -f ".pack/$name" ]; then mv ".pack/$name" "$RUNNER_TEMP/told/"; fi; done
+          find .pack -mindepth 1 -maxdepth 1 ! -name sources ! -name evidence.json -exec rm -r {} +
+          cp "packs/$SLUG.json" "$RUNNER_TEMP/kept/pack.json"
+          cp .pack/evidence.json "$RUNNER_TEMP/kept/"
           echo "pack=yes" >> "$GITHUB_OUTPUT"
       - id: review
         if: ${{ steps.written.outputs.pack }}
@@ -82,30 +82,74 @@ jobs:
         continue-on-error: true # the pack then goes on as its author left it, and the pull request says so
         timeout-minutes: 25
         env:
-          PACK_REVIEW_USD: ${{ vars.PACK_REVIEW_USD }}
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
+          SLUG: ${{ steps.request.outputs.slug }}
+        run: node research/review.ts
+      - if: ${{ steps.review.outcome == 'success' }}
+        name: Keep the reviewed pack
+        env:
+          SLUG: ${{ steps.request.outputs.slug }}
+        run: |
+          cp "packs/$SLUG.json" "$RUNNER_TEMP/kept/pack.json"
+          cp .pack/evidence.json "$RUNNER_TEMP/kept/"
+          cp .pack/review.json "$RUNNER_TEMP/told/"
+          if [ -f "$RUNNER_TEMP/told/gaps.json" ]; then cp "$RUNNER_TEMP/told/gaps.json" .pack/; fi
+      - id: repair
+        if: ${{ steps.review.outcome == 'success' }}
+        name: Repair the pack
+        continue-on-error: true # the pack then goes on as the review left it
+        timeout-minutes: 25
+        env:
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
+          SLUG: ${{ steps.request.outputs.slug }}
+        run: node research/repair.ts
+      - if: ${{ steps.repair.outcome == 'success' }}
+        name: Take the notes away
+        run: |
+          mkdir "$RUNNER_TEMP/repaired"
+          mv .pack/repair.json .pack/gaps.json "$RUNNER_TEMP/repaired/"
+          find .pack -mindepth 1 -maxdepth 1 ! -name sources ! -name evidence.json -exec rm -r {} +
+      - id: again
+        if: ${{ steps.repair.outcome == 'success' && steps.repair.outputs.changed }}
+        name: Review what was repaired
+        continue-on-error: true # nothing the repair wrote is then used
+        timeout-minutes: 20
+        env:
+          PACK_MOST_USD: ${{ vars.PACK_MOST_USD }}
+          REVIEWED: ${{ runner.temp }}/kept/pack.json
           SLUG: ${{ steps.request.outputs.slug }}
         run: node research/review.ts
       - if: ${{ steps.written.outputs.pack }}
+        id: hand
         name: Hand over the pack
         env:
           SLUG: ${{ steps.request.outputs.slug }}
           REVIEW: ${{ steps.review.outcome }}
-          REASON: ${{ steps.review.outputs.reason }}
+          REPAIR: ${{ steps.repair.outcome }}
+          CHANGED: ${{ steps.repair.outputs.changed }}
+          AGAIN: ${{ steps.again.outcome }}
+          WHOLE: ${{ steps.review.outputs.whole }}
+          REASON: ${{ steps.review.outputs.reason || steps.repair.outputs.reason || steps.again.outputs.reason }}
         run: |
-          cp "$RUNNER_TEMP/author/pack/pr.md" out/pr.md
-          printf '\n\n## Review\n\n' >> out/pr.md
-          if [ "$REVIEW" = success ]; then
-            cat .pack/review.md >> out/pr.md
+          told="$RUNNER_TEMP/told"
+          if [ "$REPAIR" = success ] && { [ -z "$CHANGED" ] || [ "$AGAIN" = success ]; }; then
+            export CAME=repaired
+            cp "$RUNNER_TEMP"/repaired/* "$told/"
+            if [ -n "$CHANGED" ]; then cp .pack/review.json "$told/again.json"; fi
+          elif [ "$REVIEW" = success ] && [ -z "$WHOLE" ]; then
+            echo "reason=The review cut more than the repair could fill. ${REASON}" >> "$GITHUB_OUTPUT"
+            exit 1
           else
-            cp "$RUNNER_TEMP/author/pack.json" "packs/$SLUG.json"
-            cp "$RUNNER_TEMP/author/pack/evidence.json" .pack/evidence.json
-            printf '**Nobody has reviewed this pack.** The review did not finish, so it is as its author left it. Reason: %s\n' "${REASON:-it was stopped, or took too long.}" >> out/pr.md
+            # Back to the last pack that every check and every reader so far let through.
+            cp "$RUNNER_TEMP/kept/pack.json" "packs/$SLUG.json"
+            cp "$RUNNER_TEMP/kept/evidence.json" .pack/evidence.json
+            export CAME=reviewed REASON="${REASON:-a step was stopped, or took too long.}"
+            if [ "$REVIEW" != success ]; then export CAME=unreviewed; fi
           fi
           git diff --exit-code -- . ':!packs'
           node scripts/check-sources.ts "packs/$SLUG.json"
-          # Whatever is missing now is named, also what the review cut. That is for the owner to weigh, so it stops nothing.
-          printf '\n\n## Left out\n\n' >> out/pr.md
-          node scripts/check-gaps.ts "packs/$SLUG.json" "$RUNNER_TEMP/author/pack/gaps.json" >> out/pr.md || true
+          # What is missing is for the owner to weigh, so it stops nothing.
+          node scripts/tell-pack.ts "packs/$SLUG.json" "$told" > out/pr.md
           cp "packs/$SLUG.json" out/pack.json
       - if: ${{ !steps.request.outputs.problem }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

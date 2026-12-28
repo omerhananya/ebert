@@ -17,8 +17,11 @@ const NOBODY = /^(the )?(guide|app|staff|editors?|anonymous|anon|unknown|various
 const AMERICAN = /(?<!\p{L})(?:mustache|marvelous|jewelry|gray|center|theater|humor|color|favorite|behavior|neighbor|flavor|honor|rumor|labor|traveled|traveling|\p{Ll}{3,}(?:[lntsm]iz|yz)(?:e|es|ed|ing))(?:s|ed|ful|less|hood)?(?!\p{L})/gu;
 // Someone who is spoken of without a name: "one critic", "another scholar", "in one review", "to another it is".
 const JUDGE = '( [\\w-]+)? (critic|reviewer|scholar|essayist|psychologist|historian|academic)s?\\b', SAID = '(says?|writes?|notes?|finds?|sees|hears|calls|asks|argues|thinks|describes|counts|likens|compares|reads)';
-export const UNNAMED = new RegExp(`\\b(one|two|three|some|many|most|several|another|other)${JUDGE}|\\b(to|for|as|${SAID}) (an?|the)${JUDGE}|\\ban?${JUDGE} ${SAID}\\b|\\b${SAID} another\\b|\\b(one|another) (review|essay)\\b|\\b(to|for) (one|another)(?=,| it\\b)`, 'i');
+export const UNNAMED = new RegExp(`\\b(one|two|three|some|many|most|several|another|other)${JUDGE}|\\b(to|for|as|${SAID}) (an?|the)${JUDGE}|\\ban?${JUDGE} ${SAID}\\b|\\b${SAID} another\\b|\\b(one|another) (review|essay)\\b|\\b(the|this|that) (review|essay|critic|reviewer|scholar)s? ${SAID}\\b|\\b(to|for) (one|another)(?=,| it\\b)`, 'i');
 const VOICELESS = /\b(according to (the|this) (guide|app)|(the|this) (guide|app) (says|notes|suggests|argues|believes|thinks|recommends))\b/i;
+
+/** Parts of a pack that no reader sees as text, or that have to match something elsewhere. */
+const UNSHOWN = new Set(['film', 'url', 'letterboxd', 'id', 'words', 'leftOut']);
 
 /** Everything a pack says, each under a label a person can find it by, and all it cites. */
 export function parts(pack: Pack) {
@@ -40,6 +43,11 @@ export function parts(pack: Pack) {
 /** Every problem with a pack, in plain words. An empty list means it passes. */
 export function checkPack(pack: Pack, slug: string): string[] {
   if (!packSchema(pack)) return schemaErrors(packSchema);
+  return problemsIn(pack, slug);
+}
+
+/** What the shape alone cannot tell. It also works on a pack that is only half written, as long as every list is there. */
+export function problemsIn(pack: Pack, slug: string): string[] {
   const problems: string[] = [];
   const known = new Set(pack.sources.map((s) => s.id));
 
@@ -130,6 +138,12 @@ export function checkPack(pack: Pack, slug: string): string[] {
     else if (value && typeof value === 'object') for (const [key, inner] of Object.entries(value)) scan(inner, path ? `${path}/${key}` : key);
   };
   scan(pack, '');
+  // The film's own title stays as TMDB has it, and the app prints that well by itself.
+  const straight = (value: unknown, path: string): void => {
+    if (typeof value === 'string') { if (/['"]/.test(value)) problems.push(`${path}: use curly quotation marks and apostrophes, in “${value.slice(0, 40)}…”`); }
+    else if (value && typeof value === 'object') for (const [key, inner] of Object.entries(value)) if (!UNSHOWN.has(key)) straight(inner, path ? `${path}/${key}` : key);
+  };
+  straight(pack, '');
   return problems;
 }
 
