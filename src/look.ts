@@ -70,6 +70,16 @@ export async function choosePoster(own: string, others: string[]): Promise<{ pos
   return { ...picked, settled };
 }
 
+/** Lets go of the pictures that were only compared. The one that was chosen stays on the phone. */
+export async function dropCopies(chosen: string, all: string[]): Promise<void> {
+  if (!('caches' in globalThis)) return;
+  for (const name of await caches.keys()) {
+    if (!name.startsWith('posters')) continue;
+    const cache = await caches.open(name);
+    for (const poster of all) if (poster !== chosen) await cache.delete(posterUrl(poster, 342), { ignoreVary: true });
+  }
+}
+
 /**
  * Reads a poster's colours and shapes, and which part of it a band shows. The colours come from `own` where that is given, because a film's own poster
  * can have its best colour in its title. `clean` when the poster is said to have no lettering.

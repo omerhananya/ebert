@@ -4,13 +4,17 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { drawPerson, mix, PERSON, PRINT, UNKNOWN } from './art.ts';
 import { addFilm, findFilm, listed, standsAs, type Film, type Stands } from './library.ts';
 import { sourcesFor, type Pack, type Pillar } from './pack.ts';
-import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, seriesOf, rolesOf, twoLines, writesToo, type Work } from './people.ts';
+import { type Credit, allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, seriesOf, rolesOf, twoLines, writesToo, type Work } from './people.ts';
 import { directorOf, filmPath, Names, tint, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
-import { loadPhoto, readyPhoto, wantPeople, wantPerson, wantShades, shownAs } from './details.ts';
-import { edit, useStore } from './store.ts';
+import { loadPhoto, readyPhoto, wantChoices, wantPeople, wantPerson, wantShades, shownAs } from './details.ts';
+import { edit, state, useStore } from './store.ts';
+import { shownWith } from './chosen.ts';
 import { posterUrl, type Meta } from './tmdb.ts';
 import { go } from './way.ts';
+
+const AHEAD = 6;
+const bestKnown = (films: Credit[]) => [...films].sort((a, b) => b.votes - a.votes);
 
 /** A line that names people, each of them a way to their page. */
 export function Credits({ film, text, work }: { film: Film; text: string; work: Work }) {
@@ -20,7 +24,9 @@ export function Credits({ film, text, work }: { film: Film; text: string; work: 
   useEffect(() => {
     if (!named) return;
     let here = true;
-    const wait = setTimeout(() => void wantPeople(named.split(',').map(Number), () => here), 700);
+    const ids = named.split(',').map(Number);
+    // So are the posters of what each of them is best known for, which are the likeliest to be opened next.
+    const wait = setTimeout(() => void wantPeople(ids, () => here).then(() => wantChoices(ids.flatMap((id) => bestKnown(state.people[id] ? allOf(state.people[id], today(), () => false) : []).slice(0, AHEAD)), () => here)), 700);
     return () => { here = false; clearTimeout(wait); };
   }, [named]);
   if (!people.length) return <Names text={text} />;
@@ -94,6 +100,7 @@ export function PersonPage({ film, id, work }: { film?: Film; id: number; work: 
   const onPhone = useOnPhone(film);
   const films = useMemo(() => (person ? allOf(person, today(), (f) => !!onPhone(f)) : []), [person, onPhone]);
   const rows = useRows(films, onPhone);
+  useEffect(() => { let here = true; void wantChoices(bestKnown(films), () => here); return () => { here = false; }; }, [films]);
 
   const here = film ? rows.findIndex((r) => r.known === film) : rows.reduce((best, r, i) => (r.credit.votes > (rows[best]?.credit.votes ?? -1) ? i : best), 0), shown = around(rows, Math.max(0, here));
   const colours = shown.length ? shown.map((r) => r.colour) : [null];
@@ -137,7 +144,7 @@ export function useOnPhone(film?: Film): (f: Ref) => Film | undefined {
 export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | undefined) {
   const { meta, looks, shades } = useStore();
   const rows = films.map((credit) => {
-    const known = onPhone(credit), poster = (known && meta[known.id]?.poster) || credit.poster || null;
+    const known = onPhone(credit), poster = (known && meta[known.id]?.poster) || shownWith(credit);
     return { credit, known, poster, colour: (known && looks[known.id]?.colours[0]) || (poster && shades[poster]) || null };
   });
   const unread = [...new Set(rows.filter((r) => !r.colour && r.poster).map((r) => r.poster!))].join();
@@ -146,7 +153,8 @@ export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | u
 }
 
 /** Opens a film that is not on this phone yet. */
-export async function openNew({ title, year, tmdbId = null, poster }: Ref) {
+export async function openNew({ title, year, tmdbId = null, ...ref }: Ref) {
+  const poster = shownWith({ tmdbId, poster: ref.poster });
   let added: Film | undefined;
   await edit((l) => { added = addFilm(l.films, { title, year, tmdbId }); });
   shownAs(added!, poster);
@@ -156,9 +164,13 @@ export async function openNew({ title, year, tmdbId = null, poster }: Ref) {
 export const Stand = ({ of }: { of: Stands }) => (of ? <span class="unseen">{of === 'full' ? ', seen' : ', on the watchlist'}</span> : null);
 /** One film in a list: a touch opens it, and its bead is full once it has been seen, and half full on the watchlist. `here` is the film the page is about. */
 export function Made({ credit, known, poster, colour, note, here, children }: { credit: Ref; known?: Film; poster: string | null; colour: string | null; note?: string; here?: boolean; children?: ComponentChildren }) {
-  const stands = standsAs(useStore().library, known);
+  const stands = standsAs(useStore().library, known), place = useRef<HTMLSpanElement>(null), held = useRef(poster);
+  // A better poster that arrives late takes its place only where nobody is looking.
+  const box = place.current?.getBoundingClientRect();
+  if (!held.current || !box || box.bottom < 0 || box.top > innerHeight) held.current = poster;
+  poster = held.current;
   const inside = <>
-    <span class="poster">{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" loading="lazy" />}</span>
+    <span class="poster" ref={place}>{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" loading="lazy" />}</span>
     <span class="called-it"><span class="voice">{known?.title ?? credit.title}</span><span class="caption soft">{[credit.year, note].filter(Boolean).join(', ')}<Stand of={stands} /></span></span>
     <span class={`reach ${stands}`.trim()} aria-hidden="true" />
   </>;

@@ -8,7 +8,7 @@ import { By, filmPath, today, Top } from './parts.tsx';
 import { around, lineageOf, personPage, relatives, seriesOf, type Kin } from './people.ts';
 import { easing, Made, tone, useOnPhone, useRows, type Ref } from './person.tsx';
 import { moving } from './picture.tsx';
-import { namedAs, wantNamed, wantPerson } from './details.ts';
+import { namedAs, wantChoices, wantNamed, wantPerson } from './details.ts';
 import { useStore } from './store.ts';
 
 const LINES = 12;
@@ -35,6 +35,8 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
   // Everything on the page in one list, so that each poster is read once.
   const refs: Ref[] = [...drewOn.map((d) => ({ title: d.title, year: d.year, tmdbId: d.tmdbId ?? named[namedAs(d)]?.tmdbId, poster: named[namedAs(d)]?.poster })), ...series, ...kin.flatMap((k) => k.films.map((f) => f.credit))];
   const rows = useRows(refs.some(here) ? refs : [...refs, { title: film.title, year: film.year, tmdbId: film.tmdbId }], onPhone);
+  const all = refs.map((r) => r.tmdbId).join();
+  useEffect(() => { let here = true; void wantChoices(refs, () => here); return () => { here = false; }; }, [all]);
   const said = (known: Film | undefined) => { const rating = known ? ratingOf(library, known) : null; return rating !== null && `you gave it ${stars(rating)}`; };
 
   // The picture has one line for each film, however often it is on the page.

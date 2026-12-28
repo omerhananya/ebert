@@ -10,6 +10,7 @@ import { allOf, rolesOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
 import { openNew, Stand, useFace } from './person.tsx';
 import { Sort } from './sort.tsx';
+import { shownWith } from './chosen.ts';
 import { isRead, strangerLook, wantAll, wantLook, wantPerson, wantStrangers } from './details.ts';
 import { setSort, state, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
@@ -302,7 +303,7 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
   const more = useMemo((): Band[] => {
     if (!answered) return [];
     const theirs = person ? allOf(person, today(), (f) => !!findFilm(library.films, f)) : [];
-    const all: (Found & { why?: string })[] = [...theirs.map((c) => ({ tmdbId: c.tmdbId, title: c.title, year: c.year, poster: c.poster, why: c.called?.join(', ') })), ...(person ? [] : answer.films)];
+    const all: (Found & { why?: string })[] = [...theirs.map((c) => ({ tmdbId: c.tmdbId, title: c.title, year: c.year, poster: shownWith(c), why: c.called?.join(', ') })), ...(person ? [] : answer.films.map((f) => ({ ...f, poster: shownWith(f) })))];
     const done = new Set(here.map((b) => b.key)), numbers = new Set<number>();
     return all.flatMap((found): Band[] => {
       const film = findFilm(library.films, found);
@@ -312,7 +313,7 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
       return [film ? { key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note, stands: standsAs(library, film) }
         : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note, stands: '' }];
     });
-  }, [answered, person, here, library, looks, meta, packs, ...answer.films.map((f) => strangerLook(f.poster)), strangersRead(person?.films)]);
+  }, [answered, person, here, library, looks, meta, packs, ...answer.films.map((f) => strangerLook(shownWith(f))), strangersRead(person?.films)]);
   // Where their posters are cut is found out one after another, from the top.
   const unread = more.filter((b) => !b.film && b.poster && !b.look).map((b) => b.poster!).slice(0, 24).join();
   useEffect(() => {
@@ -339,4 +340,4 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
   );
 }
 /** Changes when the poster of one of these has been read. */
-const strangersRead = (films: { poster: string | null }[] = []) => films.filter((f) => strangerLook(f.poster)).length;
+const strangersRead = (films: { tmdbId: number; poster: string | null }[] = []) => films.filter((f) => strangerLook(shownWith(f))).length;

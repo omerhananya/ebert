@@ -1,4 +1,5 @@
 // Omer's film library: pure functions over plain data. Each rule is described in docs/RULES.md.
+import type { Choices } from './chosen.ts';
 import type { FeedEntry } from './feed.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import type { Meta } from './tmdb.ts';
@@ -488,6 +489,8 @@ export interface Backup {
   version: 1;
   savedAt: string;
   library: Library;
+  /** Which poster was chosen for each film, by its number. The pictures themselves are not in it. */
+  posters?: Choices;
 }
 
 /** Impressions are of the whole film: written right after it, or later. */
@@ -551,7 +554,7 @@ export const bare = (line: string) => {
 /** Whether something was written or scored here that the last backup does not have. */
 export const isBehind = ({ lastBackup, notes, films }: Library) => !!lastBackup && [...notes.map((n) => n.updatedAt), ...films.map((f) => f.scoredAt ?? '')].some((at) => at > lastBackup);
 
-export const makeBackup = (library: Library, savedAt: string): Backup => ({ app: 'ebert', version: 1, savedAt, library });
+export const makeBackup = (library: Library, savedAt: string, posters?: Choices): Backup => ({ app: 'ebert', version: 1, savedAt, library, ...(posters && { posters }) });
 
 export function readBackup(text: string): Backup {
   let data: any;

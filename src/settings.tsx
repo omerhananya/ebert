@@ -5,6 +5,7 @@ import { chooseAgain } from './details.ts';
 import { readExport } from './export.ts';
 import { memberName } from './feed.ts';
 import { fitted, onSheet } from './guide.tsx';
+import { choices, takeChoices } from './chosen.ts';
 import { isBehind, makeBackup, mergeExport, readBackup, tonight, wordsOf, type Backup, type Film, type Library } from './library.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
 import { piecesOf, voicesIn } from './pages.tsx';
@@ -13,7 +14,7 @@ import { moving, Picture } from './picture.tsx';
 import { COOL, PALE, WARM } from './scene.ts';
 import { send } from './send.ts';
 import { TOUR } from './tour.tsx';
-import { edit, follow, forgetMember, setLibrary, setMotion, state, useStore } from './store.ts';
+import { edit, follow, forgetMember, keep, setLibrary, setMotion, state, useStore } from './store.ts';
 
 const words = (error: unknown) => (error instanceof Error ? error.message : 'Something went wrong.');
 
@@ -205,7 +206,7 @@ function Keep() {
   const [said, setSaid] = useState('');
   const save = async () => {
     const now = new Date().toISOString();
-    const text = JSON.stringify(makeBackup({ ...state.library, lastBackup: now }, now));
+    const text = JSON.stringify(makeBackup({ ...state.library, lastBackup: now }, now, choices()));
     try {
       if (await send(text, `ebert-backup-${today()}.json`, 'application/json')) await edit((l) => { l.lastBackup = now; });
       setSaid('');
@@ -216,6 +217,8 @@ function Keep() {
     try { setBackup(readBackup(await file.text())); setSaid(''); } catch (error) { setSaid(words(error)); }
   };
   const restore = async () => {
+    takeChoices(backup!.posters);
+    void keep({ choices: choices() });
     try { setSaid((await setLibrary(() => backup!.library)) ? 'Restored.' : ''); } catch { setSaid('This backup is damaged, so nothing was restored.'); }
     setBackup(null);
   };

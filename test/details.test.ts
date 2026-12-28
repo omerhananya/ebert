@@ -158,3 +158,18 @@ test('colours of posters that are not on this phone are read once', async () => 
   await details.wantStrangers(['/ran.jpg'], () => false); // the page was left
   assert.equal(details.strangerLook('/ran.jpg'), undefined);
 });
+
+test('the poster of a film a page leads to is chosen ahead, once, and the film opens with it', async () => {
+  const { chosenFor, isSettled } = await import('../src/chosen.ts');
+  FILMS.Ahead = { tmdbId: 99999993, poster: '/ahead.jpg', others: [], runtime: 100, genres: [], crew, series: null };
+  const ahead = { title: 'Ahead', year: 1995, tmdbId: 99999993, poster: '/ahead.jpg' };
+  await details.wantChoices([ahead], () => false);
+  assert.equal(asked.length, 0); // the page was left
+  await details.wantChoices([ahead, ahead], () => true);
+  assert.equal(asked.length, 1);
+  assert.ok(isSettled(99999993));
+  assert.equal((await load(['choices'])).choices[99999993].poster, '/ahead.jpg');
+  details.shownAs({ ...film('Ahead'), tmdbId: 99999993 }, chosenFor(99999993)!.poster);
+  assert.equal(state.meta.ahead.poster, '/ahead.jpg');
+  assert.equal(state.looks.ahead.poster, '/ahead.jpg');
+});

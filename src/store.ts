@@ -1,4 +1,5 @@
 // What this phone keeps, and every change to it. What TMDB knows about films and people is gathered in details.ts.
+import { isSettled, remember, takeChoices, withChosen } from './chosen.ts';
 import { useEffect, useState } from 'preact/hooks';
 import { load, loadEach, one, remove, save, saveLibrary } from './db.ts';
 import { API } from './api.ts';
@@ -7,7 +8,7 @@ import { choose, emptyLibrary, joinSame, mergeDiary, mergePacks, type Film, type
 import type { Pack } from './pack.ts';
 import type { Look } from './art.ts';
 import type { Person } from './people.ts';
-import { isPast, type Meta } from './tmdb.ts';
+import { isPast, SHAPE, type Meta } from './tmdb.ts';
 
 interface PackFile { slug: string; hash: string; pack: Pack }
 
@@ -146,11 +147,14 @@ async function catchUp() {
 tabs?.addEventListener('message', () => void catchUp());
 
 export async function start() {
-  const saved = await load(['library', 'version', 'packFiles', 'member', 'requested', 'sorted', 'motion', 'shades', 'named', 'turns']);
+  const saved = await load(['library', 'version', 'packFiles', 'member', 'requested', 'sorted', 'motion', 'shades', 'named', 'turns', 'choices']);
   const { meta, looks, people } = await loadEach(['meta', 'looks', 'people']);
   // Packs saved in the first format cannot be shown. The new ones arrive with the next refresh.
   state.packFiles = (saved.packFiles ?? []).filter((f: PackFile) => f.pack.pillars);
-  state.meta = meta;
+  takeChoices(saved.choices);
+  // What was chosen before choices were kept by number.
+  for (const [id, one] of Object.entries(meta as Record<string, Meta>)) if (one.poster && one.shape === SHAPE && !isSettled(one.tmdbId)) remember(one.tmdbId, { poster: one.poster, empty: (looks as typeof state.looks)[id]?.place?.empty ?? 0, ...(one.own && { own: one.own, twin: one.twin }) }, one.at);
+  state.meta = Object.fromEntries(Object.entries(meta as Record<string, Meta>).map(([id, one]) => [id, withChosen(one)]));
   state.member = saved.member ?? '';
   state.requested = saved.requested ?? {};
   state.sorted = saved.sorted ?? {};

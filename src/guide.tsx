@@ -12,6 +12,7 @@ import { Beads } from './pages.tsx';
 import { By, clear, filmPath, Outside, Poster, tint, Top, useLook, useOpenTop, wasShown, printed } from './parts.tsx';
 import { openNew } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
+import { chosenFor, isSettled } from './chosen.ts';
 import { isRead, namedAs, shownAs, wantLarge, wantNamed, wantStrangers } from './details.ts';
 import { between, COOL, FRAME, PALE, WARM, WAVES } from './scene.ts';
 import { useStore } from './store.ts';
@@ -180,12 +181,12 @@ const HIDDEN = 0.45; // how far a large poster can move up, as a part of the pag
 function Films({ films, pillar }: { films: (Named & { text?: string })[]; pillar?: Pillar }) {
   const { library, meta, looks, named } = useStore();
   const rows = films.map((film, i) => {
-    const known = findFilm(library.films, film), own = known && meta[known.id]?.poster, other = named[namedAs(film)];
+    const known = findFilm(library.films, film), own = known && meta[known.id]?.poster, other = named[namedAs(film)], set = chosenFor(film.tmdbId);
     // The large one is the poster of the film's own page. Until that is chosen its place is dark, so that no other one shows first.
-    return { film, known, poster: own || (i ? other?.poster : other?.large?.poster) || null, waits: !own && !!other?.poster, empty: own ? isRead(known) ? looks[known.id].place?.empty ?? 0 : 0 : other?.large?.empty ?? 0 };
+    return { film, known, poster: own || set?.poster || (i ? other?.poster : other?.large?.poster) || null, waits: !own && !set && !!other?.poster, empty: set?.empty ?? (own ? isRead(known) ? looks[known.id].place?.empty ?? 0 : 0 : other?.large?.empty ?? 0) };
   });
   const which = films.map(namedAs).join(), unread = rows.filter((r) => r.poster && !(r.known && meta[r.known.id])).map((r) => r.poster!).join();
-  useEffect(() => { void wantNamed(films).then(() => wantLarge(films[0])); }, [which]);
+  useEffect(() => { void wantNamed(films).then(() => { if (!isSettled(films[0].tmdbId)) void wantLarge(films[0]); }); }, [which]);
   // Their colours are read ahead, so that their pages open with them.
   useEffect(() => { let here = true; if (unread) void wantStrangers(unread.split(','), () => here); return () => { here = false; }; }, [unread]);
   return (
