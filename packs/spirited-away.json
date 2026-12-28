@@ -1,0 +1,687 @@
+{
+  "film": {
+    "title": "Spirited Away",
+    "year": 2001,
+    "director": "Hayao Miyazaki",
+    "runtime": 125,
+    "letterboxd": "https://letterboxd.com/film/spirited-away/",
+    "tmdbId": 129
+  },
+  "sources": [
+    {
+      "id": "blackmoon",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "The Black Moon",
+      "year": 2002,
+      "access": "first-hand",
+      "url": "https://theblackmoon.com/Deadmoon/spiritedaway.html"
+    },
+    {
+      "id": "nausicaa-int",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Animage",
+      "year": 2001,
+      "access": "second-hand",
+      "url": "https://www.nausicaa.net/miyazaki/interviews/sen.html",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "soranews",
+      "person": "Hiromasa Yonebayashi",
+      "role": "filmmaker",
+      "job": "Key animator",
+      "outlet": "Twitter",
+      "year": 2020,
+      "access": "second-hand",
+      "url": "https://soranews24.com/2020/09/21/studio-ghibli-animator-reveals-the-secret-food-eaten-by-chihiros-parents-in-spirited-away/",
+      "quotedBy": "SoraNews24"
+    },
+    {
+      "id": "edinburgh",
+      "person": "Kate Weedy",
+      "role": "scholar",
+      "outlet": "FORUM, University of Edinburgh",
+      "year": 2018,
+      "access": "first-hand",
+      "url": "https://journals.ed.ac.uk/forum/article/download/2906/3952"
+    },
+    {
+      "id": "jumpcut",
+      "person": "Ayumi Suzuki",
+      "role": "scholar",
+      "outlet": "Jump Cut",
+      "year": 2009,
+      "access": "first-hand",
+      "url": "https://www.ejumpcut.org/archive/jc51.2009/SpiritedAway/"
+    },
+    {
+      "id": "jumpcut2",
+      "person": "Ayumi Suzuki",
+      "role": "scholar",
+      "outlet": "Jump Cut",
+      "year": 2009,
+      "access": "first-hand",
+      "url": "https://www.ejumpcut.org/archive/jc51.2009/SpiritedAway/2.html"
+    },
+    {
+      "id": "bfi",
+      "person": "Andrew Osmond",
+      "role": "critic",
+      "outlet": "Sight and Sound",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.bfi.org.uk/sight-and-sound/reviews/gods-monsters-spirited-away-reviewed-2003"
+    },
+    {
+      "id": "greydanus-2016",
+      "person": "Steven D. Greydanus",
+      "role": "critic",
+      "outlet": "Decent Films",
+      "year": 2016,
+      "access": "first-hand",
+      "url": "https://decentfilms.com/reviews/spiritedaway"
+    },
+    {
+      "id": "snider",
+      "person": "Eric D. Snider",
+      "role": "critic",
+      "outlet": "Film.com",
+      "year": 2012,
+      "access": "first-hand",
+      "url": "https://www.ericdsnider.com/re-views/spirited-away-2002/"
+    },
+    {
+      "id": "filmtracks",
+      "person": "Christian Clemmensen",
+      "role": "critic",
+      "outlet": "Filmtracks",
+      "year": 2009,
+      "access": "first-hand",
+      "url": "https://www.filmtracks.com/titles/spirited_away.html"
+    },
+    {
+      "id": "itu",
+      "person": "Ayşe Yörükoğlu",
+      "role": "scholar",
+      "outlet": "Istanbul Technical University",
+      "year": 2022,
+      "access": "first-hand",
+      "url": "https://polen.itu.edu.tr/bitstreams/b0e16800-6f8e-4f13-bd9b-5d6418f63bca/download"
+    },
+    {
+      "id": "theaterbyte",
+      "person": "Brandon A. Duhamel",
+      "role": "critic",
+      "outlet": "TheaterByte",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.theaterbyte.com/spirited-away-collectors-edition-blu-ray-review/"
+    },
+    {
+      "id": "dvdizzy",
+      "person": "Jake Lipson",
+      "role": "critic",
+      "outlet": "DVDizzy",
+      "year": 2005,
+      "access": "first-hand",
+      "url": "https://dvdizzy.com/spiritedaway.html"
+    },
+    {
+      "id": "takeshige",
+      "person": "Yoji Takeshige",
+      "role": "filmmaker",
+      "job": "Art director",
+      "outlet": "It’s Nice That",
+      "year": 2026,
+      "access": "first-hand",
+      "url": "https://www.itsnicethat.com/articles/yoji-takeshige-painting-the-worlds-of-studio-ghibli-publication-animation-050226"
+    },
+    {
+      "id": "nausicaa",
+      "person": "Rumi Hiiragi",
+      "role": "filmmaker",
+      "job": "Japanese voice of Chihiro",
+      "outlet": "Animage",
+      "year": 2001,
+      "access": "second-hand",
+      "url": "https://www.nausicaa.net/wiki/Spirited_Away_(Interviews)",
+      "quotedBy": "GhibliWiki"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "lines": [
+    {
+      "text": "For me, a bath house is a mysterious place in town.",
+      "person": "Hayao Miyazaki",
+      "source": "nausicaa-int"
+    },
+    {
+      "text": "She is willful and spoiled, very much like girls today.",
+      "person": "Rumi Hiiragi",
+      "source": "nausicaa"
+    },
+    {
+      "text": "I always keep in mind the atmosphere, light, and a sense of everyday life.",
+      "person": "Yoji Takeshige",
+      "source": "takeshige"
+    },
+    {
+      "text": "Chihiro is trembling and nervous, so there are a lot of key frames",
+      "person": "Hiromasa Yonebayashi",
+      "source": "soranews"
+    },
+    {
+      "text": "to make a true children’s film is a real daunting challenge",
+      "person": "Hayao Miyazaki",
+      "source": "blackmoon"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "An ordinary ten-year-old girl",
+      "notes": [
+        {
+          "text": "Miyazaki wanted to make a film that five young friends could enjoy. He created a heroine who is an ordinary girl. In his story, characters don’t grow up: they draw on something already inside them.",
+          "spoiler": "none",
+          "sources": [
+            "nausicaa-int"
+          ]
+        },
+        {
+          "text": "Miyazaki doesn’t intend to portray Yubaba, the witch who runs the bathhouse, as a simple villain. No one in the film can clearly be defined as the villain.",
+          "spoiler": "light",
+          "sources": [
+            "nausicaa-int",
+            "dvdizzy"
+          ]
+        },
+        {
+          "text": "Miyazaki likens the story to a girl coming to, say, Studio Ghibli and asking to work there. To her, the studio would look like a scary labyrinth. Finding your own place and being recognised there, he says, requires a lot of effort.",
+          "spoiler": "light",
+          "sources": [
+            "nausicaa-int"
+          ]
+        }
+      ],
+      "after": {
+        "text": "New characters and strands arrive halfway through, and Chihiro’s parents are almost forgotten. Yet that makes aesthetic sense, wrongfooting the audience. Or the film can feel like watching a series of unconnected dreams.",
+        "spoiler": "full",
+        "sources": [
+          "bfi",
+          "snider"
+        ]
+      }
+    },
+    "acting": {
+      "title": "A girl who isn’t cute",
+      "notes": [
+        {
+          "text": "Key animator Hiromasa Yonebayashi says Chihiro is trembling and nervous, so she takes a lot of key drawings. Her thin, gawky body and pipe-cleaner legs are an inspired design.",
+          "spoiler": "none",
+          "sources": [
+            "soranews",
+            "bfi"
+          ]
+        },
+        {
+          "text": "Yubaba’s head, large as it is, isn’t the same size in every scene. Miyazaki says it changes with his mood and hers.",
+          "spoiler": "none",
+          "sources": [
+            "blackmoon"
+          ]
+        },
+        {
+          "text": "Miyazaki didn’t want to make his heroine a pretty girl, yet at the beginning of the film was frustrated by what a dull girl she was. Chihiro is intentionally not cute or perky.",
+          "spoiler": "none",
+          "sources": [
+            "nausicaa-int",
+            "greydanus-2016"
+          ]
+        }
+      ],
+      "after": {
+        "text": "In the second half Chihiro turns active: she hitches up her uniform, runs along a treacherous pipe and climbs the bathhouse. As the film neared its end, Miyazaki was a bit relieved: she would be a charming woman.",
+        "spoiler": "full",
+        "sources": [
+          "bfi",
+          "nausicaa-int"
+        ]
+      }
+    },
+    "staging": {
+      "title": "A bathhouse for the gods",
+      "notes": [
+        {
+          "text": "For Miyazaki, a bathhouse is a mysterious place in town. He imagined Japanese gods going to one to rest for a few days, as people go to hot springs.",
+          "spoiler": "light",
+          "sources": [
+            "nausicaa-int"
+          ]
+        },
+        {
+          "text": "The bathhouse blends architecture from various periods and is furnished in lavish mosaic detail. Miyazaki says its artwork is all hand-drawn, given a little boost with digital technology.",
+          "spoiler": "none",
+          "sources": [
+            "bfi",
+            "blackmoon"
+          ]
+        },
+        {
+          "text": "Yoji Takeshige, the art director, says each background at Ghibli is painted after a search for the right colour. He is also conscious of humidity, and how it spreads light.",
+          "spoiler": "none",
+          "sources": [
+            "takeshige"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The bathhouse is Japanese except Yubaba’s top floor, with its Western carpets and doors. Her twin Zeniba lives in a simple small home, a thatched farmhouse where she pursues handicrafts.",
+        "spoiler": "full",
+        "sources": [
+          "jumpcut",
+          "jumpcut2",
+          "bfi"
+        ]
+      }
+    },
+    "camera": {
+      "title": "At Chihiro’s eye level",
+      "notes": [
+        {
+          "text": "From early on, the audience is at Chihiro’s eye level, to sink or swim in a fantasy world.",
+          "spoiler": "light",
+          "sources": [
+            "bfi"
+          ]
+        },
+        {
+          "text": "In hand-drawn animation the camera stays still while layers of drawings move beneath it. Miyazaki places the viewer’s gaze where someone could naturally be, so the drawn worlds feel like physical spaces.",
+          "spoiler": "none",
+          "sources": [
+            "edinburgh"
+          ]
+        },
+        {
+          "text": "At the start, Miyazaki uses moments more often found in live-action films than in animation.",
+          "spoiler": "none",
+          "sources": [
+            "jumpcut2"
+          ]
+        }
+      ],
+      "after": {
+        "text": "On the train, the camera tracks in on Chihiro’s face as she looks out. When Haku asks if Yubaba has noticed something precious was replaced, the film cuts between close-ups and a point-of-view shot.",
+        "spoiler": "full",
+        "sources": [
+          "edinburgh",
+          "jumpcut2"
+        ]
+      }
+    },
+    "sound": {
+      "title": "From delicate to bold",
+      "notes": [
+        {
+          "text": "Joe Hisaishi composed and conducted the score, and plays its piano himself. There is music in almost 60% of the film.",
+          "spoiler": "none",
+          "sources": [
+            "filmtracks",
+            "itu"
+          ]
+        },
+        {
+          "text": "In the tunnel early on, the reverberation surrounds you and sounds very lush. The wind accompanies Chihiro throughout the story.",
+          "spoiler": "light",
+          "sources": [
+            "theaterbyte",
+            "itu"
+          ]
+        },
+        {
+          "text": "The score’s delicacy gives way early on to bolder strokes. It is compelling and particularly dynamic. Or it can tire, with incessantly bright music and sudden shifts in fluffy orchestral bombast.",
+          "spoiler": "none",
+          "sources": [
+            "bfi",
+            "dvdizzy",
+            "filmtracks"
+          ]
+        }
+      ],
+      "after": {
+        "text": "No-Face has no voice, but steals other people’s. On the walk back through the tunnel, the reverberation gives the impression of another distinctive place, and the music ends as the family gets away.",
+        "spoiler": "full",
+        "sources": [
+          "itu"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Identity",
+      "words": [
+        "identity",
+        "own name",
+        "real name"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Yubaba takes Chihiro’s name. If Chihiro forgot it, she would never be able to go back.",
+          "spoiler": "full",
+          "sources": [
+            "jumpcut2"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "The film gives Chihiro a chance to connect to her nation’s roots. She swaps modern Western clothes for traditional Japanese ones.",
+          "spoiler": "light",
+          "sources": [
+            "greydanus-2016"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "Voice is strongly related to identity: a character’s muteness is used to express its loss.",
+          "spoiler": "light",
+          "sources": [
+            "itu"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Greed",
+      "words": [
+        "greed",
+        "greedy",
+        "profit"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "For Miyazaki, pigs symbolise greed, though they’re kind of likeable. No-Face grows fuller of greed as he eats greedy people.",
+          "spoiler": "full",
+          "sources": [
+            "blackmoon",
+            "jumpcut2"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Yubaba’s bathhouse is a place of greed and corruption, but customs, manners and rules matter there.",
+          "spoiler": "light",
+          "sources": [
+            "greydanus-2016"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "A run of close-ups and a point-of-view shot reveals how far Yubaba, dedicated to profit, has lost her heart.",
+          "spoiler": "full",
+          "sources": [
+            "jumpcut2"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The wind",
+      "notice": "Listen for it from the start: it accompanies Chihiro throughout.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "itu"
+      ]
+    },
+    {
+      "trigger": "A melody on the piano",
+      "notice": "Hear how it returns: flighty early on, often melancholy in the middle.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "filmtracks"
+      ]
+    },
+    {
+      "trigger": "The size of Yubaba’s head",
+      "notice": "It isn’t identical in every scene; Miyazaki says it changes with his mood and hers.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "blackmoon"
+      ]
+    },
+    {
+      "trigger": "Inside a train carriage",
+      "notice": "The camera seems to share the space of the carriage, as if sitting across from Chihiro.",
+      "pillar": "camera",
+      "spoiler": "light",
+      "sources": [
+        "edinburgh"
+      ]
+    },
+    {
+      "trigger": "Carpets and Western doors",
+      "notice": "Compare these rooms with the Japanese design of the rest of the building.",
+      "pillar": "staging",
+      "spoiler": "light",
+      "sources": [
+        "jumpcut"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does the story hold together?",
+      "views": [
+        {
+          "text": "The steady stream of imagination becomes exhausting, and there is no coherent narrative to latch onto.",
+          "spoiler": "light",
+          "quote": {
+            "text": "I grew bored and impatient.",
+            "source": "snider"
+          },
+          "sources": [
+            "snider"
+          ]
+        },
+        {
+          "text": "It can seem a world of randomly shifting realities, but there is nothing random or contradictory about the characters.",
+          "spoiler": "light",
+          "sources": [
+            "greydanus-2016"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Is the English dub good?",
+      "views": [
+        {
+          "text": "Terrific, and a great help in making the film more accessible to American audiences.",
+          "spoiler": "none",
+          "sources": [
+            "dvdizzy"
+          ]
+        },
+        {
+          "text": "A creditable effort, but it lacks the spontaneity of original animation soundtracks, and some of the ‘extra’ voices are weak.",
+          "spoiler": "none",
+          "sources": [
+            "bfi"
+          ]
+        },
+        {
+          "text": "The English voices sound flat and canned, so choose the Japanese track. The Japanese cast is superior all round.",
+          "spoiler": "none",
+          "sources": [
+            "theaterbyte"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "The flabby food Chihiro’s father eats is a coelacanth’s stomach, says animator Hiromasa Yonebayashi. It was retouched to be about three times more jelly-like.",
+      "spoiler": "light",
+      "sources": [
+        "soranews"
+      ]
+    },
+    {
+      "text": "After production started, Miyazaki realised his plot would make a film more than three hours long. He had to cut a lot and make a complete change.",
+      "spoiler": "none",
+      "sources": [
+        "nausicaa-int"
+      ]
+    },
+    {
+      "text": "For the scene where Haku is fed dango, animator Hiromasa Yonebayashi recalls, they all interacted with a large dog and observed how it moved.",
+      "spoiler": "light",
+      "sources": [
+        "soranews"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://www.theaterbyte.com/spirited-away-collectors-edition-blu-ray-review/"
+    },
+    "musicMinutes": {
+      "value": 76,
+      "sources": [
+        "itu"
+      ]
+    }
+  },
+  "reading": [
+    {
+      "title": "Miyazaki at the Hollywood Premiere",
+      "author": "Mark Vallen and Jeannine Thorpe",
+      "outlet": "The Black Moon",
+      "year": 2002,
+      "kind": "interview",
+      "minutes": 7,
+      "spoiler": "light",
+      "covers": "A press question and answer session with Miyazaki and Toshio Suzuki on religion, pigs, drawing and children.",
+      "url": "https://theblackmoon.com/Deadmoon/spiritedaway.html",
+      "sources": [
+        "blackmoon"
+      ]
+    },
+    {
+      "title": "“I wanted to make a movie they could enjoy.”",
+      "author": "Animage, translated by Ryoko Toyama",
+      "outlet": "Nausicaa.net",
+      "year": 2001,
+      "kind": "interview",
+      "minutes": 7,
+      "spoiler": "light",
+      "covers": "A fan translation of Miyazaki on his heroine, the bathhouse and the gods.",
+      "url": "https://www.nausicaa.net/miyazaki/interviews/sen.html",
+      "sources": [
+        "nausicaa-int"
+      ]
+    },
+    {
+      "title": "Gods and monsters: Spirited Away reviewed in 2003",
+      "author": "Andrew Osmond",
+      "outlet": "Sight and Sound",
+      "year": 2003,
+      "kind": "review",
+      "minutes": 5,
+      "spoiler": "full",
+      "covers": "A review covering the story, the theme of work, the bathhouse, the animation and the dub.",
+      "url": "https://www.bfi.org.uk/sight-and-sound/reviews/gods-monsters-spirited-away-reviewed-2003",
+      "sources": [
+        "bfi"
+      ]
+    },
+    {
+      "title": "A nightmare of capitalist Japan: Spirited Away",
+      "author": "Ayumi Suzuki",
+      "outlet": "Jump Cut",
+      "year": 2009,
+      "kind": "essay",
+      "minutes": 17,
+      "spoiler": "full",
+      "covers": "An essay reading the film through capitalism, labour, spirituality and identity.",
+      "url": "https://www.ejumpcut.org/archive/jc51.2009/SpiritedAway/",
+      "sources": [
+        "jumpcut"
+      ]
+    },
+    {
+      "title": "Chihiro Boards a Train",
+      "author": "Kate Weedy",
+      "outlet": "FORUM, University of Edinburgh",
+      "year": 2018,
+      "kind": "essay",
+      "minutes": 12,
+      "spoiler": "full",
+      "covers": "A close study of how the train scene’s camera placement and simple drawing affect the viewer.",
+      "url": "https://journals.ed.ac.uk/forum/article/download/2906/3952",
+      "sources": [
+        "edinburgh"
+      ]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Point-of-view shot",
+      "definition": "A shot from about where someone’s eyes would be, showing what they would see. We mostly see them looking just before it, or just after.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Close-up",
+      "said": [
+        "close-ups"
+      ],
+      "definition": "A framing that shows something large, most often a person’s head from the neck up, or a thing of about that size.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Tracking shot",
+      "said": [
+        "tracks in"
+      ],
+      "definition": "The frame travels through space: forwards, backwards, or to the side.",
+      "sources": [
+        "film-art"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Midnight Eye’s report of Miyazaki’s Paris press conference (2001) and Roger Ebert’s 2002 interview and review",
+      "why": "Both sites refused (403). The Midnight Eye text on the 1415 shots, the train scene and his influences is worth reading by hand."
+    },
+    {
+      "what": "Slant, DVD Talk, AWN’s interview with the English adapters, a paper on dubbed silences (ResearchGate) and the Five Colleges study of Hisaishi’s music",
+      "why": "The sites refused or asked for a human check. No Spirited Away interview with Hisaishi was found."
+    }
+  ]
+}
