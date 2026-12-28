@@ -1,9 +1,10 @@
 // Films: every film a band as wide as the screen, under a curtain in their colours.
 import type { CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, drawUnseen, FOLDS, foldsOf, PRINT, UNKNOWN, type Look } from './art.ts';
+import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, PRINT, UNKNOWN, type Look } from './art.ts';
 import { lookUp } from './find.ts';
 import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, standsAs, type Stands, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
+import { EACH, EASE_COMES } from './motion.ts';
 import { leadOn, sharedNotes } from './order.ts';
 import { atOnce, Glass, day, filmPath, Poster, printed, today, toTop, useOpenTop, wasSeen } from './parts.tsx';
 import { allOf, rolesOf } from './people.ts';
@@ -38,10 +39,17 @@ interface Placed extends Band { top: number; tall: number; size: number; text: n
 const posterOf = ({ id }: Film) => (state.meta[id] ? state.meta[id].poster : state.lost.has(id) ? null : undefined);
 
 /** How many lines a name takes at a size, by the average width of a letter. */
-function linesOf(title: string, size: number): number {
+function linesOf(title: string, size: number, room = 318, letter = 0.47): number {
   let lines = 1, at = 0;
-  for (const word of title.split(' ')) { const wide = (word.length + 1) * size * 0.47; if (at && at + wide > 318) { lines++; at = 0; } at += wide; }
+  for (const word of title.split(' ')) { const wide = (word.length + 1) * size * letter; if (at && at + wide > room) { lines++; at = 0; } at += wide; }
   return lines;
+}
+/** Without a poster the name is the picture: as large as its longest word and the `high` of the band allow. */
+function cardOf(title: string, high: number, least: number): number {
+  const longest = Math.max(...title.split(' ').map((word) => word.length));
+  let size = Math.min(132, 350 / (longest * 0.54));
+  while (size > least && linesOf(title, size, 366, 0.52) * size * 0.98 > high) size -= 2;
+  return Math.max(least, size);
 }
 /** Where every band lies. A name is set as large as it can be on two lines, and one that is longer takes the lines it needs. */
 function lay(bands: Band[], from = 0): Placed[] {
@@ -85,12 +93,13 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   const read = bare || (film ? isRead(film) : !!look);
   const [late, setLate] = useState(false);
   useEffect(() => { if (read || !near || !poster) return; const wait = setTimeout(() => setLate(true), 4000); return () => clearTimeout(wait); }, [read, near, poster]);
-  // Without a connection it is known almost at once that no poster comes. Then the curtain hangs on into the band, until one does.
+  // Without a connection it is known almost at once that no poster comes. Then the name takes its place, until one does.
   const path = film ? state.meta[film.id]?.poster : poster;
   const [came, setCame] = useState<string | null>(null), here = !!path && (came === path || wasSeen(path)), [waited, setWaited] = useState(false);
   useEffect(() => { if (here || !near) return; const wait = setTimeout(() => setWaited(true), navigator.onLine ? 4000 : 400); return () => clearTimeout(wait); }, [here, near]);
   const unseen = near && !here && (bare || waited), arrived = () => setCame(path ?? null);
-  const none = useCallback((g: CanvasRenderingContext2D, W: number, H: number, t: number) => drawUnseen(g, W, H, t, title, (look ?? UNKNOWN).colours, H - ((text + (note ? 62 : 38)) * W) / WIDE), [title, note, look, text]);
+  const name = useRef<HTMLSpanElement>(null), was = useRef(unseen);
+  useLayoutEffect(() => { if (was.current !== unseen && moving()) name.current!.animate({ opacity: [0, 1] }, { duration: EACH, easing: EASE_COMES }); was.current = unseen; }, [unseen]);
   // The picture is gone before its lettering begins, and before it ends.
   const ends = Math.min(place?.stop ?? 90, 90) * ROW * zoom - from + BEGINS, room = tall + BEGINS;
   const deep = Math.min(tall * 0.78, 138 + text), full = (text + 52) / deep;
@@ -111,7 +120,6 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   }, [top, extend, place, zoom]);
   const inside = (
     <>
-      {unseen && <Picture class="hanging" draw={none} />}
       {near && !bare && (
         <span class={(read || late) && !unseen ? 'shown' : 'shown waiting'} ref={box}>
           <span class="put" style={{ left: px(-(place?.left ?? 0) * WIDE * zoom), top: px(BEGINS - from), width: px(WIDE * zoom), height: px(high) }}>
@@ -121,7 +129,7 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
         </span>
       )}
       {near && <Picture class="seam" draw={seam} />}
-      <span class="band-name" style={{ '--size': size } as CSSProperties}><span>{printed(title)}</span>{note && <span class="caption">{note}</span>}{stands && <Stand of={stands} />}</span>
+      <span class={unseen ? 'band-name as-card' : 'band-name'} ref={name} style={{ '--size': unseen ? cardOf(title, tall - (note ? 62 : 38) - 14, size) : size } as CSSProperties}><span>{printed(title)}</span>{note && <span class="caption">{note}</span>}{stands && <Stand of={stands} />}</span>
       {near && stands !== undefined && <Reach stands={stands} colour={look?.colours[0] ?? PRINT} />}
     </>
   );

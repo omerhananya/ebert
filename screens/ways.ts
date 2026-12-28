@@ -395,14 +395,18 @@ test('without a connection the names on the shelf stand clear of the dark at its
   await own.close();
 });
 
-test('without a connection the curtain hangs on over the films whose posters are not there, and with one the posters are', async () => {
+test('without a connection a film on the Films page is its name, large and whole, and with one its poster', async () => {
   for (const online of [false, true]) {
     const { page, phone: own, errors } = await phone({ online });
     await visit(page, 'films');
-    if (online) { await page.getByRole('button', { name: 'Watched', exact: true }).tap(); await page.locator('.band .put img').first().waitFor(); await page.waitForTimeout(900); assert.equal(await page.locator('.band:has(.put img) > .hanging').count(), 0); } else {
-      await page.locator('.band > .hanging').first().waitFor();
-      const drawn = () => page.locator('.band > .hanging').evaluateAll((all) => (all as HTMLCanvasElement[]).slice(0, 2).map((c) => c.toDataURL()));
-      await until('they are drawn', async () => { const [a, b] = await drawn(); return a && b && a !== b; }); // no two films are the same
+    if (online) {
+      await page.getByRole('button', { name: 'Watched', exact: true }).tap();
+      await page.locator('.band .put img').first().waitFor(); await page.waitForTimeout(900);
+      assert.equal(await page.locator('.band:has(.put img) > .as-card').count(), 0);
+    } else {
+      await page.locator('.as-card').nth(1).waitFor();
+      const names = await page.locator('.as-card').evaluateAll((all) => all.map((one) => { const { left, right, top } = one.firstElementChild!.getBoundingClientRect(); return { name: one.textContent, size: parseFloat(getComputedStyle(one).fontSize), fits: left >= 0 && right <= innerWidth && top >= one.parentElement!.getBoundingClientRect().top }; }));
+      for (const one of names) assert.ok(one.size > 46 && one.fits, JSON.stringify(one));
     }
     assert.deepEqual(errors, []);
     await own.close();

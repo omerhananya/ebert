@@ -4,4 +4,4 @@ The curtain above takes the colours of the films shown and is drawn up while sea
 
 Someone whose whole name is in the search has a band too, above their films. It leads to their page.
 
-While its poster cannot be shown, the curtain hangs on into the band and ends above the name, in the film's colours, or grey until those are known. How the strips fall comes from the film's name, so no two films look the same.
+While its poster cannot be shown, the name is the picture: as large as its longest word and the band allow, on the ground, with nothing drawn.
