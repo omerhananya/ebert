@@ -1,0 +1,978 @@
+{
+  "film": {
+    "title": "Spirited Away",
+    "year": 2001,
+    "director": "Hayao Miyazaki",
+    "runtime": 125,
+    "letterboxd": "https://letterboxd.com/film/spirited-away/",
+    "tmdbId": 129
+  },
+  "sources": [
+    {
+      "id": "miyazaki-midnighteye",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Midnight Eye",
+      "year": 2002,
+      "access": "first-hand",
+      "url": "https://www.midnighteye.com/interviews/hayao-miyazaki/"
+    },
+    {
+      "id": "nausicaa-interviews",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Animage",
+      "year": 2001,
+      "access": "second-hand",
+      "url": "https://www.nausicaa.net/wiki/Spirited_Away_(Interviews)",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "miyazaki-combustible",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Combustible Celluloid",
+      "year": 2002,
+      "access": "first-hand",
+      "url": "https://combustiblecelluloid.com/interviews/miyazaki.shtml"
+    },
+    {
+      "id": "hiiragi-bunshun-4",
+      "person": "Rumi Hiiragi",
+      "role": "filmmaker",
+      "job": "Voice of Chihiro",
+      "outlet": "Bunshun Online",
+      "year": 2023,
+      "access": "first-hand",
+      "url": "https://bunshun.jp/articles/-/59910?page=4"
+    },
+    {
+      "id": "hiiragi-bunshun",
+      "person": "Rumi Hiiragi",
+      "role": "filmmaker",
+      "job": "Voice of Chihiro",
+      "outlet": "Bunshun Online",
+      "year": 2023,
+      "access": "first-hand",
+      "url": "https://bunshun.jp/articles/-/59910?page=3"
+    },
+    {
+      "id": "yonebayashi-sora",
+      "person": "Hiromasa Yonebayashi",
+      "role": "filmmaker",
+      "job": "Key animator",
+      "outlet": "Twitter",
+      "year": 2020,
+      "access": "second-hand",
+      "url": "https://soranews24.com/2020/09/21/studio-ghibli-animator-reveals-the-secret-food-eaten-by-chihiros-parents-in-spirited-away/",
+      "quotedBy": "SoraNews24"
+    },
+    {
+      "id": "gashuin-bunshun",
+      "person": "Tatsuya Gashuin",
+      "role": "filmmaker",
+      "job": "Voice of the frog, Aogaeru",
+      "outlet": "Bunshun Online",
+      "year": 2021,
+      "access": "first-hand",
+      "url": "https://bunshun.jp/articles/-/44524"
+    },
+    {
+      "id": "gashuin-bunshun-2",
+      "person": "Tatsuya Gashuin",
+      "role": "filmmaker",
+      "job": "Voice of the frog, Aogaeru",
+      "outlet": "Bunshun Online",
+      "year": 2021,
+      "access": "first-hand",
+      "url": "https://bunshun.jp/articles/-/44524?page=2"
+    },
+    {
+      "id": "kimura-bunshun-1",
+      "person": "Yumi Kimura",
+      "role": "filmmaker",
+      "job": "Composer and singer of the closing song",
+      "outlet": "Bunshun Online",
+      "year": 2022,
+      "access": "first-hand",
+      "url": "https://bunshun.jp/articles/-/51277"
+    },
+    {
+      "id": "kimura-bunshun-2",
+      "person": "Yumi Kimura",
+      "role": "filmmaker",
+      "job": "Composer and singer of the closing song",
+      "outlet": "Bunshun Online",
+      "year": 2022,
+      "access": "first-hand",
+      "url": "https://bunshun.jp/articles/-/51277?page=2"
+    },
+    {
+      "id": "hewitt-nausicaa",
+      "person": "Cindy Davis Hewitt and Donald H. Hewitt",
+      "role": "filmmaker",
+      "job": "Writers of the English dialogue",
+      "outlet": "Nausicaa.net",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.nausicaa.net/miyazaki/interviews/hewitt_interview.html"
+    },
+    {
+      "id": "kataama-softimage",
+      "person": "Mitsunori Kataama",
+      "role": "filmmaker",
+      "job": "3D-CG supervisor",
+      "outlet": "Softimage",
+      "year": 2002,
+      "access": "second-hand",
+      "url": "https://xsisupport.com/2018/02/16/",
+      "quotedBy": "eX-SI"
+    },
+    {
+      "id": "takeshige-nicethat",
+      "person": "Yoji Takeshige",
+      "role": "filmmaker",
+      "job": "Art director",
+      "outlet": "It’s Nice That",
+      "year": 2026,
+      "access": "first-hand",
+      "url": "https://www.itsnicethat.com/articles/yoji-takeshige-painting-the-worlds-of-studio-ghibli-publication-animation-050226"
+    },
+    {
+      "id": "sightsound-review",
+      "person": "Andrew Osmond",
+      "role": "critic",
+      "outlet": "Sight and Sound",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.bfi.org.uk/sight-and-sound/reviews/gods-monsters-spirited-away-reviewed-2003"
+    },
+    {
+      "id": "snider-cornelius",
+      "person": "Eric D. Snider",
+      "role": "critic",
+      "outlet": "Film.com",
+      "year": 2012,
+      "access": "first-hand",
+      "url": "https://www.ericdsnider.com/?p=45516"
+    },
+    {
+      "id": "salon",
+      "person": "Andrew O’Hehir",
+      "role": "critic",
+      "outlet": "Salon",
+      "year": 2002,
+      "access": "first-hand",
+      "url": "https://www.salon.com/ent/movies/review/2002/09/25/spirited/"
+    },
+    {
+      "id": "variety-elley",
+      "person": "Derek Elley",
+      "role": "critic",
+      "outlet": "Variety",
+      "year": 2002,
+      "access": "first-hand",
+      "url": "https://www.variety.com/review/VE1117917040"
+    },
+    {
+      "id": "deepfocus",
+      "person": "Brian Eggert",
+      "role": "critic",
+      "outlet": "Deep Focus Review",
+      "year": 2011,
+      "access": "first-hand",
+      "url": "https://deepfocusreview.com/reviews/spirited-away"
+    },
+    {
+      "id": "rte-review",
+      "person": "Luke McManus",
+      "role": "critic",
+      "outlet": "RTÉ",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.rte.ie/entertainment/movie-reviews/2003/0911/446457-spiritedaway/"
+    },
+    {
+      "id": "crimson-score",
+      "person": "Clara V. Nguyen",
+      "role": "critic",
+      "outlet": "The Harvard Crimson",
+      "year": 2021,
+      "access": "first-hand",
+      "url": "https://www.thecrimson.com/article/2021/7/31/spirited-away-score-20th/"
+    },
+    {
+      "id": "hisaishi-cso",
+      "person": "Jon Burlingame",
+      "role": "critic",
+      "outlet": "Chicago Symphony Orchestra",
+      "year": 2026,
+      "access": "first-hand",
+      "url": "https://cso.org/experience/article/28716/known-for-his-film-scores-joe-hisaishi-is-as"
+    },
+    {
+      "id": "highdefdigest",
+      "person": "Michael S. Palmer",
+      "role": "critic",
+      "outlet": "High Def Digest",
+      "year": 2015,
+      "access": "first-hand",
+      "url": "https://bluray.highdefdigest.com/19656/spiritedaway.html"
+    },
+    {
+      "id": "skwigly",
+      "person": "Zoe Crombie",
+      "role": "critic",
+      "outlet": "Skwigly",
+      "year": 2026,
+      "access": "first-hand",
+      "url": "https://www.skwigly.co.uk/spirited-away-25-years/"
+    },
+    {
+      "id": "nausicaa-reviews",
+      "person": "Peter Bradshaw",
+      "role": "critic",
+      "outlet": "The Guardian",
+      "year": 2003,
+      "access": "second-hand",
+      "url": "https://www.nausicaa.net/miyazaki/sen/reviews.html",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "edinburgh-forum",
+      "person": "Kate Weedy",
+      "role": "scholar",
+      "outlet": "FORUM, University of Edinburgh",
+      "year": 2018,
+      "access": "first-hand",
+      "url": "https://journals.ed.ac.uk/forum/article/download/2906/3952"
+    },
+    {
+      "id": "empire-parkinson",
+      "person": "Patrick Peters",
+      "role": "critic",
+      "outlet": "Empire",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.empireonline.com/movies/reviews/spirited-away-review/"
+    },
+    {
+      "id": "hewitt-nausicaa2",
+      "person": "Cindy Davis Hewitt and Donald H. Hewitt",
+      "role": "filmmaker",
+      "job": "Writers of the English dialogue",
+      "outlet": "Nausicaa.net",
+      "year": 2005,
+      "access": "first-hand",
+      "url": "https://nausicaa.net/miyazaki/interviews/hewitt_interview2.html"
+    },
+    {
+      "id": "napier-tufts",
+      "person": "Susan Napier",
+      "role": "scholar",
+      "outlet": "Tufts Now",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://now.tufts.edu/2019/02/04/fantastic-worlds-hayao-miyazaki"
+    },
+    {
+      "id": "hisaishi-quoted",
+      "person": "Joe Hisaishi",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Dr Benjamin Tassie, Substack",
+      "year": 2026,
+      "access": "second-hand",
+      "url": "https://benjamintassie.substack.com/p/spirited-away-joe-hisaishi-and-the",
+      "quotedBy": "Dr Benjamin Tassie, Substack"
+    },
+    {
+      "id": "hisaishi-tassie",
+      "person": "Benjamin Tassie",
+      "role": "scholar",
+      "outlet": "Substack",
+      "year": 2026,
+      "access": "first-hand",
+      "url": "https://benjamintassie.substack.com/p/spirited-away-joe-hisaishi-and-the"
+    },
+    {
+      "id": "yamashita-fullfrontal",
+      "person": "Akihiko Yamashita",
+      "role": "filmmaker",
+      "job": "Key animator",
+      "outlet": "Full Frontal",
+      "year": 2023,
+      "access": "first-hand",
+      "url": "https://fullfrontal.moe/akihiko-yamashita/"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    },
+    {
+      "id": "miyazaki-proposal",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "The Purpose of the Film",
+      "year": 2001,
+      "access": "second-hand",
+      "url": "https://www.nausicaa.net/miyazaki/sen/proposal.html",
+      "quotedBy": "Nausicaa.net"
+    }
+  ],
+  "lines": [
+    {
+      "text": "The film makes itself and I have no choice but to follow.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-midnighteye"
+    },
+    {
+      "text": "I created a heroine who is an ordinary girl",
+      "person": "Hayao Miyazaki",
+      "source": "nausicaa-interviews"
+    },
+    {
+      "text": "Chihiro is trembling and nervous, so there are a lot of key frames",
+      "person": "Hiromasa Yonebayashi",
+      "source": "yonebayashi-sora"
+    },
+    {
+      "text": "A word has power.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-proposal"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "An ordinary girl",
+      "notes": [
+        {
+          "text": "Miyazaki realised that no films spoke directly to a friend’s daughter, a girl of about ten. He says of Chihiro: “I created a heroine who is an ordinary girl”. Chihiro mingles cuteness, wonderment, anger and feistiness all in one character.",
+          "spoiler": "none",
+          "quote": {
+            "text": "I created a heroine who is an ordinary girl",
+            "source": "nausicaa-interviews"
+          },
+          "sources": [
+            "miyazaki-midnighteye",
+            "nausicaa-interviews",
+            "variety-elley"
+          ]
+        },
+        {
+          "text": "Miyazaki starts work without a finished story, which develops as he draws the storyboards. “The film makes itself and I have no choice but to follow.” What unfolds is more like the arbitrary, symbolic language of dream than what usually happens on film.",
+          "spoiler": "none",
+          "quote": {
+            "text": "The film makes itself and I have no choice but to follow.",
+            "source": "miyazaki-midnighteye"
+          },
+          "sources": [
+            "miyazaki-midnighteye",
+            "salon"
+          ]
+        },
+        {
+          "text": "Yubaba, the fearsome witch who runs the bathhouse, takes away your name when she signs you up, and gives you a new one. Miyazaki doesn’t intend her as a simple villain. She has many employees, a son, and her own desires, and she suffers because of them.",
+          "spoiler": "light",
+          "sources": [
+            "salon",
+            "nausicaa-interviews"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Miyazaki points to two portraits of Chihiro: the vulnerable little girl in the back of the car, and the girl full of life in the final scene. Does she remember what she has seen? We have a guess, because she still has the little hair tie, and it glints.",
+        "spoiler": "full",
+        "sources": [
+          "miyazaki-midnighteye",
+          "napier-tufts"
+        ]
+      }
+    },
+    "acting": {
+      "title": "A nervous, clumsy girl",
+      "notes": [
+        {
+          "text": "Chihiro trembles and is nervous, says the animator Hiromasa Yonebayashi, so she takes a lot of key drawings. Haku moves quickly and stops suddenly, so he takes few. Chihiro’s fearful, clinging behaviour is well observed, though the cartoon acting can’t match that of the best US studios.",
+          "spoiler": "none",
+          "sources": [
+            "yonebayashi-sora",
+            "sightsound-review"
+          ]
+        },
+        {
+          "text": "Cindy and Donald Hewitt, who wrote the English dialogue, count the syllables available for each line, then write three, four, sometimes ten options. The dub is a creditable effort, though it lacks the spontaneity of original animation soundtracks. It can also feel a little hokey at times.",
+          "spoiler": "none",
+          "sources": [
+            "hewitt-nausicaa2",
+            "sightsound-review",
+            "highdefdigest"
+          ]
+        },
+        {
+          "text": "Rumi Hiiragi, the voice of Chihiro, felt that the two of them were alike: a bit slow and clumsy. Chihiro’s lines were full of dots, exclamation marks and question marks. For a fall, Hiiragi imagined falling, and what sound that would bring out.",
+          "spoiler": "none",
+          "sources": [
+            "hiiragi-bunshun-4",
+            "hiiragi-bunshun"
+          ]
+        }
+      ],
+      "after": {
+        "text": "A month before release, Hiiragi recorded the last part again, starting where Chihiro helps the wounded Haku. Miyazaki wanted a firmer voice for the second half. For Chihiro and Haku’s fall, Miyazaki told the animator Akihiko Yamashita it should feel like “they were floating in their own happiness”.",
+        "spoiler": "full",
+        "sources": [
+          "hiiragi-bunshun-4",
+          "yamashita-fullfrontal"
+        ],
+        "quote": {
+          "text": "they were floating in their own happiness",
+          "source": "yamashita-fullfrontal"
+        }
+      }
+    },
+    "staging": {
+      "title": "A bathhouse for the gods",
+      "notes": [
+        {
+          "text": "Miyazaki had been thinking since childhood of a film set in a bathhouse. In one there was a small door next to the bath tub, and he wondered what was behind it. In his film, Japanese gods come to rest for a few days, and wish they could stay longer.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-midnighteye",
+            "nausicaa-interviews"
+          ]
+        },
+        {
+          "text": "Miyazaki has always been interested in the pseudo-Western buildings at a park in Tokyo, where he feels nostalgic near closing time. The bathhouse blends architecture from various periods, with detail down to the patterns on the cushions. Yubaba’s ornate office brings in the Rococo style.",
+          "spoiler": "none",
+          "sources": [
+            "nausicaa-interviews",
+            "sightsound-review",
+            "skwigly"
+          ]
+        },
+        {
+          "text": "When backgrounds are painted for Miyazaki, says the art director Yoji Takeshige, the director’s guidance is “Make it scenery that looks familiar.” Here the landscape around the hulking bathhouse looks completely different every time we see it.",
+          "spoiler": "none",
+          "quote": {
+            "text": "Make it scenery that looks familiar.",
+            "source": "takeshige-nicethat"
+          },
+          "sources": [
+            "takeshige-nicethat",
+            "salon"
+          ]
+        }
+      ],
+      "after": {
+        "text": "When a river near Miyazaki’s home in the countryside was cleaned, a bicycle stuck out of the water. It was terribly difficult to pull out, heavy with years of dirt. Chihiro helps to dislodge one from the stink spirit, who is revealed to be a polluted river spirit.",
+        "spoiler": "full",
+        "sources": [
+          "miyazaki-midnighteye",
+          "deepfocus"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Mostly drawn by hand",
+      "notes": [
+        {
+          "text": "Much of the animation has eight distinct frames a second. With fewer frames, faces can’t be animated as intricately, but there are other ways to convey feelings. When a very filthy, stinky god comes in, Chihiro’s hair goes straight out in response.",
+          "spoiler": "light",
+          "sources": [
+            "sightsound-review",
+            "napier-tufts"
+          ]
+        },
+        {
+          "text": "Miyazaki sees no need to speed up the tempo to keep an audience involved. The first 40 minutes have a powerful narrative drive, sweeping us from one discovery to another. Later the film loses its momentum for a while, but it recovers.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-combustible",
+            "variety-elley"
+          ]
+        },
+        {
+          "text": "Miyazaki says of one short shot, a point of view as the car passes by: “That type of shot is impossible to do by hand”. The 3D supervisor Mitsunori Kataama’s team added depth by mapping hand-made backgrounds on to 3D models. As Haku leads Chihiro through flowers, computers provide depth.",
+          "spoiler": "none",
+          "quote": {
+            "text": "That type of shot is impossible to do by hand",
+            "source": "miyazaki-combustible"
+          },
+          "sources": [
+            "miyazaki-combustible",
+            "kataama-softimage",
+            "skwigly"
+          ]
+        }
+      ],
+      "after": {
+        "text": "For Miyazaki the end of the film is Chihiro’s train ride. He wanted no mountains or forest outside: most people who remember their first ride alone remember nothing of the landscape. The camera appears to be inside the carriage. In the scene’s final shot it tracks in on her face.",
+        "spoiler": "full",
+        "sources": [
+          "miyazaki-midnighteye",
+          "edinburgh-forum"
+        ]
+      }
+    },
+    "sound": {
+      "title": "A piano for Chihiro",
+      "notes": [
+        {
+          "text": "Chihiro’s piano theme is called One Summer’s Day. It first plays on the drive to her new home, and the measured piano seems indifferent to her petulant complaints. After a wrong turn the tempo takes off, and jolts of brass and percussion feel like bumps in the road.",
+          "spoiler": "none",
+          "sources": [
+            "hisaishi-cso",
+            "crimson-score"
+          ]
+        },
+        {
+          "text": "Hisaishi, the composer, rewrote Yubaba’s theme many times. Miyazaki always demands two opposing sides, Hisaishi says, so “I couldn’t just write her as a scary old woman”. Her music has a piano played only at its extreme top and bottom, and sounds almost triumphant and uneasy at once.",
+          "spoiler": "none",
+          "quote": {
+            "text": "I couldn’t just write her as a scary old woman",
+            "source": "hisaishi-quoted"
+          },
+          "sources": [
+            "hisaishi-quoted",
+            "hisaishi-tassie"
+          ]
+        },
+        {
+          "text": "Yumi Kimura sings the closing song. The trailer had slightly unsettling music by Hisaishi, as Chihiro fled through the dark, and Kimura asked Miyazaki whether the song would fit. Its melody is not heard earlier in the film. Many people told Kimura that this deepened the impression.",
+          "spoiler": "none",
+          "sources": [
+            "kimura-bunshun-1",
+            "kimura-bunshun-2"
+          ]
+        }
+      ],
+      "after": {
+        "text": "In the stink spirit’s scene the music has something of gagaku, the ancient Japanese court music. On the train there is no dialogue, and layers of piano and strings overlap as gently as the waves outside. They fill the silence, and somehow make each shot feel emptier.",
+        "spoiler": "full",
+        "sources": [
+          "hisaishi-tassie",
+          "crimson-score"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Greed",
+      "words": [
+        "greed",
+        "glutton"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "No-Face hands gold nuggets to the bathhouse workers and leaves grasping chaos behind. Reacting to that greed, he consumes everyone in his path.",
+          "spoiler": "full",
+          "sources": [
+            "rte-review",
+            "deepfocus"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "A mention of Japan’s bubble economy foreshadows the gluttony of No-Face and Chihiro’s parents, and the great baby ensconced among painted mountains and palaces.",
+          "spoiler": "full",
+          "sources": [
+            "sightsound-review"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "When greed leads No-Face on a rampage, frantic passages overwhelm the previously unassuming music.",
+          "spoiler": "full",
+          "sources": [
+            "crimson-score"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Work",
+      "words": [
+        "labour",
+        "a job",
+        "let me work"
+      ],
+      "links": [
+        {
+          "pillar": "acting",
+          "text": "As Chihiro strives to clean a stinking god, she stumbles, bangs her head and trudges through slime, redefining the labour as her own.",
+          "spoiler": "light",
+          "sources": [
+            "sightsound-review"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "In the boiler room six-armed Kamaji concocts bath potions, while soot sprites, little balls of black with eyes, shovel his coal.",
+          "spoiler": "light",
+          "sources": [
+            "deepfocus"
+          ]
+        },
+        {
+          "pillar": "story",
+          "text": "Miyazaki says the story resembles that of a girl asking to work at Ghibli. The once weak Chihiro builds an identity through toil.",
+          "spoiler": "light",
+          "sources": [
+            "nausicaa-interviews",
+            "sightsound-review"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nostalgia",
+      "words": [
+        "nostalg"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "On the way to a new house, Chihiro loses herself in nostalgic images of spirits and faraway lands.",
+          "spoiler": "light",
+          "sources": [
+            "deepfocus"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Miyazaki likens the film’s world to a park where he feels nostalgic. The spirit world holds nostalgic flourishes of Chihiro’s cultural past.",
+          "spoiler": "none",
+          "sources": [
+            "nausicaa-interviews",
+            "deepfocus"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "The main theme carries nostalgia and the loss of childhood. Towards the end, the lilting waltz rhythm of the piece Reprise balances nostalgia and novelty.",
+          "spoiler": "light",
+          "sources": [
+            "hisaishi-tassie",
+            "crimson-score"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "A drive to a new home",
+      "notice": "The measured piano, which seems indifferent to Chihiro’s petulant complaints.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "crimson-score"
+      ]
+    },
+    {
+      "trigger": "Chihiro’s father calling her",
+      "notice": "Chihiro replies only the second time. Many of Miyazaki’s staff told him to make it three.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "miyazaki-midnighteye"
+      ]
+    },
+    {
+      "trigger": "The hulking bathhouse",
+      "notice": "The landscape around it, which looks completely different every time we see it.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "salon"
+      ]
+    },
+    {
+      "trigger": "A massive shape at the lift",
+      "notice": "The little squeaking sounds the Radish Spirit makes when he walks.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "salon"
+      ]
+    },
+    {
+      "trigger": "The look of the waves",
+      "notice": "The texture. To express the look of the waves accurately, Mitsunori Kataama’s team created a digital tool that would generate it.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "kataama-softimage"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does the story hold together?",
+      "views": [
+        {
+          "text": "There is no coherent narrative to latch onto, and the steady stream of imagination becomes exhausting. It is like watching “a series of unconnected dreams”.",
+          "spoiler": "full",
+          "quote": {
+            "text": "a series of unconnected dreams",
+            "source": "snider-cornelius"
+          },
+          "sources": [
+            "snider-cornelius"
+          ]
+        },
+        {
+          "text": "New characters arrive halfway through, and Chihiro’s parents are almost forgotten. Yet “why shouldn’t Chihiro’s adventures wrongfoot the audience?” The unpredictability can be wearing, but also bracing.",
+          "spoiler": "full",
+          "quote": {
+            "text": "why shouldn’t Chihiro’s adventures wrongfoot the audience?",
+            "source": "sightsound-review"
+          },
+          "sources": [
+            "sightsound-review"
+          ]
+        },
+        {
+          "text": "So much goes on in the story that it’s impossible to sum up, but it is utterly involving from the very start.",
+          "spoiler": "full",
+          "sources": [
+            "nausicaa-reviews"
+          ]
+        },
+        {
+          "text": "The plot is “gloriously labyrinthine”. There is a dip midway through, yet the fantasy is captivating.",
+          "spoiler": "full",
+          "quote": {
+            "text": "gloriously labyrinthine",
+            "source": "empire-parkinson"
+          },
+          "sources": [
+            "empire-parkinson"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Does Chihiro grow up?",
+      "views": [
+        {
+          "text": "Miyazaki says it isn’t a story in which the characters grow up. They draw on something already inside them, brought out by the circumstances.",
+          "spoiler": "full",
+          "sources": [
+            "nausicaa-interviews"
+          ]
+        },
+        {
+          "text": "Chihiro does not grow up through the events of the plot. She becomes a better version of her child self.",
+          "spoiler": "full",
+          "sources": [
+            "deepfocus"
+          ]
+        },
+        {
+          "text": "Miyazaki told Hiiragi that it was the story of Chihiro’s growth, and wanted a firmer voice in the second half.",
+          "spoiler": "full",
+          "sources": [
+            "hiiragi-bunshun-4"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Does the ending need words?",
+      "views": [
+        {
+          "text": "The added words really change the film: now Chihiro says she can handle it. The original says we don’t know, and we have to use our imagination.",
+          "spoiler": "full",
+          "sources": [
+            "napier-tufts"
+          ]
+        },
+        {
+          "text": "Many reviews the Hewitts read mentioned how abrupt the ending felt. For the English dub they wrote a short one. Adapting a film to another language, they say, is a fluid thing.",
+          "spoiler": "full",
+          "sources": [
+            "hewitt-nausicaa2",
+            "hewitt-nausicaa"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Spirited Away was the first feature film for which Yonebayashi drew key frames, and he was nervous. For the part where Haku is fed a dumpling, the team all interacted with a large dog and observed how it moved.",
+      "spoiler": "light",
+      "sources": [
+        "yonebayashi-sora"
+      ]
+    },
+    {
+      "text": "During the recording Miyazaki’s stomach rumbled. The sound rang through the studio, and the take was no good. Hiiragi had brought snacks and gave him one, and he was bashfully pleased.",
+      "spoiler": "none",
+      "sources": [
+        "hiiragi-bunshun"
+      ]
+    },
+    {
+      "text": "In February 2001 someone from Ghibli told Yumi Kimura that Miyazaki wanted to use that song in Spirited Away. Then Miyazaki came to the telephone, and Kimura asked him which song he meant.",
+      "spoiler": "none",
+      "sources": [
+        "kimura-bunshun-1"
+      ]
+    },
+    {
+      "text": "Miyazaki apologised to Tatsuya Gashuin that the part, a frog, was not human. When one take sounded human, Gashuin fetched a toy frog from the dressing room, and the new take was approved.",
+      "spoiler": "none",
+      "sources": [
+        "gashuin-bunshun",
+        "gashuin-bunshun-2"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://bluray.highdefdigest.com/19656/spiritedaway.html"
+    }
+  },
+  "reading": [
+    {
+      "title": "Hayao Miyazaki",
+      "author": "Tom Mes",
+      "outlet": "Midnight Eye",
+      "year": 2002,
+      "kind": "interview",
+      "minutes": 12,
+      "spoiler": "full",
+      "covers": "Miyazaki on working without a script, Chihiro, the river god and the train.",
+      "paywalled": false,
+      "url": "https://www.midnighteye.com/interviews/hayao-miyazaki/",
+      "sources": [
+        "miyazaki-midnighteye"
+      ]
+    },
+    {
+      "title": "Gods and monsters: Spirited Away reviewed in 2003",
+      "author": "Andrew Osmond",
+      "outlet": "Sight and Sound",
+      "year": 2003,
+      "kind": "review",
+      "minutes": 6,
+      "spoiler": "full",
+      "covers": "The film’s world, its idea of work, its structure and its animation.",
+      "paywalled": false,
+      "url": "https://www.bfi.org.uk/sight-and-sound/reviews/gods-monsters-spirited-away-reviewed-2003",
+      "sources": [
+        "sightsound-review"
+      ]
+    },
+    {
+      "title": "Chihiro Boards a Train: Perceptual Modulation in the Films of Studio Ghibli",
+      "author": "Kate Weedy",
+      "outlet": "FORUM, University of Edinburgh",
+      "year": 2018,
+      "kind": "essay",
+      "minutes": 18,
+      "spoiler": "full",
+      "covers": "A close analysis of the train scene and how it is framed.",
+      "paywalled": false,
+      "url": "https://journals.ed.ac.uk/forum/article/download/2906/3952",
+      "sources": [
+        "edinburgh-forum"
+      ]
+    },
+    {
+      "title": "Spirited Away",
+      "author": "Andrew O’Hehir",
+      "outlet": "Salon",
+      "year": 2002,
+      "kind": "review",
+      "minutes": 5,
+      "spoiler": "full",
+      "covers": "The bathhouse and its guests, and how the story follows the logic of a dream.",
+      "paywalled": false,
+      "url": "https://www.salon.com/ent/movies/review/2002/09/25/spirited/",
+      "sources": [
+        "salon"
+      ]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Storyboard",
+      "said": [
+        "storyboards"
+      ],
+      "definition": "Drawings of the shots, like a comic strip, with notes, made to plan a film.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Tracking shot",
+      "said": [
+        "tracks in on"
+      ],
+      "definition": "The frame travels through space: forwards, backwards, or to the side.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Dubbing",
+      "said": [
+        "The dub"
+      ],
+      "definition": "Talk that is recorded afterwards in a studio, by the same actors or in another language.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Point-of-view shot",
+      "said": [
+        "a point of view as the car passes by"
+      ],
+      "definition": "A shot from about where someone’s eyes would be, showing what they would see. We mostly see them looking just before it, or just after.",
+      "sources": [
+        "film-art"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Roger Ebert’s Great Movies essay, 2002 review and 2002 interview with Miyazaki on RogerEbert.com",
+      "why": "The site refused (403); worth reading by hand."
+    },
+    {
+      "what": "James W. Boyd and Tetsuya Nishimura, “Shinto Perspectives in Miyazaki’s Anime Film Spirited Away”",
+      "why": "Only the abstract opened; the full text refused (403)."
+    },
+    {
+      "what": "Animation World Network’s two articles on the American release and the English script",
+      "why": "The site refused (403)."
+    },
+    {
+      "what": "Matteo Nahum’s Berklee thesis on Joe Hisaishi’s Spirited Away score",
+      "why": "The archive answered with a connection check instead of the text."
+    },
+    {
+      "what": "The exact year of the Mitsunori Kataama interview",
+      "why": "The page is a 2018 repost and does not show when the interview was first published. The 2002 in the pack is uncertain and should be checked by hand."
+    }
+  ]
+}
