@@ -67,6 +67,15 @@ test('a chapter opened from a term leads back to the very page the term was on',
   assert.equal(up(walk('guide', 'guide/telling', 'guide/suspense', 'guide/time')), 'guide/telling');
 });
 
+test('someone found in the search goes back to it, and one of their films goes back to them', () => {
+  const path = walk('films', 'person/1158', 'film/heat', 'film/heat/camera');
+  assert.deepEqual(path, ['films', 'person/1158', 'film/heat', 'film/heat/camera']);
+  const seen = [];
+  for (let at = path; at.length > 1;) { at = plan(at, up(at)).path; seen.push(at.at(-1)); }
+  assert.deepEqual(seen, ['film/heat', 'person/1158', 'films']);
+  assert.deepEqual(above('person/1158'), ['films']);
+});
+
 test('watching from Tonight ends on the film, one step from Tonight', () => {
   const path = walk('', 'film/heat/before', 'film/heat/watch', 'film/heat/finished', 'film/heat/moments', 'film/heat');
   assert.deepEqual(path, ['', 'film/heat']);

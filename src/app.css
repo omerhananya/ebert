@@ -551,6 +551,12 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .seam { position: absolute; left: 0; top: 0; height: calc(54 * var(--u)); }
 .band-name { position: absolute; left: var(--space-4); right: calc(52 * var(--u)); bottom: calc(31 * var(--u)); font: 400 calc(var(--size) * var(--u))/1.02 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }
 .band-name .caption { display: block; margin-top: 6px; color: #cbbfb3; }
+/* Someone's band is not one of a pile, so it takes its own room. */
+.someone { position: relative; margin-top: 8px; text-decoration: none; }
+.face { position: absolute; inset: 0; width: 100%; height: 100%; }
+.someone .band-name { right: var(--space-4); }
+.leads { display: flex; align-items: center; gap: 12px; }
+.leads > span { flex: none; max-width: 82%; }
 .persons { padding: 12px var(--space-4) 10px; }
 .persons button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
 .persons .caption { display: block; }

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { apart, bandOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { ACTING_WORDS, PILLARS, SOUND_WORDS, type Pack } from '../src/pack.ts';
 
@@ -124,6 +126,15 @@ test('every picture the app draws can be seen in the design system', () => {
   const drawn = [...readFileSync(new URL('../src/art.ts', import.meta.url), 'utf8').matchAll(/^export function (draw\w+)/gm)].map(([, name]) => name);
   assert.ok(drawn.length > 8);
   assert.deepEqual(drawn.filter((name) => !shown.includes(name)), []);
+});
+
+test('the script behind the previews of the design system runs, with every drawing in it', () => {
+  execFileSync(process.execPath, [new URL('../scripts/tokens.ts', import.meta.url).pathname], { stdio: 'ignore' });
+  // Stands in for a page: whatever is asked of it answers with itself.
+  const page: any = new Proxy(function () {}, { get: (_, name) => (name === Symbol.toPrimitive ? () => 0 : name === Symbol.iterator ? function* () {} : page), apply: () => page, set: () => true });
+  const window: any = {};
+  runInNewContext(readFileSync(new URL('../design/project/components/bundle.js', import.meta.url), 'utf8'), { window, document: page, matchMedia: page, devicePixelRatio: 1 });
+  for (const name of ['drawScene', 'drawIdea', 'drawFace', 'drawPerson', 'play']) assert.equal(typeof window.Ebert[name], 'function', name);
 });
 
 test('the colours in the code are those of the design system', () => {

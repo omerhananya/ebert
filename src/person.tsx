@@ -1,11 +1,11 @@
 // The page of someone who made a film: the picture of their work with their photo in it, and their films in order.
 import { Fragment, type ComponentChildren, type CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { drawPerson, mix, PERSON, PRINT } from './art.ts';
+import { drawPerson, mix, PERSON, PRINT, UNKNOWN } from './art.ts';
 import { addFilm, findFilm, isWatched, listedAs, listed, type Film } from './library.ts';
 import { sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, seriesOf, rolesOf, twoLines, writesToo, type Work } from './people.ts';
-import { directorOf, filmPath, Names, today, Top, useOpenTop } from './parts.tsx';
+import { directorOf, filmPath, Names, tint, today, Top, useOpenTop } from './parts.tsx';
 import { moving, Picture } from './picture.tsx';
 import { loadPhoto, readyPhoto, wantPeople, wantPerson, wantShades, shownAs } from './details.ts';
 import { edit, useStore } from './store.ts';
@@ -62,7 +62,7 @@ const ONE_LINE = 0.75; // how small a name may get, against a short one, to stay
 const GONE = 240; // how far the page moves while the photo leaves
 
 /** The photo, once it can be drawn. */
-function useFace(photo: string | null | undefined): { face: HTMLImageElement | null; failed: boolean } {
+export function useFace(photo: string | null | undefined): { face: HTMLImageElement | null; failed: boolean } {
   const [face, setFace] = useState<HTMLImageElement | null>(() => (photo && readyPhoto(photo)) || null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -79,9 +79,10 @@ function useFace(photo: string | null | undefined): { face: HTMLImageElement | n
   return { face, failed };
 }
 
-export function PersonPage({ film, id, work }: { film: Film; id: number; work: Work }) {
+/** `film` is the one whose credits led here. Without it, someone was found in the search. */
+export function PersonPage({ film, id, work }: { film?: Film; id: number; work: Work }) {
   const { meta, people } = useStore();
-  const person = people[id], details = meta[film.id];
+  const person = people[id], details = film && meta[film.id];
   const name = person?.name ?? Object.entries(details?.ids ?? {}).find(([, n]) => n === id)?.[0] ?? '';
   const [reached, setReached] = useState<boolean | null>(null);
   useOpenTop();
@@ -91,14 +92,14 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
   const films = useMemo(() => (person ? allOf(person, today(), (f) => !!onPhone(f)) : []), [person, onPhone]);
   const rows = useRows(films, onPhone);
 
-  const here = rows.findIndex((r) => r.known === film), shown = around(rows, Math.max(0, here));
+  const here = film ? rows.findIndex((r) => r.known === film) : rows.reduce((best, r, i) => (r.credit.votes > (rows[best]?.credit.votes ?? -1) ? i : best), 0), shown = around(rows, Math.max(0, here));
   const colours = shown.length ? shown.map((r) => r.colour) : [null];
-  const { face, failed } = useFace(person?.photo), onThis = calledOn(details, name, work), roles = useMemo(() => rolesOf(films), [films]);
+  const { face, failed } = useFace(person?.photo), onThis = film ? calledOn(details, name, work) : '', roles = useMemo(() => rolesOf(films), [films]);
   // The picture is theirs, not the credit's. It waits for what they are known for, so that it never changes to another one.
   const settled = person?.known !== undefined || reached !== null, main = settled ? (person && mainWork(person)) ?? work : null;
   const said = (all: string[]) => listed(all.map((role, i) => (i ? role.toLowerCase() : role)));
 
-  return (
+  const page = (
     <>
       <article class="person">
         <Head name={name} called={roles.length ? said(roles.slice(0, 3)) : onThis} work={main} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={person ? writesToo(films) : onThis.endsWith('writer')} />
@@ -108,9 +109,12 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
           </ol>
         ) : <p class="body soft" role="status">{reached === null ? 'Looking for the films' : person ? 'TMDB lists no films for them.' : 'The films will show here once you are online.'}</p>}
       </article>
-      <Top back={film.title} film={film} />
+      <Top back={film?.title ?? 'Films'} film={film} />
     </>
   );
+  // Without a film the page has the colours of the best known ones.
+  const own = [...new Set(shown.flatMap((r) => r.colour ?? []))];
+  return film ? page : <div class="tinted" style={tint({ ...UNKNOWN, colours: [...own, ...UNKNOWN.colours].slice(0, 3) })}>{page}</div>;
 }
 
 /** Whether there is anything to show on Lineage. Until its people have been looked up, it is taken that there is. */
@@ -122,9 +126,9 @@ export function useHasLineage(film: Film, pack?: Pack): boolean {
 
 export interface Ref { title: string; year: number | null; tmdbId?: number | null; poster?: string | null }
 /** Finds a film among those on this phone. The one the reader came from is known even when its number is not. */
-export function useOnPhone(film: Film): (f: Ref) => Film | undefined {
+export function useOnPhone(film?: Film): (f: Ref) => Film | undefined {
   const { library } = useStore();
-  return useCallback((f) => (f.tmdbId && f.tmdbId === film.tmdbId ? film : findFilm(library.films, f)), [library, film]);
+  return useCallback((f) => (film && f.tmdbId && f.tmdbId === film.tmdbId ? film : findFilm(library.films, f)), [library, film]);
 }
 /** Films with what this phone has on them, and the colour of each poster once it has been read. */
 export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | undefined) {

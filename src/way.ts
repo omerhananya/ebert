@@ -19,6 +19,7 @@ export function above(to: string): string[] {
   if (page === 'film') return !part ? [HOME] : /^line-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/reading`] : /^write-/.test(part) ? [HOME, `film/${id}`, `film/${id}/${part.slice(6)}`] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
   // A chapter opened from a term on a film's page lies under that page: guide/<chapter>/<film>/<page>.
   if (page === 'guide' && part) { const film = `film/${to.split('/').slice(2).join('/')}`; return [...above(film), film]; }
+  if (page === 'person') return [HOME]; // someone found in the search there
   // A chapter lies under its part.
   const over = page === 'guide' && partOf(id);
   return page === 'settings' && id || page === 'tour' ? ['settings'] : over ? ['guide', `guide/${over.id}`] : page === 'guide' && id ? ['guide'] : [];
@@ -26,7 +27,9 @@ export function above(to: string): string[] {
 const level = (to: string) => above(to).length;
 
 /** A chapter of the Guide that was not opened from a film. A film opened from it lies under it. */
-const isChapter = (to: string) => !!chapterAt(to);
+const isChapter = (to: string) => !!chapterAt(to) || isPerson(to);
+/** Someone's page that was not opened from a film. The same goes for that. */
+const isPerson = (to: string) => /^person\/\d+$/.test(to);
 
 /** A chapter, also one that was opened from a film. */
 const isLesson = (to = '') => { const [page, id] = to.split('/'); return page === 'guide' && !!id && !!partOf(id); };

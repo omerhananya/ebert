@@ -1158,10 +1158,12 @@ function remains(work: Craft, gone: number, t: number, wide = false): HTMLCanvas
   return g.canvas;
 }
 
-const prints = new WeakMap<object, HTMLCanvasElement>();
-/** The photo in soft grey, made once, and with blends only. */
+const prints = new WeakMap<object, Map<string, HTMLCanvasElement>>();
+/** The photo in soft grey, made once for each size, and with blends only. */
 function print(face: CanvasImageSource, [, , w, h, from]: number[]): HTMLCanvasElement {
-  let made = prints.get(face);
+  const own = prints.get(face) ?? new Map<string, HTMLCanvasElement>(), size = `${w} ${h}`;
+  prints.set(face, own);
+  let made = own.get(size);
   if (made) return made;
   made = document.createElement('canvas');
   made.width = w * 2.2; made.height = h * 2.2;
@@ -1172,7 +1174,7 @@ function print(face: CanvasImageSource, [, , w, h, from]: number[]): HTMLCanvasE
   for (const [blend, tone] of [['saturation', '#808080'], ['color-dodge', '#5e5e5e'], ['color-burn', '#e8e8e8'], ['multiply', PRINT]] as const) {
     g.globalCompositeOperation = blend; g.fillStyle = tone; g.fillRect(0, 0, made.width, made.height);
   }
-  prints.set(face, made);
+  own.set(size, made);
   return made;
 }
 /** What a photo is printed on: the grey of the bar, the same for everyone. Also in the design system's tokens. */
@@ -1300,4 +1302,10 @@ export function drawTurn(g: Pen, W: number, H: number, t: number, colours: reado
   outline(0); g.strokeStyle = PRINT; g.lineWidth = 7; g.stroke();
   g.restore();
   wear(g, W, H);
+}
+
+/** Someone's photo as wide as `W`, in the grey that all of them have, without the first `above` of its rows, at a width of 390. */
+export function drawFace(g: Pen, W: number, face: CanvasImageSource, above: number) {
+  g.scale(W / 390, W / 390);
+  g.drawImage(print(face, [0, 0, 390, 585, 0]), 0, -above, 390, 585);
 }
