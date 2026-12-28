@@ -148,6 +148,38 @@ test('asking for a pack in the menu fills the same ribbon as on the page of the 
   await own.close();
 });
 
+test('a pack can be asked for from the menu of a film that is not on the phone, once it is out', async () => {
+  const { page, phone: own, errors } = await phone();
+  const open = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' }, year = new Date().getFullYear();
+  const films = [{ title: 'Zodiac', year: 2007, released: '2007-03-02' }, { title: 'Zodiac Now', year, released: `${year}-01-01` }, { title: 'Zodiac Later', year: year + 1, released: `${year + 1}-06-01` }].map((film, i) => ({ ...film, tmdbId: 990001 + i, poster: null }));
+  await page.route(/\/films\?search=/, (route) => route.fulfill({ headers: open, json: { films, people: [] } }));
+  const asked: { title: string; tmdbId: number }[] = [];
+  await page.route(`${API}/requests`, (route) => { if (route.request().method() === 'POST') asked.push(route.request().postDataJSON()); return route.fulfill({ headers: open, json: { url: 'https://example.com/1' } }); });
+  await visit(page, 'films');
+  await page.locator('.find').first().tap();
+  await page.getByRole('searchbox').fill('zodiac');
+  const named = (title: string) => page.locator(`button[data-named*='"title":"${title}"']`);
+  await named('Zodiac Later').waitFor();
+  await press(named('Zodiac Later'));
+  await row(page, 'Watchlist').waitFor();
+  assert.equal(await menu(page).getByText('Request a pack').count(), 0);
+  await page.keyboard.press('Escape'); await gone(page);
+  await press(named('Zodiac Now'));
+  await menu(page).getByText('Request a pack').waitFor();
+  await page.keyboard.press('Escape'); await gone(page);
+  await press(named('Zodiac'));
+  await menu(page).getByText('Request a pack').tap();
+  await gone(page);
+  assert.deepEqual(asked.map((a) => [a.title, a.tmdbId]), [['Zodiac', 990001]]);
+  const film = await until('it is on the phone', async () => (await kept(page, 'library')).films.find((f: { tmdbId: number }) => f.tmdbId === 990001));
+  assert.ok((await kept(page, 'requested'))[film.id], 'the request is not known as its own');
+  assert.equal((await kept(page, 'library')).watchlist.some((w: { filmId: string }) => w.filmId === film.id), false);
+  await visit(page, `film/${film.id}`);
+  await page.locator('.request[data-sent=yes]').waitFor();
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
 test('resting on a film in the row of Tonight brings up its own menu, and the film shown stays', async () => {
   const { page, phone: own, errors } = await phone();
   await visit(page, '');

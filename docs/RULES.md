@@ -65,7 +65,7 @@ Every choice the app makes, one sentence each. The app rules are tested in `test
 - **What it is:** a finger that rests for 450 ms on a film's name or poster, or on a note, and moves less than 9 px. A shorter touch opens the page, as always. Lifting the finger afterwards touches nothing.
 - **A film:** Tonight, Watchlist, and Watched, each with a full bead when it is true, and Request a pack when it has none and could be asked for. One touch changes one thing, the bead fills, and the menu goes. The page stays as it was.
 - **A film that was seen:** first its score, and Write a note. Watched can be emptied only where it was marked here.
-- **A film that is not on this phone yet** comes onto it with the first thing chosen, and not before.
+- **A film that is not on this phone yet** comes onto it with the first thing chosen, and not before. It has the same things to do, Request a pack among them, once it is out. For a film of this year that takes the day it came out, which the search and a person's page have with them.
 - **A note:** Edit, Copy, and Delete, which asks once more. Words from Letterboxd have no menu, since they are not changed here.
 - **Nothing else has one:** a touch on a person, a theme, or a chapter already does all there is to do.
 

@@ -52,7 +52,7 @@ async function ask<T>(path: string, key: string, get: typeof fetch, query: Recor
 export async function search(text: string, key: string, get: typeof fetch): Promise<{ films: Found[]; people: Someone[] }> {
   const [films, people] = await Promise.all([ask<Results>('search/movie', key, get, { query: text }), ask<Namesakes>('search/person', key, get, { query: text })]);
   return {
-    films: toFound(films?.results ?? []),
+    films: toFound(films?.results ?? []).map((film, i) => ({ ...film, released: films!.results![i].release_date ?? '' })),
     // Only people TMDB knows for a film, which leaves out namesakes and people from television.
     people: (people?.results ?? []).map((p): Someone => ({ id: p.id, name: p.name, known: (p.known_for ?? []).filter((f) => f.media_type === 'movie' && f.title).map((f) => f.title!).slice(0, 2) }))
       .filter((p) => p.known.length).slice(0, 3),

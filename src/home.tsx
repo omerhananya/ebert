@@ -324,7 +324,7 @@ function Results({ query, here, people, open }: { query: string; here: Band[]; p
   const more = useMemo((): Band[] => {
     if (!answered) return [];
     const theirs = person ? allOf(person, today(), (f) => !!findFilm(library.films, f)) : [];
-    const all: (Found & { why?: string })[] = [...theirs.map((c) => ({ tmdbId: c.tmdbId, title: c.title, year: c.year, poster: shownWith(c), why: c.called?.join(', ') })), ...(person ? [] : answer.films.map((f) => ({ ...f, poster: shownWith(f) })))];
+    const all: (Found & { why?: string })[] = [...theirs.map((c) => ({ tmdbId: c.tmdbId, title: c.title, year: c.year, released: c.released, poster: shownWith(c), why: c.called?.join(', ') })), ...(person ? [] : answer.films.map((f) => ({ ...f, poster: shownWith(f) })))];
     const done = new Set(here.map((b) => b.key)), numbers = new Set<number>();
     return all.flatMap((found): Band[] => {
       const film = findFilm(library.films, found);
@@ -332,7 +332,7 @@ function Results({ query, here, people, open }: { query: string; here: Band[]; p
       numbers.add(found.tmdbId);
       const note = [found.year, found.why?.toLowerCase()].filter(Boolean).join(', ');
       return [film ? { key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note, stands: standsAs(library, film) }
-        : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note, stands: '' }];
+        : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, released: found.released, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note, stands: '' }];
     });
   }, [answered, person, here, library, looks, meta, packs, ...answer.films.map((f) => strangerLook(shownWith(f))), strangersRead(person?.films)]);
   // The best poster of each is chosen, from the top, once the typing has stopped.

@@ -161,6 +161,12 @@ const Head = ({ title, says, children }: { title: string; says: string; children
   <div class="held-head"><span class="lifted">{children}</span><div><h2 style={{ '--long': Math.max(...title.split(' ').map((word) => word.length)) } as CSSProperties}>{printed(title)}</h2><p class="caption soft">{says}</p></div></div>
 );
 
+/** Asking for a pack, with the same ribbon as on the film's page. */
+const Ask = ({ request, onSent }: { request: ReturnType<typeof useRequest>; onSent: () => void }) => <>
+  <Row on={request.done} waits={request.sending} onPick={() => { if (!request.sending && !request.done) void request.send().then((sent) => { if (sent) onSent(); }); }}><span aria-hidden={request.done}>Request a pack</span><span aria-hidden={!request.done}>Pack requested</span></Row>
+  {request.failed && <p class="caption soft" role="alert">{request.failed}</p>}
+</>;
+
 function OfFilm({ film, leave }: { film: Film; leave: Leave }) {
   const { library, packs } = useStore(), colour = useLook(film).colours[0], request = useRequest(film);
   const watched = isWatched(library, film), seen = lastSeen(library, film), pinned = library.pinned === film.id, onList = !!listedAs(library, film);
@@ -175,8 +181,7 @@ function OfFilm({ film, leave }: { film: Film; leave: Leave }) {
       <Row on={pinned} onPick={() => change(() => (pinned ? passOver(film) : edit((l) => choose(l, film.id, today()))))}>Tonight</Row>
       {had.lists && <Row on={onList} onPick={() => change(() => edit((l) => list(l, film.id, !onList)))}>Watchlist</Row>}
       {had.undone && <Row on={watched} onPick={() => change(() => markWatched(film, !watched))}>Watched</Row>}
-      {had.asks && <Row on={request.done} waits={request.sending} onPick={() => { if (!request.sending && !request.done) void request.send().then((sent) => { if (sent) leave(SEEN * 2); }); }}><span aria-hidden={request.done}>Request a pack</span><span aria-hidden={!request.done}>Pack requested</span></Row>}
-      {request.failed && <p class="caption soft" role="alert">{request.failed}</p>}
+      {had.asks && <Ask request={request} onSent={() => leave(SEEN * 2)} />}
     </div>
   );
 }
@@ -184,13 +189,15 @@ const list = (l: Library, id: string, on: boolean) => { if (on) addToWatchlist(l
 
 /** A film that is not on this phone yet. It comes onto it with the first thing that is said of it. */
 function OfNew({ named, leave }: { named: Named; leave: Leave }) {
-  const { title, year, tmdbId = null, poster } = named, [chosen, setChosen] = useState('');
-  const take = (name: string, change: (l: Library, film: Film) => void) => {
+  const { title, year, tmdbId = null, poster, released } = named, [chosen, setChosen] = useState('');
+  // What it will be on this phone, so that what is asked for now is known as its own later.
+  const [film] = useState(() => addFilm([...state.library.films], { title, year, tmdbId })), request = useRequest(film, released), [asks] = useState(request.can && !request.done);
+  const take = (name: string, change: (l: Library, film: Film) => void = () => {}, after = SEEN) => {
     if (chosen) return;
     setChosen(name);
     let added: Film | undefined;
     // Once it is known, this menu would become that of a film on the phone, so it is added on the way out.
-    leave(SEEN, () => void edit((l) => { added = addFilm(l.films, { title, year, tmdbId }); change(l, added); }).then(() => { if (added) shownAs(added, poster); }));
+    leave(after, () => void edit((l) => { added = addFilm(l.films, { title, year, tmdbId }); change(l, added); }).then(() => { if (added) shownAs(added, poster); }));
   };
   return (
     <>
@@ -198,6 +205,7 @@ function OfNew({ named, leave }: { named: Named; leave: Leave }) {
       <Row on={chosen === 'Tonight'} onPick={() => take('Tonight', (l, film) => choose(l, film.id, today()))}>Tonight</Row>
       <Row on={chosen === 'Watchlist'} onPick={() => take('Watchlist', (l, film) => addToWatchlist(l, film.id, today()))}>Watchlist</Row>
       <Row on={chosen === 'Watched'} onPick={() => take('Watched', (_, film) => { Object.assign(film, { markedWatched: today(), markedAt: new Date().toISOString() }); })}>Watched</Row>
+      {asks && <Ask request={request} onSent={() => take('Request', undefined, SEEN * 2)} />}
     </>
   );
 }
