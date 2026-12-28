@@ -1269,3 +1269,35 @@ export function drawPerson(g: Pen, layer: 'behind' | 'photo' | 'front', { work, 
   wear(g, W, H + up, 128);
   g.restore();
 }
+
+/**
+ * A phone that lies on its side and turns until it stands, `way` round, and then the ribbons in it run down as on a page. `since` counts the seconds from
+ * when it began. Without it the phone stands still.
+ */
+export function drawTurn(g: Pen, W: number, H: number, t: number, colours: readonly string[], way: number, since: number | null) {
+  const x = W * 0.25, y = H / 2, high = min(H * 0.6, 250), wide = high * 0.49, now = since === null ? 2.6 : since % 5.6;
+  const up = soft((now - 0.7) / 1.5) - soft((now - 4.2) / 1.3); // it lies back as softly as it stood up
+  // The ribbons come in from the side and gather behind it, to run on inside.
+  [1, 2, 0].forEach((c, k) => {
+    const points = [];
+    for (let u = -20; u <= x; u += 6) { const apart = 1 - soft(u / x); points.push([u, y + (k - 1) * (18 + 62 * apart) + sin(u * 0.016 + t * 0.4 + k * 1.9) * 40 * apart]); }
+    flow(g, points, 25 - k * 3, GROUND); flow(g, points, 15 - k * 3, colours[c]);
+  });
+  g.save();
+  g.translate(x, y);
+  g.rotate((up - 1) * (Math.PI / 2) * way);
+  const outline = (by: number) => { g.beginPath(); g.roundRect(-wide / 2 - by, -high / 2 - by, wide + by * 2, high + by * 2, 24 + by); };
+  g.fillStyle = GROUND; outline(13); g.fill();
+  g.save();
+  outline(0); g.clip();
+  for (let k = 0; k < 3; k++) {
+    const points = [], foot = high * 0.27, at = (k - 1) * wide * 0.26;
+    for (let v = -high / 2 - 10; v <= foot; v += 5) points.push([at + sin(v * 0.034 + k * 2.1 + t * 0.7) * wide * 0.17 * soft((foot - v) / 60), v]);
+    g.strokeStyle = GROUND; flow(g, points, 15, GROUND); flow(g, points, 8, colours[k]);
+    g.fillStyle = colours[k]; g.beginPath(); g.arc(at, foot, 8.5, 0, TAU); g.fill();
+  }
+  g.restore();
+  outline(0); g.strokeStyle = PRINT; g.lineWidth = 7; g.stroke();
+  g.restore();
+  wear(g, W, H);
+}

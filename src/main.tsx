@@ -18,6 +18,7 @@ import { comeBack, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
 import { isWatched } from './library.ts';
 import { Tonight } from './tonight.tsx';
+import { Upright } from './upright.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
 import { above, AGAIN, go as goTo, isBack, keepWay, partsOf, route } from './way.ts';
@@ -130,6 +131,7 @@ for (const pinch of ['gesturestart', 'gesturechange']) addEventListener(pinch, (
 addEventListener('contextmenu', (e) => { if (!(e.target as Element).closest?.('input, textarea')) e.preventDefault(); });
 
 render(<Safe><App /></Safe>, document.getElementById('app')!);
+render(<Upright />, document.body.appendChild(document.createElement('div')));
 
 start().then(() => {
   void navigator.storage?.persist?.();

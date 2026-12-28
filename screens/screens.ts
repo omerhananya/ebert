@@ -905,3 +905,39 @@ test('the Glossary: the menu leaves only what was chosen, All brings the rest ba
     await own.close();
   }
 });
+
+test('a phone turned on its side is asked to stand, and then the page is where it was', async () => {
+  const { page, phone: own, errors } = await phone();
+  /** The browser turns by itself when it is wider than high; the side is only told for the other way round. */
+  const turn = async (side: number) => {
+    await page.evaluate((side) => Object.defineProperty(window, 'orientation', { value: side, configurable: true }), side);
+    await page.setViewportSize(side ? { width: 852, height: 393 } : { width: 393, height: 852 });
+  };
+  await visit(page, `film/${FILM}/camera`);
+  await page.evaluate(() => scrollTo(0, 260));
+  await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 260);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))); // so that the app has heard of it
+  for (const side of [90, -90]) {
+    await turn(side);
+    const asks = page.getByText('Turn your phone upright');
+    await asks.waitFor();
+    const box = (await asks.boundingBox())!;
+    assert.ok(box.x > 0 && box.x + box.width < 852 && box.height < 60, 'the words stand on one line');
+    assert.equal(await page.locator('main h1').first().isVisible(), false);
+    await turn(0);
+    await asks.waitFor({ state: 'detached' });
+    await until('the page is where it was', async () => await page.evaluate(() => scrollY) === 260);
+    assert.ok(await page.locator('main h1').first().isVisible());
+  }
+  // Even a turn that nothing tells of ends the layer.
+  await turn(90);
+  await page.locator('.turn').waitFor();
+  await page.evaluate(() => Object.defineProperty(window, 'orientation', { value: 0, configurable: true }));
+  await page.locator('.turn').waitFor({ state: 'detached' });
+  await turn(0);
+  // A keyboard leaves less height than width too, but nothing was turned.
+  await page.setViewportSize({ width: 393, height: 340 });
+  assert.equal(await page.locator('.turn').count(), 0);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
