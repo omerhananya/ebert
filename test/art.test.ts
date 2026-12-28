@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { apart, bandOf, foldsOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { ACTING_WORDS, PILLARS, SOUND_WORDS, type Pack } from '../src/pack.ts';
+import { pastels } from '../src/art.ts';
 
 const pack = JSON.parse(readFileSync(new URL('./fixtures/fixture-film.json', import.meta.url), 'utf8'));
 const fill = (colour: number[], count: number) => Array.from({ length: count }, () => colour);
@@ -219,6 +220,23 @@ test('colours: a film never has the same one twice, however few its poster has',
     for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) assert.ok(apart(three[a], three[b]) >= 0.12, three.join(' ')); // three greys that can all be read have no more room than this
     for (const c of three) assert.ok(contrast(c, GROUND) >= 4.5, c);
   }
+});
+
+test('colours: ribbons are soft but full of colour, and a red stays red', () => {
+  const parts = (colour: string) => [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
+  for (const neon of ['#ff0000', '#00ff00', '#0000ff', '#ff00ff', '#00ffff', '#ffff00', '#7c3b22', '#208ea0']) {
+    const [soft] = pastels([neon]), [least, , most] = parts(soft).sort((a, b) => a - b);
+    assert.ok(most - least >= 60 && least >= 30, `${neon} became ${soft}`); // neither dull nor neon
+    assert.ok(contrast(soft, GROUND) >= 4.6, soft);
+  }
+  for (const colour of ['#ed2f30', '#f03036', '#e62e4e', '#b01020']) {
+    const [r, g, b] = parts(pastels([colour])[0]);
+    assert.ok(r > 1.9 * g && r > 1.9 * b, `${colour} became ${pastels([colour])[0]}`); // not pink
+  }
+  const [r, g, b] = parts(pastels(['#fefcf6'])[0]);
+  assert.ok(r - b < 25 && r >= g && g >= b, 'white is paper, not pink');
+  const near = pastels(['#e08a50', '#e08c52', '#df8b51']);
+  for (const [a, c] of [[0, 1], [0, 2], [1, 2]]) assert.ok(apart(near[a], near[c]) >= 0.07, near.join(' '));
 });
 
 test('a theme: words are easy to read on its ground, whatever its colour, and the ground is still of that colour', () => {

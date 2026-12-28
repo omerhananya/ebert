@@ -53,7 +53,7 @@ function fromHsv(h: number, s: number, v: number): RGB {
   return [5, 3, 1].map((n) => { const k = (n + h * 6) % 6; return 255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))); });
 }
 
-export const READ = 7;
+export const READ = 8;
 /** What a poster gives the pictures. */
 export interface Look {
   /** Raised when posters are read differently, and every one is read again. */
@@ -98,15 +98,49 @@ export function palette(pixels: RGB[]): string[] {
   // A dark or faded poster has no strong colour, but its faint ones still say more than greys.
   return filled(pixels, strong.length ? strong : strongest(pixels, 0.25, 0.15));
 }
+/** Lightness and the two axes of colour as the eye sees them, and back. */
+function toSeen(colour: string): RGB {
+  const [r, g, b] = rgb(colour).map((v) => (v / 255 > 0.04045 ? ((v / 255 + 0.055) / 1.055) ** 2.4 : v / 255 / 12.92));
+  const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0514 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b);
+  return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+}
+function fromSeen([light, a, b]: RGB): string {
+  const l = (light + 0.3963 * a + 0.2158 * b) ** 3, m = (light - 0.1056 * a - 0.0639 * b) ** 3, s = (light - 0.0895 * a - 1.2915 * b) ** 3;
+  return hex([4.0767 * l - 3.3077 * m + 0.231 * s, -1.2684 * l + 2.6098 * m - 0.3413 * s, -0.0042 * l - 0.7034 * m + 1.7076 * s].map((v) => 255 * Math.min(1, Math.max(0, v > 0.0031308 ? 1.055 * v ** (1 / 2.4) - 0.055 : 12.92 * v))));
+}
+/** How much colour a pastel has, below which it is only a tint and stays one, how light it is and how much lighter it may be, and how much deeper a red is. */
+const SOFT = { most: 0.145, least: 0.085, grey: 0.045, base: 0.735, room: 0.1, red: 0.14 };
+/**
+ * A film's colours as pastels: each keeps its hue, and none is neon or dull, but they stay full of colour and clearly apart. Yellow is the lightest of them. Red stays deep, because a light red is a pink. A grey takes a little
+ * of the warmth of paper. Two that would then look alike are drawn apart in lightness.
+ */
+export function pastels(colours: string[]): string[] {
+  const done: string[] = [];
+  for (const colour of colours) {
+    let [light, a, b] = toSeen(colour);
+    const strong = Math.hypot(a, b);
+    if (strong < SOFT.grey) [light, a, b] = strong < 0.018 ? [Math.min(0.95, light), 0.003, 0.018] : [Math.min(0.95, light), a, b];
+    else {
+      const hue = Math.atan2(b, a), yellow = Math.max(0, Math.cos(hue - 1.75)) ** 2, red = Math.max(0, Math.cos(hue - 0.46)) ** 16;
+      const low = SOFT.base + 0.1 * yellow - SOFT.red * red, part = Math.min(SOFT.most + 0.055 * red, Math.max(SOFT.least, strong)) / strong;
+      [light, a, b] = [Math.min(low + SOFT.room * (1 - red), Math.max(low, light)), a * part, b * part];
+    }
+    let made = fromSeen([light, a, b]);
+    // Some hues, cyan above all, are neon even with this much colour.
+    while (Math.min(...rgb(made)) < 34) { [a, b] = [a * 0.95, b * 0.95]; made = fromSeen([light, a, b]); }
+    while (contrast(made, GROUND) < 4.6) made = fromSeen([light += 0.01, a, b]);
+    for (let step = 1; step < 24 && done.some((c) => apart(c, made) < SAME); step++) {
+      const by = light + (step % 2 ? 1 : -1) * Math.ceil(step / 2) * 0.02, next = fromSeen([by, a, b]);
+      if (by < 0.95 && contrast(next, GROUND) >= 4.6) made = next;
+    }
+    done.push(made);
+  }
+  return done;
+}
 const mean = (list: RGB[]) => [0, 1, 2].map((i) => list.reduce((sum, p) => sum + p[i], 0) / list.length);
 /** How far apart two colours look, about 0.02 when they can only just be told apart and 1 from black to white. */
 export function apart(a: string, b: string): number {
-  const seen = (c: string) => {
-    const [r, g, b] = rgb(c).map((v) => (v / 255 > 0.04045 ? ((v / 255 + 0.055) / 1.055) ** 2.4 : v / 255 / 12.92));
-    const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0815 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b);
-    return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
-  };
-  const p = seen(a), q = seen(b);
+  const p = toSeen(a), q = toSeen(b);
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
 const SAME = 0.075, APART = 0.13, CLEAR = 0.3; // nearer than the first, two ribbons look like one colour twice. One that is added has to be further off, and a tone further still if it can, since the bands of two themes are darker than their ribbons
@@ -169,7 +203,7 @@ export function hills(rows: RGB[][]): number[][] {
 /** The app's own colours, for what belongs to no film. */
 export const PLAIN: Look = {
   poster: null,
-  colours: ['#df793d', '#edda3f', '#e62e4e'],
+  colours: ['#f18a4f', '#eada5d', '#e14558'],
   hills: [0.62, 0.5, 0.38, 0.27, 0.16].map((h, k) => Array.from({ length: 20 }, (_, i) => h + 0.08 * Math.sin(i * 0.5 + k * 1.7))),
 };
 

@@ -13,7 +13,7 @@ document.querySelectorAll('[data-scene]').forEach((canvas) => {
   const { scene, near, up = 0 } = canvas.dataset;
   Ebert.play(canvas, (g, w, h, t) => { g.scale(w / 390, w / 390); g.translate(0, -up); Ebert.drawScene(scene, g, t, near !== undefined); });
 });
-document.querySelectorAll('.threads').forEach((canvas) => Ebert.play(canvas, (g, w, h, t) => { const top = canvas.getBoundingClientRect().top; Ebert.drawKnots(g, w, h, t, ['#e1985b', '#d5bc9f', '#3c80b6'], [...canvas.parentElement.querySelectorAll('.word')].map((word) => { const at = word.getBoundingClientRect(); return at.top + at.height / 2 - top; })); }));
+document.querySelectorAll('.threads').forEach((canvas) => Ebert.play(canvas, (g, w, h, t) => { const top = canvas.getBoundingClientRect().top; Ebert.drawKnots(g, w, h, t, ['#f0a669', '#ecd2a8', '#6cb0e9'], [...canvas.parentElement.querySelectorAll('.word')].map((word) => { const at = word.getBoundingClientRect(); return at.top + at.height / 2 - top; })); }));
 document.querySelectorAll('[data-wave]').forEach((canvas) => { const i = Number(canvas.dataset.wave); Ebert.play(canvas, (g, w, h, t) => Ebert.drawVoice(g, w, h, t, Ebert.WAVES[i], i, 40)); });
 document.querySelectorAll('[data-idea]').forEach((canvas) => Ebert.play(canvas, (g, w, h, t) => { g.scale(w / 390, w / 390); Ebert.drawIdea(canvas.dataset.idea, g, t); }));
 document.querySelectorAll('[data-ebb]').forEach((canvas) => Ebert.play(canvas, (g, w, h, t) => Ebert.drawVoice(g, w, h, t * .7, Ebert.GROUND, 2, 40)));
