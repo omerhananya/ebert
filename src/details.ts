@@ -27,7 +27,7 @@ const readAs = (meta: Meta) => ({ own: meta.twin ? meta.own : undefined, clean: 
 
 /** What TMDB has on films that were shown by their posters somewhere, since the app was opened. */
 const fetched = new Map<number, Meta>();
-/** A poster chosen while the film was already shown with another one. It is saved at once, but takes its place only while nobody is looking. */
+/** A poster chosen while the film was already shown with another one. It is saved at once, but takes its place only once its page is left, or while nobody is looking. */
 const later: { meta: Record<string, Meta>; looks: Record<string, Look> } = { meta: {}, looks: {} };
 /** Saves what is known of one film, and of no other. */
 const keepFilm = (id: string) => {
@@ -249,8 +249,8 @@ async function decide(found: Meta): Promise<Chosen & { settled: boolean }> {
 }
 /** Films whose poster was asked for since the app was opened, so that one that cannot be had is not asked for again and again. */
 const gone = new Set<number>();
-/** Three at a time, since most of it is waiting for pictures. */
-const lanes: Promise<unknown>[] = [Promise.resolve(), Promise.resolve(), Promise.resolve()];
+/** Two at a time, since most of it is waiting for pictures. More would ask the Worker for more than it gives one person in a minute. */
+const lanes: Promise<unknown>[] = [Promise.resolve(), Promise.resolve()];
 let lane = 0;
 /** Chooses the posters of films a page leads to, before they are opened: a few at a time, and only while the page is there and the phone has nothing else to do. */
 export async function wantChoices(films: { title: string; year: number | null; tmdbId?: number | null; poster?: string | null }[], wanted: () => boolean): Promise<void> {

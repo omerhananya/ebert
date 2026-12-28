@@ -54,11 +54,13 @@ function tint({ data }: Pixels): [number, number] {
   return [warm / 5400 / 255, cold / 5400 / 255];
 }
 const SIZES = [1, 0.96, 1.04, 0.92, 1.08, 0.88, 0.82, 0.76, 0.7];
+/** Sizes at which a copy shows less of the picture than the film's own poster. Different pictures match by chance more often there, so they only tell whether it is the same one. */
+export const CLOSER = [1.13, 1.18, 1.22];
 /**
  * How much of a copy without lettering is found in the film's own poster, from 0 to 1. They are compared piece by piece, so a title across one of them
  * does not count for much, and at several sizes and places, because the copies are often cropped a little differently. Both are 60 by 90.
  */
-export async function alike(own: Pixels, clean: Pixels, rest: Rest = none): Promise<number> {
+export async function alike(own: Pixels, clean: Pixels, rest: Rest = none, sizes = SIZES): Promise<number> {
   const a = lights(own), b = lights(clean), one = tint(own), other = tint(clean);
   if (Math.hypot(one[0] - other[0], one[1] - other[1]) >= 0.13) return 0;
   const pieces: { x: number; y: number; mean: number; spread: number }[] = [];
@@ -68,8 +70,8 @@ export async function alike(own: Pixels, clean: Pixels, rest: Rest = none): Prom
     pieces.push({ x, y, mean: sum / 64, spread: Math.sqrt(Math.max(0, squares / 64 - (sum / 64) ** 2)) });
   }
   let best = 0;
-  for (const size of SIZES) {
-    const far = size < 0.86 ? 14 : 4;
+  for (const size of sizes) {
+    const far = size < 0.86 ? 14 : size > 1.1 ? 8 : 4;
     for (let down = -far; down <= far; down++) for (let across = -2; across <= 2; across++) {
       let detailed = 0, found = 0, all = 0, good = 0;
       for (const { x, y, mean, spread } of pieces) {
@@ -386,15 +388,23 @@ const CALM = 0.05; // a copy of the film's own picture may have a little less to
 export async function pickPoster(own: string, others: string[], eyes: Eyes, rest: Rest = none): Promise<{ poster: string; twin: boolean }> {
   const stays = { poster: own, twin: true };
   if (!others.length) return stays;
+  // All of the small copies are asked for at once, and compared as they are needed.
+  const copies = others.map((poster) => eyes.small(poster).catch(() => null));
   const mine = await eyes.small(own), face = await eyes.large(own), bad = isPoor(mine) || await hasLetters(face, rest);
   const seen: { poster: string; small: Pixels; how: number; place: number }[] = [];
   for (const [place, poster] of others.entries()) {
-    const small = await eyes.small(poster).catch(() => null);
+    const small = await copies[place];
     if (small) seen.push({ poster, small, how: await alike(mine, small, rest), place });
   }
   const twins: string[] = [];
   let title: [number, number][] | undefined;
-  for (const { poster, small } of seen.filter((s) => s.how >= SAME).sort((a, b) => b.how - a.how)) {
+  const same = seen.filter((s) => s.how >= SAME).sort((a, b) => b.how - a.how);
+  // Without one, the same picture may be there cropped closer. One that was only put in a frame does not count.
+  if (!same.length) {
+    for (const s of seen) if (!framed(s.small) || framed(mine)) { const how = await alike(mine, s.small, rest, CLOSER); if (how >= SAME) same.push({ ...s, how }); }
+    same.sort((a, b) => b.how - a.how);
+  }
+  for (const { poster, small } of same) {
     const large = await eyes.large(poster).catch(() => null);
     if (!large) continue;
     // Some that are said to have no lettering still do.

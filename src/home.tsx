@@ -11,7 +11,7 @@ import { moving, Picture } from './picture.tsx';
 import { openNew, Stand, useFace } from './person.tsx';
 import { Sort } from './sort.tsx';
 import { shownWith } from './chosen.ts';
-import { isRead, strangerLook, wantAll, wantLook, wantPerson, wantStrangers } from './details.ts';
+import { isRead, strangerLook, wantAll, wantChoices, wantLook, wantPerson, wantStrangers } from './details.ts';
 import { setSort, state, useStore } from './store.ts';
 import { posterUrl, searchFilms, type Found, type Someone } from './tmdb.ts';
 import { AGAIN, go } from './way.ts';
@@ -295,6 +295,15 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
     }, 300);
     return () => { current = false; clearTimeout(timer); };
   }, [query]);
+
+  // The posters of the first few are chosen before one of them is opened, once the typing has stopped.
+  const found = answer.query === query ? answer.films.map((f) => f.tmdbId).join() : '';
+  useEffect(() => {
+    if (!found) return;
+    let here = true;
+    const wait = setTimeout(() => void wantChoices(answer.films.slice(0, 6), () => here), 400);
+    return () => { here = false; clearTimeout(wait); };
+  }, [found]);
 
   // Someone in a film on this phone is known by their whole name before TMDB has answered.
   const ours = useMemo(() => { for (const about of Object.values(meta)) for (const [name, id] of Object.entries(about?.ids ?? {})) if (plain(name) === plain(query)) return { id, name }; }, [meta, query]);

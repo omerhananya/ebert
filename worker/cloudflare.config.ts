@@ -25,7 +25,7 @@ export default defineConfig({
 			FILMS: bindings.rateLimit({
 				namespace: "1003",
 				simple: {
-					limit: 600,
+					limit: 1200,
 					period: 60,
 				},
 			}),

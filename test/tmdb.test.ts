@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addFilm, findFilm, type Film } from '../src/library.ts';
-import { isStale } from '../src/tmdb.ts';
+import { isStale, SHAPE } from '../src/tmdb.ts';
 import { pickResult, toFound } from '../worker/tmdb.ts';
 
 const results = [
@@ -40,7 +40,7 @@ test('search results become films, and one already on the phone is recognised', 
 });
 
 test('film details are asked for again before six months, or when an older version saved them', () => {
-  const meta = { tmdbId: 1, poster: null, runtime: 90, genres: ['Drama'], crew: [], cast: [], shape: 9, released: '1990-01-01', at: '2026-06-01T12:00:00Z' };
+  const meta = { tmdbId: 1, poster: null, runtime: 90, genres: ['Drama'], crew: [], cast: [], shape: SHAPE, released: '1990-01-01', at: '2026-06-01T12:00:00Z' };
   assert.equal(isStale(meta, new Date('2026-10-30T12:00:00Z')), false);
   assert.equal(isStale(meta, new Date('2026-11-02T12:00:00Z')), true);
   assert.equal(isStale({ ...meta, shape: undefined }, new Date('2026-06-02T12:00:00Z')), true);

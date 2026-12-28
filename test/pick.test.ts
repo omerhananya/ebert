@@ -35,6 +35,15 @@ test('posters: the same picture is known by its pieces, with a title across it o
   assert.ok(await alike(own, both(hillsOf(4)).small) < 0.6);
 });
 
+test('posters: the same picture is found when its copy is cropped differently, and all copies are asked for at once', async () => {
+  const closer = (x: number, y: number) => hillsOf(1)((x - 0.5) * 1.18 + 0.5, (y - 0.5) * 1.18 + 0.5);
+  const all: Record<string, ReturnType<typeof both>> = { '/own': both(words(hillsOf(1), 0.78)), '/other': both(hillsOf(4)), '/closer': both(closer) }, eyes = eyesOf(all);
+  let open = 0, most = 0;
+  const small = async (p: string) => { most = Math.max(most, ++open); await new Promise((done) => setTimeout(done, 2)); open--; return all[p].small; };
+  assert.deepEqual(await pickPoster('/own', ['/other', '/closer'], { ...eyes, small }), { poster: '/closer', twin: true });
+  assert.equal(most, 3);
+});
+
 test('posters: its own picture without the title comes first, and another only when its own has a fault', async () => {
   const all = { '/own': both(hillsOf(1)), '/titled': both(words(hillsOf(1))), '/clean': both((x, y) => hillsOf(1)(x, y) + 2), '/other': both((x, y) => hillsOf(4)(x, y) * 0.55), '/dark': both(() => 20) };
   const eyes = eyesOf(all);
