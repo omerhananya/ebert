@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { checkGuide } from '../scripts/check-pack.ts';
 import { ACTS, effort, follower, newStage } from '../src/acts.ts';
 import { drawIdea, IDEAS } from '../src/ideas.ts';
-import { fetchGuide, asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide, kindOf } from '../src/lessons.ts';
+import { fetchGuide, asTerm, chapterOf, CHAPTERS, PARTS, partOf, passages, pieces, PLAIN_TERMS, TERMS, termsFor, withLines, type Chapter, type Guide, kindsOf } from '../src/lessons.ts';
 import { emptyLibrary, type Film } from '../src/library.ts';
 import type { Pack } from '../src/pack.ts';
 import { COOL, PALE, WARM } from '../src/scene.ts';
@@ -178,13 +178,16 @@ test('terms: those marked in every pack are in the Guide, and one a pack explain
   for (const file of readdirSync(at).filter((name) => name.endsWith('.json'))) { const pack = JSON.parse(readFileSync(new URL(file, at), 'utf8')); const names = termsFor(pack).map((t) => t.term); assert.equal(new Set(names).size, names.length); }
 });
 
-test('the kind of a film leads to its own chapter, or to the one on genres', () => {
-  assert.deepEqual(kindOf(['Adventure', 'Thriller', 'Crime']), { name: 'thriller', chapter: 'thrillers' });
-  assert.deepEqual(kindOf(['Drama', 'Crime']), { name: 'crime', chapter: 'thrillers' });
-  assert.deepEqual(kindOf(['Drama', 'Romance']), { name: 'romance', chapter: 'drama' });
-  assert.deepEqual(kindOf(['Drama', 'Music']), { name: 'drama', chapter: 'drama' });
-  assert.deepEqual(kindOf(['History', 'War']), { name: 'war', chapter: 'war' });
-  assert.deepEqual(kindOf(['Family', 'Adventure']), { name: 'family', chapter: 'genre' });
-  assert.equal(kindOf([]), null);
-  for (const g of ['Comedy', 'Action', 'Thriller', 'Crime', 'Mystery', 'Science Fiction', 'Fantasy', 'Western', 'War', 'Horror', 'Documentary', 'Animation', 'Romance', 'Drama', 'Adventure']) assert.ok(CHAPTERS.some((c) => c.id === kindOf([g])!.chapter), g);
+test('a film names all its kinds, each with its chapter, and first the one whose chapter shows the film', () => {
+  const film = (title: string, year: number, tmdbId: number | null = null) => ({ id: title, title, year, tmdbId }) as Film;
+  const line = (f: Film, ...genres: string[]) => kindsOf(f, genres).map((k) => `${k.name}>${k.chapter ?? ''}`).join(' ');
+  const other = film('Not in the Guide', 2001);
+  assert.equal(line(film('Se7en', 1995, 807), 'Crime', 'Mystery', 'Thriller'), 'Mystery>mystery crime>thrillers thriller>thrillers');
+  assert.equal(line(film('Moulin Rouge!', 2001), 'Drama', 'Romance', 'Music'), 'Musical>musicals drama>drama romance>drama');
+  assert.equal(line(film('Rocky', 1976), 'Drama'), 'Sport>sports-films drama>drama');
+  assert.equal(line(other, 'Adventure', 'Science Fiction', 'TV Movie', 'Music'), 'Adventure> science fiction>science-fiction music>');
+  assert.equal(line(other), '');
+  // Whichever genre's chapter shows a film, the film leads back to it.
+  for (const c of CHAPTERS) for (const f of c.films ?? []) if (['musicals', 'sports-films'].includes(c.id)) assert.ok(kindsOf(film(f.title, f.year, f.tmdbId)).some((k) => k.chapter === c.id), f.title);
+  for (const g of ['Comedy', 'Action', 'Thriller', 'Crime', 'Mystery', 'Science Fiction', 'Fantasy', 'Western', 'War', 'Horror', 'Documentary', 'Animation', 'Romance', 'Drama']) assert.ok(CHAPTERS.some((c) => c.id === kindsOf(other, [g])[0].chapter), g);
 });

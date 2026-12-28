@@ -1,4 +1,4 @@
-import type { CSSProperties, RefObject } from 'preact';
+import { Fragment, type CSSProperties, type RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, bandOf, drawFoot, drawWeave, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
 import { addToWatchlist, choose, isOut, isWatched, lastSeen, listedAs, moveOn, viewingsOf, wordsOf, type Film } from './library.ts';
@@ -15,7 +15,7 @@ import { NotesPage, Returning } from './notes.tsx';
 import { readPersonPage } from './people.ts';
 import { creditedFor, Credits, creditsOf, PersonPage, useHasLineage, workOf } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
-import { kindOf } from './lessons.ts';
+import { kindsOf } from './lessons.ts';
 import { Score } from './score.tsx';
 import { edit, requestPack, useStore, passOver } from './store.ts';
 import type { Meta } from './tmdb.ts';
@@ -97,8 +97,8 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
   const runtime = runtimeOf(film), seen = lastSeen(library, film);
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
-  // A line that would become too small to read goes without its genre.
-  const genre = kindOf(meta[film.id]?.genres), kind = facts && genre && facts.length + genre.name.length + 2 <= 54 ? genre : null;
+  // Until its kinds are known, their line is kept free, so nothing below it moves.
+  const known = meta[film.id], kinds = kindsOf(film, known?.genres), line = kinds.map((k) => k.name).join(', '), letters = Math.max(facts.length, line.length);
   const notes = watched || wordsOf(library, film.id).length > 0, kin = useHasLineage(film, pack);
   const pages = [pack && watched && 'debate', pack && watched && 'stories', kin && 'lineage', pack && 'reading', notes && 'notes'].filter((p): p is keyof typeof MARKS => !!p);
   return (
@@ -108,7 +108,10 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
         <Backdrop film={film} />
         <header ref={head}>
           <h1 style={{ '--letters': film.title.length } as CSSProperties}>{printed(film.title).split(' ').map((word, i) => [i > 0 && ' ', <span key={i}>{word}</span>])}</h1>
-          <Facts text={kind ? `${facts}, ${kind.name}` : facts}><Credits film={film} text={facts} work="directing" />{kind && <>, <a class="who" href={`#/guide/${kind.chapter}/${film.id}`}>{kind.name}</a></>}</Facts>
+          <div class="two-facts">
+            <Facts text={facts} letters={letters}><Credits film={film} text={facts} work="directing" /></Facts>
+            {(line || !known) && <Facts text={line} letters={letters}>{kinds.map(({ name, chapter }, i) => <Fragment key={name}>{i > 0 && ', '}{chapter ? <a class="who" href={`#/guide/${chapter}/${film.id}`}>{name}</a> : name}</Fragment>)}</Facts>}
+          </div>
           {watched && <p class="label hot">{seen ? `Watched ${day(seen)}` : 'Watched'}</p>}
           {watched && <Score film={film} />}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => choose(l, film.id, today())); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}

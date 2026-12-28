@@ -147,6 +147,8 @@ canvas { display: block; width: 100%; height: 100%; }
 /* Who, when and how long: always one line, set smaller when the names are long. */
 .facts { width: 100%; color: var(--ink-soft); font-size: min(1rem, 20px, (min(100vw, 560px) - 40px) / (var(--letters) * .495)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .opening .facts { margin: -10px 0; padding: 10px 0; }
+.two-facts { width: 100%; display: grid; gap: 8px; }
+.two-facts .facts { min-height: calc(1lh + 20px); }
 .opening .stack { width: 100%; }
 .opening .btn { margin-top: 6px; }
 /* Request a pack: an open bead, a ribbon that fills while it is sent, and a full bead. Both sayings take one place, so nothing moves. */

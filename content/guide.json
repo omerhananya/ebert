@@ -885,7 +885,7 @@
     },
     {
       "id": "drama",
-      "name": "Drama",
+      "name": "Drama and romance",
       "ask": "What stands in their way?",
       "source": "film-art",
       "at": "pages 133, 331 to 333, 337, 450 to 452, and 486 to 487",
@@ -1058,7 +1058,7 @@
     },
     {
       "id": "thrillers",
-      "name": "Thrillers",
+      "name": "Crime and thrillers",
       "ask": "Who are we afraid for?",
       "source": "film-art",
       "at": "pages 332 and 334 to 336",

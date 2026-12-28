@@ -235,8 +235,8 @@ export function Names({ text }: { text: string }) {
   return at < 0 ? <>{text}</> : <>{text.slice(0, at)} <span class="last">{text.slice(at + 1)}</span></>;
 }
 
-/** The one line under a film's name. */
-export const Facts = ({ text, children }: { text: string; children?: ComponentChildren }) => <p class="body facts" style={{ '--letters': text.length } as CSSProperties}>{children ?? text}</p>;
+/** One line about a film, never cut and never wrapped: it gets smaller with its `letters`, which two lines can share. */
+export const Facts = ({ text, letters = text.length, children }: { text: string; letters?: number; children?: ComponentChildren }) => <p class="body facts" style={{ '--letters': letters } as CSSProperties}>{children ?? text}</p>;
 
 /** The poster across the top of a film's page, fading into it. */
 export function Backdrop({ film }: { film: Film }) {

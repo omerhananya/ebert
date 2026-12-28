@@ -112,10 +112,18 @@ export function passages({ words }: Pick<Chapter, 'words'>, library: Library, pa
   }).sort((a, b) => b.hits - a.hits || a.film.title.localeCompare(b.film.title)).slice(0, 2);
 }
 
-/** TMDB's genres that have a chapter, or part of one: that on thrillers begins with crimes, and that on drama is about love too. Its “Music” has none, since a film about a band need not be a musical. */
+/** TMDB's genres that have a chapter, or half of one. Its “Music” has none, since a film about a band need not be a musical. */
 const KINDS: Record<string, string> = { Comedy: 'comedy', Action: 'action', Thriller: 'thrillers', Crime: 'thrillers', Mystery: 'mystery', 'Science Fiction': 'science-fiction', Fantasy: 'fantasy', Western: 'westerns', War: 'war', Horror: 'horror', Documentary: 'documentary', Animation: 'animation', Romance: 'drama', Drama: 'drama' };
-/** The kind of film, as its page names it, and the chapter that explains it: the first of its genres that has one, and drama, which nearly every film is, only when there is no other. Without any it is its first genre, with the chapter on genres. */
-export function kindOf(genres: string[] = []): { name: string; chapter: string } | null {
-  const all = genres.filter((g) => g !== 'TV Movie'), own = all.find((g) => KINDS[g] && g !== 'Drama') ?? all.find((g) => KINDS[g]) ?? all[0];
-  return own ? { name: own.toLowerCase(), chapter: KINDS[own] ?? 'genre' } : null;
+/** Two kinds of film that TMDB does not know. Only the Guide says so of a film. */
+const OWN_KINDS: Record<string, string> = { musicals: 'Musical', 'sports-films': 'Sport' };
+export interface Kind { name: string; chapter?: string }
+/** Every kind a film is, with the chapter that explains it, if there is one. A kind whose chapter in the Guide shows this very film comes first, so that a way from there leads back. The others keep TMDB's order. */
+export function kindsOf(film: Film, genres: string[] = []): Kind[] {
+  const shown = new Set(chaptersOn(film).map((c) => c.id)), own = Object.keys(OWN_KINDS).filter((id) => shown.has(id));
+  const all: Kind[] = [
+    ...own.map((id) => ({ name: OWN_KINDS[id], chapter: id })),
+    ...genres.filter((g) => g !== 'TV Movie' && !(g === 'Music' && own.includes('musicals'))).map((name) => ({ name, chapter: KINDS[name] })),
+  ];
+  const first = (kind: Kind) => (kind.chapter && shown.has(kind.chapter) ? 0 : 1);
+  return all.sort((a, b) => first(a) - first(b)).map(({ name, chapter }, i) => ({ name: i ? name.toLowerCase() : name[0] + name.slice(1).toLowerCase(), chapter }));
 }
