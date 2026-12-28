@@ -236,6 +236,12 @@ export function viewingsOf(library: Library, filmId: string): Viewing[] {
   return library.viewings.filter((v) => v.filmId === filmId).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 
+/** The last day a film was seen, wherever that was written down. */
+export const lastSeen = (library: Library, film: Film): string | null => [viewingsOf(library, film.id)[0]?.date, film.markedWatched].filter((day) => !!day).sort().at(-1) ?? null;
+/** The scores of the times before the last one, newest first. */
+export const scoredBefore = (library: Library, film: Film) =>
+  viewingsOf(library, film.id).filter((v): v is Viewing & { date: string; rating: number } => !!v.date && v.rating !== null && v.date < lastSeen(library, film)!);
+
 export function isWatched(library: Library, film: Film): boolean {
   return film.seen || !!film.markedWatched || library.viewings.some((v) => v.filmId === film.id);
 }
@@ -279,10 +285,12 @@ export function momentsOf(library: Library, filmId: string): (Note & { at: numbe
 }
 /** Whether a film this long can be over by now. An unknown length says nothing. */
 export const canBeOver = (library: Library, minutes: number | null, now: string) => !!library.sitting && !!minutes && secondsIn(library.sitting.from, now) > minutes * 60 * 0.85;
-/** The film has been watched to its end. The day it was seen before is kept as a viewing. Changes `library`. */
+/** The film has been watched to its end. The day it was seen before is kept as a viewing, with the score it had then. Changes `library`. */
 export function finish(library: Library, filmId: string, day: string) {
   const film = library.films.find((f) => f.id === filmId)!, before = film.markedWatched;
-  if (before && before !== day) library.viewings.push({ filmId, date: before, rating: null, liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
+  const last = viewingsOf(library, filmId)[0];
+  if (before && before !== day) library.viewings.push({ filmId, date: before, rating: ratingOf(library, film), liked: false, rewatch: false, review: null, feedId: null, entryLink: null, exportLink: null });
+  else if (!before && last && last.date !== day && film.score !== undefined) last.rating = film.score;
   film.markedWatched = day;
   if (library.sitting?.filmId === filmId) library.sitting = null;
   moveOn(library, filmId);

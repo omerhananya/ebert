@@ -1,7 +1,7 @@
 import type { CSSProperties, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BAND, bandOf, drawFoot, drawWeave, GROUND, mix, sceneOf, WEAVE_END, WEAVE_ROWS, widthOf } from './art.ts';
-import { addToWatchlist, choose, isOut, isWatched, listedAs, viewingsOf, wordsOf, type Film } from './library.ts';
+import { addToWatchlist, choose, isOut, isWatched, lastSeen, listedAs, viewingsOf, wordsOf, type Film } from './library.ts';
 import { PILLARS, pillarName, type Pack } from './pack.ts';
 import imdbMark from './assets/imdb.svg?raw';
 import letterboxdMark from './assets/letterboxd.svg?raw';
@@ -92,7 +92,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
   const look = useLook(film), head = useRef<HTMLElement>(null), { weave, rows, end } = useRows();
   useTitleCard(head, useMissing(film));
   const pinned = library.pinned === film.id, credits = creditsOf(film, meta[film.id]);
-  const runtime = runtimeOf(film), seen = viewingsOf(library, film.id)[0]?.date ?? film.markedWatched;
+  const runtime = runtimeOf(film), seen = lastSeen(library, film);
   const facts = [directorOf(film), film.year, runtime && `${runtime} min`].filter(Boolean).join(', ');
   const notes = watched || wordsOf(library, film.id).length > 0, kin = useHasLineage(film, pack);
   const pages = [pack && watched && 'debate', pack && watched && 'stories', kin && 'lineage', pack && 'reading', notes && 'notes'].filter((p): p is keyof typeof MARKS => !!p);
@@ -207,7 +207,7 @@ function sites(film: Film, meta: Meta | undefined): [says: string, href: string,
 function Actions({ film, box }: { film: Film; box: RefObject<HTMLElement | null> }) {
   const { library, meta } = useStore();
   const watched = isWatched(library, film), onList = listedAs(library, film);
-  const seen = viewingsOf(library, film.id), lastSeen = seen[0]?.date ?? film.markedWatched;
+  const seen = viewingsOf(library, film.id);
   const pinned = library.pinned === film.id;
   // Watched here can be undone here. A viewing from Letterboxd cannot.
   const fixed = watched && (!film.markedWatched || seen.length > 0);
@@ -216,7 +216,7 @@ function Actions({ film, box }: { film: Film; box: RefObject<HTMLElement | null>
     <section class="own-beads" ref={box}>
       <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => choose(l, film.id)))}>Tonight</Toggle>
       {/* A film watched today would leave the list at once. */}
-      {(onList || (lastSeen ?? '') < today()) && (
+      {(onList || (lastSeen(library, film) ?? '') < today()) && (
         <Toggle on={!!onList} onFlip={() => edit((l) => { if (onList) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>
       )}
       <Toggle on={watched} fixed={fixed} onFlip={() => markWatched(film, !watched)}
