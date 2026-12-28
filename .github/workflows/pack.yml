@@ -103,6 +103,9 @@ jobs:
           fi
           git diff --exit-code -- . ':!packs'
           node scripts/check-sources.ts "packs/$SLUG.json"
+          # Whatever is missing now is named, also what the review cut. That is for the owner to weigh, so it stops nothing.
+          printf '\n\n## Left out\n\n' >> out/pr.md
+          node scripts/check-gaps.ts "packs/$SLUG.json" "$RUNNER_TEMP/author/pack/gaps.json" >> out/pr.md || true
           cp "packs/$SLUG.json" out/pack.json
       - if: ${{ !steps.request.outputs.problem }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

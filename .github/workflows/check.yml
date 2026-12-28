@@ -36,7 +36,7 @@ jobs:
   # The built app in the iPhone's browser engine.
   screens:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,7 +48,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       # It takes half a minute, and once hung until the job ran out of time. So it is stopped and started again.
-      - run: for try in 1 2 3; do timeout 150 npx playwright install --with-deps webkit && exit 0; done; exit 1
+      - run: |
+          # An attempt that is cut off leaves apt running, which would lock out the next one.
+          for try in 1 2 3; do
+            timeout 200 npx playwright install --with-deps webkit && exit 0
+            sudo pkill -x apt-get || true; sleep 5; sudo dpkg --configure -a || true
+          done
+          exit 1
       - run: npm run screens
   # GitHub does not count the checks of a run that another workflow started, as for a pack. So their results are reported to it here, each as it was.
   reported:
