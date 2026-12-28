@@ -210,10 +210,11 @@ Every name in a credit leads to that person's page: who they are on this film, a
 ## Motion
 
 - Slow, smooth and within the same limits for every film. Never harsh, never a flash. A picture sways or drifts, and nothing in it performs: no turning pages, nothing flying in.
-- Nothing else moves when one thing does. Choosing a film leaves the shelf alone.
+- Nothing else moves when one thing does. Choosing a film leaves the other posters on the shelf alone.
+- **The picture leads, and the words follow in the order they are read** (board 308, decided on 28 December 2026). What changes together begins and ends together. What comes one after another does so on purpose: every step is as long as the last, on the same curve, and sets off the same small moment later, down the page. Nothing stops at a time of its own. The curve and the times are kept in one place, `src/motion.ts`, and `app.css` has the same.
 - **One film becomes another in a dissolve.** The two posters are seen together for a moment, each whole and with its own fade. Never a wipe, a hard edge, or a change from one frame to the next. Under a finger it goes as far as the finger does, and back with it.
 - **Words clear before others come.** Old ones are gone before new ones appear in the same place, so no two are read at once. Nothing on a page vanishes in one frame.
-- A touch is answered at once by something small, and the large change follows calmly. Touching quickly never makes a screen flicker.
+- A touch is answered at once, softly. Touching quickly never makes a screen flicker.
 - The Animations switch stops everything. Pictures stay, and ease to a stop. Watch mode never moves.
 
 ## Space and shape
@@ -256,7 +257,7 @@ Every name in a credit leads to that person's page: who they are on this film, a
 - **Every touch goes on a stack, and back takes it off** (Omer's rule, 28 December 2026): back shows the very page the reader came from, as it was left, whether that was the Notebook, a chapter, a pillar, or another film. One of the five pages in the bar begins anew. Moving sideways within a film never adds a step. The way back is a ribbon from the left edge, an arrow, and the film's poster once the large one is out of sight.
 - A film's name takes about two lines at most: a longer one is set smaller, so the poster stays in view.
 - **Everything goes softly under the film's name at the top of its page,** words, ribbons, beads, and bands alike, under one shade that grows darker towards the top (Omer's note, 28 December 2026). It looked odd when the ribbons ran on and only the words went. Nothing is blurred.
-- On Tonight every film stands on the line of the bottom bar as a whole poster, edge to edge and flat. The shelf never moves. The film that is shown stays in its place and stands a little taller, and its poster dissolves in over the last one, settling towards that place. Touching it again opens its page. Left alone, the next film takes its place after 25 seconds. **What is the same for both films stays:** the button is never drawn again, and only its colour moves on, along the ribbon and then into the bead (decided on 26 December 2026).
+- **On Tonight the shelf is as wide as the screen,** six posters with small gaps, soft corners at the top, and their feet going down into the dark over the bar, as the large poster does over its words (board 306, chosen on 28 December 2026). One gradient lies over all of them. **A film is never on the page twice:** the one shown large is not on the shelf. A touch on another makes it the large one, and the one that was large goes down into that very place. Both dissolve where they are, in 0.8 seconds, and nothing hops or flies (board 308). Nothing else moves, there is never an empty place, and going back leaves the shelf as it was. It is the same after a swipe on the large poster, and when the next film comes by itself after 25 seconds. Two quick touches in one place open the film's page. Turned down: whole posters with hard edges on the line of the bar, where the shown film stood taller and was there twice; one strip in which they melt together (305); whole ones over the bar (307). **What is the same for both films stays:** the button is never drawn again, and only its colour moves on, along the ribbon and then into the bead (decided on 26 December 2026).
 
 ## Their own words
 

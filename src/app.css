@@ -27,6 +27,8 @@ canvas { display: block; width: 100%; height: 100%; }
 
 :root {
   --bar: 52px;
+  /* How things change; the words for it are in motion.ts. */
+  --ease: cubic-bezier(.37, 0, .3, 1); --goes: 240ms; --comes: 420ms; --large: 800ms;
   /* The names stand a little into the strip the phone keeps for its own line at the foot, well clear of the line itself. */
   --base: max(0px, env(safe-area-inset-bottom) - 12px);
 }
@@ -140,7 +142,8 @@ canvas { display: block; width: 100%; height: 100%; }
 .poster .large-copy.coming { opacity: 0; }
 /* On Tonight a poster is not seen before its fade is. */
 .cover .poster:has(.sink-of:not([data-drawn])) { opacity: 0; }
-.cover .poster:has(.sink-of[data-drawn]) { transition: opacity .25s; }
+/* The fade holds the poster too, so the poster under it ends soon after the fade begins. Where a half pixel is cut at the foot, there is then nothing to shine through as a line. */
+.cover .poster:not([data-flies]) img { clip-path: inset(0 0 var(--covered, 0px)); }
 .sink-of { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(min(2.1rem, 13.5vw), min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
@@ -497,14 +500,14 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 
 /* Tonight: one large poster, and the others standing on the line of the bar below. */
 /* It fills the screen exactly. It scrolls only if very large text leaves no other way to reach the button. */
-.tonight { --shelf: calc((min(100vw, 560px) - 18px) * 1.5 / 7); position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
-.large { position: absolute; inset: 0 0 calc(var(--shelf) * 1.22 + 9.2rem); touch-action: none; }
-.large::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--shelf) * .22 + 9.2rem); } /* the words answer a touch as the poster does */
+.tonight { --shelf: calc((min(100vw, 560px) - 20px) * 1.5 / 6); position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
+.large { position: absolute; inset: 0 0 calc(var(--shelf) + 9.2rem); touch-action: none; }
+.large::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9.2rem; } /* the words answer a touch as the poster does */
 .tonight.alone { --shelf: 0px; }
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 150vw, 840px); overflow: hidden; background: var(--ground); isolation: isolate; pointer-events: none; }
 .cover .poster { border-radius: 0; background: none; }
 .cover .poster .voice { display: none; } /* its name is right below */
-.tonight section { position: relative; display: grid; gap: 8px; align-items: end; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
+.tonight section { position: relative; display: grid; gap: 8px; align-items: end; margin-top: auto; padding: 0 var(--space-4) 9px; pointer-events: none; }
 .tonight .line-of { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; font: 400 1.25rem/1.25 var(--font-voice); text-wrap: balance; }
 .tonight .line-of .soft { font: 400 .875rem/1.4 var(--font-app); }
 .tonight .words-of { grid-area: 1 / 1; display: grid; gap: 8px; min-width: 0; }
@@ -515,21 +518,20 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 /* The ribbon and the bead of the one button on Tonight are plain grounds, cut to shape, because every browser can take those from one colour to another. */
 .tonight .act { pointer-events: auto; } /* a touch just beside the button does nothing */
 .act .btn { position: relative; }
-.act .btn::after { background: var(--accent); clip-path: inset(8px 12px 8px 0); -webkit-mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); -webkit-mask-composite: source-in; mask-composite: intersect; transition: background-color .5s ease-in-out; }
-.act i { position: absolute; z-index: 1; right: 0; top: calc(50% - 12px); width: 24px; height: 24px; background: var(--accent); clip-path: circle(11.5px); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; transition: background-color .45s .25s ease-in-out; }
+.act .btn::after { background: var(--accent); clip-path: inset(8px 12px 8px 0); -webkit-mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); -webkit-mask-composite: source-in; mask-composite: intersect; transition: background-color var(--comes) var(--ribbon) var(--ease); }
+.act i { position: absolute; z-index: 1; right: 0; top: calc(50% - 12px); width: 24px; height: 24px; background: var(--accent); clip-path: circle(11.5px); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; transition: background-color var(--comes) var(--bead) var(--ease); }
 .act.at-once .btn::after, .act.at-once i { transition: none; }
 .tonight h1 { font: 400 clamp(min(2.1rem, 13.5vw), min(16vw, 300vw / var(--letters)), 5rem)/.94 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
-.shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 3px; height: var(--shelf); touch-action: none; }
-.shelf button { position: relative; flex: none; width: calc((100% - 18px) / 7); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.22, .8, .25, 1); }
-/* The one that is shown stays in its place and only stands taller. The outermost lean in, to stay on the screen. */
-.shelf [aria-current] { z-index: 1; transform: scale(1.22); }
-.shelf [aria-current]:first-child { transform-origin: 0 100%; }
-.shelf [aria-current]:last-child { transform-origin: 100% 100%; }
-.shelf .poster { position: absolute; inset: 0; border-radius: 0; }
+.shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 4px; height: var(--shelf); touch-action: none; }
+/* The posters go down into the dark over the bar, as the large one does over its words. One gradient lies over all of them, so that nothing has to be masked while they move. */
+.shelf::after { content: ""; position: absolute; z-index: 1; inset: 45% 0 -1px; background: linear-gradient(to top, var(--ground) 3%, transparent); pointer-events: none; }
+.shelf button { position: relative; flex: none; width: calc((100% - 20px) / 6); padding: 0; border: 0; background: none; cursor: pointer; }
+.stands-there { position: absolute; inset: 0; }
+.shelf .poster { position: absolute; inset: 0; border-radius: 6px 6px 0 0; }
 /* A film without its poster is only its name there. */
 .shelf .poster, .row-of .poster { background: none; }
-.shelf [aria-current] .poster, .row-of [aria-pressed=true] .poster { color: var(--ink); --each: .69; } /* it stands taller, and its name with it */
-.shelf .poster .voice { --wide: calc((min(100vw, 560px) - 18px) / 7); }
+.row-of [aria-pressed=true] .poster { color: var(--ink); --each: .69; } /* it stands taller, and its name with it */
+.shelf .poster .voice { --wide: calc((min(100vw, 560px) - 20px) / 6); }
 /* The name of a small poster that is not there: as large as its longest word allows, so no word is broken. */
 .shelf .poster .voice, .row-of .poster .voice { padding: 4px; font-size: min(.625rem, 12px, (var(--wide) - 8px) / (var(--longest) * var(--each, .56))); line-height: 1.1; }
 

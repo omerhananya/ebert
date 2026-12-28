@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { EACH, EASE, GOES, LARGE } from '../src/motion.ts';
 
 test('no style name is defined twice, so that a new part of one page never changes another', () => {
   const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -13,4 +14,9 @@ test('no style name is defined twice, so that a new part of one page never chang
   }
   assert.ok(found.size > 100);
   assert.deepEqual(twice, []);
+});
+
+test('the styles and the code move things at the same pace', () => {
+  const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8'), says = (name: string) => new RegExp(`--${name}: ([^;]+);`).exec(css)?.[1];
+  assert.deepEqual([says('ease'), says('goes'), says('comes'), says('large')], [EASE, `${GOES}ms`, `${EACH}ms`, `${LARGE}ms`]);
 });

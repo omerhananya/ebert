@@ -351,6 +351,12 @@ export function watchlist(library: Library, packs: Packs, asked: Asked = {}, wan
   return [...own.filter((f) => packs.has(f.id)), ...own.filter((f) => !packs.has(f.id)), ...others.filter((f) => !(f.id in asked)).slice(0, Math.max(0, TONIGHT - own.length))];
 }
 
+/** The films on Tonight's shelf, from left to right: all but the one that is shown large. When that one leaves the shelf, the film that was large takes its place, and no other moves. */
+export function standing(row: string[], films: string[], shown: string): string[] {
+  const come = films.filter((id) => id !== shown && !row.includes(id));
+  return [...row.flatMap((id) => (id !== shown && films.includes(id) ? id : come.splice(0, 1))), ...come];
+}
+
 /** How many films Tonight holds: one large, the others on the shelf. */
 export const TONIGHT = 7;
 /** The packs asked for from this phone, by film. */
