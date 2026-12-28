@@ -1,0 +1,974 @@
+{
+  "film": {
+    "title": "Parasite",
+    "year": 2019,
+    "director": "Bong Joon Ho",
+    "runtime": 131,
+    "letterboxd": "https://letterboxd.com/film/parasite-2019/",
+    "tmdbId": 496243
+  },
+  "sources": [
+    {
+      "id": "song-awardsdaily",
+      "person": "Song Kang Ho",
+      "role": "filmmaker",
+      "job": "actor (Ki-taek), with Park So Dam (Ki-jung)",
+      "outlet": "Awards Daily",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.awardsdaily.com/2019/10/25/interview-song-kang-ho-and-park-so-dam-on-parasite-and-becoming-a-family"
+    },
+    {
+      "id": "yang-slashfilm",
+      "person": "Jinmo Yang",
+      "role": "filmmaker",
+      "job": "editor",
+      "outlet": "SlashFilm",
+      "year": 2020,
+      "access": "first-hand",
+      "url": "https://www.slashfilm.com/571929/parasite-editor-interview/"
+    },
+    {
+      "id": "yang-awardswatch",
+      "person": "Jinmo Yang",
+      "role": "filmmaker",
+      "job": "editor",
+      "outlet": "AwardsWatch",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://awardswatch.com/?p=54301"
+    },
+    {
+      "id": "yang-nofilmschool",
+      "person": "Jinmo Yang",
+      "role": "filmmaker",
+      "job": "editor",
+      "outlet": "No Film School",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://nofilmschool.com/parasite-editor-interview"
+    },
+    {
+      "id": "lee-yahoo",
+      "person": "Lee Ha Jun",
+      "role": "filmmaker",
+      "job": "production designer (with director Bong Joon Ho)",
+      "outlet": "IndieWire (via Yahoo)",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.yahoo.com/entertainment/building-parasite-house-bong-joon-173020649.html"
+    },
+    {
+      "id": "hong-indiewire",
+      "person": "Hong Kyung-pyo",
+      "role": "filmmaker",
+      "job": "cinematographer",
+      "outlet": "IndieWire (via Yahoo)",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.yahoo.com/entertainment/parasite-shooting-bong-joon-ho-234108389.html"
+    },
+    {
+      "id": "jung-filmink",
+      "person": "Jung Jae-il",
+      "role": "filmmaker",
+      "job": "composer",
+      "outlet": "FilmInk",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://www.filmink.com.au/?p=108881"
+    },
+    {
+      "id": "crew-variety",
+      "person": "Bong Joon Ho",
+      "role": "filmmaker",
+      "job": "director, with a statement from sound supervisor Choi Tae young",
+      "outlet": "Variety (via Yahoo)",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://news.yahoo.com/parasite-director-bong-joon-ho-174552610.html"
+    },
+    {
+      "id": "jung-headliner",
+      "person": "Jung Jaeil",
+      "role": "filmmaker",
+      "job": "composer",
+      "outlet": "Headliner Magazine",
+      "year": 2022,
+      "access": "first-hand",
+      "url": "https://www.headlinerhub.com/jung-jaeil-composer-squid-game-parasite-secrets.html"
+    },
+    {
+      "id": "dong-mubi",
+      "person": "Kelley Dong",
+      "role": "critic",
+      "outlet": "MUBI Notebook",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://mubi.com/notebook/posts/the-failed-revolution-of-bong-joon-ho-s-parasite"
+    },
+    {
+      "id": "song-ehrlich",
+      "person": "David Ehrlich",
+      "role": "critic",
+      "outlet": "IndieWire (via Yahoo)",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.yahoo.com/entertainment/parasite-star-song-kang-ho-170012963.html"
+    },
+    {
+      "id": "white-antifa",
+      "person": "Armond White",
+      "role": "critic",
+      "outlet": "National Review (via Yahoo)",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://news.yahoo.com/parasite-antifa-comedy-cancel-culture-103059327.html"
+    },
+    {
+      "id": "bong-gamesradar",
+      "person": "Bong Joon Ho",
+      "role": "filmmaker",
+      "job": "director and co-writer",
+      "outlet": "Total Film / GamesRadar+",
+      "year": 2020,
+      "access": "first-hand",
+      "url": "https://www.gamesradar.com/making-of-parasite-bong-joon-ho-interview"
+    },
+    {
+      "id": "choi-asoundeffect2",
+      "person": "Ralph Tae-Young Choi",
+      "role": "filmmaker",
+      "job": "sound supervisor and re-recording mixer",
+      "outlet": "A Sound Effect",
+      "year": 2020,
+      "access": "first-hand",
+      "url": "https://asoundeffect.com/parasite-sound"
+    },
+    {
+      "id": "kiang-variety",
+      "person": "Jessica Kiang",
+      "role": "critic",
+      "outlet": "Variety",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://variety.com/2019/film/reviews/parasite-review-1203222139/"
+    },
+    {
+      "id": "bong-slashfilm",
+      "person": "Bong Joon Ho",
+      "role": "filmmaker",
+      "job": "director and co-writer",
+      "outlet": "SlashFilm",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.slashfilm.com/570215/parasite-ending/"
+    },
+    {
+      "id": "lee-joongang",
+      "person": "Lee Jung-eun",
+      "role": "filmmaker",
+      "job": "actor (Moon-gwang)",
+      "outlet": "Korea JoongAng Daily",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.koreajoongangdaily.com/korea/lee-jungeun-is-always-up-for-a-challenge/10917681"
+    },
+    {
+      "id": "park-screenanarchy",
+      "person": "Park So-dam",
+      "role": "filmmaker",
+      "job": "actor (Ki-jung)",
+      "outlet": "ScreenAnarchy",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://screenanarchy.com/2019/10/parasite-interview-park-so-dam-on-bong-joon-ho-and-song-kang-ho.html"
+    },
+    {
+      "id": "yang-deadline",
+      "person": "Jinmo Yang",
+      "role": "filmmaker",
+      "job": "editor",
+      "outlet": "Deadline (via Yahoo)",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.yahoo.com/entertainment/editor-jinmo-yang-refined-pacing-225945741.html"
+    },
+    {
+      "id": "chang-wbur-alt",
+      "person": "Justin Chang",
+      "role": "critic",
+      "outlet": "NPR Fresh Air (Connecticut Public)",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.ctpublic.org/2019-10-10/parasite-hooks-you-with-its-emotional-power-and-extraordinary-cunning"
+    },
+    {
+      "id": "sevendays-harrison",
+      "person": "Rick Kisonak",
+      "role": "critic",
+      "outlet": "Seven Days",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.sevendaysvt.com/on-screen/bong-joon-hos-acclaimed-satire-parasite-has-nothing-much-to-say-28860703/"
+    },
+    {
+      "id": "spool",
+      "person": "Clint Worthington",
+      "role": "critic",
+      "outlet": "The Spool",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://thespool.net/reviews/movies/parasite-review-pitch-perfect-class-critique-crawls-out-of-the-woodwork/"
+    },
+    {
+      "id": "jurisic-smell",
+      "person": "Paula Jurišić",
+      "role": "scholar",
+      "outlet": "International Journal of Korean Humanities and Social Sciences",
+      "year": 2021,
+      "access": "first-hand",
+      "url": "https://pressto.amu.edu.pl/index.php/kr/article/download/29272/28298/70250"
+    },
+    {
+      "id": "choi-screenanarchy",
+      "person": "Choi Wooshik",
+      "role": "filmmaker",
+      "job": "actor (Ki-woo)",
+      "outlet": "ScreenAnarchy",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://screenanarchy.com/2019/10/parasite-interview-choi-wooshik-on-his-second-time-around-with-bong-joon-ho.html"
+    },
+    {
+      "id": "cho-wmag",
+      "person": "Bong Joon Ho",
+      "role": "filmmaker",
+      "job": "director and co-writer",
+      "outlet": "W Magazine",
+      "year": 2020,
+      "access": "first-hand",
+      "url": "https://www.wmagazine.com/story/parasite-bong-joon-ho-cho-yeo-jeong/amp/"
+    },
+    {
+      "id": "austin-visual",
+      "person": "Bong Joon Ho",
+      "role": "filmmaker",
+      "job": "director and co-writer",
+      "outlet": "The Austin Chronicle",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.austinchronicle.com/screens/upstairs-downstairs-the-visual-metaphors-of-parasite-12101048/"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "lines": [
+    {
+      "text": "Everyone is a victim and perpetrator at the same time.",
+      "person": "Jinmo Yang",
+      "source": "yang-nofilmschool"
+    },
+    {
+      "text": "Walking up some stairs, you become infinitely elegant",
+      "person": "Hong Kyung-pyo",
+      "source": "hong-indiewire"
+    },
+    {
+      "text": "Smell really reflects your life.",
+      "person": "Bong Joon Ho",
+      "source": "austin-visual"
+    },
+    {
+      "text": "The audience can feel nervous about the silence on the screen.",
+      "person": "Ralph Tae-Young Choi",
+      "source": "choi-asoundeffect2"
+    },
+    {
+      "text": "this family is always loving, even though they’re facing a hard time with money.",
+      "person": "Choi Wooshik",
+      "source": "choi-screenanarchy"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "Whose side are you on?",
+      "notes": [
+        {
+          "text": "One by one the Kims, who are paupers, enter the home of the spoiled Parks with a string of lies. Bong Joon Ho, the director, says the Kims are not really the true villains. Jinmo Yang, the editor, says everyone is a victim and perpetrator at the same time.",
+          "spoiler": "light",
+          "sources": [
+            "dong-mubi",
+            "bong-gamesradar",
+            "yang-nofilmschool"
+          ]
+        },
+        {
+          "text": "The film keeps our sympathies swinging between the grasping desperation of the poor and the idle hatefulness of the rich. Or it assumes we’ll side with the poor, and that is condescension. Or it humiliates the wealthy while sentimentalising the dishonest agitators who angle to swindle them.",
+          "spoiler": "light",
+          "sources": [
+            "kiang-variety",
+            "sevendays-harrison",
+            "white-antifa"
+          ]
+        },
+        {
+          "text": "Bong says that at some scenes the audience is laughing and at the same time doubts its own laughter: “Can I really laugh?” That is what he really enjoys. The story slips so seamlessly from one mood to the next that the joins are near-impossible to find.",
+          "spoiler": "none",
+          "quote": {
+            "text": "Can I really laugh?",
+            "source": "bong-gamesradar"
+          },
+          "sources": [
+            "bong-gamesradar",
+            "kiang-variety"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The third family came to Bong only in the last three months of writing. He points to an irony: the have-nots fight one another. With the ending, he “didn’t want to create false hope”. Ki-woo returns to the same spot as in the opening shot, thinking about money.",
+        "spoiler": "full",
+        "sources": [
+          "bong-slashfilm",
+          "dong-mubi"
+        ],
+        "quote": {
+          "text": "didn’t want to create false hope",
+          "source": "bong-slashfilm"
+        }
+      }
+    },
+    "acting": {
+      "title": "Song Kang Ho’s changing face",
+      "notes": [
+        {
+          "text": "Bong wrote Ki-taek, the father of the Kims, with Song Kang Ho in mind. Song see-saws between dignity and desperation, and his face goes legibly from one feeling to another. Jinmo Yang, the editor, says Song’s acting differs for every take.",
+          "spoiler": "none",
+          "sources": [
+            "song-ehrlich",
+            "jurisic-smell",
+            "yang-deadline"
+          ]
+        },
+        {
+          "text": "Song says the storyboard is incredibly specific, and the mise-en-scène gives an actor very little room. Choi Wooshik, who plays Ki-woo, says Bong is always giving the actors freedom. Park So-dam, who plays Ki-jung, was sometimes told “You are Ki-jung”, and nothing else.",
+          "spoiler": "none",
+          "quote": {
+            "text": "You are Ki-jung",
+            "source": "park-screenanarchy"
+          },
+          "sources": [
+            "song-ehrlich",
+            "choi-screenanarchy",
+            "park-screenanarchy"
+          ]
+        },
+        {
+          "text": "Cho Yeo-jeong gives an especially nuanced performance as Mrs Park, who lives in the shadow of a cold, unfeeling husband. Bong says the rich mother is trapped in a glass box she has made for herself: “She’s obsessed with her young son, but she never hugs him.”",
+          "spoiler": "light",
+          "quote": {
+            "text": "She’s obsessed with her young son, but she never hugs him.",
+            "source": "cho-wmag"
+          },
+          "sources": [
+            "chang-wbur-alt",
+            "cho-wmag"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The Parks’ remarks on the way he smells hold up a mirror to Ki-taek, whose humiliation is amplified because his children could hear them. In the script Ki-taek smells Mr Park just before the chaos. Yang says that was omitted: the two end their conversation with just their eyes.",
+        "spoiler": "full",
+        "sources": [
+          "jurisic-smell",
+          "yang-nofilmschool"
+        ]
+      }
+    },
+    "staging": {
+      "title": "Up and down the stairs",
+      "notes": [
+        {
+          "text": "The staircase is very important in the story, says Bong. “Walking up some stairs, you become infinitely elegant”, says Hong Kyung-pyo, the cinematographer. Walking down another, you fall endlessly or enter an ominous mood. Lee Ha Jun, the production designer, never created so many staircases for a film.",
+          "spoiler": "none",
+          "quote": {
+            "text": "Walking up some stairs, you become infinitely elegant",
+            "source": "hong-indiewire"
+          },
+          "sources": [
+            "bong-gamesradar",
+            "hong-indiewire",
+            "lee-yahoo"
+          ]
+        },
+        {
+          "text": "“The poorer you are, the less sunlight you have access to”, says Bong. In the mansion, says Hong, you see sunlight all day long through wide windows. In the semi-basement it comes through a small window, for only a short moment of the day.",
+          "spoiler": "none",
+          "quote": {
+            "text": "The poorer you are, the less sunlight you have access to",
+            "source": "lee-yahoo"
+          },
+          "sources": [
+            "lee-yahoo",
+            "hong-indiewire"
+          ]
+        },
+        {
+          "text": "Lee says Bong already had the actors’ paths in mind while writing the script: through the living room and garden, and down the staircase to the dining table. Lee took Bong’s sketch to an actual architect, says Bong, and was told that no one builds houses like this.",
+          "spoiler": "none",
+          "sources": [
+            "lee-yahoo",
+            "bong-gamesradar"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Bong calls the Kims’ walk home in the rain a temporary road movie, from the rich neighbourhood to the poor one. At the Parks’ house, says Hong, the rain was lit so that it is almost romantic. On the stairs, the focus was to make it look even stronger.",
+        "spoiler": "full",
+        "sources": [
+          "lee-yahoo",
+          "hong-indiewire"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Every shot is drawn first",
+      "notes": [
+        {
+          "text": "Bong draws, says Choi Wooshik, who plays Ki-woo, and his storyboards have a lot of details. Yang, the editor, finds it astounding how the footage matches them, shot by shot. A lot of the slow motion was designed in the storyboards too.",
+          "spoiler": "none",
+          "sources": [
+            "choi-screenanarchy",
+            "yang-slashfilm"
+          ]
+        },
+        {
+          "text": "Lee, the production designer, made the house wide and deep rather than high, to suit the 2.35:1 aspect ratio. Bong says that even if the camera moves just a little, we see things we weren’t able to see before. The precise cinematography captures the overwhelming brightness of the Parks’ home.",
+          "spoiler": "none",
+          "sources": [
+            "lee-yahoo",
+            "bong-slashfilm",
+            "spool"
+          ]
+        },
+        {
+          "text": "If one pan doesn’t work, says Yang, different takes are stitched together as if they were one shot. Bong says the dad might be best in the third take, and the mum maybe the fifth. The editor combines the two, and even the actors find it difficult to notice.",
+          "spoiler": "none",
+          "sources": [
+            "yang-nofilmschool",
+            "crew-variety"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The shots of the birthday party are incredibly short, says Yang, until a long shot of Ki-taek fleeing abruptly halts the chaos. For Hong, the last overhead crane shot brings a bleak sentiment. The dispassionate camera reinforces an impression of how little all this high drama can matter.",
+        "spoiler": "full",
+        "sources": [
+          "yang-deadline",
+          "hong-indiewire",
+          "kiang-variety"
+        ]
+      }
+    },
+    "sound": {
+      "title": "Baroque strings and quiet",
+      "notes": [
+        {
+          "text": "Bong suggested baroque music to Jung Jae-il, the composer. Jung, who is self-taught, finds it quite noble and beautiful, but sometimes funny, and calls the result “pseudo-baroque”. Bong says no one in the film really seems like they would listen to classical music.",
+          "spoiler": "none",
+          "quote": {
+            "text": "pseudo-baroque",
+            "source": "jung-headliner"
+          },
+          "sources": [
+            "jung-filmink",
+            "jung-headliner",
+            "bong-slashfilm"
+          ]
+        },
+        {
+          "text": "There is a gap between rich and poor even in terms of sound, says Bong. The rich neighbourhood is very quiet; in the poor one you hear many layers of noise from the streets. Choi Tae-young, the sound supervisor, says the Parks’ living room has a peaceful bird sound.",
+          "spoiler": "none",
+          "sources": [
+            "crew-variety",
+            "choi-asoundeffect2"
+          ]
+        },
+        {
+          "text": "Bong emphasised the importance of the Parks’ door sounds, says Choi, from the iron gate outside to the sliding gate in the hall. The set was made of wood, but the film shows marble and cement. So Choi designed all the footsteps with Foley recording.",
+          "spoiler": "none",
+          "sources": [
+            "choi-asoundeffect2"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The birthday party starts with a very happy yodel song, with dark, ambient music behind it that gets louder. Bong says the dark music expresses one character’s humiliation and despair. For Choi, the sound of a very peaceful and happy party further emphasises the shock of Geun-se’s crazed behaviour.",
+        "spoiler": "full",
+        "sources": [
+          "crew-variety",
+          "choi-asoundeffect2"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Class",
+      "words": [
+        "rich",
+        "poor",
+        "wealthy",
+        "have-nots"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "The poor characters have no intention of attacking the rich, says Bong. The have-nots fight one another.",
+          "spoiler": "full",
+          "sources": [
+            "bong-slashfilm"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "Housekeepers in a wealthy home are really graceful, says Lee Jung-eun, almost difficult to distinguish from the homeowner. Bong ordered the same behaviour.",
+          "spoiler": "none",
+          "sources": [
+            "lee-joongang"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Hong tried to reflect the gap between the rich and the poor in the amount of sunshine.",
+          "spoiler": "none",
+          "sources": [
+            "hong-indiewire"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "The film looks upward at the rich from the basement, at eye level with the Kims.",
+          "spoiler": "none",
+          "sources": [
+            "dong-mubi"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "The sound of a door represents the difference between the haves and have-nots, says Choi Tae-young.",
+          "spoiler": "none",
+          "sources": [
+            "choi-asoundeffect2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Family",
+      "words": [
+        "family",
+        "his dad"
+      ],
+      "links": [
+        {
+          "pillar": "acting",
+          "text": "When acting, Choi Wooshik felt the stone was a heavy responsibility for Ki-woo, who had to carry his family to a successful life.",
+          "spoiler": "light",
+          "sources": [
+            "choi-screenanarchy"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Indebted to his father, Ki-woo returns to the same spot as in the opening shot, thinking of ways to get more money for his dad.",
+          "spoiler": "full",
+          "sources": [
+            "dong-mubi"
+          ]
+        },
+        {
+          "pillar": "story",
+          "text": "A scene in a small, shabby hair shop was omitted for the film’s flow, says Yang. It could show Ki-jung’s family as fun and affectionate.",
+          "spoiler": "none",
+          "sources": [
+            "yang-awardswatch"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Bong shot a lot of scenes of the poor family eating together. Their biggest punishment, he says, is that they no longer can.",
+          "spoiler": "full",
+          "sources": [
+            "austin-visual"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dignity",
+      "words": [
+        "dignity",
+        "humiliation",
+        "basic respect"
+      ],
+      "links": [
+        {
+          "pillar": "acting",
+          "text": "Song see-saws between dignity and desperation. Ki-taek’s humiliation is amplified because his children could hear the Parks’ remarks on the way he smells.",
+          "spoiler": "full",
+          "sources": [
+            "song-ehrlich",
+            "jurisic-smell"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "At the birthday party, dark music expresses one character’s humiliation and despair, says Bong, and it gets louder.",
+          "spoiler": "full",
+          "sources": [
+            "crew-variety"
+          ]
+        },
+        {
+          "pillar": "story",
+          "text": "The rich and the poor can even smell each other, says Bong: moments where the basic respect for another human being is shattered.",
+          "spoiler": "light",
+          "sources": [
+            "austin-visual"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Walking up or down the stairs",
+      "notice": "Whether someone becomes elegant, or enters an ominous mood.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "hong-indiewire"
+      ]
+    },
+    {
+      "trigger": "The sound of a door",
+      "notice": "How each one sounds at the Parks’ house: the iron gate, the front door, the sliding gate in the hall.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "choi-asoundeffect2"
+      ]
+    },
+    {
+      "trigger": "The semi-basement’s window",
+      "notice": "What the family sees at this level: cement street floors, garbage, street cats, and the wheels of passing vehicles.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "hong-indiewire"
+      ]
+    },
+    {
+      "trigger": "The Parks’ living room",
+      "notice": "It has no TV. The architect in the story built the room for the sake of appreciating the garden.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "lee-yahoo"
+      ]
+    },
+    {
+      "trigger": "Song Kang Ho as Mr Kim",
+      "notice": "How legibly his face waxes and wanes from one feeling to another.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "chang-wbur-alt",
+        "song-ehrlich"
+      ]
+    },
+    {
+      "trigger": "Smaller eyes and bigger eyes",
+      "notice": "The people with smaller eyes are the ones tricking the people with bigger eyes, says Bong.",
+      "pillar": "acting",
+      "spoiler": "light",
+      "sources": [
+        "cho-wmag"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does it say much about class?",
+      "views": [
+        {
+          "text": "The real enemy is a system that creates and nourishes such divides. Eat the rich, and pretty soon you’ll be hungry again, and still poor: a “sad little truth”.",
+          "spoiler": "full",
+          "quote": {
+            "text": "sad little truth",
+            "source": "kiang-variety"
+          },
+          "sources": [
+            "kiang-variety"
+          ]
+        },
+        {
+          "text": "It is fun in many ways, but “thematically vapid”. It offers no thoughtful comment on capitalism or inequality.",
+          "spoiler": "none",
+          "quote": {
+            "text": "thematically vapid",
+            "source": "sevendays-harrison"
+          },
+          "sources": [
+            "sevendays-harrison"
+          ]
+        },
+        {
+          "text": "The film confuses drowning in despair for a critique of it. We leave the theatre “engaged and entertained but not implicated”.",
+          "spoiler": "full",
+          "quote": {
+            "text": "engaged and entertained but not implicated",
+            "source": "dong-mubi"
+          },
+          "sources": [
+            "dong-mubi"
+          ]
+        },
+        {
+          "text": "Bong wants his politics both ways, and uses genre tropes to “facile, cynical effect”.",
+          "spoiler": "none",
+          "quote": {
+            "text": "facile, cynical effect",
+            "source": "white-antifa"
+          },
+          "sources": [
+            "white-antifa"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Does the story hold together?",
+      "views": [
+        {
+          "text": "Bong pulls the pieces together like “a conductor attacking a great symphony”. It is seamless in the way it shuffles moods, tones and genres.",
+          "spoiler": "none",
+          "quote": {
+            "text": "a conductor attacking a great symphony",
+            "source": "chang-wbur-alt"
+          },
+          "sources": [
+            "chang-wbur-alt"
+          ]
+        },
+        {
+          "text": "It is riddled with plot holes. Much of it is unpredictable because what happens makes little or no sense.",
+          "spoiler": "none",
+          "sources": [
+            "sevendays-harrison"
+          ]
+        },
+        {
+          "text": "Its twists are “too telegraphed and ridiculous” for anyone to confuse it for social realism. But the plotting is crackerjack.",
+          "spoiler": "none",
+          "quote": {
+            "text": "too telegraphed and ridiculous",
+            "source": "spool"
+          },
+          "sources": [
+            "spool"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Jung Jae-il, the composer, thought version six of the music for an eight-minute sequence was the final one. Bong didn’t like it either. Jung drank tons of wine, woke with a hangover, and improvised at the piano. Bong liked that.",
+      "spoiler": "none",
+      "sources": [
+        "jung-headliner"
+      ]
+    },
+    {
+      "text": "Bong handed Lee Jung-eun a piece of paper with the storyboard. It showed the housekeeper, Moon-gwang, leaning against the wall as if pushing something. He said it was going to be “fun and weird”.",
+      "spoiler": "full",
+      "quote": {
+        "text": "fun and weird",
+        "source": "lee-joongang"
+      },
+      "sources": [
+        "lee-joongang",
+        "spool"
+      ]
+    },
+    {
+      "text": "Sometimes Yang, the editor, would use a shot to the very end, after Bong calls cut. Bong apologised: “I’m sorry I called cut too early.”",
+      "spoiler": "none",
+      "quote": {
+        "text": "I’m sorry I called cut too early.",
+        "source": "yang-slashfilm"
+      },
+      "sources": [
+        "yang-slashfilm"
+      ]
+    },
+    {
+      "text": "The basement was a set, so it was possible to flood it. Song says the scene was emotionally hard to film, watching everything being destroyed right in front of his eyes.",
+      "spoiler": "full",
+      "sources": [
+        "song-awardsdaily"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 2.35,
+      "url": "https://www.yahoo.com/entertainment/building-parasite-house-bong-joon-173020649.html"
+    },
+    "sound": [
+      {
+        "word": "quiet",
+        "sources": [
+          "crew-variety",
+          "choi-asoundeffect2"
+        ]
+      }
+    ],
+    "acting": []
+  },
+  "reading": [
+    {
+      "title": "The making of Parasite: Bong Joon-ho talks satire, social inequality, and staircase cinema",
+      "author": "James Mottram",
+      "outlet": "GamesRadar+",
+      "year": 2020,
+      "kind": "interview",
+      "minutes": 7,
+      "spoiler": "light",
+      "covers": "Bong on where the story came from, the house, and the films he watched before shooting.",
+      "paywalled": false,
+      "url": "https://www.gamesradar.com/making-of-parasite-bong-joon-ho-interview",
+      "sources": [
+        "bong-gamesradar"
+      ]
+    },
+    {
+      "title": "Building the ‘Parasite’ House: How Bong Joon Ho and His Team Made the Year’s Best Set",
+      "author": "Chris O’Falt",
+      "outlet": "IndieWire (via Yahoo)",
+      "year": 2019,
+      "kind": "interview",
+      "minutes": 9,
+      "spoiler": "full",
+      "covers": "Bong and Lee Ha Jun on designing and building the two homes.",
+      "paywalled": false,
+      "url": "https://www.yahoo.com/entertainment/building-parasite-house-bong-joon-173020649.html",
+      "sources": [
+        "lee-yahoo"
+      ]
+    },
+    {
+      "title": "‘Parasite’: Shooting Bong Joon Ho’s Social Thriller Through the Lens of Class Divide",
+      "author": "Bill Desowitz",
+      "outlet": "IndieWire (via Yahoo)",
+      "year": 2019,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "full",
+      "covers": "Hong Kyung-pyo on sunlight, lamps, stairs and rain.",
+      "paywalled": false,
+      "url": "https://www.yahoo.com/entertainment/parasite-shooting-bong-joon-ho-234108389.html",
+      "sources": [
+        "hong-indiewire"
+      ]
+    },
+    {
+      "title": "The Failed Revolution of Bong Joon-ho’s “Parasite”",
+      "author": "Kelley Dong",
+      "outlet": "MUBI Notebook",
+      "year": 2019,
+      "kind": "essay",
+      "minutes": 8,
+      "spoiler": "full",
+      "covers": "An essay on how the film treats class and capitalism.",
+      "paywalled": false,
+      "url": "https://mubi.com/notebook/posts/the-failed-revolution-of-bong-joon-ho-s-parasite",
+      "sources": [
+        "dong-mubi"
+      ]
+    }
+  ],
+  "drewOn": [
+    {
+      "title": "The Housemaid",
+      "year": 1960,
+      "sources": [
+        "austin-visual"
+      ]
+    },
+    {
+      "title": "Psycho",
+      "year": 1960,
+      "sources": [
+        "cho-wmag"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Crane shot",
+      "definition": "The camera is above the ground, and moves through the air in any direction.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Foley",
+      "definition": "Everyday noises, such as footsteps or a poured drink, that are made in a studio to fit the picture.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Aspect ratio",
+      "definition": "The width of the frame in relation to its height.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Storyboard",
+      "said": [
+        "storyboards"
+      ],
+      "definition": "Drawings of the shots, like a comic strip, with notes, made to plan a film.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Mise-en-scène",
+      "definition": "All that is placed in front of the camera to be filmed: the settings and props, the lighting, the costumes and makeup, and how the figures behave.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Pan",
+      "definition": "The camera turns to the right or the left, and the frame scans the space from side to side.",
+      "sources": [
+        "film-art"
+      ]
+    }
+  ],
+  "leftOut": []
+}
