@@ -1,0 +1,706 @@
+{
+  "film": {
+    "title": "Howl's Moving Castle",
+    "year": 2004,
+    "director": "Hayao Miyazaki",
+    "runtime": 119,
+    "letterboxd": "https://letterboxd.com/film/howls-moving-castle/",
+    "tmdbId": 4935
+  },
+  "sources": [
+    {
+      "id": "newsweek-orig",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Newsweek",
+      "year": 2005,
+      "url": "https://www.newsweek.com/positive-pessimist-119801",
+      "access": "first-hand"
+    },
+    {
+      "id": "soranews",
+      "person": "Toshio Suzuki",
+      "role": "filmmaker",
+      "job": "Producer",
+      "outlet": "Studio Ghibli's Twitter Q&A",
+      "year": 2021,
+      "url": "https://soranews24.com/2021/04/07/studio-ghibli-producer-makes-bombshell-anime-revelations-during-online-qa/",
+      "access": "second-hand",
+      "quotedBy": "Oona McGee, SoraNews24"
+    },
+    {
+      "id": "suzuki-starlog",
+      "person": "Toshio Suzuki",
+      "role": "filmmaker",
+      "job": "Producer",
+      "outlet": "Starlog, no. 337",
+      "year": 2005,
+      "url": "https://scrapsfromtheloft.com/movies/the-secrets-of-howls-moving-castle-by-bob-miller/",
+      "access": "second-hand",
+      "quotedBy": "Bob Miller, reprinted by Scraps from the Loft"
+    },
+    {
+      "id": "suzuki2002",
+      "person": "Toshio Suzuki",
+      "role": "filmmaker",
+      "job": "Producer",
+      "outlet": "Conversation with Shigesato Itoi, 1101.com",
+      "year": 2002,
+      "url": "https://animenewsnetwork.com/news/2002-12-25/suzuki-interview",
+      "access": "second-hand",
+      "quotedBy": "Anime News Network, in translated excerpts"
+    },
+    {
+      "id": "suzuki-nishikawa",
+      "person": "Toshio Suzuki",
+      "role": "filmmaker",
+      "job": "Producer",
+      "outlet": "Interviews quoted in a journal article, in Japanese",
+      "year": 2006,
+      "url": "https://kyoai.repo.nii.ac.jp/record/33/files/2006-nishikawa2.pdf",
+      "access": "second-hand",
+      "quotedBy": "Masaya Nishikawa, Kyoai Gakuen Maebashi International University journal"
+    },
+    {
+      "id": "alpert",
+      "person": "Stephen Alpert",
+      "role": "filmmaker",
+      "job": "Senior Vice President, Studio Ghibli International Division",
+      "outlet": "Starlog, no. 337",
+      "year": 2005,
+      "url": "https://scrapsfromtheloft.com/movies/the-secrets-of-howls-moving-castle-by-bob-miller/",
+      "access": "second-hand",
+      "quotedBy": "Bob Miller, reprinted by Scraps from the Loft"
+    },
+    {
+      "id": "docter",
+      "person": "Pete Docter",
+      "role": "filmmaker",
+      "job": "Co-director of the English version",
+      "outlet": "Starlog, no. 337",
+      "year": 2005,
+      "url": "https://scrapsfromtheloft.com/movies/the-secrets-of-howls-moving-castle-by-bob-miller/",
+      "access": "second-hand",
+      "quotedBy": "Bob Miller, reprinted by Scraps from the Loft"
+    },
+    {
+      "id": "variety",
+      "person": "Akihiko Yamashita",
+      "role": "filmmaker",
+      "job": "Supervising animator",
+      "outlet": "Variety",
+      "year": 2024,
+      "url": "https://variety.com/2024/artisans/news/howls-moving-castle-turns-20-supervising-animator-akihiko-yamashita-hayao-miyazaki-1236150361/",
+      "access": "first-hand"
+    },
+    {
+      "id": "ann-panel",
+      "person": "Akihiko Yamashita",
+      "role": "filmmaker",
+      "job": "Supervising animator",
+      "outlet": "Anime Expo panel, Anime News Network",
+      "year": 2005,
+      "url": "https://www.animenewsnetwork.com/convention/2005/anime-expo/32",
+      "access": "first-hand"
+    },
+    {
+      "id": "crocro",
+      "person": "Mitsunori Kataama",
+      "role": "filmmaker",
+      "job": "Digital animation supervisor",
+      "outlet": "Seminar on Studio Ghibli's digital work, in Japanese",
+      "year": 2004,
+      "url": "https://crocro.com/news/20041127050602.html",
+      "access": "second-hand",
+      "quotedBy": "Masakazu Yanai, Cronus Crown"
+    },
+    {
+      "id": "takaya",
+      "person": "Noriko Takaya",
+      "role": "filmmaker",
+      "job": "Painter of the castle",
+      "outlet": "Interview quoted in a journal article, in Japanese",
+      "year": 2006,
+      "url": "https://kyoai.repo.nii.ac.jp/record/33/files/2006-nishikawa2.pdf",
+      "access": "second-hand",
+      "quotedBy": "Masaya Nishikawa, Kyoai Gakuen Maebashi International University journal"
+    },
+    {
+      "id": "hisaishi-roman",
+      "person": "Joe Hisaishi",
+      "role": "filmmaker",
+      "job": "Composer",
+      "outlet": "Roman Album: Howl's Moving Castle, in Japanese",
+      "year": 2004,
+      "url": "https://hibikihajime.com/blog/8479/",
+      "access": "second-hand",
+      "quotedBy": "Hibikihajime No Heya, a Joe Hisaishi archive"
+    },
+    {
+      "id": "bitel-film",
+      "person": "Anton Bitel",
+      "role": "critic",
+      "outlet": "Eye For Film",
+      "year": 2005,
+      "url": "https://www.eyeforfilm.co.uk/review/howls-moving-castle-film-review-by-anton-bitel",
+      "access": "first-hand"
+    },
+    {
+      "id": "rooney",
+      "person": "David Rooney",
+      "role": "critic",
+      "outlet": "Variety",
+      "year": 2004,
+      "url": "https://variety.com/2004/film/awards/howl-s-moving-castle-1200531227/",
+      "access": "first-hand"
+    },
+    {
+      "id": "hunter",
+      "person": "Stephen Hunter",
+      "role": "critic",
+      "outlet": "The Washington Post",
+      "year": 2005,
+      "url": "https://www.washingtonpost.com/wp-dyn/content/article/2005/06/09/AR2005060901951.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "reeling",
+      "person": "Laura Clifford",
+      "role": "critic",
+      "outlet": "Reeling Reviews",
+      "year": 2005,
+      "url": "https://www.reelingreviews.com/reviews/howl039s-moving-castle-hauru-no-ugoku-shiro/",
+      "access": "first-hand"
+    },
+    {
+      "id": "animatedviews",
+      "person": "Randall Cyrenne",
+      "role": "critic",
+      "outlet": "Animated Views",
+      "year": 2013,
+      "url": "https://animatedviews.com/2013/howls-moving-castle/",
+      "access": "first-hand"
+    },
+    {
+      "id": "deepfocus",
+      "person": "Brian Eggert",
+      "role": "critic",
+      "outlet": "Deep Focus Review",
+      "year": 2010,
+      "url": "https://deepfocusreview.com/reviews/howls-moving-castle",
+      "access": "first-hand"
+    },
+    {
+      "id": "visnyei",
+      "person": "Petra Visnyei",
+      "role": "scholar",
+      "outlet": "Fafnir",
+      "year": 2019,
+      "url": "https://journal.finfar.org/?p=1716",
+      "access": "first-hand"
+    },
+    {
+      "id": "wilson",
+      "person": "Carl Wilson and Garrath Wilson",
+      "role": "scholar",
+      "outlet": "Resilience",
+      "year": 2015,
+      "url": "https://repository.lboro.ac.uk/articles/journal_contribution/Taoism_Shintoism_and_the_ethics_of_technology_an_ecocritical_review_of_Howl_s_Moving_Castle/9344636/1/files/16953662.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "nishikawa",
+      "person": "Masaya Nishikawa",
+      "role": "scholar",
+      "outlet": "Kyoai Gakuen Maebashi International University journal, no. 6, in Japanese",
+      "year": 2006,
+      "url": "https://kyoai.repo.nii.ac.jp/record/33/files/2006-nishikawa2.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "maejima",
+      "person": "Hidekuni Maejima",
+      "role": "scholar",
+      "outlet": "Liner notes to the soundtrack LP, in Japanese",
+      "year": 2020,
+      "url": "https://hibikihajime.com/blog/44396/",
+      "access": "second-hand",
+      "quotedBy": "Hibikihajime No Heya, a Joe Hisaishi archive"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "lines": [
+    {
+      "text": "the film is profoundly affected by the war in Iraq",
+      "person": "Hayao Miyazaki",
+      "source": "newsweek-orig"
+    },
+    {
+      "text": "A film with a 90-year-old woman as the main character isn’t common",
+      "person": "Toshio Suzuki",
+      "source": "suzuki-starlog"
+    },
+    {
+      "text": "when the castle walks it moves up and down and side to side",
+      "person": "Akihiko Yamashita",
+      "source": "ann-panel"
+    },
+    {
+      "text": "Sophie’s town was inspired by several towns in the Alsace region of France",
+      "person": "Stephen Alpert",
+      "source": "alpert"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "An old woman as the heroine",
+      "notes": [
+        {
+          "text": "Producer Toshio Suzuki says two things drew director Hayao Miyazaki: a castle that moves, and a heroine of 18 who is turned into a woman of 90. Suzuki calls so old a main character unheard of in animation. The film is full of reflections on youth and age.",
+          "spoiler": "none",
+          "sources": ["suzuki-starlog", "bitel-film"]
+        },
+        {
+          "text": "Hayao Miyazaki had just started the film at the time of the war in Iraq, and says that war profoundly affected it. The war on screen never really becomes a significant factor in the story. It is curiously undramatised, and provides no urgency.",
+          "spoiler": "none",
+          "sources": ["newsweek-orig", "rooney", "hunter"]
+        },
+        {
+          "text": "Many people say they do not understand the film, according to Hayao Miyazaki, who thinks they have a set idea of how a story should be told. The story roars ahead in the first hour, and is more erratic after that.",
+          "spoiler": "none",
+          "sources": ["newsweek-orig", "rooney"]
+        }
+      ],
+      "after": {
+        "text": "Hayao Miyazaki says the happy ending is not that the spell is broken and the girl is young again, but that she forgets her age. Sophie's hair stays silver, which can be seen as proof of her maturity. Over Sophie and others looms the threat that everything could be repeated.",
+        "spoiler": "full",
+        "sources": ["newsweek-orig", "visnyei", "wilson"]
+      }
+    },
+    "acting": {
+      "title": "One heroine, young and old",
+      "notes": [
+        {
+          "text": "In the English version, Jean Simmons gives the old Sophie a youthful quality, while Emily Mortimer gives the younger one a serious gravity. Or none of the English voices registers, Simmons and Mortimer among them.",
+          "spoiler": "none",
+          "sources": ["reeling", "hunter"]
+        },
+        {
+          "text": "Supervising animator Akihiko Yamashita calls the wizard Howl handsome and very attractive, but his inner self “not that attractive”. That kind of duality interests Yamashita. Howl is an odd hero: a noble renegade, and a vain playboy.",
+          "spoiler": "none",
+          "sources": ["variety", "reeling"],
+          "quote": { "text": "not that attractive", "source": "variety" }
+        },
+        {
+          "text": "Pete Docter, who co-directed the English version, says it works better to record one actor at a time, and that not a frame of the film was changed. Billy Crystal is reined in just enough to make the fire demon Calcifer a lively being.",
+          "spoiler": "none",
+          "sources": ["docter", "reeling"]
+        }
+      ],
+      "after": {
+        "text": "Sophie seems to be different ages at different times. Pete Docter connects this to her emotions: she seems younger when she takes risks, and is old again when she catches herself. She becomes younger whenever she expresses her feelings for Howl. Asleep, too, she is her young self.",
+        "spoiler": "full",
+        "sources": ["docter", "animatedviews", "visnyei"]
+      }
+    },
+    "staging": {
+      "title": "A castle of odds and ends",
+      "notes": [
+        {
+          "text": "Producer Toshio Suzuki calls the castle a collection of junk, and a small boy's dream of putting all kinds of things together into one. It is a massive tangle of tiny cottages, smokestacks, cogs, wheels, and turrets.",
+          "spoiler": "none",
+          "sources": ["suzuki-nishikawa", "rooney"]
+        },
+        {
+          "text": "Stephen Alpert of Studio Ghibli says several towns in Alsace, especially Colmar, inspired Sophie's town. Toshio Suzuki says Hayao Miyazaki meant to use the world of late 19th-century artists, who drew the century to come. Looking back at it, Suzuki sees science as well as magic.",
+          "spoiler": "none",
+          "sources": ["alpert", "suzuki2002"]
+        },
+        {
+          "text": "The backgrounds are entirely drawn and painted by hand. Hayao Miyazaki thinks pictures drawn by hand are warmer and have more feeling, says animator Akihiko Yamashita. Miyazaki has no problem, Yamashita adds, with computer animation that supports the drawings.",
+          "spoiler": "none",
+          "sources": ["rooney", "ann-panel"]
+        }
+      ],
+      "after": {
+        "text": "For the scene where the castle rises again, Hayao Miyazaki wanted it full of energy, says Noriko Takaya, who painted it. The colours were corrected many times, because they did not express it. In one scene Howl wears a simpler shirt and no suit, and appears as a frail boy.",
+        "spoiler": "full",
+        "sources": ["takaya", "visnyei"]
+      }
+    },
+    "camera": {
+      "title": "A castle that changes shape",
+      "notes": [
+        {
+          "text": "The castle had no base design, says animator Akihiko Yamashita, so a little house may not be in the same place in another scene. It still looks like one castle. Digital animation supervisor Mitsunori Kataama says Hayao Miyazaki added and removed parts to make it look good in each shot.",
+          "spoiler": "none",
+          "sources": ["variety", "crocro"]
+        },
+        {
+          "text": "Outdoors, the landscape dominates the frame. The castle crosses the middle distance, and the mountains beside it are always roughly as high. Animator Akihiko Yamashita describes its walk: “when the castle walks it moves up and down and side to side”.",
+          "spoiler": "none",
+          "sources": ["wilson", "ann-panel"],
+          "quote": { "text": "when the castle walks it moves up and down and side to side", "source": "ann-panel" }
+        },
+        {
+          "text": "Producer Toshio Suzuki says shots in the first half last twice as long as usual, so those in the second half were cut to less than the average. The film is lightning paced, and each scene glides fluidly into the next.",
+          "spoiler": "none",
+          "sources": ["suzuki-nishikawa", "bitel-film"]
+        }
+      ],
+      "after": {
+        "text": "The climb up the palace stairs is said to last twice as long as planned, and Hayao Miyazaki to have called it the film's climax. After the walk in the air, the camera draws back from Sophie on the balcony to people dancing in the square below.",
+        "spoiler": "full",
+        "sources": ["nishikawa", "maejima"]
+      }
+    },
+    "sound": {
+      "title": "One waltz in many forms",
+      "notes": [
+        {
+          "text": "Hayao Miyazaki asked for one main theme and variations on it, says composer Joe Hisaishi, who thinks this was meant to give the film unity while Sophie's face changes between 18 and 90. More than half the pieces on the soundtrack album are variations on that waltz.",
+          "spoiler": "none",
+          "sources": ["hisaishi-roman", "maejima"]
+        },
+        {
+          "text": "Joe Hisaishi conducted a full orchestra while the film ran on a large screen. If the music expressed the characters' feelings, the timing did not have to match exactly. Animator Akihiko Yamashita says it is hard to tell the depth of the story until the music comes in.",
+          "spoiler": "none",
+          "sources": ["hisaishi-roman", "variety"]
+        }
+      ],
+      "after": {
+        "text": "Joe Hisaishi expected more piano here than in the concert suite, as this music stays close to Sophie's world. The piano plays the waltz when Sophie rides home, when Howl looks in on her asleep, and when the Witch sees Sophie's love. This makes it a love theme.",
+        "spoiler": "full",
+        "sources": ["hisaishi-roman", "maejima"]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Age",
+      "words": ["aging", "old age", "old woman", "youth", "歳", "老い"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Hayao Miyazaki, past 60, was very curious about growing old, says Toshio Suzuki, and wanted to show that older women have charm too.",
+          "spoiler": "none",
+          "sources": ["suzuki-nishikawa"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Sophie's age alters with her emotions. Pete Docter says she seems younger when she takes chances, and old again when she catches herself.",
+          "spoiler": "full",
+          "sources": ["visnyei", "docter"]
+        },
+        {
+          "pillar": "camera",
+          "text": "Two old women struggle up a staircase, in a scene said to last twice as long as planned.",
+          "spoiler": "full",
+          "sources": ["bitel-film", "nishikawa"]
+        },
+        {
+          "pillar": "sound",
+          "text": "Joe Hisaishi thinks the same tune keeps playing to unify a film in which Sophie's face changes between 18 and 90.",
+          "spoiler": "light",
+          "sources": ["hisaishi-roman"]
+        }
+      ]
+    },
+    {
+      "name": "War",
+      "words": ["the war", "battleships", "戦争"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Hayao Miyazaki says the war in Iraq profoundly affected the film. The war in the story is curiously undramatised.",
+          "spoiler": "none",
+          "sources": ["newsweek-orig", "hunter"]
+        },
+        {
+          "pillar": "staging",
+          "text": "The steam-powered battleships may look like an old idea of the future. Vast landscapes of cities burn in the night.",
+          "spoiler": "light",
+          "sources": ["bitel-film", "hunter"]
+        },
+        {
+          "pillar": "camera",
+          "text": "In the last scene the castle flies through a clear sky. Thick cloud spreads beneath it, and airships apparently on a bombing raid show below.",
+          "spoiler": "full",
+          "sources": ["nishikawa"]
+        }
+      ]
+    },
+    {
+      "name": "Love",
+      "words": ["in love", "the love", "恋"],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Toshio Suzuki says the war affects the characters' personal lives, and that such circumstances make it very hard to be in love.",
+          "spoiler": "none",
+          "sources": ["suzuki2002"]
+        },
+        {
+          "pillar": "acting",
+          "text": "Sophie becomes younger whenever she expresses her feelings for Howl, which shows the love between them.",
+          "spoiler": "full",
+          "sources": ["animatedviews"]
+        },
+        {
+          "pillar": "sound",
+          "text": "In a few scenes the main waltz is played on the piano, and so becomes a love theme.",
+          "spoiler": "light",
+          "sources": ["maejima"]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The castle in a new shot",
+      "notice": "The little house may have moved. The mouth, the eyes, and the chimneys are enough for people to see the same castle.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": ["variety"]
+    },
+    {
+      "trigger": "Metal legs on foggy hills",
+      "notice": "The castle clanks and whistles as it walks.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["deepfocus"]
+    },
+    {
+      "trigger": "Rows of flags in the wind",
+      "notice": "The light and shadow on the flags are simplified, so that they come closer to the shadows in drawn animation.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["crocro"]
+    },
+    {
+      "trigger": "A fire with a face",
+      "notice": "A pair of simple eyes, and a habit of gobbling some of what it cooks, bring this little fire to life.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": ["reeling"]
+    },
+    {
+      "trigger": "A waltz you know by now",
+      "notice": "Joe Hisaishi varies the waltz so much that you may wonder if it is the same piece.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": ["hisaishi-roman"]
+    },
+    {
+      "trigger": "A calm lake shore",
+      "notice": "The sun shines only on the front of the picture. Further back the clouds hang low, with mountains in the gaps.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": ["nishikawa"]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does the story hold together?",
+      "views": [
+        {
+          "text": "The film is “overrun by a logic all its own”. It is nearly impossible to see how anything but pure magic could make it all fit together.",
+          "spoiler": "none",
+          "sources": ["bitel-film"],
+          "quote": { "text": "overrun by a logic all its own", "source": "bitel-film" }
+        },
+        {
+          "text": "The film dazzles, and can be impossible to follow. There is “no force to the story”, which meanders for no apparent reason.",
+          "spoiler": "none",
+          "sources": ["hunter"],
+          "quote": { "text": "no force to the story", "source": "hunter" }
+        },
+        {
+          "text": "Skilful scene changes make the first half vivid. The second half can feel like a puzzle whose pieces do not quite join.",
+          "spoiler": "none",
+          "sources": ["nishikawa"]
+        },
+        {
+          "text": "Digital animation supervisor Mitsunori Kataama says the film is new ground for Hayao Miyazaki, different from anything before, and so a little hard to understand.",
+          "spoiler": "none",
+          "sources": ["crocro"]
+        }
+      ]
+    },
+    {
+      "question": "Does the computer work show?",
+      "views": [
+        {
+          "text": "The castle does not move organically. It is “a combination of still images being manipulated through computer technology”, and that is distracting.",
+          "spoiler": "none",
+          "sources": ["deepfocus"],
+          "quote": { "text": "a combination of still images being manipulated through computer technology", "source": "deepfocus" }
+        },
+        {
+          "text": "Digital technology and computer graphics are worked in with skill, and the film retains the look of a traditional cartoon.",
+          "spoiler": "none",
+          "sources": ["rooney"]
+        }
+      ]
+    },
+    {
+      "question": "Does the ending satisfy?",
+      "views": [
+        {
+          "text": "The film “trips at the finish line”. Suddenly things are resolved and the war is over, without the explanation the film seemed to promise.",
+          "spoiler": "full",
+          "sources": ["animatedviews"],
+          "quote": { "text": "trips at the finish line", "source": "animatedviews" }
+        },
+        {
+          "text": "The last scene works on several levels. Children see the lovers' future in the bright sky, and adults see a slightly bitter reality spread out below.",
+          "spoiler": "full",
+          "sources": ["nishikawa"]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Joe Hisaishi took three tunes to Studio Ghibli to play on the piano for Hayao Miyazaki and Toshio Suzuki. At the second, a waltz Hisaishi expected them to turn down, their faces changed. The third was never played.",
+      "spoiler": "none",
+      "sources": ["hisaishi-roman"]
+    },
+    {
+      "text": "Toshio Suzuki says Hayao Miyazaki had meant one old woman to help the other up the stairs. When the animator Shinji Otsuka joined, after a year of persuasion, Miyazaki decided the climb alone could show what Otsuka could do.",
+      "spoiler": "full",
+      "sources": ["suzuki-nishikawa"]
+    },
+    {
+      "text": "On scouting trips, says Pete Docter, Hayao Miyazaki just watches and looks, without a camera or a sketch pad. Back home, Miyazaki draws and paints everything from memory.",
+      "spoiler": "none",
+      "sources": ["docter"]
+    },
+    {
+      "text": "Takuya Kimura, the voice of Howl in Japanese, came to the recording studio without the script and performed it right to the end, says Toshio Suzuki.",
+      "spoiler": "none",
+      "sources": ["soranews"]
+    }
+  ],
+  "facts": {
+    "frame": { "ratio": 1.85, "url": "https://animatedviews.com/2013/howls-moving-castle/" }
+  },
+  "reading": [
+    {
+      "title": "‘Howl’s Moving Castle’ Turns 20: Supervising Animator Akihiko Yamashita Reflects on His Relationship With Hayao Miyazaki and Bringing the Studio Ghibli Classic to Life",
+      "author": "Michaela Zee",
+      "outlet": "Variety",
+      "year": 2024,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "light",
+      "url": "https://variety.com/2024/artisans/news/howls-moving-castle-turns-20-supervising-animator-akihiko-yamashita-hayao-miyazaki-1236150361/",
+      "covers": "Drawing Howl and the castle, and working with Hayao Miyazaki.",
+      "sources": ["variety"]
+    },
+    {
+      "title": "A Positive Pessimist",
+      "author": "Devin Gordon",
+      "outlet": "Newsweek",
+      "year": 2005,
+      "kind": "interview",
+      "minutes": 3,
+      "spoiler": "full",
+      "url": "https://www.newsweek.com/positive-pessimist-119801",
+      "covers": "Hayao Miyazaki on the war in Iraq, growing old, and the ending.",
+      "sources": ["newsweek-orig"]
+    },
+    {
+      "title": "The Secrets of Howl's Moving Castle",
+      "author": "Bob Miller",
+      "outlet": "Starlog, reprinted by Scraps from the Loft",
+      "year": 2005,
+      "kind": "interview",
+      "minutes": 13,
+      "spoiler": "full",
+      "url": "https://scrapsfromtheloft.com/movies/the-secrets-of-howls-moving-castle-by-bob-miller/",
+      "covers": "Toshio Suzuki, Pete Docter, and Stephen Alpert on the film and its English version.",
+      "sources": ["suzuki-starlog", "docter", "alpert"]
+    },
+    {
+      "title": "Howl's Moving Castle",
+      "author": "Anton Bitel",
+      "outlet": "Eye For Film",
+      "year": 2005,
+      "kind": "review",
+      "minutes": 3,
+      "spoiler": "full",
+      "url": "https://www.eyeforfilm.co.uk/review/howls-moving-castle-film-review-by-anton-bitel",
+      "covers": "The film's dream logic, its view of war, and youth and age.",
+      "sources": ["bitel-film"]
+    },
+    {
+      "title": "Japanese Apocalyptic Dystopia and the Role of Steampunk in Hayao Miyazaki’s Howl’s Moving Castle",
+      "author": "Petra Visnyei",
+      "outlet": "Fafnir",
+      "year": 2019,
+      "kind": "essay",
+      "minutes": 25,
+      "spoiler": "full",
+      "url": "https://journal.finfar.org/?p=1716",
+      "covers": "How the film turns the novel into a steampunk story about war.",
+      "sources": ["visnyei"]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Motif",
+      "definition": "Something in a film that comes back in a way that matters.",
+      "sources": ["film-art"],
+      "said": ["one main theme"]
+    },
+    {
+      "term": "Dubbing",
+      "definition": "Talk that is recorded afterwards in a studio, by the same actors or in another language.",
+      "sources": ["film-art"],
+      "said": ["English version"]
+    },
+    {
+      "term": "Computer-generated imagery",
+      "definition": "People, places, or anything else in the picture that were made with a computer.",
+      "sources": ["film-art"],
+      "said": ["computer graphics"]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Average shot length, minutes of music, and the words for sound and acting",
+      "why": "No source we could open states the figures, and no two people use the same word."
+    },
+    {
+      "what": "Films the makers drew on",
+      "why": "We found no film the makers say they worked from. Comparisons with other films come from critics."
+    },
+    {
+      "what": "Reviews by Roger Ebert, in The New York Times, The Guardian, and Slant",
+      "why": "The sites refused to open for us."
+    },
+    {
+      "what": "Margaret Talbot's profile The Auteur of Anime, and A. O. Scott's The Miyazaki Menagerie",
+      "why": "The pages refused to open for us."
+    },
+    {
+      "what": "Hayao Miyazaki's interview for 1101.com and a 2005 interview at Outnow",
+      "why": "The first has expired, and the second refused to open."
+    },
+    {
+      "what": "A 2004 Beijing News interview with Hayao Miyazaki",
+      "why": "The only version we could open is a fan translation that warns it is not accurate."
+    }
+  ]
+}
