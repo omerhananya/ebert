@@ -13,7 +13,7 @@ One film per file: `packs/<slug>.json`, where the slug is the last part of the f
 
 Check your work with `npm install`, then `npm run validate`. The same check runs on every pull request.
 
-Whoever researches a pack also runs `node scripts/check-sources.ts packs/<slug>.json`. It needs the saved text of every source in `.pack/sources/` and the passage behind each claim in `.pack/evidence.json`. Neither enters the repository, because the texts belong to their publishers.
+Whoever researches a pack also runs `node scripts/check-sources.ts packs/<slug>.json`. It needs the saved text of every source in `.pack/sources/` and the passage behind each claim in `.pack/evidence.json`. Neither enters the repository, because the texts belong to their publishers. `node scripts/check-gaps.ts packs/<slug>.json` names what a pack leaves out; each gap needs two searches and a reason in `.pack/gaps.json`, and the pull request lists them.
 
 When the format changes in a way older versions of the app cannot read, raise the number in `scripts/packs.ts` and `src/store.ts`.
 

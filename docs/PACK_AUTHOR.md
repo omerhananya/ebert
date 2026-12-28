@@ -59,7 +59,7 @@ For each one write:
 
 - `title`: the idea people raise most, in plain words, 30 characters at most, without a full stop. It stands on one line of a phone.
 - `notes`: 2 or 3 short paragraphs to read before the film, one to three sentences and 50 words at most. Give away nothing that happens. Explain any craft word, or add it to `terms`.
-- `after`: one more paragraph with full spoilers, only if people said something that could not be said before. Leave it out otherwise.
+- `after`: one more paragraph with full spoilers: what people said that could not be said before the film. Nearly every film has one for every pillar. If your sources give none, look for it on its own: the pillar together with the ending, the best-known scene, and the name of whoever did that work (editor, composer, sound designer, cinematographer, actor). Leave it out only after at least two such searches.
 
 At least half of all these paragraphs bring two or more people together. Where they disagree, put them side by side and stop.
 
@@ -94,7 +94,7 @@ A theme runs through the whole film. It is not a pillar's idea, and it is not an
 - **Facts:** what the app draws its pictures from. `frame` is the frame shape with a link to where it is published. `shotSeconds` is the average shot length and `musicMinutes` the minutes of music, each only if a source states it. Never estimate; leave a fact out instead.
 - **Facts, sound:** at most four words from `SOUND_WORDS` in `src/pack.ts` (`buzz`, `clash`, `build`, `quiet`, `pulse`, `pluck`, `groove`, `voices`, `unscored`) that at least two people use about the sound of this film. `voices` is for people who talk over each other, and `unscored` for a film with no score.
 - **Facts, acting:** at most two words from `ACTING_WORDS` (`still`, `deadpan`, `large`, `loose`, `wild`) that at least two people use about the acting in this film. Read the sentence, not only the word: “less deadpan than before” is not `deadpan`, and a wild story is not wild acting.
-- Leave either out when two people do not agree. The picture then follows the genre.
+- Leave either out when two people do not agree. The picture then follows the genre. Before you do, search for reviews that describe the sound or the acting.
 - **Reading:** 3 to 5 items, with honest times and spoiler levels and one neutral line each. Prefer free ones; mark paywalled ones.
 - **Drew on:** only films the makers themselves say they worked from. A critic's comparison is not an influence.
 - **Terms:** words in the pack that lead a reader to the Guide. Aim for 3 to 6 in the whole pack. `PLAIN_TERMS` in `src/lessons.ts` are marked by the app itself, so leave those out. Go through your finished paragraphs once and list the other terms of the Guide that they use or describe. When the paragraph has other words for it, give those in `said`, exactly as they stand there: `"term": "Long take", "said": ["holding shots longer"]`. Only then do those words lead to it, and the name alone does not. The source must mean what the Guide means: a well-cut suit is no Cut, and to see things from someone's point of view is a Point-of-view shot only if the camera does it. When in doubt, leave it out.
@@ -126,9 +126,19 @@ Do not change `content/questions.json`.
 }
 ```
 
+## What is left out
+
+`node scripts/check-gaps.ts packs/<slug>.json` names every gap: a pillar without `after`, and `frame`, `sound`, or `acting` missing from the facts. Search again for each. What still cannot be filled goes into `.pack/gaps.json`, with the searches you made for it and why it stays:
+
+```json
+{ "sound, after": { "searched": ["<film> sound designer interview ending", "<film> composer final scene"], "why": "The makers speak only of the opening." } }
+```
+
+A gap that is accounted for is better than a line nobody said. Never fill one with a weaker source or a wider claim. The pull request shows this list.
+
 ## Before you finish
 
-1. Run `npm run validate` and `node scripts/check-sources.ts packs/<slug>.json`. Fix every problem.
+1. Run `npm run validate`, `node scripts/check-sources.ts packs/<slug>.json`, and `node scripts/check-gaps.ts packs/<slug>.json`. Fix every problem.
 2. Read every line once more beside its passages in the saved text, part by part. Someone who has not seen your reasons does the same after you. The checks prove a passage exists; only you can tell whether the line says the same thing. Fix or delete whatever does not match.
 3. Check that the notes, cues, titles and theme names shown before the film give nothing away. Delete any sentence that is your opinion.
 4. Write `.pack/pr.md`, the pull request description: each theme with who raises it and in which pillars, themes that nearly qualified, sources read, what you left out and why, anything second-hand, and any line whose wording may not be faithful. Do not write `@` before a name.
