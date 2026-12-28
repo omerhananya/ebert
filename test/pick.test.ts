@@ -36,7 +36,7 @@ test('posters: the same picture is known by its pieces, with a title across it o
 });
 
 test('posters: its own picture without the title comes first, and another only when its own has a fault', async () => {
-  const all = { '/own': both(hillsOf(1)), '/titled': both(words(hillsOf(1))), '/clean': both((x, y) => hillsOf(1)(x, y) + 2), '/other': both(hillsOf(4)), '/dark': both(() => 20) };
+  const all = { '/own': both(hillsOf(1)), '/titled': both(words(hillsOf(1))), '/clean': both((x, y) => hillsOf(1)(x, y) + 2), '/other': both((x, y) => hillsOf(4)(x, y) * 0.55), '/dark': both(() => 20) };
   const eyes = eyesOf(all);
   assert.deepEqual(await pickPoster('/own', [], eyes), { poster: '/own', twin: true });
   assert.deepEqual(await pickPoster('/own', ['/other'], eyes), { poster: '/own', twin: true });
@@ -45,6 +45,21 @@ test('posters: its own picture without the title comes first, and another only w
   assert.deepEqual(await pickPoster('/titled', ['/dark', '/other'], eyes), { poster: '/other', twin: false });
   assert.deepEqual(await pickPoster('/titled', ['/dark', '/gone'], eyes), { poster: '/titled', twin: true });
   await assert.rejects(pickPoster('/gone', ['/other'], eyes));
+});
+
+test('posters: the best of the others is taken, not the first, and one much like its own may stand in for it', async () => {
+  const own = both(words(hillsOf(1))), pale = both((x, y) => 200 + hillsOf(4)(x, y) * 0.15), near = both((x, y) => hillsOf(5)(x, y) + 3);
+  const eyes = eyesOf({ '/own': own, '/pale': pale, '/near': near, '/plain': both(hillsOf(1)) });
+  assert.deepEqual(await pickPoster('/own', ['/pale', '/near'], eyes), { poster: '/near', twin: false });
+  assert.deepEqual(await pickPoster('/own', ['/near', '/pale'], eyes), { poster: '/near', twin: false });
+  assert.deepEqual(await pickPoster('/plain', ['/pale'], eyes), { poster: '/plain', twin: true });
+  assert.deepEqual(await pickPoster('/plain', ['/pale', '/near'], eyes), { poster: '/near', twin: false });
+});
+
+test('posters: words that stay when the title is gone are part of the picture, and a band does not avoid them', async () => {
+  const banner = (tone: (x: number, y: number) => number) => words(tone, 0.45), own = both(words(banner(hillsOf(1)), 0.12)), copy = both(banner(hillsOf(1)));
+  assert.deepEqual(await pickPoster('/own', ['/copy'], eyesOf({ '/own': own, '/copy': copy })), { poster: '/copy', twin: true });
+  assert.ok((await placeOf(copy.small, copy.large, true)).from < 0.45 * 90);
 });
 
 test('bands: one starts under the lettering and never leaves the poster', async () => {

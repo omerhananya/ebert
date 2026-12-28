@@ -7,7 +7,7 @@ export const between = (a: number, b: number, k: number) => a + (b - a) * k;
 export const steps = <T>(count: number, at: (part: number, i: number) => T) => Array.from({ length: count }, (_, i) => at(i / (count - 1), i));
 
 /** The Guide belongs to no film, so its colours are its own. tokens.json has the same. */
-export const [WARM, PALE, COOL] = ['#e1985b', '#d5bc9f', '#3c80b6'];
+export const [WARM, PALE, COOL] = ['#f0a669', '#ecd2a8', '#6cb0e9'];
 export const INK = '#e9dccb';
 /** The waves under what the book says: what it is, and what it does to you. */
 export const WAVES = [mix(COOL, GROUND, 0.72), WARM];

@@ -5,13 +5,45 @@ export interface Pixels { data: ArrayLike<number>; width: number; height: number
 
 const bright = (d: ArrayLike<number>, k: number) => 0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2];
 
-/** Whether a poster shows almost nothing above the fade, or is nearly white where the title begins. `small` is 60 by 90. */
-export function isPoor({ data, width }: Pixels): boolean {
+/** Whether a poster shows almost nothing above the fade, or is nearly white where the title begins. A pale blue sky is not white. `small` is 60 by 90. */
+export function isPoor({ data, width }: Pixels, least = 0.055): boolean {
   const at = (x: number, y: number) => bright(data, (y * width + x) * 4) / 255;
   let change = 0, white = 0;
   for (let y = 6; y < 58; y++) for (let x = 3; x < 57; x++) change += Math.abs(at(x, y) - at(x + 1, y)) + Math.abs(at(x, y) - at(x, y + 1));
-  for (let y = 50; y < 72; y++) for (let x = 0; x < 60; x++) if (at(x, y) > 0.72) white++;
-  return change / (52 * 54) < 0.055 || white / (22 * 60) > 0.7;
+  for (let y = 50; y < 72; y++) for (let x = 0; x < 60; x++) {
+    const k = (y * width + x) * 4;
+    if (at(x, y) > 0.72 && Math.max(data[k], data[k + 1], data[k + 2]) - Math.min(data[k], data[k + 1], data[k + 2]) < 50) white++;
+  }
+  return change / (52 * 54) < least || white / (22 * 60) > 0.7;
+}
+
+/** How much of each of 125 colours a picture has, as parts of one. */
+function colours({ data }: Pixels): Float32Array {
+  const all = new Float32Array(125);
+  for (let k = 0; k < 5400 * 4; k += 4) all[((data[k] * 5) >> 8) * 25 + ((data[k + 1] * 5) >> 8) * 5 + ((data[k + 2] * 5) >> 8)] += 1 / 5400;
+  return all;
+}
+/** How much two pictures have the same colours, from 0 to 1. */
+export function akin(one: Pixels, other: Pixels): number {
+  const a = colours(one), b = colours(other);
+  return a.reduce((sum, v, i) => sum + Math.sqrt(v * b[i]), 0);
+}
+/** How much of what shows above the fade has something in it, from 0 to 1. */
+function filled(small: Pixels): number {
+  const light = lights(small);
+  let full = 0;
+  for (let y = 4; y < 64; y += 6) for (let x = 6; x < 54; x += 6) {
+    let sum = 0, squares = 0;
+    for (let j = y; j < y + 6; j++) for (let i = x; i < x + 6; i++) { const v = light[j * 60 + i]; sum += v; squares += v * v; }
+    if (Math.sqrt(Math.max(0, squares / 36 - (sum / 36) ** 2)) > DETAIL) full++;
+  }
+  return full / 80;
+}
+/** How strong a picture's colours are on average, to leave a drawing in grey aside when the film's own poster has colours. */
+function vivid({ data }: Pixels): number {
+  let sum = 0;
+  for (let k = 0; k < 5400 * 4; k += 4) sum += Math.max(data[k], data[k + 1], data[k + 2]) - Math.min(data[k], data[k + 1], data[k + 2]);
+  return sum / 5400 / 255;
 }
 
 const lights = ({ data }: Pixels) => Float32Array.from({ length: 60 * 90 }, (_, i) => bright(data, i * 4) / 255);
@@ -227,8 +259,9 @@ export function beginsAt({ data }: Pixels, from: number): number {
 }
 /** Where a band begins and ends. `small` is 60 by 90 and `large` 240 by 360. `clean` when the poster is said to have no lettering. */
 export async function placeOf(small: Pixels, large: Pixels, clean: boolean, rest: Rest = none): Promise<Place> {
+  // On a copy without its title, whatever looks like letters above the fade is part of the picture: a banner, or windows.
   const W = 60, H = 90, d = small.data, at = (x: number, y: number) => bright(d, (y * W + x) * 4) / 255;
-  const blocks = await lettering(large, clean, rest), inside = (y: number) => blocks.some(([a, b]) => y >= a && y <= b);
+  const blocks = (await lettering(large, clean, rest)).filter(([from]) => !clean || from >= LOW), inside = (y: number) => blocks.some(([a, b]) => y >= a && y <= b);
   const mean = [0, 1, 2].map((c) => { let sum = 0; for (let k = c; k < W * H * 4; k += 4) sum += d[k]; return sum / (W * H); });
   // How much stands out in each row: sharp detail, a colour unlike the rest, and skin. The middle counts for more than the sides.
   const stands = new Float32Array(H), across = new Float32Array(H), flat = new Uint8Array(H);
@@ -326,25 +359,79 @@ export async function placeOf(small: Pixels, large: Pixels, clean: boolean, rest
 
 /** How the rule sees a poster: 60 by 90, and 240 by 360. */
 export interface Eyes { small(poster: string): Promise<Pixels>; large(poster: string): Promise<Pixels> }
-/** The film's own picture, in a copy without its words when there is one. Another picture only when its own has a fault and no good clean copy. `twin` says that it is still the film's own picture. */
+/** Whether a picture is printed inside a frame: one hard edge down both of its sides. */
+function framed(small: Pixels): boolean {
+  const light = lights(small);
+  const edge = (at: (j: number) => number) => {
+    for (let j = 1; j < 9; j++) {
+      let hard = 0;
+      for (let y = 10; y < 70; y++) if (Math.abs(light[y * 60 + at(j + 1)] - light[y * 60 + at(j - 1)]) > 0.1) hard++;
+      if (hard > 41) return true;
+    }
+    return false;
+  };
+  return edge((j) => j) && edge((j) => 59 - j);
+}
+
+/** Whether a title that stands on the film's own poster is gone from a copy. What still looks like letters there is then part of the picture: windows, or words on a shirt. */
+const lost = (own: [number, number][], copy: [number, number][], tall = 5) => own.some(([from, to]) => to - from >= tall && !copy.some(([a, b]) => a <= to && b >= from));
+const CLOSE = 1.12; // how near another picture has to be, in colours and pieces together, to stand in for a poster without a fault
+const PARTLY = 0.3; // how much of the film's own picture has to be in another one for the words in it to be taken as part of it
+const LOW = 58; // the row from which the fade hides a title
+const CALM = 0.05; // a copy of the film's own picture may have a little less to see than another one
+/**
+ * The film's own picture, in a copy without its words when there is one. Otherwise the picture that is most like it: in its colours first, and then in how much
+ * there is to see. `twin` says that it is still the film's own picture.
+ */
 export async function pickPoster(own: string, others: string[], eyes: Eyes, rest: Rest = none): Promise<{ poster: string; twin: boolean }> {
-  const weak = async (poster: string) => isPoor(await eyes.small(poster)) || hasLetters(await eyes.large(poster), rest), stays = { poster: own, twin: true };
-  const mine = await eyes.small(own);
+  const stays = { poster: own, twin: true };
   if (!others.length) return stays;
-  const near: { poster: string; how: number }[] = [];
-  for (const poster of others) {
-    const how = await eyes.small(poster).then((clean) => alike(mine, clean, rest), () => 0);
-    if (how >= SAME) near.push({ poster, how });
+  const mine = await eyes.small(own), face = await eyes.large(own), bad = isPoor(mine) || await hasLetters(face, rest);
+  const seen: { poster: string; small: Pixels; how: number; place: number }[] = [];
+  for (const [place, poster] of others.entries()) {
+    const small = await eyes.small(poster).catch(() => null);
+    if (small) seen.push({ poster, small, how: await alike(mine, small, rest), place });
   }
-  const twins: string[] = [], bad = await weak(own);
-  for (const { poster } of near.sort((a, b) => b.how - a.how)) {
+  const twins: string[] = [];
+  let title: [number, number][] | undefined;
+  for (const { poster, small } of seen.filter((s) => s.how >= SAME).sort((a, b) => b.how - a.how)) {
+    const large = await eyes.large(poster).catch(() => null);
+    if (!large) continue;
     // Some that are said to have no lettering still do.
-    const words = await eyes.large(poster).then(async (large) => (await hasLetters(large, rest, 70)) || (await lettering(large, true, rest)).length > 0, () => true);
-    if (words) continue;
-    if (!bad || !isPoor(await eyes.small(poster))) return { poster, twin: true };
+    if ((await hasLetters(large, rest, 70)) || (await lettering(large, true, rest)).length > 0) {
+      title ??= await lettering(face, false, rest);
+      if (!lost(title, await lettering(large, false, rest))) continue;
+    }
+    if (!bad || !isPoor(small, CALM)) return { poster, twin: true };
     twins.push(poster);
   }
+  // A film's own poster has its title somewhere, even where none was found, so a picture in its colours without one may stand in for it.
+  const coloured = vivid(mine) > 0.12, edged = framed(mine), left: { poster: string; how: number; score: number }[] = [];
+  for (const { poster, small, how, place } of seen) {
+    const near = akin(mine, small) + how, frame = framed(small);
+    if (twins.includes(poster) || isPoor(small) || (!bad && (near < CLOSE || frame)) || (coloured && vivid(small) < 0.04)) continue;
+    left.push({ poster, how, score: near - how / 2 + 0.8 * filled(small) - 0.02 * place - (frame ? 0.3 : 0) });
+  }
+  // The best without any words. After it comes one whose words the fade hides, and then one with a few shapes that may be words.
+  let few: string | undefined, low: string | undefined;
+  for (const { poster, how } of left.sort((a, b) => b.score - a.score)) {
+    const large = await eyes.large(poster).catch(() => null);
+    if (!large) continue;
+    if (await hasLetters(large, rest)) {
+      title ??= await lettering(face, false, rest);
+      if (how >= PARTLY && lost(title, await lettering(large, false, rest))) return { poster, twin: false };
+      continue;
+    }
+    if ((await lettering(large, true, rest)).length) { low ??= poster; continue; }
+    const words = await lettering(large, false, rest);
+    if (!bad) {
+      // Its own title is hidden by the fade when it stands low, and then nothing has to stand in for it.
+      title ??= await lettering(face, false, rest);
+      return !edged && title.some(([from]) => from >= LOW) && lost(title.filter(([from]) => from >= LOW), words, 2) ? stays : { poster, twin: false };
+    }
+    if (!words.some(([from, to]) => from < 54 && to - from >= 5)) return { poster, twin: false };
+    few ??= poster;
+  }
   if (!bad) return stays;
-  for (const poster of others.slice(0, 8)) if (!twins.includes(poster) && !(await weak(poster).catch(() => true))) return { poster, twin: false };
-  return twins.length ? { poster: twins[0], twin: true } : stays;
+  return low ?? few ? { poster: (low ?? few)!, twin: false } : twins.length ? { poster: twins[0], twin: true } : stays;
 }
