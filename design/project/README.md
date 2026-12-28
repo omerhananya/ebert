@@ -310,9 +310,9 @@ What a touch does is part of the design, and is written down like a colour or a 
 | A button, a list, or the search that stands up there | only its own work |
 | The way back | the page before, as it was left |
 | The open tab in the bar | the top of that page, and leaves a search |
-| A film's name or poster | the film's own page |
+| A film's name or poster | the film's own page. A long press brings up what can be done with it |
 | A person's name or photo | their page |
-| Words the reader wrote | those words |
+| Words the reader wrote | those words. A long press: edit, copy, or delete them |
 | Words with a line under them | the card of that term, over the page |
 | A genre under a film's name | its chapter in the Guide. One without a chapter is grey, and does nothing |
 | A ribbon with a bead | what its words say. No button is only underlined words, and only Cancel and Skip are plain |
@@ -320,7 +320,10 @@ What a touch does is part of the design, and is written down like a colour or a 
 
 And a finger that slides: along the beads of a bar, from one pillar or chapter to the next; over the slip in the Glossary, to another term; from the left edge, back.
 
-- A long press does nothing, except in a text field. No selected words, no link menus.
+- **A long press on a film lifts its poster off the page** (board 300, chosen on 28 December 2026), wherever its name or poster stands: in a list, on the shelf, in the search, in the Guide. The page behind goes dark and out of focus, its pictures stand still, and under the poster are the few things to do: a word, a ribbon, and a bead, full when it is true. One touch, and the reader is back where they were. Tonight is one word, on or off, never two.
+  - A film that was seen shows its score there too. A note is lifted as paper, with Edit, Copy, and Delete.
+  - It holds only what is done often, in a few lines. Whatever a touch already does has no menu.
+  - Turned down: a row that opens in its place (299), and a sheet from below (301). Anywhere else a long press does nothing. No selected words, and never the phone's own menu.
 - The page only scrolls. No pinch, no double-tap zoom, no stretching past an edge, no scroll bar.
 - **A film's name or poster opens the film's own page**, wherever it stands, and words the reader wrote open those words (28 December 2026). A touch never leads to a page beside the one it names.
 - Swiping back goes the same way as the way back at the top. Swiping forward does nothing.

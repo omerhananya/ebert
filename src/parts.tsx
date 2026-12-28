@@ -245,7 +245,7 @@ export function Backdrop({ film }: { film: Film }) {
   const [seen, setSeen] = useState(() => !!poster && small.has(poster)), [late, setLate] = useState(seen);
   // Its colours can fail to be read, and then it is shown without them.
   useEffect(() => { const wait = setTimeout(() => setLate(true), 2500); return () => clearTimeout(wait); }, [poster]);
-  return poster ? <div class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} fade={looks[film.id]?.fade ?? null} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
+  return poster ? <div data-hold={film.id} class={(seen && read) || late ? 'over' : 'over waiting'}><Poster film={film} size={780} fade={looks[film.id]?.fade ?? null} onSeen={() => setSeen(true)} /></div> : <div class="no-poster" />;
 }
 
 /**

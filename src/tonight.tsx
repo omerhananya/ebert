@@ -109,7 +109,7 @@ function Act({ film }: { film: Film }) {
 /** One place on the shelf. It never moves or changes: the film that is shown only stands taller. */
 function Place({ film, here, pick }: { film: Film; here: boolean; pick: () => void }) {
   useLook(film); // so its colours are ready when it is picked
-  return <button aria-label={film.title} aria-current={here ? 'true' : undefined} onClick={(e) => { if (e.detail === 0) pick(); }}><Poster film={film} /></button>;
+  return <button data-hold={film.id} aria-label={film.title} aria-current={here ? 'true' : undefined} onClick={(e) => { if (e.detail === 0) pick(); }}><Poster film={film} /></button>;
 }
 
 // The film left on screen is found there again, until another is chosen for tonight.
@@ -257,7 +257,7 @@ function Evening({ films, at, show }: { films: Film[]; at: number; show: (film: 
   const shown = stack.filter((l) => !l.peek), now = shown.at(-1);
   return (
     <div class={many > 1 ? 'tonight' : 'tonight alone'} onPointerDown={() => setTouches((n) => n + 1)}>
-      <div class="large" ref={large} onPointerDown={(e) => { began.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={slide} onPointerUp={swipe} onPointerCancel={() => { began.current = null; if (drag.current) letGo(0); }}>
+      <div class="large" data-hold={film.id} ref={large} onPointerDown={(e) => { began.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={slide} onPointerUp={swipe} onPointerCancel={() => { began.current = null; if (drag.current) letGo(0); }}>
         {stack.map(({ key, film, peek }) => <Sheet key={key} film={film} from={from.current} peek={peek} first={!key} />)}
       </div>
       <section>

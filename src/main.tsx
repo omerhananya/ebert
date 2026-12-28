@@ -19,6 +19,7 @@ import { chapterAt } from './lessons.ts';
 import { isWatched } from './library.ts';
 import { PersonPage } from './person.tsx';
 import { Tonight } from './tonight.tsx';
+import { LongPress } from './held.tsx';
 import { Upright } from './upright.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
 import { travel } from './travel.ts';
@@ -138,6 +139,7 @@ addEventListener('contextmenu', (e) => { if (!(e.target as Element).closest?.('i
 
 render(<Safe><App /></Safe>, document.getElementById('app')!);
 render(<Upright />, document.body.appendChild(document.createElement('div')));
+render(<LongPress />, document.body.appendChild(document.createElement('div')));
 
 start().then(() => {
   void navigator.storage?.persist?.();

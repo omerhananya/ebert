@@ -832,3 +832,26 @@ main:focus { outline: none; } /* it only gives a screen reader its place */
 .turn { position: fixed; inset: 0; z-index: 99; background: var(--ground); }
 .turn canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .turn p { position: absolute; left: 46%; top: 50%; translate: 0 -50%; margin: 0; font: 400 min(2.4rem, 5vw)/1.1 var(--font-voice); letter-spacing: -.02em; white-space: nowrap; }
+
+/* A long press: the poster comes up from where it lies, the page behind goes out of focus, and what can be done stands under it. */
+.long-press { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; background: none; color: var(--ink); touch-action: none; }
+.long-press::backdrop { background: none; }
+.haze { position: absolute; inset: 0; outline: none; background: color-mix(in srgb, var(--ground) 80%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transition: opacity .26s; }
+.held { position: absolute; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); padding: 0 var(--space-4); }
+.held-head { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 14px; }
+.lifted { flex: none; width: 118px; transform: var(--from, scale(.86)); transform-origin: 0 0; transition: transform .26s cubic-bezier(.4, 0, .4, 1), opacity .26s; }
+.lifted .poster { width: 100%; border-radius: var(--radius-poster); box-shadow: 0 22px 50px #000c; }
+.held-head h2 { margin: 0 0 6px; font: 400 min(1.875rem, 30px, (min(100vw, 560px) - 178px) / (var(--long) * .52))/1.05 var(--font-voice); letter-spacing: -.015em; }
+.held-head p { margin: 0; }
+.held-row { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 54px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(1.5625rem, 7.4vw)/1.1 var(--font-voice); letter-spacing: -.01em; text-align: left; white-space: nowrap; cursor: pointer; }
+.held-row[aria-pressed=true] { color: var(--ink); }
+.held-row .reach { flex: 0 1 148px; min-width: 44px; margin-left: auto; }
+.held-note { box-sizing: border-box; margin-bottom: 14px; padding: 22px; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); color: var(--print); transform: rotate(-.6deg); }
+.held-note p { margin: 0; font: 400 1.5rem/1.25 var(--font-voice); overflow-wrap: anywhere; }
+.held-note .caption { margin-top: 6px; font: 400 .875rem/1.3 var(--font-app); opacity: .7; }
+.held-head > div, .held-row, .held .score, .held-note { opacity: 0; transition: opacity .2s; }
+.long-press:not(.on) .lifted { opacity: 0; }
+.long-press.on :is(.haze, .lifted, .held-head > div, .held-row, .score, .held-note) { opacity: 1; }
+.long-press.on .lifted { transform: none; transition: transform .38s cubic-bezier(.22, .8, .25, 1), opacity .1s; }
+.long-press.on :is(.held-head > div, .held-row, .score) { transition: opacity .26s .1s; }
+.long-press.still * { transition: none; }

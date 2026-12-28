@@ -25,7 +25,7 @@ const filmPage = (film: Film) => film.filmLink ?? (film.tmdbId ? `https://letter
 
 /** The day a film was marked before the bead was emptied, so that a slip can be put right. */
 const before = new Map<string, string>();
-const markWatched = (film: Film, on: boolean) => edit((l) => {
+export const markWatched = (film: Film, on: boolean) => edit((l) => {
   const date = on ? before.get(film.id) ?? today() : null;
   if (!on && film.markedWatched) before.set(film.id, film.markedWatched);
   l.films.find((f) => f.id === film.id)!.markedWatched = date;
@@ -238,21 +238,26 @@ function Toggle({ on, fixed, onFlip, children }: { on: boolean; fixed?: boolean;
   );
 }
 
+/** Asking for a pack. It can be asked for once anyone could have seen the film: before that there is nothing to collect. */
+export function useRequest(film: Film) {
+  const { member, requested, meta } = useStore(), [sending, setSending] = useState(false), [failed, setFailed] = useState('');
+  const link = filmPage(film), done = !!requested[film.id], out = isOut(film, meta[film.id]?.released, today());
+  const send = async (): Promise<boolean> => {
+    if (sending || done || !link) return false;
+    setSending(true); setFailed('');
+    try { await requestPack(film, link, member || null); return true; } catch (error) {
+      setFailed(error instanceof TypeError ? 'The request could not be sent. Try again when you are online.' : (error as Error).message);
+      return false;
+    } finally { setSending(false); }
+  };
+  return { done, out, can: out && !!link && !!film.year, sending, failed, send };
+}
+
 /** One line that never moves: its ribbon fills while the request is sent, and its bead is full once it has been. Only a failure needs words of its own. */
 function NoPack({ film }: { film: Film }) {
-  const { member, requested, meta } = useStore(), details = meta[film.id], [sending, setSending] = useState(false), [failed, setFailed] = useState('');
-  const link = filmPage(film), done = !!requested[film.id];
-  // There is nothing to collect about a film before anyone could see it.
-  if (!done && !isOut(film, details?.released, today())) return <p class="body soft">{details?.released ? `Out ${day(details.released)}` : details?.released === null ? 'Not out yet' : 'No pack yet'}</p>;
-  if (!done && (!link || !film.year)) return <p class="body soft">No pack yet</p>;
-  const send = async () => {
-    if (sending || done || !link) return;
-    setSending(true); setFailed('');
-    try { await requestPack(film, link, member || null); } catch (error) {
-      setFailed(error instanceof TypeError ? 'The request could not be sent. Try again when you are online.' : (error as Error).message);
-    }
-    setSending(false);
-  };
+  const { done, out, can, sending, failed, send } = useRequest(film), released = useStore().meta[film.id]?.released;
+  if (!done && !out) return <p class="body soft">{released ? `Out ${day(released)}` : released === null ? 'Not out yet' : 'No pack yet'}</p>;
+  if (!done && !can) return <p class="body soft">No pack yet</p>;
   return (
     <div class="requesting">
       <button class={moving() ? 'btn label request' : 'btn label request at-once'} data-sent={done ? 'yes' : sending ? 'going' : 'no'} aria-disabled={sending || done} onClick={send}>

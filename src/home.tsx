@@ -8,7 +8,7 @@ import { leadOn, sharedNotes } from './order.ts';
 import { atOnce, Glass, day, filmPath, Poster, today, toTop, useOpenTop } from './parts.tsx';
 import { allOf, rolesOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
-import { openNew, Stand, useFace } from './person.tsx';
+import { forHold, openNew, Stand, useFace } from './person.tsx';
 import { Sort } from './sort.tsx';
 import { shownWith } from './chosen.ts';
 import { isRead, strangerLook, wantAll, wantChoices, wantLook, wantPerson, wantStrangers } from './details.ts';
@@ -122,7 +122,7 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
      style: { top: px(top - BEGINS), height: px(room) } };
   return film
     ? <a {...how} data-film={film.id} href={filmPath(film)} onPointerDown={() => void wantLook(film)}>{inside}</a>
-    : <button {...how} onClick={() => open(found!)}>{inside}</button>;
+    : <button {...how} data-named={forHold({ ...found!, poster })} onClick={() => open(found!)}>{inside}</button>;
 }
 
 const FACE = 336, LOW = 14; // how much of a photo as wide as the screen is shown, and how much is left out above it
