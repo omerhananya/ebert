@@ -53,7 +53,7 @@ function fromHsv(h: number, s: number, v: number): RGB {
   return [5, 3, 1].map((n) => { const k = (n + h * 6) % 6; return 255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))); });
 }
 
-export const READ = 6;
+export const READ = 7;
 /** What a poster gives the pictures. */
 export interface Look {
   /** Raised when posters are read differently, and every one is read again. */
@@ -109,7 +109,7 @@ export function apart(a: string, b: string): number {
   const p = seen(a), q = seen(b);
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 }
-const SAME = 0.075, APART = 0.13, CLEAR = 0.17; // nearer than the first, two ribbons look like one colour twice. One that is added has to be further off, and a tone further still if it can
+const SAME = 0.075, APART = 0.13, CLEAR = 0.3; // nearer than the first, two ribbons look like one colour twice. One that is added has to be further off, and a tone further still if it can, since the bands of two themes are darker than their ribbons
 function strongest(pixels: RGB[], sat: number, val: number, least = 25): string[] {
   const bins = new Map<number, { weight: number; pixels: [number, RGB][] }>();
   for (const p of pixels) {
@@ -1031,7 +1031,7 @@ export const PERSON = { width: 390, foot: 345 };
 /** Where the photo lies on it: x, y, width and height, and how far down the photo the part that is shown begins. */
 const PHOTO: Record<Craft, number[]> = {
   acting: [107, 68, 176, 216, 0.06], camera: [6, 59, 249, 280, 0], sound: [65, 34, 260, 290, 0], story: [92, 56, 206, 330, 0],
-  staging: [60, 22, 270, 270, 0], editing: [102, 54, 256, 250, 0], directing: [107, 92, 176, 300, 0],
+  staging: [90, 22, 210, 270, 0], editing: [102, 54, 256, 250, 0], directing: [107, 92, 176, 300, 0],
 };
 const part = (k: number) => max(0, min(1, k));
 const soft = (k: number) => { const v = part(k); return v * v * v * (v * (v * 6 - 15) + 10); };
@@ -1189,7 +1189,7 @@ function outline(g: Pen, work: Craft, t: number) {
   else if (work === 'sound') {
     for (let k = x; k <= x + w; k += 4) g.lineTo(k, y + 22 + wave(k, t, 1));
     for (let k = x + w; k >= x; k -= 4) g.lineTo(k, y + 262 + wave(k, t, 1));
-  } else if (work === 'staging') [78, 42, 20, 8, 0, 8, 20, 42, 78].forEach((q, i) => g.rect(x + i * 30, y + q, 30.5, h - q));
+  } else if (work === 'staging') [42, 20, 8, 0, 8, 20, 42].forEach((q, i) => g.rect(x + i * 30, y + q, 30.5, h - q));
   else leaning(g, 88, 54, 302);
 }
 const leaning = (g: Pen, half: number, y0: number, y1: number) => {

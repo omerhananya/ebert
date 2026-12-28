@@ -261,6 +261,7 @@ test('an evening: moments keep their time into the film, and the film that is ov
   const library = imported(), [a, b] = library.films.map((f) => f.id), at = (minutes: number) => new Date(Date.UTC(2026, 11, 24, 20, minutes, 0, 400)).toISOString();
   library.pinned = a;
   library.films[0].markedWatched = '2025-01-01';
+  lib.rate(library, a, 3.5);
   lib.begin(library, a, at(0));
   assert.deepEqual(lib.momentsOf(library, a), []);
   lib.keepMoment(library, a, 'one', at(4));
@@ -276,7 +277,11 @@ test('an evening: moments keep their time into the film, and the film that is ov
   assert.deepEqual([back.sitting, back.notes], [library.sitting, library.notes]);
   lib.finish(library, a, '2026-12-24');
   assert.deepEqual([library.sitting, library.pinned, library.films[0].markedWatched], [null, null, '2026-12-24']);
-  assert.ok(library.viewings.some((v) => v.filmId === a && v.date === '2025-01-01'));
+  // Seen again: the page says the new day, and the time before keeps its own score.
+  lib.rate(library, a, 5);
+  assert.equal(lib.lastSeen(library, library.films[0]), '2026-12-24');
+  assert.equal(lib.ratingOf(library, library.films[0]), 5);
+  assert.deepEqual(lib.scoredBefore(library, library.films[0]).map((v) => [v.date, v.rating]).at(0), ['2025-01-01', 3.5]);
   assert.equal(lib.momentsOf(library, a).length, 2);
   // Another evening with it begins from nothing, and only its own moments are shown.
   lib.begin(library, a, at(3000));

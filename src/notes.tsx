@@ -2,7 +2,7 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawNotes, drawPillar, drawRun, drawStem, drawStops, drawWords, FEET, GROUND, legible, lengthsOf, mix, sceneOf, SHEET, UNKNOWN } from './art.ts';
-import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
+import { bare, begun, clockOf, isWatched, keptOf, listed, pillarsOf, plain, ratingOf, returning, scoredBefore, stars, wordsOf, type Film, type Note, type Source, type Words, isImpression } from './library.ts';
 import { QUESTIONS, questionsFor } from './ask.ts';
 import { between, evenings, type Evening } from './next.ts';
 import { PILLARS, pillarName, type Pack, type Pillar } from './pack.ts';
@@ -78,6 +78,7 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
         {(watched || whole.length > 0) && (
           <div class="all-words">
             {watched && <Score film={film} />}
+            {scoredBefore(library, film).map((v) => <p key={v.date} class="caption soft">{day(v.date)}: {stars(v.rating)}</p>)}
             {watched && !whole.some((w) => w.id) && <article><a class="words-of" href={filmPath(film, 'review')}><span class="caption soft">Impressions</span><span class="wrote soft">Say what you thought</span></a></article>}
             {list(whole)}
           </div>

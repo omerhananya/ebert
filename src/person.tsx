@@ -101,7 +101,7 @@ export function PersonPage({ film, id, work }: { film: Film; id: number; work: W
   return (
     <>
       <article class="person">
-        <Head name={name} called={roles.length ? said(roles) : onThis} work={main} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={person ? writesToo(films) : onThis.endsWith('writer')} />
+        <Head name={name} called={roles.length ? said(roles.slice(0, 3)) : onThis} work={main} colours={colours} face={face} coming={!!person?.photo && !failed} wrote={person ? writesToo(films) : onThis.endsWith('writer')} />
         {rows.length > 0 ? (
           <ol class="made">
             {rows.map((row) => <Made key={row.credit.tmdbId} {...row} note={roles.length > 1 ? said(roles.filter((role) => row.credit.called!.includes(role))).toLowerCase() : undefined} />)}
