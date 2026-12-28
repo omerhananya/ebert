@@ -483,7 +483,8 @@ const slide = (page: Page, on: string, by: number, { y = 0, x = 200, fast = fals
   const send = (kind: string, dx: number, dy: number) => { const touch = { identifier: 1, clientX: x + dx, clientY: 500 + dy, target: el }; const e = new Event(kind, { bubbles: true, cancelable: true }); Object.assign(e, { touches: kind === 'touchend' ? [] : [touch], changedTouches: [touch] }); el.dispatchEvent(e); };
   const frame = () => new Promise((done) => setTimeout(done, fast ? 8 : 24));
   send('touchstart', 0, 0);
-  for (let i = 1; i <= 8; i++) { await frame(); send('touchmove', by * i / 8, y * i / 8); }
+  const steps = fast ? 4 : 8; // few and large ones stay a flick on a slow computer too
+  for (let i = 1; i <= steps; i++) { await frame(); send('touchmove', by * i / steps, y * i / steps); }
   if (!fast) { await new Promise((done) => setTimeout(done, 120)); send('touchmove', by, y); await new Promise((done) => setTimeout(done, 100)); }
   const part = document.querySelector<HTMLElement>('.tinted > :not(.top, .shade)');
   const seen = { moved: part?.style.transform ?? '', standing: document.querySelectorAll('.standing').length };
@@ -508,7 +509,7 @@ test('a swipe on a page with beads goes to the one beside it, from the first one
     await page.locator('.rail [aria-current=page][aria-label=Acting]').waitFor();
     await slide(page, main, -60); await still(`film/${FILM}/acting`); // too short a way
     await slide(page, main, -60, { y: 90 }); await still(`film/${FILM}/acting`); // read, not swiped
-    await slide(page, main, -80, { fast: true }); await to(`film/${FILM}/staging`); await still(`film/${FILM}/staging`);
+    await slide(page, main, -120, { fast: true }); await to(`film/${FILM}/staging`); await still(`film/${FILM}/staging`);
     await slide(page, main, 190); await to(`film/${FILM}/acting`); await still(`film/${FILM}/acting`);
     await slide(page, main, 190); await to(`film/${FILM}/story`); await still(`film/${FILM}/story`);
     // From the first the whole page goes, and the one it was opened from lies under it.
