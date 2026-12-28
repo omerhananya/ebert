@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="../app.css">
 <style>.library{--top:0px;position:relative;width:390px}.shown canvas{position:absolute;inset:0}</style>
 <main class="library"><header class="stays"><canvas class="curtain" id="curtain"></canvas><h1>Films</h1><div class="two"><button aria-pressed="true">Watchlist</button><button aria-pressed="false">Watched</button><div class="sort"><button aria-label="Sort"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3.5 7h10M3.5 12h7M3.5 17h4M17.5 6v12M14 14.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button></div><button class="find" aria-label="Find a film, an actor, or a director"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg></button></div></header>
-<div class="bands" id="bands" style="height:600px"></div><a class="band someone" style="height:405px"><canvas class="face"></canvas><span class="dims" style="background:linear-gradient(to top,#0d090a 27px,#0d090ae0 88px,#0d090a78 134px,transparent 180px)"></span><canvas class="seam"></canvas><span class="band-name" style="--size:46"><span class="leads"><span>A person</span><i class="reach" style="--own:#b4afab"></i></span><span class="caption">Actor and director</span></span></a></main>
+<div class="bands topmost" id="bands" style="height:600px"></div><a class="band someone" style="height:405px"><canvas class="face"></canvas><span class="dims" style="background:linear-gradient(to top,#0d090a 27px,#0d090ae0 88px,#0d090a78 134px,transparent 180px)"></span><canvas class="seam"></canvas><span class="band-name" style="--size:46"><span class="leads"><span>A person</span><i class="reach" style="--own:#b4afab"></i></span><span class="caption">Actor and director</span></span></a></main>
 <script>
 const E = Ebert, films = [['A film with a pack', '2007, pack ready', 46, 330, ['#efab6d', '#f0bd5a', '#cb8368']], ['The next one', '2015, also starring someone in both', 36, 270, ['#6bb5d2', '#dcc788', '#bb7765']]];
 E.play(document.getElementById('curtain'), (g, w, h, t) => E.drawCurtain(g, w, h, t, E.foldsOf(films.map((f) => f[4])), 0));
@@ -10,11 +10,11 @@ let down = 0;
 for (const [name, note, size, tall, colours] of films) {
   const at = down, band = document.createElement('div');
   band.className = 'band'; band.style.cssText = `top:${at - E.BEGINS}px;height:${tall + E.BEGINS}px`;
-  band.innerHTML = `<span class="shown"><canvas></canvas><span class="dims" style="background:linear-gradient(to top,#0d090a 27px,#0d090ae0 80px,#0d090a78 130px,transparent 210px)"></span></span><canvas class="seam"></canvas><span class="band-name" style="--size:${size}">${name}<span class="caption">${note}</span></span>`;
+  band.innerHTML = `<span class="shown"${at ? '' : ' style="clip-path:inset(27px 0 0)"'}><canvas></canvas><span class="dims" style="background:linear-gradient(to top,#0d090a 27px,#0d090ae0 80px,#0d090a78 130px,transparent 210px)"></span></span><canvas class="seam"></canvas><span class="band-name" style="--size:${size}">${name}<span class="caption">${note}</span></span>`;
   document.getElementById('bands').append(band);
   const [poster, seam] = band.querySelectorAll('canvas');
   E.play(poster, (g, w, h) => { g.fillStyle = colours[1]; g.fillRect(0, 0, w, h); g.fillStyle = colours[0]; g.beginPath(); g.arc(250, 120, 64, 0, 7); g.fill(); g.fillStyle = colours[2]; g.beginPath(); g.moveTo(0, 190); g.quadraticCurveTo(150, 90, w, 210); g.lineTo(w, h); g.lineTo(0, h); g.fill(); });
-  E.play(seam, (g, w, h, t) => { E.drawSoften(g, w); E.drawSeam(g, w, h, t, at); });
+  if (at) E.play(seam, (g, w, h, t) => { E.drawSoften(g, w); E.drawSeam(g, w, h, t, at); });
   down += tall;
 }
 // A film whose poster cannot be shown.

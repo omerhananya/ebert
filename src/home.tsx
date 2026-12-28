@@ -87,8 +87,8 @@ function Reach({ stands, colour }: { stands: Stands; colour: string }) {
   return <span ref={reach} class={`reach ${stands}`.trim()} style={{ '--own': colour } as CSSProperties} aria-hidden="true" />;
 }
 
-/** One film. Its poster is there only while the band is `near` the screen. */
-function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (found: Found) => void }) {
+/** One film. Its poster is there only while the band is `near` the screen. The `topmost` one runs into nothing above it, so it begins in a straight line. */
+function BandOf({ band, near, topmost, open }: { band: Placed; near: boolean; topmost: boolean; open: (found: Found) => void }) {
   const { title, note, look, film, poster, found, top, tall, size, text, bare, stands } = band;
   const place = look?.place, zoom = place ? 1 / (1 - place.left - place.right) : 1, from = (place?.from ?? 0) * ROW * zoom, high = 90 * ROW * zoom;
   // It waits a moment for where it is cut, and is then shown from its top.
@@ -123,14 +123,14 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   const inside = (
     <>
       {near && !bare && (
-        <span class={(read || late) && !unseen ? 'shown' : 'shown waiting'} ref={box}>
+        <span class={(read || late) && !unseen ? 'shown' : 'shown waiting'} style={topmost ? { clipPath: `inset(${px(BEGINS)} 0 0)` } : undefined} ref={box}>
           <span class="put" style={{ left: px(-(place?.left ?? 0) * WIDE * zoom), top: px(BEGINS - from), width: px(WIDE * zoom), height: px(high) }}>
             {film ? <Poster film={film} size={780} onSeen={arrived} /> : <span class="poster">{poster && <img src={posterUrl(poster, 780)} alt="" crossOrigin="anonymous" onLoad={arrived} />}</span>}
           </span>
           <span class="dims" style={{ background: shade }} />
         </span>
       )}
-      {near && <Picture class="seam" draw={seam} />}
+      {near && !topmost && <Picture class="seam" draw={seam} />}
       <span class={unseen ? 'band-name as-card' : 'band-name'} ref={name} style={{ '--size': unseen ? cardOf(title, tall - (note ? 62 : 38) - 14, size) : size } as CSSProperties}><span>{printed(title)}</span>{note && <span class="caption">{note}</span>}{stands && <Stand of={stands} />}</span>
       {near && stands !== undefined && <Reach stands={stands} colour={look?.colours[0] ?? PRINT} />}
     </>
@@ -144,17 +144,17 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
 
 const FACE = 336, LOW = 14; // how much of a photo as wide as the screen is shown, and how much is left out above it
 /** Someone whose whole name was typed or chosen: a band like a film's, with their photo, that leads to their page. */
-function PersonBand({ id, name }: { id: number; name: string }) {
+function PersonBand({ id, name, topmost }: { id: number; name: string; topmost: boolean }) {
   const person = useStore().people[id], { face } = useFace(person?.photo), roles = useMemo(() => (person ? rolesOf(allOf(person, today(), () => false)).slice(0, 3) : []), [person]);
   const size = [46, 40, 34, 28].find((s) => linesOf(name, s) <= 1) ?? 34, text = linesOf(name, size) * size * 1.02 + 22, bare = person && !person.photo, tall = (bare ? 70 : FACE) + text;
   const deep = 84 + text; // the face stays in the light
   return (
-    <a class={bare ? 'band bare someone' : 'band someone'} href={`#/person/${id}`} style={{ height: px(tall) }}>
+    <a class={`band${bare ? ' bare' : ''} someone${topmost ? ' topmost' : ''}`} href={`#/person/${id}`} style={{ height: px(tall) }}>
       {!bare && <>
         <Picture class="face" draw={(g, w) => { if (face) drawFace(g, w, face, LOW); }} />
         <span class="dims" style={{ background: `linear-gradient(to top, var(--ground) ${px(BEGINS)}, #0d090ae0 ${px(BEGINS + 0.4 * deep)}, #0d090a78 ${px(BEGINS + 0.7 * deep)}, transparent ${px(BEGINS + deep)})` }} />
       </>}
-      <Picture class="seam" draw={(g, w, h, t) => drawSeam(g, w, h, t, 0)} />
+      {!topmost && <Picture class="seam" draw={(g, w, h, t) => drawSeam(g, w, h, t, 0)} />}
       <span class="band-name" style={{ '--size': size } as CSSProperties}><span class="leads"><span>{name}</span><i class="reach" style={{ '--own': PRINT } as CSSProperties} /></span><span class="caption">{listed(roles.map((r, i) => (i ? r.toLowerCase() : r)))}{'\u00a0'}</span></span>
     </a>
   );
@@ -175,7 +175,7 @@ function useNear(): [from: number, to: number] {
   return near;
 }
 
-function Bands({ bands, open }: { bands: Band[]; open: (found: Found) => void }) {
+function Bands({ bands, under, open }: { bands: Band[]; under?: boolean; open: (found: Found) => void }) {
   const placed = useMemo(() => lay(bands), [bands]), box = useRef<HTMLDivElement>(null), near = useNear(), [start, setStart] = useState(HEADER);
   const last = useRef<Placed[]>(placed);
   useLayoutEffect(() => {
@@ -188,8 +188,8 @@ function Bands({ bands, open }: { bands: Band[]; open: (found: Found) => void })
   }, [placed]);
   const end = placed.at(-1);
   return (
-    <div class="bands" ref={box} style={{ height: px(end ? end.top + end.tall : 0) }}>
-      {placed.map((band) => <BandOf key={band.key} band={band} open={open} near={start + band.top + band.tall > near[0] && start + band.top < near[1]} />)}
+    <div class={under ? 'bands' : 'bands topmost'} ref={box} style={{ height: px(end ? end.top + end.tall : 0) }}>
+      {placed.map((band, i) => <BandOf key={band.key} band={band} topmost={!i && !under} open={open} near={start + band.top + band.tall > near[0] && start + band.top < near[1]} />)}
     </div>
   );
 }
@@ -268,7 +268,6 @@ export function Library() {
             <input ref={field} type="search" placeholder="A film, actor, or director" aria-label="Find a film, an actor, or a director" autocomplete="off" autocorrect="off" spellcheck={false}
               enterkeyhint="search" value={query} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} onInput={(e) => { view({ query: e.currentTarget.value }); settle(); }} />
             <button class="cross" aria-label="Leave the search" onClick={leave}><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></button>
-            <i class="rule" />
           </div>
         ) : (
           <div class="two">
@@ -277,6 +276,7 @@ export function Library() {
             <button class="find" aria-label="Find a film, an actor, or a director" onClick={() => { atOnce(() => view({ finding: true })); field.current?.focus({ preventScroll: true }); scrollTo(0, 0); }}><Glass /></button>
           </div>
         )}
+        {finding && <i class="rule" />}
       </header>
       {searching ? <Results key="results" query={query.trim()} here={found} people={people} open={openNew} /> : (
         <>
@@ -352,13 +352,13 @@ function Results({ query, here, people, open }: { query: string; here: Band[]; p
     return () => { current = false; };
   }, [unread]);
 
-  const theirs = someone && <PersonBand key={someone.id} id={someone.id} name={someone.name} />;
+  const theirs = someone && <PersonBand key={someone.id} id={someone.id} name={someone.name} topmost={!!ours || !here.length} />;
   return (
     <>
       {ours && theirs}
-      <Bands key="here" bands={here} open={open} />
+      <Bands key="here" under={!!ours} bands={here} open={open} />
       {!ours && theirs}
-      {more.length > 0 && <>{here.length > 0 && <h2 class="heading beyond">More films</h2>}<Bands key="more" bands={more} open={open} /></>}
+      {more.length > 0 && <>{here.length > 0 && <h2 class="heading beyond">More films</h2>}<Bands key="more" under={here.length > 0 || !!someone} bands={more} open={open} /></>}
       {problem ? <p class="body soft" role="status">{problem}</p> : !answered ? <p class="body soft" role="status">Searching all films</p>
         : !here.length && !more.length && !someone && <p class="body soft" role="status">Nothing by that name.</p>}
     </>

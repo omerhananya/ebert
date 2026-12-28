@@ -164,6 +164,21 @@ test('on Tonight the button stays from film to film, and its colour goes over', 
   await own.close();
 });
 
+test('the first film begins in a straight line, and the line of the search lies right on it', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'films');
+  const tops = () => page.evaluate(() => { const at = (s: string) => document.querySelector(s)!.getBoundingClientRect(); return { row: at('.stays').bottom, first: at('.bands').top }; });
+  const { row, first } = await tops();
+  assert.ok(Math.abs(row - first) < 1, `${first - row} px apart`);
+  assert.deepEqual(await page.locator('.band').evaluateAll((all) => all.slice(0, 2).map((b) => b.querySelectorAll('.seam').length)), [0, 1]);
+  await page.locator('button.find').tap();
+  const line = (await page.locator('.rule').boundingBox())!, now = await tops();
+  assert.ok(line.y < now.first && line.y + line.height >= now.first && line.y + line.height < now.first + 2, 'the line is not on the edge');
+  assert.deepEqual([line.x, line.width], [0, 393]);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
 test('a touch on a search can be typed after at once, in Films and in the Notebook', async () => {
   const { page, phone: own } = await phone();
   await visit(page, `film/${FILM}/write`); // the Notebook has a search once something is written
