@@ -331,7 +331,9 @@ canvas { display: block; width: 100%; height: 100%; }
 .card::before { background: var(--second); transform: rotate(2.4deg); }
 .card::after { background: var(--accent); transform: rotate(-1.7deg); }
 /* Unfolding from a slip of paper: `--lies` is the way up to it, `--shut` what is still folded away, and `--small` and `--rise` bring the name to its size and place. */
-.off-pile > .card { transition: none; } /* it is there at once, and folded */
+.off-pile > .card { bottom: calc(var(--foot) + 20px); transition: none; } /* its lower edge is the slip's and stays there, and it is there at once, folded */
+.off-pile .paper { max-height: calc(100dvh - var(--top) - var(--foot) - 90px); }
+.off-pile > .veil { background: linear-gradient(to top, var(--ground) var(--foot), transparent 0); } /* only the tabs grow dark, and what is acted out stays bright */
 .off-pile.leaves > .card, .off-pile.leaves .paper, .off-pile.leaves .paper h2, .off-pile.leaves > .card::before, .off-pile.leaves > .card::after { transition: all .34s cubic-bezier(.4, 0, .4, 1); }
 .off-pile.on > .card, .off-pile.on .paper, .off-pile.on .paper h2, .off-pile.on > .card::before, .off-pile.on > .card::after { transition: all .5s cubic-bezier(.3, .7, .2, 1); }
 .off-pile:not(.on) > .card { transform: translateY(var(--lies)); }
@@ -772,12 +774,14 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .shown-in .prose { margin: 7px 0; }
 .every-word button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 min(1.6875rem, 7vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color .5s; }
 .every-word button.on { color: var(--accent); }
-/* The list, with the term on the stage above it on a slip of paper. */
+/* The list, between the stage and the slip of paper with its term. Behind an open card it steps back, so that no word is there twice. */
+.every-word.steps-back { opacity: .12; }
+.every-word.steps-back .on { visibility: hidden; }
 /* Its stage stays larger than the pictures of other pages, because the list below goes on with it. */
 .pinned.stage { top: calc(var(--top) + 106px + var(--page) * .375 - var(--tall)); }
-/* The slip stays right under it, so that the drawing always has its name, and the list fades out behind the two. */
-.acted { position: sticky; z-index: 3; top: calc(var(--top) + 92px + var(--page, min(100vw, 560px)) * .375); display: grid; box-sizing: border-box; width: 100%; height: 118px; margin: 0; padding: 26px max(18px, 50% - 250px) 24px; border: 0; overflow-x: clip; background: linear-gradient(var(--ground) calc(100% - 18px), transparent); color: var(--print); font: 400 min(1.9375rem, 7.9vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; white-space: nowrap; pointer-events: none; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-/* Only the slip can be touched, not the space around it, which lies over the name. */
+/* The slip lies at the foot of the page, right over the tabs, and the list fades out behind it. */
+.acted { position: fixed; z-index: 3; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: grid; box-sizing: border-box; height: 116px; margin: 0; padding: 28px max(18px, 50% - 250px) 20px; border: 0; overflow-x: clip; background: linear-gradient(transparent, var(--ground) 34px); color: var(--print); font: 400 min(1.9375rem, 7.9vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; white-space: nowrap; pointer-events: none; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+/* Only the slip can be touched, not the space around it, which lies over the list. */
 .acted > .slip { pointer-events: auto; }
 .acted.away > *, .acted.away::before, .acted.away::after { opacity: 0; } /* it is the card now */
 .acted::before, .acted::after { content: ""; grid-area: 1 / 1; border-radius: var(--radius-poster); }
@@ -798,7 +802,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .narrower > span { padding: 6px 0 8px 14px; border-radius: 18px 0 0 18px; background: var(--ground); }
 .narrower .sort > button { border-radius: 50%; background: radial-gradient(circle, var(--ground) 60%, transparent 72%); }
 .narrower .sort .choices button { min-width: 10rem; min-height: 46px; }
-.every-word { display: grid; justify-items: start; padding: 0 var(--space-4) 0; }
+.every-word { display: grid; justify-items: start; padding: 18px var(--space-4) 100px; transition: opacity .3s; }
 /* The chapters of a part, on ribbons that weave down beside their names. */
 .knots { position: relative; display: grid; gap: 34px; padding: 88px 122px 60px var(--space-4); }
 .knots > .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }

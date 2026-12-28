@@ -285,8 +285,8 @@ function Stage({ list, now, rests, turnTo, step }: { list: Meaning[]; now: strin
   const names = list.map((m) => m.term), next = () => {
     const follow = (names: string[]) => follower(now, names, own.current.past) ?? now;
     if (scrollY < 60) return follow(names);
-    const top = document.querySelector('.acted')!.getBoundingClientRect().bottom;
-    return follow([...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < innerHeight - 80; }).map((b) => b.dataset.term!));
+    const top = word.current!.getBoundingClientRect().bottom, foot = document.querySelector('.acted')!.getBoundingClientRect().top;
+    return follow([...document.querySelectorAll<HTMLElement>('.every-word button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > top && r.bottom < foot; }).map((b) => b.dataset.term!));
   };
   step.current = {
     // Back to what was on before, as far as it is still in the list.
@@ -321,8 +321,8 @@ function softSides(g: CanvasRenderingContext2D, much: number) {
 }
 
 const GONE = '-115vw'; // where a slip lies that was taken away
-/** The term on the stage, on a slip of paper that lies on a pile, as the first row of a list that never moves itself. When the stage goes on, the slip is taken away and the next one lies under it. A finger can do the same, or bring back the one before. A touch unfolds it into the card of its term. */
-function Live({ term, away, open, step, turnTo, hold }: { term: string; away: boolean; open: (term: string, slip: HTMLElement) => void; step: { current: Step }; turnTo: (term: string) => void; hold: (held: boolean) => void }) {
+/** The term on the stage, on a slip of paper that lies on a pile at the foot of the page, while the list goes by above it. When the stage goes on, the slip is taken away and the next one lies under it. A finger can do the same, or bring back the one before. A touch, there or in the list, unfolds it upwards into the card of its term. */
+function Live({ term, away, open, step, turnTo, hold }: { term: string; away: boolean; open: (term: string) => void; step: { current: Step }; turnTo: (term: string) => void; hold: (held: boolean) => void }) {
   // Of two slips only one moves, from `from` to its place or away from it.
   const [shown, setShown] = useState({ now: term, was: '', moves: '', from: '0px', flung: false }), [drag, setDrag] = useState<{ to: string; ahead: boolean } | null>(null);
   const box = useRef<HTMLButtonElement>(null), touch = useRef({ x: 0, at: 0, meant: '', slides: false, down: false, to: {} as Record<string, string> });
@@ -351,7 +351,7 @@ function Live({ term, away, open, step, turnTo, hold }: { term: string; away: bo
         if (drag?.ahead !== ahead) setDrag({ to: (f.to[String(ahead)] ??= step.current.peek(ahead)), ahead });
       }}
       onPointerUp={(e) => lift(e, true)} onPointerCancel={(e) => lift(e, false)}
-      onClick={() => { const { slides, meant } = touch.current; touch.current.slides = false; touch.current.meant = ''; if (!slides) open(meant || term, box.current!); }}>
+      onClick={() => { const { slides, meant } = touch.current; touch.current.slides = false; touch.current.meant = ''; if (!slides) open(meant || term); }}>
       {[term, ...(other && other !== term ? [other] : [])].map(slip)}
     </button>
   );
@@ -364,13 +364,14 @@ let left: { topic: Meaning['topic'] | null; now: string } | undefined;
 
 function Glossary() {
   const [was] = useState(() => (isBack() ? left : undefined));
-  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(was?.topic ?? null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => was?.now ?? (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), [held, setHeld] = useState(false), [slip, setSlip] = useState<HTMLElement>(), step = useRef<Step>({ peek: () => '', back: () => {} });
+  const { packs } = useStore(), [topic, setTopic] = useState<Meaning['topic'] | null>(was?.topic ?? null), [open, setOpen] = useState<Meaning | null>(null), [now, setNow] = useState(() => was?.now ?? (moving() ? TERMS[Math.floor(Math.random() * TERMS.length)].term : '')), [held, setHeld] = useState(false), step = useRef<Step>({ peek: () => '', back: () => {} });
   const all = useMemo(() => {
     const known = new Set(TERMS.map((m) => m.term.toLowerCase()));
     const others = [...packs.values()].flatMap((pack) => pack.terms.map((term) => ({ term, pack }))).filter(({ term }) => !known.has(term.term.toLowerCase()) && known.add(term.term.toLowerCase()));
     return [...TERMS.map((m) => ({ ...m, other: undefined })), ...others.map((other) => ({ term: other.term.term, text: other.term.definition, source: '', at: '', topic: 'Ideas' as const, other }))].sort((a, b) => a.term.localeCompare(b.term, 'en'));
   }, [packs]);
   const list = topic ? all.filter((m) => m.topic === topic) : all, on = list.some((m) => m.term === now) ? now : list[0].term;
+  const show = (term: string) => { setNow(term); setOpen(all.find((m) => m.term === term)!); };
   const chosen = all.find((m) => m === open), chapter = open && chapterOf(open.term);
   left = { topic, now: on };
   return (
@@ -384,11 +385,11 @@ function Glossary() {
         }} />
       </div>
       <Stage list={list} now={on} rests={!!open || held} turnTo={setNow} step={step} />
-      <Live term={on} away={!!open && !!slip && moving()} open={(term, from) => { setNow(term); setSlip(from); setOpen(all.find((m) => m.term === term)!); }} step={step} turnTo={setNow} hold={setHeld} />
-      <div class="every-word">
-        {list.map((m) => <button key={m.term} data-term={m.term} class={m.term === on ? 'on' : undefined} aria-haspopup="dialog" onClick={() => { setNow(m.term); setSlip(undefined); setOpen(m); }}><span>{m.term}</span></button>)}
+      <div class={open ? 'every-word steps-back' : 'every-word'}>
+        {list.map((m) => <button key={m.term} data-term={m.term} class={m.term === on ? 'on' : undefined} aria-haspopup="dialog" onClick={() => show(m.term)}><span>{m.term}</span></button>)}
       </div>
-      {open && <Card term={asTerm(open)} by={chosen?.other ? <By pack={chosen.other.pack} item={chosen.other.term} /> : <From cited={open} />} onto={chapter ? `#/guide/${chapter.id}` : undefined} slip={slip} onClose={() => setOpen(null)} />}
+      <Live term={on} away={!!open && moving()} open={show} step={step} turnTo={setNow} hold={setHeld} />
+      {open && <Card term={asTerm(open)} by={chosen?.other ? <By pack={chosen.other.pack} item={chosen.other.term} /> : <From cited={open} />} onto={chapter ? `#/guide/${chapter.id}` : undefined} slip=".acted" onClose={() => setOpen(null)} />}
     </>
   );
 }
