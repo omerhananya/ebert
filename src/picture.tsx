@@ -1,10 +1,15 @@
 // Keeps every picture moving on one shared clock, and only while it can be seen, or is about to be.
 import type { CSSProperties } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
+import { EACH, EASE, turn } from './motion.ts';
 import { state, useStore } from './store.ts';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 export const moving = () => state.motion ?? !calm.matches;
+/** Brings lines of words up after a picture, one after another down the page. */
+export function inTurn(lines: Iterable<Element>) {
+  [...lines].forEach((line, n) => line.animate({ opacity: [0, 1] }, { duration: EACH, delay: turn(n), easing: EASE, fill: 'backwards' }));
+}
 
 const NEAR = '320px 0px'; // a picture goes on a little beyond the screen, so that it never comes back with an old frame and then jumps to the present
 const seen = new Set<() => void>();

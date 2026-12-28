@@ -59,13 +59,17 @@ test('Tonight says something else each time a film comes round', async () => {
   await visit(page, '');
   const shelf = page.locator('.shelf button'), said = page.locator('.words-of:not([inert]) .line-of span:first-child');
   await said.waitFor();
-  const at = await page.evaluate(() => [...document.querySelectorAll('.shelf button')].findIndex((b) => b.getAttribute('aria-current')));
-  const heard = [await said.textContent()], beside = shelf.nth(at === 0 ? 1 : 0), name = (await shelf.nth(at).getAttribute('aria-label'))!;
+  const shown = () => page.locator('.words-of:not([inert]) h1').textContent(), row = () => shelf.evaluateAll((all) => all.map((b) => b.getAttribute('aria-label')!)), plain = (name: string) => name.replaceAll("'", '’');
+  const heard = [await said.textContent()], first = (await shown())!, stood = await row(), beside = shelf.nth(0);
+  assert.ok(!stood.map(plain).includes(first), 'the film that is shown is not on the shelf as well');
   for (let i = 0; i < 2; i++) {
     await beside.evaluate((b) => (b as HTMLElement).click());
-    await until('the other film is shown', async () => (await beside.getAttribute('aria-current')) === 'true');
-    await page.getByRole('button', { name, exact: true }).evaluate((b) => (b as HTMLElement).click());
-    await until('the film is back', async () => (await shelf.nth(at).getAttribute('aria-current')) === 'true');
+    await until('the other film is shown', async () => await shown() === plain(stood[0]));
+    const now = await row();
+    assert.deepEqual([plain(now[0]), ...now.slice(1)], [first, ...stood.slice(1)], 'the two have changed places, and nothing else has moved');
+    await beside.evaluate((b) => (b as HTMLElement).click());
+    await until('the film is back', async () => await shown() === first);
+    assert.deepEqual(await row(), stood);
     await said.waitFor();
     heard.push(await said.textContent());
   }
@@ -144,10 +148,10 @@ test('on Tonight the button stays from film to film, and its colour goes over', 
   const seen = await page.evaluate(async () => {
     const act = document.querySelector<HTMLElement>('.act')!, button = act.querySelector('.btn')!, { top, left } = button.getBoundingClientRect(), wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
     const colours = () => [getComputedStyle(button, '::after').backgroundColor, getComputedStyle(button.querySelector('i')!).backgroundColor].join(' ');
-    act.style.setProperty('--accent', '#ff0000'); await wait(900);
+    act.style.setProperty('--accent', '#ff0000'); await wait(1100);
     const before = colours(), name = document.querySelector('.tonight h1')!.textContent;
-    act.style.setProperty('--accent', '#0000ff'); await wait(200);
-    const between = colours(); await wait(900);
+    act.style.setProperty('--accent', '#0000ff'); await wait(650); // it comes after the words
+    const between = colours(); await wait(700);
     const after = colours();
     document.querySelectorAll<HTMLElement>('.shelf button')[1].click();
     let least = 1, moved = 0;
@@ -349,5 +353,44 @@ test('a poster on Tonight never shows its bare edge, also when the phone draws n
   await page.waitForTimeout(1200);
   assert.deepEqual(await page.evaluate(() => (window as unknown as { bare: string[] }).bare), []);
   assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('no line of the poster is left under its fade while one film becomes another', async () => {
+  const { page, phone: own, errors } = await phone();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  let ids = 9000;
+  await page.route((url) => url.href.startsWith(API), (route) => { // white posters, on which such a line is seen best
+    if (new URL(route.request().url()).pathname.startsWith('/posters/')) return route.fulfill({ headers: { 'access-control-allow-origin': '*' }, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513"><rect width="342" height="513" fill="#fff"/></svg>' });
+    return route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: { ...META, tmdbId: ++ids, poster: `/white${ids}.jpg` }, person: null } });
+  });
+  await visit(page, '');
+  await page.locator('.cover .sink-of[data-drawn]').first().waitFor();
+  await page.waitForTimeout(600);
+  await page.locator('.shelf button').nth(1).tap();
+  await until('the next one has its fade', () => page.evaluate(() => document.querySelectorAll('.cover .sink-of[data-drawn]').length === 2));
+  for (const t of [200, 300, 400, 500, 600]) {
+    const foot = await page.evaluate((t) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t; } return document.querySelector('.cover:last-child')!.getBoundingClientRect().bottom; }, t);
+    const strip = (await page.screenshot({ clip: { x: 0, y: Math.floor(foot) - 6, width: 393, height: 12 } })).toString('base64');
+    const lightest = await page.evaluate(async (strip) => {
+      const image = new Image(); image.src = `data:image/png;base64,${strip}`; await image.decode();
+      const c = document.createElement('canvas'); c.width = image.width; c.height = image.height;
+      const g = c.getContext('2d')!; g.drawImage(image, 0, 0);
+      const { data } = g.getImageData(c.width * 0.9, 0, 30, c.height); // beside the words
+      return Math.max(...data.filter((_, i) => i % 4 !== 3));
+    }, strip);
+    assert.ok(lightest < 30, `a line as light as ${lightest} after ${t} ms`);
+  }
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('without a connection the names on the shelf stand clear of the dark at its foot', async () => {
+  const { page, phone: own } = await phone({ online: false });
+  await visit(page, '');
+  const names = page.locator('.shelf .voice');
+  await names.first().waitFor();
+  const seen = await names.evaluateAll((all) => all.map((one) => { const words = document.createRange(); words.selectNodeContents(one); const { top, bottom, right } = words.getBoundingClientRect(), place = one.closest('button')!.getBoundingClientRect(); return { name: one.textContent, high: (top - place.top) / place.height, low: (bottom - place.top) / place.height, fits: right <= place.right }; }));
+  for (const one of seen) assert.ok(one.high < 0.15 && one.low < 0.75 && one.fits, JSON.stringify(one));
   await own.close();
 });

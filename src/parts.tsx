@@ -1,12 +1,13 @@
 import { options, type ComponentChildren, type CSSProperties, type Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { drawSink, sunk, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { drawSink, sinksAt, sunk, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import { faceOf, keepFace } from './faces.ts';
 import type { Film } from './library.ts';
 import { CHAPTERS, PARTS } from './lessons.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type Pack, type Pillar } from './pack.ts';
 import { isRead, readAt, wantLook, wantLooks, wantMeta } from './details.ts';
 import { state, useStore } from './store.ts';
+import { EACH, EASE, EASE_COMES } from './motion.ts';
 import { moving } from './picture.tsx';
 import { isStale, posterUrl } from './tmdb.ts';
 import { partsOf, wayUp } from './way.ts';
@@ -129,7 +130,7 @@ export function useTitleCard(box: Ref<HTMLElement> & { current: HTMLElement | nu
     let here = true;
     void document.fonts.ready.then(() => { if (here) fit(); });
     addEventListener('resize', fit);
-    if (was.current !== missing && moving()) name.animate({ opacity: [0, 1] }, { duration: 420, easing: 'ease-out' });
+    if (was.current !== missing && moving()) name.animate({ opacity: [0, 1] }, { duration: EACH, easing: EASE_COMES });
     was.current = missing;
     return () => { here = false; removeEventListener('resize', fit); };
   });
@@ -145,6 +146,7 @@ function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string |
   useLayoutEffect(() => {
     const c = canvas.current!, cover = c.closest<HTMLElement>('.cover'), over = c.closest<HTMLElement>('.over'), header = c.closest('.opening')?.querySelector('header'), closes = c.closest<HTMLElement>('.closes');
     const spare = document.createElement('canvas');
+    const began = performance.now();
     let again = 0, tries = 0;
     const draw = () => {
       const W = c.clientWidth, H = c.clientHeight, image = faceOf(path), scale = Math.min(2, devicePixelRatio);
@@ -171,7 +173,10 @@ function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string |
       if (!drawSink(g, W, H, image, cover ? 'tonight' : 'film', end, fade) && tries++ < 60) { again = requestAnimationFrame(draw); return; }
       c.width = spare.width; c.height = spare.height;
       c.getContext('2d')!.drawImage(spare, 0, 0);
+      // One that is drawn late comes up by itself. Otherwise it comes with all that changes around it.
+      if (cover && !('drawn' in c.dataset) && moving() && performance.now() - began > 100) c.parentElement!.animate({ opacity: [0, 1] }, { duration: EACH, easing: EASE });
       c.dataset.drawn = '';
+      if (cover) c.parentElement!.style.setProperty('--covered', `${Math.max(0, H - sinksAt('tonight', fade, end) - 8)}px`);
     };
     draw();
     const sized = new ResizeObserver(draw);

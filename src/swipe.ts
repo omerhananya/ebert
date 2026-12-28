@@ -1,5 +1,6 @@
 // The swipe back from the left edge. The page goes with the finger, and the one it came from already lies under it.
 // The phone's own swipe moves two photographs and then changes the page, which feels like a browser.
+import { EASE_COMES, QUICK } from './motion.ts';
 import { moving, setTime, timeNow } from './picture.tsx';
 import { arriveStill } from './travel.ts';
 import { above, behind, go, route, wayUp } from './way.ts';
@@ -87,7 +88,7 @@ export function keepSwipe() {
     if (e.timeStamp - was.at > 80) was.speed = 0; // it had stopped before it was lifted
     if (was.way === 'read') { coast(was.speed); return; }
     const page = was.page!.box, under = was.under!.box, x = Math.max(0, was.last - was.x), leaves = e.type === 'touchend' && (was.speed > 0.35 || (x > innerWidth * 0.4 && was.speed > -0.2));
-    const goal = leaves ? innerWidth : 0, how = { duration: Math.min(340, Math.max(140, (Math.abs(goal - x) / Math.max(0.9, Math.abs(was.speed))) * 1.3)), easing: 'cubic-bezier(.2, .8, .3, 1)', fill: 'forwards' } as const;
+    const goal = leaves ? innerWidth : 0, how = { duration: Math.min(340, Math.max(140, (Math.abs(goal - x) / Math.max(0.9, Math.abs(was.speed))) * 1.3)), easing: EASE_COMES, fill: 'forwards' } as const;
     landing = true;
     void under.animate({ transform: `translate3d(${(goal - innerWidth) * LAG}px, 0, 0)` }, how);
     void under.firstElementChild!.animate({ opacity: leaves ? 1 : 0.4 }, how);
@@ -97,7 +98,7 @@ export function keepSwipe() {
       page.remove();
       // The real page comes up under the one that stands still, and then takes its place.
       const late = setTimeout(clear, 900);
-      arriveStill(() => requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(late); landing = false; void under.animate({ opacity: 0 }, { duration: 140, fill: 'forwards' }).finished.then(clear); })));
+      arriveStill(() => requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(late); landing = false; void under.animate({ opacity: 0 }, { duration: QUICK, fill: 'forwards' }).finished.then(clear); })));
       setTime(was.under!.time); // so that its pictures go on from where they stand
       go(`#/${wayUp()}`);
     }, clear);

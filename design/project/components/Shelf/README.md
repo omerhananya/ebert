@@ -1,3 +1,3 @@
-Tonight: one film shown large, and up to seven whole posters standing on the line of the bar. The shelf never moves. The film that is shown stays in its place and stands a little taller.
+Tonight: one film shown large, and up to six posters on a shelf as wide as the screen, their feet going down into the dark over the bar. The film that is shown is not on the shelf.
 
-A touch marks the film at once. The large poster grows out of its place and takes its time, one film at a time. Colours stand in for posters here.
+A touch on one makes it the large one, and the film that was large goes down into that very place. In the app both dissolve together, and then the words come, one line after another. Nothing else moves. Colours stand in for posters here.

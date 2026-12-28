@@ -500,3 +500,13 @@ test('diary: its number for a film wins over one that was found by title', () =>
   const after = lib.mergeDiary(library, [entry], '2026-12-01');
   assert.deepEqual(after.films.map((f) => [f.tmdbId, f.filmLink]), [[5, entry.filmLink]]);
 });
+
+test('the film shown large is not on the shelf, and the last one takes the place of the next', () => {
+  const films = ['a', 'b', 'c', 'd'], first = lib.standing([], films, 'a');
+  assert.deepEqual(first, ['b', 'c', 'd']);
+  const next = lib.standing(first, films, 'c');
+  assert.deepEqual(next, ['b', 'a', 'd']);
+  assert.deepEqual(lib.standing(next, films, 'a'), first, 'and the way back leaves the shelf as it was');
+  assert.deepEqual(lib.standing(next, ['a', 'c', 'd', 'e'], 'c'), ['e', 'a', 'd'], 'a film that is gone leaves its place to a new one');
+  assert.deepEqual(lib.standing(next, ['c', 'd'], 'c'), ['d']);
+});

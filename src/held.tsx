@@ -6,6 +6,7 @@ import { shownAs } from './details.ts';
 import { markWatched, useRequest } from './film.tsx';
 import { addFilm, addToWatchlist, begun, choose, clockOf, findFilm, isWatched, lastSeen, listed, listedAs, pillarsOf, viewingsOf, type Film, type Library, type Note } from './library.ts';
 import { pillarName } from './pack.ts';
+import { GOES } from './motion.ts';
 import { day, directorOf, filmPath, Poster, printed, today, useLook } from './parts.tsx';
 import type { Ref as Named } from './person.tsx';
 import { hush, moving } from './picture.tsx';
@@ -17,7 +18,6 @@ import { go, partsOf } from './way.ts';
 const LONG = 450; // ms a finger has to rest before it counts as a long press
 const SLIPS = 9; // px it may move in the meantime
 const SEEN = 420; // ms for which a bead that was just filled can be seen, before it all goes away
-const AWAY = 260; // ms. app.css has the same.
 
 /** What lies under the finger: a film on this phone, one that is not on it yet, or a note. */
 type Held = { film: string } | { named: Named } | { note: string };
@@ -104,7 +104,7 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
     if (leaving.current) return;
     leaving.current = window.setTimeout(() => {
       box.current?.classList.remove('on');
-      leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); then?.(); }, still ? 0 : AWAY);
+      leaving.current = window.setTimeout(() => { box.current?.close(); onClose(); then?.(); }, still ? 0 : GOES);
     }, after);
   };
   return (

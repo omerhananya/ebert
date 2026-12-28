@@ -27,6 +27,9 @@ canvas { display: block; width: 100%; height: 100%; }
 
 :root {
   --bar: 52px;
+  /* How things change; the words for it are in motion.ts. */
+  --ease: cubic-bezier(.4, .14, .3, 1); --ease-comes: cubic-bezier(0, 0, .3, 1); --ease-goes: cubic-bezier(.4, .14, 1, 1);
+  --quick: 150ms; --goes: 240ms; --comes: 400ms; --large: 800ms;
   /* The names stand a little into the strip the phone keeps for its own line at the foot, well clear of the line itself. */
   --base: max(0px, env(safe-area-inset-bottom) - 12px);
 }
@@ -51,7 +54,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .tabs { --accent: var(--bar-colour); z-index: 5; padding-bottom: var(--base); }
 .tabs a { min-height: var(--bar); }
 /* Always icons. The one he is on is lighter than the others, and nothing else. */
-.tabs > a { transition: color .2s; }
+.tabs > a { transition: color var(--quick) var(--ease-comes); }
 .tabs > a:not([aria-current]) { color: color-mix(in srgb, var(--ink-soft) 66%, var(--ground)); }
 .tabs:not(:has(.rail)) { padding-left: 16px; padding-right: 16px; }
 /* Inside a film, the bar is a ribbon with a bead for each page beside this one. */
@@ -81,16 +84,16 @@ canvas { display: block; width: 100%; height: 100%; }
 /* The way back stays at the top. Its own shade keeps it readable over whatever moves behind it. */
 .top { position: fixed; z-index: 4; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; align-items: flex-start; gap: 12px; height: calc(var(--top) + 98px); padding-top: calc(var(--top) + 8px); pointer-events: none; }
 /* Words fade out over its last part. Over the picture of a pillar or a theme it needs nothing. */
-.top::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); }
-.top.on::before, .plain .top::before { transform: none; }
+.top::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform var(--goes) var(--ease); }
+.top.on::before, .plain .top::before { transform: none; transition-duration: var(--comes); }
 /* A touch there leads to the top of the page, and never to words that have gone behind it. */
 .top > i { position: absolute; inset: 0 0 auto; height: calc(var(--top) + 58px); }
 :is(.top.on, .plain .top) > i { pointer-events: auto; }
 .pillar + .top::before, .person + .top::before { content: none; }
 .stays-whole:not(.part > *), .part:has(> .stays-whole) { position: relative; z-index: 2; } /* it stops below the name, so nothing hides it */
 .earlier, .under { position: relative; }
-.shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
-.shade.on { transform: none; }
+.shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform var(--goes) var(--ease); pointer-events: none; }
+.shade.on { transform: none; transition-duration: var(--comes); }
 .shade.still { transition: none; }
 .back { position: relative; z-index: 0; display: flex; align-items: center; gap: 10px; min-width: 60px; height: 54px; padding-right: 4px; color: var(--ink); pointer-events: auto; }
 .back::before { content: ""; width: 18px; height: 6px; background: var(--accent); }
@@ -99,16 +102,16 @@ canvas { display: block; width: 100%; height: 100%; }
 .back svg { position: relative; flex: none; }
 /* Over a poster, which may be white, or a picture in solid colours, the arrow brings its own dark ground. */
 .top:not(.on) .back::after, .manual-top .back::after, .pillar:has(.solid) + .top .back::after, .person + .top .back::after { content: ""; position: absolute; z-index: -1; left: 0; top: 9px; width: 50px; height: 36px; border-radius: 0 18px 18px 0; background: var(--ground); }
-.tile { width: 0; height: 54px; overflow: hidden; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); opacity: 0; transform: translateY(-34px); transition: width .42s cubic-bezier(.22, .8, .25, 1), transform .42s cubic-bezier(.22, .8, .25, 1), opacity .3s; }
+.tile { width: 0; height: 54px; overflow: hidden; border-radius: 5px; box-shadow: 0 0 0 1px var(--line); opacity: 0; transform: translateY(-34px); transition: width var(--goes) var(--ease), transform var(--goes) var(--ease), opacity var(--goes) var(--ease); }
 .tile img { display: block; width: 36px; height: 54px; object-fit: cover; }
-.top.on .tile { width: 36px; opacity: 1; transform: none; }
+.top.on .tile { width: 36px; opacity: 1; transform: none; transition-duration: var(--comes); } /* all of it comes together with the name, and goes sooner */
 .top.still .tile, .top.still::before { transition: none; }
-.called { position: relative; display: flex; align-items: center; height: 54px; min-width: 0; padding-right: var(--space-4); font: 400 min(1.75rem, 34px, 6vw)/1.1 var(--font-voice); letter-spacing: -.015em; opacity: 0; transition: opacity .3s; }
+.called { position: relative; display: flex; align-items: center; height: 54px; min-width: 0; padding-right: var(--space-4); font: 400 min(1.75rem, 34px, 6vw)/1.1 var(--font-voice); letter-spacing: -.015em; opacity: 0; transition: opacity var(--goes) var(--ease); }
 .called span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .called.long { font-size: min(1.25rem, 24px); }
 .called.longest { font-size: min(1rem, 18px); }
 .called.long span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: normal; text-wrap: balance; }
-.top.on .called { opacity: 1; }
+.top.on .called { opacity: 1; transition-duration: var(--comes); }
 .top.still .called { transition: none; }
 .onward { justify-self: end; display: flex; align-items: center; min-height: 48px; }
 .said { display: grid; gap: 7px; }
@@ -126,21 +129,22 @@ canvas { display: block; width: 100%; height: 100%; }
 .opening { isolation: isolate; background: var(--ground); position: relative; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100dvh - var(--foot) - 50px); }
 /* Where the poster ends sooner, because its title begins there, the film's name comes up after it. */
 .closes { min-height: calc(100dvh - var(--foot) - 50px - var(--less, 0px)); }
-.glides { transition: min-height .4s cubic-bezier(.3, .7, .2, 1); }
+.glides { transition: min-height var(--comes) var(--ease); }
 .over { position: absolute; inset: 0 0 auto; }
 /* The poster waits until it and its colours are both there, so that it and its fade come up as one. */
-.over .poster { transition: opacity .35s; }
+.over .poster { transition: opacity var(--comes) var(--ease-comes); }
 .over.waiting .poster { opacity: 0; }
 .over .poster { border-radius: 0; background: none; }
 .opening header { position: relative; display: grid; justify-items: start; gap: 12px; padding: 4px var(--space-4) 14px; background: var(--ground); }
 /* The fade is drawn into a copy of the poster's lower part, never blended by the page: a phone drops such a blend while things move. */
 .over .poster, .cover .poster { position: relative; isolation: isolate; }
 /* The large copy lies over the small one only once all of it is there. */
-.poster .large-copy { transition: opacity .25s; }
+.poster .large-copy { transition: opacity var(--comes) var(--ease-comes); }
 .poster .large-copy.coming { opacity: 0; }
 /* On Tonight a poster is not seen before its fade is. */
 .cover .poster:has(.sink-of:not([data-drawn])) { opacity: 0; }
-.cover .poster:has(.sink-of[data-drawn]) { transition: opacity .25s; }
+/* The fade holds the poster too, so the poster under it ends soon after the fade begins. Where a half pixel is cut at the foot, there is then nothing to shine through as a line. */
+.cover .poster:not([data-flies]) img { clip-path: inset(0 0 var(--covered, 0px)); }
 .sink-of { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
 /* A long name gets smaller, so that it takes about two lines and leaves the poster in view. */
 .opening h1 { font: 400 clamp(min(2.1rem, 13.5vw), min(17vw, 340vw / var(--letters)), 6rem)/.92 var(--font-voice); letter-spacing: -.04em; text-wrap: balance; }
@@ -157,13 +161,13 @@ canvas { display: block; width: 100%; height: 100%; }
 /* Request a pack: an open bead, a ribbon that fills while it is sent, and a full bead. Both sayings take one place, so nothing moves. */
 .request { width: 100%; min-height: 56px; font-size: min(2rem, 11.5vw); letter-spacing: -.02em; text-decoration: none; }
 .request > span { display: grid; white-space: nowrap; }
-.request > span > span { grid-area: 1 / 1; transition: opacity .35s; }
+.request > span > span { grid-area: 1 / 1; transition: opacity var(--comes) var(--ease); }
 .request > span > [aria-hidden=true] { opacity: 0; }
 .request i { position: relative; flex: 1; min-width: 40px; height: 24px; -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
 .request i::before, .request i::after { content: ""; position: absolute; inset: 0; }
 .request i::before { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--ground) 8.5px, var(--accent) 9px 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 22px) 3px no-repeat; }
-.request i::after { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--accent) 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 12px) 8px no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .45s ease-out; }
-.request[data-sent=going] i::after { clip-path: inset(0 26px 0 0); transition: clip-path 1.6s cubic-bezier(.2, .6, .3, 1); }
+.request i::after { background: radial-gradient(circle at calc(100% - 12px) 50%, var(--accent) 11.5px, #0000 12px), linear-gradient(90deg, #0000, var(--accent) 45%) 0 50%/calc(100% - 12px) 8px no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path var(--comes) var(--ease-comes); }
+.request[data-sent=going] i::after { clip-path: inset(0 26px 0 0); transition: clip-path 1.6s var(--ease-comes); }
 .request[data-sent=yes] i::after { clip-path: inset(0); }
 .request[data-sent=yes] { cursor: default; }
 .request.at-once *,.request.at-once i::after { transition: none; }
@@ -236,7 +240,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .named .by { display: inline; }
 /* A ribbon to a bead, full once the film has been seen. */
 .reach { position: relative; flex: 1 0 44px; height: 24px; margin-right: 2px; }
-.reach::before { content: ""; position: absolute; left: 0; right: 22px; top: 10.5px; height: 3px; background: linear-gradient(to right, transparent, var(--own) 45%); transition: background .4s; }
+.reach::before { content: ""; position: absolute; left: 0; right: 22px; top: 10.5px; height: 3px; background: linear-gradient(to right, transparent, var(--own) 45%); transition: background var(--comes) var(--ease); }
 .reach.full::before { top: 8px; height: 8px; }
 .reach::after { content: ""; box-sizing: border-box; position: absolute; right: 0; top: 0; width: 24px; height: 24px; border: 3.3px solid var(--own); border-radius: 50%; }
 .reach.full::after { background: var(--own); }
@@ -325,10 +329,10 @@ canvas { display: block; width: 100%; height: 100%; }
 .voice-of .term > span::after { background: currentColor; }
 .term-card { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; /* nothing in it can be scrolled into view, so the card comes up from where it is */ background: none; color: var(--print); touch-action: none; cursor: pointer; }
 .term-card::backdrop { background: none; }
-.veil { position: absolute; inset: 0; outline: none; background: var(--ground); opacity: 0; transition: opacity .3s; }
-.on > .veil { opacity: .6; }
-.card { position: absolute; isolation: isolate; left: max(18px, 50vw - 250px); right: max(18px, 50vw - 250px); bottom: max(34px, env(safe-area-inset-bottom) + 14px); outline: none; transform: translateY(calc(100% + 80px)); transition: transform .34s cubic-bezier(.4, 0, .8, .4); }
-.on > .card { transform: none; transition: transform .45s cubic-bezier(.22, .8, .25, 1); }
+.veil { position: absolute; inset: 0; outline: none; background: var(--ground); opacity: 0; transition: opacity var(--goes) var(--ease-goes); }
+.on > .veil { opacity: .6; transition: opacity var(--comes) var(--ease-comes); }
+.card { position: absolute; isolation: isolate; left: max(18px, 50vw - 250px); right: max(18px, 50vw - 250px); bottom: max(34px, env(safe-area-inset-bottom) + 14px); outline: none; transform: translateY(calc(100% + 80px)); transition: transform var(--goes) var(--ease-goes); }
+.on > .card { transform: none; transition: transform var(--comes) var(--ease-comes); }
 .still > .card, .still > .veil { transition: none; }
 .card::before, .card::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--radius-poster); }
 .card::before { background: var(--second); transform: rotate(2.4deg); }
@@ -338,9 +342,10 @@ canvas { display: block; width: 100%; height: 100%; }
 .off-pile .paper { max-height: calc(100dvh - var(--top) - var(--foot) - 90px); }
 /* The list goes dark behind it, from `--clear` down to the tabs, and what is acted out stays bright. The list itself is left alone: it is long, and a phone stumbles over fading it. */
 .off-pile > .veil { background: linear-gradient(transparent var(--clear), var(--ground) calc(var(--clear) + 24px) calc(100% - var(--foot)), color-mix(in srgb, var(--ground) 60%, transparent) 0); }
-.off-pile.on > .veil { opacity: 1; }
-.off-pile.leaves > .card, .off-pile.leaves .paper, .off-pile.leaves .paper h2, .off-pile.leaves > .card::before, .off-pile.leaves > .card::after { transition: all .34s cubic-bezier(.4, 0, .4, 1); }
-.off-pile.on > .card, .off-pile.on .paper, .off-pile.on .paper h2, .off-pile.on > .card::before, .off-pile.on > .card::after { transition: all .5s cubic-bezier(.3, .7, .2, 1); }
+.off-pile > .veil { transition: opacity var(--goes) var(--ease); }
+.off-pile.on > .veil { opacity: 1; transition: opacity var(--comes) var(--ease); }
+.off-pile.leaves > .card, .off-pile.leaves .paper, .off-pile.leaves .paper h2, .off-pile.leaves > .card::before, .off-pile.leaves > .card::after { transition: all var(--goes) var(--ease); }
+.off-pile.on > .card, .off-pile.on .paper, .off-pile.on .paper h2, .off-pile.on > .card::before, .off-pile.on > .card::after { transition: all var(--comes) var(--ease); }
 .off-pile:not(.on) > .card { transform: translateY(var(--lies)); }
 .off-pile .paper { clip-path: inset(0 round var(--radius-poster)); }
 .off-pile:not(.on) .paper { clip-path: inset(0 0 var(--shut) 0 round var(--radius-poster)); }
@@ -433,7 +438,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .evenings .over { top: 0; }
 .evenings .opening::before { position: fixed; height: calc(var(--top) + 130px); background: linear-gradient(color-mix(in srgb, var(--ground) 86%, transparent), color-mix(in srgb, var(--ground) 62%, transparent) calc(var(--top) + 40px), transparent); }
 .row-of { display: flex; gap: 3px; padding: 20px var(--space-4) 0; overflow: auto hidden; overscroll-behavior-x: contain; }
-.row-of button { flex: none; width: 56px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.22, .8, .25, 1); }
+.row-of button { flex: none; width: 56px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform var(--comes) var(--ease); }
 .row-of [aria-pressed=true] { position: relative; z-index: 1; transform: scale(1.2); }
 .row-of :first-child { margin-left: auto; }
 .row-of > :last-child { margin-right: auto; }
@@ -497,14 +502,14 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 
 /* Tonight: one large poster, and the others standing on the line of the bar below. */
 /* It fills the screen exactly. It scrolls only if very large text leaves no other way to reach the button. */
-.tonight { --shelf: calc((min(100vw, 560px) - 18px) * 1.5 / 7); position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
-.large { position: absolute; inset: 0 0 calc(var(--shelf) * 1.22 + 9.2rem); touch-action: none; }
-.large::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--shelf) * .22 + 9.2rem); } /* the words answer a touch as the poster does */
+.tonight { --shelf: calc((min(100vw, 560px) - 20px) * 1.5 / 6); position: fixed; top: 0; bottom: var(--foot); left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: none; }
+.large { position: absolute; inset: 0 0 calc(var(--shelf) + 9.2rem); touch-action: none; }
+.large::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9.2rem; } /* the words answer a touch as the poster does */
 .tonight.alone { --shelf: 0px; }
 .cover { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 150vw, 840px); overflow: hidden; background: var(--ground); isolation: isolate; pointer-events: none; }
 .cover .poster { border-radius: 0; background: none; }
 .cover .poster .voice { display: none; } /* its name is right below */
-.tonight section { position: relative; display: grid; gap: 8px; align-items: end; margin-top: auto; padding: 0 var(--space-4) calc(var(--shelf) * .22 + 12px); pointer-events: none; }
+.tonight section { position: relative; display: grid; gap: 8px; align-items: end; margin-top: auto; padding: 0 var(--space-4) 9px; pointer-events: none; }
 .tonight .line-of { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; font: 400 1.25rem/1.25 var(--font-voice); text-wrap: balance; }
 .tonight .line-of .soft { font: 400 .875rem/1.4 var(--font-app); }
 .tonight .words-of { grid-area: 1 / 1; display: grid; gap: 8px; min-width: 0; }
@@ -515,21 +520,23 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 /* The ribbon and the bead of the one button on Tonight are plain grounds, cut to shape, because every browser can take those from one colour to another. */
 .tonight .act { pointer-events: auto; } /* a touch just beside the button does nothing */
 .act .btn { position: relative; }
-.act .btn::after { background: var(--accent); clip-path: inset(8px 12px 8px 0); -webkit-mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); -webkit-mask-composite: source-in; mask-composite: intersect; transition: background-color .5s ease-in-out; }
-.act i { position: absolute; z-index: 1; right: 0; top: calc(50% - 12px); width: 24px; height: 24px; background: var(--accent); clip-path: circle(11.5px); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; transition: background-color .45s .25s ease-in-out; }
+.act .btn::after { background: var(--accent); clip-path: inset(8px 12px 8px 0); -webkit-mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); mask: var(--wear) 0 0/128px, linear-gradient(90deg, #0000, #000 45%); -webkit-mask-composite: source-in; mask-composite: intersect; transition: background-color var(--comes) var(--ribbon) var(--ease); }
+.act i { position: absolute; z-index: 1; right: 0; top: calc(50% - 12px); width: 24px; height: 24px; background: var(--accent); clip-path: circle(11.5px); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; transition: background-color var(--comes) var(--bead) var(--ease); }
 .act.at-once .btn::after, .act.at-once i { transition: none; }
 .tonight h1 { font: 400 clamp(min(2.1rem, 13.5vw), min(16vw, 300vw / var(--letters)), 5rem)/.94 var(--font-voice); letter-spacing: -.035em; text-wrap: balance; }
-.shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 3px; height: var(--shelf); touch-action: none; }
-.shelf button { position: relative; flex: none; width: calc((100% - 18px) / 7); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.22, .8, .25, 1); }
-/* The one that is shown stays in its place and only stands taller. The outermost lean in, to stay on the screen. */
-.shelf [aria-current] { z-index: 1; transform: scale(1.22); }
-.shelf [aria-current]:first-child { transform-origin: 0 100%; }
-.shelf [aria-current]:last-child { transform-origin: 100% 100%; }
-.shelf .poster { position: absolute; inset: 0; border-radius: 0; }
+.shelf { position: relative; flex: none; display: flex; justify-content: center; gap: 4px; height: var(--shelf); touch-action: none; }
+/* The posters go down into the dark over the bar, as the large one does over its words. One gradient lies over all of them, so that nothing has to be masked while they move. */
+.shelf::after { content: ""; position: absolute; z-index: 1; inset: 45% 0 -1px; background: linear-gradient(to top, var(--ground) 3%, transparent); pointer-events: none; }
+.shelf button { position: relative; flex: none; width: calc((100% - 20px) / 6); padding: 0; border: 0; background: none; cursor: pointer; }
+.stands-there { position: absolute; inset: 0; }
+.shelf .poster { position: absolute; inset: 0; border-radius: 6px 6px 0 0; }
 /* A film without its poster is only its name there. */
 .shelf .poster, .row-of .poster { background: none; }
-.shelf [aria-current] .poster, .row-of [aria-pressed=true] .poster { color: var(--ink); --each: .69; } /* it stands taller, and its name with it */
-.shelf .poster .voice { --wide: calc((min(100vw, 560px) - 18px) / 7); }
+.row-of [aria-pressed=true] .poster { color: var(--ink); --each: .69; } /* it stands taller, and its name with it */
+.shelf .poster .voice { --wide: calc((min(100vw, 560px) - 20px) / 6); }
+/* A film without a poster is its name, at the top of its place, clear of the dark over the feet. */
+.shelf .poster:not(:has(img)) { display: block; }
+.shelf button .poster .voice { display: block; padding: 6px 4px; color: var(--ink-soft); font-size: min(.8125rem, 14px, (var(--wide) - 8px) / (var(--longest) * .5)); }
 /* The name of a small poster that is not there: as large as its longest word allows, so no word is broken. */
 .shelf .poster .voice, .row-of .poster .voice { padding: 4px; font-size: min(.625rem, 12px, (var(--wide) - 8px) / (var(--longest) * var(--each, .56))); line-height: 1.1; }
 
@@ -555,7 +562,7 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .bands { position: relative; margin-top: 8px; }
 .band { position: absolute; left: 0; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; background: none; color: var(--ink); text-align: left; cursor: pointer; }
 .band:active { opacity: 1; }
-.shown { position: absolute; inset: 0; overflow: hidden; clip-path: inset(3px 0 0); /* or a hair of it shows above the seam */ background: var(--ground); transition: opacity .35s; }
+.shown { position: absolute; inset: 0; overflow: hidden; clip-path: inset(3px 0 0); /* or a hair of it shows above the seam */ background: var(--ground); transition: opacity var(--comes) var(--ease-comes); }
 .shown.waiting { opacity: 0; }
 .put { position: absolute; }
 .put .poster { width: 100%; height: 100%; border-radius: 0; }
@@ -588,14 +595,14 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .sort > .sorted { color: var(--accent); }
 .sort > .beneath { position: fixed; z-index: 1; inset: 0; }
 .choices { position: absolute; z-index: 2; top: 48px; right: calc(-1 * var(--space-2)); display: grid; width: max-content; padding: 8px 0; border-radius: 22px; background: var(--surface-raised); box-shadow: 0 18px 50px #000a; transform-origin: top right; touch-action: none; }
-.choices .glide { position: absolute; left: 8px; right: 8px; top: 0; border-radius: 14px; background: color-mix(in srgb, var(--accent) 24%, transparent); opacity: 0; transition: transform .2s cubic-bezier(.2, .8, .2, 1), opacity .15s; pointer-events: none; }
+.choices .glide { position: absolute; left: 8px; right: 8px; top: 0; border-radius: 14px; background: color-mix(in srgb, var(--accent) 24%, transparent); opacity: 0; transition: transform var(--quick) var(--ease-comes), opacity var(--quick) var(--ease-comes); pointer-events: none; }
 .choices button { position: relative; min-height: 48px; border: 0; background: none; cursor: pointer; }
-.unfolds { animation: unfold .24s cubic-bezier(.2, .8, .2, 1); }
+.unfolds { animation: unfold var(--goes) var(--ease-comes); }
 .sort .choices button { padding: 0 min(22px, 4.4vw); color: var(--ink); font: 400 min(1.4375rem, 6.4vw)/1.15 var(--font-voice); letter-spacing: -.01em; text-align: right; }
 .sort .choices button { display: flex; align-items: center; justify-content: flex-end; gap: min(10px, 2.4vw); min-width: min(17.5rem, 78vw); }
 .turns .sort .choices button { min-width: 10rem; }
 .choices small { margin-right: auto; color: var(--ink-soft); font: 400 .875rem/1.2 var(--font-app); letter-spacing: 0; white-space: nowrap; }
-.choices path { transform-origin: 50% 50%; transition: transform .25s; }
+.choices path { transform-origin: 50% 50%; transition: transform var(--goes) var(--ease); }
 .choices .upward { transform: rotate(180deg); }
 .sort .choices [aria-checked=true] { color: var(--accent); }
 @keyframes unfold { from { opacity: 0; transform: translateY(-8px) scale(.94); } }
@@ -777,7 +784,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .shown-in > a { flex: none; }
 .shown-in h3 { font: 400 1.5rem/1.05 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }
 .shown-in .prose { margin: 7px 0; }
-.every-word button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 min(1.6875rem, 7vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color .5s; }
+.every-word button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 min(1.6875rem, 7vw)/1.2 var(--font-voice); letter-spacing: -.02em; text-align: left; cursor: pointer; transition: color var(--comes) var(--ease); }
 .every-word button.on { color: var(--accent); }
 /* Its stage stays larger than the pictures of other pages, because the list below goes on with it. */
 .pinned.stage { top: calc(var(--top) + 106px + var(--page) * .375 - var(--tall)); }
@@ -794,9 +801,9 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 /* The one that moves lies on top. `--by` is how far a finger has moved it, and `--from` where it let go. */
 .slip:is(.held, .goes, .comes) { z-index: 2; }
 .slip.held { transform: translateX(var(--by)); }
-.slip.goes { animation: taken-off .7s cubic-bezier(.5, 0, .2, 1) both; }
-.slip.comes { animation: put-back .7s cubic-bezier(.5, 0, .2, 1) both; }
-.flung > .slip { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+.slip.goes { animation: taken-off var(--large) var(--ease) both; }
+.slip.comes { animation: put-back var(--large) var(--ease) both; }
+.flung > .slip { animation-duration: .42s; animation-timing-function: var(--ease-comes); }
 @keyframes taken-off { from { transform: translateX(var(--from)); } to { transform: translateX(-115vw) rotate(-5deg); } }
 @keyframes put-back { from { transform: translateX(var(--from)); } }
 /* In the corner, across from the way back, and there however far the list has been moved. */
@@ -842,10 +849,10 @@ main:focus { outline: none; } /* it only gives a screen reader its place */
 /* A long press: the poster comes up from where it lies, the page behind goes out of focus, and what can be done stands under it. */
 .long-press { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: clip; background: none; color: var(--ink); touch-action: none; }
 .long-press::backdrop { background: none; }
-.haze { position: absolute; inset: 0; outline: none; background: color-mix(in srgb, var(--ground) 80%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transition: opacity .26s; }
+.haze { position: absolute; inset: 0; outline: none; background: color-mix(in srgb, var(--ground) 80%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transition: opacity var(--goes) var(--ease); }
 .held { position: absolute; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); padding: 0 var(--space-4); }
 .held-head { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 14px; }
-.lifted { flex: none; width: 118px; transform: var(--from, scale(.86)); transform-origin: 0 0; transition: transform .26s cubic-bezier(.4, 0, .4, 1), opacity .26s; }
+.lifted { flex: none; width: 118px; transform: var(--from, scale(.86)); transform-origin: 0 0; transition: transform var(--goes) var(--ease), opacity var(--goes) var(--ease); }
 .lifted .poster { width: 100%; border-radius: var(--radius-poster); box-shadow: 0 22px 50px #000c; }
 .held-head h2 { margin: 0 0 6px; font: 400 min(1.875rem, 30px, (min(100vw, 560px) - 178px) / (var(--long) * .52))/1.05 var(--font-voice); letter-spacing: -.015em; }
 .held-head p { margin: 0; }
@@ -855,9 +862,11 @@ main:focus { outline: none; } /* it only gives a screen reader its place */
 .held-note { box-sizing: border-box; margin-bottom: 14px; padding: 22px; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); color: var(--print); transform: rotate(-.6deg); }
 .held-note p { margin: 0; font: 400 1.5rem/1.25 var(--font-voice); overflow-wrap: anywhere; }
 .held-note .caption { margin-top: 6px; font: 400 .875rem/1.3 var(--font-app); opacity: .7; }
-.held-head > div, .held-row, .held .score, .held-note { opacity: 0; transition: opacity .2s; }
+.held-head > div, .held-row, .held .score, .held-note { opacity: 0; transition: opacity var(--goes) var(--ease); }
 .long-press:not(.on) .lifted { opacity: 0; }
 .long-press.on :is(.haze, .lifted, .held-head > div, .held-row, .score, .held-note) { opacity: 1; }
-.long-press.on .lifted { transform: none; transition: transform .38s cubic-bezier(.22, .8, .25, 1), opacity .1s; }
-.long-press.on :is(.held-head > div, .held-row, .score) { transition: opacity .26s .1s; }
+.long-press.on .lifted { transform: none; transition: transform var(--comes) var(--ease), opacity .1s; }
+.long-press.on .haze { transition: opacity var(--comes) var(--ease); }
+/* The words are whole as the poster lands. */
+.long-press.on :is(.held-head > div, .held-row, .score, .held-note) { transition: opacity var(--goes) calc(var(--comes) - var(--goes)) var(--ease-comes); }
 .long-press.still * { transition: none; }
