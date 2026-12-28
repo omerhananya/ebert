@@ -212,3 +212,19 @@ test('a number from the diary replaces what was found by title', async () => {
   details.wantMeta(now);
   await until('it is the one from the diary', () => state.meta.twins?.tmdbId === 5);
 });
+
+test('the posters of the watchlist are saved ahead, each once, and only with a connection and a worker to keep them', async () => {
+  const { saveAhead } = await import('../src/details.ts'), { state } = await import('../src/store.ts'), kept = new Set<string>(), mine = [film('One'), film('Two'), film('None')];
+  const before = { navigator: globalThis.navigator, fetch: globalThis.fetch }, got: string[] = [];
+  state.meta = { ...state.meta, ...Object.fromEntries(mine.map((f) => [f.id, { tmdbId: 1, poster: f.id === 'none' ? null : `/${f.id}.jpg`, runtime: null, genres: [], crew: [] } as unknown as Meta])) };
+  let answers = true;
+  const phone = (onLine: boolean, controller: object | null) => fake({ navigator: { onLine, serviceWorker: { controller } }, caches: { match: async (link: string) => (kept.has(link) ? {} : undefined) }, fetch: async (link: string) => { if (!answers) throw new Error('no connection'); got.push(link); kept.add(link); return new Response(''); } });
+  try {
+    phone(true, null); await saveAhead(() => mine, 0); assert.equal(got.length, 0);
+    phone(false, {}); await saveAhead(() => mine, 0); assert.equal(got.length, 0);
+    phone(true, {}); answers = false; await saveAhead(() => mine, 0); assert.equal(got.length, 0);
+    answers = true; await saveAhead(() => mine, 0); // it goes on after a failure
+    assert.deepEqual(got.map((link) => link.split('/').slice(-2).join('/')), ['w342/one.jpg', 'w342/two.jpg']);
+    await saveAhead(() => mine, 0); assert.equal(got.length, 2);
+  } finally { fake(before); }
+});

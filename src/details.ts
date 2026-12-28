@@ -119,6 +119,23 @@ export async function wantAll(films: Film[], wanted: () => boolean): Promise<voi
   if (then?.wanted()) await wantAll(then.films, then.wanted);
 }
 
+let saving = false;
+/** Saves the posters of the films on the watchlist, the small copies, before they are asked for, so that they are there without a connection. The app's own worker keeps them. Slowly, one after another, and only while the app is looked at. */
+export async function saveAhead(films: () => Film[], rest = 600): Promise<void> {
+  if (saving || !('caches' in globalThis) || !navigator.serviceWorker?.controller || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  saving = true;
+  try {
+    for (const film of films()) {
+      const poster = state.meta[film.id]?.poster;
+      if (!poster || await caches.match(posterUrl(poster, 342), { ignoreVary: true })) continue;
+      if (!navigator.onLine || document.hidden || state.choosing) break; // it goes on the next time the app is opened
+      if (!await fetch(posterUrl(poster, 342)).then((got) => got.ok || got.status === 404, () => false)) break;
+      await new Promise((done) => setTimeout(done, rest));
+    }
+  } catch { /* a phone without room, or that keeps nothing in private browsing */ }
+  saving = false;
+}
+
 /**
  * Forgets every poster that was chosen and every picture kept, and chooses them all again, one film after another, those waiting to be seen first.
  * What is shown now stays until the new one is there. It goes on when its page is left, and what is not reached this time is chosen when it is next needed.

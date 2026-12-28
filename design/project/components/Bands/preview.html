@@ -17,6 +17,13 @@ for (const [name, note, size, tall, colours] of films) {
   E.play(seam, (g, w, h, t) => { E.drawSoften(g, w); E.drawSeam(g, w, h, t, at); });
   down += tall;
 }
+// A film whose poster cannot be shown.
+{
+  const band = document.createElement('div'), all = document.getElementById('bands');
+  band.className = 'band'; band.style.cssText = `top:${down - E.BEGINS}px;height:${230 + E.BEGINS}px`;
+  band.innerHTML = '<span class="band-name as-card" style="--size:80">No poster yet<span class="caption">1999</span></span>';
+  all.append(band); all.style.height = `${down + 230}px`;
+}
 // Someone whose whole name is in the search. A drawn shape stands in for the photo.
 const face = document.createElement('canvas'), f = face.getContext('2d');
 face.width = 500; face.height = 750; f.fillStyle = '#ddd'; f.fillRect(0, 0, 500, 750); f.fillStyle = '#444';
