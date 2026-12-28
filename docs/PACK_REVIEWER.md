@@ -32,6 +32,7 @@ The words are nearly always in the source. They have been put with the wrong thi
 - **Who said it.** The sentence is the reporter's, and the credit names the person interviewed. The text has the critic's thought first, and `sources` has it second.
 - **Whose thought it is.** The text never mentions a critic or a scholar, so read each paragraph for this: a critic's sentence can be taken for the words of the maker named before it, or two people who disagree have become one opinion. Begin a new sentence, name the maker again, or put an "Or" between the two.
 - **Pronouns.** "He" or "she" for a real person whom no saved source calls that.
+- **No person behind it.** The source is a page that says AI helped to write it, or reads like one of many made for search: general praise, no scene or detail of its own, and no trace of the author elsewhere on it. Cut what rests on it alone.
 - **A theme link in name only.** The passage has the theme's word, and says nothing about the theme. Cut the link if the theme keeps three pillars without it, and otherwise put it under "For the repair".
 - **The lines.** Read each alone under the film's title, a line can be taken for something else than the person meant. You cannot change a line. Cut it if three are left without it, and otherwise put it under "For the repair", and say why.
 - **Too early.** A note, cue, title, or theme name shown before the film gives something away. Mark it higher, or cut it.

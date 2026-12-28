@@ -45,7 +45,7 @@ One wrong line spoils the whole pack, so an exact short pack beats a full loose 
 - Find them by searching. Then save each with `node scripts/read-source.ts <source-id> <link>`, using the id it will have in the pack, and read the whole saved file. The checks refuse a link that was not opened this way, so a source keeps the link its text came from, and so does everything under Reading. Never attribute from a search result, a summary or memory.
 - If a site refuses, use another source and list it under `leftOut`. Never try to get around a refusal.
 - If a statement is only reachable through another outlet, mark it `second-hand` and name that outlet in `quotedBy`.
-- No anonymous aggregators, user reviews or AI-written text. Use a video essay only if you can check it against a transcript or published text.
+- No anonymous aggregators, user reviews or AI-written text, whoever is named above it. If you cannot tell that a person wrote a page, do not use it. Use a video essay only if you can check it against a transcript or published text.
 
 ## The five pillars
 
