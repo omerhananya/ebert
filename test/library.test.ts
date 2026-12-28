@@ -89,12 +89,30 @@ test('tonight: only the film he chose', () => {
 
 test('tonight: once the chosen film is watched, tonight is open again', () => {
   const library = imported(), [a, b] = library.films.map((f) => f.id);
-  lib.choose(library, a);
+  lib.choose(library, a, '2026-12-28');
   assert.equal(lib.evening(library, none, () => ({}))[0].id, a);
   lib.moveOn(library, b);
   assert.equal(library.pinned, a);
   lib.moveOn(library, a);
   assert.equal(library.pinned, null);
+});
+
+test('a film chosen for tonight goes on the watchlist, and leaves it again only if that was taken back', () => {
+  const library = imported(), day = '2026-12-28', listed = (id: string) => library.watchlist.some((w) => w.filmId === id);
+  const [a, b] = ['Ran', 'Alien'].map((title) => lib.addFilm(library.films, { title, year: 1985 }).id), own = library.watchlist[0].filmId;
+  lib.choose(library, a, day);
+  assert.ok(listed(a));
+  lib.unchoose(library);
+  assert.deepEqual([listed(a), library.pinned], [false, null]);
+  lib.choose(library, a, day); lib.choose(library, b, day);
+  assert.ok(listed(a) && listed(b)); // another one instead: it is still to be seen
+  lib.choose(library, a, day); lib.unchoose(library);
+  assert.ok(listed(a));
+  lib.choose(library, own, day); lib.unchoose(library);
+  assert.ok(listed(own)); // it was there before
+  const seen = library.films.find((f) => lib.isWatched(library, f) && !listed(f.id))!;
+  lib.choose(library, seen.id, day);
+  assert.equal(listed(seen.id), false); // a film to be seen again
 });
 
 test('watchlist: packs first, then newest added, dropping films watched since', () => {
@@ -136,7 +154,7 @@ test('one film entered twice becomes one, with all that was said of it', () => {
   library.notes.push({ id: 'n', filmId: other.id, text: 'mine', createdAt: '1', updatedAt: '1' });
   lib.addToWatchlist(library, other.id, '2026-12-20');
   library.unsaved = { [dune.id]: 'one', [other.id]: 'two', [`${other.id} write-story`]: 'three', n: 'four' };
-  lib.choose(library, other.id);
+  lib.choose(library, other.id, '2026-12-28');
   const views = lib.viewingsOf(library, dune.id).length, now = lib.joinSame(library);
   assert.equal(now.films.length, library.films.length - 1);
   assert.deepEqual(now.films.filter((f) => f.title === 'Dune').map((f) => [f.id, f.filmLink]), [[dune.id, other.filmLink]]);

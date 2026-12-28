@@ -104,7 +104,7 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
           <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
           {watched && <p class="label hot">{seen ? `Watched ${day(seen)}` : 'Watched'}</p>}
           {watched && <Score film={film} />}
-          {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => choose(l, film.id)); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
+          {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => choose(l, film.id, today())); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
         </header>
       </div>
@@ -212,7 +212,7 @@ function Actions({ film, box }: { film: Film; box: RefObject<HTMLElement | null>
   return (
     <>
     <section class="own-beads" ref={box}>
-      <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => choose(l, film.id)))}>Tonight</Toggle>
+      <Toggle on={pinned} onFlip={() => (pinned ? passOver(film) : edit((l) => choose(l, film.id, today())))}>Tonight</Toggle>
       {/* A film watched today would leave the list at once. */}
       {(onList || (lastSeen(library, film) ?? '') < today()) && (
         <Toggle on={!!onList} onFlip={() => edit((l) => { if (onList) l.watchlist = l.watchlist.filter((w) => w.filmId !== film.id); else addToWatchlist(l, film.id, today()); })}>Watchlist</Toggle>
