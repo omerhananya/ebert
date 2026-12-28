@@ -14,6 +14,13 @@ Go through the whole pack, line by line: `lines`, every note and `after`, the li
 2. Compare them part by part: each name, number, cause, order, and feeling.
 3. If the statement says more than the source, or something else, correct it with the smallest change that makes it true. If that is not possible, cut the sentence, or the whole item if the rules allow one fewer.
 
+A pack only gathers what people said and puts it in order. So hold every line to these, and be strict:
+
+- **Nothing inferred.** Each part of a sentence was said by a person it cites. A conclusion, a reason, a link between two remarks, or a meaning that you can only get to by thinking about the passage was added by the author. Cut it, however sensible it is.
+- **Paraphrase changes the words, never the content.** Put the line and its passage side by side: if a reader could learn something from the line that the passage does not say, it goes.
+- **A quote is not paraphrased.** Between quotation marks, and in `lines`, stand the person's exact words, in their order, with nothing left out in the middle.
+- **When in doubt, cut.** A shorter pack is better than one with a line that nobody said.
+
 Leave alone what is right. Another way to say it, or a taste of your own, is no reason for a change. Doubt your own finding as well: read the paragraph in the source once more before you change anything.
 
 ## What goes wrong most
