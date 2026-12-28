@@ -1,0 +1,888 @@
+{
+  "film": {
+    "title": "Spirited Away",
+    "year": 2001,
+    "director": "Hayao Miyazaki",
+    "runtime": 124,
+    "letterboxd": "https://letterboxd.com/film/spirited-away/",
+    "tmdbId": 129
+  },
+  "sources": [
+    {
+      "id": "miyazaki-animage",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Animage, translated by Ryoko Toyama for Nausicaa.net",
+      "year": 2001,
+      "url": "https://nausicaa.net/miyazaki/interviews/sen.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "miyazaki-latimes",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Los Angeles Times, interview by Charles Solomon",
+      "year": 2002,
+      "url": "https://www.latimes.com/archives/la-xpm-2002-sep-08-ca-solomon8-story.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "elley",
+      "person": "Derek Elley",
+      "role": "critic",
+      "outlet": "Variety",
+      "year": 2002,
+      "url": "https://variety.com/2002/digital/features/spirited-away-2-1200551257/",
+      "access": "first-hand"
+    },
+    {
+      "id": "turan",
+      "person": "Kenneth Turan",
+      "role": "critic",
+      "outlet": "Los Angeles Times",
+      "year": 2002,
+      "url": "https://www.latimes.com/archives/la-xpm-2002-sep-20-et-turan20-story.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "miyazaki-purpose",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "The Purpose of the Film, translated for Nausicaa.net",
+      "year": 2001,
+      "url": "https://www.nausicaa.net/miyazaki/sen/proposal.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "thrupkaew",
+      "person": "Noy Thrupkaew",
+      "role": "critic",
+      "outlet": "The American Prospect",
+      "year": 2002,
+      "url": "https://prospect.org/2002/10/04/animation-sensation/",
+      "access": "first-hand"
+    },
+    {
+      "id": "suzuki-two",
+      "person": "Ayumi Suzuki",
+      "role": "scholar",
+      "outlet": "Jump Cut, page 2 of the essay",
+      "year": 2009,
+      "url": "https://www.ejumpcut.org/archive/jc51.2009/SpiritedAway/2.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "matsuo",
+      "person": "Mariko Matsuo",
+      "role": "filmmaker",
+      "job": "Key animator",
+      "outlet": "NHK documentary Breathing Life into Drawings",
+      "year": 2000,
+      "url": "https://www.nausicaa.net/wiki/Spirited_Away_(Breathing_life_into_drawings)",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net, English summary of the programme"
+    },
+    {
+      "id": "marsden-notes",
+      "person": "Jason Marsden",
+      "role": "filmmaker",
+      "job": "Voice of Haku in the English version",
+      "outlet": "Walt Disney Studios production notes",
+      "year": 2002,
+      "url": "https://www.nausicaa.net/miyazaki/sen/ProductionNotes.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "holt",
+      "person": "Kirby C. Holt",
+      "role": "critic",
+      "outlet": "LaughingPlace.com",
+      "year": 2002,
+      "url": "https://www.laughingplace.com/News-PID114610-114611.asp",
+      "access": "first-hand"
+    },
+    {
+      "id": "weedy",
+      "person": "Kate Weedy",
+      "role": "scholar",
+      "outlet": "FORUM, University of Edinburgh",
+      "year": 2018,
+      "url": "https://journals.ed.ac.uk/forum/article/download/2906/3952",
+      "access": "first-hand"
+    },
+    {
+      "id": "suzuki",
+      "person": "Ayumi Suzuki",
+      "role": "scholar",
+      "outlet": "Jump Cut",
+      "year": 2009,
+      "url": "https://www.ejumpcut.org/archive/jc51.2009/SpiritedAway/",
+      "access": "first-hand"
+    },
+    {
+      "id": "solomon",
+      "person": "Charles Solomon",
+      "role": "critic",
+      "job": "Animation writer",
+      "outlet": "Los Angeles Times",
+      "year": 2002,
+      "url": "https://www.latimes.com/archives/la-xpm-2002-sep-08-ca-solomon8-story.html",
+      "access": "first-hand"
+    },
+    {
+      "id": "miyazaki-views",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Interviews reprinted on Animated Views",
+      "year": 2002,
+      "url": "https://am.animatedviews.com/SpiritedAway.html",
+      "access": "second-hand",
+      "quotedBy": "Olivier Mouroux, Animated Views"
+    },
+    {
+      "id": "miyazaki-reuters",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Reuters, excerpted on Nausicaa.net",
+      "year": 2002,
+      "url": "https://nausicaa.net/miyazaki/sen/articles02.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "crimson",
+      "person": "Clara V. Nguyen",
+      "role": "critic",
+      "job": "Arts writer",
+      "outlet": "The Harvard Crimson",
+      "year": 2021,
+      "url": "https://www.thecrimson.com/article/2021/7/31/spirited-away-score-20th/",
+      "access": "first-hand"
+    },
+    {
+      "id": "interlude",
+      "person": "Hermione Lai",
+      "role": "critic",
+      "job": "Music writer",
+      "outlet": "Interlude",
+      "year": 2026,
+      "url": "https://interlude.hk/joe-hisaishi-born-on-december-6-1950-six-wonderful-studio-ghibli-scores/",
+      "access": "first-hand"
+    },
+    {
+      "id": "wise-notes",
+      "person": "Kirk Wise",
+      "role": "filmmaker",
+      "job": "Director of the English version",
+      "outlet": "Walt Disney Studios production notes",
+      "year": 2002,
+      "url": "https://www.nausicaa.net/miyazaki/sen/ProductionNotes.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "snider",
+      "person": "Eric D. Snider",
+      "role": "critic",
+      "outlet": "Film.com, republished on the author’s site",
+      "year": 2012,
+      "url": "https://www.ericdsnider.com/?p=45516",
+      "access": "first-hand"
+    },
+    {
+      "id": "yonebayashi",
+      "person": "Hiromasa Yonebayashi",
+      "role": "filmmaker",
+      "job": "Key animator",
+      "outlet": "NHK documentary Breathing Life into Drawings",
+      "year": 2000,
+      "url": "https://www.nausicaa.net/wiki/Spirited_Away_(Breathing_life_into_drawings)",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net, English summary of the programme"
+    },
+    {
+      "id": "miyazaki-notes",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "Walt Disney Studios production notes",
+      "year": 2002,
+      "url": "https://www.nausicaa.net/miyazaki/sen/ProductionNotes.pdf",
+      "access": "first-hand"
+    },
+    {
+      "id": "miyazaki-usatoday",
+      "person": "Hayao Miyazaki",
+      "role": "filmmaker",
+      "job": "Director and writer",
+      "outlet": "USA Today, excerpted on Nausicaa.net",
+      "year": 2002,
+      "url": "https://nausicaa.net/miyazaki/sen/articles02.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "hiiragi",
+      "person": "Rumi Hiiragi",
+      "role": "filmmaker",
+      "job": "Voice of Chihiro in the Japanese version",
+      "outlet": "Animage, translated by Ryoko Toyama for Nausicaa.net",
+      "year": 2001,
+      "url": "https://nausicaa.net/miyazaki/interviews/sen.html",
+      "access": "second-hand",
+      "quotedBy": "Nausicaa.net"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    }
+  ],
+  "lines": [
+    {
+      "text": "For me, a bath house is a mysterious place in town.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-animage"
+    },
+    {
+      "text": "She is willful and spoiled, very much like girls today.",
+      "person": "Rumi Hiiragi",
+      "source": "hiiragi"
+    },
+    {
+      "text": "A word has power.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-purpose"
+    },
+    {
+      "text": "We don’t really know what side Haku is on",
+      "person": "Jason Marsden",
+      "source": "marsden-notes"
+    },
+    {
+      "text": "human beings are complex, and nobody is just good or bad.",
+      "person": "Hayao Miyazaki",
+      "source": "miyazaki-views"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "An ordinary ten-year-old",
+      "notes": [
+        {
+          "text": "Miyazaki wanted to make a film that five girls could enjoy, daughters of friends, who visit his mountain cabin every summer. He made the heroine an ordinary girl. Chihiro mingles cuteness, wonderment, anger and feistiness, all in one character.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-animage",
+            "miyazaki-latimes",
+            "elley"
+          ]
+        },
+        {
+          "text": "The setting is a bathhouse for the gods, where spirits come to refresh and relax. Miyazaki remembers a small door next to the tub in a bathhouse, and wondering what was behind it.",
+          "spoiler": "light",
+          "sources": [
+            "turan",
+            "miyazaki-animage"
+          ]
+        },
+        {
+          "text": "Miyazaki calls it an adventure story whose theme is not a confrontation between good and evil. Is Yubaba, the witch who runs the bathhouse, all evil? We are not sure, and neither is the girl.",
+          "spoiler": "light",
+          "sources": [
+            "miyazaki-purpose",
+            "thrupkaew"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Yubaba steals half of Chihiro’s name. Miyazaki calls taking a name a way to rule the other person completely. Miyazaki stresses having a proper name to warn us that we could lose our identity in the post-modern world. Haku regains his identity when Chihiro tells him his true name.",
+        "spoiler": "full",
+        "sources": [
+          "thrupkaew",
+          "miyazaki-purpose",
+          "suzuki-two"
+        ]
+      }
+    },
+    "acting": {
+      "title": "A sulky face and skinny legs",
+      "notes": [
+        {
+          "text": "Miyazaki says Chihiro’s skinny limbs and sullen face show that she would not be amused so easily. Her sulky face, pipe-stem legs and balled-up socks telegraph her apprehension about moving to a new town.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-purpose",
+            "thrupkaew"
+          ]
+        },
+        {
+          "text": "To animate Chihiro running in a panic, Mariko Matsuo recalled being lost in a supermarket as a child. The figure was too small for a facial expression, so Matsuo added leg movements. Matsuo says of every new scene: “I think about how I myself would move in the given situation.”",
+          "quote": {
+            "text": "I think about how I myself would move in the given situation.",
+            "source": "matsuo"
+          },
+          "spoiler": "light",
+          "sources": [
+            "matsuo"
+          ]
+        },
+        {
+          "text": "Jason Marsden, the English voice of the boy Haku, describes him as very monotone and very stern, as if he had a very old soul. The English voices are not strident. In some moments the dubbing does not quite match the characters’ mouths.",
+          "spoiler": "none",
+          "sources": [
+            "marsden-notes",
+            "turan",
+            "holt"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Miyazaki wrote that the sullen, listless girl would have a surprisingly attractive expression at the end. On the train her features have been simplified, though she is often highly expressive. Viewers start to give the impassive face their own identity.",
+        "spoiler": "full",
+        "sources": [
+          "miyazaki-purpose",
+          "weedy"
+        ]
+      }
+    },
+    "staging": {
+      "title": "Old Japan mixed with the West",
+      "notes": [
+        {
+          "text": "Miyazaki says the setting is an older Japan that existed until a few decades ago, and that many adults cried at the almost forgotten scenery. Traditional Japanese clothes and architecture are mixed with both Victorian and modern-day artefacts.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-latimes",
+            "elley"
+          ]
+        },
+        {
+          "text": "The bathhouse is Japanese inside and out, except for the highest floor. There Yubaba works in a Western dress, among carpets and doors. Miyazaki made her world pseudo-Western partly to leave it ambiguous whether it is a dream or reality.",
+          "spoiler": "light",
+          "sources": [
+            "suzuki",
+            "miyazaki-purpose"
+          ]
+        },
+        {
+          "text": "All the drawings, characters and sets were first painted by hand, then digitised for animation and colouring. The characters and places are incredibly detailed, with beautiful watercolour backgrounds.",
+          "spoiler": "none",
+          "sources": [
+            "elley",
+            "holt"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The train glides along tracks submerged in water, a vision that could have come from a painting by Magritte. It takes Chihiro to Zeniba, Yubaba’s twin, whose house is small and simple. Zeniba’s room is plain, unlike Yubaba’s.",
+        "spoiler": "full",
+        "sources": [
+          "turan",
+          "suzuki-two"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Room for quiet moments",
+      "notes": [
+        {
+          "text": "In his films, Miyazaki allows quiet moments to play out, and tells the story visually rather than through dialogue or songs. Here he is not afraid to slow the pace down for reflective moments.",
+          "spoiler": "none",
+          "sources": [
+            "solomon",
+            "holt"
+          ]
+        },
+        {
+          "text": "Miyazaki draws the storyboards alone. They include the placing of the camera, the timing and the dialogue, and are regarded as the blueprint for the film. The picture is angled up at Yubaba, and down on the powerless.",
+          "spoiler": "light",
+          "sources": [
+            "miyazaki-views",
+            "suzuki"
+          ]
+        },
+        {
+          "text": "Before the family wanders into the world of spirits, Miyazaki uses cinematic moments that are unusual in animation, and more often found in live-action films. Only afterwards does the picture become more fantastic.",
+          "spoiler": "light",
+          "sources": [
+            "suzuki-two"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Miyazaki is proud that “at the key moment in this movie a little girl gets on a train”. Rather than cutting between locations, the film shows the entire trip. The camera appears to be inside the carriage, and in the scene’s final shot it moves in on Chihiro’s face.",
+        "quote": {
+          "text": "at the key moment in this movie a little girl gets on a train",
+          "source": "miyazaki-reuters"
+        },
+        "spoiler": "full",
+        "sources": [
+          "miyazaki-reuters",
+          "weedy"
+        ]
+      }
+    },
+    "sound": {
+      "title": "A piano theme that returns",
+      "notes": [
+        {
+          "text": "Joe Hisaishi’s opening theme first plays on the drive to the new home. Its piano line seems indifferent to Chihiro’s petulant complaints. Or the piano in this score seems to express her private thoughts, and the orchestra represents the world around her.",
+          "spoiler": "none",
+          "sources": [
+            "crimson",
+            "interlude"
+          ]
+        },
+        {
+          "text": "Miyazaki usually meets Hisaishi early on, and gives the composer ideas and keywords to work from, about a dozen for this film. Later they see how each piece fits the film, or rewrite it so that it does.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-views"
+          ]
+        },
+        {
+          "text": "Hisaishi uses silence to create a feeling of suspension in time. The score is sweeping and detailed. Or its often overblown dramatics seem lifted from another, much more intense film.",
+          "spoiler": "none",
+          "sources": [
+            "interlude",
+            "elley",
+            "holt"
+          ]
+        }
+      ],
+      "after": {
+        "text": "When No-Face goes on a rampage, frantic passages overwhelm the previously unassuming background music. On the train, the noises of machines and of entertainments being prepared are not heard. The music there was composed to fill the silence, and somehow makes each shot feel much emptier.",
+        "spoiler": "full",
+        "sources": [
+          "crimson",
+          "suzuki-two"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Greed",
+      "words": [
+        "greed",
+        "avarice"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "In this world, just as in ours, greed begets greed. In a casual, offhand way, the film teaches about its corrupting nature.",
+          "spoiler": "light",
+          "sources": [
+            "thrupkaew",
+            "turan"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "Kirk Wise, who directed the English version, says Suzanne Pleshette brought a great theatricality to Yubaba, the greedy sorceress.",
+          "spoiler": "light",
+          "sources": [
+            "wise-notes"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Yubaba, a greedy witch, lives in luxurious rooms. Everything she owns is styled to Western taste.",
+          "spoiler": "light",
+          "sources": [
+            "suzuki"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "When greed leads No-Face on a rampage, the frantic music takes a stand against selfish materialism.",
+          "spoiler": "full",
+          "sources": [
+            "crimson"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Identity",
+      "words": [
+        "identity",
+        "who you are",
+        "of one's name"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "If there is a message, it is to know who you are. Miyazaki calls taking a name a way to rule someone completely.",
+          "spoiler": "light",
+          "sources": [
+            "elley",
+            "miyazaki-purpose"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "On the train Chihiro’s features are simplified, and viewers start to give her their own identity.",
+          "spoiler": "full",
+          "sources": [
+            "weedy"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "No-Face’s mask does not hide his face, for he has none. It constructs his outside identity.",
+          "spoiler": "full",
+          "sources": [
+            "suzuki-two"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nostalgia",
+      "words": [
+        "nostalgi"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Miyazaki’s films are shot through with a sort of nationalistic nostalgia. He yearns for a Japan that is disappearing.",
+          "spoiler": "none",
+          "sources": [
+            "thrupkaew"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "Miyazaki likens the film’s world to a park of old buildings, where he feels nostalgic standing alone in the evening.",
+          "spoiler": "none",
+          "sources": [
+            "miyazaki-animage"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "The train sequence, where the bathhouse noises are not heard, produces a nostalgia of homecoming. A later waltz balances nostalgia and novelty.",
+          "spoiler": "full",
+          "sources": [
+            "suzuki-two",
+            "crimson"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "Chihiro on the back seat",
+      "notice": "What her sulky face, thin legs and balled-up socks tell you about how she feels.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "thrupkaew"
+      ]
+    },
+    {
+      "trigger": "The first piano tune",
+      "notice": "Its measured pace, which seems indifferent to Chihiro’s complaints.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "crimson"
+      ]
+    },
+    {
+      "trigger": "A small figure, running",
+      "notice": "When Chihiro is too small for a facial expression, her legs express the panic.",
+      "pillar": "acting",
+      "spoiler": "light",
+      "sources": [
+        "matsuo"
+      ]
+    },
+    {
+      "trigger": "Yubaba’s rooms",
+      "notice": "Western carpets and doors, in a building that is otherwise Japanese.",
+      "pillar": "staging",
+      "spoiler": "light",
+      "sources": [
+        "suzuki"
+      ]
+    },
+    {
+      "trigger": "Nobody is speaking",
+      "notice": "How the quiet moment is allowed to play out, and the story is told visually.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "solomon"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Does the story hold together?",
+      "views": [
+        {
+          "text": "The first 40 minutes sweep you from one discovery to another. It loses momentum for a while, then recovers in the third act.",
+          "quote": {
+            "text": "a powerful narrative drive",
+            "source": "elley"
+          },
+          "spoiler": "full",
+          "sources": [
+            "elley"
+          ]
+        },
+        {
+          "text": "The inventiveness never flags, despite a length of more than two hours.",
+          "quote": {
+            "text": "a fierce and fearless imagination",
+            "source": "turan"
+          },
+          "spoiler": "full",
+          "sources": [
+            "turan"
+          ]
+        },
+        {
+          "text": "The convoluted plot relies too heavily on happenstance, and the film never quite gets over it.",
+          "quote": {
+            "text": "a disruptive flow",
+            "source": "holt"
+          },
+          "spoiler": "full",
+          "sources": [
+            "holt"
+          ]
+        },
+        {
+          "text": "A delight in 2002, and exhausting when seen again ten years later. There was no coherent narrative to latch onto.",
+          "quote": {
+            "text": "a series of unconnected dreams",
+            "source": "snider"
+          },
+          "spoiler": "full",
+          "sources": [
+            "snider"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Who is it for?",
+      "views": [
+        {
+          "text": "Miyazaki calls it a film for ten-year-old girls.",
+          "spoiler": "full",
+          "sources": [
+            "miyazaki-purpose"
+          ]
+        },
+        {
+          "text": "Children and adults alike can enjoy it: a fantasy with substance and developed characters.",
+          "spoiler": "full",
+          "sources": [
+            "elley"
+          ]
+        },
+        {
+          "text": "It is likely to be too scary for small children.",
+          "spoiler": "full",
+          "sources": [
+            "turan"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Hiromasa Yonebayashi had seven seconds of hungry eating to animate, and has never felt a strong urge to eat. He filmed colleagues eating. After 16 days he had 52 drawings. Miyazaki smiled, and said the character eats too quickly.",
+      "spoiler": "none",
+      "sources": [
+        "yonebayashi"
+      ]
+    },
+    {
+      "text": "Miyazaki told his staff that the bathhouse is Studio Ghibli, with its producer, Toshio Suzuki, shouting all the time just like Yubaba. Miyazaki sees himself as a simple craftsman, like Kamaji the boiler man, only without six hands.",
+      "spoiler": "light",
+      "sources": [
+        "miyazaki-notes"
+      ]
+    },
+    {
+      "text": "For the end theme Miyazaki wanted a song written for an earlier project that never came about. It was not by Hisaishi, who was furious. Hisaishi was there at the recording, and ended up liking it.",
+      "spoiler": "none",
+      "sources": [
+        "miyazaki-views"
+      ]
+    },
+    {
+      "text": "Miyazaki once helped as a volunteer to clean the local river, and a bicycle was stuck in the sludge. In the film, a river god coughs up a flood of bicycles, refrigerators and cans.",
+      "spoiler": "full",
+      "sources": [
+        "miyazaki-usatoday",
+        "thrupkaew"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://www.blu-ray.com/movies/Spirited-Away-Blu-ray/123514/"
+    }
+  },
+  "reading": [
+    {
+      "title": "Miyazaki on Sen to Chihiro no Kamikakushi",
+      "author": "Animage, translated by Ryoko Toyama",
+      "outlet": "Nausicaa.net",
+      "year": 2001,
+      "kind": "interview",
+      "minutes": 7,
+      "spoiler": "light",
+      "url": "https://nausicaa.net/miyazaki/interviews/sen.html",
+      "covers": "The director on bathhouses, gods, and an ordinary heroine.",
+      "sources": [
+        "miyazaki-animage"
+      ]
+    },
+    {
+      "title": "Entering Strange Realms",
+      "author": "Charles Solomon",
+      "outlet": "Los Angeles Times",
+      "year": 2002,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "full",
+      "url": "https://www.latimes.com/archives/la-xpm-2002-sep-08-ca-solomon8-story.html",
+      "covers": "Miyazaki on the setting, and the English version’s makers on fitting words to finished pictures.",
+      "sources": [
+        "solomon"
+      ]
+    },
+    {
+      "title": "Chihiro Boards a Train",
+      "author": "Kate Weedy",
+      "outlet": "FORUM, University of Edinburgh",
+      "year": 2018,
+      "kind": "essay",
+      "minutes": 15,
+      "spoiler": "full",
+      "url": "https://journals.ed.ac.uk/forum/article/download/2906/3952",
+      "covers": "A close reading of the train scene, with others from Studio Ghibli.",
+      "sources": [
+        "weedy"
+      ]
+    },
+    {
+      "title": "A nightmare of capitalist Japan: Spirited Away",
+      "author": "Ayumi Suzuki",
+      "outlet": "Jump Cut",
+      "year": 2009,
+      "kind": "essay",
+      "minutes": 25,
+      "spoiler": "full",
+      "url": "https://www.ejumpcut.org/archive/jc51.2009/SpiritedAway/",
+      "covers": "The bathhouse as a workplace, and Japan and the West, in two pages.",
+      "sources": [
+        "suzuki"
+      ]
+    },
+    {
+      "title": "Re-Views: Spirited Away",
+      "author": "Eric D. Snider",
+      "outlet": "Film.com, on the author’s site",
+      "year": 2012,
+      "kind": "review",
+      "minutes": 4,
+      "spoiler": "light",
+      "url": "https://www.ericdsnider.com/?p=45516",
+      "covers": "A reviewer returns to the film after ten years and likes it less.",
+      "sources": [
+        "snider"
+      ]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Dubbing",
+      "said": [
+        "dubbing"
+      ],
+      "definition": "Talk that is recorded afterwards in a studio, by the same actors or in another language.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Low angle",
+      "said": [
+        "angled up at Yubaba"
+      ],
+      "definition": "The camera looks up at something. That does not always make it seem powerful.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "High angle",
+      "said": [
+        "down on the powerless"
+      ],
+      "definition": "The camera looks down at something. That does not always make it seem weak.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Cut",
+      "said": [
+        "cutting between locations"
+      ],
+      "definition": "An instant change from one framing to another.",
+      "sources": [
+        "film-art"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Midnight Eye’s report of Miyazaki in Paris; reviews at RogerEbert.com, The Guardian, Slant and UPI; Time on Joe Hisaishi; South China Morning Post interviews with Hisaishi; two essays at Animation World Network",
+      "why": "Their sites refused automated requests, so they could not be read in full. Worth reading by hand."
+    },
+    {
+      "what": "A University of Arkansas paper on the score, Matteo Nahum’s Berklee thesis, and the full article by James W. Boyd and Tetsuya Nishimura on Shinto",
+      "why": "The files were refused. Only abstracts of the last two could be read, and they are not cited."
+    },
+    {
+      "what": "The producer Toshio Suzuki’s account of choosing between two directions for the story",
+      "why": "Reached only through a review of his memoir, which notes that Miyazaki has told it differently."
+    },
+    {
+      "what": "Sachiko Kashiwaba’s novel, and the folk tales Miyazaki names",
+      "why": "They are not films, so they do not belong under Drew on."
+    },
+    {
+      "what": "A scan of The Art of Spirited Away",
+      "why": "It appears to be an unauthorised copy, so it was not opened."
+    },
+    {
+      "what": "Encyclopedia, aggregator and unsigned classroom pages",
+      "why": "Not named, first-hand sources."
+    }
+  ]
+}
