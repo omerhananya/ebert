@@ -319,7 +319,7 @@ function ByFilm({ films, film, words, turn }: { films: Film[]; film: Film; words
         <Backdrop key={film.id} film={film} />
         <header ref={head}><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{printed(film.title)}</a></h1></header>
       </div>
-      <div class="row-of" ref={row}>{films.map((f) => <button key={f.id} aria-label={f.title} aria-pressed={f.id === film.id} onClick={() => turn({ film: f.id })}><Poster film={f} /></button>)}</div>
+      <div class="row-of" ref={row}>{films.map((f) => <button key={f.id} data-hold={f.id} aria-label={f.title} aria-pressed={f.id === film.id} onClick={() => turn({ film: f.id })}><Poster film={f} /></button>)}</div>
       {PILLARS.map((p) => { const mine = words.filter((w) => w.pillars.includes(p)); return mine.length > 0 && <section key={p}><Strip pillar={p} film={film} />{mine.map((w) => <Entry key={w.id} film={film} words={w} under={p} />)}</section>; })}
       <Rest name="The whole film" film={film} words={words.filter((w) => !w.pillars.length && !w.from)} />
       <Rest name="Lines you kept" film={film} words={words.filter((w) => w.from)} />

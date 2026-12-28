@@ -14,13 +14,17 @@ let clock = 20, speed = moving() ? 1 : 0, last = 0, next = 0;
 export const timeNow = () => clock;
 export const setTime = (t: number) => { clock = t; };
 
+let hushed = false;
+/** While something lies over the whole page, only the pictures in it go on. */
+export const hush = (on: boolean) => { hushed = on; };
+
 function step(now: number) {
   const passed = Math.min(0.05, (now - last) / 1000), goal = moving() ? 1 : 0;
   last = now;
   // Turning the pictures on or off eases them in or out, instead of stopping them dead.
   speed += (goal - speed) * (1 - Math.exp(-passed * 5));
   if (!goal && speed < 0.02) speed = 0;
-  clock += passed * speed;
+  if (!hushed) clock += passed * speed;
   for (const paint of seen) paint();
   next = seen.size && (speed || goal) ? requestAnimationFrame(step) : 0;
 }
@@ -55,7 +59,7 @@ export function Picture({ draw, class: name, style }: { draw: (g: CanvasRenderin
       c.width = Math.round(width * scale); c.height = Math.round(height * scale);
       paint.current();
     });
-    const own = () => paint.current();
+    const own = () => { if (!hushed || c.closest('dialog')) paint.current(); };
     const watched = new IntersectionObserver((entries) => {
       if (entries.at(-1)!.isIntersecting) { seen.add(own); wake(); } else seen.delete(own);
     }, { rootMargin: NEAR });

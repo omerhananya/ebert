@@ -152,6 +152,8 @@ export function useRows<T extends Ref>(films: T[], onPhone: (f: Ref) => Film | u
   return rows;
 }
 
+/** What a long press has to know of a film that is not on this phone yet. */
+export const forHold = ({ title, year, tmdbId, poster }: Ref) => JSON.stringify({ title, year, tmdbId, poster });
 /** Opens a film that is not on this phone yet. */
 export async function openNew({ title, year, tmdbId = null, ...ref }: Ref) {
   const poster = shownWith({ tmdbId, poster: ref.poster });
@@ -176,7 +178,7 @@ export function Made({ credit, known, poster, colour, note, here, children }: { 
   </>;
   return (
     <li class={here ? 'this' : undefined} style={{ '--own': colour ?? PRINT } as CSSProperties}>
-      {here ? <div>{inside}</div> : known ? <a href={filmPath(known)}>{inside}</a> : <button onClick={() => openNew(credit)}>{inside}</button>}
+      {here ? <div>{inside}</div> : known ? <a href={filmPath(known)}>{inside}</a> : <button data-named={forHold({ ...credit, poster })} onClick={() => openNew(credit)}>{inside}</button>}
       {children}
     </li>
   );

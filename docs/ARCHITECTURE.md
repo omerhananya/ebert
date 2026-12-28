@@ -28,6 +28,7 @@ Preact and TypeScript, built by Vite. There are two dependencies at run time: `p
 | `store.ts`, `db.ts`, `details.ts`, `chosen.ts` | What the phone keeps, every change to it, and what TMDB knows |
 | `library.ts`, `pack.ts`, `next.ts`, `order.ts`, `people.ts`, `ask.ts`, `lessons.ts` | The rules: plain functions without a page or a network, and most of the tests |
 | `tonight.tsx`, `home.tsx`, `film.tsx`, `pages.tsx`, `watch.tsx`, `notes.tsx`, `person.tsx`, `guide.tsx`, `settings.tsx` | The pages |
+| `held.tsx` | What a long press on a film or a note brings up |
 | `art.ts`, `picture.tsx`, `scenes*.ts`, `ideas*.ts`, `acts.ts` | Everything that is drawn, on canvas, by code |
 | `pick.ts`, `look.ts`, `reader.worker.ts` | Which poster a film gets, and the colours in it, worked out beside the page |
 

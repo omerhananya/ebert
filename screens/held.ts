@@ -1,0 +1,104 @@
+// The built app in the iPhone's browser engine: what a long press brings up. Run with `npm run screens`, after a build.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import type { Locator, Page } from 'playwright';
+import { at, FILM, kept, phone, until, visit } from './help/phone.ts';
+
+/** A finger that comes down on something, stays `long` ms, maybe slides a little, and is lifted. */
+const press = (what: Locator, long = 600, slides = 0) => what.first().evaluate((el, [long, slides]) => new Promise<void>((done) => {
+  const box = el.getBoundingClientRect(), how = { bubbles: true, cancelable: true, clientX: box.left + 30, clientY: box.top + 30, pointerId: 7, isPrimary: true, pointerType: 'touch' };
+  el.setPointerCapture = () => {};
+  el.dispatchEvent(new PointerEvent('pointerdown', how));
+  if (slides) el.dispatchEvent(new PointerEvent('pointermove', { ...how, clientY: how.clientY + slides }));
+  setTimeout(() => { el.dispatchEvent(new PointerEvent('pointerup', how)); el.dispatchEvent(new MouseEvent('click', how)); done(); }, long);
+}), [long, slides]);
+const menu = (page: Page) => page.locator('dialog.long-press[open]');
+const row = (page: Page, name: string) => menu(page).getByRole('button', { name, exact: true });
+const gone = (page: Page) => menu(page).waitFor({ state: 'detached' });
+
+test('a long press on a film changes what is true of it, and the page stays', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'films');
+  const heat = page.locator('.band[data-film="heat-1995"]');
+  await press(heat);
+  assert.equal(await row(page, 'Watchlist').getAttribute('aria-pressed'), 'true');
+  await row(page, 'Tonight').tap();
+  await gone(page);
+  assert.equal(await at(page), 'films');
+  await until('it is chosen for tonight', async () => (await kept(page, 'library')).pinned === 'heat-1995');
+  // One word for tonight: the same touch takes it off again.
+  await press(heat);
+  assert.equal(await row(page, 'Tonight').getAttribute('aria-pressed'), 'true');
+  await row(page, 'Tonight').tap();
+  await gone(page);
+  await until('it is not', async () => (await kept(page, 'library')).pinned === null);
+  await press(heat);
+  await row(page, 'Watchlist').tap();
+  await gone(page);
+  await until('it is off the watchlist', async () => (await kept(page, 'library')).watchlist.every((w: { filmId: string }) => w.filmId !== 'heat-1995'));
+  // A touch beside the menu changes nothing.
+  await press(page.locator('.band[data-film="ran-1985"]'));
+  await menu(page).locator('.haze').tap({ position: { x: 370, y: 20 } });
+  await gone(page);
+  assert.equal((await kept(page, 'library')).watchlist.length, 1);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a short touch opens the film, and a finger that slides brings nothing up', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'films');
+  const heat = page.locator('.band[data-film="heat-1995"]');
+  await press(heat, 100);
+  await until('its page is open', async () => await at(page) === 'film/heat-1995');
+  await visit(page, 'films');
+  await press(heat, 700, 30);
+  assert.equal(await menu(page).count(), 0);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a film that was seen has its score and a note, and one that is not on the phone comes onto it', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}`);
+  await press(page.locator('.opening [data-hold]'));
+  await menu(page).locator('.score').waitFor();
+  assert.equal(await row(page, 'Request a pack').count(), 0); // it has one
+  await row(page, 'Write a note').tap();
+  await until('the paper is open', async () => await at(page) === `film/${FILM}/write`);
+  await visit(page, 'guide/light');
+  const stranger = page.locator('button[data-named]').first(), { title } = JSON.parse((await stranger.getAttribute('data-named'))!);
+  await press(stranger);
+  await menu(page).getByRole('heading').waitFor();
+  await row(page, 'Watchlist').tap();
+  await gone(page);
+  assert.equal(await at(page), 'guide/light');
+  const library = await until('it is kept', async () => { const l = await kept(page, 'library'); return l.watchlist.length === 3 && l; });
+  const added = library.films.find((f: { title: string }) => f.title === title);
+  assert.ok(added && library.watchlist.some((w: { filmId: string }) => w.filmId === added.id));
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a long press on a note offers to change it, and takes it away after asking', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}/write`);
+  await page.locator('textarea').first().fill('The train comes in from the left.');
+  await page.getByRole('button', { name: 'Save' }).tap();
+  await until('it is kept', async () => (await kept(page, 'library')).notes.length === 1);
+  await visit(page, 'notebook');
+  const note = page.locator('a.words-of');
+  await press(note);
+  await row(page, 'Edit').tap();
+  await until('it is open', async () => /\/edit-/.test(await at(page)));
+  await visit(page, 'notebook');
+  await press(note);
+  await row(page, 'Delete').tap();
+  await row(page, 'Delete it for good').waitFor();
+  assert.equal((await kept(page, 'library')).notes.length, 1);
+  await new Promise((done) => setTimeout(done, 650)); // a second touch by accident does not count
+  await row(page, 'Delete it for good').tap();
+  await until('it is gone', async () => (await kept(page, 'library')).notes.length === 0);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
