@@ -100,13 +100,12 @@ function Whole({ film, pack, scene, watched }: Omit<PageProps, 'pack'> & { pack?
       <div class="opening">
         <Backdrop film={film} />
         <header ref={head}>
-          <h1 style={{ '--letters': film.title.length } as CSSProperties}>{printed(film.title)}</h1>
+          <h1 style={{ '--letters': film.title.length } as CSSProperties}>{printed(film.title).split(' ').map((word, i) => [i > 0 && ' ', <span key={i}>{word}</span>])}</h1>
           <Facts text={facts}><Credits film={film} text={facts} work="directing" /></Facts>
           {watched && <p class="label hot">{seen ? `Watched ${day(seen)}` : 'Watched'}</p>}
           {watched && <Score film={film} />}
           {!watched && pack && <a class="btn primary label wide" href="#/" onClick={() => { if (!pinned) void edit((l) => choose(l, film.id)); }}>{pinned ? 'Go to tonight' : 'Watch it tonight'}</a>}
           {!pack && <NoPack film={film} />}
-          <Hush />
         </header>
       </div>
       <div class="earlier">
@@ -173,8 +172,9 @@ function Leave({ film }: { film: Film }) {
       if (!large || !here) return; // on the way to another page
       here.classList.toggle('still', !moving());
       here.classList.toggle('on', large.getBoundingClientRect().top < here.offsetHeight);
-      // A pillar and its credit go one after the other, each only just before it would reach the film's name, so no empty place is left below that.
-      clear(document.querySelectorAll<HTMLElement>('.part > *, .bands-of a > span, .marks-of a'), here.offsetHeight - 44, 30);
+      // The words of the title go line by line, and a pillar and its credit one after the other, each only just before it would reach the film's name, so no empty place is left below that.
+      const end = here.offsetHeight - 44;
+      clear(document.querySelectorAll<HTMLElement>('.opening h1 > span, .opening header > :not(h1), .earlier > :not(.hush), .part > *, .bands-of a > span, .marks-of a'), end, 30);
     };
     follow();
     addEventListener('scroll', follow, { passive: true });

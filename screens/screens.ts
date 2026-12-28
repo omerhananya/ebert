@@ -249,6 +249,24 @@ test('Settings fits the screen, on a small one too, and its picture stays where 
   }
 });
 
+test('Settings chooses every poster again, and what is shown changes without leaving the app', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, `film/${FILM}`);
+  await until('the film is known', async () => (await kept(page, `meta/${FILM}`))?.poster);
+  // An older version has left another poster, and pictures that are out of date.
+  await page.evaluate((id) => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), store = all.objectStore('kv'), got = store.get(id); got.onsuccess = () => store.put({ ...got.result, poster: '/anolderposter.jpg' }, id); all.oncomplete = () => { asked.result.close(); done(); }; }; }), `meta/${FILM}`);
+  await page.evaluate(async () => { await (await caches.open('posters-2')).put('/old', new Response('old')); });
+  await visit(page, 'settings/backup');
+  const top = async () => (await page.getByRole('button', { name: 'New posters' }).boundingBox())!.y, was = await top();
+  await page.getByRole('button', { name: 'New posters' }).tap();
+  await page.getByText('All chosen again').waitFor();
+  assert.equal(await top(), was);
+  assert.notEqual((await kept(page, `meta/${FILM}`)).poster, '/anolderposter.jpg');
+  assert.equal(await page.evaluate(() => caches.has('posters-2')), false);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
 test('a pillar’s page: a note is written from a bead on its ribbon, and stands on it afterwards', async () => {
   const { page, phone: own } = await phone();
   await visit(page, `film/${FILM}`);
@@ -790,6 +808,35 @@ test('at the foot of a film’s page every pillar and theme is either whole or g
     for (const word of words) assert.equal(word.strong, word.top >= name ? 1 : 0, `${height} high: ${JSON.stringify(word)}`);
     await own.close();
   }
+});
+
+test('on a film’s page nothing that is written ever runs through the name at the top', async () => {
+  const { page, phone: own, errors } = await phone();
+  for (const to of [`film/${FILM}`, 'film/heat-1995']) { // with a pack, and with the request for one
+    await visit(page, to);
+    await page.locator('.part').first().waitFor();
+    await page.addStyleTag({ content: '.screen { --top: 59px !important; }' });
+    const through = await page.evaluate(async () => {
+      const found: string[] = [], bar = document.querySelector<HTMLElement>('.top')!;
+      for (let y = 0; y < document.documentElement.scrollHeight - innerHeight; y += 12) {
+        scrollTo(0, y);
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        if (!bar.classList.contains('on')) continue;
+        const name = bar.querySelector('.called')!.getBoundingClientRect();
+        const strong = (e: Element | null): number => (e ? Number(getComputedStyle(e).opacity) * strong(e.parentElement) : 1);
+        const texts = document.createTreeWalker(document.querySelector('.opening')!, NodeFilter.SHOW_TEXT);
+        for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+          const range = document.createRange(); range.selectNodeContents(text);
+          const { top, bottom, width } = range.getBoundingClientRect();
+          if (width && text.textContent!.trim() && top < name.bottom - 6 && bottom > name.top && strong(text.parentElement) > 0.05) found.push(`${y}: ${text.textContent}`);
+        }
+      }
+      return found;
+    });
+    assert.deepEqual(through, [], to);
+  }
+  assert.deepEqual(errors, []);
+  await own.close();
 });
 
 test('on someone’s page a bead is full for a film seen, half full for one on the watchlist, and open otherwise', async () => {

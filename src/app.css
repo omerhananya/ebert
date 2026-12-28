@@ -89,7 +89,6 @@ canvas { display: block; width: 100%; height: 100%; }
 .hush::before { content: ""; display: block; position: sticky; top: 0; height: calc(var(--top) + 90px); margin: calc(-90px - var(--top)) 0; background: var(--under); } /* the margin below lets it stay until the last of the part has gone */
 .stays-whole:not(.part > *), .part:has(> .stays-whole) { position: relative; z-index: 2; } /* it stops below the name, so nothing hides it */
 .earlier, .under { position: relative; }
-.opening .btn::before, .opening .btn::after, .opening .btn > * { z-index: 2; }
 .shade { position: fixed; z-index: 1; top: 0; left: max(0px, 50vw - 280px); right: max(0px, 50vw - 280px); height: calc(var(--top) + 90px); background: var(--under); transform: translateY(-101%); transition: transform .42s cubic-bezier(.22, .8, .25, 1); pointer-events: none; }
 .shade.on { transform: none; }
 .shade.still { transition: none; }

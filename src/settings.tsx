@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawDebate, drawLineage, drawNotes, drawPerson, drawPillar, drawReading, drawSliders, drawTheme, drawWeave, GROUND, lengthsOf, mix, PERSON, SHEET, twistOf, WEAVE_END, WEAVE_ROWS } from './art.ts';
 import tmdbLogo from './assets/tmdb.svg';
+import { chooseAgain } from './details.ts';
 import { readExport } from './export.ts';
 import { memberName } from './feed.ts';
 import { fitted, onSheet } from './guide.tsx';
@@ -198,7 +199,8 @@ function Letterboxd() {
 }
 
 function Keep() {
-  const { library } = useStore();
+  const { library, choosing } = useStore();
+  const [posters, setPosters] = useState('');
   const [backup, setBackup] = useState<Backup | null>(null);
   const [said, setSaid] = useState('');
   const save = async () => {
@@ -232,6 +234,8 @@ function Keep() {
           <p class="caption soft">{lastBackup(library)}</p>
           <FilePick label="Restore" accept=".json,application/json" onFile={choose} />
           <Said text={said} />
+          <button class={choosing ? 'btn primary label wide' : 'btn label wide'} aria-busy={!!choosing} onClick={() => { setPosters(''); void chooseAgain().then((all) => setPosters(all ? 'All chosen again' : 'Try again when you are online'), () => setPosters('Try again later')); }}>New posters</button>
+          <p class="caption soft" role="status">{choosing ? `Choosing ${Math.min(choosing.done + 1, choosing.all)} of ${choosing.all}` : posters || 'Chooses every poster again'}</p>
         </div>
       )}
     </>

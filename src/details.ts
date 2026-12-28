@@ -100,6 +100,34 @@ export async function wantAll(films: Film[], wanted: () => boolean): Promise<voi
   gathering = false;
 }
 
+/**
+ * Forgets every poster that was chosen and every picture kept, and chooses them all again, one film after another, those waiting to be seen first.
+ * What is shown now stays until the new one is there. It goes on when its page is left, and what is not reached this time is chosen when it is next needed.
+ */
+export async function chooseAgain(): Promise<boolean> {
+  if (state.choosing) return true;
+  if (!navigator.onLine) return false;
+  const waiting = new Set(state.library.watchlist.map((w) => w.filmId)), films = [...state.library.films].sort((a, b) => Number(waiting.has(b.id)) - Number(waiting.has(a.id)));
+  state.choosing = { done: 0, all: films.length };
+  state.meta = Object.fromEntries(Object.entries(state.meta).map(([id, meta]) => [id, { ...meta, shape: undefined }]));
+  [state.named, state.shades] = [{}, {}];
+  for (const known of [tried, fetched, strangers]) known.clear();
+  changed();
+  try {
+    await keep({ named: {}, shades: {}, ...Object.fromEntries(Object.entries(state.meta).map(([id, meta]) => [one('meta', id), meta])) });
+    if ('caches' in window) for (const name of await caches.keys()) if (name.startsWith('posters')) await caches.delete(name);
+    for (const film of films) {
+      if (!navigator.onLine) return false;
+      wantMeta(film);
+      while (working) await new Promise((next) => setTimeout(next, 50));
+      changeOver(); // it was asked for, so nobody has to leave the app first
+      state.choosing = { ...state.choosing, done: state.choosing.done + 1 };
+      changed();
+    }
+    return true;
+  } finally { state.choosing = null; changed(); }
+}
+
 /** Whether a film's poster has been read, by the rules of today. */
 export const isRead = ({ id }: Film) => { const look = state.looks[id]; return !!look && look.poster === state.meta[id]?.poster && look.read === READ; };
 /** Reads a film's poster once for its colours and shapes, and again only if the poster changes. */

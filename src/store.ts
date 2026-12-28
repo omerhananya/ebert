@@ -48,6 +48,8 @@ export const state = {
   shades: {} as Record<string, string>,
   /** What TMDB has on films that makers named in a pack, by title and year. */
   named: {} as Record<string, Named>,
+  /** How far choosing every poster again has come, while it does. */
+  choosing: null as { done: number; all: number } | null,
   problem: null as string | null,
 };
 
