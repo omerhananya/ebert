@@ -79,7 +79,7 @@ export function Card({ term, by, onto, slip, onClose }: { term: Term; by: Compon
           <h2>{term.term}</h2>
           <p class="means">{term.definition}</p>
           {by}
-          {onto && <a class="onto" href={onto}><span>Read more<span class="unseen">, in the Guide</span></span><span class="reach full" /></a>}
+          {onto && <a class="onto" href={onto} data-onward=""><span>Read more<span class="unseen">, in the Guide</span></span><span class="reach full" /></a>}
         </div>
       </div>
     </dialog>

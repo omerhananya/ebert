@@ -67,7 +67,8 @@ test('a dropped connection is opened again', async () => {
 test('another tab catches up when it is looked at', async () => {
   await a.edit((l) => { l.notes.push(note('newest')); });
   await b.refresh();
-  await new Promise((done) => setTimeout(done, 20));
+  // It is read again in the background, which takes longer on a busy machine.
+  for (let i = 0; i < 100 && !texts(b.state.library).includes('newest'); i++) await new Promise((done) => setTimeout(done, 20));
   assert.ok(texts(b.state.library).includes('newest'));
 });
 

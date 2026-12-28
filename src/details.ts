@@ -194,6 +194,28 @@ export async function wantNamed(films: { title: string; year: number; tmdbId?: n
   await keep({ named: state.named });
 }
 
+const settling = new Set<string>();
+/** The poster a named film is shown with at full width, chosen as for its own page, and how much empty sky it begins with. */
+export async function wantLarge(film: { title: string; year: number; tmdbId?: number }): Promise<void> {
+  const key = namedAs(film), entry = state.named[key];
+  if (!entry?.poster || entry.large || settling.has(key)) return;
+  settling.add(key);
+  const own = entry.poster;
+  let large = { poster: own, empty: 0 }, sure = false;
+  try {
+    const found = fetched.get(entry.tmdbId) ?? await fetchMeta({ title: film.title, year: film.year, tmdbId: entry.tmdbId }, true);
+    if (found) fetched.set(entry.tmdbId, found);
+    const { poster, settled } = await choosePoster(own, found?.others ?? []), look = await readLook(poster, { clean: poster !== own });
+    large = { poster, empty: look.place?.empty ?? 0 };
+    strangers.set(poster, look);
+    sure = settled;
+  } catch { /* the film's own poster is shown from its top until the next visit */ }
+  settling.delete(key);
+  state.named = { ...state.named, [key]: { ...entry, large } };
+  changed();
+  if (sure) await keep({ named: state.named });
+}
+
 const shading = new Set<string>();
 /** The strongest colour of a poster, read once, one after another so that the page stays smooth. */
 export async function wantShades(posters: string[]): Promise<void> {

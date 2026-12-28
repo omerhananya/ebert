@@ -551,6 +551,12 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .seam { position: absolute; left: 0; top: 0; height: calc(54 * var(--u)); }
 .band-name { position: absolute; left: var(--space-4); right: calc(52 * var(--u)); bottom: calc(31 * var(--u)); font: 400 calc(var(--size) * var(--u))/1.02 var(--font-voice); letter-spacing: -.02em; text-wrap: balance; }
 .band-name .caption { display: block; margin-top: 6px; color: #cbbfb3; }
+/* Someone's band is not one of a pile, so it takes its own room. */
+.someone { position: relative; margin-top: 8px; text-decoration: none; }
+.face { position: absolute; inset: 0; width: 100%; height: 100%; }
+.someone .band-name { right: var(--space-4); }
+.leads { display: flex; align-items: center; gap: 12px; }
+.leads > span { flex: none; max-width: 82%; }
 .persons { padding: 12px var(--space-4) 10px; }
 .persons button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
 .persons .caption { display: block; }
@@ -734,7 +740,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .manual .told-of .prose, .manual .shown-in .prose { font-size: 1.1875rem; line-height: 1.32; }
 .star { position: relative; z-index: 0; width: var(--page); margin: 24px calc(var(--space-4) * -1) 0; padding: calc(var(--page) * .93) var(--space-4) 0; }
 .lesson h2 + .star { margin-top: 10px; }
-.star img { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--page) * 1.16); object-fit: cover; object-position: top; -webkit-mask-image: linear-gradient(transparent, #000 17%); mask-image: linear-gradient(transparent, #000 17%); }
+.star img { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--page) * 1.16); object-fit: cover; object-position: top; -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
 .star::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--page) * .56); height: calc(var(--page) * .61); background: linear-gradient(to top, var(--ground) 14%, color-mix(in srgb, var(--ground) 88%, transparent) 42%, transparent); }
 .star.bare { padding-top: 0; }
 .star.bare::before { content: none; }
@@ -742,6 +748,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .star .said-of { position: relative; z-index: 2; }
 .star .film-name { font-size: min(2.5rem, 10.3vw); line-height: .98; letter-spacing: -.035em; }
 .star .prose { margin-top: 10px; }
+.sealed .btn { margin-top: 30px; }
 .manual dl > div { margin-top: 22px; }
 .manual dt { color: var(--accent); font: 400 1.6875rem/1.1 var(--font-voice); letter-spacing: -.03em; }
 .manual dd { margin: 5px 0 0; }
@@ -779,7 +786,7 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .narrower .sort .choices button { min-width: 10rem; min-height: 46px; }
 .every-word { display: grid; justify-items: start; padding: 0 var(--space-4) 0; }
 /* The chapters of a part, on ribbons that weave down beside their names. */
-.knots { position: relative; display: grid; gap: 34px; padding: 138px 122px 60px var(--space-4); }
+.knots { position: relative; display: grid; gap: 34px; padding: 88px 122px 60px var(--space-4); }
 .knots > .threads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .knots .word > span { display: block; }
 .knots a { display: grid; gap: 7px; color: inherit; text-decoration: none; }

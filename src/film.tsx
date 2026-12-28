@@ -167,7 +167,7 @@ const Hush = () => <i class="hush" aria-hidden="true" />;
 
 /** The way back from the film's own page. The poster drops into it once the large one has scrolled away. */
 function Leave({ film }: { film: Film }) {
-  const bar = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null), { people } = useStore(), [over, id] = wayUp().split('/');
   useOpenTop();
   useLayoutEffect(() => {
     const follow = () => {
@@ -183,7 +183,7 @@ function Leave({ film }: { film: Film }) {
     addEventListener('resize', follow);
     return () => { removeEventListener('scroll', follow); removeEventListener('resize', follow); };
   }); // every time, because what arrives late moves the words without a scroll
-  return <Top back={{ films: 'Films', notebook: 'Notebook', guide: 'Guide' }[wayUp()] ?? chapterAt(wayUp())?.name ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
+  return <Top back={{ films: 'Films', notebook: 'Notebook', guide: 'Guide' }[wayUp()] ?? chapterAt(wayUp())?.name ?? (over === 'person' ? people[Number(id)]?.name : undefined) ?? 'Tonight'} film={film} name={film.title} bar={bar} />;
 }
 
 function Bare({ film, watched }: { film: Film; watched: boolean }) {

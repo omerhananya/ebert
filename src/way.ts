@@ -19,6 +19,7 @@ export function above(to: string): string[] {
   if (page === 'film') return !part ? [HOME] : /^line-\d+$/.test(part) ? [HOME, `film/${id}`, `film/${id}/reading`] : /^write-/.test(part) ? [HOME, `film/${id}`, `film/${id}/${part.slice(6)}`] : /^(write|review|edit-.+)$/.test(part) ? [HOME, `film/${id}`, `film/${id}/notes`] : [HOME, `film/${id}`];
   // A chapter opened from a term on a film's page lies under that page: guide/<chapter>/<film>/<page>.
   if (page === 'guide' && part) { const film = `film/${to.split('/').slice(2).join('/')}`; return [...above(film), film]; }
+  if (page === 'person') return [HOME]; // someone found in the search there
   // A chapter lies under its part.
   const over = page === 'guide' && partOf(id);
   return page === 'settings' && id || page === 'tour' ? ['settings'] : over ? ['guide', `guide/${over.id}`] : page === 'guide' && id ? ['guide'] : [];
@@ -26,15 +27,26 @@ export function above(to: string): string[] {
 const level = (to: string) => above(to).length;
 
 /** A chapter of the Guide that was not opened from a film. A film opened from it lies under it. */
-const isChapter = (to: string) => !!chapterAt(to);
+const isChapter = (to: string) => !!chapterAt(to) || isPerson(to);
+/** Someone's page that was not opened from a film. The same goes for that. */
+const isPerson = (to: string) => /^person\/\d+$/.test(to);
+
+/** A chapter, also one that was opened from a film. */
+const isLesson = (to = '') => { const [page, id] = to.split('/'); return page === 'guide' && !!id && !!partOf(id); };
 
 /** The film a page belongs to. A chapter of the Guide opened from a film belongs to it too. */
 const filmOf = (to = '') => { const [page, id, from] = to.split('/'); return page === 'film' ? id : page === 'guide' ? from : undefined; };
 
-/** How to go somewhere: how many steps back first, and the path once there. Without a step back, `add` puts the page after this one. */
-export function plan(path: string[], to: string): { back: number; add: boolean; path: string[] } {
+/**
+ * How to go somewhere: how many steps back first, and the path once there. Without a step back, `add` puts the page after this one.
+ * `onward` is for a page that was asked for in the middle of another, as from the card of a term: it always comes after that one.
+ */
+export function plan(path: string[], to: string, onward = false): { back: number; add: boolean; path: string[] } {
   if (path.length > 1 && to === up(path) && to === path.at(-2)) return { back: 1, add: false, path: path.slice(0, -1) };
   const film = filmOf(to), last = path.at(-1);
+  if (onward && last !== undefined && last !== to) return { back: 0, add: true, path: [...path, to] };
+  // From one chapter to the next only the open one makes room, so that whatever it was opened from stays.
+  if (isLesson(to) && isLesson(last) && filmOf(to) === filmOf(last)) return { back: 0, add: false, path: [...path.slice(0, -1), to] };
   // Another film, or a film from a chapter, comes after the page it was opened from.
   if (film && last !== undefined && (isChapter(last) || (filmOf(last) ?? film) !== film)) return { back: 0, add: true, path: [...path, to] };
   // Within a film only its own pages make room, and those of the film before stay.
@@ -48,6 +60,8 @@ export function up(path: string[]): string {
   const [last, before] = [path.at(-1)!, path.at(-2)], over = above(last).at(-1) ?? HOME;
   if (before !== undefined && isChapter(before) && over === HOME) return before;
   if (filmOf(last) && filmOf(before) && filmOf(before) !== filmOf(last)) return before!;
+  // A chapter that was opened from a term goes back to where the term was.
+  if (isLesson(last) && (isLesson(before) || before === 'guide/glossary')) return before!;
   return before !== undefined && level(before) === level(over) && level(over) === 0 ? before : over;
 }
 
@@ -72,10 +86,10 @@ const settle = () => {
   sessionStorage.setItem(FURTHEST, String(path.length));
 };
 
-export function go(href: string) {
+export function go(href: string, onward = false) {
   const to = href.replace(/^#\/?/, '');
   if (next || to === path.at(-1)) return;
-  const { back, add, path: then } = plan(path, to);
+  const { back, add, path: then } = plan(path, to, onward);
   if (back) { next = then; history.go(-back); return; }
   put(add ? 'pushState' : 'replaceState', then);
   tell();
@@ -105,7 +119,7 @@ export function keepWay(changed: () => void) {
     const link = (e.target as Element).closest?.('a[href^="#/"]');
     if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    go(link.getAttribute('href')!);
+    go(link.getAttribute('href')!, link.hasAttribute('data-onward'));
   };
   // The iPhone's swipe forward is turned down. The phone offers it only after going back, so the edge is guarded only then.
   const edge = (e: TouchEvent) => {

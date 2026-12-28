@@ -941,3 +941,80 @@ test('a phone turned on its side is asked to stand, and then the page is where i
   assert.deepEqual(errors, []);
   await own.close();
 });
+
+test('a chapter on a whole film opens once the film has been seen, or when it is asked to', async () => {
+  const { page, phone: own, errors } = await phone();
+  const told = page.getByRole('heading', { name: 'What it does to you' }), waits = page.getByText('This has spoilers.');
+  await visit(page, 'guide/tokyo-story');
+  await waits.waitFor();
+  assert.equal(await told.count(), 0);
+  assert.equal(await page.getByText('The shots between the scenes.').count(), 0);
+  await page.getByRole('button', { name: 'Read it anyway' }).evaluate((b: HTMLElement) => b.click());
+  await told.waitFor();
+  assert.equal(await waits.count(), 0);
+  await visit(page, 'guide/suspense'); // an idea gives no film away
+  await told.waitFor();
+  // Once it is watched, nothing waits.
+  await page.evaluate(() => new Promise<void>((done) => { const asked = indexedDB.open('ebert', 1); asked.onsuccess = () => { const all = asked.result.transaction('kv', 'readwrite'), kv = all.objectStore('kv'), got = kv.get('library'); got.onsuccess = () => {
+    got.result.films.push({ ...got.result.films[0], id: 'tokyo-story-1953', title: 'Tokyo Story', year: 1953, shortLink: 'https://boxd.it/ts', seen: true });
+    kv.put(got.result, 'library'); kv.put('from the chapter test', 'version');
+  }; all.oncomplete = () => { asked.result.close(); done(); }; }; }));
+  await visit(page, 'guide/tokyo-story');
+  await told.waitFor();
+  assert.equal(await waits.count(), 0);
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('back from a chapter leads to the term it was opened from, in the Glossary as it was left', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, 'guide/glossary');
+  const row = page.locator('.every-word button[data-term="Long take"]');
+  await row.waitFor();
+  await page.evaluate(() => scrollTo(0, 900));
+  await until('it is scrolled', async () => await page.evaluate(() => scrollY) === 900);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const press = (where: ReturnType<Page['locator']>) => where.evaluate((el: HTMLElement) => el.click());
+  await press(row);
+  await press(page.locator('.term-card .onto'));
+  await until('the chapter is open', async () => /^guide\/(?!glossary)/.test(await at(page)));
+  await press(page.getByRole('link', { name: 'Back to Glossary' }));
+  await until('the Glossary is back', async () => await at(page) === 'guide/glossary');
+  await until('it is where it was left', async () => await page.evaluate(() => scrollY) === 900);
+  // From one chapter to another, and back to the first.
+  await visit(page, 'guide/moonrise-kingdom');
+  await press(page.getByRole('button', { name: 'Read it anyway' }));
+  await press(page.locator('.lesson [aria-haspopup="dialog"]').filter({ hasText: 'shoulder' }).first());
+  await press(page.locator('.term-card .onto'));
+  await until('the other chapter is open', async () => await at(page) !== 'guide/moonrise-kingdom');
+  await press(page.getByRole('link', { name: 'Back to Moonrise Kingdom' }));
+  await until('the first is back', async () => await at(page) === 'guide/moonrise-kingdom');
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
+test('a whole name in the search brings the person, whose page leads back to it', async () => {
+  const { page, phone: own, errors } = await phone();
+  const some = (id: number, title: string, year: number) => ({ tmdbId: id, title, year, poster: null, released: `${year}-01-01`, votes: 900, works: ['acting'], called: ['Actor'] });
+  await page.route(`${API}/films?search**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { films: [], people: [{ id: 1158, name: 'Al Pacino', known: ['Heat'] }] } }));
+  await page.route(`${API}/people**`, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { person: { id: 1158, name: 'Al Pacino', photo: null, known: 'acting', films: [some(240, 'The Godfather Part II', 1974), some(949, 'Heat', 1995)] } } }));
+  await visit(page, 'films');
+  const press = (where: ReturnType<Page['locator']>) => where.evaluate((el: HTMLElement) => el.click());
+  await press(page.locator('button.find'));
+  const field = page.getByRole('searchbox');
+  await field.fill('pacino');
+  await press(page.getByRole('button', { name: 'Al Pacino' })); // the name first, and then the person
+  await press(page.getByRole('link', { name: /^Al Pacino/ }));
+  await page.getByRole('heading', { name: 'Al Pacino' }).waitFor();
+  assert.equal(await at(page), 'person/1158');
+  assert.equal(await page.title(), 'Al Pacino | Ebert');
+  await press(page.locator('.made a, .made button').filter({ hasText: 'Heat' }));
+  await until('the film is open', async () => (await at(page)).startsWith('film/heat'));
+  await press(page.getByRole('link', { name: 'Back to Al Pacino' }));
+  await until('the person is back', async () => await at(page) === 'person/1158');
+  await press(page.getByRole('link', { name: 'Back to Films' }));
+  await field.waitFor();
+  assert.equal(await field.inputValue(), 'Al Pacino');
+  assert.deepEqual(errors, []);
+  await own.close();
+});

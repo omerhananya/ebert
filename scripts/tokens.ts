@@ -24,6 +24,9 @@ const source = (file: string) => readFileSync(new URL(`../src/${file}`, import.m
 const names: string[] = [];
 const art = plain('art.ts')
   .replace(/^export ((?:const|function) (\w+))/gm, (_, what: string, name: string) => { names.push(name); return what; }).replace(/^export /gm, '');
+const bare = (...files: string[]) => files.map(plain).join('').replace(/^export /gm, '');
+/** A file with only one name to give. The others stay inside, where two files may use the same one. */
+const closed = (file: string, name: string) => `const ${name} = (() => {\n${bare(file)}\nreturn ${name};\n})();\n`;
 const parts = new URL(`${dir}components/`, import.meta.url);
 writeFileSync(new URL('app.css', parts), `/* Generated from src/app.css */\n${source('app.css')}`);
-writeFileSync(new URL('bundle.js', parts), `/* Generated from src/art.ts, src/scene.ts, src/scenes.ts, src/ideas.ts and scripts/preview.js */\nwindow.Ebert = (() => {\n${art}\nconst { drawScene, WAVES, drawIdea } = (() => {\n${(plain('scene.ts') + plain('scenes.ts')).replace(/^export /gm, '')}\nconst drawIdea = (() => {\n${plain('ideas.ts').replace(/^export /gm, '')}\nreturn drawIdea;\n})();\nreturn { drawScene, WAVES, drawIdea };\n})();\n${readFileSync(new URL('preview.js', import.meta.url), 'utf8')}\nreturn { ${names.join(', ')}, scene, drawScene, drawIdea, WAVES, play, page };\n})();\n`);
+writeFileSync(new URL('bundle.js', parts), `/* Generated from src/art.ts, the scenes and ideas in src, and scripts/preview.js */\nwindow.Ebert = (() => {\n${art}\nconst { drawScene, WAVES, drawIdea } = (() => {\n${bare('scene.ts', 'scene-parts.ts')}\n${closed('scenes-craft.ts', 'CRAFT')}${closed('scenes-films.ts', 'WHOLE')}${closed('ideas-craft.ts', 'CRAFT_IDEAS')}${closed('ideas-films.ts', 'FILM_IDEAS')}${closed('scenes.ts', 'drawScene')}${closed('ideas.ts', 'drawIdea')}return { drawScene, WAVES, drawIdea };\n})();\n${readFileSync(new URL('preview.js', import.meta.url), 'utf8')}\nreturn { ${names.join(', ')}, scene, drawScene, drawIdea, WAVES, play, page };\n})();\n`);

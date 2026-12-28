@@ -17,6 +17,7 @@ import { changeOver } from './details.ts';
 import { comeBack, refresh, start, state, useStore } from './store.ts';
 import { chapterAt } from './lessons.ts';
 import { isWatched } from './library.ts';
+import { PersonPage } from './person.tsx';
 import { Tonight } from './tonight.tsx';
 import { Upright } from './upright.tsx';
 import { keepSwipe, leaveBehind } from './swipe.ts';
@@ -85,8 +86,8 @@ function App() {
   useLayoutEffect(() => {
     // A tab, a part of the Guide seen from one of its chapters, a chapter seen from a film it names, or a film's page seen from one of its own pages or from the Guide, is found again where it was left.
     const inside = !!film && (mode ? last.current.startsWith('guide/') && last.current.endsWith(path.slice(4)) : last.current.startsWith(`${path}/`) && !EVENING.test(partsOf(last.current)[2] ?? '')) || page === 'guide' && !isTab && !mode && (last.current.startsWith('film/') || above(last.current).at(-1) === path);
-    // So is any page that another film was opened from.
-    const back = isBack() && last.current.startsWith('film/') && !(film && last.current.startsWith(`film/${film.id}/`));
+    // So is any page that another film, or a chapter of the Guide, was opened from.
+    const back = isBack() && /^(film|guide)\//.test(last.current) && !(film && last.current.startsWith(`film/${film.id}/`));
     last.current = path;
     scrollTo(0, isTab || inside || back ? scrolls[path] ?? 0 : 0);
     dispatchEvent(new Event('scroll')); // whatever follows the scroll is right before the page is seen
@@ -103,13 +104,13 @@ function App() {
   const trouble = problem && <p class="trouble body" role="alert">{problem}</p>;
   const alone = !film || !mode ? null : mode === 'before' ? <Primer film={film} pack={pack} /> : mode === 'watch' ? <Watch film={film} /> : mode === 'finished' ? <Finished film={film} /> : mode === 'moments' ? <Moments film={film} /> : mode === 'stayed' ? <Stayed film={film} /> : pack && mode === 'noticed' ? <Noticed film={film} pack={pack} /> : mode === 'next' ? <WhereNext film={film} /> : WRITES.test(mode) ? <Write key={mode} film={film} pack={pack} page={mode} /> : null;
   if (alone) return <>{alone}{trouble}</>;
-  const tour = page === 'tour', tab = page === 'film' ? 'films' : TABS.some(([to]) => to === page) ? page : '', rail = film && mode && !/^person-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
+  const tour = page === 'tour', tab = page === 'film' || page === 'person' ? 'films' : TABS.some(([to]) => to === page) ? page : '', rail = film && mode && !/^person-/.test(mode) && (pack || mode === 'notes' || mode === 'lineage');
   const from = path.split('/').slice(2).join('/'), chapter = page === 'guide' && !!chapterAt(`guide/${id}`);
   return (
     <>
     <main class="screen" tabIndex={-1}>
       {trouble}
-      {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight key={state.visit} />}
+      {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'person' && Number(id) ? <PersonPage key={id} id={Number(id)} work="acting" /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight key={state.visit} />}
     </main>
     <nav class="tabs" aria-label="Main">
       {rail && <Rail film={film} pack={pack} page={mode} />}

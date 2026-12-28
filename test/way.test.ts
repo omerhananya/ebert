@@ -49,6 +49,33 @@ test('a chapter opened from a film leads back to it, and a film named there lead
   assert.equal(up(plan(path, up(path)).path), 'film/heat/camera');
 });
 
+test('a chapter opened from a term leads back to the very page the term was on', () => {
+  const glossary = [...walk('guide', 'guide/glossary')], opened = plan(glossary, 'guide/suspense', true).path;
+  assert.equal(up(opened), 'guide/glossary');
+  // Moving along the bar changes nothing about that.
+  assert.equal(up(plan(opened, 'guide/time').path), 'guide/glossary');
+  assert.deepEqual(plan(opened, 'guide/glossary'), { back: 1, add: false, path: glossary });
+  // From chapter to chapter, one after the other, and then to the part they began in.
+  let path = plan(plan(walk('guide', 'guide/telling', 'guide/suspense'), 'guide/cut', true).path, 'guide/close-up', true).path;
+  const seen = [];
+  while (path.length > 1) { const then = plan(path, up(path)); assert.equal(then.back, 1); path = then.path; seen.push(path.at(-1)); }
+  assert.deepEqual(seen, ['guide/cut', 'guide/suspense', 'guide/telling', 'guide']);
+  // The same for one that a film led to.
+  const film = plan(walk('films', 'film/heat', 'film/heat/camera', 'guide/close-up/heat/camera'), 'guide/cut/heat/camera', true).path;
+  assert.equal(up(film), 'guide/close-up/heat/camera');
+  // Without a term in between, a chapter leads back to its part.
+  assert.equal(up(walk('guide', 'guide/telling', 'guide/suspense', 'guide/time')), 'guide/telling');
+});
+
+test('someone found in the search goes back to it, and one of their films goes back to them', () => {
+  const path = walk('films', 'person/1158', 'film/heat', 'film/heat/camera');
+  assert.deepEqual(path, ['films', 'person/1158', 'film/heat', 'film/heat/camera']);
+  const seen = [];
+  for (let at = path; at.length > 1;) { at = plan(at, up(at)).path; seen.push(at.at(-1)); }
+  assert.deepEqual(seen, ['film/heat', 'person/1158', 'films']);
+  assert.deepEqual(above('person/1158'), ['films']);
+});
+
 test('watching from Tonight ends on the film, one step from Tonight', () => {
   const path = walk('', 'film/heat/before', 'film/heat/watch', 'film/heat/finished', 'film/heat/moments', 'film/heat');
   assert.deepEqual(path, ['', 'film/heat']);

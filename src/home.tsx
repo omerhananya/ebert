@@ -1,14 +1,14 @@
 // Films: every film a band as wide as the screen, under a curtain in their colours.
 import type { CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { BEGINS, drawCurtain, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, type Look } from './art.ts';
+import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, UNKNOWN, type Look } from './art.ts';
 import { lookUp } from './find.ts';
-import { findFilm, listedAs, orderOf, plain, sortWatched, sortWatchlist, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
+import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
 import { leadOn, sharedNotes } from './order.ts';
 import { atOnce, Glass, day, filmPath, Poster, today, useOpenTop } from './parts.tsx';
-import { allOf } from './people.ts';
+import { allOf, rolesOf } from './people.ts';
 import { moving, Picture } from './picture.tsx';
-import { openNew } from './person.tsx';
+import { openNew, useFace } from './person.tsx';
 import { Sort } from './sort.tsx';
 import { isRead, strangerLook, wantAll, wantLook, wantPerson, wantStrangers } from './details.ts';
 import { setSort, state, useStore } from './store.ts';
@@ -100,6 +100,24 @@ function BandOf({ band, near, open }: { band: Placed; near: boolean; open: (foun
   return film
     ? <a {...how} data-film={film.id} href={filmPath(film)} onPointerDown={() => void wantLook(film)}>{inside}</a>
     : <button {...how} onClick={() => open(found!)}>{inside}</button>;
+}
+
+const FACE = 336, LOW = 14; // how much of a photo as wide as the screen is shown, and how much is left out above it
+/** Someone whose whole name was typed or chosen: a band like a film's, with their photo, that leads to their page. */
+function PersonBand({ id, name }: { id: number; name: string }) {
+  const person = useStore().people[id], { face } = useFace(person?.photo), roles = useMemo(() => (person ? rolesOf(allOf(person, today(), () => false)).slice(0, 3) : []), [person]);
+  const size = [46, 40, 34, 28].find((s) => linesOf(name, s) <= 1) ?? 34, text = linesOf(name, size) * size * 1.02 + 22, bare = person && !person.photo, tall = (bare ? 70 : FACE) + text;
+  const deep = 84 + text; // the face stays in the light
+  return (
+    <a class={bare ? 'band bare someone' : 'band someone'} href={`#/person/${id}`} style={{ height: px(tall) }}>
+      {!bare && <>
+        <Picture class="face" draw={(g, w) => { if (face) drawFace(g, w, face, LOW); }} />
+        <span class="dims" style={{ background: `linear-gradient(to top, var(--ground) ${px(BEGINS)}, #0d090ae0 ${px(BEGINS + 0.4 * deep)}, #0d090a78 ${px(BEGINS + 0.7 * deep)}, transparent ${px(BEGINS + deep)})` }} />
+      </>}
+      <Picture class="seam" draw={(g, w, h, t) => drawSeam(g, w, h, t, 0)} />
+      <span class="band-name" style={{ '--size': size } as CSSProperties}><span class="leads"><span>{name}</span><i class="reach-of" /><i class="ring" /></span><span class="caption">{listed(roles.map((r, i) => (i ? r.toLowerCase() : r)))}{'\u00a0'}</span></span>
+    </a>
+  );
 }
 
 /** The part of the page that is on the screen or near it, in lengths of a screen 390 wide. */
@@ -255,7 +273,9 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
     return () => { current = false; clearTimeout(timer); };
   }, [query]);
 
-  const answered = answer.query === query, someone = answered ? answer.people.find((p) => plain(p.name) === plain(query)) : undefined, person = someone && known[someone.id];
+  // Someone in a film on this phone is known by their whole name before TMDB has answered.
+  const ours = useMemo(() => { for (const about of Object.values(meta)) for (const [name, id] of Object.entries(about?.ids ?? {})) if (plain(name) === plain(query)) return { id, name }; }, [meta, query]);
+  const answered = answer.query === query, someone = (answered ? answer.people.find((p) => plain(p.name) === plain(query)) : undefined) ?? ours, person = someone && known[someone.id];
   useEffect(() => { if (someone) void wantPerson(someone.id); }, [someone?.id]);
   const more = useMemo((): Band[] => {
     if (!answered) return [];
@@ -288,6 +308,7 @@ function Results({ query, here, people, open, choose }: { query: string; here: B
           <button key={p.name} onClick={() => choose(p.name)}><span class="heading">{p.name}{p.known.length > 0 && <span class="caption soft">{p.known.join(', ')}</span>}</span><i class="reach-of" /><i class="ring" /></button>
         ))}
       </div>
+      {someone && <PersonBand key={someone.id} id={someone.id} name={someone.name} />}
       <Bands key="here" bands={here} open={open} />
       {more.length > 0 && <>{here.length > 0 && <h2 class="heading beyond">More films</h2>}<Bands key="more" bands={more} open={open} /></>}
       {problem ? <p class="body soft" role="status">{problem}</p> : !answered ? <p class="body soft" role="status">Searching all films</p>
