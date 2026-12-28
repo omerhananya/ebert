@@ -1,0 +1,1003 @@
+{
+  "film": {
+    "title": "City of God",
+    "year": 2002,
+    "director": "Fernando Meirelles",
+    "runtime": 130,
+    "letterboxd": "https://letterboxd.com/film/city-of-god/",
+    "tmdbId": 598
+  },
+  "sources": [
+    {
+      "id": "meirelles-bfi",
+      "person": "Fernando Meirelles",
+      "role": "filmmaker",
+      "job": "director",
+      "outlet": "BFI (interview by Sam Wigley)",
+      "year": 2024,
+      "access": "first-hand",
+      "url": "https://bfi.org.uk/interviews/city-god-phenomenon-new-interview-with-fernando-meirelles"
+    },
+    {
+      "id": "charlone-kingdom",
+      "person": "César Charlone",
+      "role": "filmmaker",
+      "job": "cinematographer",
+      "outlet": "Kingdom of Dreams podcast (transcript)",
+      "year": 2024,
+      "access": "first-hand",
+      "url": "https://kingdomofdreamspodcast.com/episodes/144-the-untold-story-of-city-of-god-with-cinematographer-cesar-charlone/"
+    },
+    {
+      "id": "smith-sightsound",
+      "person": "Paul Julian Smith",
+      "role": "critic",
+      "outlet": "Sight and Sound",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.bfi.org.uk/sight-and-sound/reviews/far-from-glorying-violence-meirelles-shows-us-its-consequences-city-god-reviewed-2003"
+    },
+    {
+      "id": "wsws",
+      "person": "Joanne Laurier",
+      "role": "critic",
+      "outlet": "World Socialist Web Site",
+      "year": 2004,
+      "access": "first-hand",
+      "url": "https://www.wsws.org/en/articles/2004/03/city-m03.html"
+    },
+    {
+      "id": "rodrigues-bigpicture",
+      "person": "Alexandre Rodrigues",
+      "role": "filmmaker",
+      "job": "lead actor (Rocket)",
+      "outlet": "Big Picture Film Club (interview by Gabriel Leão)",
+      "year": 2023,
+      "access": "first-hand",
+      "url": "https://bigpicturefilmclub.com/interview-city-of-gods-alexandre-rodrigues-rocket-20-years-later/"
+    },
+    {
+      "id": "firmino-almapreta",
+      "person": "Leandro Firmino",
+      "role": "filmmaker",
+      "job": "actor (Zé Pequeno)",
+      "outlet": "Alma Preta",
+      "year": 2022,
+      "access": "first-hand",
+      "url": "https://almapreta.com.br/sessao/cultura/leandro-firmino-20-anos-de-resistencia-ao-racismo-no-audiovisual/"
+    },
+    {
+      "id": "meirelles-nitrate",
+      "person": "Fernando Meirelles",
+      "role": "filmmaker",
+      "job": "director",
+      "outlet": "Nitrate Online (interview by KJ Doughton)",
+      "year": 2004,
+      "access": "first-hand",
+      "url": "https://nitrateonline.com/2004/fcityofgod.html"
+    },
+    {
+      "id": "nitrate-review",
+      "person": "KJ Doughton",
+      "role": "critic",
+      "outlet": "Nitrate Online",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://nitrateonline.com/2003/rcityofgod2.html"
+    },
+    {
+      "id": "meirelles-indiewire",
+      "person": "Fernando Meirelles",
+      "role": "filmmaker",
+      "job": "director",
+      "outlet": "IndieWire (interview by Matthew Ross)",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.indiewire.com/features/general/a-veteran-of-the-short-form-makes-a-big-first-splash-fernando-meirelles-discusses-city-of-god-80029/"
+    },
+    {
+      "id": "lins-sesc",
+      "person": "Paulo Lins",
+      "role": "filmmaker",
+      "job": "author of the novel, consultant on the script",
+      "outlet": "SESC São Paulo",
+      "year": 2014,
+      "access": "first-hand",
+      "url": "https://portal.sescsp.org.br/online/artigo/compartilhar/7356_INTERCAMBIO+DE+LINGUAGENS"
+    },
+    {
+      "id": "adoro-atores",
+      "person": "Matheus Nachtergaele",
+      "role": "filmmaker",
+      "job": "actor (Sandro Cenoura)",
+      "outlet": "documentary Cidade de Deus: Oficina de Atores",
+      "year": 2024,
+      "access": "second-hand",
+      "url": "https://www.adorocinema.com/noticias/filmes/noticia-1000100745/",
+      "quotedBy": "AdoroCinema"
+    },
+    {
+      "id": "trilha-dgabc",
+      "person": "Gislaine Gutierre",
+      "role": "critic",
+      "outlet": "Diário do Grande ABC",
+      "year": 2002,
+      "access": "first-hand",
+      "url": "https://www.dgabc.com.br/Noticia/190734/trilha-sonora-de-cidade-de-deus-chega-as-lojas"
+    },
+    {
+      "id": "pinto-dgabc",
+      "person": "Antonio Pinto",
+      "role": "filmmaker",
+      "job": "composer",
+      "outlet": "soundtrack CD liner notes",
+      "year": 2002,
+      "access": "second-hand",
+      "url": "https://www.dgabc.com.br/Noticia/190734/trilha-sonora-de-cidade-de-deus-chega-as-lojas",
+      "quotedBy": "Diário do Grande ABC"
+    },
+    {
+      "id": "rezende-dgabc",
+      "person": "Daniel Rezende",
+      "role": "filmmaker",
+      "job": "editor",
+      "outlet": "Diário do Grande ABC (interview by Patrícia Vilani)",
+      "year": 2004,
+      "access": "first-hand",
+      "url": "https://www.dgabc.com.br/Noticia/160877/-montador-de-cidade-de-deus-compete-em-cannes"
+    },
+    {
+      "id": "lund-irishtimes",
+      "person": "Kátia Lund",
+      "role": "filmmaker",
+      "job": "co-director",
+      "outlet": "The Irish Times (Alex Bellos)",
+      "year": 2004,
+      "access": "first-hand",
+      "url": "https://www.irishtimes.com/culture/looking-for-some-credit-1.1133416"
+    },
+    {
+      "id": "meirelles-moviemaker",
+      "person": "Fernando Meirelles",
+      "role": "filmmaker",
+      "job": "director",
+      "outlet": "MovieMaker (interview by Ryan Mottesheard)",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.moviemaker.com/fernando-mereilles-3284/"
+    },
+    {
+      "id": "silva-estrelando",
+      "person": "Douglas Silva",
+      "role": "filmmaker",
+      "job": "actor (Dadinho)",
+      "outlet": "Estrelando",
+      "year": 2018,
+      "access": "first-hand",
+      "url": "https://www.estrelando.com.br/nota/2018/09/16/douglas-silva-relembra-repercussao-apos-cidade-de-deus---era-engracado-ser-abordado-pelas-pessoas-nas-ruas-230272"
+    },
+    {
+      "id": "seujorge-ofuxico",
+      "person": "Seu Jorge",
+      "role": "filmmaker",
+      "job": "actor (Mané Galinha)",
+      "outlet": "OFuxico",
+      "year": 2022,
+      "access": "first-hand",
+      "url": "https://ofuxico.com.br/cinema-e-serie/ccxp-e-grande-a-luta-para-sobreviver-diz-seu-jorge-sobre-cidade-de-deus/"
+    },
+    {
+      "id": "brazzil-sounds",
+      "person": "Ernest Barteldes",
+      "role": "critic",
+      "outlet": "Brazzil",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://www.brazzil.com/13708-all-the-sounds-of-city-of-god/"
+    },
+    {
+      "id": "nzherald-soundtrack",
+      "person": "Russell Baillie",
+      "role": "critic",
+      "outlet": "NZ Herald",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://nzherald.co.nz/lifestyle/iantonio-pinto-ed-cortezi-city-of-god-soundtrack/G6XZJWXUH2NA5WDXT3MFE5QBQY"
+    },
+    {
+      "id": "japantimes-retro",
+      "person": "Giovanni Fazio",
+      "role": "critic",
+      "outlet": "The Japan Times",
+      "year": 2008,
+      "access": "first-hand",
+      "url": "https://www.japantimes.co.jp/culture/2008/08/01/films/film-reviews/city-of-men"
+    },
+    {
+      "id": "aljazeera-20",
+      "person": "Gabriel Leão",
+      "role": "critic",
+      "outlet": "Al Jazeera",
+      "year": 2022,
+      "access": "first-hand",
+      "url": "https://www.aljazeera.com/opinions/2022/12/27/city-of-god-20-years-on"
+    },
+    {
+      "id": "filmcompanion",
+      "person": "Anupama Chopra",
+      "role": "critic",
+      "outlet": "Film Companion",
+      "year": 2019,
+      "access": "first-hand",
+      "url": "https://www.filmcompanion.in/features/50-films-i-love-fernando-meirelles-city-of-god"
+    },
+    {
+      "id": "retrospect",
+      "person": "Lydia Collier-Wood",
+      "role": "critic",
+      "outlet": "Retrospect Journal (University of Edinburgh student magazine)",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://retrospectjournal.com/2025/11/02/city-of-god-cinema-as-social-commentary/"
+    },
+    {
+      "id": "frame-heyuguys",
+      "person": "Glen Chapman",
+      "role": "critic",
+      "outlet": "HeyUGuys",
+      "year": 2011,
+      "access": "first-hand",
+      "url": "https://www.heyuguys.com/city-of-god-blu-ray-review"
+    },
+    {
+      "id": "film-art",
+      "person": "David Bordwell, Kristin Thompson, and Jeff Smith",
+      "role": "scholar",
+      "outlet": "Film Art: An Introduction, 12th ed., glossary",
+      "year": 2020,
+      "url": "https://search.worldcat.org/isbn/9781260056082",
+      "access": "first-hand"
+    },
+    {
+      "id": "eyeforfilm",
+      "person": "Angus Wolfe Murray",
+      "role": "critic",
+      "outlet": "Eye For Film",
+      "year": 2002,
+      "access": "first-hand",
+      "url": "https://www.eyeforfilm.co.uk/review/city-of-god-film-review-by-angus-wolfe-murray"
+    },
+    {
+      "id": "redbrick",
+      "person": "Cassandra Fong",
+      "role": "critic",
+      "outlet": "Redbrick (University of Birmingham student newspaper)",
+      "year": 2025,
+      "access": "first-hand",
+      "url": "https://www.redbrick.me/redbrick-rewind-city-of-god/"
+    },
+    {
+      "id": "hollywood-interview",
+      "person": "Fernando Meirelles",
+      "role": "filmmaker",
+      "job": "director",
+      "outlet": "The Hollywood Interview (Terry Keefe, first in Venice Magazine)",
+      "year": 2003,
+      "access": "first-hand",
+      "url": "https://thehollywoodinterview.blogspot.com/2010/01/fernando-mereilles-and-city-of-god.html?m=1"
+    }
+  ],
+  "lines": [
+    {
+      "text": "My intention was really to shed some light on this world.",
+      "person": "Fernando Meirelles",
+      "source": "meirelles-bfi"
+    },
+    {
+      "text": "We have to shoot the film as a documentary",
+      "person": "César Charlone",
+      "source": "charlone-kingdom"
+    },
+    {
+      "text": "this is a film about losing control",
+      "person": "Fernando Meirelles",
+      "source": "meirelles-moviemaker"
+    },
+    {
+      "text": "it was the first time that community residents saw themselves represented",
+      "person": "Alexandre Rodrigues",
+      "source": "rodrigues-bigpicture"
+    },
+    {
+      "text": "I didn’t want to use violence as a show.",
+      "person": "Fernando Meirelles",
+      "source": "hollywood-interview"
+    }
+  ],
+  "pillars": {
+    "story": {
+      "title": "A favela seen from inside",
+      "notes": [
+        {
+          "text": "Paulo Lins, who wrote the novel, grew up in the City of God. The film whittles down the novel’s hundreds of characters to a bewildering juvenile horde. Lins says Bráulio Mantovani, the screenwriter, carried the book’s message into the film. Director Fernando Meirelles’ great fear was related to the script.",
+          "spoiler": "none",
+          "sources": [
+            "wsws",
+            "smith-sightsound",
+            "lins-sesc",
+            "meirelles-indiewire"
+          ]
+        },
+        {
+          "text": "Rocket, who provides the unobtrusive voiceover, is a stand-in for Lins and becomes our guide. A fundamentally decent kid, he doesn’t have the stomach to kill. At the other end of the spectrum is Li’l Zé, who kills people for fun.",
+          "spoiler": "light",
+          "sources": [
+            "smith-sightsound",
+            "filmcompanion",
+            "nitrate-review"
+          ]
+        },
+        {
+          "text": "Meirelles says favelas were never seen on Brazilian TV, in films, or soap operas. Alexandre Rodrigues, who plays Rocket, says “it was the first time that community residents saw themselves represented”. Kátia Lund, the co-director, wanted to bring urban violence to debate: in Brazil, no one was talking about it.",
+          "spoiler": "none",
+          "quote": {
+            "text": "it was the first time that community residents saw themselves represented",
+            "source": "rodrigues-bigpicture"
+          },
+          "sources": [
+            "meirelles-bfi",
+            "rodrigues-bigpicture",
+            "lund-irishtimes"
+          ]
+        }
+      ],
+      "after": {
+        "text": "The gang’s first job, a brothel robbery, is shown a second time. Now a gleeful child massacres the victims. The closing shots return to the Runts, children plotting their next killings, and the cycle continues with younger faces. Live by the gun, and you will likely die by it.",
+        "spoiler": "full",
+        "sources": [
+          "smith-sightsound",
+          "retrospect",
+          "japantimes-retro"
+        ]
+      }
+    },
+    "acting": {
+      "title": "The boys never got a script",
+      "notes": [
+        {
+          "text": "Meirelles says the boys never got or read a script. They were told what a scene was about and asked to improvise. Paulo Lins says the boys created the dialogue, with slang of the 2000s. Matheus Nachtergaele, a professional actor, thought it better not to read the script either.",
+          "spoiler": "none",
+          "sources": [
+            "meirelles-bfi",
+            "meirelles-indiewire",
+            "lins-sesc",
+            "adoro-atores"
+          ]
+        },
+        {
+          "text": "Meirelles says 200 boys came to an acting workshop every day. Then Fátima Toledo, a coach from São Paulo, prepared the actors. Douglas Silva, who plays Li’l Dice, was asked how he had the stomach for the part. Silva now puts it down to the preparation with Toledo.",
+          "spoiler": "none",
+          "sources": [
+            "meirelles-nitrate",
+            "silva-estrelando"
+          ]
+        },
+        {
+          "text": "Meirelles calls the actors non-professionals. Rodrigues says they were real actors, and nearly all had a long theatre career. Leandro Firmino, who plays Li’l Zé, says the rest of the cast, unlike him, already had experience in theatre. The performances have a natural, spontaneous realism.",
+          "spoiler": "none",
+          "sources": [
+            "meirelles-bfi",
+            "rodrigues-bigpicture",
+            "firmino-almapreta",
+            "nitrate-review"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Li’l Zé forces a boy to choose which younger boy to kill. César Charlone, the cinematographer, says one kid really suffered, and everybody hugged him when the scene finished. Meirelles remembers a rehearsal: when Fátima Toledo said cut, a crying boy immediately stopped, and went out to play football.",
+        "spoiler": "full",
+        "sources": [
+          "filmcompanion",
+          "charlone-kingdom",
+          "meirelles-nitrate"
+        ]
+      }
+    },
+    "staging": {
+      "title": "Warm, bright, then cool",
+      "notes": [
+        {
+          "text": "The first part is warm, Meirelles says, and even the landscape is more organised. Football is played in the sun among the neat bungalows of the 1960s, under expansive blue skies. When Li’l Zé takes control and starts to sell marijuana, there are many parties and very colourful clothes.",
+          "spoiler": "light",
+          "sources": [
+            "meirelles-indiewire",
+            "smith-sightsound",
+            "retrospect"
+          ]
+        },
+        {
+          "text": "Meirelles says they only used natural light. Even indoors they just put lamps on the wall, and in some shots you can see them. The image is saturated, and black skin gleams in the dark as the young rebels hide out in damp trees.",
+          "spoiler": "light",
+          "sources": [
+            "meirelles-moviemaker",
+            "smith-sightsound"
+          ]
+        },
+        {
+          "text": "Meirelles first meant to shoot in the City of God itself. After drug dealers kidnapped them while they made a short film there, they looked for other communities. These were never paid, but were given computers and soccer fields. Moviegoers glimpse narrow alleyways and poorly constructed homes.",
+          "spoiler": "none",
+          "sources": [
+            "meirelles-bfi",
+            "aljazeera-20"
+          ]
+        }
+      ],
+      "after": {
+        "text": "At Bené’s farewell party, guests even get down to Kung Fu Fighting. Then carnage breaks out to the jerky rhythm of a strobe, and pleasure slides into horror. The frame is drenched in blue until, for a moment, Bené appears bathed in gold. Seconds later, he is gone.",
+        "spoiler": "full",
+        "sources": [
+          "smith-sightsound",
+          "retrospect"
+        ]
+      }
+    },
+    "camera": {
+      "title": "Shot like a documentary",
+      "notes": [
+        {
+          "text": "“We have to shoot the film as a documentary”, César Charlone, the cinematographer, told Meirelles. They had realised it would be impossible to make the kids behave as actors. Meirelles says the cameras would grab what was happening. The handheld cameras rarely rest.",
+          "spoiler": "none",
+          "quote": {
+            "text": "We have to shoot the film as a documentary",
+            "source": "charlone-kingdom"
+          },
+          "sources": [
+            "charlone-kingdom",
+            "meirelles-bfi",
+            "smith-sightsound"
+          ]
+        },
+        {
+          "text": "The first scene is cut quickly: a blade sharpened, a drum beaten, a chicken careering through the slums. There is no establishing shot, but a flurry of flashes. Daniel Rezende, the editor, calls the film carnal, and sensationalist in a good sense. Rezende says the editing works on that.",
+          "spoiler": "light",
+          "sources": [
+            "smith-sightsound",
+            "retrospect",
+            "rezende-dgabc"
+          ]
+        },
+        {
+          "text": "Meirelles says wide shots and landscapes were on 35mm, close-ups and dialogue on 16mm, which was easy, light, and cheaper. Charlone says that one of the producers thought it suicide to mix the two. The shots were very wide for the beginning, Charlone says, and got much tighter later.",
+          "spoiler": "none",
+          "sources": [
+            "meirelles-bfi",
+            "charlone-kingdom"
+          ]
+        }
+      ],
+      "after": {
+        "text": "Meirelles says the beginning is very classic, and “in the end it’s really a mess”. The story is about the state losing control, and the shooting did the same. The last battle is shown largely through Rocket’s viewfinder, an equation of photographic and military sightlines.",
+        "spoiler": "full",
+        "sources": [
+          "meirelles-indiewire",
+          "smith-sightsound"
+        ],
+        "quote": {
+          "text": "in the end it’s really a mess",
+          "source": "meirelles-indiewire"
+        }
+      }
+    },
+    "sound": {
+      "title": "Samba, funk, and percussion",
+      "notes": [
+        {
+          "text": "Antonio Pinto’s earlier films had led to more epic music, with orchestra and emotional themes. None of that would fit in City of God, says Pinto. Instead of rap or other obvious music, Pinto and Ed Côrtes picked out striking songs from the 1960s and 1970s.",
+          "spoiler": "none",
+          "sources": [
+            "pinto-dgabc",
+            "trilha-dgabc"
+          ]
+        },
+        {
+          "text": "The instrumental pieces by Pinto and Côrtes taste of funk and black music, with strong brass, percussion, and a very creative, loose bass. One is a samba-inspired funk that echoes James Brown and Earth, Wind & Fire. The next has more samba percussion, which indicates time passing.",
+          "spoiler": "none",
+          "sources": [
+            "trilha-dgabc",
+            "brazzil-sounds"
+          ]
+        },
+        {
+          "text": "The first scene has a blade sharpened, a drum beaten, and stomping feet. The percussion-driven music is a major generator of the film’s “crackling energy”, and charts the shift through the decades. Scenes are cut to the rhythm of the soundtrack.",
+          "spoiler": "none",
+          "quote": {
+            "text": "crackling energy",
+            "source": "nzherald-soundtrack"
+          },
+          "sources": [
+            "smith-sightsound",
+            "nitrate-review",
+            "nzherald-soundtrack",
+            "japantimes-retro"
+          ]
+        }
+      ],
+      "after": {
+        "text": "As the drug war comes to a climax, the music turns a bit darker, with stark electronic sounds. Seu Jorge, who plays Knockout Ned, sings over the final credits that God has forgotten to look after the people. Seu Jorge sees a film for reflecting on life in neglected areas.",
+        "spoiler": "full",
+        "sources": [
+          "brazzil-sounds",
+          "aljazeera-20",
+          "seujorge-ofuxico"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "name": "Childhood",
+      "words": [
+        "child",
+        "kids",
+        "younger",
+        "boy"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "As the guns get bigger, the thugs get smaller. Murder is a step toward manhood, and the age keeps dropping.",
+          "spoiler": "light",
+          "sources": [
+            "smith-sightsound",
+            "filmcompanion"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "Charlone says kids under seven mix reality with fantasy, and forget about reality once they go into the character.",
+          "spoiler": "none",
+          "sources": [
+            "charlone-kingdom"
+          ]
+        },
+        {
+          "pillar": "staging",
+          "text": "The young Li’l Dice grins, holding a gun beside a football. Innocence and destruction share the same frame.",
+          "spoiler": "light",
+          "sources": [
+            "retrospect"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "The camera watches, unmoving, as a single room passes from one dealer to the next, and the faces get younger.",
+          "spoiler": "light",
+          "sources": [
+            "retrospect"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Violence",
+      "words": [
+        "violence",
+        "violent",
+        "violência"
+      ],
+      "links": [
+        {
+          "pillar": "acting",
+          "text": "Leandro Firmino flashes a dazzling grin even as his character brandishes handguns and whacks his rivals.",
+          "spoiler": "light",
+          "sources": [
+            "nitrate-review"
+          ]
+        },
+        {
+          "pillar": "sound",
+          "text": "The composers chose songs of the period over rap, or any obvious music about the drama of violence.",
+          "spoiler": "none",
+          "sources": [
+            "trilha-dgabc"
+          ]
+        },
+        {
+          "pillar": "story",
+          "text": "Meirelles shows the causes and consequences clearly, almost clinically. Or the violence is all too passively presented, and generates little sympathy for its victims.",
+          "spoiler": "light",
+          "sources": [
+            "smith-sightsound",
+            "wsws"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "Slow-motion shots and jittery close-ups help to glamorise the violence. Or the film pleases the eye, but is no tourism advertisement for the favela.",
+          "spoiler": "none",
+          "sources": [
+            "wsws",
+            "aljazeera-20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Control",
+      "words": [
+        "losing control",
+        "state control",
+        "chaos"
+      ],
+      "links": [
+        {
+          "pillar": "story",
+          "text": "Meirelles says the story is about the state losing control of the area. The neighbourhood becomes a place where laws do not apply.",
+          "spoiler": "light",
+          "sources": [
+            "meirelles-indiewire",
+            "aljazeera-20"
+          ]
+        },
+        {
+          "pillar": "acting",
+          "text": "In the last part, Meirelles says, the actors were never told where to go. They might say different lines in each take.",
+          "spoiler": "light",
+          "sources": [
+            "meirelles-moviemaker"
+          ]
+        },
+        {
+          "pillar": "camera",
+          "text": "By the end, Meirelles says, it was like the crew was losing control of the film. From the outset, speed and fragments signal chaos.",
+          "spoiler": "light",
+          "sources": [
+            "meirelles-moviemaker",
+            "retrospect"
+          ]
+        }
+      ]
+    }
+  ],
+  "during": [
+    {
+      "trigger": "The fleeing chicken",
+      "notice": "The camera at the height of the floor. Charlone followed the chicken with it attached to a pole, watching through goggles.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "nitrate-review",
+        "charlone-kingdom"
+      ]
+    },
+    {
+      "trigger": "A sepia, brownish colour",
+      "notice": "Charlone says Meirelles wanted the first period to look like a spaghetti Western, with very wide lenses to show the landscape.",
+      "pillar": "staging",
+      "spoiler": "none",
+      "sources": [
+        "charlone-kingdom"
+      ]
+    },
+    {
+      "trigger": "The story of the apartment",
+      "notice": "The camera does not move. With each dissolve furniture disappears, walls darken, and the faces get younger.",
+      "pillar": "camera",
+      "spoiler": "light",
+      "sources": [
+        "retrospect"
+      ]
+    },
+    {
+      "trigger": "A freeze on a face",
+      "notice": "Rezende, the editor, says they do it to commit a face to memory, if the character will matter later.",
+      "pillar": "camera",
+      "spoiler": "none",
+      "sources": [
+        "retrospect"
+      ]
+    },
+    {
+      "trigger": "The boys’ dialogues",
+      "notice": "They improvised in rehearsal, then repeated their improvisations. Meirelles says that may be why the film feels so authentic.",
+      "pillar": "acting",
+      "spoiler": "none",
+      "sources": [
+        "meirelles-bfi"
+      ]
+    },
+    {
+      "trigger": "Percussion-driven music",
+      "notice": "How the music charts the shift through the decades.",
+      "pillar": "sound",
+      "spoiler": "none",
+      "sources": [
+        "nzherald-soundtrack"
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "question": "Is it too stylish?",
+      "views": [
+        {
+          "text": "The slick look works to create an inappropriate coolness, and puts up barriers to any serious involvement with the protagonists.",
+          "spoiler": "none",
+          "sources": [
+            "wsws"
+          ]
+        },
+        {
+          "text": "It does seem overly stylised at times, particularly on repeat viewings. The story is a compelling one.",
+          "spoiler": "none",
+          "quote": {
+            "text": "wishing for moments of calm",
+            "source": "frame-heyuguys"
+          },
+          "sources": [
+            "frame-heyuguys"
+          ]
+        },
+        {
+          "text": "The flamboyant array of camera tricks matches the volatile nature of the story.",
+          "spoiler": "none",
+          "quote": {
+            "text": "a visual knockout",
+            "source": "nitrate-review"
+          },
+          "sources": [
+            "nitrate-review"
+          ]
+        },
+        {
+          "text": "Meirelles does not get why people think the film is so stylised. They shot almost all of it handheld, and only used natural light.",
+          "spoiler": "none",
+          "sources": [
+            "meirelles-moviemaker"
+          ]
+        }
+      ]
+    },
+    {
+      "question": "Does it glamorise violence?",
+      "views": [
+        {
+          "text": "To a certain degree. The film also expresses somewhat more the attitude of a tourist than of an angry investigator.",
+          "spoiler": "none",
+          "quote": {
+            "text": "a mesmerized tourist",
+            "source": "wsws"
+          },
+          "sources": [
+            "wsws"
+          ]
+        },
+        {
+          "text": "Far from it. The first truly distressing sequence comes after an hour, and a Hollywood-style shootout after almost two.",
+          "spoiler": "full",
+          "quote": {
+            "text": "remarkably reticent",
+            "source": "smith-sightsound"
+          },
+          "sources": [
+            "smith-sightsound"
+          ]
+        },
+        {
+          "text": "Some might call the film exploitative, but Meirelles does not glamorise the violence. He exposes the conditions that make it inevitable.",
+          "spoiler": "none",
+          "sources": [
+            "retrospect"
+          ]
+        }
+      ]
+    }
+  ],
+  "anecdotes": [
+    {
+      "text": "Meirelles says the chicken scene was completely improvised, and done in one take. They pulled it off by chance. “Maybe the chicken heard that we were improvising.”",
+      "spoiler": "none",
+      "quote": {
+        "text": "Maybe the chicken heard that we were improvising.",
+        "source": "meirelles-nitrate"
+      },
+      "sources": [
+        "meirelles-nitrate"
+      ]
+    },
+    {
+      "text": "Paulo Lins took Meirelles to visit the City of God. They had walked two blocks inside the favela when a guy pointed a big gun at their heads. It made Meirelles think that the book was not bullshit.",
+      "spoiler": "none",
+      "sources": [
+        "meirelles-bfi"
+      ]
+    },
+    {
+      "text": "Leandro Firmino, who plays Li’l Zé, had no great ambitions at first. Firmino turned up at the audition without a shirt, and a friend lent him one so that he could be filmed.",
+      "spoiler": "none",
+      "sources": [
+        "rodrigues-bigpicture",
+        "firmino-almapreta"
+      ]
+    },
+    {
+      "text": "Kátia Lund, the co-director, says she worked on the script from the fourth to the 12th draft, sat next to Meirelles on the set, and went to the edit. “If I was not directing, what was I doing?”",
+      "spoiler": "none",
+      "quote": {
+        "text": "If I was not directing, what was I doing?",
+        "source": "lund-irishtimes"
+      },
+      "sources": [
+        "lund-irishtimes"
+      ]
+    }
+  ],
+  "facts": {
+    "frame": {
+      "ratio": 1.85,
+      "url": "https://viavision.com.au/products/city-of-god-blu-ray"
+    },
+    "sound": [
+      {
+        "word": "pulse",
+        "sources": [
+          "eyeforfilm",
+          "redbrick"
+        ]
+      }
+    ],
+    "acting": []
+  },
+  "reading": [
+    {
+      "title": "The City of God phenomenon: a new interview with Fernando Meirelles",
+      "author": "Sam Wigley",
+      "outlet": "BFI",
+      "year": 2024,
+      "kind": "interview",
+      "minutes": 10,
+      "spoiler": "none",
+      "covers": "The novel, the workshops, filming in the favelas, and the film’s reception.",
+      "paywalled": false,
+      "url": "https://bfi.org.uk/interviews/city-god-phenomenon-new-interview-with-fernando-meirelles",
+      "sources": [
+        "meirelles-bfi"
+      ]
+    },
+    {
+      "title": "Fernando Mereilles",
+      "author": "Ryan Mottesheard",
+      "outlet": "MovieMaker",
+      "year": 2003,
+      "kind": "interview",
+      "minutes": 6,
+      "spoiler": "light",
+      "covers": "Financing, the actors’ workshop, and the three ways of shooting.",
+      "paywalled": false,
+      "url": "https://www.moviemaker.com/fernando-mereilles-3284/",
+      "sources": [
+        "meirelles-moviemaker"
+      ]
+    },
+    {
+      "title": "“Far from glorying in violence, Meirelles shows us its consequences”: City of God reviewed in 2003",
+      "author": "Paul Julian Smith",
+      "outlet": "Sight and Sound",
+      "year": 2003,
+      "kind": "review",
+      "minutes": 4,
+      "spoiler": "full",
+      "covers": "The structure, the style, and the treatment of violence.",
+      "paywalled": false,
+      "url": "https://www.bfi.org.uk/sight-and-sound/reviews/far-from-glorying-violence-meirelles-shows-us-its-consequences-city-god-reviewed-2003",
+      "sources": [
+        "smith-sightsound"
+      ]
+    },
+    {
+      "title": "Sincere, but avoiding difficult questions",
+      "author": "Joanne Laurier",
+      "outlet": "World Socialist Web Site",
+      "year": 2004,
+      "kind": "review",
+      "minutes": 8,
+      "spoiler": "full",
+      "covers": "The style, and the political history outside the film.",
+      "paywalled": false,
+      "url": "https://www.wsws.org/en/articles/2004/03/city-m03.html",
+      "sources": [
+        "wsws"
+      ]
+    },
+    {
+      "title": "City of God: Cinema as Social Commentary",
+      "author": "Lydia Collier-Wood",
+      "outlet": "Retrospect Journal",
+      "year": 2025,
+      "kind": "essay",
+      "minutes": 6,
+      "spoiler": "full",
+      "covers": "Four scenes, their camera work and cutting, and Brazil’s history.",
+      "paywalled": false,
+      "url": "https://retrospectjournal.com/2025/11/02/city-of-god-cinema-as-social-commentary/",
+      "sources": [
+        "retrospect"
+      ]
+    }
+  ],
+  "drewOn": [],
+  "terms": [
+    {
+      "term": "Establishing shot",
+      "definition": "A shot, usually from far off, that shows how the people, the things, and the setting of a scene lie in the space.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Handheld camera",
+      "said": [
+        "handheld cameras"
+      ],
+      "definition": "The camera is held by hand or worn in a harness, with the operator’s body as its support.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Voice-over",
+      "said": [
+        "voiceover"
+      ],
+      "definition": "A voice that speaks over the pictures. It can be someone in the story, thinking or remembering, or someone we never meet.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Dissolve",
+      "definition": "One picture slowly disappears while the next one appears. For a moment they are both there.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Freeze-frame",
+      "said": [
+        "A freeze on a face"
+      ],
+      "definition": "The picture stops, because one frame is repeated over and over.",
+      "sources": [
+        "film-art"
+      ]
+    },
+    {
+      "term": "Wide-angle lens",
+      "said": [
+        "very wide lenses"
+      ],
+      "definition": "A lens that takes in a lot. It makes near and far seem further apart, and bends straight lines near the edges.",
+      "sources": [
+        "film-art"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "what": "Roger Ebert's review (rogerebert.com), Peter Bradshaw's Guardian review, Slant Magazine's review and Meirelles interview, Ivana Bentes's original essays, and Lúcia Nagib's 'Talking Bullets' (Third Text) with its Portuguese version in Novos Estudos.",
+      "why": "Sites refused (403), or the text is not archived or came through only as a binary zip. Worth reading by hand."
+    },
+    {
+      "what": "Hans Michael Anselmo Hess, 'Samba and the descent into violence in City of God', The Soundtrack 10.1; RetroFuturista interview with César Charlone; Daniel Rezende's account of the editing on Medium; Armond White's apparent New York Press review (page shows no author).",
+      "why": "Refused (403) or no byline on the page, so not credited."
+    },
+    {
+      "what": "Ivana Bentes’s own essay on the “cosmetics of hunger” and “tourism in hell”",
+      "why": "It was only found quoted by another scholar, so the position could not be credited to Bentes."
+    },
+    {
+      "what": "AllMusic’s review of the soundtrack, DVD Talk, JoBlo, Screen Daily, Roger Ebert and Slant’s Meirelles interview",
+      "why": "The sites answered 403."
+    }
+  ]
+}
