@@ -384,3 +384,13 @@ test('no line of the poster is left under its fade while one film becomes anothe
   assert.deepEqual(errors, []);
   await own.close();
 });
+
+test('without a connection the names on the shelf stand clear of the dark at its foot', async () => {
+  const { page, phone: own } = await phone({ online: false });
+  await visit(page, '');
+  const names = page.locator('.shelf .voice');
+  await names.first().waitFor();
+  const seen = await names.evaluateAll((all) => all.map((one) => { const words = document.createRange(); words.selectNodeContents(one); const { top, bottom, right } = words.getBoundingClientRect(), place = one.closest('button')!.getBoundingClientRect(); return { name: one.textContent, high: (top - place.top) / place.height, low: (bottom - place.top) / place.height, fits: right <= place.right }; }));
+  for (const one of seen) assert.ok(one.high < 0.15 && one.low < 0.75 && one.fits, JSON.stringify(one));
+  await own.close();
+});

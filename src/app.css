@@ -534,6 +534,9 @@ a.tie { font: 400 1.25rem/1.15 var(--font-voice); }
 .shelf .poster, .row-of .poster { background: none; }
 .row-of [aria-pressed=true] .poster { color: var(--ink); --each: .69; } /* it stands taller, and its name with it */
 .shelf .poster .voice { --wide: calc((min(100vw, 560px) - 20px) / 6); }
+/* A film without a poster is its name, at the top of its place, clear of the dark over the feet. */
+.shelf .poster:not(:has(img)) { display: block; }
+.shelf button .poster .voice { display: block; padding: 6px 4px; color: var(--ink-soft); font-size: min(.8125rem, 14px, (var(--wide) - 8px) / (var(--longest) * .5)); }
 /* The name of a small poster that is not there: as large as its longest word allows, so no word is broken. */
 .shelf .poster .voice, .row-of .poster .voice { padding: 4px; font-size: min(.625rem, 12px, (var(--wide) - 8px) / (var(--longest) * var(--each, .56))); line-height: 1.1; }
 
