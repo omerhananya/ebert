@@ -2,7 +2,7 @@
 import { Fragment, type ComponentChildren, type CSSProperties } from 'preact';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { drawPerson, mix, PERSON, PRINT, UNKNOWN } from './art.ts';
-import { addFilm, findFilm, isWatched, listedAs, listed, type Film } from './library.ts';
+import { addFilm, findFilm, listed, standsAs, type Film, type Stands } from './library.ts';
 import { sourcesFor, type Pack, type Pillar } from './pack.ts';
 import { allOf, around, calledOn, lineageOf, linked, mainWork, makers, personPage, relatives, seriesOf, rolesOf, twoLines, writesToo, type Work } from './people.ts';
 import { directorOf, filmPath, Names, tint, today, Top, useOpenTop } from './parts.tsx';
@@ -109,7 +109,7 @@ export function PersonPage({ film, id, work }: { film?: Film; id: number; work: 
           </ol>
         ) : <p class="body soft" role="status">{reached === null ? 'Looking for the films' : person ? 'TMDB lists no films for them.' : 'The films will show here once you are online.'}</p>}
       </article>
-      <Top back={film?.title ?? 'Films'} film={film} />
+      <Top film={film} />
     </>
   );
   // Without a film the page has the colours of the best known ones.
@@ -149,13 +149,15 @@ export async function openNew({ title, year, tmdbId = null, poster }: Ref) {
   shownAs(added!, poster);
   go(filmPath(added!));
 }
+/** The same as a film's bead, for a screen reader. */
+export const Stand = ({ of }: { of: Stands }) => (of ? <span class="unseen">{of === 'full' ? ', seen' : ', on the watchlist'}</span> : null);
 /** One film in a list: a touch opens it, and its bead is full once it has been seen, and half full on the watchlist. `here` is the film the page is about. */
 export function Made({ credit, known, poster, colour, note, here, children }: { credit: Ref; known?: Film; poster: string | null; colour: string | null; note?: string; here?: boolean; children?: ComponentChildren }) {
-  const { library } = useStore(), seen = !!known && isWatched(library, known), waits = !!known && !seen && !!listedAs(library, known);
+  const stands = standsAs(useStore().library, known);
   const inside = <>
     <span class="poster">{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" loading="lazy" />}</span>
-    <span class="called-it"><span class="voice">{known?.title ?? credit.title}</span><span class="caption soft">{[credit.year, note].filter(Boolean).join(', ')}{(seen || waits) && <span class="unseen">{seen ? ', seen' : ', on the watchlist'}</span>}</span></span>
-    <span class={seen ? 'reach full' : waits ? 'reach half' : 'reach'} aria-hidden="true" />
+    <span class="called-it"><span class="voice">{known?.title ?? credit.title}</span><span class="caption soft">{[credit.year, note].filter(Boolean).join(', ')}<Stand of={stands} /></span></span>
+    <span class={`reach ${stands}`.trim()} aria-hidden="true" />
   </>;
   return (
     <li class={here ? 'this' : undefined} style={{ '--own': colour ?? PRINT } as CSSProperties}>

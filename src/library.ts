@@ -303,6 +303,10 @@ const watchedSince = (library: Library, film: Film, added: string) =>
   (film.markedWatched ?? '') >= added || library.viewings.some((v) => v.filmId === film.id && (v.date ?? '') >= added);
 
 /** Where a film stands: from Letterboxd, added here and still to be sent, or not on the list. */
+/** What a film's bead says: full once it has been seen, half full on the watchlist, and open otherwise. */
+export type Stands = 'full' | 'half' | '';
+export const standsAs = (library: Library, film?: Film): Stands => (!film ? '' : isWatched(library, film) ? 'full' : listedAs(library, film) ? 'half' : '');
+
 export function listedAs(library: Library, film: Film): 'letterboxd' | 'here' | null {
   const entry = library.watchlist.find((w) => w.filmId === film.id);
   if (!entry || watchedSince(library, film, entry.added)) return null;

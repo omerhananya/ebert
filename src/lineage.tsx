@@ -90,7 +90,7 @@ export function Lineage({ film, pack }: { film: Film; pack?: Pack }) {
         ))}
         {!kin.length && !series.length && <p class="body soft" role="status">{reached === null ? 'Looking for the films' : reached ? 'No other films by its makers are known yet.' : 'The films will show here once you are online.'}</p>}
       </Unfolding>
-      <Top back={film.title} film={film} />
+      <Top film={film} />
     </>
   );
 }

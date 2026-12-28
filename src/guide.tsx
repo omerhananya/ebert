@@ -23,11 +23,11 @@ import { posterUrl } from './tmdb.ts';
 export function GuidePage({ page, from }: { page: string; from: string }) {
   useOpenTop();
   const { library } = useStore(), film = library.films.find((f) => f.id === partsOf(from)[0]), look = useLook(film);
-  const chapter = CHAPTERS.find((c) => c.id === page), part = PARTS.find((p) => p.id === page), [over, on] = partsOf(wayUp()), under = over === 'guide' ? CHAPTERS.find((c) => c.id === on)?.name ?? (on === 'glossary' ? 'Glossary' : undefined) : undefined, tail = film ? `/${from}` : '';
+  const chapter = CHAPTERS.find((c) => c.id === page), part = PARTS.find((p) => p.id === page), tail = film ? `/${from}` : '';
   return (
     <>
       <div class="manual">{chapter ? <Lesson key={page} chapter={chapter} tail={tail} /> : part ? <Chapters key={page} part={part} /> : page === 'glossary' ? <Glossary /> : <Front />}</div>
-      {page && <div class="manual-top" style={film && tint(look)}><Top back={under ?? film?.title ?? (chapter ? partOf(page)!.name : 'Guide')} film={under ? undefined : film} /></div>}
+      {page && <div class="manual-top" style={film && tint(look)}><Top film={wayUp().startsWith('film/') ? film : undefined} /></div>}
     </>
   );
 }
@@ -200,7 +200,7 @@ function Films({ films, pillar }: { films: (Named & { text?: string })[]; pillar
         const look = large ? (poster || waits ? 'star' : 'star bare') : 'told-of';
         // What the reader kept there stays on the film's page. Here is only the way to it.
         const kept = known && pillar && isWatched(library, known) ? momentsAbout(library, known.id, pillar)[0] : undefined;
-        return open ? <Fragment key={film.tmdbId}><a class={kept ? `${look} with-moment` : look} {...open}>{inside}</a>{kept && <a class={large ? 'your-moment' : 'your-moment beside'} href={filmPath(known!, pillar)}><i />Your moment, {clockOf(kept.at)}</a>}</Fragment> : <button key={film.tmdbId} class={look} onClick={() => openNew({ ...film, poster })}>{inside}</button>;
+        return open ? <Fragment key={film.tmdbId}><a class={kept ? `${look} with-moment` : look} {...open}>{inside}</a>{kept && <a class={large ? 'your-moment' : 'your-moment beside'} href={filmPath(known!, `edit-${kept.id}`)}><i />Your moment, {clockOf(kept.at)}</a>}</Fragment> : <button key={film.tmdbId} class={look} onClick={() => openNew({ ...film, poster })}>{inside}</button>;
       })}
     </>
   );

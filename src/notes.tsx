@@ -15,7 +15,7 @@ import { Unfolding } from './pages.tsx';
 import { COOL, PALE, WARM, WAVES } from './scene.ts';
 import { wantLook } from './details.ts';
 import { draft, edit, useStore } from './store.ts';
-import { AGAIN, cameFrom, go } from './way.ts';
+import { AGAIN, go, wayUp } from './way.ts';
 
 export function addNote(notes: Note[], filmId: string, text: string, { moment, review, from, pillars, question }: Pick<Note, 'moment' | 'review' | 'from' | 'pillars' | 'question'> = {}) {
   const now = new Date().toISOString();
@@ -86,7 +86,7 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
         <a class="btn primary label" href={filmPath(film, 'write')}>Write a note</a>
         {notes.length > 0 && <div class="all-words">{list(notes)}</div>}
       </Unfolding>
-      <Top back={film.title} film={film} />
+      <Top film={film} />
     </>
   );
 }
@@ -95,7 +95,7 @@ export function NotesPage({ film, pack }: { film: Film; pack?: Pack }) {
 export function Paper({ film, name, sheets, idea, text, write, empty = !text.trim(), onSave, about, under, scored }: { scored?: boolean; film: Film; name: string; about?: ComponentChildren; sheets?: ComponentChildren; idea?: string; text: string; write: (text: string) => void; empty?: boolean; onSave: () => void; under?: ComponentChildren }) {
   return (
     <main class="writing" tabIndex={-1} style={tint(useLook(film))}>
-      <Top back={film.title} film={film} />
+      <Top film={film} />
       <h1>{name}</h1>
       {idea && <p class="body soft">{idea}</p>}
       {scored && <Score film={film} />}
@@ -130,7 +130,7 @@ export function Write({ film, pack, page }: { film: Film; pack?: Pack; page: str
   const last = useRef(''), sheets: Asked[] = [...all.map((q) => ({ id: q.id, text: q.text, from: q })), BLANK], at = sheets.findIndex((sheet) => sheet.id === (question === undefined ? '' : now?.id));
   if (now && question) last.current = now.id;
   const sheet: Asked = question === undefined ? BLANK : { id: now?.id ?? 'own', text: question, from: now ?? QUESTIONS.find((q) => q.text === question) }, beside = (by: number) => sheets[(at + by + sheets.length) % sheets.length];
-  const back = () => go(cameFrom().startsWith(`film/${film.id}/`) ? cameFrom() : filmPath(film, piece ? 'reading' : 'notes')), words = from ? bare(text) : text.trim();
+  const back = () => go(wayUp()), words = from ? bare(text) : text.trim();
   const keep = async (change: (notes: Note[]) => void) => { if (await save(change)) back(); };
   return (
     <Paper film={film} name={from ? 'A line to keep' : review ? 'Impressions' : moment ? `At ${clockOf(note!.at!)}` : 'Your note'} idea={from ? `From “${from.title}” by ${from.author}. Copy it there and paste it here.` : undefined} text={text} write={write} scored={review} empty={!words && (!review || !!note || ratingOf(library, film) === null)}
@@ -201,7 +201,7 @@ function Chapter({ film, words, under }: { film: Film; words: Words[]; under?: P
   const colour = useLook(film).colours[0], lengths = lengthsOf((words.find((w) => !w.from) ?? words[0]).text);
   return (
     <section class="chapter">
-      <a class="chapter-of" href={filmPath(film, 'notes')}>
+      <a class="chapter-of" href={filmPath(film)}>
         <Picture class="slabs" draw={(g, w, h, t) => drawWords(g, w, h, t, lengths, [[14, colour], [31, mix(colour, GROUND, 0.6)]], 11)} />
         <Poster film={film} /><h2 class={film.title.length > 24 ? 'soft-long' : ''}>{printed(film.title)}</h2>
       </a>
@@ -318,7 +318,7 @@ function ByFilm({ films, film, words, turn }: { films: Film[]; film: Film; words
     <div style={tint(look)}>
       <div class={look.fade ? 'opening pale' : 'opening'}>
         <Backdrop key={film.id} film={film} />
-        <header ref={head}><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film, 'notes')}>{printed(film.title)}</a></h1></header>
+        <header ref={head}><h1 style={{ '--letters': film.title.length } as CSSProperties}><a href={filmPath(film)}>{printed(film.title)}</a></h1></header>
       </div>
       <div class="row-of" ref={row}>{films.map((f) => <button key={f.id} aria-label={f.title} aria-pressed={f.id === film.id} onClick={() => turn({ film: f.id })}><Poster film={f} /></button>)}</div>
       {PILLARS.map((p) => { const mine = words.filter((w) => w.pillars.includes(p)); return mine.length > 0 && <section key={p}><Strip pillar={p} film={film} />{mine.map((w) => <Entry key={w.id} film={film} words={w} under={p} />)}</section>; })}

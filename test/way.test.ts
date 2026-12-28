@@ -24,10 +24,10 @@ test('changing tabs never makes the path longer', () => {
 
 test('another film leads back to the very page it was opened from, and on from there', () => {
   let path = walk('', 'film/heat', 'film/heat/person-638-acting', 'film/ran', 'film/ran/camera', 'film/ran/person-5-camera', 'film/dune');
-  assert.deepEqual(path, ['', 'film/heat', 'film/heat/person-638-acting', 'film/ran', 'film/ran/person-5-camera', 'film/dune']);
+  assert.deepEqual(path, ['', 'film/heat', 'film/heat/person-638-acting', 'film/ran', 'film/ran/camera', 'film/ran/person-5-camera', 'film/dune']);
   const seen = [];
   while (path.length > 1) { const to = up(path), then = plan(path, to); assert.equal(then.back, 1); path = then.path; seen.push(path.at(-1)); }
-  assert.deepEqual(seen, ['film/ran/person-5-camera', 'film/ran', 'film/heat/person-638-acting', 'film/heat', '']);
+  assert.deepEqual(seen, ['film/ran/person-5-camera', 'film/ran/camera', 'film/ran', 'film/heat/person-638-acting', 'film/heat', '']);
 });
 
 test('a page of another film goes back to where it was opened, also after moving sideways there', () => {
@@ -81,8 +81,9 @@ test('watching from Tonight ends on the film, one step from Tonight', () => {
   assert.deepEqual(path, ['', 'film/heat']);
 });
 
-test('a page over a missing film still leads to it', () => {
-  assert.equal(up(['', 'film/heat/watch']), 'film/heat');
+test('a page that nothing led to goes back to the one over it', () => {
+  assert.equal(up(['film/heat/watch']), 'film/heat');
+  assert.equal(up(['', 'film/heat/watch']), '');
   assert.deepEqual(above('settings/pictures'), ['settings']);
   assert.deepEqual(walk('', 'tour/ebert', 'tour/films', 'tour/guide'), ['', 'tour/guide']);
   assert.equal(up(['', 'tour/guide']), '');
@@ -94,13 +95,27 @@ test('a page over a missing film still leads to it', () => {
 test('writing leads back to the notes, and the Notebook is a tab', () => {
   assert.equal(up(walk('films', 'film/heat', 'film/heat/notes', 'film/heat/write')), 'film/heat/notes');
   assert.equal(up(walk('films', 'film/heat', 'film/heat/reading', 'film/heat/line-2')), 'film/heat/reading');
-  assert.equal(up(['notebook', 'film/heat/edit-1']), 'film/heat/notes');
   assert.equal(up(walk('notebook', 'film/heat/notes', 'film/heat')), 'notebook');
   assert.deepEqual(walk('films', 'film/heat', 'notebook'), ['notebook']);
 });
 
-test('someone who made the film goes back to the film, and one of their films goes back to them', () => {
+test('someone who made the film goes back to the page that named them, and one of their films goes back to them', () => {
   const path = walk('films', 'film/heat', 'film/heat/camera', 'film/heat/person-638-directing');
-  assert.equal(up(path), 'film/heat');
-  assert.deepEqual(plan(path, 'film/ran').path, ['films', 'film/heat', 'film/heat/person-638-directing', 'film/ran']);
+  assert.equal(up(path), 'film/heat/camera');
+  assert.deepEqual(plan(path, 'film/ran').path, ['films', 'film/heat', 'film/heat/camera', 'film/heat/person-638-directing', 'film/ran']);
+});
+
+test('back takes the last page off, wherever it was opened from', () => {
+  const film = 'film/heat';
+  for (const way of [
+    ['notebook', `${film}/edit-1`], ['notebook', `${film}/notes`], ['notebook', film], ['notebook', 'guide/suspense'], ['', `${film}/watch`],
+    ['films', film, `${film}/camera`, `${film}/person-1-camera`], ['films', film, `${film}/lineage`, `${film}/person-1-directing`, 'film/ran'],
+    ['films', film, `${film}/camera`, `${film}/edit-1`], ['films', film, `${film}/reading`, `${film}/edit-1`], ['', `${film}/moments`, `${film}/edit-1`],
+    ['guide', 'guide/looking', 'guide/close-up', `${film}/edit-1`], ['guide', 'guide/looking', 'guide/close-up', film, `${film}/camera`],
+  ]) {
+    let path = walk(...way);
+    assert.deepEqual(path, way);
+    for (const before of way.slice(0, -1).reverse()) { const then = plan(path, up(path)); assert.equal(then.back, 1); path = then.path; assert.equal(path.at(-1), before); }
+    assert.deepEqual(walk(...way, 'settings'), ['settings']); // one of the five pages in the bar begins anew
+  }
 });

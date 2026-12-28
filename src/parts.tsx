@@ -3,7 +3,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { drawSink, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import { faceOf, keepFace } from './faces.ts';
 import type { Film } from './library.ts';
-import { PILLARS, sourcesFor, voices, type Pack } from './pack.ts';
+import { CHAPTERS, PARTS } from './lessons.ts';
+import { PILLARS, pillarName, sourcesFor, voices, type Pack, type Pillar } from './pack.ts';
 import { isRead, readAt, wantLook, wantLooks, wantMeta } from './details.ts';
 import { state, useStore } from './store.ts';
 import { moving } from './picture.tsx';
@@ -268,16 +269,24 @@ export function Confirm({ ask, sure, wide, onYes }: { ask: string; sure: string;
   );
 }
 
+const PAGES: Record<string, string> = { '': 'Tonight', films: 'Films', guide: 'Guide', notebook: 'Notebook', settings: 'Settings', glossary: 'Glossary', debate: 'Debate', stories: 'Anecdotes', lineage: 'Lineage', reading: 'Reading', notes: 'Notes' };
+/** What a page is called. */
+function nameOf(to: string): string {
+  const [page, id, part = ''] = partsOf(to), who = page === 'person' ? Number(id) : Number(/^person-(\d+)/.exec(part)?.[1]);
+  if (who) return state.people[who]?.name ?? 'the person';
+  if (part.startsWith('theme-')) return 'the theme';
+  if (page === 'film') return (part in PAGES && part) ? PAGES[part] : PILLARS.includes(part as Pillar) ? pillarName(part as Pillar) : state.library.films.find((f) => f.id === id)?.title ?? 'the film';
+  return (page === 'guide' && id && (CHAPTERS.find((c) => c.id === id) ?? PARTS.find((p) => p.id === id))?.name) || PAGES[id ?? page] || PAGES[page] || 'Tonight';
+}
 /**
  * The way back, at the top of every page under a tab. A ribbon runs in from the edge to an arrow, and to the film's poster once `film` is given
- * and shows, with `name` beside it. It goes up one level, and from a film to the page of another film that it was opened from.
+ * and shows, with `name` beside it. It goes to the page this one was opened from, and says so to a screen reader.
  */
-export function Top({ back, film, name, bar }: { back: string; film?: Film; name?: string; bar?: Ref<HTMLDivElement> }) {
-  const { meta, library } = useStore(), [page, id] = partsOf(wayUp());
-  const poster = film && meta[film.id]?.poster, other = page === 'film' && library.films.find((f) => f.id === id);
+export function Top({ film, name, bar }: { film?: Film; name?: string; bar?: Ref<HTMLDivElement> }) {
+  const { meta } = useStore(), poster = film && meta[film.id]?.poster;
   return (
     <div class={bar ? 'top clear' : film ? 'top on' : 'top'} ref={bar}>
-      <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${other ? other.title : back}`}>
+      <a class="back" href={`#/${wayUp()}`} aria-label={`Back to ${nameOf(wayUp())}`}>
         <svg viewBox="0 0 11 18" width="11" height="18" aria-hidden="true"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         {poster && <span class="tile"><img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" /></span>}
       </a>

@@ -47,7 +47,7 @@ export function SettingsPage({ page }: { page: string }) {
         </header>
         {page === 'pictures' ? <Pictures /> : page === 'letterboxd' ? <Letterboxd /> : page === 'backup' ? <Keep /> : <Settings />}
       </div>
-      {inside && <div class="manual-top"><Top back="Settings" /></div>}
+      {inside && <div class="manual-top"><Top /></div>}
     </>
   );
 }

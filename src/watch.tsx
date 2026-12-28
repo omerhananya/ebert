@@ -72,7 +72,7 @@ function Swiped({ film, pack, name, parts, on }: { film: Film; pack?: Pack; name
         ))}
       </div>
       <a class="btn primary label" href={filmPath(film, on[1] || undefined)}>{on[0]}</a>
-      <Top back={film.title} />
+      <Top />
     </main>
   );
 }
@@ -181,7 +181,7 @@ export function Moments({ film }: { film: Film }) {
         ))}
       </ol>
       <a class="btn primary label" href={filmPath(film, 'stayed')}>Impressions</a>
-      <Top back={film.title} />
+      <Top />
     </main>
   );
 }
@@ -215,7 +215,7 @@ export function WhereNext({ film }: { film: Film }) {
         {other && <li><a class="to-film" href={filmPath(other.film)}><i data-full={0} /><span class="small-poster"><Poster film={other.film} /></span><span><span class="title">{other.film.title}</span><span class="caption soft">{why}</span></span></a></li>}
       </ol>
       <a class="btn primary label" href={filmPath(film)}>Done for tonight</a>
-      <Top back={film.title} />
+      <Top />
     </main>
   );
 }
