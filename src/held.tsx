@@ -37,9 +37,10 @@ export function LongPress() {
   const [hold, setHold] = useState<Hold | null>(null);
   useEffect(() => {
     let wait: ReturnType<typeof setTimeout> | undefined, at = { x: 0, y: 0 }, ended = () => {}, taken = false, telling = false;
-    const open = (target: Element, y: number) => {
-      const found = !document.querySelector('dialog[open]') && heldAt(target);
-      if (!found) return false;
+    /** What the finger came down on. The menu is about that, whatever has come to stand there since. */
+    let under: ReturnType<typeof heldAt> = null;
+    const open = (found: ReturnType<typeof heldAt>, y: number) => {
+      if (!found || document.querySelector('dialog[open]')) return false;
       const picture = found.box.querySelector('img')?.getBoundingClientRect(), own = getComputedStyle(found.box.querySelector('.reach') ?? found.box).getPropertyValue('--own').trim();
       setHold({ held: found.held, colour: own || PRINT, y, from: picture && picture.width > 0 && picture.width < 160 ? picture : null });
       return true;
@@ -49,14 +50,15 @@ export function LongPress() {
       stop();
       taken = false;
       const target = e.target as Element;
-      if (!e.isPrimary || e.button || !heldAt(target)) return;
+      under = e.isPrimary && !e.button ? heldAt(target) : null;
+      if (!under) return;
       at = { x: e.clientX, y: e.clientY };
       // Once the page is held, the same finger no longer scrolls it.
       const rest = (t: Event) => { if (taken) t.preventDefault(); };
       target.addEventListener('touchmove', rest, { passive: false });
       ended = () => target.removeEventListener('touchmove', rest);
       wait = setTimeout(() => {
-        if (!open(target, at.y)) return;
+        if (!open(under, at.y)) return;
         taken = true;
         // Whatever this finger had begun on the page, such as a swipe along the shelf, is over.
         telling = true;
@@ -65,11 +67,11 @@ export function LongPress() {
       }, LONG);
     };
     const move = (e: PointerEvent) => { if (!taken && Math.hypot(e.clientX - at.x, e.clientY - at.y) > SLIPS) stop(); };
-    const up = () => { if (!telling) stop(); };
+    const up = () => { if (!telling) { stop(); under = null; } };
     // Lifting the finger is not a touch on what lies under it.
     const click = (e: MouseEvent) => { if (!taken) return; taken = false; e.preventDefault(); e.stopImmediatePropagation(); };
     // Android's own long press, and the right button of a mouse.
-    const menu = (e: MouseEvent) => { if (!taken && open(e.target as Element, e.clientY)) { stop(); taken = !!(e as PointerEvent).pointerType && (e as PointerEvent).pointerType !== 'mouse'; } };
+    const menu = (e: MouseEvent) => { if (!taken && open(under ?? heldAt(e.target as Element), e.clientY)) { stop(); taken = !!(e as PointerEvent).pointerType && (e as PointerEvent).pointerType !== 'mouse'; } };
     addEventListener('pointerdown', down, true); addEventListener('pointermove', move, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
     addEventListener('click', click, true); addEventListener('contextmenu', menu, true); addEventListener('scroll', stop, true);
     return () => {

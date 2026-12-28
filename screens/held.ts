@@ -147,3 +147,24 @@ test('asking for a pack in the menu fills the same ribbon as on the page of the 
   await gone(page);
   await own.close();
 });
+
+test('resting on a film in the row of Tonight brings up its own menu, and the film shown stays', async () => {
+  const { page, phone: own, errors } = await phone();
+  await visit(page, '');
+  await page.locator('.shelf button').first().waitFor();
+  await page.evaluate(() => { Element.prototype.setPointerCapture = () => {}; }); // the finger here is made up
+  const names = () => page.locator('.shelf button').evaluateAll((all) => all.map((b) => b.getAttribute('aria-label')));
+  const large = () => page.locator('.tonight .large').getAttribute('data-hold');
+  const row = await names(), shown = await large();
+  await press(page.locator('.shelf button'));
+  await menu(page).waitFor();
+  assert.equal(await menu(page).getAttribute('aria-label'), row[0]);
+  assert.deepEqual([await names(), await large()], [row, shown]);
+  await page.keyboard.press('Escape'); await gone(page);
+  assert.deepEqual([await names(), await large()], [row, shown]);
+  await press(page.locator('.shelf button'), 80); // a touch
+  await until('the film is shown', async () => (await large()) !== shown);
+  assert.notEqual((await names())[0], row[0]);
+  assert.deepEqual(errors, []);
+  await own.close();
+});

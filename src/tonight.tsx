@@ -191,7 +191,7 @@ function Evening({ films, at, row: stood, show }: { films: Film[]; at: number; r
   // Left alone, it goes on to the next film. Any touch starts the wait again, and with the animations off it stays.
   const [touches, setTouches] = useState(0);
   const next = useRef(() => {});
-  next.current = () => { if (moving() && !document.hidden && !began.current && !held.current && !document.querySelector('.tonight :focus-visible')) pick((aim() + 1) % many); };
+  next.current = () => { if (moving() && !document.hidden && !began.current && !held.current && !document.querySelector('dialog[open]') && !document.querySelector('.tonight :focus-visible')) pick((aim() + 1) % many); };
   useEffect(() => {
     if (many < 2) return;
     const timer = setInterval(() => next.current(), STAYS);
@@ -206,11 +206,11 @@ function Evening({ films, at, row: stood, show }: { films: Film[]; at: number; r
     rise(one.id);
     go(filmPath(one));
   };
-  // A finger on the shelf shows the film under it, and goes on to the next as it slides. Then the one it has left goes back to its place.
+  // A touch on the shelf shows the film under it once the finger is lifted, so that one that rests there can bring up the menu. A finger that slides shows each film it comes to, and the one it has left goes back to its place.
   const over = (e: PointerEvent) => {
     const x = e.clientX - row.current!.getBoundingClientRect().left;
     const place = ([...row.current!.children] as HTMLElement[]).findIndex((c) => x >= c.offsetLeft - 2 && x < c.offsetLeft + c.offsetWidth + 2);
-    if (place < 0 || place === touched.current || (touched.current >= 0 && Math.abs(e.clientX - down.current) < 8)) return;
+    if (place < 0 || place === touched.current) return;
     if (touched.current < 0) before.current = places.current;
     const again = touched.current < 0 && place === tapped.current.place && performance.now() - tapped.current.at < TWICE;
     touched.current = place;
@@ -285,10 +285,10 @@ function Evening({ films, at, row: stood, show }: { films: Film[]; at: number; r
       </section>
       {many > 1 && (
         <div class="shelf" role="group" aria-label="Films for tonight" ref={row}
-          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); held.current = true; touched.current = -1; down.current = e.clientX; over(e); }}
-          onPointerUp={() => { held.current = false; if (opens.current) { opens.current = false; open(); } }}
+          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); held.current = true; touched.current = -1; opens.current = false; down.current = e.clientX; }}
+          onPointerUp={(e) => { if (!held.current) return; held.current = false; if (touched.current < 0) over(e); if (opens.current) { opens.current = false; open(); } }}
           onPointerCancel={() => { held.current = opens.current = false; }}
-          onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) over(e); }}>
+          onPointerMove={(e) => { if (held.current && Math.abs(e.clientX - down.current) >= 8) over(e); }}>
           {places.current.map((id, i) => <Place key={i} film={films.find((f) => f.id === id)!} pick={() => pick(films.findIndex((f) => f.id === id))} />)}
         </div>
       )}
