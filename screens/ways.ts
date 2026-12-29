@@ -512,6 +512,9 @@ test('a swipe on a page with beads goes to the one beside it, from the first one
     await slide(page, main, -120, { fast: true }); await to(`film/${FILM}/staging`); await still(`film/${FILM}/staging`);
     await slide(page, main, 190); await to(`film/${FILM}/acting`); await still(`film/${FILM}/acting`);
     await slide(page, main, 190); await to(`film/${FILM}/story`); await still(`film/${FILM}/story`);
+    // A swipe that begins at the very edge does the same, and only on the first page leads back to where it was opened from.
+    await slide(page, main, -190); await to(`film/${FILM}/acting`); await still(`film/${FILM}/acting`);
+    assert.equal((await slide(page, main, 190, { x: 8 })).standing, 0); await to(`film/${FILM}/story`); await still(`film/${FILM}/story`);
     // From the first the whole page goes, and the one it was opened from lies under it.
     assert.equal((await slide(page, main, 190)).standing, motion === 'reduce' ? 0 : 2);
     await to(`film/${FILM}`);
@@ -525,6 +528,13 @@ test('a swipe on a page with beads goes to the one beside it, from the first one
     const next = names[names.indexOf('#/guide/crosscutting') + 1] ?? names.at(-2)!;
     await slide(page, main, names.at(-1) === '#/guide/crosscutting' ? 190 : -190);
     await page.waitForFunction((hash) => location.hash === hash, next);
+    await visit(page, 'guide');
+    const [first, second] = names;
+    await move(page, first.slice(2)); await page.waitForTimeout(500);
+    for (const x of [8, 200]) {
+      await slide(page, main, -190); await to(second.slice(2)); await still(second.slice(2));
+      await slide(page, main, 190, { x }); await to(first.slice(2)); await still(first.slice(2));
+    }
     // The way back stays where it is on a theme too, whose page has a ground of its own.
     await visit(page, `film/${FILM}/theme-1`);
     const top = await page.locator('.top').first().elementHandle(), stands = page.evaluate((el) => new Promise<number>((done) => { let most = 0; const from = el!.getBoundingClientRect().left, look = () => { if (el!.isConnected) most = Math.max(most, Math.abs(el!.getBoundingClientRect().left - from)); }; const every = setInterval(look, 10); setTimeout(() => { clearInterval(every); done(most); }, 900); }), top);

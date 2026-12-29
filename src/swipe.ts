@@ -1,5 +1,5 @@
 // Two swipes. Anywhere on a page that has others beside it, one goes to the next of them, and the beads on the bar go along.
-// The other goes back, from the left edge, or from anywhere on the first of such pages. The page goes with the finger, and the one it came from already lies under it.
+// The other goes back: from the left edge of a page that has none before it, or from anywhere on the first of such pages. The page goes with the finger, and the one it came from already lies under it.
 // The phone's own swipe moves two photographs and then changes the page, which feels like a browser.
 import { EASE_COMES, EASE_GOES, GOES, QUICK } from './motion.ts';
 import { moving, setTime, timeNow } from './picture.tsx';
@@ -67,12 +67,14 @@ export function keepSwipe() {
     under!.box.style.transform = `translate3d(${(x - innerWidth) * LAG}px, 0, 0)`;
     (under!.box.firstElementChild as HTMLElement).style.opacity = String(0.4 + (0.6 * x) / innerWidth);
   };
+  /** Whether a page lies before this one on its bar. Then even a swipe from the edge goes there, and not back to where they were opened from. */
+  const before = () => !!bar?.has(-1) && !!document.querySelector('main.sideways');
   const start = (e: TouchEvent) => {
     if (landing) { if (e.cancelable) e.preventDefault(); return; }
     const { clientX: x, clientY: y } = e.touches[0];
     if (e.touches.length > 1) { if (now?.way === 'beside') letGo(now, false); now = null; return; }
     const main = document.querySelector('main.screen'), edge = x <= EDGE, on = e.target as Element;
-    if (!main || document.querySelector('dialog[open]') || (edge ? !moving() || !above(route()).length : !bar || !main.contains(on) || isOwn(on))) return;
+    if (!main || document.querySelector('dialog[open]') || on.closest('.rail') || (edge ? !before() && (!moving() || !above(route()).length) : !bar || !main.contains(on) || isOwn(on))) return;
     if (edge) e.preventDefault(); // or the phone's own swipe would begin
     now = { x, y, edge, way: '', by: 0, parts: [], last: y, at: e.timeStamp, speed: 0 };
   };
@@ -81,14 +83,14 @@ export function keepSwipe() {
     const { clientX, clientY } = e.touches[0], x = clientX - now.x, y = clientY - now.y;
     if (!now.way) {
       if (Math.hypot(x, y) < STRAYS) return;
-      if (now.edge) now.way = x > Math.abs(y) ? 'back' : 'read';
+      if (now.edge) { now.by = -1; now.way = x <= Math.abs(y) ? 'read' : before() ? 'beside' : 'back'; }
       else {
         now.by = x < 0 ? 1 : -1;
         // Up and down is the phone's own, and after the last page there is nothing.
         if (Math.abs(x) <= Math.abs(y) || !bar || document.querySelector('dialog[open]') || (now.by > 0 && !bar.has(1))) { now = null; return; }
         now.way = bar.has(now.by) ? 'beside' : moving() ? 'back' : 'away';
-        if (now.way === 'beside' && moving()) now.parts = [...document.querySelectorAll<HTMLElement>(BESIDE)];
       }
+      if (now.way === 'beside' && moving()) now.parts = [...document.querySelectorAll<HTMLElement>(BESIDE)];
       now.last = now.way === 'read' ? clientY : clientX;
       if (now.way === 'back') {
         now.page = still();
