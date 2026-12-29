@@ -1,8 +1,8 @@
 // What a long press on a film, or on something the reader wrote, brings up: the few things to do with it, without leaving the page.
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { PRINT } from './art.ts';
-import { shownAs } from './details.ts';
+import { UNKNOWN } from './art.ts';
+import { shownAs, strangerLook, wantShades } from './details.ts';
 import { markWatched, useRequest } from './film.tsx';
 import { addFilm, addToWatchlist, begun, choose, clockOf, findFilm, isWatched, lastSeen, listed, listedAs, pillarsOf, viewingsOf, type Film, type Library, type Note } from './library.ts';
 import { pillarName } from './pack.ts';
@@ -22,7 +22,7 @@ const SEEN = 520; // ms for which a bead that was just filled can be seen, befor
 
 /** What lies under the finger: a film on this phone, one that is not on it yet, or a note. */
 type Held = { film: string } | { named: Named } | { note: string };
-interface Hold { held: Held; colour: string; from: DOMRect | null; y: number }
+interface Hold { held: Held; from: DOMRect | null; y: number }
 
 function heldAt(target: Element): { held: Held; box: HTMLElement } | null {
   const box = target.closest<HTMLElement>('[data-hold], [data-named], a[href^="#/film/"]');
@@ -42,8 +42,8 @@ export function LongPress() {
     let under: ReturnType<typeof heldAt> = null;
     const open = (found: ReturnType<typeof heldAt>, y: number) => {
       if (!found || document.querySelector('dialog[open]')) return false;
-      const picture = found.box.querySelector('img')?.getBoundingClientRect(), own = getComputedStyle(found.box.querySelector('.reach') ?? found.box).getPropertyValue('--own').trim();
-      setHold({ held: found.held, colour: own || PRINT, y, from: picture && picture.width > 0 && picture.width < 160 ? picture : null });
+      const picture = found.box.querySelector('img')?.getBoundingClientRect();
+      setHold({ held: found.held, y, from: picture && picture.width > 0 && picture.width < 160 ? picture : null });
       return true;
     };
     const stop = () => { clearTimeout(wait); ended(); ended = () => {}; };
@@ -84,7 +84,7 @@ export function LongPress() {
   return hold && <Menu key={JSON.stringify(hold.held)} hold={hold} onClose={() => setHold(null)} />;
 }
 
-function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClose: () => void }) {
+function Menu({ hold: { held, from, y }, onClose }: { hold: Hold; onClose: () => void }) {
   const { library } = useStore(), box = useRef<HTMLDialogElement>(null), inside = useRef<HTMLDivElement>(null), leaving = useRef(0), still = !moving();
   // A note that has just been deleted is still read on the way out.
   const [note] = useState(() => 'note' in held ? library.notes.find((n) => n.id === held.note) : undefined);
@@ -140,7 +140,7 @@ function Menu({ hold: { held, colour, from, y }, onClose }: { hold: Hold; onClos
     leave();
   };
   return (
-    <dialog class={still ? 'long-press still' : 'long-press'} ref={box} aria-label={note ? 'Your note' : film?.title ?? ('named' in held ? held.named.title : '')} style={{ '--own': colour } as CSSProperties}
+    <dialog class={still ? 'long-press still' : 'long-press'} ref={box} aria-label={note ? 'Your note' : film?.title ?? ('named' in held ? held.named.title : '')}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClickCapture={(e) => { if (swiped.current) { swiped.current = false; e.preventDefault(); e.stopPropagation(); } }}
       onCancel={(e) => { e.preventDefault(); leave(); }} onClick={(e) => { if (!(e.target as Element).closest('button, .score, .held-note')) leave(); }}>
       <div class="haze" tabIndex={-1} autofocus />
@@ -189,7 +189,10 @@ const list = (l: Library, id: string, on: boolean) => { if (on) addToWatchlist(l
 
 /** A film that is not on this phone yet. It comes onto it with the first thing that is said of it. */
 function OfNew({ named, leave }: { named: Named; leave: Leave }) {
-  const { title, year, tmdbId = null, poster, released } = named, [chosen, setChosen] = useState('');
+  const { title, year, tmdbId = null, poster, released } = named, [chosen, setChosen] = useState(''), { shades } = useStore();
+  // Its own colour, as for any other film, and never that of the page it was found on. Until it has been read, a grey.
+  const colour = (poster && (strangerLook(poster)?.colours[0] ?? shades[poster])) || UNKNOWN.colours[0];
+  useEffect(() => { if (poster) void wantShades([poster]); }, [poster]);
   // What it will be on this phone, so that what is asked for now is known as its own later.
   const [film] = useState(() => addFilm([...state.library.films], { title, year, tmdbId })), request = useRequest(film, released), [asks] = useState(request.can && !request.done);
   const take = (name: string, change: (l: Library, film: Film) => void = () => {}, after = SEEN) => {
@@ -200,13 +203,13 @@ function OfNew({ named, leave }: { named: Named; leave: Leave }) {
     leave(after, () => void edit((l) => { added = addFilm(l.films, { title, year, tmdbId }); change(l, added); }).then(() => { if (added) shownAs(added, poster); }));
   };
   return (
-    <>
+    <div style={{ '--own': colour } as CSSProperties}>
       <Head title={title} says={String(year ?? '')}><span class="poster">{poster && <img src={posterUrl(poster, 342)} alt="" crossOrigin="anonymous" />}</span></Head>
       <Row on={chosen === 'Tonight'} onPick={() => take('Tonight', (l, film) => choose(l, film.id, today()))}>Tonight</Row>
       <Row on={chosen === 'Watchlist'} onPick={() => take('Watchlist', (l, film) => addToWatchlist(l, film.id, today()))}>Watchlist</Row>
       <Row on={chosen === 'Watched'} onPick={() => take('Watched', (_, film) => { Object.assign(film, { markedWatched: today(), markedAt: new Date().toISOString() }); })}>Watched</Row>
       {asks && <Ask request={request} onSent={() => take('Request', undefined, SEEN * 2)} />}
-    </>
+    </div>
   );
 }
 

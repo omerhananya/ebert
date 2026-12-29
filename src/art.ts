@@ -65,6 +65,8 @@ export interface Look {
   hills: number[][];
   /** The colour its lower part sinks through, when that part is light. */
   fade?: string | null;
+  /** How much of each colour is on it, as `paintOf` says. One read by an older version has none. */
+  paint?: number[];
   /** The part of it that a band on the Films page shows. */
   place?: Place;
 }
@@ -99,10 +101,28 @@ export function palette(pixels: RGB[]): string[] {
   return filled(pixels, strong.length ? strong : strongest(pixels, 0.25, 0.15));
 }
 /** Lightness and the two axes of colour as the eye sees them, and back. */
-function toSeen(colour: string): RGB {
-  const [r, g, b] = rgb(colour).map((v) => (v / 255 > 0.04045 ? ((v / 255 + 0.055) / 1.055) ** 2.4 : v / 255 / 12.92));
+const toSeen = (colour: string) => seenAs(rgb(colour));
+function seenAs(colour: RGB): RGB {
+  const [r, g, b] = colour.map((v) => (v / 255 > 0.04045 ? ((v / 255 + 0.055) / 1.055) ** 2.4 : v / 255 / 12.92));
   const l = Math.cbrt(0.4122 * r + 0.5363 * g + 0.0514 * b), m = Math.cbrt(0.2119 * r + 0.6807 * g + 0.1074 * b), s = Math.cbrt(0.0883 * r + 0.2817 * g + 0.63 * b);
   return [0.2105 * l + 0.7936 * m - 0.0041 * s, 1.978 * l - 2.4286 * m + 0.4506 * s, 0.0259 * l + 0.7828 * m - 0.8087 * s];
+}
+/**
+ * How much colour a poster shows, by eighths of the colour wheel and then as white: how much of it each covers, and how strong it is there. Black and grey count for nothing.
+ * Its three strongest colours do not say this, because they can come from a few red letters on black.
+ */
+export function paintOf(pixels: RGB[]): number[] {
+  const paint = Array<number>(9).fill(0);
+  for (const pixel of pixels) {
+    const [light, a, b] = seenAs(pixel), strong = Math.hypot(a, b);
+    if (strong > 0.05) {
+      // A colour between two eighths counts for both, by how near it is to each.
+      const at = (Math.atan2(b, a) / Math.PI * 4 + 8) % 8, low = Math.floor(at) % 8, part = at - Math.floor(at);
+      paint[low] += strong * 5 * (1 - part);
+      paint[(low + 1) % 8] += strong * 5 * part;
+    } else if (light > 0.8) paint[8] += 0.4;
+  }
+  return paint.map((sum) => Math.round(sum / pixels.length * 1000) / 1000);
 }
 function fromSeen([light, a, b]: RGB): string {
   const l = (light + 0.3963 * a + 0.2158 * b) ** 3, m = (light - 0.1056 * a - 0.0639 * b) ** 3, s = (light - 0.0895 * a - 1.2915 * b) ** 3;

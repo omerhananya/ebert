@@ -399,10 +399,10 @@ export type Turns = Record<string, number>;
 /** Whether a film can be watched by a day. With only a year it counts from the end of that year, and with neither not at all. */
 export const isOut = (film: Film, released: string | null | undefined, day: string) => (released ?? (film.year ? `${film.year}-12-31` : '9999')) <= day;
 
-/** `out` is false for a film that cannot be watched yet. */
-type Details = (film: Film) => { director?: string; runtime?: number | null; out?: boolean };
+/** `out` is false for a film that cannot be watched yet, and `paint` how much of each colour is on its poster. */
+type Details = (film: Film) => { director?: string; runtime?: number | null; out?: boolean; paint?: number[] };
 
-/** Up to three films to suggest from `left`, each for one plain reason. */
+/** Up to three films to suggest from `left`, each for one plain reason. Fewer when there is no reason for more. */
 export function picks(library: Library, left: Film[], details: Details): Film[] {
   left = [...left];
   const chosen: Film[] = [];
@@ -421,21 +421,40 @@ export function picks(library: Library, left: Film[], details: Details): Film[] 
   if (short.length > 1) take(short[0]);
   const oldest = [...library.watchlist].sort((a, b) => a.added.localeCompare(b.added)).map((w) => left.find((f) => f.id === w.filmId)).filter((f) => !!f);
   if (oldest.length > 1) take(oldest[0]);
-  while (left.length && chosen.length < 3) take(left[0]);
   return chosen;
 }
 
-/** The films on Tonight, the large one first: the film he chose, the one the last evening `led` to, the suggestions, then the watchlist. A film just taken off tonight goes last.
+/** The films of `from` that bring the most colour to those that are there, best first. More of a colour that is there already counts for less than a new one. Where nothing is known of their posters, they stay in their order. */
+export function colourful(there: Film[], from: Film[], many: number, paint: (film: Film) => number[] | undefined): Film[] {
+  const sum: number[] = [], left = [...from], out: Film[] = [];
+  const add = (film: Film) => paint(film)?.forEach((part, i) => { sum[i] = (sum[i] ?? 0) + part; });
+  const brings = (film: Film) => (paint(film) ?? []).reduce((all, part, i) => all + Math.sqrt((sum[i] ?? 0) + part) - Math.sqrt(sum[i] ?? 0), 0);
+  there.forEach(add);
+  while (left.length && out.length < many) {
+    const gains = left.map(brings), [film] = left.splice(gains.indexOf(Math.max(...gains)), 1);
+    out.push(film);
+    add(film);
+  }
+  return out;
+}
+
+/** The films on Tonight, the large one first: the film he chose, the one the last evening `led` to, the suggestions, then those of the watchlist that bring the most colour. A film just taken off tonight goes last.
  * One that is not out yet is here only if he chose it.
- * `turns` has the visit at which a film last stood here. Those that have waited longest come first, so that each visit brings others. */
-export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}, led?: string, turns: Turns = {}): Film[] {
+ * `turns` has the visit at which a film last stood here. Those that have waited longest come first, so that each visit brings others. `stood` are the films of this visit so far, which stay. */
+export function evening(library: Library, packs: Packs, details: Details, passed: ReadonlySet<string> = new Set(), asked: Asked = {}, led?: string, turns: Turns = {}, stood: string[] = []): Film[] {
   const chosen = library.films.filter((f) => f.id === library.pinned), all = watchlist(library, packs, asked, (f) => details(f).out !== false).filter((f) => !chosen.includes(f));
   const turn = (f: Film) => turns[f.id] ?? 0, last = Math.max(0, ...Object.values(turns));
   const left = all.filter((f) => !passed.has(f.id)).sort((a, b) => turn(a) - turn(b));
   // Suggestions come from what the person put there, and only without any of that from the packs that fill it up.
   const own = left.filter((f) => f.id in asked || listedAs(library, f));
   const from = own.length ? own : left, waited = from.filter((f) => turn(f) === turn(from[0]));
-  return [...new Set([...chosen, ...left.filter((f) => f.id === led && (!last || turn(f) < last)), ...picks(library, waited, details), ...left, ...all])].slice(0, TONIGHT);
+  const first = [...chosen, ...left.filter((f) => f.id === led && (!last || turn(f) < last)), ...stood.flatMap((id) => left.find((f) => f.id === id) ?? [])];
+  const reasoned = [...new Set([...first, ...(stood.length ? [] : picks(library, waited, details))])], others = left.filter((f) => !reasoned.includes(f));
+  // Colour chooses among the half that has waited longest. Whoever it passes over stays there, and in time comes as the shortest or the one waiting longest.
+  const half = others.slice(0, Math.max(TONIGHT, Math.ceil(left.length / 2)));
+  const paint = (f: Film) => details(f).paint, seven = [...new Set([...reasoned, ...colourful(reasoned, half, TONIGHT - reasoned.length, paint), ...all])].slice(0, TONIGHT);
+  // The first is shown large, so without a film that has to be first it is the most colourful of them.
+  return first.length ? seven : [...new Set([...colourful([], seven.filter((f) => !passed.has(f.id)), 1, paint), ...seven])];
 }
 
 /** Names or words in a sentence: "A and B", or "A, B, and C". */

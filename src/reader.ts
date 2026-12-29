@@ -1,5 +1,5 @@
 // What is worked out from the points of a poster. It takes a phone a while, so it happens beside the page, in reader.worker.ts.
-import { fadeOf, hills, palette, pastels, READ, type Look } from './art.ts';
+import { fadeOf, hills, paintOf, palette, pastels, READ, type Look } from './art.ts';
 import { pickPoster, placeOf, type Pixels } from './pick.ts';
 
 /** The copies of a poster that its look is read from. `source` is the poster its colours come from, if that is another one. */
@@ -17,5 +17,6 @@ export async function work(task: Task, get: Fetch, rest: Rest): Promise<unknown>
   await rest();
   const colours = palette((source ? rowsOf(source) : rows).flat());
   await rest();
-  return { read: READ, poster, fade: fadeOf(rows, colours), colours: pastels(colours), hills: hills(rowsOf(tiny)), ...(band && { place: await placeOf(band.small, band.large, clean, rest) }) } satisfies Look;
+  const few = rowsOf(tiny);
+  return { read: READ, poster, fade: fadeOf(rows, colours), colours: pastels(colours), hills: hills(few), paint: paintOf(few.flat()), ...(band && { place: await placeOf(band.small, band.large, clean, rest) }) } satisfies Look;
 }
