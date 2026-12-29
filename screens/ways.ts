@@ -372,6 +372,54 @@ test('a poster on Tonight never shows its bare edge, also when the phone draws n
   await own.close();
 });
 
+test('a poster on Tonight reaches down to the words, also when its title begins far above them', async () => {
+  for (const height of [667, 852]) {
+    const { page, phone: own, errors } = await phone({ height });
+    const ids: Record<string, number> = { Heat: 9001, Ran: 9002 };
+    let answers = true;
+    await page.route((url) => url.href.startsWith(API), (route) => {
+      const headers = { 'access-control-allow-origin': '*' };
+      if (new URL(route.request().url()).pathname.startsWith('/posters/')) return route.fulfill({ headers, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513"><rect width="342" height="513" fill="#e8c040"/><circle cx="171" cy="150" r="90" fill="#a02818"/></svg>' });
+      if (!answers) return route.abort(); // or the posters would be read again
+      const id = ids[new URL(route.request().url()).searchParams.get('title') ?? ''];
+      return route.fulfill({ headers, json: { film: id ? { ...META, tmdbId: id, poster: `/drawn${id}.jpg` } : null, person: null } });
+    });
+    /** Says at which row the title of every poster begins, once all of them have been read. */
+    const titled = (stop: number) => page.evaluate((stop) => new Promise<boolean>((done) => {
+      const asked = indexedDB.open('ebert', 1);
+      asked.onsuccess = () => {
+        const all = asked.result.transaction('kv', 'readwrite'), cursor = all.objectStore('kv').openCursor();
+        let read = 0;
+        cursor.onsuccess = () => { const c = cursor.result; if (!c) return; if (['looks/heat-1995', 'looks/ran-1985'].includes(String(c.key)) && c.value?.place) { read++; c.update({ ...c.value, place: { ...c.value.place, stop, empty: 0 } }); } c.continue(); };
+        all.oncomplete = () => { asked.result.close(); done(read === 2); };
+      };
+    }), stop);
+    const reaches: number[] = [];
+    await visit(page, '');
+    for (const stop of [80, 52]) {
+      await until('the posters have been read', () => titled(stop));
+      answers = false;
+      await visit(page, '');
+      await page.locator('.cover .sink-of[data-drawn]').first().waitFor();
+      await page.waitForTimeout(500);
+      // How far down the poster can still be seen, at its left edge.
+      const strip = (await page.screenshot({ clip: { x: 4, y: 0, width: 2, height } })).toString('base64');
+      reaches.push(await page.evaluate(async (strip) => {
+        const image = new Image(); image.src = `data:image/png;base64,${strip}`; await image.decode();
+        const c = document.createElement('canvas'); c.width = 1; c.height = image.height;
+        const g = c.getContext('2d')!; g.drawImage(image, 0, 0);
+        const { data } = g.getImageData(0, 0, 1, c.height);
+        let y = 0;
+        while (y < c.height && data[y * 4] > 60) y++;
+        return y / 2;
+      }, strip));
+    }
+    assert.ok(reaches[0] > 150 && Math.abs(reaches[0] - reaches[1]) < 20, `on a page ${height} high one ends at ${reaches[0]}, and one with a high title at ${reaches[1]}`);
+    assert.deepEqual(errors, []);
+    await own.close();
+  }
+});
+
 test('no line of the poster is left under its fade while one film becomes another', async () => {
   const { page, phone: own, errors } = await phone();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
