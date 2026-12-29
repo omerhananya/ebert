@@ -11,6 +11,7 @@ import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { WAVES } from './scene.ts';
 import { edit, useStore } from './store.ts';
+import { keepBar } from './swipe.ts';
 import { Told } from './terms.tsx';
 import { glide } from './travel.ts';
 import { go } from './way.ts';
@@ -151,6 +152,12 @@ export function Beads({ path, stops, page, quiet }: { path: (page: string) => st
   }, [stops.map((p) => p.name).join()]);
   const latest = useRef(open);
   latest.current = open;
+  // A finger on the page itself moves along the beads too.
+  useLayoutEffect(() => keepBar({
+    has: (by) => !!stops[here + by],
+    lean: (by) => { const n = live.current; n.sliding = Math.abs(by) % 1 > 0; n.goal = here + by; follow(); },
+    turn: (by) => latest.current(here + by),
+  }), [here, stops.map((p) => p.page).join()]);
 
   return (
     <div class={`rail${many > 6 ? ' many' : ''}${quiet ? ' quiet' : ''}`} ref={rail}>

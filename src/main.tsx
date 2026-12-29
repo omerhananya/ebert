@@ -114,7 +114,7 @@ function App() {
   const from = path.split('/').slice(2).join('/'), chapter = page === 'guide' && !!chapterAt(`guide/${id}`);
   return (
     <>
-    <main class="screen" tabIndex={-1}>
+    <main class={rail || chapter ? 'screen sideways' : 'screen'} tabIndex={-1}>
       {trouble}
       {page === 'tour' ? <TourPage key={id ?? ''} page={id ?? ''} /> : film ? <FilmPage key={film.id} film={film} page={mode ?? ''} /> : page === 'settings' ? <SettingsPage key={id ?? ''} page={id ?? ''} /> : page === 'films' ? <Library /> : page === 'guide' && !hasTexts() ? <div class="lost-page"><Unopened /></div> : page === 'guide' ? <GuidePage key={id ?? ''} page={id ?? ''} from={from} /> : page === 'person' && Number(id) ? <PersonPage key={id} id={Number(id)} work="acting" /> : page === 'notebook' ? <Notebook /> : page === 'film' ? <Missing key={id ?? ''} id={id ?? ''} /> : <Tonight key={state.visit} />}
     </main>

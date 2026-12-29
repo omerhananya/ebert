@@ -78,6 +78,8 @@ function comeUp(still?: Element, flies = false) {
 let swiped = false;
 addEventListener('popstate', (e) => { swiped = (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition ?? false; });
 
+/** What moves when a page gives way to the one beside it. The top stays. */
+export const BESIDE = '.tinted > :not(.top, .shade, .theme, .plain), .tinted > :is(.theme, .plain) > :not(.top, .shade), .manual > *';
 let side = 0;
 /** Goes to the page beside this one. It comes in a little from the side it lies on, 1 for the right and -1 for the left. */
 export function glide(move: () => void, from: number) { side = from; move(); side = 0; }
@@ -92,7 +94,7 @@ export function travel(from: string, to: string, change: () => void) {
   if (side) {
     const from = side * 40;
     land(); change();
-    if (moving()) void Promise.resolve().then(() => {}).then(() => { for (const el of document.querySelectorAll('.tinted > :not(.top, .shade), .manual > *')) play(el, { opacity: [0, 1], transform: [`translateX(${from}px)`, 'none'] }, { duration: EACH, easing: EASE_COMES }); });
+    if (moving()) void Promise.resolve().then(() => {}).then(() => { for (const el of document.querySelectorAll(BESIDE)) play(el, { opacity: [0, 1], transform: [`translateX(${from}px)`, 'none'] }, { duration: EACH, easing: EASE_COMES }); });
     return;
   }
   if (!moving() || swiped || document.hidden) { swiped = false; land(); change(); return; }
