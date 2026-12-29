@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { apart, bandOf, foldsOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
+import { paintOf, apart, bandOf, foldsOf, groundOf, legible, fadeOf, isPale, contrast, lengthsOf, ON_DEEP, ON_LIGHT, drawDebate, drawKnots, drawMarks, drawNotes, drawFoot, drawWords, drawPillar, drawPrimer, drawReading, drawTheme, drawWeave, GROUND, hills, lineOf, palette, PLAIN, PRINT, sceneOf, SHEET, split, twistOf, WEAVE_END, WEAVE_ROWS } from '../src/art.ts';
 import { ACTING_WORDS, PILLARS, SOUND_WORDS, type Pack } from '../src/pack.ts';
 import { pastels } from '../src/art.ts';
 
@@ -26,6 +26,16 @@ test('colours: always three, always readable on the background', () => {
 test('colours: a dark, faded poster keeps its hue instead of turning grey', () => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(palette([...fill([30, 40, 62], 900), ...fill([5, 5, 5], 500)] as [number, number, number][])[0].slice(i, i + 2), 16));
   assert.ok(b > r * 1.3 && b > g, `${r}, ${g}, ${b}`);
+});
+
+test('paint: a colour counts by how much of the poster it covers, and black and grey not at all', () => {
+  const of = (...parts: [rgb: number[], many: number][]) => paintOf(parts.flatMap(([rgb, many]) => Array.from({ length: many }, () => rgb))), all = (paint: number[]) => paint.reduce((a, b) => a + b, 0);
+  const red = [200, 30, 30], blue = [30, 60, 200], black = [8, 8, 10], grey = [120, 120, 120];
+  assert.equal(all(of([black, 50], [grey, 50])), 0);
+  assert.ok(all(of([red, 5], [black, 95])) * 10 < all(of([red, 100])));
+  const [r, b] = [of([red, 100]), of([blue, 100])];
+  assert.ok(r.every((part, i) => !part || !b[i]), 'red and blue are not told apart');
+  assert.ok(of([[250, 250, 250], 100])[8] > 0);
 });
 
 test('hills: follow the light parts of the poster', () => {

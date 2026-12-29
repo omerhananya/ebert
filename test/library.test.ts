@@ -272,7 +272,7 @@ test('what is next: a reason each, never a watched film, and no film twice', () 
   const pick = () => lib.picks(library, lib.watchlist(library, none), (f) => facts[f.title] ?? {}).map((f) => f.title);
   assert.deepEqual(pick(), ['Same hand', 'Short', 'Long']);
   library.watchlist = library.watchlist.slice(0, 1);
-  assert.deepEqual(pick(), ['Long']);
+  assert.deepEqual(pick(), []); // with nothing to compare it with there is no reason, and it comes with the rest
   library.watchlist = [];
   assert.deepEqual(pick(), []);
 });
@@ -510,6 +510,26 @@ test('Tonight brings other films at each visit, and what was chosen stays first'
   const led = (id: string) => lib.evening(library, none, () => ({}), new Set(), {}, id, turns)[0].id === id;
   assert.equal(led(ids.find((id) => !seen[2].includes(id))!), true); // where the last evening led comes first, but not twice running
   assert.equal(led(seen[2][5]), false);
+});
+
+test('Tonight fills up with the posters that bring the most colour, and keeps them for the visit', () => {
+  const library = lib.emptyLibrary(), none = new Map(), one = (i: number, much = 1) => Array.from({ length: 9 }, (_, k) => (k === i ? much : 0));
+  const add = (title: string) => { const { id } = lib.addFilm(library.films, { title, year: 1950 + library.films.length }); library.watchlist.push({ filmId: id, added: `2026-01-${10 + library.films.length}` }); return id; };
+  const paint: Record<string, number[]> = { 'Black 1': one(0, 0), 'Red 1': one(0), 'Red 2': one(0, 0.9), 'Black 2': one(0, 0), Blue: one(5), Green: one(3, 0.5), 'Black 3': one(0, 0), Yellow: one(2, 0.7) };
+  for (const title of [...Object.keys(paint), 'Unread 1', 'Unread 2', 'Unread 3', 'Unread 4', 'Unread 5', 'Unread 6', 'Unread 7', 'Unread 8']) add(title);
+  const film = (title: string) => library.films.find((f) => f.title === title)!, of = (f: Film) => paint[f.title];
+  assert.deepEqual(lib.colourful([film('Red 1')], library.films.filter((f) => f.title !== 'Red 1'), 4, of).map((f) => f.title), ['Blue', 'Yellow', 'Green', 'Red 2']); // a second red counts for less than any new colour
+  const shown = (known: (f: Film) => number[] | undefined, stood?: string[]) => lib.evening(library, none, (f) => ({ paint: known(f) }), new Set(), {}, undefined, {}, stood);
+  const row = shown(of);
+  assert.equal(row.length, lib.TONIGHT);
+  for (const title of ['Red 1', 'Blue', 'Green', 'Yellow']) assert.ok(row.includes(film(title)), title);
+  assert.equal(row[0].title, 'Red 1'); // the strongest is shown large
+  const early = shown(() => undefined), ids = early.map((f) => f.id);
+  assert.ok(!early.includes(film('Yellow')));
+  assert.deepEqual(shown(of, ids).map((f) => f.id), ids); // what is read later changes the next visit, not this one
+  library.watchlist = library.watchlist.filter((w) => w.filmId !== ids[2]);
+  const after = shown(of, ids);
+  assert.deepEqual([after.length, after.filter((f) => ids.includes(f.id)).length], [lib.TONIGHT, lib.TONIGHT - 1]); // and only an empty place is filled
 });
 
 test('Tonight has only films that are out, or that were chosen for it', () => {

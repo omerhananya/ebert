@@ -667,6 +667,8 @@ html:not(.touched) .pick:focus-within { outline: 2px solid var(--accent); outlin
 .so-far i { flex: none; width: 22px; height: 22px; border: 6px solid var(--watch-ground); border-radius: 50%; background: currentColor content-box; box-sizing: content-box; }
 .so-far i::before { content: ""; display: block; height: 100%; border-radius: 50%; background: currentColor; }
 /* The ring opens above and below while it is held, and stays open while the film is paused. */
+/* The colour of a ribbon in the menu, so that one that is still being read can come up softly. */
+@property --lit { syntax: "<color>"; inherits: true; initial-value: #0000; }
 @property --open { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .hoop { touch-action: none; transition: --open var(--quick) var(--ease); position: absolute; left: calc(50% - var(--ring) / 2); top: 0; width: var(--ring); height: var(--ring); padding: 0; border: 0; border-radius: 50%; color: inherit; cursor: pointer; background: radial-gradient(circle, var(--dot, #0000) 10.5px, #0000 11px), conic-gradient(from calc(0deg - var(--open)), var(--watch-ground) calc(2 * var(--open)), #0000 0 180deg, var(--watch-ground) 0 calc(180deg + 2 * var(--open)), #0000 0), radial-gradient(closest-side, #0000 calc(100% - 9.500px), currentColor calc(100% - 9px) calc(100% - .5px), #0000); -webkit-mask: var(--wear) 0 0/128px; mask: var(--wear) 0 0/128px; }
 .hoop.full { --dot: currentColor; }
@@ -878,7 +880,7 @@ main:focus { outline: none; } /* it only gives a screen reader its place */
 .held-head p { margin: 0; }
 .held-row { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 54px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 min(1.5625rem, 7.4vw)/1.1 var(--font-voice); letter-spacing: -.01em; text-align: left; white-space: nowrap; cursor: pointer; }
 .held-row[aria-pressed=true] { color: var(--ink); }
-.held-row .fills { flex: 0 1 148px; min-width: 44px; margin: 0 2px 0 auto; --accent: var(--own); }
+.held-row .fills { flex: 0 1 148px; min-width: 44px; margin: 0 2px 0 auto; --lit: var(--own); --accent: var(--lit); transition: --lit var(--comes) var(--ease); }
 .held-note { box-sizing: border-box; margin-bottom: 14px; padding: 22px; border-radius: var(--radius-poster); background: var(--grain, none) 0 0 / 128px var(--paper); color: var(--print); transform: rotate(-.6deg); }
 .held-note p { margin: 0; font: 400 1.5rem/1.25 var(--font-voice); overflow-wrap: anywhere; }
 .held-note .caption { margin-top: 6px; font: 400 .875rem/1.3 var(--font-app); opacity: .7; }

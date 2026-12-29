@@ -172,6 +172,28 @@ test('a pack can be asked for from the menu of a film that is not on the phone, 
   await own.close();
 });
 
+test('the ribbons in the menu have the colour of the film, also for one that is not on the phone, wherever it is found', async () => {
+  const { page, phone: own } = await phone();
+  await visit(page, 'films');
+  const ribbon = () => page.locator('.held-row .fills').first().evaluate((el) => getComputedStyle(el).getPropertyValue('--lit').trim());
+  await press(page.locator(`.band[data-film="heat-1995"]`));
+  await row(page, 'Tonight').waitFor();
+  const grey = await ribbon();
+  await page.keyboard.press('Escape'); await gone(page);
+  await page.evaluate(() => {
+    const film = document.createElement('div');
+    film.id = 'found'; film.dataset.named = JSON.stringify({ title: 'Zodiac', year: 2007, tmdbId: 990001, poster: '/drawnposter.jpg' });
+    film.style.cssText = '--own: rgb(1, 2, 3); position: fixed; top: 200px; left: 0; width: 200px; height: 60px; z-index: 9'; // as on a page with a colour of its own
+    document.querySelector('main')!.append(film);
+  });
+  await press(page.locator('#found'));
+  await row(page, 'Tonight').waitFor();
+  const colour = await until('its poster is read', async () => { const now = await ribbon(); return now !== grey ? now : ''; });
+  const [r, g, b] = colour.match(/\d+/g)!.map(Number);
+  assert.ok(r > g && g > b && r > 150, `${colour} is not the orange of the poster`);
+  await own.close();
+});
+
 test('resting on a film in the row of Tonight brings up its own menu, and the film shown stays', async () => {
   const { page, phone: own, errors } = await phone();
   await visit(page, '');

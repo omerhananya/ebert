@@ -170,6 +170,8 @@ export async function chooseAgain(rest = 20_000): Promise<boolean> {
 
 /** Whether a film's poster has been read, by the rules of today. */
 export const isRead = ({ id }: Film) => { const look = state.looks[id]; return !!look && look.poster === state.meta[id]?.poster && look.read === READ; };
+/** Whether it is also known how much colour is on it, which an older version did not ask. */
+const isPainted = (film: Film) => isRead(film) && !!state.looks[film.id].paint;
 /** Reads a film's poster once for its colours and shapes, and again only if the poster changes. */
 const reading = new Set<string>();
 /** When a film's colours were read, for those read since the app was opened. */
@@ -185,18 +187,19 @@ export function wantLooks(film: Film) {
     const one = toRead.shift();
     if (!one) { quiet = false; return; }
     const poster = state.meta[one.id]?.poster;
-    if (poster && !isRead(one)) { await wantLook(one); setTimeout(next, 120); } else void next();
+    if (poster && !isPainted(one)) { await wantLook(one); setTimeout(next, 120); } else void next();
   };
   setTimeout(next, 400);
 }
 export async function wantLook(film: Film): Promise<void> {
   const poster = state.meta[film.id]?.poster;
-  if (!poster || isRead(film) || reading.has(poster)) return;
+  if (!poster || isPainted(film) || reading.has(poster)) return;
   reading.add(poster);
+  const before = isRead(film); // then nothing is seen to change
   try {
     const look = await readLook(poster, readAs(state.meta[film.id])); // several are read at once, so the others are gathered only after it
     state.looks = { ...state.looks, [film.id]: look };
-    readAt.set(film.id, performance.now());
+    if (!before) readAt.set(film.id, performance.now());
     changed();
     await keepFilm(film.id);
   } catch {

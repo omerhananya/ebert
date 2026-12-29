@@ -1,10 +1,10 @@
 import type { ComponentChildren, CSSProperties } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { hasPrimer, ledTo } from './next.ts';
-import { choose, evening, isOut, isRunning, standing, watchlist, type Film } from './library.ts';
+import { choose, evening, isOut, isRunning, standing, watchedLatest, watchlist, type Film } from './library.ts';
 import { directorOf, Facts, filmPath, Poster, readyLarge, runtimeOf, time, tint, today, useLook, useMissing, useOpenTop, useTitleCard, printed } from './parts.tsx';
 import { inTurn, moving } from './picture.tsx';
-import { wantAll } from './details.ts';
+import { wantAll, wantLooks } from './details.ts';
 import { EASE, GOES, EACH, LARGE, turn } from './motion.ts';
 import { offer, edit, useStore } from './store.ts';
 import { go } from './way.ts';
@@ -129,11 +129,17 @@ function Place({ film, pick }: { film: Film; pick: () => void }) {
 // The film left on screen is found there again, until another is chosen for tonight.
 let left: { film: string; pinned: string | null; visit: number; row: string[] } | null = null;
 
+/** The films of this visit. They stay until the next one, or until a film has been watched, also when more becomes known of the others. */
+let standsFor = '', staying: string[] = [];
+
 export function Tonight() {
-  const { library, packs, meta, passed, requested, turns, visit } = useStore(), led = ledTo(library, meta, packs);
+  const { library, packs, meta, looks, passed, requested, turns, visit } = useStore(), led = ledTo(library, meta, packs);
   // People have written about a film with a pack, so it is out.
   const day = today(), out = (film: Film) => packs.has(film.id) || isOut(film, meta[film.id]?.released, day);
-  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film), out: out(film) }), passed, requested, led, turns);
+  const visiting = `${visit} ${watchedLatest(library)[0]?.film.id}`;
+  if (visiting !== standsFor) { standsFor = visiting; staying = []; }
+  const films = evening(library, packs, (film) => ({ director: directorOf(film), runtime: runtimeOf(film), out: out(film), paint: looks[film.id]?.paint }), passed, requested, led, turns, staying);
+  staying = films.map((f) => f.id);
   // The order is settled once. Details that arrive later never move a film under his finger.
   const [order] = useState<string[]>(() => films.map((f) => f.id));
   const [shown, setShown] = useState<string | null>(() => (left && left.pinned === library.pinned && left.visit === visit ? left.film : null)), [row] = useState<string[]>(() => (shown ? left!.row : []));
@@ -141,9 +147,9 @@ export function Tonight() {
   const shelf = [...known, ...films.map((f) => f.id).filter((id) => !known.includes(id))].map((id) => films.find((f) => f.id === id)!);
   const at = Math.max(0, shelf.findIndex((f) => f.id === shown)), there = shelf.map((f) => f.id).join();
   useEffect(() => offer(shelf), [there]);
-  // A film that waits only for its day to be known is asked about, one after another.
+  // What is missing is asked about, one film after another: first the days of those that wait only for that, then the others and the colours of their posters, for the next visit.
   const open = useRef(true);
-  useEffect(() => { open.current = true; void wantAll(watchlist(library, packs, requested).filter((f) => !out(f)), () => open.current); return () => { open.current = false; }; }, [library]);
+  useEffect(() => { open.current = true; const all = watchlist(library, packs, requested); void wantAll([...all.filter((f) => !out(f)), ...all.filter(out)], () => open.current).then(() => { if (open.current) all.forEach(wantLooks); }); return () => { open.current = false; }; }, [library]);
   return shelf.length ? <Evening films={shelf} at={at} row={row} show={(film, row) => { left = { film: film.id, pinned: library.pinned, visit, row }; setShown(film.id); }} /> : <Nothing />;
 }
 
