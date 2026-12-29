@@ -1,6 +1,6 @@
 import { options, type ComponentChildren, type CSSProperties, type Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { drawSink, sinksAt, sunk, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
+import { drawSink, sinksAt, SOFTENS, sunk, mix, sceneOf, UNKNOWN, split, type Bead, type Look, type Ribbon, type Scene } from './art.ts';
 import { faceOf, keepFace } from './faces.ts';
 import type { Film } from './library.ts';
 import { CHAPTERS, PARTS } from './lessons.ts';
@@ -144,6 +144,12 @@ export function useTitleCard(box: Ref<HTMLElement> & { current: HTMLElement | nu
 const titleOn = (stop: number | null | undefined, own: boolean) => (stop == null ? (own ? 76 : null) : stop < 50 ? null : stop);
 /** How much dark is left between a poster that ends sooner and the film's name, in px. */
 const CLOSE_BY = 14;
+/** On Tonight the words stay where they are. A poster whose title begins far above them is shown larger, from its top, until the title lies in the dark behind them. */
+function larger(poster: HTMLElement, cover: HTMLElement, fade: string | null, empty: number, stop: number | null) {
+  const wide = cover.clientWidth, page = cover.clientHeight;
+  const by = stop ? Math.max(1, (page - sunk('tonight', fade, page)) / (((stop - empty) / 90) * wide * 1.5)) : 1;
+  Object.assign(poster.style, by > 1 ? { width: `${by * 100}%`, left: `${(1 - by) * 50}%` } : { width: '', left: '' });
+}
 /** The fade over a large poster, drawn into a copy of the poster's lower part. It lies on the poster and goes wherever that goes. */
 function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string | null; loads: number; empty: number; stop: number | null }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -153,6 +159,7 @@ function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string |
     const began = performance.now();
     let again = 0, tries = 0;
     const draw = () => {
+      if (cover) larger(c.parentElement!, cover, fade, empty, stop);
       const W = c.clientWidth, H = c.clientHeight, image = faceOf(path), scale = Math.min(2, devicePixelRatio);
       if (!W || !H || !image) return;
       // Where the name would stand under a whole poster. It is measured without the glide.
@@ -180,7 +187,7 @@ function Sink({ path, fade, loads, empty, stop }: { path: string; fade: string |
       // One that is drawn late comes up by itself. Otherwise it comes with all that changes around it.
       if (cover && !('drawn' in c.dataset) && moving() && performance.now() - began > 100) c.parentElement!.animate({ opacity: [0, 1] }, { duration: EACH, easing: EASE });
       c.dataset.drawn = '';
-      if (cover) c.parentElement!.style.setProperty('--covered', `${Math.max(0, H - sinksAt('tonight', fade, end) - 8)}px`);
+      if (cover) c.parentElement!.style.setProperty('--covered', `${Math.max(0, H - sinksAt('tonight', fade, end) - SOFTENS - 8)}px`);
     };
     draw();
     const sized = new ResizeObserver(draw);

@@ -129,9 +129,9 @@ export function travel(from: string, to: string, change: () => void) {
       // The fade of the old page goes along too. Between two large posters it goes over into the new one, and on a small one it clears.
       const large = here.el.closest('.over, .cover');
       comeUp(here.el, true);
-      // A poster that comes from below passes behind the words here, and the edge of their ground is soft until it has landed.
+      // A poster that comes from below, or was larger, passes behind the words here, and the edge of their ground is soft until it has landed.
       const words = large?.parentElement?.querySelector(':scope > header');
-      if (words && Math.abs(was.top - now.top) > 2) play(words, { opacity: [0, 1, 1, 0] }, { duration: FLIGHT.duration, pseudoElement: '::before' });
+      if (words && (Math.abs(was.top - now.top) > 2 || was.width > now.width + 2)) play(words, { opacity: [0, 1, 1, 0] }, { duration: FLIGHT.duration, pseudoElement: '::before' });
       const own = here.el.querySelector('.sink-of');
       if (own) play(own, { opacity: large && sink ? [0, 1, 1] : [0, 1] }, large && sink ? { duration: FLIGHT.duration, easing: 'linear' } : { ...SOFTLY, duration: QUICK });
       // The new fade comes in over the old one, which leaves only when it is wholly covered. So the poster is never bare, and no edge of either is seen.

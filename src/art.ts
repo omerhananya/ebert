@@ -310,7 +310,9 @@ export type SinkOn = keyof typeof SINKS;
 const shrinks = (on: SinkOn, end: number) => (on === 'film' ? 1 : Math.min(1, (end * 0.7) / SINKS[on].pale[3]));
 /** How far above the end of the fade the poster is already gone. */
 export const sunk = (on: SinkOn, fade: string | null, end: number) => (fade ? SINKS[on].over[0] : SINKS[on].dark[0]) * shrinks(on, end);
-/** Where the fade begins. From here on down it holds the poster too. */
+/** Over how many pixels a fade comes in at its upper end. Below them it holds the poster too. */
+export const SOFTENS = 80;
+/** Where the fade begins. */
 export const sinksAt = (on: SinkOn, fade: string | null, end: number) => end - (fade ? SINKS[on].pale[3] : SINKS[on].dark[1]) * shrinks(on, end);
 /**
  * The lower part of a large poster, sinking into the page, which it has reached at `end`. Above the fade nothing is drawn. The picture is drawn along with
@@ -336,6 +338,10 @@ export function drawSink(g: Pen, W: number, H: number, image: CanvasImageSource 
     sink(over[1], [[over[0], GROUND], [over[1], GROUND + '00']]);
   } else sink(dark[1], [[dark[0], GROUND], [dark[1], GROUND + '00']]);
   g.fillStyle = GROUND; g.fillRect(0, end, W, H);
+  // It begins softly over the same picture, so that no line is seen where it lies over the fade of another page.
+  const clears = g.createLinearGradient(0, top, 0, top + SOFTENS);
+  clears.addColorStop(0, '#000'); clears.addColorStop(1, '#0000');
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = clears; g.fillRect(0, top, W, SOFTENS);
   g.restore();
   return drawn;
 }
