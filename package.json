@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test": "node --test",
     "posters": "node scripts/posters.ts",
+    "essential": "node scripts/essential.ts",
     "screens": "node --test screens/every.ts screens/pages.ts screens/guide.ts screens/evening.ts screens/ways.ts screens/held.ts",
     "schemas": "node scripts/schemas.ts",
     "validate": "node scripts/packs.ts --check"
