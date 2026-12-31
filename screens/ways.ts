@@ -337,6 +337,20 @@ test('after a longer way than a browser remembers, the bar and the way back stil
   await own.close();
 });
 
+test('every film on Films has a line of its own or one it shares, and the line fits', async () => {
+  const { page, phone: own, errors } = await phone({ width: 375, height: 667 });
+  const known: Record<string, object> = { Heat: { ...META, tmdbId: 949, cast: ['Al Pacino'], ids: {}, crew: [] }, Ran: { ...META, tmdbId: 11645, cast: ['Tatsuya Nakadai'], ids: {}, crew: [] } };
+  await page.route((url) => url.href.startsWith(API) && !url.pathname.startsWith('/posters/'), (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { film: known[new URL(route.request().url()).searchParams.get('title') ?? ''] ?? META, person: null } }));
+  await visit(page, 'films');
+  const lines = () => page.locator('.band-name .caption').allTextContents();
+  await until('both have their line', async () => (await lines()).slice(0, 2).join() === '1995, essential thriller,1985, starring Tatsuya Nakadai');
+  assert.ok((await page.locator('.band-name .caption').evaluateAll((all) => (all as HTMLElement[]).map((one) => one.offsetHeight / parseFloat(getComputedStyle(one).lineHeight)))).every((rows) => rows < 1.5), 'a line is broken in two');
+  await page.getByRole('button', { name: 'Watched', exact: true }).tap();
+  await until('the watched one too', async () => (await lines()).some((line) => line.endsWith('starring Daniel Day-Lewis')));
+  assert.deepEqual(errors, []);
+  await own.close();
+});
+
 test('a poster on Tonight never shows its bare edge, also when the phone draws nothing at first', async () => {
   const { page, phone: own, errors } = await phone();
   // Every film here has a poster of its own.

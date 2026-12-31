@@ -5,6 +5,7 @@ import { BEGINS, drawCurtain, drawFace, drawSeam, drawSoften, FOLDS, foldsOf, PR
 import { lookUp, near } from './find.ts';
 import { findFilm, listed, listedAs, orderOf, plain, sortWatched, sortWatchlist, standsAs, type Stands, WATCHED_SORTS, turnTo, WATCHLIST_SORTS, type Film } from './library.ts';
 import { EACH, EASE_COMES } from './motion.ts';
+import { essential, ownLine } from './essential.ts';
 import { leadOn, sharedNotes } from './order.ts';
 import { atOnce, Glass, filmPath, Poster, printed, shortDay, today, toTop, useOpenTop, wasSeen } from './parts.tsx';
 import { allOf, rolesOf } from './people.ts';
@@ -243,15 +244,15 @@ export function Library() {
   const bandOf = (film: Film, notes: (string | number | null | undefined | false)[]): Band =>
     ({ key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note: notes.filter(Boolean).join(', ') });
   const shown = useMemo(() => {
-    // Who two neighbours share is said in every order, and as soon as it is known.
-    const seen = watched ? sortWatched(library, sort) : [], listed = watched ? seen.map((s) => s.film) : leads ? led : films, notes = sharedNotes(listed, meta);
+    // Who two neighbours share is said in every order, and as soon as it is known. A film that shares nobody has a line of its own.
+    const seen = watched ? sortWatched(library, sort) : [], listed = watched ? seen.map((s) => s.film) : leads ? led : films, notes = sharedNotes(listed, meta).map((note, i) => note ?? ownLine(listed[i], meta[listed[i].id]));
     if (watched) return seen.map(({ film, date, rating }, i) => bandOf(film, [rating !== null && `${rating}/5`, date ? shortDay(date) : film.year, notes[i]]));
     return listed.map((film, i) => bandOf(film, [film.year, packs.has(film.id) && 'pack ready', notes[i]]));
   }, [library, packs, meta, looks, lost, sort, watched, films, led]);
 
   const searching = finding && !!plain(query);
   const { hits, people } = useMemo(() => (searching ? lookUp(library.films, meta, query, (film) => !!listedAs(library, film)) : { hits: [], people: [] }), [library, meta, query, searching]);
-  const found = useMemo(() => hits.map(({ film, why }) => ({ ...bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready']), stands: standsAs(library, film), named: !why })), [library, hits, packs, meta, looks, lost]);
+  const found = useMemo(() => hits.map(({ film, why }) => ({ ...bandOf(film, why ? [why] : [film.year, packs.has(film.id) && 'pack ready', ownLine(film, meta[film.id])]), stands: standsAs(library, film), named: !why })), [library, hits, packs, meta, looks, lost]);
   const now = searching && found.length ? found : shown, dyes = now.slice(0, FOLDS).map((b) => b.look?.colours ?? UNKNOWN.colours);
 
   /** Back up to where the row with the lists has just come to stand. */
@@ -330,7 +331,7 @@ function Results({ query, here, people, open }: { query: string; here: Band[]; p
       const film = findFilm(library.films, found);
       if (numbers.has(found.tmdbId) || (film && done.has(film.id))) return [];
       numbers.add(found.tmdbId);
-      const note = [found.year, found.why?.toLowerCase()].filter(Boolean).join(', ');
+      const note = [found.year, found.why?.toLowerCase() ?? (film ? ownLine(film, meta[film.id]) : essential(found.tmdbId))].filter(Boolean).join(', ');
       return [film ? { key: film.id, title: film.title, film, look: looks[film.id], poster: posterOf(film), packed: packs.has(film.id), note, stands: standsAs(library, film) }
         : { key: `tmdb-${found.tmdbId}`, title: found.title, found: { tmdbId: found.tmdbId, title: found.title, year: found.year, released: found.released, poster: found.poster }, poster: found.poster, look: strangerLook(found.poster), note, stands: '' }];
     });

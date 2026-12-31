@@ -297,6 +297,7 @@ Boards 104 and 107 to 110, chosen on 25 December 2026. The drawing is under Band
   - **A printed frame** or strip at the sides is trimmed away.
 - **The order before anyone sorts:** each film leads to the next through someone who worked on both. Chosen from board 107.
   - A small line under the name says who, in plain words: "2015, also starring Josh Brolin". **Two neighbours who share someone always say so,** in every order and on Watched, even when it is the same person again. An actor is always "starring", never "with". All other work is a verb: directed, written, shot, scored, designed, or edited by, never "music by". The same words are used on a film's pages and in the Notebook. The words take turns ("also starring", "starring … too", "starring … again"), so no word repeats all the way down.
+  - **Every film has a line** (Omer's note, 31 December 2026). One that shares nobody with its neighbour says something of its own: what the Guide shows it for, "essential French New Wave" or "essential western", or else who is in it, "starring Tom Cruise". A film the Guide shows only beside a movement, from another time, is never said to belong to it.
   - It opens on the newest film with a pack, and avoids being led by one person twice in a row, so no one fills the list.
   - Colour decides between equal links, and picks the next film when nobody is shared.
   - The order changes only when the list does. Every other order stays a tap away, and Watched opens on the latest.
