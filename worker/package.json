@@ -6,6 +6,9 @@
     "cf": "^1.4.0",
     "wrangler": "^4.177.0"
   },
+  "overrides": {
+    "ws": "^8.23.4"
+  },
   "scripts": {
     "deploy": "cf deploy",
     "build": "cf build"
