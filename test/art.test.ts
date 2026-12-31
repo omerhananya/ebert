@@ -97,7 +97,7 @@ test('every picture draws with and without facts, at any moment, using real numb
   for (const facts of [pack.facts, {}]) for (const pillars of [PILLARS, PILLARS.slice(2, 3), PILLARS.slice(0, 2)]) for (const at of [-0.3, 0, 0.5, 2.7, 4, 4.4]) for (const t of [0, 13, 4000]) drawPrimer(pen as never, 393, t, sceneOf({ ...pack, facts }, PLAIN, ['Drama']), [...pillars], at);
   const scene = sceneOf(pack, PLAIN, ['Drama']), piece = (minutes: number) => ({ minutes, colour: '#ff8040' });
   for (const t of [0, 13, 4000]) for (const near of [false, true]) {
-    for (const voices of [0, 1, 2, 7]) drawDebate(pen as never, scene, voices, t, near);
+    for (const voices of [0, 1, 2, 7]) for (const shore of [undefined, 383]) drawDebate(pen as never, scene, voices, t, near, shore);
     for (const pieces of [[], [piece(1)], [piece(5), piece(40), piece(300)]]) { drawReading(pen as never, pieces, t, near); }
     for (const notes of [[], [[]], [[3]], [[1, 7, 4], [90], [2, 2]]]) { drawNotes(pen as never, scene, notes, t, near); drawWords(pen as never, 390, 80, t, notes[0] ?? [], [[4, '#ff8040']], 9); }
     for (const beads of [[], [0], [0.5, 1, 0]]) drawMarks(pen as never, 390, 900, t, '#ff8040', beads.map((full, i) => ({ y: 60 + i * 200, full, colour: '#80ff40' })));

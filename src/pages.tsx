@@ -1,12 +1,12 @@
 // The pages of a pack, in the order they are read.
 import type { ComponentChildren, CSSProperties, Ref } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { contrast, drawDebate, drawHung, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, groundOf, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
+import { contrast, drawAsk, drawDebate, drawHung, drawMarks, drawPillar, drawReading, drawTheme, drawVoice, drawWords, FEET, GROUND, groundOf, legible, lengthsOf, LONG, mix, ON_DEEP, ON_LIGHT, SHEET, twistOf, voiceTones, type Scene } from './art.ts';
 import { chaptersOn } from './lessons.ts';
 import { begun, clockOf, inOrder, isWatched, listed, markNext, wordsOf, type Film, type Words } from './library.ts';
 import { alsoAbout } from './next.ts';
 import { PILLARS, pillarName, sourcesFor, voices, type ACTING_WORDS, type Pack, type PackNote, type Pillar, type SOUND_WORDS } from './pack.ts';
-import { By, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop, printed, toTop } from './parts.tsx';
+import { By, clear, day, filmPath, Outside, Poster, Top, useLook, useMissing, useOpenTop, printed, toTop } from './parts.tsx';
 import { MadeBy, useHasLineage } from './person.tsx';
 import { moving, Picture, useBeads } from './picture.tsx';
 import { WAVES } from './scene.ts';
@@ -184,7 +184,8 @@ function Said({ pack, note, page }: { pack: Pack; note: PackNote; page: string[]
 const FULL = 382, NAME = 408; // the least a picture has to fill, and where the name starts under the clock. app.css has the same.
 /** How far up a picture made of lines is pulled. The others stand on the feet of the name's letters. */
 const UP: Partial<Record<Pillar, number>> = { story: 0, acting: -112, sound: 0 };
-type Draw = Parameters<typeof Picture>[0]['draw'];
+/** `foot` is where the part that stays ends, as far down as the picture counts it. */
+type Draw = (g: CanvasRenderingContext2D, width: number, height: number, t: number, foot: number) => void;
 const WORDS: Record<keyof typeof SOUND_WORDS | keyof typeof ACTING_WORDS, string> = {
   buzz: 'buzzing', clash: 'clashing', build: 'building', quiet: 'quiet', pulse: 'pulsing', pluck: 'plucked', groove: 'funky', voices: 'full of voices', unscored: 'unscored',
   still: 'still', deadpan: 'deadpan', large: 'large', loose: 'natural', wild: 'wild',
@@ -194,11 +195,12 @@ const WORDS: Record<keyof typeof SOUND_WORDS | keyof typeof ACTING_WORDS, string
  * The way most pages of a film open: a picture, the page's name as wide as the screen, and what it says in one line. They move up with the
  * page like everything else on it, until the name is under the way back. There they stay, and the rest is read below them. The page itself does
  * this, so scrolling never moves a picture. It runs down behind the name, and what is `near` is drawn again in front of it. With no `up`,
- * the picture stands on the feet of the letters. A `deep` one has room below the name. `--pin` is how far down the part that stays reaches, for a line that is to stay under it.
+ * the picture stands on the feet of the letters. A `deep` one has room below the name. A `shore` ends in an edge of its own, with
+ * room for a line that stands on the picture. `--pin` is how far down the part that stays reaches, for a line that is to stay under it.
  */
-export function Unfolding({ name, idea, up, deep, draw, near, children }: { name: string; idea?: string; up?: number; deep?: boolean; draw: Draw; near: Draw; children: ComponentChildren }) {
+export function Unfolding({ name, idea, up, deep, shore, draw, near, children }: { name: string; idea?: string; up?: number; deep?: boolean; shore?: boolean; draw: Draw; near: Draw; children: ComponentChildren }) {
   const view = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null), letters = useRef<HTMLSpanElement>(null);
-  const [place, setPlace] = useState<CSSProperties>({}), [pin, setPin] = useState(0);
+  const [place, setPlace] = useState<CSSProperties>({}), [pin, setPin] = useState(0), [foot, setFoot] = useState(0);
   useOpenTop();
 
   useLayoutEffect(() => {
@@ -213,8 +215,9 @@ export function Unfolding({ name, idea, up, deep, draw, near, children }: { name
       }
       const width = box.clientWidth, inset = title.current!.offsetTop - NAME, scale = Math.max(width / 390, (FULL + inset) / FULL), sheet = 390 * scale;
       const feet = title.current!.offsetTop + title.current!.offsetHeight * 0.79;
-      setPlace({ width: `${sheet}px`, height: `${(sheet * LONG) / SHEET.width}px`, left: `${(width - sheet) / 2}px`, top: `${up === undefined ? feet - (FEET * sheet) / SHEET.width : up * scale}px` });
-      setPin(box.offsetHeight - 340);
+      const top = up === undefined ? feet - (FEET * sheet) / SHEET.width : up * scale;
+      setPlace({ width: `${sheet}px`, height: `${(sheet * LONG) / SHEET.width}px`, left: `${(width - sheet) / 2}px`, top: `${top}px` });
+      setPin(box.offsetHeight - 340); setFoot(((box.offsetHeight - top) * SHEET.width) / sheet);
     };
     fit();
     void document.fonts.ready.then(fit);
@@ -222,13 +225,13 @@ export function Unfolding({ name, idea, up, deep, draw, near, children }: { name
     return () => removeEventListener('resize', fit);
   }, [name]);
 
-  const whole = (paint: Draw): Draw => (g, w, h, t) => { g.scale(w / SHEET.width, w / SHEET.width); paint(g, w, h, t); };
+  const whole = (paint: Draw) => (g: CanvasRenderingContext2D, w: number, h: number, t: number) => { g.scale(w / SHEET.width, w / SHEET.width); paint(g, w, h, t, foot); };
   return (
     <article class="pillar" style={{ '--pin': `${pin}px` } as CSSProperties}>
-      <div class="banner" onClick={toTop}>
-        <div class={up === undefined ? 'view solid' : deep ? 'view deep' : 'view'} ref={view}>
+      <div class={shore ? 'banner shore' : 'banner'} onClick={toTop}>
+        <div class={shore ? 'view' : up === undefined ? 'view solid' : deep ? 'view deep' : 'view'} ref={view}>
           <div class="sheet" style={place}><Picture draw={whole(draw)} /></div>
-          <div class="fade" />
+          {!shore && <div class="fade" />}
           <h1 class="woven" ref={title}><span ref={letters} data-here>{name}</span></h1>
           <div class="front"><div class="sheet" style={place}><Picture draw={whole(near)} /></div></div>
         </div>
@@ -327,17 +330,25 @@ export function Plain({ title, film, children }: { title: string; film: Film; ch
 export const voicesIn = (pack: Pack) => pack.reactions.reduce((sum, r) => sum + r.views.filter((v) => sourcesFor(pack, v).length).length, 0);
 
 const LIFT = 40; // how far a voice's wave starts above its own place, in pixels. app.css has the same.
-/** The questions people answer differently. Each question stays under the page's name while its voices are read. */
+/** The questions people answer differently. Each stands on the wave under the page's name while its voices are read, and the voices go away under that wave. */
 export function Debate({ film, pack, scene }: PageProps) {
   const tones = voiceTones(scene), heard = pack.reactions.map((r) => ({ ...r, views: r.views.filter((v) => sourcesFor(pack, v).length) }));
   const ink = (tone: string) => (contrast(tone, ON_LIGHT) > contrast(tone, ON_DEEP) ? ON_LIGHT : ON_DEEP);
   const all = voicesIn(pack);
   let voice = 0;
+  // A question that has to make room for the next goes before it would reach the name.
+  useLayoutEffect(() => {
+    const follow = () => { const all = document.querySelectorAll<HTMLElement>('.asked .idea'); if (all[0]) clear(all, parseFloat(getComputedStyle(all[0]).top) - 26, 26); };
+    follow();
+    addEventListener('scroll', follow, { passive: true });
+    return () => removeEventListener('scroll', follow);
+  });
   return (
     <>
-      <Unfolding name="Debate" draw={(g, _w, _h, t) => drawDebate(g, scene, all, t)} near={(g, _w, _h, t) => drawDebate(g, scene, all, t, true)}>
-        {heard.map(({ question, views }) => (
+      <Unfolding name="Debate" shore draw={(g, _w, _h, t, foot) => drawDebate(g, scene, all, t, false, foot)} near={(g, _w, _h, t, foot) => drawDebate(g, scene, all, t, true, foot)}>
+        {heard.map(({ question, views }, nth) => (
           <section class="asked" key={question}>
+            {nth > 0 && <Picture class="swell" draw={(g, w, h, t) => drawAsk(g, w, h, t, scene, nth + 7, LIFT)} />}
             <h2 class="idea">{question}</h2>
             {views.map((v, i) => {
               const n = voice++, tone = tones[i % tones.length];
@@ -350,7 +361,7 @@ export function Debate({ film, pack, scene }: PageProps) {
                 </div>
               );
             })}
-            <div class="ebb"><Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, voice, LIFT)} /></div>
+            {nth === heard.length - 1 && <div class="ebb"><Picture class="swell" draw={(g, w, h, t) => drawVoice(g, w, h, t, GROUND, voice, LIFT)} /></div>}
           </section>
         ))}
       </Unfolding>

@@ -17,9 +17,10 @@ function play(canvas, draw) {
   calm.addEventListener('change', start);
   start();
 }
-/** The top of a page, 390 pixels wide: `paint(g, t, near)` draws its picture, and `up` pulls a picture of lines up. */
-function page(box, { name, size, idea, up, paint }) {
+/** The top of a page, 390 pixels wide: `paint(g, t, near)` draws its picture, `up` pulls a picture of lines up, and a `shore` ends in an edge of its own. */
+function page(box, { name, size, idea, up, shore, paint }) {
   const sheet = `style="width: 390px; height: 812px; left: 0; top: ${up ?? 0}px"`;
-  box.innerHTML = `<div class="banner"><div class="view${up === undefined ? ' solid' : ''}"><div class="sheet" ${sheet}><canvas></canvas></div><div class="fade"></div><h1 class="woven" style="font-size: ${size}px">${name}</h1><div class="front"><div class="sheet" ${sheet}><canvas></canvas></div></div></div>${idea ? `<h2 class="idea">${idea}</h2>` : ''}</div>`;
-  box.querySelectorAll('canvas').forEach((canvas, near) => play(canvas, (g, width, height, t) => { g.scale(width / SHEET.width, width / SHEET.width); paint(g, t, !!near); }));
+  box.innerHTML = `<div class="banner${shore ? ' shore' : ''}"><div class="view${up === undefined && !shore ? ' solid' : ''}"><div class="sheet" ${sheet}><canvas></canvas></div>${shore ? '' : '<div class="fade"></div>'}<h1 class="woven" style="font-size: ${size}px">${name}</h1><div class="front"><div class="sheet" ${sheet}><canvas></canvas></div></div></div>${idea ? `<h2 class="idea">${idea}</h2>` : ''}</div>`;
+  const foot = () => (box.querySelector('.view').offsetHeight - (up ?? 0)) * SHEET.width / 390;
+  box.querySelectorAll('canvas').forEach((canvas, near) => play(canvas, (g, width, height, t) => { g.scale(width / SHEET.width, width / SHEET.width); paint(g, t, !!near, foot()); }));
 }

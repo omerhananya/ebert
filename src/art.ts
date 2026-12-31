@@ -696,22 +696,38 @@ export function drawPillar(pillar: Pillar, g: Pen, s: Scene, t: number, near = f
 /** The colours of the people who disagree, in turn. Pale and dark follow each other, so that two next to one another are never alike. */
 export const voiceTones = ({ dim, rest }: Scene) => [rest[0], mix(dim, GROUND, 0.72), mix(rest[1], GROUND, 0.42), mix(dim, GROUND, 0.3)];
 
-/** One wave for each voice in the debate, in the colour it has below. They come in over each other from both sides, and the first voice is in front of the name. */
-export function drawDebate(g: Pen, s: Scene, voices: number, t: number, near = false) {
-  const { width: W } = SHEET, tones = voiceTones(s), many = max(2, voices);
+/** The wave a question stands on: a deep shade of the first voice's colour, as deep as the band of a theme, with an edge in that colour. */
+const askTones = (s: Scene) => { const [first] = voiceTones(s); return { edge: first, deep: mix(first, GROUND, 0.34) }; };
+/**
+ * One wave for each voice in the debate, in the colour it has below. They come in over each other from both sides, and the first voice is in front of the name.
+ * With a `shore`, how far down the picture goes, the wave in front of the name is the one the question stands on. It ends there in a wave too, and nothing is
+ * drawn below that, so the voices go away under it.
+ */
+export function drawDebate(g: Pen, s: Scene, voices: number, t: number, near = false, shore?: number) {
+  const { width: W } = SHEET, tones = voiceTones(s), many = max(2, voices), low = shore === undefined ? 400 : min(400, shore - 24);
   for (let i = near ? 0 : many - 1; i >= 0; i--) {
     const way = i % 2 ? -1 : 1, top = i ? FEET - 18 - (i / (many - 1)) * 220 : FEET + 8, tall = i ? 15 + 5 * sin(i * 2.3) : 7;
     const crest = (x: number, lift: number) => top - lift + sin(x / 34 + way * t * 0.32 + i * 1.9) * tall + sin(x / 15 - way * t * 0.23 + i) * 2.4;
-    const fill = (lift: number, colour: string) => { g.beginPath(); g.moveTo(-5, 400); for (let x = -5; x <= W + 5; x += 4) g.lineTo(x, crest(x, lift)); g.lineTo(W + 5, 400); g.closePath(); g.fillStyle = colour; g.fill(); };
+    const fill = (lift: number, colour: string) => { g.beginPath(); g.moveTo(-5, low); for (let x = -5; x <= W + 5; x += 4) g.lineTo(x, crest(x, lift)); g.lineTo(W + 5, low); g.closePath(); g.fillStyle = colour; g.fill(); };
+    if (!i && shore !== undefined) {
+      const { edge, deep } = askTones(s), foot = (x: number) => shore - 19 + sin(x / 36 - t * 0.3 + 2.2) * 4.5 + sin(x / 15 + t * 0.22) * 1.6;
+      const band = (over: number, colour: string) => { g.beginPath(); for (let x = -5; x <= W + 5; x += 4) g.lineTo(x, crest(x, over)); for (let x = W + 5; x >= -5; x -= 4) g.lineTo(x, foot(x) + over); g.closePath(); g.fillStyle = colour; g.fill(); };
+      band(12, mix(edge, GROUND, 0.45)); band(6, GROUND); band(0, deep);
+      wear(g, W, LONG);
+      g.save(); g.globalCompositeOperation = 'destination-over'; band(12, GROUND); g.restore(); // nothing shines through where it is worn
+      return;
+    }
     fill(12, mix(tones[i % 4], GROUND, 0.45)); fill(6, GROUND); fill(0, tones[i % 4]);
     if (!near && i === 1) dusk(g);
   }
   wear(g, W, LONG);
 }
+/** The same wave where a later question comes up the page. The first voice comes in over its foot. */
+export const drawAsk = (g: Pen, W: number, H: number, t: number, s: Scene, index: number, lift: number) => { const { edge, deep } = askTones(s); drawVoice(g, W, H, t, deep, index, lift, edge); };
 /** One voice on the page, a wave that comes in over the one before. `lift` is how far above its own place the picture starts. */
-export function drawVoice(g: Pen, W: number, H: number, t: number, tone: string, index: number, lift: number) {
+export function drawVoice(g: Pen, W: number, H: number, t: number, tone: string, index: number, lift: number, edge = tone) {
   const fill = (up: number, colour: string) => { g.beginPath(); g.moveTo(-5, H); for (let x = -5; x <= W + 5; x += 5) g.lineTo(x, lift - 6 - up + sin(x / 58 + t * 0.55 + index * 1.9) * 11 + sin(x / 23 - t * 0.4 + index) * 3); g.lineTo(W + 5, H); g.closePath(); g.fillStyle = colour; g.fill(); };
-  if (tone !== GROUND) { fill(20, mix(tone, GROUND, 0.45)); fill(10, GROUND); }
+  if (tone !== GROUND) { fill(20, mix(edge, GROUND, 0.45)); fill(10, GROUND); }
   fill(0, tone);
   wear(g, W, H, 128);
 }

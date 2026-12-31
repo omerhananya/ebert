@@ -141,26 +141,32 @@ test('Settings chooses every poster again, and what is shown changes without lea
   await own.close();
 });
 
-test('in Debate the question that goes passes behind the name, never over it', async () => {
-  const { page, phone: own } = await phone();
-  await visit(page, `film/${FILM}`);
-  await page.locator('.own-bead', { hasText: 'Watched' }).tap();
-  await move(page, `film/${FILM}/debate`);
-  await page.locator('.asked').nth(1).waitFor();
-  const over = await page.evaluate(async () => {
-    const banner = document.querySelector<HTMLElement>('.banner')!, question = document.querySelector<HTMLElement>('.asked .idea')!, frame = () => new Promise(requestAnimationFrame);
-    let met = 0, wrong = 0;
-    for (const part of document.querySelectorAll<HTMLElement>('.banner, .banner *')) part.style.pointerEvents = 'auto'; // so that it can be asked what lies on top
-    document.querySelector<HTMLElement>('.top > i')!.style.pointerEvents = 'none'; // it takes touches there, and shows nothing
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 20) {
-      scrollTo(0, y); await frame();
-      const edge = banner.getBoundingClientRect().bottom, { top, bottom } = question.getBoundingClientRect(), at = Math.min(edge, bottom) - 6;
-      if (top < edge - 12 && bottom > 0 && at > 0) { met++; if (!banner.contains(document.elementFromPoint(innerWidth / 2, at))) wrong++; }
-    }
-    return { met, wrong };
-  });
-  assert.ok(over.met > 0 && over.wrong === 0, JSON.stringify(over));
-  await own.close();
+test('in Debate the question stands on the wave under the name, and everything else goes under that wave', async () => {
+  for (const size of [{}, { width: 320, height: 568 }]) {
+    const { page, phone: own, errors } = await phone(size);
+    await visit(page, `film/${FILM}`);
+    await page.locator('.own-bead', { hasText: 'Watched' }).tap();
+    await move(page, `film/${FILM}/debate`);
+    await page.locator('.asked').nth(1).waitFor();
+    const seen = await page.evaluate(async () => {
+      const banner = document.querySelector<HTMLElement>('.banner')!, name = banner.querySelector('h1 span')!, questions = [...document.querySelectorAll<HTMLElement>('.asked .idea')], frame = () => new Promise(requestAnimationFrame);
+      const wrong: string[] = [], stood = new Set<number>();
+      for (const part of document.querySelectorAll<HTMLElement>('.banner, .banner *')) part.style.pointerEvents = 'auto'; // so that it can be asked what lies on top
+      for (let y = 0; y < document.documentElement.scrollHeight - innerHeight; y += 10) {
+        scrollTo(0, y); await frame(); await frame();
+        const foot = banner.getBoundingClientRect().bottom, feet = name.getBoundingClientRect().bottom - name.getBoundingClientRect().height * 0.21; // of its letters
+        const here = questions.map((q, i) => ({ i, ...q.getBoundingClientRect().toJSON() as DOMRect, seen: Number(getComputedStyle(q).opacity) })).filter((q) => q.seen > 0 && q.top < foot - 40 && q.bottom > 0);
+        for (const q of here) { stood.add(q.i); if (q.top < feet && q.seen > 0.1) wrong.push(`${y}: over the name`); }
+        if (here.filter((q) => q.seen > 0.5).length > 1) wrong.push(`${y}: two questions`);
+        if (foot < innerHeight && !banner.contains(document.elementFromPoint(innerWidth / 2, foot - 45))) wrong.push(`${y}: something over the wave`);
+      }
+      return { wrong, stood: stood.size, all: questions.length };
+    });
+    assert.deepEqual(seen.wrong, []);
+    assert.equal(seen.stood, seen.all);
+    assert.deepEqual(errors, []);
+    await own.close();
+  }
 });
 
 test('the Letterboxd page fits the screen, and its line sends the name', async () => {

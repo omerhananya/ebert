@@ -316,10 +316,17 @@ canvas { display: block; width: 100%; height: 100%; }
 .theme .by, .theme .caption { color: var(--ink); }
 .theme .hot { color: color-mix(in srgb, var(--accent) 45%, var(--ink)); }
 
-/* Debate. A question stays under the page's name until the next one takes its place. Each voice is a wave over the one before. */
-.asked { margin: 0 calc(-1 * var(--space-4)); }
-.asked .idea { position: sticky; z-index: 1; top: calc(var(--pin) - 1px); margin-bottom: 50px; padding-top: 22px; background: var(--ground); } /* it goes away under the name, whose fade must not reach the one that stays */
-.asked .idea::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(to bottom, var(--ground), transparent); }
+/* Debate. The question stands on the wave under the page's name, which ends in an edge of its own, until the next one takes its place. Each voice is a wave over the one before, and they all go away under that edge. */
+.shore { --room: 104px; background: none; }
+.shore::before { content: ""; position: absolute; inset: 0 0 var(--room); background: var(--ground); }
+.shore::after { content: none; }
+.shore > .view { padding-bottom: var(--room); }
+.shore .front { --faint: 0px; }
+.asked { position: relative; margin: 0 calc(-1 * var(--space-4)); }
+.asked .idea { position: sticky; z-index: 3; top: calc(var(--pin) - 90px); margin: 24px 0 50px; padding-block: 0; pointer-events: none; } /* on the wave, and a touch there is a touch on the name */
+.asked:first-of-type .idea { margin: -114px 0 14px; }
+.asked:first-of-type .idea + .voice-of { padding-top: 78px; }
+.asked > .swell { height: 190px; }
 .voice-of { position: relative; display: grid; gap: var(--space-3); padding: 34px var(--space-4) 62px; }
 .voice-of > * { position: relative; }
 .voice-of .by { color: inherit; }
